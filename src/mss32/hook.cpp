@@ -24,6 +24,7 @@
 #include "hwid.h"
 #include "radar.h"
 #include "drawing.h"
+#include "text.h"
 #include "master_server.h"
 #include "error.h"
 #include "downloading.h"
@@ -88,16 +89,16 @@ void hook_Com_Frame()
             weapons_unload();
             radar_unload();
             demo_unload();
+            text_unload();
 
             hotreload_loadDLL();
             return;
         }
     #endif
 
-    drawing_install_text_hooks();
-
     // Only for client
     if (dedicated->value.integer == 0) {
+        text_frame();
         competitive_frame();
         cgame_frame();
     }
@@ -121,8 +122,6 @@ void hook_Com_Frame()
 
     // Call the original function
     ASM_CALL(RETURN_VOID, 0x00434f70);
-
-    drawing_install_text_hooks();
 
     logger_add("Com_Frame finished.");
 }
@@ -151,7 +150,6 @@ int hook_gfxDll() {
 
     window_rendered();
     updater_renderer();
-    drawing_renderer();
 
     // Fix LOD
     //r_lodScale = Dvar_RegisterFloat("r_lodScale", 1f, 1f, 4f, DVAR_CHEAT | DVAR_RENDERER);
@@ -201,6 +199,7 @@ void hook_CL_Init() {
     master_server_init();
     match_init_client();
     drawing_init();
+    text_init();
     radar_init();
     demo_init();
     vmix_init();
@@ -209,7 +208,7 @@ void hook_CL_Init() {
         ASM_CALL(RETURN_VOID, 0x00410a10);
     }
 
-    drawing_install_text_hooks();
+    text_frame(); // the renderer is loaded, draw the loading screen with CoD2x text codes
 
     logger_add("CL_Init finished.");
 }
@@ -321,6 +320,7 @@ bool hook_patch() {
     master_server_patch();
     downloading_patch();
     drawing_patch();
+    text_patch();
     radar_patch();
     demo_patch();
     vmix_patch();
