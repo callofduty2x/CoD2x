@@ -183,7 +183,7 @@ static std::string updater_getServerDownloadPath() {
 // The DLL on the disk is not the one this process runs: it was already updated by this process or by
 // another instance sharing the folder.
 static bool updater_isDllReplaced() {
-    std::string stamp = file_getStamp(updater_getDllPath("mss32.dll").c_str());
+    std::string stamp = files_getStamp(updater_getDllPath("mss32.dll").c_str());
     return !updater_dllStamp.empty() && !stamp.empty() && stamp != updater_dllStamp;
 }
 
@@ -228,7 +228,7 @@ static bool updater_swapDllFile(const char *dllFilePathNew, char *errorBuffer, s
 
 // Replaces the running DLL with the downloaded file, or discards it if another instance was faster
 bool updater_replaceDllFile(const char *dllFilePathNew, char *errorBuffer, size_t errorBufferSize) {
-    FileLock lock = file_lockFolder(EXE_DIRECTORY_PATH, "update");
+    FileLock lock = files_lockFolder(EXE_DIRECTORY_PATH, "update");
 
     bool ok;
     if (lock != FILE_LOCK_NONE && !updater_isDllReplaced()) {
@@ -239,7 +239,7 @@ bool updater_replaceDllFile(const char *dllFilePathNew, char *errorBuffer, size_
     }
 
     if (lock != FILE_LOCK_NONE)
-        file_unlockFolder(lock);
+        files_unlockFolder(lock);
     return ok;
 }
 
@@ -596,14 +596,14 @@ void updater_init() {
     sv_update = Dvar_RegisterBool("sv_update", true, (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
 
     // Interrupted downloads and backups of instances that were restarted since, a file in use can't be removed
-    file_removeOld(EXE_DIRECTORY_PATH, "mss32_new", ".dll", UPDATER_FILE_MAX_AGE_SECONDS);
-    file_removeOld(EXE_DIRECTORY_PATH, "mss32_old_", ".dll", UPDATER_FILE_MAX_AGE_SECONDS);
+    files_removeOld(EXE_DIRECTORY_PATH, "mss32_new", ".dll", UPDATER_FILE_MAX_AGE_SECONDS);
+    files_removeOld(EXE_DIRECTORY_PATH, "mss32_old_", ".dll", UPDATER_FILE_MAX_AGE_SECONDS);
 }
 
 /** Called before the entry point is called. Used to patch the memory. */
 void updater_patch() {
 
-    updater_dllStamp = file_getStamp(updater_getDllPath("mss32.dll").c_str());
+    updater_dllStamp = files_getStamp(updater_getDllPath("mss32.dll").c_str());
 
     // Hook function that was called when update UDP packet was received from update server
     patch_call(0x0040ef9c, (unsigned int)&updater_updatePacketResponse);

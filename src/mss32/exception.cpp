@@ -23,7 +23,7 @@
 #include "../shared/exception.h"
 
 // Global HttpClient pointer for polling the sent report during crash dialog
-HttpClient* g_crashDialogHttpClient = nullptr;
+HttpClient* exception_crashDialogHttpClient = nullptr;
 
 // ---------------------------------------------------------------------------
 // Crash-handler self test
@@ -683,14 +683,14 @@ static LONG exception_handleCrash(EXCEPTION_POINTERS* pExceptionInfo, DWORD cras
         if (!testMode)
             exception_writeFile(pendingPath, crashJson.c_str(), crashJson.size(), false);
 
-        InterlockedExchange(&g_crashSendSpinner, 0);
-        InterlockedExchange(&g_crashSendState, CRASH_SEND_SENDING);
-        g_crashSendError[0] = '\0';
-        g_crashDialogHttpClient = &httpClient;  // Allow crash dialog to poll for the sent report
+        InterlockedExchange(&exception_crashSendSpinner, 0);
+        InterlockedExchange(&exception_crashSendState, CRASH_SEND_SENDING);
+        exception_crashSendError[0] = '\0';
+        exception_crashDialogHttpClient = &httpClient;  // Allow crash dialog to poll for the sent report
         exception_postReport(httpClient, crashJson, pendingPath, EXCEPTION_SEND_WAIT_MS,
             [](bool delivered, const std::string& error) {
-                snprintf(g_crashSendError, sizeof(g_crashSendError), "%s", error.c_str());
-                InterlockedExchange(&g_crashSendState, delivered ? CRASH_SEND_SUCCESS : CRASH_SEND_FAILED);
+                snprintf(exception_crashSendError, sizeof(exception_crashSendError), "%s", error.c_str());
+                InterlockedExchange(&exception_crashSendState, delivered ? CRASH_SEND_SUCCESS : CRASH_SEND_FAILED);
             });
       }
     #endif
@@ -704,23 +704,23 @@ static LONG exception_handleCrash(EXCEPTION_POINTERS* pExceptionInfo, DWORD cras
 
     // The dialog is often closed before the report is delivered, give it a moment to finish
     exception_stage = "send report wait";
-    if (g_crashDialogHttpClient) {
+    if (exception_crashDialogHttpClient) {
         DWORD waitStart = GetTickCount();
-        while (InterlockedCompareExchange(&g_crashSendState, 0, 0) == CRASH_SEND_SENDING &&
+        while (InterlockedCompareExchange(&exception_crashSendState, 0, 0) == CRASH_SEND_SENDING &&
                GetTickCount() - waitStart < EXCEPTION_SEND_WAIT_MS) {
-            g_crashDialogHttpClient->poll(20);
+            exception_crashDialogHttpClient->poll(20);
         }
-        g_crashDialogHttpClient = nullptr;
+        exception_crashDialogHttpClient = nullptr;
     }
 
     // In self-test mode there is no dialog; record the delivery outcome so the E2E runner can verify it.
     if (testMode) {
-        LONG st = InterlockedCompareExchange(&g_crashSendState, 0, 0);
+        LONG st = InterlockedCompareExchange(&exception_crashSendState, 0, 0);
         char line[384];
         snprintf(line, sizeof(line), "\r\nTelemetry: %s%s%s\r\n",
             st == CRASH_SEND_SUCCESS ? "sent" : st == CRASH_SEND_FAILED ? "failed" : "pending",
-            (st == CRASH_SEND_FAILED && g_crashSendError[0]) ? " - " : "",
-            (st == CRASH_SEND_FAILED && g_crashSendError[0]) ? g_crashSendError : "");
+            (st == CRASH_SEND_FAILED && exception_crashSendError[0]) ? " - " : "",
+            (st == CRASH_SEND_FAILED && exception_crashSendError[0]) ? exception_crashSendError : "");
         exception_writeFile(exception_reportPath, line, strlen(line), true);
     }
 

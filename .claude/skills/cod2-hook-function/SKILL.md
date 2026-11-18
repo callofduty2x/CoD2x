@@ -110,7 +110,7 @@ An engine name in our code is a promise: original name, original logic.
 | --- | --- | --- |
 | **Reimplemented engine function** | Real name (Mac first, then Quake / ET / CoD4) - `CL_AddDeathMessageText`, not a made-up `CL_AddConsoleText` | Original logic 1:1 - same checks, same order, same loops. Inlined engine helpers become small functions with their real names (`ColorIndex`, `SEH_ReadCharFromString`) and a comment that they are inlined in the Windows build. |
 | **Hook that wraps the original** (call-site `patch_call`, gfx slot) | The engine name of the **hooked function** - `CL_GetServerIPAddress` hooked in `CG_DrawScoreboard`, `I_CleanStr` hooked in `G_Say` | CoD2x block first, then the call of the original. Never glue caller and callee into one name (`CG_DrawScoreboard_CL_GetServerIPAddress`). |
-| **CoD2x helper** (new logic) | Module prefix - `Text_`, `TextStyle_`, `Demo_`, ... | Anything. Never an engine-looking prefix (`Con_`, `CL_`, `CG_`, `R_`, `SV_`, `G_`). A hook that does more than wrap the original puts that logic into a helper. |
+| **CoD2x helper** (new logic) | `<file name>_camelCase` - the lowercase file name, then camelCase: `text_draw`, `text_hasCoD2xCodes` in `text.cpp`, `debug_pipe_replyBegin` in `debug_pipe.cpp`. Also for `static` helpers. Never PascalCase / invented prefixes (`Text_`, `TextStyle_`, `Xray_`, `Renderer_`) and never an engine-looking prefix (`Con_`, `CL_`, `CG_`, `R_`, `SV_`, `G_`). | Anything. A hook that does more than wrap the original puts that logic into a helper. |
 
 If the real name is unknown, use the Binary Ninja name and say so in the header comment; rename in
 both places once the real name is found.
@@ -246,8 +246,8 @@ when the slot is not ours yet; the original pointer is saved (`text_gfx`) and `_
 static void R_DrawText(const char* text, int maxChars, fontHandle_t* font, ...)
 {
     // CoD2x: text with CoD2x codes is drawn by CoD2x
-    if (Text_HasCoD2xCodes(text)) {
-        Text_Draw(text, maxChars, font, ...);
+    if (text_hasCoD2xCodes(text)) {
+        text_draw(text, maxChars, font, ...);
         return;
     }
     // CoD2x: End
@@ -316,7 +316,7 @@ client predicts - must behave like the connected server, or prediction and the p
 - [ ] Windows + Linux databases (compared with Mac): real name, clean prototype (`@ reg`, types, argument
       names), callees / globals / used variables named, database saved
 - [ ] Names: engine name only on original logic or a wrapping hook (named after the hooked function);
-      new logic in module-prefixed helpers
+      new logic in `<file name>_camelCase` helpers (`text_draw`, not `Text_Draw`)
 - [ ] Binary Ninja declaration line above every hook; all changes inside `// CoD2x:` ... `// CoD2x: End`
 - [ ] Clean C function + `_Win32` (and `_Linux` if shared) entry point reading registers first
 - [ ] Engine calls through `inline` wrappers in `cod2_*.h` / `drawing.h` (never in a `.cpp`), each with a

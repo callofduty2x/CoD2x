@@ -1311,7 +1311,7 @@ void G_RunFrame(int time) {
 	server_ignoreMapChangeThisFrame = false;
 
 	// Health, weapons and grenades of all players into their entity states, for CoD2x clients (x-ray health fill) and demos
-	PlayerInfo_ServerFrame();
+	playerinfo_serverFrame();
 
 	// Update rate limiter statistics (request count and unique IPs in last second)
 	SVC_UpdateRateLimiterStats();

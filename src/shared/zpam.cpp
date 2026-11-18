@@ -321,7 +321,7 @@ static bool zpam_saveState(const std::string& mainDir, const ZpamManifest& manif
 // Installs the manifest into main/, all or nothing. Runs on the background thread.
 // New files are only added, so nothing changes for server instances that are already running.
 static void zpam_install(const std::string& mainDir, const ZpamManifest& manifest, const std::string& loaded, const std::string& loadedMaps, std::string* installed, std::string* error) {
-    FileLock lock = file_lockFolder(mainDir, "zpam");
+    FileLock lock = files_lockFolder(mainDir, "zpam");
     if (lock == FILE_LOCK_NONE)
         return; // other server instance is installing, the result is picked up by the next check
 
@@ -337,7 +337,7 @@ static void zpam_install(const std::string& mainDir, const ZpamManifest& manifes
     if (ok && zpam_saveState(mainDir, manifest, &state, error))
         zpam_cleanup(mainDir, state, loaded, loadedMaps);
 
-    file_unlockFolder(lock);
+    files_unlockFolder(lock);
 }
 
 static std::vector<std::string> zpam_sorted(std::vector<std::string> names) {
@@ -361,7 +361,7 @@ static bool zpam_saveBlock(const std::string& mainDir, const std::vector<std::st
     if (zpam_sorted(state.block) == sorted)
         return true;
 
-    FileLock lock = file_lockFolder(mainDir, "zpam");
+    FileLock lock = files_lockFolder(mainDir, "zpam");
     if (lock == FILE_LOCK_NONE)
         return false; // install is running (in this or other server instance), tried again on the next check
 
@@ -371,7 +371,7 @@ static bool zpam_saveBlock(const std::string& mainDir, const std::vector<std::st
     state.updated = time(NULL);
     *changed = zpam_writeState(mainDir, state);
 
-    file_unlockFolder(lock);
+    files_unlockFolder(lock);
 
     if (*changed) {
         std::string list;

@@ -39,7 +39,7 @@ struct playerInfo_t {
 };
 
 /** Packs the player info into the entity state of the player. */
-inline void PlayerInfo_Pack(entityState_t* es, const playerInfo_t* info) {
+inline void playerinfo_pack(entityState_t* es, const playerInfo_t* info) {
     int health = info->health < 0 ? 0 : (info->health > 255 ? 255 : info->health);
     int frags = info->fragGrenades < 0 ? 0 : (info->fragGrenades > 15 ? 15 : info->fragGrenades);
     int smokes = info->smokeGrenades < 0 ? 0 : (info->smokeGrenades > 15 ? 15 : info->smokeGrenades);
@@ -54,13 +54,13 @@ inline void PlayerInfo_Pack(entityState_t* es, const playerInfo_t* info) {
 }
 
 /** Clears the player info in the entity state (no signature, the client shows nothing). */
-inline void PlayerInfo_Clear(entityState_t* es) {
+inline void playerinfo_clear(entityState_t* es) {
     es->playerHealth = 0;
     es->playerInfo = 0;
 }
 
 /** Reads the player info from the entity state of the player. False if the state has no valid player info (stock server, old demo). */
-inline bool PlayerInfo_Unpack(const entityState_t* es, playerInfo_t* info) {
+inline bool playerinfo_unpack(const entityState_t* es, playerInfo_t* info) {
     unsigned int bits = (unsigned int)es->playerInfo;
     if ((bits >> 24) != PLAYERINFO_SIGNATURE)
         return false;
@@ -72,6 +72,6 @@ inline bool PlayerInfo_Unpack(const entityState_t* es, playerInfo_t* info) {
     return true;
 }
 
-void PlayerInfo_ServerFrame();
+void playerinfo_serverFrame();
 
 #endif

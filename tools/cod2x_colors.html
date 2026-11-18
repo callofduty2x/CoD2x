@@ -377,7 +377,7 @@ footer { font-size: .8rem; color: var(--muted); padding-top: 4px; display: grid;
   const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
   const codeLabel = id => isVanilla(id) ? "^" + id : id;
 
-  // ---------- parsing (mirrors Text_ParseMarkup) ----------
+  // ---------- parsing (mirrors text_parseCode) ----------
   // Returns {len, kind, id, font, double}: kind "color" (id), "rainbow", "plain" (rainbow off),
   // "font" (font "" default, "b" bold, "m" mono), "bg" / "bgoff" (background); len 0 = no code.
   // A digit after a prefix is a color; a symbol is a style of that prefix: $ animation, @ font, # background.
@@ -397,7 +397,7 @@ footer { font-size: .8rem; color: var(--muted); padding-top: 4px; display: grid;
     if (STYLES[a + b]) return { len: 2, ...STYLES[a + b] };
     return { len: 0 };
   }
-  // Applies a code to {color, prev, rb, font, bg} (TextStyle_ApplyCode). "#_" turns the current color into the
+  // Applies a code to {color, prev, rb, font, bg} (text_styleApplyCode). "#_" turns the current color into the
   // background and the text goes back to the color it had before (in a chat line "^8Name^1#_" the allies
   // color, in the killfeed the team color); "^7" ends rainbow, font and background.
   function applyCode(st, m, colorOf) {
@@ -409,7 +409,7 @@ footer { font-size: .8rem; color: var(--muted); padding-top: 4px; display: grid;
     else if (m.id === "7") { st.color = st.prev = colorOf("7"); st.rb = false; st.font = ""; st.bg = ""; }
     else { st.prev = st.color; st.color = colorOf(m.id); }
   }
-  // CoD2x Text_ResolveDoubleColors: on the scoreboard an old double code is the same color as a single one
+  // CoD2x text_resolveDoubleColors: on the scoreboard an old double code is the same color as a single one
   const resolveDoubles = s => s.replace(/\^\^(\d)(\d)/g, "^$2");
   // CoD2x strip_text_codes: player names outside the scoreboard (killfeed, chat, name under the crosshair,
   // "You killed ...") lose all codes - "^1", "^^11", "$1", "$$11", "$*", "@+", "#_", ...

@@ -198,7 +198,7 @@ static const float text_extendedColors[30][3] = {
 static const char text_extendedPrefixes[3] = { '$', '#', '@' };
 
 // Index 0..29 into text_extendedColors of an extended code character, or -1.
-static int Text_ExtendedIndex(char code)
+static int text_extendedIndex(char code)
 {
     if (code >= 'a' && code <= 't')
         return code - 'a';
@@ -208,7 +208,7 @@ static int Text_ExtendedIndex(char code)
 }
 
 // Extended code character of index 0..29.
-static char Text_ExtendedCode(int index)
+static char text_extendedCode(int index)
 {
     return index < 20 ? (char)('a' + index) : (char)('A' + index - 20);
 }
@@ -230,7 +230,7 @@ static const struct {
 };
 
 // Code character of the style code "<prefix><symbol>", or 0.
-static char Text_StyleCode(char prefix, char symbol)
+static char text_styleCode(char prefix, char symbol)
 {
     for (const auto& style : text_styleCodes) {
         if (style.prefix == prefix && style.symbol == symbol)
@@ -239,7 +239,7 @@ static char Text_StyleCode(char prefix, char symbol)
     return 0;
 }
 
-static bool Text_IsStyleCode(char code)
+static bool text_isStyleCode(char code)
 {
     for (const auto& style : text_styleCodes) {
         if (style.code == code)
@@ -254,8 +254,8 @@ static bool Text_IsStyleCode(char code)
 //   $* $- @+ ...     style, see text_styleCodes                  2 chars
 //   $$NN ##NN @@NN   double extended color, the same as $N ...   4 chars
 //   $$** @@++ ...    double style                                4 chars
-// (A vanilla double color "^^11" is not one code: "^" + "^1" + "1", see Text_ResolveDoubleColors.)
-static int Text_ParseCode(const char* p, char* code)
+// (A vanilla double color "^^11" is not one code: "^" + "^1" + "1", see text_resolveDoubleColors.)
+static int text_parseCode(const char* p, char* code)
 {
     if (!p[0] || !p[1])
         return 0;
@@ -282,40 +282,40 @@ static int Text_ParseCode(const char* p, char* code)
         return 0;
 
     if (p[1] == p[0] && p[2] >= '0' && p[2] <= '9' && p[3] >= '0' && p[3] <= '9') {
-        *code = Text_ExtendedCode(shade * 10 + (p[3] - '0'));
+        *code = text_extendedCode(shade * 10 + (p[3] - '0'));
         return 4;
     }
     if (p[1] >= '0' && p[1] <= '9') {
-        *code = Text_ExtendedCode(shade * 10 + (p[1] - '0'));
+        *code = text_extendedCode(shade * 10 + (p[1] - '0'));
         return 2;
     }
 
-    if (p[1] == p[0] && p[2] && p[3] == p[2] && Text_StyleCode(p[0], p[2])) {
-        *code = Text_StyleCode(p[0], p[2]);
+    if (p[1] == p[0] && p[2] && p[3] == p[2] && text_styleCode(p[0], p[2])) {
+        *code = text_styleCode(p[0], p[2]);
         return 4;
     }
-    if (Text_StyleCode(p[0], p[1])) {
-        *code = Text_StyleCode(p[0], p[1]);
+    if (text_styleCode(p[0], p[1])) {
+        *code = text_styleCode(p[0], p[1]);
         return 2;
     }
     return 0;
 }
 
 // True if the text has a CoD2x code. Text with only vanilla "^N" codes is left to the engine.
-static bool Text_HasCoD2xCodes(const char* text)
+static bool text_hasCoD2xCodes(const char* text)
 {
     char code;
     for (const char* p = text; *p; ++p) {
-        if (p[0] != '^' && Text_ParseCode(p, &code))
+        if (p[0] != '^' && text_parseCode(p, &code))
             return true;
     }
     return false;
 }
 
 // Writes the 2 characters of a color code ("^1", "$5") into out.
-static void Text_ColorCodeToString(char code, char out[2])
+static void text_colorCodeToString(char code, char out[2])
 {
-    int index = Text_ExtendedIndex(code);
+    int index = text_extendedIndex(code);
     if (index < 0) {
         out[0] = '^';
         out[1] = code;
@@ -326,14 +326,14 @@ static void Text_ColorCodeToString(char code, char out[2])
 }
 
 // Color of a color code. "^7" is the base color of the text, every color keeps its alpha.
-static void Text_GetColor(char code, const float* baseColor, float* out)
+static void text_getColor(char code, const float* baseColor, float* out)
 {
     if (code == '7') {
         Vector4Copy(baseColor, out);
         return;
     }
 
-    int index = Text_ExtendedIndex(code);
+    int index = text_extendedIndex(code);
     if (index >= 0) {
         out[0] = text_extendedColors[index][0];
         out[1] = text_extendedColors[index][1];
@@ -347,7 +347,7 @@ static void Text_GetColor(char code, const float* baseColor, float* out)
 // Vanilla double colors like "^^11Name" were made for the killfeed and chat, which stripped one level of
 // codes ("^^11" -> "^1"). On the scoreboard vanilla shows them as "^1Name"; CoD2x resolves them the same
 // way, so they color the name there. Returns text if nothing changed. Older servers keep the vanilla look.
-static const char* Text_ResolveDoubleColors(const char* text, char* buffer, size_t size)
+static const char* text_resolveDoubleColors(const char* text, char* buffer, size_t size)
 {
     if (!text_cod2xCodes || !strstr(text, "^^"))
         return text;
@@ -392,7 +392,7 @@ enum textFont_e {
 // R_NormalizedTextScale scales any of them to the same height. CoD2x text does not follow these cvars:
 // regular text is always drawn from extraBigFont, so it looks the same for every player (and matches the
 // 30 px boldFont). A font the caller picked on purpose (console, bold) is kept.
-static fontHandle_t* TextFont_Get(int font, fontHandle_t* baseFont, float* scale)
+static fontHandle_t* text_fontGet(int font, fontHandle_t* baseFont, float* scale)
 {
     *scale = 1.0f;
 
@@ -426,7 +426,7 @@ struct textStyle_t {
     float backgroundColor[4];
 };
 
-static void TextStyle_Init(textStyle_t* style, const float* baseColor)
+static void text_styleInit(textStyle_t* style, const float* baseColor)
 {
     Vector4Copy(baseColor, style->color);
     Vector4Copy(baseColor, style->previousColor);
@@ -436,13 +436,13 @@ static void TextStyle_Init(textStyle_t* style, const float* baseColor)
 }
 
 // Sets a new text color, the current one is kept for "#_"
-static void TextStyle_SetColor(textStyle_t* style, const float* color)
+static void text_styleSetColor(textStyle_t* style, const float* color)
 {
     Vector4Copy(style->color, style->previousColor);
     Vector4Copy(color, style->color);
 }
 
-static void TextStyle_ApplyCode(textStyle_t* style, char code, const float* baseColor)
+static void text_styleApplyCode(textStyle_t* style, char code, const float* baseColor)
 {
     switch (code)
     {
@@ -462,18 +462,18 @@ static void TextStyle_ApplyCode(textStyle_t* style, char code, const float* base
         case '.': style->background = false; break;
         default: {
             if (code == '7') { // "^7" ends the styles too (G_Say puts it after the player name)
-                TextStyle_Init(style, baseColor);
+                text_styleInit(style, baseColor);
                 break;
             }
             float color[4];
-            Text_GetColor(code, baseColor, color);
-            TextStyle_SetColor(style, color);
+            text_getColor(code, baseColor, color);
+            text_styleSetColor(style, color);
             break;
         }
     }
 }
 
-static void TextStyle_GetDrawColor(const textStyle_t* style, float* out)
+static void text_styleGetDrawColor(const textStyle_t* style, float* out)
 {
     Vector4Copy(style->color, out);
     if (!style->rainbow)
@@ -502,7 +502,7 @@ static void TextStyle_GetDrawColor(const textStyle_t* style, float* out)
 
 // Copies the next piece of text from start into piece and returns its length. The engine still reads
 // "^0".."^9" as a color code, so a caret in front of a digit ends a piece.
-static int Text_NextPiece(const char* text, int len, int start, char* piece, int size)
+static int text_nextPiece(const char* text, int len, int start, char* piece, int size)
 {
     int pieceLen = 0;
     while (start + pieceLen < len && pieceLen < size - 1) {
@@ -517,15 +517,15 @@ static int Text_NextPiece(const char* text, int len, int start, char* piece, int
 }
 
 // Width of text without codes drawn in one style, in pixels of font at scale 1 (multiply by xScale).
-static float Text_LiteralWidth(const char* text, int len, fontHandle_t* font, const textStyle_t* textStyle)
+static float text_literalWidth(const char* text, int len, fontHandle_t* font, const textStyle_t* textStyle)
 {
     float fontScale;
-    fontHandle_t* drawFont = TextFont_Get(textStyle->font, font, &fontScale);
+    fontHandle_t* drawFont = text_fontGet(textStyle->font, font, &fontScale);
 
     float width = 0.0f;
     char piece[256];
     for (int start = 0; start < len; ) {
-        int pieceLen = Text_NextPiece(text, len, start, piece, sizeof(piece));
+        int pieceLen = text_nextPiece(text, len, start, piece, sizeof(piece));
         width += (float)text_gfx.R_TextWidth(piece, 0, drawFont) * fontScale;
         start += pieceLen;
     }
@@ -534,31 +534,31 @@ static float Text_LiteralWidth(const char* text, int len, fontHandle_t* font, co
 
 // Draws text without codes in one style and moves x behind it. With cursorPos >= 0 the cursor is drawn
 // in front of that character (at the end if cursorPos == len).
-static void Text_DrawLiteral(const char* text, int len, fontHandle_t* font, float* x, float y, float xScale, float yScale, const textStyle_t* textStyle, int style, int cursorPos = -1, char cursor = 0)
+static void text_drawLiteral(const char* text, int len, fontHandle_t* font, float* x, float y, float xScale, float yScale, const textStyle_t* textStyle, int style, int cursorPos = -1, char cursor = 0)
 {
     if (len <= 0 && cursorPos < 0)
         return;
 
     float color[4];
-    TextStyle_GetDrawColor(textStyle, color);
+    text_styleGetDrawColor(textStyle, color);
 
     // Background: a bar from the top of the capitals to just below the baseline (the glyphs of every
     // font reach about 0.85 of the font height above the baseline)
     if (textStyle->background && len > 0) {
-        float width = Text_LiteralWidth(text, len, font, textStyle) * xScale;
+        float width = text_literalWidth(text, len, font, textStyle) * xScale;
         float height = (float)gfx_funcs_R_TextHeight(font) * yScale;
         gfx_funcs_R_AddCmdDrawStretchPic(*x, y - height * 0.88f, width, height * 0.98f, 0.0f, 0.0f, 1.0f, 1.0f, textStyle->backgroundColor, shaderWhite);
     }
 
     float fontScale;
-    font = TextFont_Get(textStyle->font, font, &fontScale);
+    font = text_fontGet(textStyle->font, font, &fontScale);
     xScale *= fontScale;
     yScale *= fontScale;
 
     int start = 0;
     do {
         char piece[256];
-        int pieceLen = Text_NextPiece(text, len, start, piece, sizeof(piece));
+        int pieceLen = text_nextPiece(text, len, start, piece, sizeof(piece));
 
         int end = start + pieceLen;
         if (cursorPos >= start && (cursorPos < end || (end == len && cursorPos == len)))
@@ -573,10 +573,10 @@ static void Text_DrawLiteral(const char* text, int len, fontHandle_t* font, floa
 
 // Draws text with CoD2x codes. With cursorPos >= 0 (index in text, codes included, like the engine)
 // the cursor is drawn too.
-static void Text_Draw(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style, int cursorPos = -1, char cursor = 0)
+static void text_draw(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style, int cursorPos = -1, char cursor = 0)
 {
     textStyle_t textStyle;
-    TextStyle_Init(&textStyle, color);
+    text_styleInit(&textStyle, color);
 
     int charsLeft = (maxChars < 0) ? INT_MAX : maxChars;
     const float lineX = x;
@@ -593,12 +593,12 @@ static void Text_Draw(const char* text, int maxChars, fontHandle_t* font, float 
             if (cursorPos >= from && (cursorPos < to || (last && cursorPos == to)))
                 segmentCursor = (cursorPos > (int)(segment - text)) ? cursorPos - (int)(segment - text) : 0;
         }
-        Text_DrawLiteral(segment, (int)(p - segment), font, &x, y, xScale, yScale, &textStyle, style, segmentCursor, cursor);
+        text_drawLiteral(segment, (int)(p - segment), font, &x, y, xScale, yScale, &textStyle, style, segmentCursor, cursor);
     };
 
     while (*p && charsLeft > 0) {
         char code;
-        int codeLen = Text_ParseCode(p, &code);
+        int codeLen = text_parseCode(p, &code);
         if (!codeLen && *p != '\n' && *p != '\r') {
             ++p;
             --charsLeft;
@@ -611,7 +611,7 @@ static void Text_Draw(const char* text, int maxChars, fontHandle_t* font, float 
         }
 
         if (codeLen) {
-            TextStyle_ApplyCode(&textStyle, code, color);
+            text_styleApplyCode(&textStyle, code, color);
             p += codeLen;
         } else {
             // New line like the engine (RB_DrawTextWithCursor): back to the start x, '\n' also one line down
@@ -627,11 +627,11 @@ static void Text_Draw(const char* text, int maxChars, fontHandle_t* font, float 
 }
 
 // Width of text with CoD2x codes. Like the engine: maxChars <= 0 measures all, '\n' starts a new line,
-// the widest line is returned. Every character is measured in the font it is drawn with (see Text_DrawLiteral).
-static int Text_Width(const char* text, int maxChars, fontHandle_t* font)
+// the widest line is returned. Every character is measured in the font it is drawn with (see text_drawLiteral).
+static int text_width(const char* text, int maxChars, fontHandle_t* font)
 {
     textStyle_t textStyle;
-    TextStyle_Init(&textStyle, colWhite);
+    text_styleInit(&textStyle, colWhite);
 
     int charsLeft = (maxChars <= 0) ? INT_MAX : maxChars;
     float width = 0.0f;
@@ -639,9 +639,9 @@ static int Text_Width(const char* text, int maxChars, fontHandle_t* font)
 
     for (const char* p = text; *p && charsLeft > 0; ) {
         char code;
-        int codeLen = Text_ParseCode(p, &code);
+        int codeLen = text_parseCode(p, &code);
         if (codeLen) {
-            TextStyle_ApplyCode(&textStyle, code, colWhite);
+            text_styleApplyCode(&textStyle, code, colWhite);
             p += codeLen;
             continue;
         }
@@ -655,7 +655,7 @@ static int Text_Width(const char* text, int maxChars, fontHandle_t* font)
         }
 
         float fontScale;
-        fontHandle_t* charFont = TextFont_Get(textStyle.font, font, &fontScale);
+        fontHandle_t* charFont = text_fontGet(textStyle.font, font, &fontScale);
         char c[2] = { *p, '\0' };
         width += (float)text_gfx.R_TextWidth(c, 1, charFont) * fontScale;
         ++p;
@@ -683,20 +683,20 @@ static int Text_Width(const char* text, int maxChars, fontHandle_t* font)
 //     space or ';' is hidden, so a host name or a partly typed address does not leak either; the other
 //     commands of the line stay visible.
 
-static inline bool Text_IsDigit(char c) { return c >= '0' && c <= '9'; }
-static inline bool Text_IsAlnum(char c) { return Text_IsDigit(c) || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
+static inline bool text_isDigit(char c) { return c >= '0' && c <= '9'; }
+static inline bool text_isAlnum(char c) { return text_isDigit(c) || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
 
 // Length of an IPv4 address at text[start], or 0. Single-digit-only addresses are versions, see above.
-static int Text_IpAddressLength(const char* text, int len, int start)
+static int text_ipAddressLength(const char* text, int len, int start)
 {
     int p = start;
     bool multiDigit = false;
     for (int octet = 0; octet < 4; ++octet) {
         int octetStart = p;
         int value = 0;
-        while (p < len && Text_IsDigit(text[p]) && p - octetStart < 3)
+        while (p < len && text_isDigit(text[p]) && p - octetStart < 3)
             value = value * 10 + (text[p++] - '0');
-        if (p == octetStart || value > 255 || (p < len && Text_IsDigit(text[p])))
+        if (p == octetStart || value > 255 || (p < len && text_isDigit(text[p])))
             return 0;
         if (p - octetStart > 1)
             multiDigit = true;
@@ -706,15 +706,15 @@ static int Text_IpAddressLength(const char* text, int len, int start)
             ++p;
         }
     }
-    if (p < len && (Text_IsAlnum(text[p]) || (text[p] == '.' && p + 1 < len && Text_IsDigit(text[p + 1]))))
+    if (p < len && (text_isAlnum(text[p]) || (text[p] == '.' && p + 1 < len && text_isDigit(text[p + 1]))))
         return 0;
     if (!multiDigit)
         return 0;
 
     // Port
-    if (p + 1 < len && text[p] == ':' && Text_IsDigit(text[p + 1])) {
+    if (p + 1 < len && text[p] == ':' && text_isDigit(text[p + 1])) {
         ++p;
-        while (p < len && Text_IsDigit(text[p]))
+        while (p < len && text_isDigit(text[p]))
             ++p;
     }
 
@@ -722,7 +722,7 @@ static int Text_IpAddressLength(const char* text, int len, int start)
 }
 
 // Masks the IP addresses in a writable text of len characters; returns true if anything changed.
-static bool Text_MaskIpAddresses(char* text, int len)
+static bool text_maskIpAddresses(char* text, int len)
 {
     bool changed = false;
 
@@ -734,7 +734,7 @@ static bool Text_MaskIpAddresses(char* text, int len)
             for (p += 8; p < len && text[p] == ' '; ++p)
                 ;
             for (; p < len && text[p] != ' ' && text[p] != ';'; ++p) {
-                if (Text_IsAlnum(text[p])) {
+                if (text_isAlnum(text[p])) {
                     text[p] = '*';
                     changed = true;
                 }
@@ -753,15 +753,15 @@ static bool Text_MaskIpAddresses(char* text, int len)
             prev = ' ';
             continue;
         }
-        bool separated = !Text_IsAlnum(prev) && prev != '.';
-        int ipLen = (separated && Text_IsDigit(text[i])) ? Text_IpAddressLength(text, len, i) : 0;
+        bool separated = !text_isAlnum(prev) && prev != '.';
+        int ipLen = (separated && text_isDigit(text[i])) ? text_ipAddressLength(text, len, i) : 0;
         if (ipLen == 0) {
             prev = text[i++];
             continue;
         }
         prev = text[i + ipLen - 1];
         for (int j = i; j < i + ipLen; ++j) {
-            if (Text_IsDigit(text[j]))
+            if (text_isDigit(text[j]))
                 text[j] = '*';
         }
         i += ipLen;
@@ -771,7 +771,7 @@ static bool Text_MaskIpAddresses(char* text, int len)
 }
 
 // Text with hidden IP addresses if IP addresses are hidden (cgame_hideServerIp). Returns text if nothing changed.
-static const char* Text_HideIpAddresses(const char* text, char* buffer, size_t size)
+static const char* text_hideIpAddresses(const char* text, char* buffer, size_t size)
 {
     if (!cgame_hideServerIp)
         return text;
@@ -781,12 +781,12 @@ static const char* Text_HideIpAddresses(const char* text, char* buffer, size_t s
         return text;
     memcpy(buffer, text, len + 1);
 
-    return Text_MaskIpAddresses(buffer, (int)len) ? buffer : text;
+    return text_maskIpAddresses(buffer, (int)len) ? buffer : text;
 }
 
 // The same for console cells (see the console buffer cells below) - only the characters are masked,
 // killfeed control cells (channels 10..19) separate them. Returns text if nothing changed.
-static const uint16_t* Text_HideIpAddressesInCells(const uint16_t* text, int textLen, uint16_t* buffer, int size)
+static const uint16_t* text_hideIpAddressesInCells(const uint16_t* text, int textLen, uint16_t* buffer, int size)
 {
     if (!cgame_hideServerIp || textLen > size)
         return text;
@@ -799,7 +799,7 @@ static const uint16_t* Text_HideIpAddressesInCells(const uint16_t* text, int tex
         chars[i] = (hi >= 10 && hi < 0x40) ? '\x01' : (char)(text[i] & 0xff);
     }
 
-    if (!Text_MaskIpAddresses(chars, textLen))
+    if (!text_maskIpAddresses(chars, textLen))
         return text;
 
     for (int i = 0; i < textLen; ++i) {
@@ -817,13 +817,13 @@ static int R_TextWidth(const char* text, int maxChars, fontHandle_t* font)
     // CoD2x: vanilla double colors "^^11" count like "^1", text with CoD2x codes is measured by CoD2x,
     // IP addresses are hidden with cl_hideServerIp
     char resolved[1024];
-    text = Text_ResolveDoubleColors(text, resolved, sizeof(resolved));
+    text = text_resolveDoubleColors(text, resolved, sizeof(resolved));
 
     char hidden[1024];
-    text = Text_HideIpAddresses(text, hidden, sizeof(hidden));
+    text = text_hideIpAddresses(text, hidden, sizeof(hidden));
 
-    if (Text_HasCoD2xCodes(text))
-        return Text_Width(text, maxChars, font);
+    if (text_hasCoD2xCodes(text))
+        return text_width(text, maxChars, font);
     // CoD2x: End
 
     return text_gfx.R_TextWidth(text, maxChars, font);
@@ -835,13 +835,13 @@ static void R_DrawText(const char* text, int maxChars, fontHandle_t* font, float
     // CoD2x: vanilla double colors "^^11" draw like "^1", text with CoD2x codes is drawn by CoD2x,
     // IP addresses are hidden with cl_hideServerIp
     char resolved[1024];
-    text = Text_ResolveDoubleColors(text, resolved, sizeof(resolved));
+    text = text_resolveDoubleColors(text, resolved, sizeof(resolved));
 
     char hidden[1024];
-    text = Text_HideIpAddresses(text, hidden, sizeof(hidden));
+    text = text_hideIpAddresses(text, hidden, sizeof(hidden));
 
-    if (Text_HasCoD2xCodes(text)) {
-        Text_Draw(text, maxChars, font, x, y, xScale, yScale, color, style);
+    if (text_hasCoD2xCodes(text)) {
+        text_draw(text, maxChars, font, x, y, xScale, yScale, color, style);
         return;
     }
     // CoD2x: End
@@ -855,10 +855,10 @@ static void R_AddCmdDrawTextWithCursor(const char* text, int maxChars, fontHandl
 {
     // CoD2x: text with CoD2x codes is drawn by CoD2x, IP addresses are hidden with cl_hideServerIp
     char hidden[1024];
-    text = Text_HideIpAddresses(text, hidden, sizeof(hidden));
+    text = text_hideIpAddresses(text, hidden, sizeof(hidden));
 
-    if (Text_HasCoD2xCodes(text)) {
-        Text_Draw(text, maxChars, font, x, y, xScale, yScale, color, style, cursorPos, cursor);
+    if (text_hasCoD2xCodes(text)) {
+        text_draw(text, maxChars, font, x, y, xScale, yScale, color, style, cursorPos, cursor);
         return;
     }
     // CoD2x: End
@@ -873,27 +873,27 @@ static void R_AddCmdDrawTextWithCursor(const char* text, int maxChars, fontHandl
 //   10..12     R, G, B of the following killfeed name (team color, CL_DeathMessagePrint)
 //   13..19     weapon icon: 13..15 color, 16 width, 17 height, 19 flipped width, 18 material (ends the icon)
 // CoD2x:
-//   0x40..     extended color byte, see Text_EncodeColorByte
+//   0x40..     extended color byte, see text_encodeColorByte
 // Vanilla R_GetConsoleString writes every color byte as "^" + (byte + '0'), so lines with CoD2x cells
 // are drawn and measured by CoD2x. Killfeed lines have no CoD2x cells (names are without codes), the
 // engine draws them.
 
 // Extended color byte (CL_ConsolePrint_AddLine): CON_COLOR_EXT_BASE + colorIndex + CON_COLOR_EXT_COLORS * fx
-//   colorIndex   0..9 digits, 10..39 extended colors (Text_ExtendedIndex + 10)
+//   colorIndex   0..9 digits, 10..39 extended colors (text_extendedIndex + 10)
 //   fx           0 or CON_FX_RAINBOW (the color underneath stays for "$!")
 #define CON_COLOR_EXT_BASE          0x40
 #define CON_COLOR_EXT_COLORS        40
 #define CON_FX_RAINBOW              1
 #define CON_FX_COUNT                2
 
-static int Text_EncodeColorByte(int colorIndex, int fx)
+static int text_encodeColorByte(int colorIndex, int fx)
 {
     if (fx == 0 && colorIndex <= 9)
         return colorIndex;
     return CON_COLOR_EXT_BASE + colorIndex + CON_COLOR_EXT_COLORS * fx;
 }
 
-static bool Text_DecodeColorByte(int value, int* colorIndex, int* fx)
+static bool text_decodeColorByte(int value, int* colorIndex, int* fx)
 {
     if (value >= 0 && value <= 9) {
         *colorIndex = value;
@@ -909,21 +909,21 @@ static bool Text_DecodeColorByte(int value, int* colorIndex, int* fx)
 }
 
 // Text style of a color byte
-static void Text_ApplyColorByte(textStyle_t* textStyle, int value, const float* baseColor)
+static void text_applyColorByte(textStyle_t* textStyle, int value, const float* baseColor)
 {
     int colorIndex, fx;
-    if (!Text_DecodeColorByte(value, &colorIndex, &fx)) {
+    if (!text_decodeColorByte(value, &colorIndex, &fx)) {
         colorIndex = 7;
         fx = 0;
     }
 
-    TextStyle_Init(textStyle, baseColor);
-    TextStyle_ApplyCode(textStyle, colorIndex <= 9 ? (char)('0' + colorIndex) : Text_ExtendedCode(colorIndex - 10), baseColor);
+    text_styleInit(textStyle, baseColor);
+    text_styleApplyCode(textStyle, colorIndex <= 9 ? (char)('0' + colorIndex) : text_extendedCode(colorIndex - 10), baseColor);
     textStyle->rainbow = (fx & CON_FX_RAINBOW) != 0;
 }
 
 // True if a console line has CoD2x cells (extended color bytes).
-static bool Text_HasCoD2xCells(const uint16_t* text, int textLen)
+static bool text_hasCoD2xCells(const uint16_t* text, int textLen)
 {
     for (int i = 0; i < textLen; ++i) {
         int hi = (text[i] >> 8) & 0xff;
@@ -941,27 +941,27 @@ struct textSegment_t {
     bool measure;
 };
 
-static void TextSegment_Add(textSegment_t* segment, char c)
+static void text_segmentAdd(textSegment_t* segment, char c)
 {
     if (segment->len < (int)sizeof(segment->text) - 1)
         segment->text[segment->len++] = c;
 }
 
-static void TextSegment_Draw(textSegment_t* segment, fontHandle_t* font, float y, float xScale, float yScale, const textStyle_t* textStyle, int style)
+static void text_segmentDraw(textSegment_t* segment, fontHandle_t* font, float y, float xScale, float yScale, const textStyle_t* textStyle, int style)
 {
     if (segment->measure)
-        segment->x += Text_LiteralWidth(segment->text, segment->len, font, textStyle) * xScale;
+        segment->x += text_literalWidth(segment->text, segment->len, font, textStyle) * xScale;
     else
-        Text_DrawLiteral(segment->text, segment->len, font, &segment->x, y, xScale, yScale, textStyle, style);
+        text_drawLiteral(segment->text, segment->len, font, &segment->x, y, xScale, yScale, textStyle, style);
     segment->len = 0;
 }
 
 // Console or game message line written by CL_ConsolePrint_AddLine: the color byte styles each character.
 // With measure nothing is drawn. Returns x behind the line.
-static float Text_DrawConsoleLine(const uint16_t* text, int textLen, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style, bool measure)
+static float text_drawConsoleLine(const uint16_t* text, int textLen, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style, bool measure)
 {
     textStyle_t textStyle;
-    TextStyle_Init(&textStyle, color);
+    text_styleInit(&textStyle, color);
 
     textSegment_t segment;
     segment.len = 0;
@@ -976,14 +976,14 @@ static float Text_DrawConsoleLine(const uint16_t* text, int textLen, fontHandle_
             continue;
 
         if (hi != colorByte) {
-            TextSegment_Draw(&segment, font, y, xScale, yScale, &textStyle, style);
-            Text_ApplyColorByte(&textStyle, hi, color);
+            text_segmentDraw(&segment, font, y, xScale, yScale, &textStyle, style);
+            text_applyColorByte(&textStyle, hi, color);
             colorByte = hi;
         }
-        TextSegment_Add(&segment, lo);
+        text_segmentAdd(&segment, lo);
     }
 
-    TextSegment_Draw(&segment, font, y, xScale, yScale, &textStyle, style);
+    text_segmentDraw(&segment, font, y, xScale, yScale, &textStyle, style);
     return segment.x;
 }
 
@@ -991,13 +991,13 @@ static float Text_DrawConsoleLine(const uint16_t* text, int textLen, fontHandle_
 // Width of a console line, used to center the bold game messages (iprintlnbold).
 static int R_ConsoleTextWidth(const uint16_t* text, int textLen, fontHandle_t* font)
 {
-    // CoD2x: lines with CoD2x cells are measured like Text_DrawConsoleLine draws them,
+    // CoD2x: lines with CoD2x cells are measured like text_drawConsoleLine draws them,
     // IP addresses are hidden with cl_hideServerIp
     uint16_t hidden[1024];
-    text = Text_HideIpAddressesInCells(text, textLen, hidden, 1024);
+    text = text_hideIpAddressesInCells(text, textLen, hidden, 1024);
 
-    if (Text_HasCoD2xCells(text, textLen))
-        return (int)Text_DrawConsoleLine(text, textLen, font, 0.0f, 0.0f, 1.0f, 1.0f, colWhite, 0, true);
+    if (text_hasCoD2xCells(text, textLen))
+        return (int)text_drawConsoleLine(text, textLen, font, 0.0f, 0.0f, 1.0f, 1.0f, colWhite, 0, true);
     // CoD2x: End
 
     return text_gfx.R_ConsoleTextWidth(text, textLen, font);
@@ -1009,10 +1009,10 @@ static void R_DrawConsoleText(const uint16_t* text, int textLen, fontHandle_t* f
 {
     // CoD2x: lines with CoD2x cells are drawn by CoD2x, IP addresses are hidden with cl_hideServerIp
     uint16_t hidden[1024];
-    text = Text_HideIpAddressesInCells(text, textLen, hidden, 1024);
+    text = text_hideIpAddressesInCells(text, textLen, hidden, 1024);
 
-    if (Text_HasCoD2xCells(text, textLen)) {
-        Text_DrawConsoleLine(text, textLen, font, x, y, xScale, yScale, color, style, false);
+    if (text_hasCoD2xCells(text, textLen)) {
+        text_drawConsoleLine(text, textLen, font, x, y, xScale, yScale, color, style, false);
         return;
     }
     // CoD2x: End
@@ -1026,18 +1026,18 @@ static void R_DrawConsoleText(const uint16_t* text, int textLen, fontHandle_t* f
 // Console and game messages
 // ======================================================================================================
 
-// Code at text in CL_ConsolePrint_AddLine: updates the color byte (see Text_EncodeColorByte) and returns
+// Code at text in CL_ConsolePrint_AddLine: updates the color byte (see text_encodeColorByte) and returns
 // the code length, or 0 if the character is printed as it is. Font and background codes are skipped,
 // the console has one font and no background.
-static int Text_ParseConsoleCode(const char* text, uint32_t* color)
+static int text_parseConsoleCode(const char* text, uint32_t* color)
 {
     char code;
-    int codeLen = Text_ParseCode(text, &code);
+    int codeLen = text_parseCode(text, &code);
     if (!codeLen)
         return 0;
 
     int colorIndex, fx;
-    if (!Text_DecodeColorByte(*color & 0xff, &colorIndex, &fx)) {
+    if (!text_decodeColorByte(*color & 0xff, &colorIndex, &fx)) {
         colorIndex = 7;
         fx = 0;
     }
@@ -1047,8 +1047,8 @@ static int Text_ParseConsoleCode(const char* text, uint32_t* color)
         fx = 0;
     } else if (code >= '0' && code <= '9') {
         colorIndex = code - '0';
-    } else if (Text_ExtendedIndex(code) >= 0) {
-        colorIndex = 10 + Text_ExtendedIndex(code);
+    } else if (text_extendedIndex(code) >= 0) {
+        colorIndex = 10 + text_extendedIndex(code);
     } else if (code == '*') {
         fx |= CON_FX_RAINBOW;
     } else if (code == '!') {
@@ -1057,7 +1057,7 @@ static int Text_ParseConsoleCode(const char* text, uint32_t* color)
         colorIndex = 7;
     }
 
-    *color = Text_EncodeColorByte(colorIndex, fx);
+    *color = text_encodeColorByte(colorIndex, fx);
     return codeLen;
 }
 
@@ -1139,7 +1139,7 @@ uint32_t CL_ConsolePrint_AddLine(const char* txt, int32_t channel, int32_t durat
             }
             */
             if (ch <= 0xff) {
-                int32_t codeLen = Text_ParseConsoleCode(p, &color);
+                int32_t codeLen = text_parseConsoleCode(p, &color);
                 if (codeLen) {
                     p += codeLen;
                     continue;
@@ -1226,7 +1226,7 @@ uint32_t CL_ConsolePrint_AddLine(const char* txt, int32_t channel, int32_t durat
                 continue;
             }
             */
-            int32_t codeLen = Text_ParseConsoleCode(p, &color);
+            int32_t codeLen = text_parseConsoleCode(p, &color);
             if (codeLen) {
                 p += codeLen;
                 ch = (unsigned char)*p;
@@ -1344,7 +1344,7 @@ static const entityState_t* text_obituaryState = NULL;
 // Index of a killfeed icon in hudMsgIconMaterials. The weapon icons are added when the weapon is loaded,
 // the extra icons of obituary() are added here (the renderer loads the material by the name when drawing).
 // 0 when the table is full, like vanilla for an unknown icon.
-static int Text_KillfeedIconIndex(const char* name)
+static int text_killfeedIconIndex(const char* name)
 {
     for (int i = 0; i < registeredIconMaterialCount; i++) {
         if (!strcmp(hudMsgIconMaterials[i], name))
@@ -1359,7 +1359,7 @@ static int Text_KillfeedIconIndex(const char* name)
 
 // Writes a killfeed icon into the console buffer like CL_DeathMessagePrint: color (13-15), width (16, or 19 when
 // flipped), height (17) - in 1/32 of the font height - and the icon index (18, ends the icon).
-static void Text_AddKillfeedIcon(const char* iconName, float iconWidth, float iconHeight, const float* iconColor, bool horzFlipIcon)
+static void text_addKillfeedIcon(const char* iconName, float iconWidth, float iconHeight, const float* iconColor, bool horzFlipIcon)
 {
     CL_AddConsoleInfoColor(13, iconColor);
 
@@ -1367,21 +1367,21 @@ static void Text_AddKillfeedIcon(const char* iconName, float iconWidth, float ic
     uint16_t* line = cl_consoleBufferBase + frame * cl_consoleBufferSize;
     line[cl_consoleBufferPos++] = (uint16_t)((int32_t)(iconWidth * 32.0f) | (horzFlipIcon ? 0x1300 : 0x1000));
     line[cl_consoleBufferPos++] = (uint16_t)((int32_t)(iconHeight * 32.0f) | 0x1100);
-    line[cl_consoleBufferPos++] = (uint16_t)(Text_KillfeedIconIndex(iconName) | 0x1200);
+    line[cl_consoleBufferPos++] = (uint16_t)(text_killfeedIconIndex(iconName) | 0x1200);
 }
 
-#define KILLFEED_ICON_CELLS 6 // cells of one icon, see Text_AddKillfeedIcon
+#define KILLFEED_ICON_CELLS 6 // cells of one icon, see text_addKillfeedIcon
 
 // The icons between the names (see Obituary_SetExtendedIcons in gsc.cpp). Only when the mod passed extra icons
 // to obituary(): the weapon icon - also with a headshot or melee, where vanilla shows the icon of the means of
 // death - and the extra icons behind it. Otherwise (old mods, servers without CoD2x) only the vanilla icon.
-static void Text_AddKillfeedIcons(const char* iconName, float iconWidth, float iconHeight, const float* iconColor, bool horzFlipIcon, int32_t lineLimit)
+static void text_addKillfeedIcons(const char* iconName, float iconWidth, float iconHeight, const float* iconColor, bool horzFlipIcon, int32_t lineLimit)
 {
     const entityState_t* es = text_obituaryState;
 
     // The fields are set only by servers since TEXT_PROTOCOL (g_cod2x), older servers might leave something else in them
     if (!es || !es->obituaryIcons || g_cod2x->value.integer < TEXT_PROTOCOL) {
-        Text_AddKillfeedIcon(iconName, iconWidth, iconHeight, iconColor, horzFlipIcon);
+        text_addKillfeedIcon(iconName, iconWidth, iconHeight, iconColor, horzFlipIcon);
         return;
     }
 
@@ -1394,7 +1394,7 @@ static void Text_AddKillfeedIcons(const char* iconName, float iconWidth, float i
             horzFlipIcon = weaponDef->flipKillIcon != 0;
         }
     }
-    Text_AddKillfeedIcon(iconName, iconWidth, iconHeight, iconColor, horzFlipIcon);
+    text_addKillfeedIcon(iconName, iconWidth, iconHeight, iconColor, horzFlipIcon);
 
     for (int i = 0; i < 4; i++) {
         int shaderIndex = (es->obituaryIcons >> (8 * i)) & 0xff;
@@ -1406,13 +1406,13 @@ static void Text_AddKillfeedIcons(const char* iconName, float iconWidth, float i
         // Keep room for the space and the victim color behind the icons
         if ((int32_t)cl_consoleBufferPos + KILLFEED_ICON_CELLS + 4 >= lineLimit)
             break;
-        Text_AddKillfeedIcon(shader, iconHeight, iconHeight, iconColor, false);
+        text_addKillfeedIcon(shader, iconHeight, iconHeight, iconColor, false);
     }
 }
 
 // Number of characters the current console line takes on screen, an icon as wide as its characters
 // (a character is about half of the font height, the icon width is in 1/32 of the font height)
-static int Text_KillfeedLineWidth()
+static int text_killfeedLineWidth()
 {
     int32_t frame = cl_consoleFrameCounter % cl_consoleTotalBuffers;
     const uint16_t* line = cl_consoleBufferBase + frame * cl_consoleBufferSize;
@@ -1467,7 +1467,7 @@ void CL_DeathMessagePrint(const char* attackerName, const float* attackerColor, 
     CL_AddConsoleInfoColor(13, iconColor);
     ...width, height and icon index cells
     */
-    Text_AddKillfeedIcons(iconName, iconWidth, iconHeight, iconColor, horzFlipIcon, lineLimit);
+    text_addKillfeedIcons(iconName, iconWidth, iconHeight, iconColor, horzFlipIcon, lineLimit);
     // CoD2x: End
 
     CL_AddDeathMessageText(" ", ColorIndex('7'));
@@ -1485,7 +1485,7 @@ void CL_DeathMessagePrint(const char* attackerName, const float* attackerColor, 
         victimName = cleanVictimName;
         int32_t victimLen = (int32_t)strlen(victimName);
         wrap = victimLen + (int32_t)cl_consoleBufferPos + 3 >= lineLimit ||
-               Text_KillfeedLineWidth() + victimLen > cg_gameMessageWidth->value.integer;
+               text_killfeedLineWidth() + victimLen > cg_gameMessageWidth->value.integer;
     } else {
         wrap = (int32_t)(strlen(victimName) + cl_consoleBufferPos + 3) >= lineLimit;
     }
@@ -1584,7 +1584,7 @@ void CG_DrawGameMessages()
 // G_Say builds the line as team color ("^8" / "^9") + cleaned name + "^7: " + message; a CoD2x server
 // removes all codes from the name, servers without it leave the double codes ("^^11" -> "^1", "$$11").
 // The leading team color and the message are kept.
-static void Text_StripChatNameCodes(char* line)
+static void text_stripChatNameCodes(char* line)
 {
     // Older servers: the name is kept as the server sent it, like vanilla
     if (!text_cod2xCodes)
@@ -1597,12 +1597,12 @@ static void Text_StripChatNameCodes(char* line)
     char code;
     char* out = line;
     const char* p = line;
-    if (Text_ParseCode(p, &code) == 2 && p[0] == '^') { // team color
+    if (text_parseCode(p, &code) == 2 && p[0] == '^') { // team color
         out += 2;
         p += 2;
     }
     while (p < nameEnd) {
-        int codeLen = Text_ParseCode(p, &code);
+        int codeLen = text_parseCode(p, &code);
         if (codeLen && p + codeLen <= nameEnd) {
             p += codeLen;
             continue;
@@ -1621,7 +1621,7 @@ struct chatCodes_t {
     char background[2]; // color code of the background, 0 = none
 };
 
-static void ChatCodes_Apply(chatCodes_t* codes, char code)
+static void text_chatCodesApply(chatCodes_t* codes, char code)
 {
     switch (code)
     {
@@ -1640,7 +1640,7 @@ static void ChatCodes_Apply(chatCodes_t* codes, char code)
         default:
             codes->previousColor[0] = codes->color[0];
             codes->previousColor[1] = codes->color[1];
-            Text_ColorCodeToString(code, codes->color);
+            text_colorCodeToString(code, codes->color);
             if (code == '7') {
                 codes->previousColor[0] = '^';
                 codes->previousColor[1] = '7';
@@ -1653,7 +1653,7 @@ static void ChatCodes_Apply(chatCodes_t* codes, char code)
 }
 
 // Writes the codes (at most 10 characters), a color first so it colors the chat background. Returns the length.
-static int ChatCodes_Write(const chatCodes_t* codes, char* out)
+static int text_chatCodesWrite(const chatCodes_t* codes, char* out)
 {
     int len = 0;
     if (codes->background[0]) {
@@ -1686,7 +1686,7 @@ void CG_AddToTeamChat(const char* str)
     char line[1024];
     strncpy(line, str, sizeof(line) - 1);
     line[sizeof(line) - 1] = '\0';
-    Text_StripChatNameCodes(line);
+    text_stripChatNameCodes(line);
     str = line;
     // CoD2x: End
 
@@ -1735,7 +1735,7 @@ void CG_AddToTeamChat(const char* str)
             *p++ = lastColor;
             */
             messageEnd = p + CHAT_MESSAGE_SIZE;
-            p += ChatCodes_Write(&codes, p);
+            p += text_chatCodesWrite(&codes, p);
             // CoD2x: End
             lastSpace = NULL;
         }
@@ -1756,12 +1756,12 @@ void CG_AddToTeamChat(const char* str)
         }
         */
         char code;
-        int codeLen = Text_ParseCode(str, &code);
+        int codeLen = text_parseCode(str, &code);
         if (codeLen) {
             memcpy(p, str, codeLen);
             p += codeLen;
             str += codeLen;
-            ChatCodes_Apply(&codes, code);
+            text_chatCodesApply(&codes, code);
             continue;
         }
         // CoD2x: End
@@ -1833,8 +1833,8 @@ void CG_DrawChatMessages()
             CL_LookupColor(text[1], color);
         */
         char code;
-        if (Text_ParseCode(text, &code) && !Text_IsStyleCode(code))
-            Text_GetColor(code, colWhite, color);
+        if (text_parseCode(text, &code) && !text_isStyleCode(code))
+            text_getColor(code, colWhite, color);
         // CoD2x: End
         color[0] *= 0.25f;
         color[1] *= 0.25f;
@@ -1851,7 +1851,7 @@ void CG_DrawChatMessages()
 
 // Escapes "&&1" in the arguments of a localized chat message, so a player name like "&&1foo" is not
 // read as the placeholder of the name. Returns true if the text changed.
-static bool Text_EscapeChatPlaceholder(const char* text, char* out, size_t size)
+static bool text_escapeChatPlaceholder(const char* text, char* out, size_t size)
 {
     bool changed = false;
     bool inArgs = !strchr(text, 0x14); // the arguments start after 0x14; plain text -> everything
@@ -1883,7 +1883,7 @@ char* SEH_LocalizeTextMessage(const char* pszInputBuffer, const char* pszMessage
 {
     // CoD2x: "&&1" in a player name is not the placeholder of the name
     char escaped[1024];
-    if (Text_EscapeChatPlaceholder(pszInputBuffer, escaped, sizeof(escaped)))
+    if (text_escapeChatPlaceholder(pszInputBuffer, escaped, sizeof(escaped)))
         pszInputBuffer = escaped;
     // CoD2x: End
 
@@ -1988,7 +1988,7 @@ char* CG_PlayerRenamed_va(const char* format, const char* oldName, const char* r
 
 /** Puts our text functions into the renderer function table. The engine fills the table after the
  *  renderer is loaded (game start, vid_restart), so it is checked every frame. */
-static void Text_HookRenderer()
+static void text_hookRenderer()
 {
     if (!gfx_funcs_R_DrawText || gfx_funcs_R_DrawText == R_DrawText)
         return;
@@ -2008,7 +2008,7 @@ static void Text_HookRenderer()
 
 /** Called every frame on frame start, and after the client is initialized. */
 void text_frame() {
-    Text_HookRenderer();
+    text_hookRenderer();
 
     // In the menus g_cod2x is 0 (reset on disconnect), but no text comes from a server there
     text_cod2xCodes = clientState < CLIENT_STATE_CONNECTING || g_cod2x->value.integer >= TEXT_PROTOCOL;

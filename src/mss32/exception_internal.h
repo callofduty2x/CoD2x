@@ -215,7 +215,7 @@ enum CrashSendState {
 // exception.cpp
 // ---------------------------------------------------------------------------
 
-extern HttpClient* g_crashDialogHttpClient;
+extern HttpClient* exception_crashDialogHttpClient;
 extern bool exception_initDone;
 extern CRITICAL_SECTION exception_reportLock;
 extern bool exception_reportLockReady;
@@ -257,9 +257,9 @@ std::string exception_buildReportJson(const CrashReportData& r);
 // exception_dialog.cpp
 // ---------------------------------------------------------------------------
 
-extern volatile LONG g_crashSendState;
-extern LONG g_crashSendSpinner;
-extern char g_crashSendError[256];
+extern volatile LONG exception_crashSendState;
+extern LONG exception_crashSendSpinner;
+extern char exception_crashSendError[256];
 
 bool exception_showCrashDialog(const char* content, EXCEPTION_POINTERS* pExInfo, DWORD crashThreadId, const char* savePath);
 
