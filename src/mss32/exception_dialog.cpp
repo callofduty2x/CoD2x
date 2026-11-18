@@ -83,9 +83,9 @@ struct CrashDialogData {
 };
 
 
-volatile LONG g_crashSendState = CRASH_SEND_IDLE;
-LONG g_crashSendSpinner = 0;
-char g_crashSendError[256] = {0};
+volatile LONG exception_crashSendState = CRASH_SEND_IDLE;
+LONG exception_crashSendSpinner = 0;
+char exception_crashSendError[256] = {0};
 
 static void exception_updateSendLabel(HWND hwnd, CrashDialogData* data) {
     (void)data;
@@ -95,11 +95,11 @@ static void exception_updateSendLabel(HWND hwnd, CrashDialogData* data) {
         return;
 
     char status[512] = {0};
-    LONG state = InterlockedCompareExchange(&g_crashSendState, 0, 0);
+    LONG state = InterlockedCompareExchange(&exception_crashSendState, 0, 0);
     switch (state) {
         case CRASH_SEND_SENDING: {
             static const char* dots[] = {"", ".", "..", "..."};
-            LONG spin = InterlockedIncrement(&g_crashSendSpinner);
+            LONG spin = InterlockedIncrement(&exception_crashSendSpinner);
             const char* suffix = dots[spin % 4];
             snprintf(status, sizeof(status),
                 "Crash report is being sent to CoD2x developers for analysis%s",
@@ -113,7 +113,7 @@ static void exception_updateSendLabel(HWND hwnd, CrashDialogData* data) {
         case CRASH_SEND_FAILED:
             snprintf(status, sizeof(status),
                 "Failed to send crash report: %s\nIt will be sent again on the next game start. You can also report it on Discord - https://cod2x.me/",
-                g_crashSendError[0] ? g_crashSendError : "unknown error");
+                exception_crashSendError[0] ? exception_crashSendError : "unknown error");
             break;
         default:
             #if DEBUG && !EXCEPTION_TEST
@@ -481,7 +481,7 @@ static LRESULT CALLBACK exception_crashDlgProc(HWND hwnd, UINT msg, WPARAM wPara
         }
         if (ctlId == IDC_CRASH_SENDSTATUS) {
             SetBkColor(hdc, CLR_WIN_BG);
-            LONG sendState = InterlockedCompareExchange(&g_crashSendState, 0, 0);
+            LONG sendState = InterlockedCompareExchange(&exception_crashSendState, 0, 0);
             if (sendState == CRASH_SEND_SUCCESS)
                 SetTextColor(hdc, RGB(16, 124, 16));   // green: sent ok
             else if (sendState == CRASH_SEND_FAILED)
@@ -765,8 +765,8 @@ bool exception_showCrashDialog(const char* content, EXCEPTION_POINTERS* pExInfo,
             TranslateMessage(&wmsg);
             DispatchMessage(&wmsg);
             // Poll HTTP client to allow the report to be sent while dialog is open
-            if (g_crashDialogHttpClient) {
-                g_crashDialogHttpClient->poll(10);  // 10ms poll
+            if (exception_crashDialogHttpClient) {
+                exception_crashDialogHttpClient->poll(10);  // 10ms poll
             }
         }
         DestroyWindow(hwnd);

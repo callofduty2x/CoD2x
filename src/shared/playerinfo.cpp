@@ -24,7 +24,7 @@ static_assert(offsetof(entityState_t, playerInfo) == 0xdc, "entityState_t::playe
 
 
 /** Number of grenades of the offhand class the player has, the same rule as BG_GetFirstAvailableOffhand (owned weapon, clip + reserve). */
-static int PlayerInfo_CountOffhand(playerState_t* ps, int offhandClass) {
+static int playerinfo_countOffhand(playerState_t* ps, int offhandClass) {
     int count = 0;
     for (int weapon = 1; weapon <= bg_iNumWeapons && weapon < (int)sizeof(ps->weapons) * 8; weapon++) {
         void* def = bg_weaponDefs[weapon];
@@ -42,7 +42,7 @@ static int PlayerInfo_CountOffhand(playerState_t* ps, int offhandClass) {
  * copied the playerState into the entity state in ClientEndFrame). Always sent; players that are not playing get no info.
  * Introduced in CoD2x protocol 7.
  */
-void PlayerInfo_ServerFrame() {
+void playerinfo_serverFrame() {
     for (int i = 0; i < 64; i++) {
         gentity_t* ent = &g_entities[i];
         if (!ent->client || !ent->r.inuse)
@@ -50,7 +50,7 @@ void PlayerInfo_ServerFrame() {
 
         playerState_t* ps = (playerState_t*)ent->client;
         if (ent->s.eType != ET_PLAYER || gclient_sessionState(ent->client) != SESS_STATE_PLAYING || ent->health <= 0) {
-            PlayerInfo_Clear(&ent->s);
+            playerinfo_clear(&ent->s);
             continue;
         }
 
@@ -58,8 +58,8 @@ void PlayerInfo_ServerFrame() {
         info.health = ent->health;
         info.primaryWeapon = (unsigned char)ps->weaponslots[1];
         info.secondaryWeapon = (unsigned char)ps->weaponslots[2];
-        info.fragGrenades = PlayerInfo_CountOffhand(ps, PLAYERINFO_OFFHAND_FRAG);
-        info.smokeGrenades = PlayerInfo_CountOffhand(ps, PLAYERINFO_OFFHAND_SMOKE);
-        PlayerInfo_Pack(&ent->s, &info);
+        info.fragGrenades = playerinfo_countOffhand(ps, PLAYERINFO_OFFHAND_FRAG);
+        info.smokeGrenades = playerinfo_countOffhand(ps, PLAYERINFO_OFFHAND_SMOKE);
+        playerinfo_pack(&ent->s, &info);
     }
 }

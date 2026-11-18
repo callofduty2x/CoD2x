@@ -67,9 +67,25 @@ Code that both builds need belongs in `src/shared`, not duplicated.
 
 ### Module = one feature = `name.cpp` + `name.h`
 - File names lower snake case: `freeze.cpp`, `debug_pipe.cpp`, `gsc_player.cpp`.
-- Public functions and globals use the module prefix: `freeze_frame()`, `freeze_lastHeartbeat`,
-  `gsc_player_getip()`. Engine names (`CL_`, `R_`, `Con_`, `SV_`) only for real engine functions
-  and their reimplementations.
+- **Naming of our own functions and globals: `<file name>_camelCase`** - the exact lowercase file
+  name, then camelCase: `freeze_frame()`, `freeze_lastHeartbeat`, `hwid_isIntegratedGPU()`,
+  `debug_pipe_replyBegin()`, `gsc_player_getStance()`. Same for `static` helpers.
+  - Wrong: PascalCase or invented prefixes - `Text_Draw`, `TextStyle_Init`, `Xray_Blur`,
+    `Renderer_AddCmd`, `FilmTweak_Apply`, `PlayerInfo_ServerFrame`, `file_getStamp` in `files.cpp`,
+    bare `jstr` / `compute_coordinates`, engine-like globals `g_crashSendState` / `sys_distro`.
+    Rename them to `text_draw`, `text_styleInit`, `files_getStamp`, `exception_crashSendState`...
+  - Engine names (`CL_`, `CG_`, `R_`, `RB_`, `SV_`, `G_`, `Con_`) only for real engine functions:
+    reimplementations, hooks named after the hooked function, their `_Win32` / `_Linux` wrappers,
+    and inlined engine helpers with their real name (`ColorIndex`). Those mirror Binary Ninja - do
+    not rename them.
+  - Console commands: `<file name>_cmd<Name>` or the engine's `Cmd_` / `cmd_` name when it
+    replaces an engine command.
+  - Renaming a function also renames it in its header, all callers, and comments.
+  - Before renaming, check that the new name is not taken (`xray_blur` was already a texture
+    array, so `Xray_Blur` became `xray_blurLevel`). A replace-all is a substring match: look for
+    the old name inside longer words and strings - replacing `g_crash` also turned the console
+    command `"debug_crash"` into `"debuexception_crash"`. After renaming, compare the string
+    literals of the diff (`-` vs `+` lines): a pure rename changes none.
 - Lifecycle functions, wired in `src/mss32/hook.cpp` and/or `src/linux/hook.cpp` (order matters,
   keep the comments there):
   - `<module>_patch()` - memory patches before the entry point runs

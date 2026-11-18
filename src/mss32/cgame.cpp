@@ -66,7 +66,7 @@ void cgame_init() {
     cg_thirdPersonMode = Dvar_RegisterInt("cg_thirdPersonMode", 0, 0, 1, (enum dvarFlags_e)(DVAR_CHEAT | DVAR_CHANGEABLE_RESET));
 
     // Hide IP addresses for streaming - the server address on the scoreboard and IP addresses in all drawn texts
-    // (console, menus, the connect command while typing), see Text_HideIpAddresses in text.cpp.
+    // (console, menus, the connect command while typing), see text_hideIpAddresses in text.cpp.
     // The server can enforce the same with sv_hideServerIp while the client is connected, no matter this setting.
     cl_hideServerIp = Dvar_RegisterBool("cl_hideServerIp", false, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 

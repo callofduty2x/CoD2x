@@ -57,7 +57,7 @@ inline void RB_EndSurface() {
  * Renderer backend: draws the quads collected so far, before a command changes the device state (the check before
  * RB_EndSurface is inlined in the render commands of the game).
  */
-inline void Renderer_FlushTess() {
+inline void renderer_flushTess() {
     if (tess_numIndexes || tess_field_24)
         RB_EndSurface();
 }
@@ -104,35 +104,35 @@ inline void R_EndView(int view) {
  * picks the backend function. Register the type once in *_init, add commands in the frontend (main thread). The backend
  * function gets the data of the command after the collected quads were drawn (RB_EndSurface), in the order of the commands.
  */
-typedef void (*Renderer_CmdFunc_t)(const void* data);
-int Renderer_RegisterCmd(Renderer_CmdFunc_t func);          // type of the command, -1 if there is no free type
-void* Renderer_AddCmd(int type, int dataSize);              // zeroed data of a new command, NULL if not available (list full, renderer not hooked)
-bool Renderer_CmdsAvailable();                              // the commands are in the renderer (the next frame runs them)
+typedef void (*renderer_cmdFunc_t)(const void* data);
+int renderer_registerCmd(renderer_cmdFunc_t func);          // type of the command, -1 if there is no free type
+void* renderer_addCmd(int type, int dataSize);              // zeroed data of a new command, NULL if not available (list full, renderer not hooked)
+bool renderer_cmdsAvailable();                              // the commands are in the renderer (the next frame runs them)
 
 /**
  * Called after the frontend R_RenderScene of the view of the player (CG_DrawActive), before the 2D drawing - only when
  * the scene was drawn (not with r_norefresh or without a world). Callbacks run in the order of registration and may add
- * commands and render additional views (Renderer_RenderView). Commands added before a view apply to the scenes so far:
+ * commands and render additional views (renderer_renderView). Commands added before a view apply to the scenes so far:
  * film tweaks (registered first) color only the main scene, not the views of picture in picture.
  */
-typedef void (*Renderer_SceneFunc_t)(const refdef_t* refdef);
-void Renderer_AddSceneCallback(Renderer_SceneFunc_t func);
+typedef void (*renderer_sceneFunc_t)(const refdef_t* refdef);
+void renderer_addSceneCallback(renderer_sceneFunc_t func);
 
 /** Called before the frontend R_EndFrame - the commands added here are the last ones of the frame (after HUD, menus, console). */
-typedef void (*Renderer_Func_t)();
-void Renderer_AddEndFrameCallback(Renderer_Func_t func);
+typedef void (*renderer_func_t)();
+void renderer_addEndFrameCallback(renderer_func_t func);
 
 /**
  * Called before the D3D device is reset or destroyed (R_ReleaseForShutdownOrReset) - release all D3D objects created
  * in the default pool, the device can not be reset while they exist. May run on the render thread.
  */
-void Renderer_AddReleaseCallback(Renderer_Func_t func);
+void renderer_addReleaseCallback(renderer_func_t func);
 
 /**
  * Renders one more view of the world into its viewport (view->x, y, width, height in pixels), drawn over the scenes
  * rendered so far. Only from a scene callback. False if the view was not rendered.
  */
-bool Renderer_RenderView(refdef_t* view);
+bool renderer_renderView(refdef_t* view);
 
 
 void renderer_rendered();

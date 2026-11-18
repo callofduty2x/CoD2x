@@ -54,7 +54,7 @@ static std::string updater_getNewFilePath() {
 // The library on the disk is not the one this process runs: it was already updated by this process or by
 // another server instance sharing the folder. Replacing it again would overwrite the .old backup.
 static bool updater_isLibraryReplaced() {
-    std::string stamp = file_getStamp(LIB_PATH);
+    std::string stamp = files_getStamp(LIB_PATH);
     return !updater_libraryStamp.empty() && !stamp.empty() && stamp != updater_libraryStamp;
 }
 
@@ -154,7 +154,7 @@ static bool updater_replaceLibrary(std::string* error) {
 }
 
 static bool updater_installDownloadedFile(std::string* error) {
-    FileLock lock = file_lockFolder(LIB_FOLDER_PATH, "update");
+    FileLock lock = files_lockFolder(LIB_FOLDER_PATH, "update");
 
     bool ok;
     if (lock != FILE_LOCK_NONE && !updater_isLibraryReplaced()) {
@@ -166,7 +166,7 @@ static bool updater_installDownloadedFile(std::string* error) {
     }
 
     if (lock != FILE_LOCK_NONE)
-        file_unlockFolder(lock);
+        files_unlockFolder(lock);
     return ok;
 }
 
@@ -355,11 +355,11 @@ void updater_init() {
     // Interrupted downloads, the process id in the name is different after a restart
     const char* libName = strrchr(LIB_PATH, '/');
     std::string prefix = std::string(libName ? libName + 1 : LIB_PATH) + ".new.";
-    file_removeOld(LIB_FOLDER_PATH, prefix.c_str(), "", UPDATER_DOWNLOAD_MAX_AGE_SECONDS);
+    files_removeOld(LIB_FOLDER_PATH, prefix.c_str(), "", UPDATER_DOWNLOAD_MAX_AGE_SECONDS);
 }
 
 
 /** Called before the entry point is called. Used to patch the memory. */
 void updater_patch() {
-    updater_libraryStamp = file_getStamp(LIB_PATH);
+    updater_libraryStamp = files_getStamp(LIB_PATH);
 }

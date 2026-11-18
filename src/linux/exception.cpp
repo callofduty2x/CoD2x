@@ -105,9 +105,9 @@ static const char* exception_signalName(int sig) {
 static char exception_json[512 * 1024];
 static size_t exception_jsonPos = 0;
 
-static void jreset() { exception_jsonPos = 0; exception_json[0] = '\0'; }
+static void exception_jsonReset() { exception_jsonPos = 0; exception_json[0] = '\0'; }
 
-static void jraw(const char* fmt, ...) {
+static void exception_jsonRaw(const char* fmt, ...) {
     if (exception_jsonPos + 1 >= sizeof(exception_json)) return;
     va_list args;
     va_start(args, fmt);
@@ -119,7 +119,7 @@ static void jraw(const char* fmt, ...) {
 }
 
 // Append one raw char.
-static void jputc(char c) {
+static void exception_jsonChar(char c) {
     if (exception_jsonPos + 1 < sizeof(exception_json)) {
         exception_json[exception_jsonPos++] = c;
         exception_json[exception_jsonPos] = '\0';
@@ -127,52 +127,52 @@ static void jputc(char c) {
 }
 
 // Append a JSON string value (quoted + escaped).
-static void jstr(const char* s) {
-    jputc('"');
+static void exception_jsonString(const char* s) {
+    exception_jsonChar('"');
     for (const char* p = s ? s : ""; *p; p++) {
         unsigned char c = (unsigned char)*p;
         switch (c) {
-            case '"':  jraw("\\\""); break;
-            case '\\': jraw("\\\\"); break;
-            case '\n': jraw("\\n"); break;
-            case '\r': jraw("\\r"); break;
-            case '\t': jraw("\\t"); break;
+            case '"':  exception_jsonRaw("\\\""); break;
+            case '\\': exception_jsonRaw("\\\\"); break;
+            case '\n': exception_jsonRaw("\\n"); break;
+            case '\r': exception_jsonRaw("\\r"); break;
+            case '\t': exception_jsonRaw("\\t"); break;
             default:
-                if (c < 0x20) jraw("\\u%04x", c);
-                else jputc((char)c);
+                if (c < 0x20) exception_jsonRaw("\\u%04x", c);
+                else exception_jsonChar((char)c);
         }
     }
-    jputc('"');
+    exception_jsonChar('"');
 }
 
 // "key":"value",
-static void jkv(const char* key, const char* value) {
-    jraw("\"%s\":", key);
-    jstr(value);
-    jputc(',');
+static void exception_jsonKeyValue(const char* key, const char* value) {
+    exception_jsonRaw("\"%s\":", key);
+    exception_jsonString(value);
+    exception_jsonChar(',');
 }
 
 // Append fieldName:[ "line", ... ] from text split on newlines (empty lines skipped). No trailing comma.
-static void jlinesArray(const char* fieldName, const char* text) {
-    jraw("\"%s\":[", fieldName);
+static void exception_jsonLines(const char* fieldName, const char* text) {
+    exception_jsonRaw("\"%s\":[", fieldName);
     bool first = true;
     const char* p = text ? text : "";
     while (*p) {
         const char* start = p;
         while (*p && *p != '\n' && *p != '\r') p++;
         if (p > start) {
-            if (!first) jputc(',');
+            if (!first) exception_jsonChar(',');
             first = false;
             char line[1024];
             size_t len = (size_t)(p - start);
             if (len >= sizeof(line)) len = sizeof(line) - 1;
             memcpy(line, start, len);
             line[len] = '\0';
-            jstr(line);
+            exception_jsonString(line);
         }
         while (*p == '\n' || *p == '\r') p++;
     }
-    jputc(']');
+    exception_jsonChar(']');
 }
 
 // Resolve an address to module name, offset within the module, and "symbol+0xDISP".
@@ -208,42 +208,42 @@ static void exception_resolveFrame(unsigned int addr, char* mod, size_t modSz, u
 
 // Append one "stacks" entry: a frame list produced by walking from 'eip' using the given method.
 static void exception_jsonStackByEbp(unsigned int eip, unsigned int ebp, unsigned long tid) {
-    jraw("{");
-    jkv("threadRole", "crashing thread");
-    jkv("threadName", "");
-    jraw("\"threadId\":\"%lu\",", tid);
-    jkv("method", "EBP chain");
-    jraw("\"frames\":[");
+    exception_jsonRaw("{");
+    exception_jsonKeyValue("threadRole", "crashing thread");
+    exception_jsonKeyValue("threadName", "");
+    exception_jsonRaw("\"threadId\":\"%lu\",", tid);
+    exception_jsonKeyValue("method", "EBP chain");
+    exception_jsonRaw("\"frames\":[");
     char mod[128], sym[256];
     unsigned int off;
     int n = 0;
     exception_resolveFrame(eip, mod, sizeof(mod), &off, sym, sizeof(sym));
-    jraw("{\"frameNumber\":%d,", n++);
-    jraw("\"instructionAddress\":\"0x%08x\",", eip);
-    jraw("\"moduleOffset\":\"0x%08x\",", off);
-    jkv("moduleName", mod); jkv("sectionName", ""); jraw("\"resolvedSymbol\":"); jstr(sym[0] ? sym : "<no symbol>"); jraw(",\"instruction\":\"\"}");
+    exception_jsonRaw("{\"frameNumber\":%d,", n++);
+    exception_jsonRaw("\"instructionAddress\":\"0x%08x\",", eip);
+    exception_jsonRaw("\"moduleOffset\":\"0x%08x\",", off);
+    exception_jsonKeyValue("moduleName", mod); exception_jsonKeyValue("sectionName", ""); exception_jsonRaw("\"resolvedSymbol\":"); exception_jsonString(sym[0] ? sym : "<no symbol>"); exception_jsonRaw(",\"instruction\":\"\"}");
     unsigned int frame = ebp;
     for (int i = 1; i < 64 && frame != 0 && (frame & 3) == 0; i++) {
         unsigned int words[2];
         if (!exception_safeRead(frame, words, sizeof(words)) || words[1] == 0) break;
         exception_resolveFrame(words[1], mod, sizeof(mod), &off, sym, sizeof(sym));
-        jraw(",{\"frameNumber\":%d,", n++);
-        jraw("\"instructionAddress\":\"0x%08x\",", words[1]);
-        jraw("\"moduleOffset\":\"0x%08x\",", off);
-        jkv("moduleName", mod); jkv("sectionName", ""); jraw("\"resolvedSymbol\":"); jstr(sym[0] ? sym : "<no symbol>"); jraw(",\"instruction\":\"\"}");
+        exception_jsonRaw(",{\"frameNumber\":%d,", n++);
+        exception_jsonRaw("\"instructionAddress\":\"0x%08x\",", words[1]);
+        exception_jsonRaw("\"moduleOffset\":\"0x%08x\",", off);
+        exception_jsonKeyValue("moduleName", mod); exception_jsonKeyValue("sectionName", ""); exception_jsonRaw("\"resolvedSymbol\":"); exception_jsonString(sym[0] ? sym : "<no symbol>"); exception_jsonRaw(",\"instruction\":\"\"}");
         if (words[0] <= frame) break;
         frame = words[0];
     }
-    jraw("],\"diagnostics\":{\"method\":\"EBP chain (frame pointer unwind)\"}}");
+    exception_jsonRaw("],\"diagnostics\":{\"method\":\"EBP chain (frame pointer unwind)\"}}");
 }
 
 static void exception_jsonStackByBacktrace(unsigned long tid) {
-    jraw("{");
-    jkv("threadRole", "crashing thread");
-    jkv("threadName", "");
-    jraw("\"threadId\":\"%lu\",", tid);
-    jkv("method", "backtrace");
-    jraw("\"frames\":[");
+    exception_jsonRaw("{");
+    exception_jsonKeyValue("threadRole", "crashing thread");
+    exception_jsonKeyValue("threadName", "");
+    exception_jsonRaw("\"threadId\":\"%lu\",", tid);
+    exception_jsonKeyValue("method", "backtrace");
+    exception_jsonRaw("\"frames\":[");
     void* frames[64];
     int count = backtrace(frames, 64);
     char mod[128], sym[256];
@@ -251,12 +251,12 @@ static void exception_jsonStackByBacktrace(unsigned long tid) {
     for (int i = 0; i < count; i++) {
         unsigned int a = (unsigned int)(uintptr_t)frames[i];
         exception_resolveFrame(a, mod, sizeof(mod), &off, sym, sizeof(sym));
-        jraw("%s{\"frameNumber\":%d,", i ? "," : "", i);
-        jraw("\"instructionAddress\":\"0x%08x\",", a);
-        jraw("\"moduleOffset\":\"0x%08x\",", off);
-        jkv("moduleName", mod); jkv("sectionName", ""); jraw("\"resolvedSymbol\":"); jstr(sym[0] ? sym : "<no symbol>"); jraw(",\"instruction\":\"\"}");
+        exception_jsonRaw("%s{\"frameNumber\":%d,", i ? "," : "", i);
+        exception_jsonRaw("\"instructionAddress\":\"0x%08x\",", a);
+        exception_jsonRaw("\"moduleOffset\":\"0x%08x\",", off);
+        exception_jsonKeyValue("moduleName", mod); exception_jsonKeyValue("sectionName", ""); exception_jsonRaw("\"resolvedSymbol\":"); exception_jsonString(sym[0] ? sym : "<no symbol>"); exception_jsonRaw(",\"instruction\":\"\"}");
     }
-    jraw("],\"diagnostics\":{\"method\":\"glibc backtrace\"}}");
+    exception_jsonRaw("],\"diagnostics\":{\"method\":\"glibc backtrace\"}}");
 }
 
 // Writes the stack of the calling thread as text, one "  N  0xADDRESS  module+0xOFFSET (Symbol)" per line.
@@ -285,28 +285,28 @@ size_t exception_captureCallerStack(char* out, size_t outSize, int framesToSkip)
 
 // Append a memory block {name,address,hex,note}.
 static void exception_jsonMemory(const char* name, unsigned int addr, size_t len) {
-    jraw("{"); jkv("name", name); jraw("\"address\":\"0x%08x\",", addr);
+    exception_jsonRaw("{"); exception_jsonKeyValue("name", name); exception_jsonRaw("\"address\":\"0x%08x\",", addr);
     unsigned char buf[512];
     if (len > sizeof(buf)) len = sizeof(buf);
     if (addr && exception_safeRead(addr, buf, len)) {
-        jraw("\"hex\":\"");
-        for (size_t i = 0; i < len; i++) jraw("%02x", buf[i]);
-        jraw("\"");
+        exception_jsonRaw("\"hex\":\"");
+        for (size_t i = 0; i < len; i++) exception_jsonRaw("%02x", buf[i]);
+        exception_jsonRaw("\"");
     } else {
-        jraw("\"hex\":\"\",\"note\":\"unreadable\"");
+        exception_jsonRaw("\"hex\":\"\",\"note\":\"unreadable\"");
     }
-    jraw("}");
+    exception_jsonRaw("}");
 }
 
 // Loaded modules from /proc/self/maps: one entry per distinct file with an executable mapping.
 static void exception_jsonModules() {
-    jraw("\"modules\":[");
+    exception_jsonRaw("\"modules\":[");
     int fd = open("/proc/self/maps", O_RDONLY);
-    if (fd < 0) { jraw("]"); return; }
+    if (fd < 0) { exception_jsonRaw("]"); return; }
     char buf[8192];
     ssize_t total = read(fd, buf, sizeof(buf) - 1);
     close(fd);
-    if (total <= 0) { jraw("]"); return; }
+    if (total <= 0) { exception_jsonRaw("]"); return; }
     buf[total] = '\0';
 
     char seen[64][256];
@@ -325,22 +325,22 @@ static void exception_jsonModules() {
             for (int i = 0; i < seenCount; i++) if (strcmp(seen[i], name) == 0) { dup = true; break; }
             if (!dup && seenCount < 64) {
                 snprintf(seen[seenCount++], 256, "%s", name);
-                jraw("%s{", first ? "" : ","); first = false;
-                jraw("\"baseAddress\":\"0x%08x\",", start);
-                jkv("moduleName", name);
-                jraw("\"path\":"); jstr(path);
-                jraw("}");
+                exception_jsonRaw("%s{", first ? "" : ","); first = false;
+                exception_jsonRaw("\"baseAddress\":\"0x%08x\",", start);
+                exception_jsonKeyValue("moduleName", name);
+                exception_jsonRaw("\"path\":"); exception_jsonString(path);
+                exception_jsonRaw("}");
             }
         }
         line = nl ? nl + 1 : NULL;
     }
-    jraw("]");
+    exception_jsonRaw("]");
 }
 
 // A few server dvars, for context (empty if the dvar system is not ready).
 static void exception_jsonCvars() {
     static const char* names[] = { "sv_hostname", "mapname", "g_gametype", "fs_game", "dedicated", "net_port", "sv_maxclients", "protocol", "sv_punkbuster" };
-    jraw("\"cvars\":{");
+    exception_jsonRaw("\"cvars\":{");
     bool first = true;
     for (size_t i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
         dvar_t* dv = Dvar_GetDvarByName(names[i]);
@@ -353,11 +353,11 @@ static void exception_jsonCvars() {
             case DVAR_TYPE_STRING: snprintf(val, sizeof(val), "%s", dv->value.string ? dv->value.string : ""); break;
             default: snprintf(val, sizeof(val), "%d", dv->value.integer); break;
         }
-        if (!first) jputc(',');
+        if (!first) exception_jsonChar(',');
         first = false;
-        jraw("\"%s\":", names[i]); jstr(val);
+        exception_jsonRaw("\"%s\":", names[i]); exception_jsonString(val);
     }
-    jraw("}");
+    exception_jsonRaw("}");
 }
 
 // ---------------------------------------------------------------------------
@@ -365,19 +365,19 @@ static void exception_jsonCvars() {
 // These are cheap /proc + libc reads that never change, so the signal handler only has to read the
 // dynamic state (free memory, load, thread count). Mirrors how the Windows client caches SYS_*.
 // ---------------------------------------------------------------------------
-static char   sys_distro[160]   = "";  // /etc/os-release PRETTY_NAME, e.g. "Ubuntu 22.04.3 LTS"
-static char   sys_kernel[96]    = "";  // uname release
-static char   sys_arch[65]      = "";  // uname machine (x86_64 / i686); utsname fields are 65 bytes
-static char   sys_libc[32]      = "";  // glibc version
-static char   sys_cpuModel[128] = "";  // /proc/cpuinfo "model name"
-static int    sys_cpuPhysical   = 0;   // distinct physical cores (best effort)
-static char   sys_virt[64]      = "";  // container / hypervisor, or "none"
-static char   sys_affinity[64]  = "";  // "N of M" from sched_getaffinity
-static int    sys_isRoot        = 0;   // geteuid() == 0
-static long   sys_ulimitStackKB = -1;  // -1 = unlimited / unknown
-static long   sys_ulimitCoreKB  = -1;
-static long   sys_ulimitNoFile  = -1;
-static time_t sys_procStart     = 0;   // for process uptime
+static char   exception_sysDistro[160]   = "";  // /etc/os-release PRETTY_NAME, e.g. "Ubuntu 22.04.3 LTS"
+static char   exception_sysKernel[96]    = "";  // uname release
+static char   exception_sysArch[65]      = "";  // uname machine (x86_64 / i686); utsname fields are 65 bytes
+static char   exception_sysLibc[32]      = "";  // glibc version
+static char   exception_sysCpuModel[128] = "";  // /proc/cpuinfo "model name"
+static int    exception_sysCpuPhysical   = 0;   // distinct physical cores (best effort)
+static char   exception_sysVirt[64]      = "";  // container / hypervisor, or "none"
+static char   exception_sysAffinity[64]  = "";  // "N of M" from sched_getaffinity
+static int    exception_sysIsRoot        = 0;   // geteuid() == 0
+static long   exception_sysUlimitStackKB = -1;  // -1 = unlimited / unknown
+static long   exception_sysUlimitCoreKB  = -1;
+static long   exception_sysUlimitNoFile  = -1;
+static time_t exception_sysProcStart     = 0;   // for process uptime
 
 // Read KEY="value" from /etc/os-release (strips the quotes). Returns false if not present.
 static bool exception_readOsRelease(const char* key, char* out, size_t outSz) {
@@ -403,14 +403,14 @@ static bool exception_readOsRelease(const char* key, char* out, size_t outSz) {
 
 // Best-effort container / hypervisor detection using only file reads (no fork, unlike systemd-detect-virt).
 static void exception_detectVirt() {
-    if (access("/.dockerenv", F_OK) == 0) { snprintf(sys_virt, sizeof(sys_virt), "docker"); return; }
+    if (access("/.dockerenv", F_OK) == 0) { snprintf(exception_sysVirt, sizeof(exception_sysVirt), "docker"); return; }
     int fd = open("/proc/1/cgroup", O_RDONLY);
     if (fd >= 0) {
         char buf[1024]; ssize_t n = read(fd, buf, sizeof(buf) - 1); close(fd);
         if (n > 0) { buf[n] = '\0';
-            if (strstr(buf, "kubepods"))  { snprintf(sys_virt, sizeof(sys_virt), "kubernetes"); return; }
-            if (strstr(buf, "docker"))    { snprintf(sys_virt, sizeof(sys_virt), "docker"); return; }
-            if (strstr(buf, "lxc"))       { snprintf(sys_virt, sizeof(sys_virt), "lxc"); return; }
+            if (strstr(buf, "kubepods"))  { snprintf(exception_sysVirt, sizeof(exception_sysVirt), "kubernetes"); return; }
+            if (strstr(buf, "docker"))    { snprintf(exception_sysVirt, sizeof(exception_sysVirt), "docker"); return; }
+            if (strstr(buf, "lxc"))       { snprintf(exception_sysVirt, sizeof(exception_sysVirt), "lxc"); return; }
         }
     }
     char prod[128] = "";
@@ -419,24 +419,24 @@ static void exception_detectVirt() {
         if (n > 0) { prod[n] = '\0'; char* nl = strchr(prod, '\n'); if (nl) *nl = '\0';
             if (strstr(prod, "VMware") || strstr(prod, "VirtualBox") || strstr(prod, "KVM") ||
                 strstr(prod, "QEMU") || strstr(prod, "Virtual Machine") || strstr(prod, "Xen")) {
-                snprintf(sys_virt, sizeof(sys_virt), "%s", prod); return; } } }
-    if (strstr(sys_kernel, "microsoft") || strstr(sys_kernel, "WSL")) { snprintf(sys_virt, sizeof(sys_virt), "wsl"); return; }
-    snprintf(sys_virt, sizeof(sys_virt), "none");
+                snprintf(exception_sysVirt, sizeof(exception_sysVirt), "%s", prod); return; } } }
+    if (strstr(exception_sysKernel, "microsoft") || strstr(exception_sysKernel, "WSL")) { snprintf(exception_sysVirt, sizeof(exception_sysVirt), "wsl"); return; }
+    snprintf(exception_sysVirt, sizeof(exception_sysVirt), "none");
 }
 
 static void exception_gatherStaticSystemInfo() {
-    sys_procStart = time(NULL);
+    exception_sysProcStart = time(NULL);
 
     struct utsname un; memset(&un, 0, sizeof(un));
     if (uname(&un) == 0) {
-        snprintf(sys_kernel, sizeof(sys_kernel), "%s", un.release);
-        snprintf(sys_arch,   sizeof(sys_arch),   "%s", un.machine);
+        snprintf(exception_sysKernel, sizeof(exception_sysKernel), "%s", un.release);
+        snprintf(exception_sysArch,   sizeof(exception_sysArch),   "%s", un.machine);
     }
 
-    if (!exception_readOsRelease("PRETTY_NAME", sys_distro, sizeof(sys_distro)))
-        exception_readOsRelease("NAME", sys_distro, sizeof(sys_distro));
+    if (!exception_readOsRelease("PRETTY_NAME", exception_sysDistro, sizeof(exception_sysDistro)))
+        exception_readOsRelease("NAME", exception_sysDistro, sizeof(exception_sysDistro));
 
-    snprintf(sys_libc, sizeof(sys_libc), "%s", gnu_get_libc_version());
+    snprintf(exception_sysLibc, sizeof(exception_sysLibc), "%s", gnu_get_libc_version());
 
     // CPU model name + (approximate) physical core count from /proc/cpuinfo.
     int fd = open("/proc/cpuinfo", O_RDONLY);
@@ -445,26 +445,26 @@ static void exception_gatherStaticSystemInfo() {
         if (n > 0) { cbuf[n] = '\0';
             char* mm = strstr(cbuf, "model name");
             if (mm) { char* c = strchr(mm, ':'); char* e = strchr(mm, '\n');
-                if (c && e && e > c + 2) { size_t len = (size_t)(e - (c + 2)); if (len >= sizeof(sys_cpuModel)) len = sizeof(sys_cpuModel) - 1;
-                    memcpy(sys_cpuModel, c + 2, len); sys_cpuModel[len] = '\0'; } }
+                if (c && e && e > c + 2) { size_t len = (size_t)(e - (c + 2)); if (len >= sizeof(exception_sysCpuModel)) len = sizeof(exception_sysCpuModel) - 1;
+                    memcpy(exception_sysCpuModel, c + 2, len); exception_sysCpuModel[len] = '\0'; } }
             int maxCoreId = -1; char* p = cbuf;
             while ((p = strstr(p, "core id")) != NULL) { char* c = strchr(p, ':'); if (c) { int id = atoi(c + 1); if (id > maxCoreId) maxCoreId = id; } p += 7; }
-            sys_cpuPhysical = (maxCoreId >= 0) ? maxCoreId + 1 : 0;
+            exception_sysCpuPhysical = (maxCoreId >= 0) ? maxCoreId + 1 : 0;
         }
     }
 
     cpu_set_t set; CPU_ZERO(&set);
     if (sched_getaffinity(0, sizeof(set), &set) == 0) {
         long online = sysconf(_SC_NPROCESSORS_ONLN);
-        snprintf(sys_affinity, sizeof(sys_affinity), "%d of %ld", CPU_COUNT(&set), online > 0 ? online : 0L);
+        snprintf(exception_sysAffinity, sizeof(exception_sysAffinity), "%d of %ld", CPU_COUNT(&set), online > 0 ? online : 0L);
     }
 
-    sys_isRoot = (geteuid() == 0) ? 1 : 0;
+    exception_sysIsRoot = (geteuid() == 0) ? 1 : 0;
 
     struct rlimit rl;
-    if (getrlimit(RLIMIT_STACK,  &rl) == 0) sys_ulimitStackKB = (rl.rlim_cur == RLIM_INFINITY) ? -1 : (long)(rl.rlim_cur / 1024);
-    if (getrlimit(RLIMIT_CORE,   &rl) == 0) sys_ulimitCoreKB  = (rl.rlim_cur == RLIM_INFINITY) ? -1 : (long)(rl.rlim_cur / 1024);
-    if (getrlimit(RLIMIT_NOFILE, &rl) == 0) sys_ulimitNoFile  = (rl.rlim_cur == RLIM_INFINITY) ? -1 : (long)rl.rlim_cur;
+    if (getrlimit(RLIMIT_STACK,  &rl) == 0) exception_sysUlimitStackKB = (rl.rlim_cur == RLIM_INFINITY) ? -1 : (long)(rl.rlim_cur / 1024);
+    if (getrlimit(RLIMIT_CORE,   &rl) == 0) exception_sysUlimitCoreKB  = (rl.rlim_cur == RLIM_INFINITY) ? -1 : (long)(rl.rlim_cur / 1024);
+    if (getrlimit(RLIMIT_NOFILE, &rl) == 0) exception_sysUlimitNoFile  = (rl.rlim_cur == RLIM_INFINITY) ? -1 : (long)rl.rlim_cur;
 
     exception_detectVirt();
 }
@@ -472,13 +472,13 @@ static void exception_gatherStaticSystemInfo() {
 // System info of error reports (crash reports add the dynamic state and are built in the signal handler)
 std::string exception_getSystemInfoJson() {
     std::string json = "{";
-    json += "\"os\":\"Linux " + json_escape_string(sys_kernel) + " " + json_escape_string(sys_arch) + "\",";
-    json += "\"distro\":\"" + json_escape_string(sys_distro) + "\",";
-    json += "\"arch\":\"" + json_escape_string(sys_arch) + "\",";
-    json += "\"libc\":\"" + json_escape_string(sys_libc) + "\",";
-    json += "\"cpuModel\":\"" + json_escape_string(sys_cpuModel) + "\",";
-    json += "\"virtualization\":\"" + json_escape_string(sys_virt) + "\",";
-    json += "\"isElevated\":" + std::string(sys_isRoot ? "true" : "false");
+    json += "\"os\":\"Linux " + json_escape_string(exception_sysKernel) + " " + json_escape_string(exception_sysArch) + "\",";
+    json += "\"distro\":\"" + json_escape_string(exception_sysDistro) + "\",";
+    json += "\"arch\":\"" + json_escape_string(exception_sysArch) + "\",";
+    json += "\"libc\":\"" + json_escape_string(exception_sysLibc) + "\",";
+    json += "\"cpuModel\":\"" + json_escape_string(exception_sysCpuModel) + "\",";
+    json += "\"virtualization\":\"" + json_escape_string(exception_sysVirt) + "\",";
+    json += "\"isElevated\":" + std::string(exception_sysIsRoot ? "true" : "false");
     json += "}";
     return json;
 }
@@ -516,53 +516,53 @@ static void exception_buildJson(int sig, siginfo_t* info, ucontext_t* uc, const 
     ssize_t el = readlink("/proc/self/exe", exePath, sizeof(exePath) - 1);
     if (el > 0) exePath[el] = '\0'; else exePath[0] = '\0';
 
-    jreset();
-    jraw("{");
-    jkv("version", APP_VERSION);
-    jkv("type", "linux-server");
-    jkv("installId", "");
+    exception_jsonReset();
+    exception_jsonRaw("{");
+    exception_jsonKeyValue("version", APP_VERSION);
+    exception_jsonKeyValue("type", "linux-server");
+    exception_jsonKeyValue("installId", "");
 
-    jraw("\"crashInfo\":{");
-    jkv("kind", "crash");
-    jraw("\"exceptionCode\":\"0x%08x\",", (unsigned int)sig);
-    jkv("exceptionName", exception_signalName(sig));
-    jraw("\"exceptionAddress\":\"0x%08x\",", eip);
-    jkv("moduleName", mod[0] ? mod : "<unknown>");
-    jraw("\"fileOffset\":\"0x%08x\",", off);
-    jkv("faultDescription", fault);
-    jraw("\"crashThreadId\":\"%lu\",", tid);
-    jraw("\"currentThreadId\":\"%lu\",", tid);
-    jkv("time", timeStr);
-    jraw("\"test\":%d,", exception_testMode);
-    jraw("\"signalCode\":%d", info ? info->si_code : 0);
-    jraw("},");
+    exception_jsonRaw("\"crashInfo\":{");
+    exception_jsonKeyValue("kind", "crash");
+    exception_jsonRaw("\"exceptionCode\":\"0x%08x\",", (unsigned int)sig);
+    exception_jsonKeyValue("exceptionName", exception_signalName(sig));
+    exception_jsonRaw("\"exceptionAddress\":\"0x%08x\",", eip);
+    exception_jsonKeyValue("moduleName", mod[0] ? mod : "<unknown>");
+    exception_jsonRaw("\"fileOffset\":\"0x%08x\",", off);
+    exception_jsonKeyValue("faultDescription", fault);
+    exception_jsonRaw("\"crashThreadId\":\"%lu\",", tid);
+    exception_jsonRaw("\"currentThreadId\":\"%lu\",", tid);
+    exception_jsonKeyValue("time", timeStr);
+    exception_jsonRaw("\"test\":%d,", exception_testMode);
+    exception_jsonRaw("\"signalCode\":%d", info ? info->si_code : 0);
+    exception_jsonRaw("},");
 
-    jraw("\"crashContext\":{");
-    jraw("\"registers\":{");
+    exception_jsonRaw("\"crashContext\":{");
+    exception_jsonRaw("\"registers\":{");
     if (r) {
-        jraw("\"EIP\":\"0x%08x\",", eip);
-        jraw("\"EAX\":\"0x%08x\",", (unsigned int)r[REG_EAX]);
-        jraw("\"EBX\":\"0x%08x\",", (unsigned int)r[REG_EBX]);
-        jraw("\"ECX\":\"0x%08x\",", (unsigned int)r[REG_ECX]);
-        jraw("\"EDX\":\"0x%08x\",", (unsigned int)r[REG_EDX]);
-        jraw("\"ESI\":\"0x%08x\",", (unsigned int)r[REG_ESI]);
-        jraw("\"EDI\":\"0x%08x\",", (unsigned int)r[REG_EDI]);
-        jraw("\"EBP\":\"0x%08x\",", ebp);
-        jraw("\"ESP\":\"0x%08x\",", esp);
-        jraw("\"EFLAGS\":\"0x%08x\"", (unsigned int)r[REG_EFL]);
+        exception_jsonRaw("\"EIP\":\"0x%08x\",", eip);
+        exception_jsonRaw("\"EAX\":\"0x%08x\",", (unsigned int)r[REG_EAX]);
+        exception_jsonRaw("\"EBX\":\"0x%08x\",", (unsigned int)r[REG_EBX]);
+        exception_jsonRaw("\"ECX\":\"0x%08x\",", (unsigned int)r[REG_ECX]);
+        exception_jsonRaw("\"EDX\":\"0x%08x\",", (unsigned int)r[REG_EDX]);
+        exception_jsonRaw("\"ESI\":\"0x%08x\",", (unsigned int)r[REG_ESI]);
+        exception_jsonRaw("\"EDI\":\"0x%08x\",", (unsigned int)r[REG_EDI]);
+        exception_jsonRaw("\"EBP\":\"0x%08x\",", ebp);
+        exception_jsonRaw("\"ESP\":\"0x%08x\",", esp);
+        exception_jsonRaw("\"EFLAGS\":\"0x%08x\"", (unsigned int)r[REG_EFL]);
     }
-    jraw("},");
-    jraw("\"memory\":[");
-    exception_jsonMemory("stack", esp, 256); jputc(',');
+    exception_jsonRaw("},");
+    exception_jsonRaw("\"memory\":[");
+    exception_jsonMemory("stack", esp, 256); exception_jsonChar(',');
     exception_jsonMemory("code", eip >= 32 ? eip - 32 : 0, 64);
-    jraw("],\"threads\":[],\"stackCodePointers\":[]");
-    jraw("},");
+    exception_jsonRaw("],\"threads\":[],\"stackCodePointers\":[]");
+    exception_jsonRaw("},");
 
-    jraw("\"stacks\":[");
+    exception_jsonRaw("\"stacks\":[");
     exception_jsonStackByEbp(eip, ebp, tid);
-    jputc(',');
+    exception_jsonChar(',');
     exception_jsonStackByBacktrace(tid);
-    jraw("],");
+    exception_jsonRaw("],");
 
     // --- system / memory (uname + sysinfo) ---
     struct utsname un; memset(&un, 0, sizeof(un));
@@ -599,57 +599,57 @@ static void exception_buildJson(int sig, siginfo_t* info, ucontext_t* uc, const 
           long vh = exception_readProcStatusKB(stbuf, "VmHWM:");  if (vh > 0) vmHWMMB  = vh / 1024;
           long th = exception_readProcStatusKB(stbuf, "Threads:"); if (th > 0) threadCount = th; } } }
 
-    jraw("\"systemInfo\":{");
-    jraw("\"system\":{");
+    exception_jsonRaw("\"systemInfo\":{");
+    exception_jsonRaw("\"system\":{");
     char osStr[256]; snprintf(osStr, sizeof(osStr), "%s %s %s", un.sysname, un.release, un.machine);
-    jkv("os", osStr);
-    jkv("distro", sys_distro);
-    jkv("kernel", sys_kernel[0] ? sys_kernel : un.release);
-    jkv("arch", sys_arch[0] ? sys_arch : un.machine);
-    jkv("libc", sys_libc);
-    jkv("cpuModel", sys_cpuModel);
-    jkv("hostname", host);
-    jraw("\"cpuCores\":\"%ld\",", cores > 0 ? cores : 0);
-    jraw("\"cpuCoresPhysical\":\"%d\",", sys_cpuPhysical);
-    jkv("cpuAffinity", sys_affinity);
-    jkv("virtualization", sys_virt);
-    jraw("\"isRoot\":%s,", sys_isRoot ? "true" : "false");
-    jraw("\"ulimitStackKB\":\"%ld\",", sys_ulimitStackKB);
-    jraw("\"ulimitCoreKB\":\"%ld\",", sys_ulimitCoreKB);
-    jraw("\"ulimitNoFile\":\"%ld\",", sys_ulimitNoFile);
-    jraw("\"loadAverage\":\"%.2f\",", si.loads[0] / 65536.0);
-    jraw("\"uptimeSeconds\":\"%ld\",", (long)si.uptime);
-    jraw("\"platform\":\"cod2_lnxded\"}"); jputc(',');
+    exception_jsonKeyValue("os", osStr);
+    exception_jsonKeyValue("distro", exception_sysDistro);
+    exception_jsonKeyValue("kernel", exception_sysKernel[0] ? exception_sysKernel : un.release);
+    exception_jsonKeyValue("arch", exception_sysArch[0] ? exception_sysArch : un.machine);
+    exception_jsonKeyValue("libc", exception_sysLibc);
+    exception_jsonKeyValue("cpuModel", exception_sysCpuModel);
+    exception_jsonKeyValue("hostname", host);
+    exception_jsonRaw("\"cpuCores\":\"%ld\",", cores > 0 ? cores : 0);
+    exception_jsonRaw("\"cpuCoresPhysical\":\"%d\",", exception_sysCpuPhysical);
+    exception_jsonKeyValue("cpuAffinity", exception_sysAffinity);
+    exception_jsonKeyValue("virtualization", exception_sysVirt);
+    exception_jsonRaw("\"isRoot\":%s,", exception_sysIsRoot ? "true" : "false");
+    exception_jsonRaw("\"ulimitStackKB\":\"%ld\",", exception_sysUlimitStackKB);
+    exception_jsonRaw("\"ulimitCoreKB\":\"%ld\",", exception_sysUlimitCoreKB);
+    exception_jsonRaw("\"ulimitNoFile\":\"%ld\",", exception_sysUlimitNoFile);
+    exception_jsonRaw("\"loadAverage\":\"%.2f\",", si.loads[0] / 65536.0);
+    exception_jsonRaw("\"uptimeSeconds\":\"%ld\",", (long)si.uptime);
+    exception_jsonRaw("\"platform\":\"cod2_lnxded\"}"); exception_jsonChar(',');
 
-    jraw("\"memory\":{");
-    jraw("\"physicalTotalMB\":\"%lu\",", totalMB);
-    jraw("\"physicalAvailableMB\":\"%lu\",", freeMB);
-    jraw("\"swapTotalMB\":\"%lu\",", swapTotalMB);
-    jraw("\"swapFreeMB\":\"%lu\"}", swapFreeMB); jputc(',');
+    exception_jsonRaw("\"memory\":{");
+    exception_jsonRaw("\"physicalTotalMB\":\"%lu\",", totalMB);
+    exception_jsonRaw("\"physicalAvailableMB\":\"%lu\",", freeMB);
+    exception_jsonRaw("\"swapTotalMB\":\"%lu\",", swapTotalMB);
+    exception_jsonRaw("\"swapFreeMB\":\"%lu\"}", swapFreeMB); exception_jsonChar(',');
 
-    jraw("\"processMemory\":{");
-    jraw("\"workingSetMB\":\"%lu\",", rssMB);
-    jraw("\"peakWorkingSetMB\":\"%ld\",", vmHWMMB);
-    jraw("\"virtualPeakMB\":\"%ld\",", vmPeakMB);
-    jraw("\"threadCount\":\"%ld\",", threadCount);
-    jraw("\"processUptimeSeconds\":\"%ld\"}", (long)(time(NULL) - sys_procStart)); jputc(',');
+    exception_jsonRaw("\"processMemory\":{");
+    exception_jsonRaw("\"workingSetMB\":\"%lu\",", rssMB);
+    exception_jsonRaw("\"peakWorkingSetMB\":\"%ld\",", vmHWMMB);
+    exception_jsonRaw("\"virtualPeakMB\":\"%ld\",", vmPeakMB);
+    exception_jsonRaw("\"threadCount\":\"%ld\",", threadCount);
+    exception_jsonRaw("\"processUptimeSeconds\":\"%ld\"}", (long)(time(NULL) - exception_sysProcStart)); exception_jsonChar(',');
 
-    jraw("\"process\":{");
-    jraw("\"processId\":\"%d\",", (int)getpid());
-    jraw("\"executablePath\":"); jstr(exePath); jputc(',');
-    jkv("reportFile", reportPath);
-    jraw("\"commandLine\":"); jstr(cmdline);
-    jraw("}"); jputc(',');
-    exception_jsonModules(); jputc(',');
+    exception_jsonRaw("\"process\":{");
+    exception_jsonRaw("\"processId\":\"%d\",", (int)getpid());
+    exception_jsonRaw("\"executablePath\":"); exception_jsonString(exePath); exception_jsonChar(',');
+    exception_jsonKeyValue("reportFile", reportPath);
+    exception_jsonRaw("\"commandLine\":"); exception_jsonString(cmdline);
+    exception_jsonRaw("}"); exception_jsonChar(',');
+    exception_jsonModules(); exception_jsonChar(',');
     exception_jsonCvars();
-    jraw("},");
+    exception_jsonRaw("},");
 
     static char loggerBuf[LOG_CAPACITY * (LOG_MSG_LEN + 32)];
     logger_get_recent(loggerBuf, sizeof(loggerBuf));
-    jlinesArray("loggerLines", loggerBuf);
-    jputc(',');
-    jlinesArray("logLines", "");
-    jraw("}");
+    exception_jsonLines("loggerLines", loggerBuf);
+    exception_jsonChar(',');
+    exception_jsonLines("logLines", "");
+    exception_jsonRaw("}");
 }
 
 // Writes exception_json[] to "<base>.pending.json" (open/write only - safe in the signal handler).

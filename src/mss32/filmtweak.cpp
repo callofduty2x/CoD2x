@@ -15,7 +15,7 @@
  *   contrast + brightness 0.43 0.31 0.19, luminance 0.332, saturation 0.381 0.321 0.261
  *
  * How it works (renderer DLL gfx_d3d_mp_x86_s.dll):
- *   - After the frontend R_RenderScene (scene callback of renderer.cpp) we add our render command (Renderer_AddCmd).
+ *   - After the frontend R_RenderScene (scene callback of renderer.cpp) we add our render command (renderer_addCmd).
  *     Render commands run in order in the backend, so ours runs after the whole scene (sky, world, effects, DX9 glow and
  *     sun flare) and before the HUD, console and menus that are added later.
  *   - The backend function copies the back buffer to a texture with StretchRect (also resolves MSAA) and draws it back over the
@@ -98,7 +98,7 @@ struct FilmTweakCmd {
     FilmTweakConstants sky;
 };
 
-static int filmtweak_cmdType = -1;             // our render command (Renderer_RegisterCmd)
+static int filmtweak_cmdType = -1;             // our render command (renderer_registerCmd)
 static unsigned int filmtweak_patchedGfx = 0;   // gfx_module_addr the gamma ramp hook is in, 0 = none
 
 // D3D objects, released before the device is reset or destroyed
@@ -119,7 +119,7 @@ static const float filmtweak_one[3] = { 1, 1, 1 };
 
 
 /** Releases all D3D objects, must be done before the device is reset or destroyed. */
-static void FilmTweak_ReleaseResources() {
+static void filmtweak_releaseResources() {
     if (filmtweak_texture) { filmtweak_texture->Release(); filmtweak_texture = NULL; }
     if (filmtweak_shader) { filmtweak_shader->Release(); filmtweak_shader = NULL; }
     if (filmtweak_state) { filmtweak_state->Release(); filmtweak_state = NULL; }
@@ -130,7 +130,7 @@ static void FilmTweak_ReleaseResources() {
 }
 
 /** Prints the reason once and turns the pass off until the device is created again. */
-static void FilmTweak_Fail(const char* reason) {
+static void filmtweak_fail(const char* reason) {
     filmtweak_supported = 0;
     // r_gamma falls back to the hardware gamma ramp of the game (RB_SetGammaRamp on the next RB_EndFrame)
     if (r_gamma && !filmtweak_hwGammaRamp)
@@ -159,7 +159,7 @@ static const struct { D3DSAMPLERSTATETYPE state; DWORD value; } filmtweak_sample
     { D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP }, { D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP }, { D3DSAMP_SRGBTEXTURE, FALSE },
 };
 
-static void FilmTweak_SetPassStates(IDirect3DDevice9* device) {
+static void filmtweak_setPassStates(IDirect3DDevice9* device) {
     for (size_t i = 0; i < sizeof(filmtweak_renderStates) / sizeof(filmtweak_renderStates[0]); i++)
         device->SetRenderState(filmtweak_renderStates[i].state, filmtweak_renderStates[i].value);
     for (size_t i = 0; i < sizeof(filmtweak_samplerStates) / sizeof(filmtweak_samplerStates[0]); i++)
@@ -167,7 +167,7 @@ static void FilmTweak_SetPassStates(IDirect3DDevice9* device) {
 }
 
 /** State block with all states set by the pass, to save and restore the engine values. */
-static bool FilmTweak_CreateStateBlock(IDirect3DDevice9* device) {
+static bool filmtweak_createStateBlock(IDirect3DDevice9* device) {
     if (filmtweak_state)
         return true;
 
@@ -180,7 +180,7 @@ static bool FilmTweak_CreateStateBlock(IDirect3DDevice9* device) {
         return false;
 
     device->BeginStateBlock();
-    FilmTweak_SetPassStates(device);
+    filmtweak_setPassStates(device);
     device->SetTexture(0, NULL);
     device->SetPixelShader(NULL);
     device->SetVertexShader(NULL);
@@ -188,7 +188,7 @@ static bool FilmTweak_CreateStateBlock(IDirect3DDevice9* device) {
     device->SetPixelShaderConstantF(0, &zero[0][0], 5);   // the engine may cache its constants too
     device->SetStreamSource(0, NULL, 0, 0);     // DrawPrimitiveUP resets stream 0
     device->SetViewport(&viewport);
-    // The vertex declaration is saved separately in FilmTweak_SaveState - a recorded SetFVF would restore FVF 0 instead of the engine declaration
+    // The vertex declaration is saved separately in filmtweak_saveState - a recorded SetFVF would restore FVF 0 instead of the engine declaration
 
     if (FAILED(device->EndStateBlock(&filmtweak_state)))
         filmtweak_state = NULL;
@@ -199,7 +199,7 @@ static bool FilmTweak_CreateStateBlock(IDirect3DDevice9* device) {
 }
 
 /** Saves the engine values of all states changed by the pass. */
-static void FilmTweak_SaveState(IDirect3DDevice9* device) {
+static void filmtweak_saveState(IDirect3DDevice9* device) {
     filmtweak_state->Capture();
     device->GetVertexDeclaration(&filmtweak_savedDecl);
     device->GetFVF(&filmtweak_savedFVF);
@@ -209,7 +209,7 @@ static void FilmTweak_SaveState(IDirect3DDevice9* device) {
  * Restores the engine values of all states changed by the pass. The engine caches its states and does not set them again,
  * so everything must be exactly as before (a missing vertex declaration stops drawing of everything that uses it).
  */
-static void FilmTweak_RestoreState(IDirect3DDevice9* device) {
+static void filmtweak_restoreState(IDirect3DDevice9* device) {
     filmtweak_state->Apply();
     if (filmtweak_savedDecl) {
         device->SetVertexDeclaration(filmtweak_savedDecl);
@@ -221,14 +221,14 @@ static void FilmTweak_RestoreState(IDirect3DDevice9* device) {
 }
 
 /** Creates the shader, the state block and the texture of the size and format of the render target. */
-static bool FilmTweak_PrepareResources(IDirect3DDevice9* device, const D3DSURFACE_DESC* targetDesc) {
+static bool filmtweak_prepareResources(IDirect3DDevice9* device, const D3DSURFACE_DESC* targetDesc) {
     if (filmtweak_supported == 0)
         return false;
 
     if (filmtweak_supported == -1) {
         D3DCAPS9 caps;
         if (FAILED(device->GetDeviceCaps(&caps)) || caps.PixelShaderVersion < D3DPS_VERSION(2, 0)) {
-            FilmTweak_Fail("the graphics card does not support pixel shader 2.0");
+            filmtweak_fail("the graphics card does not support pixel shader 2.0");
             return false;
         }
         filmtweak_supported = 1;
@@ -236,12 +236,12 @@ static bool FilmTweak_PrepareResources(IDirect3DDevice9* device, const D3DSURFAC
 
     if (!filmtweak_shader && FAILED(device->CreatePixelShader((const DWORD*)filmtweak_psBytecode, &filmtweak_shader))) {
         filmtweak_shader = NULL;
-        FilmTweak_Fail("the pixel shader could not be created");
+        filmtweak_fail("the pixel shader could not be created");
         return false;
     }
 
-    if (!FilmTweak_CreateStateBlock(device)) {
-        FilmTweak_Fail("the state block could not be created");
+    if (!filmtweak_createStateBlock(device)) {
+        filmtweak_fail("the state block could not be created");
         return false;
     }
 
@@ -254,7 +254,7 @@ static bool FilmTweak_PrepareResources(IDirect3DDevice9* device, const D3DSURFAC
         if (FAILED(device->CreateTexture(targetDesc->Width, targetDesc->Height, 1, D3DUSAGE_RENDERTARGET, targetDesc->Format,
                                          D3DPOOL_DEFAULT, &filmtweak_texture, NULL))) {
             filmtweak_texture = NULL;
-            FilmTweak_Fail("the screen copy texture could not be created");
+            filmtweak_fail("the screen copy texture could not be created");
             return false;
         }
         filmtweak_textureWidth = targetDesc->Width;
@@ -273,7 +273,7 @@ static bool FilmTweak_PrepareResources(IDirect3DDevice9* device, const D3DSURFAC
  * Quad over the rectangle of the render target of size w x h, with the texture coordinates of the same pixels.
  * It is at the far plane (depth 1.0), the depth test against the scene splits the sky and the world.
  */
-static void FilmTweak_DrawQuad(IDirect3DDevice9* device, const RECT* rect, float w, float h) {
+static void filmtweak_drawQuad(IDirect3DDevice9* device, const RECT* rect, float w, float h) {
     const float z = 1.0f;
     float x0 = (float)rect->left, y0 = (float)rect->top, x1 = (float)rect->right, y1 = (float)rect->bottom;
     float quad[4][6] = { // x, y, z, rhw, u, v (-0.5 maps the pixel centers to the texel centers)
@@ -287,7 +287,7 @@ static void FilmTweak_DrawQuad(IDirect3DDevice9* device, const RECT* rect, float
 }
 
 /** True if the depth buffer belongs to the render target (same size and multisampling), so it has the depth of the scene. */
-static bool FilmTweak_HasSceneDepth(IDirect3DDevice9* device, const D3DSURFACE_DESC* targetDesc) {
+static bool filmtweak_hasSceneDepth(IDirect3DDevice9* device, const D3DSURFACE_DESC* targetDesc) {
     IDirect3DSurface9* depth = NULL;
     D3DSURFACE_DESC desc;
     if (FAILED(device->GetDepthStencilSurface(&depth)) || !depth)
@@ -299,12 +299,12 @@ static bool FilmTweak_HasSceneDepth(IDirect3DDevice9* device, const D3DSURFACE_D
 }
 
 /** Applies the color pass to the scene viewport of the current render target (the back buffer). */
-static void FilmTweak_Apply(IDirect3DDevice9* device, const FilmTweakCmd* cmd) {
+static void filmtweak_apply(IDirect3DDevice9* device, const FilmTweakCmd* cmd) {
     IDirect3DSurface9* target = NULL;
     D3DSURFACE_DESC targetDesc;
     if (FAILED(device->GetRenderTarget(0, &target)) || !target)
         return;
-    if (FAILED(target->GetDesc(&targetDesc)) || !FilmTweak_PrepareResources(device, &targetDesc)) {
+    if (FAILED(target->GetDesc(&targetDesc)) || !filmtweak_prepareResources(device, &targetDesc)) {
         target->Release();
         return;
     }
@@ -331,36 +331,36 @@ static void FilmTweak_Apply(IDirect3DDevice9* device, const FilmTweakCmd* cmd) {
     if (FAILED(hr))
         return;
 
-    FilmTweak_SaveState(device);
+    filmtweak_saveState(device);
 
     D3DVIEWPORT9 viewport = { 0, 0, targetDesc.Width, targetDesc.Height, 0.0f, 1.0f };
     device->SetViewport(&viewport);
     device->SetVertexShader(NULL);
     device->SetPixelShader(filmtweak_shader);
     device->SetTexture(0, filmtweak_texture);
-    FilmTweak_SetPassStates(device);    // depth test off
+    filmtweak_setPassStates(device);    // depth test off
 
     float w = (float)targetDesc.Width, h = (float)targetDesc.Height;
-    if (cmd->splitSky && FilmTweak_HasSceneDepth(device, &targetDesc)) {
+    if (cmd->splitSky && filmtweak_hasSceneDepth(device, &targetDesc)) {
         // Sky: the depth is still 1.0 from the clear (quad depth 1.0 <= scene depth)
         device->SetRenderState(D3DRS_ZENABLE, D3DZB_TRUE);
         device->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
         device->SetPixelShaderConstantF(0, (const float*)&cmd->sky, 5);
-        FilmTweak_DrawQuad(device, &rect, w, h);
+        filmtweak_drawQuad(device, &rect, w, h);
 
         // World: anything drawn in front of the far plane
         device->SetRenderState(D3DRS_ZFUNC, D3DCMP_GREATER);
     }
     device->SetPixelShaderConstantF(0, (const float*)&cmd->world, 5);
-    FilmTweak_DrawQuad(device, &rect, w, h);
+    filmtweak_drawQuad(device, &rect, w, h);
 
-    FilmTweak_RestoreState(device);
+    filmtweak_restoreState(device);
 }
 
 
 /** Backend function of our render command, called in the order of the commands after the collected quads were drawn. */
-static void FilmTweak_Cmd(const void* data) {
-    FilmTweak_Apply(d3d9_device, (const FilmTweakCmd*)data);
+static void filmtweak_cmd(const void* data) {
+    filmtweak_apply(d3d9_device, (const FilmTweakCmd*)data);
 }
 
 
@@ -370,11 +370,11 @@ static void FilmTweak_Cmd(const void* data) {
 // ======================================================================================================
 
 /** Fills the shader constants of one pass. */
-static void FilmTweak_SetConstants(FilmTweakConstants* c, float contrast, float brightness, float gamma, float saturation,
+static void filmtweak_setConstants(FilmTweakConstants* c, float contrast, float brightness, float gamma, float saturation,
                                    const float* color, const float* darkTint, const float* lightTint) {
     if (gamma < 0.5f)   // also protects against division by zero
         gamma = 0.5f;
-    // The command is zeroed by Renderer_AddCmd
+    // The command is zeroed by renderer_addCmd
     for (int i = 0; i < 3; i++) {
         c->contrast[i] = contrast;
         c->bias[i] = brightness + 0.5f - 0.5f * contrast;
@@ -385,12 +385,12 @@ static void FilmTweak_SetConstants(FilmTweakConstants* c, float contrast, float 
     c->params[1] = 1.0f / gamma;
 }
 
-static bool FilmTweak_IsOne(const float* v) {
+static bool filmtweak_isOne(const float* v) {
     return v[0] == 1.0f && v[1] == 1.0f && v[2] == 1.0f;
 }
 
 /** End frame callback (renderer.cpp): adds the r_gamma pass over the whole frame, if r_gamma changes anything. */
-static void FilmTweak_AddGammaCmd() {
+static void filmtweak_addGammaCmd() {
     if (!r_gamma || filmtweak_supported == 0)
         return;
     if (r_ignoreHwGamma && r_ignoreHwGamma->value.boolean)   // the game ignores r_gamma with it
@@ -400,18 +400,18 @@ static void FilmTweak_AddGammaCmd() {
     if (gamma == 1.0f)
         return;
 
-    FilmTweakCmd* cmd = (FilmTweakCmd*)Renderer_AddCmd(filmtweak_cmdType, sizeof(FilmTweakCmd));
+    FilmTweakCmd* cmd = (FilmTweakCmd*)renderer_addCmd(filmtweak_cmdType, sizeof(FilmTweakCmd));
     if (!cmd)
         return;
 
     // Whole frame from 0 0, the rectangle is cut to the render target in the backend
     cmd->width = 0x10000;
     cmd->height = 0x10000;
-    FilmTweak_SetConstants(&cmd->world, 1.0f, 0.0f, gamma, 1.0f, filmtweak_one, filmtweak_one, filmtweak_one);
+    filmtweak_setConstants(&cmd->world, 1.0f, 0.0f, gamma, 1.0f, filmtweak_one, filmtweak_one, filmtweak_one);
 }
 
 /** Scene callback (renderer.cpp): adds our render command after the scene, if the film tweaks change anything. */
-static void FilmTweak_SceneRendered(const refdef_t* refdef) {
+static void filmtweak_sceneRendered(const refdef_t* refdef) {
     if (!r_filmTweakEnable || !r_filmTweakEnable->value.boolean)
         return;
 
@@ -426,10 +426,10 @@ static void FilmTweak_SceneRendered(const refdef_t* refdef) {
 
     // Nothing to change - no pass at all
     if (contrast == 1.0f && brightness == 0.0f && gamma == 1.0f && saturation == 1.0f && skySaturation == 1.0f &&
-        FilmTweak_IsOne(color) && FilmTweak_IsOne(darkTint) && FilmTweak_IsOne(lightTint))
+        filmtweak_isOne(color) && filmtweak_isOne(darkTint) && filmtweak_isOne(lightTint))
         return;
 
-    FilmTweakCmd* cmd = (FilmTweakCmd*)Renderer_AddCmd(filmtweak_cmdType, sizeof(FilmTweakCmd));
+    FilmTweakCmd* cmd = (FilmTweakCmd*)renderer_addCmd(filmtweak_cmdType, sizeof(FilmTweakCmd));
     if (!cmd)
         return;
 
@@ -438,8 +438,8 @@ static void FilmTweak_SceneRendered(const refdef_t* refdef) {
     cmd->width = refdef->width;
     cmd->height = refdef->height;
     cmd->splitSky = (skySaturation != saturation) ? 1 : 0;
-    FilmTweak_SetConstants(&cmd->world, contrast, brightness, gamma, saturation, color, darkTint, lightTint);
-    FilmTweak_SetConstants(&cmd->sky, contrast, brightness, gamma, skySaturation, color, darkTint, lightTint);
+    filmtweak_setConstants(&cmd->world, contrast, brightness, gamma, saturation, color, darkTint, lightTint);
+    filmtweak_setConstants(&cmd->sky, contrast, brightness, gamma, skySaturation, color, darkTint, lightTint);
 }
 
 
@@ -449,7 +449,7 @@ static void RB_SetGammaRamp(uint16_t* ramp)
     // CoD2x: the hardware ramp stays identity, r_gamma is applied by the shader pass (R_EndFrame).
     // Without the pass (no pixel shader 2.0, no CoD2x render commands) the game ramp is kept, so r_gamma still works in fullscreen.
     uint16_t identity[256];
-    filmtweak_hwGammaRamp = (filmtweak_supported == 0 || !Renderer_CmdsAvailable());
+    filmtweak_hwGammaRamp = (filmtweak_supported == 0 || !renderer_cmdsAvailable());
     if (!filmtweak_hwGammaRamp) {
         for (int i = 0; i < 256; i++)
             identity[i] = (uint16_t)((i << 8) | i);
@@ -519,8 +519,8 @@ void filmtweak_init() {
     r_filmTweakDarkTint =       Dvar_RegisterVec3("r_filmTweakDarkTint", 1.0f, 1.0f, 1.0f, 0.0f, 2.0f, flags);
     r_filmTweakLightTint =      Dvar_RegisterVec3("r_filmTweakLightTint", 1.0f, 1.0f, 1.0f, 0.0f, 2.0f, flags);
 
-    filmtweak_cmdType = Renderer_RegisterCmd(FilmTweak_Cmd);
-    Renderer_AddSceneCallback(FilmTweak_SceneRendered);
-    Renderer_AddEndFrameCallback(FilmTweak_AddGammaCmd);
-    Renderer_AddReleaseCallback(FilmTweak_ReleaseResources);
+    filmtweak_cmdType = renderer_registerCmd(filmtweak_cmd);
+    renderer_addSceneCallback(filmtweak_sceneRendered);
+    renderer_addEndFrameCallback(filmtweak_addGammaCmd);
+    renderer_addReleaseCallback(filmtweak_releaseResources);
 }

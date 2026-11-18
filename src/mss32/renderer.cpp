@@ -6,11 +6,11 @@
  *     thread) calls rb_renderCommandTable[id] for each of them in order, without a range check. The table has the 34 commands
  *     of the game (0 = end of the list .. 33 = RB_TouchAllImagesCmd) followed by only two zeros (ids 34, 35) and other data.
  *     CoD2x uses the id RENDERER_CMD_ID for all its commands: the command starts with the type of our command, and our
- *     backend function Renderer_ExecCmd calls the function of the type.
+ *     backend function renderer_execCmd calls the function of the type.
  *   - Callbacks: R_RenderScene and R_EndFrame are replaced in the renderer function table gfx_funcs (filled by the engine
  *     after the renderer is loaded - checked every frame). The calls of R_ReleaseForShutdownOrReset (device destroyed or
  *     reset) are hooked, so all modules release their D3D objects before it.
- *   - Additional views (Renderer_RenderView): R_RenderScene is called once more with another refdef. Things to know:
+ *   - Additional views (renderer_renderView): R_RenderScene is called once more with another refdef. Things to know:
  *     - A scene is not one block of render commands. Each pass (clear, depth, opaque, effects, ...) reserves one place in the
  *       commands once per frame ("delayed drawing") and the commands of every view for that pass are chained to it, so two
  *       scenes would be drawn interleaved pass by pass, and the clear of the frame would be done only once, full screen.
@@ -98,21 +98,21 @@ static const unsigned int renderer_releaseCalls[] = { 0x00012e70, 0x0001385b };
 struct RendererCmd {
     uint16_t id;            // RENDERER_CMD_ID
     uint16_t byteCount;     // size of the command with the data, the backend moves to the next command by it
-    int32_t type;           // Renderer_RegisterCmd
+    int32_t type;           // renderer_registerCmd
 };
 
 // Type 0: viewport of an additional view
 struct RendererViewportCmd {
     int32_t x, y, width, height;
 };
-static void Renderer_ViewportCmd(const void* data);
+static void renderer_viewportCmd(const void* data);
 #define RENDERER_CMD_VIEWPORT       0
 
 // Type 1: end of an additional view (no data)
-static void Renderer_ViewEndCmd(const void* data);
+static void renderer_viewEndCmd(const void* data);
 #define RENDERER_CMD_VIEWEND        1
 
-static Renderer_CmdFunc_t renderer_cmdFuncs[RENDERER_MAX_CMD_TYPES] = { Renderer_ViewportCmd, Renderer_ViewEndCmd };
+static renderer_cmdFunc_t renderer_cmdFuncs[RENDERER_MAX_CMD_TYPES] = { renderer_viewportCmd, renderer_viewEndCmd };
 static int renderer_numCmdTypes = 2;
 
 // Backend (render thread): the viewport of the additional view being drawn
@@ -125,19 +125,19 @@ template <typename F> struct RendererCallbacks {
     int count;
     void add(F func) { if (count < RENDERER_MAX_CALLBACKS) funcs[count++] = func; }
 };
-static RendererCallbacks<Renderer_SceneFunc_t> renderer_sceneCallbacks;
-static RendererCallbacks<Renderer_Func_t> renderer_endFrameCallbacks;
-static RendererCallbacks<Renderer_Func_t> renderer_releaseCallbacks;
+static RendererCallbacks<renderer_sceneFunc_t> renderer_sceneCallbacks;
+static RendererCallbacks<renderer_func_t> renderer_endFrameCallbacks;
+static RendererCallbacks<renderer_func_t> renderer_releaseCallbacks;
 
 // Patches in the renderer DLL
 static unsigned int renderer_patchedGfx = 0;        // gfx_module_addr the patches are in, 0 = none
 
 // Original renderer functions, saved when ours are put into gfx_funcs
-static R_RenderScene_t renderer_R_RenderScene = NULL;
-static R_EndFrame_t renderer_R_EndFrame = NULL;
+static R_RenderScene_t renderer_gfxOriginalRenderScene = NULL;
+static R_EndFrame_t renderer_gfxOriginalEndFrame = NULL;
 
 // Additional views
-static bool renderer_inSceneCallbacks = false;      // Renderer_RenderView is allowed
+static bool renderer_inSceneCallbacks = false;      // renderer_renderView is allowed
 static bool renderer_viewsRendered = false;         // the viewport must be set back to the main view
 static bool renderer_viewsLastFrame = false;        // additional views were rendered in the last frame
 static const refdef_t* renderer_view = NULL;        // view being rendered
@@ -148,34 +148,34 @@ static const refdef_t* renderer_view = NULL;        // view being rendered
 // ======================================================================================================
 
 /** Backend function of our command id, called by RB_ExecuteRenderCommands in the order of the commands. */
-static void Renderer_ExecCmd(void** execState) {
+static void renderer_execCmd(void** execState) {
     const RendererCmd* cmd = (const RendererCmd*)*execState;
     *execState = (void*)((const char*)cmd + cmd->byteCount);
 
     // The quads collected before the command are drawn first, with their states
-    Renderer_FlushTess();
+    renderer_flushTess();
 
     if (cmd->type >= 0 && cmd->type < renderer_numCmdTypes && renderer_cmdFuncs[cmd->type])
         renderer_cmdFuncs[cmd->type](cmd + 1);
 }
 
-int Renderer_RegisterCmd(Renderer_CmdFunc_t func) {
+int renderer_registerCmd(renderer_cmdFunc_t func) {
     if (renderer_numCmdTypes >= RENDERER_MAX_CMD_TYPES)
         return -1;
     renderer_cmdFuncs[renderer_numCmdTypes] = func;
     return renderer_numCmdTypes++;
 }
 
-bool Renderer_CmdsAvailable() {
-    return renderer_patchedGfx && renderer_patchedGfx == gfx_module_addr && rb_renderCommandTable[RENDERER_CMD_ID] == (void*)Renderer_ExecCmd;
+bool renderer_cmdsAvailable() {
+    return renderer_patchedGfx && renderer_patchedGfx == gfx_module_addr && rb_renderCommandTable[RENDERER_CMD_ID] == (void*)renderer_execCmd;
 }
 
 /**
  * Space for a command at the end of the render command list. Like R_AddCmd* of the game, but 4 bytes are always left
  * for the end of the list that R_EndFrame_Internal adds.
  */
-void* Renderer_AddCmd(int type, int dataSize) {
-    if (!Renderer_CmdsAvailable() || type < 0 || type >= renderer_numCmdTypes || dataSize < 0)
+void* renderer_addCmd(int type, int dataSize) {
+    if (!renderer_cmdsAvailable() || type < 0 || type >= renderer_numCmdTypes || dataSize < 0)
         return NULL;
     char* list = s_cmdlist;
     if (!list)
@@ -201,12 +201,12 @@ void* Renderer_AddCmd(int type, int dataSize) {
 // Callbacks
 // ======================================================================================================
 
-void Renderer_AddSceneCallback(Renderer_SceneFunc_t func) { renderer_sceneCallbacks.add(func); }
-void Renderer_AddEndFrameCallback(Renderer_Func_t func) { renderer_endFrameCallbacks.add(func); }
-void Renderer_AddReleaseCallback(Renderer_Func_t func) { renderer_releaseCallbacks.add(func); }
+void renderer_addSceneCallback(renderer_sceneFunc_t func) { renderer_sceneCallbacks.add(func); }
+void renderer_addEndFrameCallback(renderer_func_t func) { renderer_endFrameCallbacks.add(func); }
+void renderer_addReleaseCallback(renderer_func_t func) { renderer_releaseCallbacks.add(func); }
 
 /** Releases the D3D objects of all modules. */
-static void Renderer_ReleaseModules() {
+static void renderer_releaseModules() {
     for (int i = 0; i < renderer_releaseCallbacks.count; i++)
         renderer_releaseCallbacks.funcs[i]();
 }
@@ -243,7 +243,7 @@ static void R_AddCmdSetViewport(int x, int y, int width, int height)
  * full render target here, so the clear keeps our rectangle. Without it, after another view it would be the rectangle of
  * that view, the clear would set the full viewport and wipe the screen.
  */
-static void Renderer_SetViewViewport() {
+static void renderer_setViewViewport() {
     const RendererViewportCmd* cmd = &renderer_backendViewport;
     D3DVIEWPORT9 viewport = { (DWORD)cmd->x, (DWORD)cmd->y, (DWORD)cmd->width, (DWORD)cmd->height, 0.0f, 1.0f };
     d3d9_device->SetViewport(&viewport);
@@ -254,13 +254,13 @@ static void Renderer_SetViewViewport() {
     dx_viewport[3] = dx_targetHeight;
 }
 
-static void Renderer_ViewportCmd(const void* data) {
+static void renderer_viewportCmd(const void* data) {
     renderer_backendViewport = *(const RendererViewportCmd*)data;
     renderer_backendInView = true;
-    Renderer_SetViewViewport();
+    renderer_setViewViewport();
 }
 
-static void Renderer_ViewEndCmd(const void* data) {
+static void renderer_viewEndCmd(const void* data) {
     (void)data;
     renderer_backendInView = false;
 }
@@ -281,7 +281,7 @@ static void RB_SetRenderTargetCmd(void** execState)
     // CoD2x: keep the rectangle of the additional view
     if (renderer_backendInView &&
         dx_targetWidth == *(int*)(dx_renderTargets + 0x0c) && dx_targetHeight == *(int*)(dx_renderTargets + 0x10))
-        Renderer_SetViewViewport();
+        renderer_setViewViewport();
     // CoD2x: End
 }
 
@@ -292,7 +292,7 @@ static void RB_SetRenderTargetCmd(void** execState)
  * of the effects (a crash on map_restart, when the effects are restarted). Like the draw part of FX_DrawAll, without the
  * sort: each effect is culled by the camera (vtable + 0x0c) and drawn (vtable + 0x10), nothing is changed.
  */
-static void Renderer_DrawEffects() {
+static void renderer_drawEffects() {
     typedef bool (__thiscall *FxCull_t)(void* effect);
     typedef void (__thiscall *FxDraw_t)(void* effect);
 
@@ -316,14 +316,14 @@ static void Renderer_DrawEffects() {
 }
 
 /** Target of the call instruction at the offset in the renderer DLL, 0 if it is not a call. */
-static unsigned int Renderer_CallTarget(unsigned int offset) {
+static unsigned int renderer_callTarget(unsigned int offset) {
     unsigned int call = gfx_module_addr + offset;
     return *(unsigned char*)call == 0xe8 ? call + 5 + *(int32_t*)(call + 1) : 0;
 }
 
-bool Renderer_RenderView(refdef_t* view) {
-    if (!renderer_inSceneCallbacks || !renderer_R_RenderScene || !Renderer_CmdsAvailable() ||
-        Renderer_CallTarget(RENDERER_SETVIEWPORT_CALL) != (unsigned int)R_AddCmdSetViewport)
+bool renderer_renderView(refdef_t* view) {
+    if (!renderer_inSceneCallbacks || !renderer_gfxOriginalRenderScene || !renderer_cmdsAvailable() ||
+        renderer_callTarget(RENDERER_SETVIEWPORT_CALL) != (unsigned int)R_AddCmdSetViewport)
         return false;
     char* frontEnd = frontEndDataOut;
     if (!frontEnd || view->width <= 0 || view->height <= 0)
@@ -336,7 +336,7 @@ bool Renderer_RenderView(refdef_t* view) {
     R_DoneRenderingViews();
 
     // The clear of the frame at the start of the view clears only its rectangle - without the command it would wipe the screen
-    RendererViewportCmd* viewport = (RendererViewportCmd*)Renderer_AddCmd(RENDERER_CMD_VIEWPORT, sizeof(RendererViewportCmd));
+    RendererViewportCmd* viewport = (RendererViewportCmd*)renderer_addCmd(RENDERER_CMD_VIEWPORT, sizeof(RendererViewportCmd));
     if (!viewport)
         return false;
     viewport->x = view->x;
@@ -371,13 +371,13 @@ bool Renderer_RenderView(refdef_t* view) {
 
     // The effects are only drawn again for the view, their state is updated once per frame by the main scene
     void* drawScheduledEffects = cod2_funcs_FX_DrawScheduledEffects;
-    cod2_funcs_FX_DrawScheduledEffects = (void*)Renderer_DrawEffects;
+    cod2_funcs_FX_DrawScheduledEffects = (void*)renderer_drawEffects;
 
     renderer_view = view;
-    renderer_R_RenderScene(view);
+    renderer_gfxOriginalRenderScene(view);
     R_EndView(0);
     R_DoneRenderingViews();
-    Renderer_AddCmd(RENDERER_CMD_VIEWEND, 0);
+    renderer_addCmd(RENDERER_CMD_VIEWEND, 0);
     renderer_view = NULL;
 
     cod2_funcs_FX_DrawScheduledEffects = drawScheduledEffects;
@@ -412,7 +412,7 @@ static void R_RenderScene(refdef_t* refdef)
     }
     // CoD2x: End
 
-    renderer_R_RenderScene(refdef);
+    renderer_gfxOriginalRenderScene(refdef);
 
     // CoD2x: End of the effects without culling by the previous frame
     if (fxNoPrevCull && fxHelper == fx_helper && *(int*)(fxHelper + FXHELPER_PREV_PLANES) == 0)
@@ -449,14 +449,14 @@ static void R_EndFrame()
     }
     // CoD2x: End
 
-    renderer_R_EndFrame();
+    renderer_gfxOriginalEndFrame();
 }
 
 // 10012270 (gfx)    void R_ReleaseForShutdownOrReset()
 static void R_ReleaseForShutdownOrReset()
 {
     // CoD2x: The device can not be reset or destroyed while the modules hold its objects
-    Renderer_ReleaseModules();
+    renderer_releaseModules();
     // CoD2x: End
 
     // Call the original function
@@ -475,8 +475,8 @@ void renderer_rendered() {
     // Our patches may already be there when this runs again for the same DLL (hot reload)
     void** slot = &rb_renderCommandTable[RENDERER_CMD_ID];
     if (*slot == NULL)
-        patch_int32((unsigned int)slot, (int32_t)Renderer_ExecCmd);
-    else if (*slot != (void*)Renderer_ExecCmd)
+        patch_int32((unsigned int)slot, (int32_t)renderer_execCmd);
+    else if (*slot != (void*)renderer_execCmd)
         logger_add("Renderer: render command %d is already used, CoD2x render commands are not available", RENDERER_CMD_ID);
 
     void** renderTargetSlot = &rb_renderCommandTable[RENDERER_RENDERTARGET_CMD];
@@ -485,7 +485,7 @@ void renderer_rendered() {
     else if (*renderTargetSlot != (void*)RB_SetRenderTargetCmd)
         logger_add("Renderer: unexpected render target command, additional views may draw over the screen");
 
-    unsigned int target = Renderer_CallTarget(RENDERER_SETVIEWPORT_CALL);
+    unsigned int target = renderer_callTarget(RENDERER_SETVIEWPORT_CALL);
     if (target == gfx_module_addr + RENDERER_SETVIEWPORT_FUNC)
         patch_call(gfx_module_addr + RENDERER_SETVIEWPORT_CALL, (unsigned int)R_AddCmdSetViewport);
     else if (target != (unsigned int)R_AddCmdSetViewport) {
@@ -502,11 +502,11 @@ void renderer_frame() {
         return;
 
     if (gfx_funcs_R_RenderScene && gfx_funcs_R_RenderScene != R_RenderScene) {
-        renderer_R_RenderScene = gfx_funcs_R_RenderScene;
+        renderer_gfxOriginalRenderScene = gfx_funcs_R_RenderScene;
         gfx_funcs_R_RenderScene = R_RenderScene;
     }
     if (gfx_funcs_R_EndFrame && gfx_funcs_R_EndFrame != R_EndFrame) {
-        renderer_R_EndFrame = gfx_funcs_R_EndFrame;
+        renderer_gfxOriginalEndFrame = gfx_funcs_R_EndFrame;
         gfx_funcs_R_EndFrame = R_EndFrame;
     }
 }
@@ -517,20 +517,20 @@ void renderer_frame() {
  */
 void renderer_unload() {
     if (gfx_funcs_R_RenderScene == R_RenderScene)
-        gfx_funcs_R_RenderScene = renderer_R_RenderScene;
+        gfx_funcs_R_RenderScene = renderer_gfxOriginalRenderScene;
     if (gfx_funcs_R_EndFrame == R_EndFrame)
-        gfx_funcs_R_EndFrame = renderer_R_EndFrame;
+        gfx_funcs_R_EndFrame = renderer_gfxOriginalEndFrame;
 
     if (renderer_patchedGfx && renderer_patchedGfx == gfx_module_addr) {
         // The render thread may still draw the previous frame with our commands and objects
         R_SyncRenderThread();
-        Renderer_ReleaseModules();
+        renderer_releaseModules();
 
-        if (Renderer_CmdsAvailable())
+        if (renderer_cmdsAvailable())
             patch_int32((unsigned int)&rb_renderCommandTable[RENDERER_CMD_ID], 0);
         if (rb_renderCommandTable[RENDERER_RENDERTARGET_CMD] == (void*)RB_SetRenderTargetCmd)
             patch_int32((unsigned int)&rb_renderCommandTable[RENDERER_RENDERTARGET_CMD], gfx_module_addr + RENDERER_RENDERTARGET_FUNC);
-        if (Renderer_CallTarget(RENDERER_SETVIEWPORT_CALL) == (unsigned int)R_AddCmdSetViewport)
+        if (renderer_callTarget(RENDERER_SETVIEWPORT_CALL) == (unsigned int)R_AddCmdSetViewport)
             patch_call(gfx_module_addr + RENDERER_SETVIEWPORT_CALL, gfx_module_addr + RENDERER_SETVIEWPORT_FUNC);
         for (int i = 0; i < RENDERER_RELEASE_CALLS; i++)
             patch_call(gfx_module_addr + renderer_releaseCalls[i], gfx_module_addr + RENDERER_RELEASE_FUNC);
