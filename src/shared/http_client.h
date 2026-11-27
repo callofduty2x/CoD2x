@@ -50,15 +50,24 @@ class HttpClient {
         mg_mgr_free(&mgr);
     }
 
+    // Processes the events of the connections (callbacks run inside). A call from a callback - a request started in
+    // onDone / onError and polled at once - does nothing: a nested mg_mgr_poll frees the connection the outer poll is
+    // still handling (crash). The outer poll, or the next one, processes the new request.
     void poll(int wait_time_ms = 0) {
+        if (polling)
+            return;
+        polling = true;
         mg_mgr_poll(&mgr, wait_time_ms);
+        polling = false;
     }
 
     // Poll until no active connections or max_time_ms reached
     void poll_max(int max_time_ms) {
+        if (polling)
+            return;
         auto start_time = mg_millis();
         while (mg_millis() - start_time < (uint64_t)max_time_ms) {
-            mg_mgr_poll(&mgr, 10); // Poll with a small wait time to avoid busy-waiting
+            poll(10); // Poll with a small wait time to avoid busy-waiting
 
             // The DNS connection stays open until the manager is freed, it is not a request
             bool active = false;
@@ -405,6 +414,7 @@ class HttpClient {
         uint64_t upload_last_progress_ms = 0; // Track last time we made progress for starvation detection
     };
     mg_mgr mgr;
+    bool polling = false;   // inside poll(), see there
 
 
     // Centralized error reporter to avoid duplicated error handling logic.

@@ -35,6 +35,7 @@
 #include "debug.h"
 #include "debug_pipe.h"
 #include "debug_input.h"
+#include "debug_screenshot.h"
 #include "module_detection.h"
 #include "xray.h"
 #include "../shared/iwd.h"
@@ -100,6 +101,7 @@ void hook_Com_Frame()
             debug_unload();
             debug_pipe_unload();
             debug_input_unload();
+            debug_screenshot_unload();
             common_unload();
             weapons_unload();
             radar_unload();
@@ -124,6 +126,7 @@ void hook_Com_Frame()
         cgame_frame();
         xray_frame();
         debug_input_frame();    // debug builds only
+        debug_screenshot_frame();   // debug builds only
     }
 
     // Shared & Server
@@ -234,6 +237,7 @@ void hook_CL_Init() {
     vmix_init();
     xray_init();
     debug_input_init(); // debug builds only: test input commands (aim, move, key, type, click)
+    debug_screenshot_init(); // debug builds only: debug_screenshot command (back buffer into a BMP)
 
     if (!DLL_HOTRELOAD) {
         ASM_CALL(RETURN_VOID, 0x00410a10);

@@ -50,10 +50,11 @@ void gsc_match_playerGetSetData(int action, scr_entref_t ref) {
 	}
 
 	// Update player data
+	// If this is first time we save player data, save also additional data about player
+	bool firstTime = !match.progressData.playerData.contains(array_key);
 	match.progressData.playerData[array_key]["key"] = array_key;
 	match.progressData.playerData[array_key]["uuid"] = player_uuid ? player_uuid : "";
-	// If this is first time we save player data, save also additional data about player
-	if (!match.progressData.playerData.contains(array_key)) {
+	if (firstTime) {
 		char buf[32];
 		time_to_iso8601(time_utc_ms(), buf, sizeof(buf));
 		match.progressData.playerData[array_key]["first_time"] = buf;

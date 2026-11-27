@@ -191,7 +191,7 @@ bool match_parse_json_match_data(const char* json_str, MatchData* match_data) {
         }
         
         if (map_count >= MAX_MAPS) {
-            match_data->error = "Too many maps (max " STRINGIFY(MAX_MAPS) ")";
+            match_data->error = "Too many maps (max " + std::to_string(MAX_MAPS) + ")";
             return false;
         }
         
@@ -245,7 +245,7 @@ bool match_parse_json_match_data(const char* json_str, MatchData* match_data) {
         if (!json_iter_array(json_str, path, [&](int idx, const char* val, int len) {
 
             if (team->num_players >= MAX_TEAM_PLAYERS) {
-                match_data->error = "Too many players in team " + std::to_string(teamNumber) + " (max " STRINGIFY(MAX_TEAM_PLAYERS) ")";
+                match_data->error = "Too many players in team " + std::to_string(teamNumber) + " (max " + std::to_string(MAX_TEAM_PLAYERS) + ")";
                 return false;
             }
 
@@ -756,9 +756,9 @@ void match_frame() {
 
     // Check if the match has timed out
     if (ticks_ms() > (match.start_tick + 5000) && (match.loading || match.downloading) && !match.activated) {
+        Com_Printf("Match %s timed out\n", match.loading ? "loading" : "downloading");
         match.loading = false;
         match.downloading = false;
-        Com_Printf("Match %s timed out\n", match.loading ? "loading" : "downloading");
     }
 }
 

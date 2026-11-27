@@ -6,6 +6,7 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 | Mod | Tests |
 |---|---|
 | `test_killfeed` | the killfeed: extended GSC `obituary` with icons, `cg_gameMessage*` cvars |
+| `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
 
 ## Run
 
@@ -60,6 +61,20 @@ The gametype uses zPAM's systems - copy `initTestSystems()` and the `main()` of 
 
 `println` prints only with `developer_script 1`; `logPrint` writes to `games_mp.log` always.
 
+## Automated runners
+
+A test mod that checks itself gets a runner `tests/test_<name>.py` (not inside the mod folder - everything there is
+zipped into the IWD). It uses `tests/testlib.py`: `Session` selects the mod, backs up the profile config, optionally
+starts the local match server, starts the debug game (or a dedicated server) and talks to it through the control pipe
+(`tools/game_pipe.py`), and at the end quits the game and restores the config; `check`, `request`, `wait_log`,
+`screenshot` and `match_control` do the rest. Model: `tests/test_match.py`.
+
+A test with a match uses the local match server `tools/match_server/match_server.py` (port 28999): the predefined
+match data are `tools/match_server/matches/<id>.json` (`5v5`: two maps, two teams of 5 + 1 substitute with the logins
+`tc-a1` .. `tc-a6`, `tc-b1` .. `tc-b6`), created with `match create "http://127.0.0.1:28999/match/<id>"`. Its control
+API lets a test serve other match data, answer with errors or late, and read what the game uploaded (`match_control`).
+The same server works for manual testing; the uploads of the game are printed and saved (see its `--help`).
+
 ## test_killfeed
 
 Gametype `test_killfeed`. You spawn right away with a scoped kar98k, M1 Garand and grenades. Six bots are added
@@ -113,3 +128,32 @@ cg_gameMessageOffsetY -100
 cg_gameMessageWidth 20                          the victim goes to the next line
 name "^1Very^2Long^3Player^4Name^5With^6Colors"  long names with "e16" (scr_test_case e16)
 ```
+
+## test_match
+
+The match system (`src/shared/match.cpp`, GSC functions in `gsc_match.cpp`) on a dedicated server, run automatically:
+
+```
+python tests/test_match.py           exit 0 = passed, 1 = a check failed, 2 = the server crashed
+python tests/test_match.py --keep    the server stays running at the end
+```
+
+The runner starts the local match server with a token and a dedicated server with the mod (no map: the first
+`match create` loads it), then creates matches through the control pipe and checks the console, the GSC results and
+what the match server received:
+
+- `match create` errors: unknown match (404), missing token (401), invalid match data (the error is uploaded), no
+  match server, a match server slower than the 5 s timeout
+- the match `5v5`: first map, `sv_hideServerIp` from the data, `matchGetData` of every value, a second create refused
+- bots with match logins (`test_playerSetUserinfo`): `matchPlayerIsAllowed`, `matchPlayerGetData` in team 1, team 2,
+  with an unknown login and without one
+- `matchSetData` / `matchPlayerSetData` / `matchUploadData` (the uploaded JSON, the error callback when the match server
+  answers 500), `matchClearData`
+- `matchRedownloadData`: a player added to the match data, a changed match id / map rotation refused
+- a map change keeps the match and its data; `matchCancel(reason)`, `match cancel` and `matchFinish`
+
+The gametype runs the GSC match functions on command: the runner sets `scr_test_cmd` to `<seq> <command> <args>`, the
+gametype writes `RESULT <seq> <key>=<value>` lines and `DONE <seq>` (commands: see `test_match.gsc`). The mod has its own
+`_callback_match.gsc`, so the one in `bin/windows/main` (it uploads on its own) does not run; it logs the match
+callbacks (`CALLBACK onStopGameType ... source=fast_restart activated=1`). Logs and uploads:
+`bin/windows/mods/test/match_results/`.
