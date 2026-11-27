@@ -10,6 +10,7 @@ extern int codecallback_test_onPlayerConnect;
 extern int codecallback_test_onPlayerConnect2;
 
 void gsc_test_playerGetName(scr_entref_t ref);
+void gsc_test_playerSetUserinfo(scr_entref_t ref);
 
 void gsc_test_returnUndefined();
 void gsc_test_returnBool();

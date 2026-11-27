@@ -21,6 +21,8 @@
  *   click <item>|<x> <y> [keyname]   moves the menu cursor to the item (name or text) or to x y (640x480) and clicks
  *   release                          releases every held button / key and stops aiming
  *
+ * Screenshots for the tests: debug_screenshot (debug_screenshot.cpp).
+ *
  * Buttons and keys are released by debug_input_frame() when their time is over (ms default: press / move 500, fire 50,
  * key 0 = down and up at once). Keys, characters and clicks are queued as system events (Sys_QueEvent) and handled at the
  * start of the next frame like Windows input.

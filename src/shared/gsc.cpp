@@ -27,6 +27,7 @@ scr_method_t scriptMethods[] =
 {
 	#if DEBUG
 	{"test_playerGetName", gsc_test_playerGetName, 0},
+	{"test_playerSetUserinfo", gsc_test_playerSetUserinfo, 0},
 	#endif
 
 	{"getIp", gsc_player_getip, 0},

@@ -50,3 +50,5 @@ zip/linux/libCoD2x.so
 
 # Runtime/test logs (e.g. direct.log, server.log from tools/test)
 *.log
+# Uploads saved by the local match server
+tools/match_server/uploads/

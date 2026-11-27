@@ -31,6 +31,23 @@ void gsc_test_playerGetName(scr_entref_t ref) {
 	Scr_AddString(client->name);
 }
 
+/**
+ * self test_playerSetUserinfo(key, value) - sets a key in the userinfo of the player, as if the client sent it (debug build only).
+ * Test bots have no way to set their userinfo, tests use it for keys like match_login.
+ */
+void gsc_test_playerSetUserinfo(scr_entref_t ref) {
+	int id = ref.entnum;
+
+	if ( id >= MAX_CLIENTS )
+	{
+		Scr_Error(va("entity %d is not a player", id));
+		return;
+	}
+
+	client_t *client = &svs_clients[id];
+	Info_SetValueForKey(client->userinfo, Scr_GetString(0), Scr_GetString(1));
+}
+
 
 
 

@@ -39,6 +39,10 @@ Players to shoot at: the test mod `test_killfeed` (`tools/test/select_test_mod.p
 `g_debugDamage 1` (every hit is logged as `PlayerDamage: ... hitLoc:head`) and cheats (`setviewpos`, `give ammo`).
 `scr_test_lineup 1` puts the bots in front of you again.
 
+Automated tests: `tests/test_<name>.py` built on `tests/testlib.py` (test mod, config backup, game or dedicated server,
+pipe, checks, screenshots) and the local match server `tools/match_server` for matches - see `tests/mods/README.md`,
+model `tests/test_match.py`. Write new end-to-end tests the same way.
+
 ## Pipe requests
 | Request | Reply |
 | --- | --- |
@@ -51,7 +55,7 @@ Players to shoot at: the test mod `test_killfeed` (`tools/test/select_test_mod.p
 Wire format: one UTF-8 line per request; reply = output lines + terminator line `\x1e` `ok` or `\x1e` `error <message>`.
 The test commands below make the reply `error` (tool exit code 1) when they fail; engine commands only print errors.
 
-## Test commands (debug_input.cpp)
+## Test commands (debug_input.cpp, debug_screenshot.cpp)
 | Command | What it does |
 | --- | --- |
 | `players` | id, team, health, distance, alive / dead and name of every player (`(you)` = this client) |
@@ -65,6 +69,7 @@ The test commands below make the reply `error` (tool exit code 1) when they fail
 | `menus [all]` | open menus (top first) and their shown items: cursor position of the center (640x480), item name, text, dvar |
 | `click <item>` / `click <x> <y>` `[keyname=MOUSE1]` | moves the menu cursor to the item (name or text, exact first, then a part of the text) or x y, and clicks |
 | `release` | releases every held button / key and stops aiming |
+| `debug_screenshot <file.bmp>` | saves the next frame (with the HUD) as a BMP, path relative to `bin/windows`; read from the back buffer, so it works with the window in the background (the game's `screenshot` / `screenshotJPEG` are black then). Wait for `debug_screenshot: wrote <file>` with `--wait-log` |
 
 Body parts: `head` (5 units over `j_head`, the joint at the bottom of the head - a shot at the joint itself hits the
 neck), `neck`, `chest`, `stomach`, `pelvis`, `shoulder_l/r`, `hand_l/r`, `knee_l/r`, `foot_l/r`, or any bone name.
