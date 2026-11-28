@@ -1,7 +1,9 @@
 #include "shared.h"
 
 #include <cstdio>
+#include <cstring>
 #include <cctype>
+#include <ctime>
 
 #if defined(_WIN32)
   #include <windows.h>
@@ -385,5 +387,38 @@ char* time_to_iso8601(uint64_t ms_epoch, char* buf, size_t buf_size) {
              tm_utc.tm_sec,
              millis);
 
+    return buf;
+}
+
+/*
+ * Convert an ISO 8601 UTC timestamp ("2026-11-20T19:00:00.000Z") into the local time of this computer:
+ * "2026-11-20 20:00", or only the day "2026-11-20" (withTime = false).
+ * A text that is not such a timestamp is copied as it is.
+ *
+ * Returns: buf pointer (for convenience).
+ */
+char* time_iso8601_to_local(const char* iso, bool withTime, char* buf, size_t buf_size) {
+    snprintf(buf, buf_size, "%s", iso);
+
+    struct tm tm_utc = {};
+    size_t length = strlen(iso);
+    if (length == 0 || iso[length - 1] != 'Z' ||
+        sscanf(iso, "%4d-%2d-%2dT%2d:%2d", &tm_utc.tm_year, &tm_utc.tm_mon, &tm_utc.tm_mday, &tm_utc.tm_hour, &tm_utc.tm_min) != 5)
+        return buf;
+    tm_utc.tm_year -= 1900;
+    tm_utc.tm_mon -= 1;
+
+    struct tm tm_local;
+#if defined(_WIN32)
+    time_t seconds = _mkgmtime(&tm_utc);
+    if (seconds == (time_t)-1 || localtime_s(&tm_local, &seconds) != 0)
+        return buf;
+#else
+    time_t seconds = timegm(&tm_utc);
+    if (seconds == (time_t)-1 || localtime_r(&seconds, &tm_local) == NULL)
+        return buf;
+#endif
+
+    strftime(buf, buf_size, withTime ? "%Y-%m-%d %H:%M" : "%Y-%m-%d", &tm_local);
     return buf;
 }

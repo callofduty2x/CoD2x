@@ -36,9 +36,9 @@
 #define mouse_offset_y_arr          (((int*)0x0098fdb0))
 #define mouse_offset_index          (*((int*)0x0098fdb8))
 
-#define menu_cursorX                DISPLAYCONTEXT_CURSOR_X(ui_displayContext)
-#define menu_cursorY                DISPLAYCONTEXT_CURSOR_Y(ui_displayContext)
-#define menu_loaded                 (DISPLAYCONTEXT_MENUCOUNT(ui_displayContext) > 0)  // menus are loaded (Q3 UI_MouseEvent: Menu_Count() > 0)
+#define menu_cursorX                (ui_displayContext->cursorx)
+#define menu_cursorY                (ui_displayContext->cursory)
+#define menu_loaded                 (ui_displayContext->menuCount > 0)  // menus are loaded (Q3 UI_MouseEvent: Menu_Count() > 0)
 
 #define win_hwnd                    (*((HWND*)0x00d7713c))
 #define win_isActivated             (*((int*)0x00d77144))

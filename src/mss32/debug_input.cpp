@@ -576,66 +576,66 @@ static void debug_input_cmdType() {
 
 
 /** Cursor position (640x480) of the center of a menu item, like the item hit test sees it. */
-static void debug_input_itemCenter(char* item, float* x, float* y) {
-    float* r = WINDOWDEF_RECT(item);
-    float rx = r[0], ry = r[1], rw = r[2], rh = r[3];
-    CalcScreenPlacement(&rx, &ry, &rw, &rh, WINDOWDEF_HORZALIGN(item), WINDOWDEF_VERTALIGN(item));
+static void debug_input_itemCenter(itemDef_t* item, float* x, float* y) {
+    const rectDef_t& r = item->window.rect;
+    float rx = r.x, ry = r.y, rw = r.w, rh = r.h;
+    CalcScreenPlacement(&rx, &ry, &rw, &rh, r.horzAlign, r.vertAlign);
     *x = (rx + rw / 2) / scrPlace_scaleVirtualToFull[0];
     *y = (ry + rh / 2) / scrPlace_scaleVirtualToFull[1];
 }
 
 /** True if the item is drawn: visible and its showDvar / hideDvar condition allows it (like the item hit test 00542330). */
-static bool debug_input_itemShown(char* item) {
-    if (!item || !(WINDOWDEF_FLAGS(item) & WINDOW_VISIBLE)) {
+static bool debug_input_itemShown(itemDef_t* item) {
+    if (!item || !(item->window.flags & WINDOW_VISIBLE)) {
         return false;
     }
-    return !(ITEMDEF_CVARFLAGS(item) & (CVAR_SHOW | CVAR_HIDE)) || Item_EnableShowViaCvar(item, CVAR_SHOW);
+    return !(item->dvarFlags & (CVAR_SHOW | CVAR_HIDE)) || Item_EnableShowViaCvar(item, CVAR_SHOW);
 }
 
 /** True if the item reacts to the mouse: its enableDvar / disableDvar condition allows it. */
-static bool debug_input_itemEnabled(char* item) {
-    return !(ITEMDEF_CVARFLAGS(item) & (CVAR_ENABLE | CVAR_DISABLE)) || Item_EnableShowViaCvar(item, CVAR_ENABLE);
+static bool debug_input_itemEnabled(itemDef_t* item) {
+    return !(item->dvarFlags & (CVAR_ENABLE | CVAR_DISABLE)) || Item_EnableShowViaCvar(item, CVAR_ENABLE);
 }
 
 /** Text of the item without codes and the '@' of a localized string key, lowercase if lower. */
-static void debug_input_itemText(char* item, char* out, size_t size, bool lower) {
-    const char* text = ITEMDEF_TEXT(item);
+static void debug_input_itemText(itemDef_t* item, char* out, size_t size, bool lower) {
+    const char* text = item->text;
     debug_input_cleanText(text && text[0] == '@' ? text + 1 : text, out, size, lower);
 }
 
 
 // menus [all]
 static void debug_input_cmdMenus() {
-    char* dc = ui_displayContext;   // static in the exe, never NULL
+    displayContextDef_t* dc = ui_displayContext;   // static in the exe, never NULL
     if (Cmd_Argc() >= 2 && Q_stricmp(Cmd_Argv(1), "all") == 0) {
-        for (int i = 0; i < DISPLAYCONTEXT_MENUCOUNT(dc); i++) {
-            const char* name = WINDOWDEF_NAME(DISPLAYCONTEXT_MENUS(dc)[i]);
+        for (int i = 0; i < dc->menuCount; i++) {
+            const char* name = dc->menus[i]->window.name;
             Com_Printf("%s\n", name ? name : "(no name)");
         }
         return;
     }
 
-    Com_Printf("cursor %d %d, menu input %s\n", DISPLAYCONTEXT_CURSOR_X(dc), DISPLAYCONTEXT_CURSOR_Y(dc), (cls_keyCatchers & KEYCATCH_UI) ? "yes" : "no");
+    Com_Printf("cursor %d %d, menu input %s\n", dc->cursorx, dc->cursory, (cls_keyCatchers & KEYCATCH_UI) ? "yes" : "no");
 
-    for (int m = DISPLAYCONTEXT_OPENMENUCOUNT(dc) - 1; m >= 0; m--) {
-        char* menu = DISPLAYCONTEXT_MENUSTACK(dc)[m];
-        int flags = WINDOWDEF_FLAGS(menu);
-        Com_Printf("menu %s%s%s\n", WINDOWDEF_NAME(menu) ? WINDOWDEF_NAME(menu) : "(no name)",
+    for (int m = dc->openMenuCount - 1; m >= 0; m--) {
+        menuDef_t* menu = dc->menuStack[m];
+        int flags = menu->window.flags;
+        Com_Printf("menu %s%s%s\n", menu->window.name ? menu->window.name : "(no name)",
             (flags & WINDOW_VISIBLE) ? "" : " (hidden)", (flags & WINDOW_HASFOCUS) ? " (focus)" : "");
-        for (int i = 0; i < MENUDEF_ITEMCOUNT(menu); i++) {
-            char* item = MENUDEF_ITEMS(menu)[i];
+        for (int i = 0; i < menu->itemCount; i++) {
+            itemDef_t* item = menu->items[i];
             if (!debug_input_itemShown(item)) {
                 continue;
             }
             char text[128];
             debug_input_itemText(item, text, sizeof(text), false);
-            const char* name = WINDOWDEF_NAME(item);
+            const char* name = item->window.name;
             if (!text[0] && !name) {
                 continue; // decoration
             }
             float x, y;
             debug_input_itemCenter(item, &x, &y);
-            const char* dvar = ITEMDEF_DVAR(item);
+            const char* dvar = item->dvar;
             Com_Printf("  %4.0f %4.0f  %-24s %s%s%s%s\n", x, y, name ? name : "-", text,
                 dvar ? "  dvar " : "", dvar ? dvar : "", debug_input_itemEnabled(item) ? "" : "  (disabled)");
         }
@@ -644,25 +644,25 @@ static void debug_input_cmdMenus() {
 
 
 /** Shown and enabled item of the visible open menus by name or text (exact, case-insensitive), else the first whose text contains it. Top menu first. */
-static char* debug_input_findItem(const char* wanted) {
-    char* dc = ui_displayContext;
+static itemDef_t* debug_input_findItem(const char* wanted) {
+    displayContextDef_t* dc = ui_displayContext;
     char lowWanted[128];
     debug_input_cleanText(wanted, lowWanted, sizeof(lowWanted), true);
 
-    char* partial = NULL;
-    for (int m = DISPLAYCONTEXT_OPENMENUCOUNT(dc) - 1; m >= 0; m--) {
-        char* menu = DISPLAYCONTEXT_MENUSTACK(dc)[m];
-        if (!(WINDOWDEF_FLAGS(menu) & WINDOW_VISIBLE)) {
+    itemDef_t* partial = NULL;
+    for (int m = dc->openMenuCount - 1; m >= 0; m--) {
+        menuDef_t* menu = dc->menuStack[m];
+        if (!(menu->window.flags & WINDOW_VISIBLE)) {
             continue;
         }
-        for (int i = 0; i < MENUDEF_ITEMCOUNT(menu); i++) {
-            char* item = MENUDEF_ITEMS(menu)[i];
+        for (int i = 0; i < menu->itemCount; i++) {
+            itemDef_t* item = menu->items[i];
             if (!debug_input_itemShown(item) || !debug_input_itemEnabled(item)) {
                 continue;
             }
             char text[128], name[128];
             debug_input_itemText(item, text, sizeof(text), true);
-            debug_input_cleanText(WINDOWDEF_NAME(item), name, sizeof(name), true);
+            debug_input_cleanText(item->window.name, name, sizeof(name), true);
             if (strcmp(name, lowWanted) == 0 || strcmp(text, lowWanted) == 0) {
                 return item;
             }
@@ -693,7 +693,7 @@ static void debug_input_cmdClick() {
         y = (float)atoi(Cmd_Argv(2));
         keyArg = 3;
     } else {
-        char* item = debug_input_findItem(Cmd_Argv(1));
+        itemDef_t* item = debug_input_findItem(Cmd_Argv(1));
         if (!item) {
             debug_input_error("no visible item '%s' in the open menus (see menus)", Cmd_Argv(1));
             return;
