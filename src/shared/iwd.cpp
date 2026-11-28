@@ -43,14 +43,42 @@
 
 // Define embedded files
 // The file name depends on the name used in CMakeLists.txt - file name is used with non-alphanumeric characters replaced by '_'
+// Only the client has the CoD2x IWD files (CMakeLists.txt embeds them only into mss32.dll)
+#if COD2X_WIN32
 extern "C" {
     EMBEDDED_FILE_DECLARATIONS(iw_CoD2x_01_iwd)
+    EMBEDDED_FILE_DECLARATIONS(iw_CoD2x_02_iwd)
 }
+#endif
 
 #define NUM_IW_IWDS 25 // Original
-#define NUM_IW_COD2X_IWDS 1 // New CoD2x iwds
 
-extern dvar_t* g_cod2x;
+// CoD2x IWD files (main/iw_CoD2x_NN.iwd) - assets of the client: menus, materials, images.
+//   - Only the client has them. They are embedded in mss32.dll and written into main; on every start of the file
+//     system the file is compared with the embedded one and replaced if it differs, other iw_CoD2x_* files are deleted.
+//   - The client loads them by itself on every server (iwd_cod2xIwdIsLoaded) and they are not part of the pure check:
+//     their files are opened even if the server does not have the IWD (FS_IwdIsPure) and their checksums are not sent
+//     to the server (FS_ReferencedIwdPureChecksums). The server does not need them, so a new one can be added in any
+//     version, without a new protocol.
+//   - Order: a higher number wins over a lower one and over the original iw_NN files, IWD files of mods win over them.
+//   - A released file is not changed, new assets get the next number (iw_CoD2x_01 is the file of 1.4.5.1 - 1.4.6.x).
+//   - They are loaded also on vanilla and older CoD2x servers: what changes the game there is gated by g_cod2x in the code.
+#define IWD_COD2X_PREFIX "iw_CoD2x_"
+#if COD2X_WIN32
+struct iwd_cod2xIwd_t {
+    const char* name;
+    const unsigned char* start;
+    const unsigned char* end;
+};
+static const iwd_cod2xIwd_t iwd_cod2xIwds[] = {
+    { IWD_COD2X_PREFIX "01", EMBEDDED_FILE_SYMBOLS(iw_CoD2x_01_iwd) }, // 1.4.5.1: radar images, main menu
+    { IWD_COD2X_PREFIX "02", EMBEDDED_FILE_SYMBOLS(iw_CoD2x_02_iwd) }, // 1.4.7.1
+};
+#define NUM_IW_COD2X_IWDS ((int)(sizeof(iwd_cod2xIwds) / sizeof(iwd_cod2xIwds[0])))
+#else
+#define NUM_IW_COD2X_IWDS 0 // The server has none, the files of older versions are deleted
+#endif
+
 dvar_t* com_writeConfig = NULL;
 
 
@@ -68,13 +96,24 @@ static void iwd_cleanupCoD2xIwdFiles() {
     char mainDir[MAX_OSPATH * 2] = {0};
     snprintf(mainDir, sizeof(mainDir), "%s%smain", (const char*)fs_basePath->value.string, sep);
 
-    auto shouldDelete = [](const char* filename) -> bool {
+    // Testing version of an IWD: iw_CoD2x_xx_1.4.5.1-test.1.iwd  vs  iw_CoD2x_xx.iwd
+    // CI builds: iw_CoD2x_xx_1.4.6.9-dev.abc1234.iwd, iw_CoD2x_xx_1.4.6.9-language.abc1234.iwd, iw_CoD2x_xx_1.4.6.9-pr.12.iwd
+    // versionPart is the rest of the file name after the IWD name
+    auto isOtherTestVersion = [](const char* versionPart) -> bool {
+        if (*versionPart == '.')
+            return false; // release version
+        if (APP_VERSION_IS_TEST)
+            return FS_FilenameCompare(versionPart, "_" APP_VERSION ".iwd") != 0; // not exactly the current test version (-test.1 vs -test.10), delete it
+        return true; // if it does not end with .iwd, delete it (it's a testing version)
+    };
+
+    auto shouldDelete = [&isOtherTestVersion](const char* filename) -> bool {
         // Only consider IWD files
         const char* dot = strrchr(filename, '.');
         if (!dot || FS_FilenameCompare(dot, ".iwd") != 0) return false;
 
         // Must start with iw_CoD2x_
-        const char* prefix = "iw_CoD2x_";
+        const char* prefix = IWD_COD2X_PREFIX;
         size_t prefixLen = strlen(prefix);
         if (I_strnicmp(filename, prefix, prefixLen) != 0) return false;
 
@@ -84,24 +123,11 @@ static void iwd_cleanupCoD2xIwdFiles() {
         }
         int num = (filename[prefixLen] - '0') * 10 + (filename[prefixLen + 1] - '0');
 
-        // Delete higher-numbered IWDs (downgrade protection)
+        // Delete higher-numbered IWDs (downgrade protection; the server has no CoD2x IWD files - all of them)
         if (num > NUM_IW_COD2X_IWDS) return true;
 
         // Delete testing versions
-        // iw_CoD2x_xx_1.4.5.1-test.1.iwd  vs  iw_CoD2x_xx.iwd
-        const char* versionPart = filename + prefixLen + 2; // after the two digits
-        if (*versionPart != '.') {
-            if (APP_VERSION_IS_TEST) {
-                // Ignore current test version
-                if (strstr(versionPart, APP_VERSION) == nullptr) {
-                    return true; // if it does not contain current test version, delete it
-                }
-            } else {
-                return true; // if it does not end with .iwd, delete it (it's a testing version)
-            }
-        }
-
-        return false;
+        return isOtherTestVersion(filename + prefixLen + 2); // after the two digits
     };
 
 
@@ -141,13 +167,28 @@ static void iwd_cleanupCoD2xIwdFiles() {
 void iwd_extractFiles(const char* out_path, const unsigned char* start, const unsigned char* end) {
     size_t size = (size_t)(end - start);
 
-    // Check if file already exists and has the correct size
+    // Check if file already exists with the same content
     struct stat st;
     if (stat(out_path, &st) == 0) {
+        bool same = false;
         if ((size_t)st.st_size == size) {
-            return; // file already exists and size matches
+            // The same size is not enough - a changed IWD can have the same size (changed font metrics)
+            FILE* existing = fopen(out_path, "rb");
+            if (existing) {
+                same = true;
+                unsigned char buffer[65536];
+                for (size_t offset = 0; same && offset < size; ) {
+                    size_t chunk = size - offset < sizeof(buffer) ? size - offset : sizeof(buffer);
+                    same = fread(buffer, 1, chunk, existing) == chunk && memcmp(buffer, start + offset, chunk) == 0;
+                    offset += chunk;
+                }
+                fclose(existing);
+            }
+        }
+        if (same) {
+            return; // file already exists with the same content
         } else {
-            // file exists but size does not match, delete it
+            // file exists but its content is different, delete it
             int result = remove(out_path);
             if (result != 0) {
                 Com_Error(ERR_FATAL, "Error while extracting IWD file to '%s'. Error while deleting existing file: %s\n", out_path, strerror(errno));
@@ -172,25 +213,116 @@ void iwd_extractFiles(const char* out_path, const unsigned char* start, const un
 }
 
 /**
+ * Path of an embedded iwd file in the main folder, false if fs_basepath is not set
+ *   path/main/iw_CoD2x_01.iwd
+ *   path/main/iw_CoD2x_01_1.4.5.1-test.1.iwd - for test versions, file will be deleted
+ */
+bool iwd_getIwdFilePathInMain(const char* iwdFileName, char* path, size_t size) {
+    dvar_t* fs_basePath = Dvar_GetDvarByName("fs_basepath"); // installation directory of the game
+    if (!fs_basePath || !fs_basePath->value.string || fs_basePath->value.string[0] == '\0')
+        return false;
+
+    const char* pathSeparator = WL("\\", "/");
+    const char* testVersion = APP_VERSION_IS_TEST ? "_" APP_VERSION : "";
+    snprintf(path, size, "%s%smain%s%s%s.iwd", (const char*)fs_basePath->value.string, pathSeparator, pathSeparator, iwdFileName, testVersion);
+    return true;
+}
+
+/**
  * Extract embedded iwd file file into main folder
  */
 void iwd_extractIwdFileToMain(const char* iwdFileName, const unsigned char* start, const unsigned char* end) {
-    
-    dvar_t* fs_basePath = Dvar_GetDvarByName("fs_basepath"); // installation directory of the game
-
-    if (!fs_basePath || !fs_basePath->value.string || fs_basePath->value.string[0] == '\0') {
+    char newFile[MAX_OSPATH * 2];
+    if (!iwd_getIwdFilePathInMain(iwdFileName, newFile, sizeof(newFile))) {
         Com_Error(ERR_FATAL, "Error while extracting IWD file '%s' into main folder. Dvar fs_basepath not found\n", iwdFileName);
         return;
     }
 
-    const char* pathSeparator = WL("\\", "/");
-    const char* testVersion = APP_VERSION_IS_TEST ? va("_%s", APP_VERSION) : "";
-    // path/main/iw_CoD2x_01.iwd
-    // path/main/iw_CoD2x_01_1.4.5.1-test.1.iwd - for test versions, file will be deleted
-    const char* newFile = va("%s%smain%s%s%s.iwd", (const char*)fs_basePath->value.string, pathSeparator, pathSeparator, iwdFileName, testVersion);
-
     iwd_extractFiles(newFile, start, end);
 }
+
+
+#if COD2X_WIN32
+
+/**
+ * Index of the CoD2x IWD file (iwd_cod2xIwds) with this file name, -1 if it is not one of this version.
+ * fileName is with or without ".iwd": "iw_CoD2x_01.iwd", test versions "iw_CoD2x_01_1.4.5.1-test.1.iwd"
+ */
+static int iwd_cod2xIwdIndex(const char* fileName) {
+    for (int i = 0; i < NUM_IW_COD2X_IWDS; i++) {
+        char name[MAX_QPATH];
+        snprintf(name, sizeof(name), "%s%s", iwd_cod2xIwds[i].name, APP_VERSION_IS_TEST ? "_" APP_VERSION : "");
+        size_t length = strlen(name);
+        if (I_strnicmp(fileName, name, length) == 0 && (fileName[length] == '\0' || FS_FilenameCompare(fileName + length, ".iwd") == 0))
+            return i;
+    }
+    return -1;
+}
+
+/**
+ * If the client loads the CoD2x IWD file. The server does not check these files, so the client decides alone -
+ * the place for a condition of one file (only in the menu, only on servers with some protocol, ...).
+ */
+static bool iwd_cod2xIwdIsLoaded(int index) {
+    (void)index;
+    return true;
+}
+
+/**
+ * True if the loaded IWD is a CoD2x IWD file written by this client: main/iw_CoD2x_NN.iwd in fs_basepath.
+ * Not a file with that name in a mod folder or another path - those are checked by pure servers like any other IWD.
+ */
+static bool iwd_isCoD2xIwd(iwd_t* iwd) {
+    int index = iwd_cod2xIwdIndex(iwd->iwdBasename);
+    if (index < 0)
+        return false;
+
+    char path[MAX_OSPATH * 2];
+    return iwd_getIwdFilePathInMain(iwd_cod2xIwds[index].name, path, sizeof(path)) && FS_FilenameCompare(iwd->iwdFilename, path) == 0;
+}
+
+// Returns 1 if the IWD can be used on the connected server: not connected to a pure server, or the server has an IWD
+// with the same checksum. FS_FOpenFileRead and the file list skip the files of other IWDs.
+// 004219e0    int32_t FS_IwdIsPure(void* iwd @ edx)
+int FS_IwdIsPure(iwd_t* iwd) {
+    // Call the original function
+    int ret;
+    ASM_CALL(RETURN(ret), 0x004219e0, 0, EDX(iwd));
+
+    // CoD2x: the CoD2x IWD files are not checked, the server does not have them
+    if (!ret && iwd_isCoD2xIwd(iwd))
+        ret = 1;
+    // CoD2x: End
+
+    return ret;
+}
+int FS_IwdIsPure_Win32() {
+    iwd_t* iwd;
+    ASM( movr, iwd, "edx" );
+
+    return FS_IwdIsPure(iwd);
+}
+
+// Returns the pure checksums of the IWDs the client has read files from ("@ sum sum ... checksum"), sent to a pure
+// server by the "cp" command (CL_SendPureChecksums). The server drops a client with a checksum it does not have.
+// 0043c330    char* FS_ReferencedIwdPureChecksums()
+char* FS_ReferencedIwdPureChecksums() {
+    // CoD2x: the CoD2x IWD files are not sent, the server does not have them
+    for (searchpath_t* sp = fs_searchpaths; sp; sp = sp->next) {
+        if (sp->iwd && sp->iwd->referenced && iwd_isCoD2xIwd(sp->iwd)) {
+            sp->iwd->referenced = 0;
+            Com_DPrintf("CoD2x IWD is not sent to the pure server: %s\n", sp->iwd->iwdBasename);
+        }
+    }
+    // CoD2x: End
+
+    // Call the original function
+    char* ret;
+    ASM_CALL(RETURN(ret), 0x0043c330);
+    return ret;
+}
+
+#endif // COD2X_WIN32
 
 
 /**
@@ -199,7 +331,7 @@ void iwd_extractIwdFileToMain(const char* iwdFileName, const unsigned char* star
  * iwd might be "main/zpam_maps_v4"
  * base might be "main"
  */
-qboolean FS_iwIwd(char *iwd, const char *base, int cod2x_version)
+qboolean FS_iwIwd(char *iwd, const char *base)
 {
 	char *pszLoc;
 	char szFile[MAX_QPATH];
@@ -212,27 +344,10 @@ qboolean FS_iwIwd(char *iwd, const char *base, int cod2x_version)
 			return qtrue;
 	}
 
-    // CoD2x: New iwds
-    int numCoD2xIwds = 0;
-    switch (cod2x_version)
+    // CoD2x: the CoD2x IWD files (iw_CoD2x_NN, any number and test version) are files of the game for the client and
+    // the server: they are not downloaded from a server and do not make the server modded
     {
-        case 0: 
-        case 1: 
-        case 2: 
-        case 3: 
-        case 4: 
-            numCoD2xIwds = 0; 
-            break;
-
-        // Since 1.4.5.1
-        case 5: 
-        default:
-            numCoD2xIwds = 1; 
-            break;
-    }
-    for ( i = 0; i < numCoD2xIwds; ++i )
-    {
-        const char *filename = va("%s/iw_CoD2x_%02d", base, i + 1); // check if it starts with this
+        const char *filename = va("%s/" IWD_COD2X_PREFIX, base); // check if it starts with this
         if ( !I_strnicmp(iwd, filename, strlen(filename)) )
             return qtrue;
     }
@@ -263,10 +378,10 @@ qboolean FS_iwIwd(char *iwd, const char *base, int cod2x_version)
 qboolean FS_iwIwd_Win32() {
 	char* iwd;  ASM( movr, iwd,  "edi" );
     char* base; ASM( movr, base, "ebx" );
-    return FS_iwIwd(iwd, base, true);
+    return FS_iwIwd(iwd, base);
 }
 qboolean FS_iwIwd_Linux(char *iwd, const char *base) {
-    return FS_iwIwd(iwd, base, true);
+    return FS_iwIwd(iwd, base);
 }
 
 
@@ -419,15 +534,6 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
             // The map / devmap command starting the listen server loads its files before the map is checked (iwd_beforeMapCommand)
             bool isListenServer = (COD2X_WIN32 && sv_running && sv_running->value.boolean && clientState != CLIENT_STATE_DISCONNECTED) || iwd_listenServerStarting;
 
-            // We need to decide if we will load CoD2x IWD files or not
-            // We might be connecting to older server that does not have newer CoD2x IWD files, causing impure client error because client has loaded files that server does not have
-            // When connecting to server, g_cod2x is systeminfo variable, meaning it will get synced with the client (g_cod2x will be set on server's g_cod2x value)
-            // For servers before 1.4.5.1, g_cod2x is not systeminfo cvar, meaning the value is 0
-            // For servers since version 1.4.5.1, g_cod2x is systeminfo cvar, meaning the value is synced with the client on early stage of connection
-            int cod2x_version = APP_VERSION_PROTOCOL;
-            if (g_cod2x && COD2X_WIN32 && clientState >= CLIENT_STATE_CONNECTING && isListenServer == false) {
-                cod2x_version = g_cod2x->value.integer; // 0 for 1.3 and <1.4.5.1 servers, 5 for 1.4.5.1 (and so on for new versions)
-            }
             if (i == 0) {
                 const char* fs_basepath = Dvar_GetString("fs_basepath");
                 const char* systeminfo = CL_GetConfigString(CS_SYSTEMINFO);
@@ -435,7 +541,6 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
                 iwd_processedLog("Processing directory ^9%s^7\n", directory);
                 iwd_processedLog("  fs_basepath:        ^9%s^7\n", (fs_basepath && fs_basepath[0]) ? fs_basepath : "(empty)");
                 iwd_processedLog("  fs_game:            ^9%s^7\n", (fs_game && fs_game[0]) ? fs_game : "(empty)");
-                iwd_processedLog("  CoD2x version:      ^9%d^7\n", cod2x_version);
 
                 // Print each file required by the server on its own line, quoted, so the
                 // exact tokens are visible (this is what the loaded files are matched against)
@@ -458,9 +563,25 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
             int len = dot ? (int)(dot - result[i]) : (int)strlen(result[i]);
             snprintf(iwIwdName, sizeof(iwIwdName), "/%.*s", len, result[i]);
 
+            bool allowFileToBeLoaded = false;
+
+            // CoD2x IWD files: the client decides alone, on every server - the server does not check them (see
+            // iwd_cod2xIwds). Only main/iw_CoD2x_NN.iwd written by this version, a file with such a name in another
+            // folder is handled as a file of a mod by the rules below.
+            if (I_strnicmp(result[i], IWD_COD2X_PREFIX, strlen(IWD_COD2X_PREFIX)) == 0) {
+                int index = iwd_cod2xIwdIndex(result[i]);
+                char path[MAX_OSPATH * 2];
+                char cod2xPath[MAX_OSPATH * 2];
+                snprintf(path, sizeof(path), "%s\\%s", directory, result[i]);
+                if (index >= 0 && iwd_getIwdFilePathInMain(iwd_cod2xIwds[index].name, cod2xPath, sizeof(cod2xPath)) &&
+                    FS_FilenameCompare(path, cod2xPath) == 0 && iwd_cod2xIwdIsLoaded(index)) {
+                    allowFileToBeLoaded = true;
+                    snprintf(reason, sizeof(reason), "CoD2x file");
+                }
+            }
             // Is file "iw_00" - "iw_15" or starts with "localized_"
-            bool allowFileToBeLoaded = FS_iwIwd(iwIwdName, "", cod2x_version);
-            if (allowFileToBeLoaded) {
+            else if (FS_iwIwd(iwIwdName, "")) {
+                allowFileToBeLoaded = true;
                 snprintf(reason, sizeof(reason), "original IW / localized file");
             }
 
@@ -777,12 +898,25 @@ void FS_RegisterDvars() {
         // Com_RegisterDvars()
         ASM_CALL(RETURN_VOID, ADDR(0x00434040, 0x08061d90));
 
-        // Cleanup old CoD2x IWD files that are no longer needed
-        iwd_cleanupCoD2xIwdFiles();
-
-        // Extract embedded iw_CoD2x_01.iwd file into main folder
-        iwd_extractIwdFileToMain("iw_CoD2x_01", EMBEDDED_FILE_SYMBOLS(iw_CoD2x_01_iwd));
+        #if COD2X_LINUX
+            // The server has no CoD2x IWD files, delete the files of older versions
+            iwd_cleanupCoD2xIwdFiles();
+        #endif
     }
+
+    #if COD2X_WIN32
+        // CoD2x IWD files of the client, before the file system loads the IWD files. Every time and not only once: the
+        // files are not checked by the server, so a file changed while the game runs is replaced before it is loaded
+        // again. Not a dedicated server - it does not need them and can share the folder with a running client.
+        if (Dvar_GetInt("dedicated") == 0) {
+            // Cleanup old CoD2x IWD files that are no longer needed
+            iwd_cleanupCoD2xIwdFiles();
+
+            // Extract embedded iw_CoD2x_NN.iwd files into main folder
+            for (int i = 0; i < NUM_IW_COD2X_IWDS; i++)
+                iwd_extractIwdFileToMain(iwd_cod2xIwds[i].name, iwd_cod2xIwds[i].start, iwd_cod2xIwds[i].end);
+        }
+    #endif
 }
 
 /** Called every frame on frame start. */
@@ -836,6 +970,9 @@ void iwd_patch() {
     patch_call(ADDR(0x0045b2e5, 0x08095822), (unsigned int)&WL(FS_iwIwd_Win32, FS_iwIwd_Linux)); // SVC_Info
 
     #if COD2X_WIN32
+    patch_call(0x00422962, (unsigned int)FS_IwdIsPure_Win32); // in FS_FOpenFileRead
+    patch_call(0x00423bc2, (unsigned int)FS_IwdIsPure_Win32); // in the file list (0x00423a70)
+    patch_call(0x0040d689, (unsigned int)FS_ReferencedIwdPureChecksums); // in CL_SendPureChecksums
     patch_call(0x00424869, (unsigned int)Sys_ListFiles);
     patch_call(0x00413e4e, (unsigned int)CL_InitDownloads);
     patch_call(0x0040d5fb, (unsigned int)CL_Disconnect_CMD_disconnect);

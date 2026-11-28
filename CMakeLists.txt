@@ -46,9 +46,14 @@ find_files_by_extension(SHARED_SRC "src/shared" c cpp)
 
 
 # Define files to embed
-set(EMBED_FILES
-    ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_01.iwd
-)
+# CoD2x IWD files - only the client has them, the server does not need them (iwd.cpp)
+set(EMBED_FILES "")
+if(WIN32)
+    list(APPEND EMBED_FILES
+        ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_01.iwd
+        ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_02.iwd
+    )
+endif()
 
 # Pick objcopy output format depending on platform
 if(WIN32)

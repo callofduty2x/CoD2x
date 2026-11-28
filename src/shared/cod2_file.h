@@ -1,6 +1,9 @@
 #ifndef COD2_FILE_H
 #define COD2_FILE_H
 
+#include <stddef.h>
+#include <stdint.h>
+
 #include "shared.h"
 #include "assembly.h"
 
@@ -57,6 +60,49 @@ inline void FS_Restart(int checksumFeed) {
 }
 
 #if COD2X_WIN32
+// File of an IWD (FS_LoadZipFile, one per entry of the zip directory, in its order)
+struct fileInIwd_t {
+    uint32_t pos;           // offset of the entry in the zip directory
+    char* name;             // path, lowercase
+    fileInIwd_t* next;      // next file of the hash chain
+};
+
+// IWD loaded by FS_LoadZipFile
+struct iwd_t {
+    char iwdFilename[256];  // OS path
+    char iwdBasename[256];  // file name without ".iwd"
+    char iwdGamename[256];  // "main", mod folder
+    void* handle;           // unzFile
+    int32_t checksum;
+    int32_t pure_checksum;
+    int32_t numfiles;
+    int32_t referenced;     // a file was read from the IWD (not .menu, .str, .cfg, ...), its checksum is sent to a pure server
+    int32_t hashSize;
+    fileInIwd_t** hashTable;
+    fileInIwd_t* buildBuffer; // numfiles entries
+};
+static_assert(offsetof(iwd_t, handle) == 0x300, "iwd_t");
+static_assert(offsetof(iwd_t, numfiles) == 0x30c, "iwd_t");
+static_assert(offsetof(iwd_t, buildBuffer) == 0x31c, "iwd_t");
+
+// Folder of the search path (FS_AddGameDirectoryInternal)
+struct directory_t {
+    char path[256];         // base path
+    char gamedir[256];      // "main", mod folder, "main/<language>" of a localized folder
+};
+
+// Search path of the file system - an IWD or a folder, the first one with the file wins.
+// Localized assets ("localized_<language>_*.iwd", folder "main/<language>") are used only for their language
+// (FS_UseSearchPath, inlined in the Windows build: !fs_ignoreLocalized && (!localized || language == loc_language)).
+struct searchpath_t {
+    searchpath_t* next;
+    iwd_t* iwd;             // NULL for a folder
+    directory_t* dir;       // NULL for an IWD
+    int32_t localized;      // localized assets
+    int32_t language;       // language of the localized assets
+};
+#define fs_searchpaths                  (*((searchpath_t**)0x019a1b6c))
+
 // Creates all the folders of the path, the last part is the file name and is not created.
 // Returns non-zero if the path is invalid (contains ".." or "::").
 // 00421d50    int32_t FS_CreatePath(char* ospath @ edi)
