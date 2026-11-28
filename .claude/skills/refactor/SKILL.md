@@ -36,7 +36,7 @@ Read every file in scope **fully**, plus its `.h`, the callers of anything you p
 (`Grep`), and the `_patch` / `_init` / `_frame` wiring in `src/mss32/hook.cpp` and
 `src/linux/hook.cpp`. Understand the code before touching it.
 
-## 3. Review - four passes
+## 3. Review - five passes
 
 1. **Correctness** - real bugs: buffer sizes / missing NUL, `snprintf` truncation, threads touching
    game state off the main thread, missing `#if COD2X_WIN32` on Windows-only code in `src/shared`,
@@ -51,6 +51,8 @@ Read every file in scope **fully**, plus its `.h`, the callers of anything you p
    `thread_setName` / `thread_isNotMain`, `SHOW_ERROR*`. Prefer the existing helper over a new one.
 4. **Modularization** - the layout rules below. Does each file have one responsibility? Is code in
    the right folder? Are engine declarations in the right `cod2_*.h`?
+5. **Engine structures** - no offset macros or partial copies of an engine struct. Fix these into a
+   real struct, see "Engine structures" below.
 
 ## 4. Project layout and style (follow it exactly)
 
@@ -64,6 +66,29 @@ Read every file in scope **fully**, plus its `.h`, the callers of anything you p
 
 Code used by only the client belongs in `src/mss32`, even if it was written in `src/shared`.
 Code that both builds need belongs in `src/shared`, not duplicated.
+
+### Engine structures
+An engine struct is declared **once**, as a real `struct`, in its `cod2_*.h` (`weaponDef_t` in
+`cod2_weapon.h`, `cg_t` in `cod2_client.h`, `playerState_t` in `cod2_player.h`). Fix these forms
+automatically, also when only one of the users is in scope (it is the same struct):
+
+| Found | Fix |
+| --- | --- |
+| Offset macros - `#define WeaponDef_killIcon(def) (*(const char**)((char*)(def) + 0x34c))`, or raw `*(float*)((char*)ptr + 0x268)` in code | Struct field: `weaponDef->killIcon` |
+| A partial struct in a module `.cpp` (`struct killIconWeaponDef_t { char padding[0x34c]; ... }`) | The one full struct in the header |
+| A field of a global struct read by absolute address (`#define cg_bPositionToADS (*(int*)0x01516514)`) | A named field in that struct (split its padding) + `static_assert(offsetof(...))` |
+| `void*` for a known engine struct (`void* weaponDef`) | The typed pointer (`weaponDef_t*`), also in the global (`bg_weaponDefs`) |
+
+- **When:** as soon as our code uses **more than 2 fields** of the struct in total (count all files),
+  or the same field is declared in 2 places. Up to 2 fields used in one place may stay as they are.
+- **Source:** the struct of the Binary Ninja database (`bn_type_info`; Windows database first, Mac for
+  the names) - never the `src/other` dumps. If the database has the full struct, copy all of it with
+  the same field names; otherwise name the known fields and keep `padding` / `field_XX` between them.
+- **Name:** `<name>_t` (`weaponDef_t`), fields exactly as in the database. Keep the comments the
+  macros had on the fields.
+- **Guard:** `static_assert(sizeof(...))` when the size is known and `static_assert(offsetof(...))`
+  for the fields our code uses - a wrong transcription must not compile.
+- Update every user of the old macros / partial struct, then delete them (`Grep` the old names).
 
 ### Module = one feature = `name.cpp` + `name.h`
 - File names lower snake case: `freeze.cpp`, `debug_pipe.cpp`, `gsc_player.cpp`.

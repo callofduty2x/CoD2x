@@ -4,6 +4,7 @@
 #include "cod2_shared.h"
 #include "cod2_entity.h"
 #include "cod2_player.h"
+#include "cod2_weapon.h"
 
 #define cg         			(*((cg_t *)0x014ee080))
 #define cg_entities         (*((centity_t (*)[1024])0x015E2A80))
@@ -15,6 +16,10 @@
 #define sv_cheats                     (*((dvar_t**)0x00c5c5cc))
 
 #define com_playerProfile (*(dvar_t **)(0x00c23f1c))
+
+// Weapon definitions, index 1 .. bg_numWeapons (0 = no weapon). BG_GetWeaponDef is inlined in the Windows build.
+#define bg_weaponDefs                 (*((weaponDef_t* (*)[0x80])0x01728200))
+#define bg_numWeapons                 (*((int*)0x019a1c74))
 
 #define cl_downloadName               ((char*)0x00966db0) // www download: the URL (256 bytes)
 #define cl_downloadTempName           ((char*)0x00966eb0) // www download: full path of the .tmp file (256 bytes)

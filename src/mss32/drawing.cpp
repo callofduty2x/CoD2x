@@ -96,15 +96,6 @@ static bool drawing_playerColorGet(int clientNum, vec4_t color) {
 // and the size of the game icons over the head
 // ======================================================================================================
 
-#define bg_weaponDefs           (*((void* (*)[0x80])0x01728200))    // BG_GetWeaponDef is inlined in the Windows build
-#define bg_numWeapons           (*((int*)0x019a1c74))
-
-// WeaponDef fields (see the weapon field table at 0x005db8a4)
-#define WeaponDef_displayName(def)  (*(const char**)((char*)(def) + 0x004))   // localization reference
-#define WeaponDef_hudIcon(def)      (*(const char**)((char*)(def) + 0x1b8))   // material of the HUD
-#define WeaponDef_killIcon(def)     (*(const char**)((char*)(def) + 0x34c))   // material of the killfeed
-#define WeaponDef_wideKillIcon(def) (*(int*)((char*)(def) + 0x350))           // the kill icon is 2:1
-
 #define cg_drawCrosshairNames   (*((dvar_t**)0x0166bad8))   // bool, name of the teammate under the crosshair (CG_DrawCrosshairNames)
 
 #define centity_voiceIconTime(cent) (*(int*)((char*)(cent) + 0x218))  // the talking icon (material at + 0x214) is shown until this time (CG_PlayerSprites)
@@ -170,7 +161,7 @@ static bool Head_WorldToScreen(const vec3_t point, float* x, float* y) {
 }
 
 /** Weapon definition of the weapon index, NULL if invalid. */
-static void* Head_WeaponDef(int weapon) {
+static weaponDef_t* Head_WeaponDef(int weapon) {
     if (weapon <= 0 || weapon > bg_numWeapons)
         return NULL;
     return bg_weaponDefs[weapon];
@@ -427,7 +418,7 @@ static void Head_Draw() {
         if (!Head_WorldToScreen(point, &x, &y))
             continue;
 
-        void* weaponDef = info.element[HEAD_WEAPON_ICON] || info.element[HEAD_WEAPON_NAME] ? Head_WeaponDef(Head_HeldWeapon(cent, ci)) : NULL;
+        weaponDef_t* weaponDef = info.element[HEAD_WEAPON_ICON] || info.element[HEAD_WEAPON_NAME] ? Head_WeaponDef(Head_HeldWeapon(cent, ci)) : NULL;
 
         // Elements set to only when visible are hidden behind the world per pixel at the depth of the point, see Head_BeginElement
         bool marked = false;
@@ -464,10 +455,10 @@ static void Head_Draw() {
 
         // The killfeed icon (side view), or the HUD icon if the weapon has none (some grenades)
         if (weaponDef && info.element[HEAD_WEAPON_ICON] && iconHeight > 0) {
-            const char* iconName = WeaponDef_killIcon(weaponDef);
-            bool wide = WeaponDef_wideKillIcon(weaponDef);
+            const char* iconName = weaponDef->killIcon;
+            bool wide = weaponDef->wideKillIcon;
             if (!iconName[0]) {
-                iconName = WeaponDef_hudIcon(weaponDef);
+                iconName = weaponDef->hudIcon;
                 wide = false;
             }
             if (iconName[0]) {
@@ -483,10 +474,10 @@ static void Head_Draw() {
         }
 
         // Weapon name
-        if (weaponDef && info.element[HEAD_WEAPON_NAME] && WeaponDef_displayName(weaponDef)[0]) {
+        if (weaponDef && info.element[HEAD_WEAPON_NAME] && weaponDef->displayName[0]) {
             if (Head_BeginElement(&info, HEAD_WEAPON_NAME, point, &marked)) {
                 char name[64];
-                strip_text_codes(SEH_LocalizeTextMessage(WeaponDef_displayName(weaponDef), "weapon name", 0), name, sizeof(name));
+                strip_text_codes(SEH_LocalizeTextMessage(weaponDef->displayName, "weapon name", 0), name, sizeof(name));
                 float nameWidth = (float)UI_TextWidth(name, INT_MAX, fontNormal, scale * 0.8f);
                 vec4_t color = { 1.0f, 1.0f, 1.0f, alpha * Head_Fade(&info, HEAD_WEAPON_NAME, x - nameWidth / 2, y - lineHeight * 0.8f, x + nameWidth / 2, y) };
                 UI_DrawText(name, INT_MAX, fontNormal, x - nameWidth / 2, y, HORIZONTAL_ALIGN_CENTER, VERTICAL_ALIGN_CENTER, scale * 0.8f, color, TEXT_STYLE_SHADOWED);

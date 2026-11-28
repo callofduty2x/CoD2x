@@ -88,16 +88,6 @@ static bool text_cod2xCodes = true;
 #define registeredIconMaterialCount    (*((int32_t*)0x005e1328))
 #define HUD_MSG_ICON_MATERIALS_MAX     256 // the icon cell holds 8 bits
 
-// Kill icon of a weapon definition (bg_weaponDefs)
-struct killIconWeaponDef_t {
-    char padding[0x34c];
-    const char* killIcon;
-    int32_t killIconRatio;  // 0 = 1:1, else 2:1 (twice as wide)
-    int32_t flipKillIcon;   // horizontally flipped
-};
-#define bg_weaponDefs                  ((killIconWeaponDef_t**)0x01728200)
-#define bg_numWeapons                  (*((int32_t*)0x019a1c74)) // weapons 1 .. bg_numWeapons
-
 #define cg_gameMessageWidth            (*((dvar_t**)0x0166ba9c))
 #define cg_hudCompassSize              (*((dvar_t**)0x0166bb34))
 #define menu_hud_compass_y             (*((float*)0x014eba90))
@@ -1516,10 +1506,10 @@ static void text_addKillfeedIcons(const char* iconName, float iconWidth, float i
 
     // The weapon icon, the vanilla icon if the weapon has none (falling, trigger hurt, ...)
     if (es->weapon > 0 && es->weapon <= bg_numWeapons) {
-        const killIconWeaponDef_t* weaponDef = bg_weaponDefs[es->weapon];
+        const weaponDef_t* weaponDef = bg_weaponDefs[es->weapon];
         if (weaponDef && weaponDef->killIcon && weaponDef->killIcon[0]) {
             iconName = weaponDef->killIcon;
-            iconWidth = weaponDef->killIconRatio ? iconHeight * 2.0f : iconHeight;
+            iconWidth = weaponDef->wideKillIcon ? iconHeight * 2.0f : iconHeight;
             horzFlipIcon = weaponDef->flipKillIcon != 0;
         }
     }
