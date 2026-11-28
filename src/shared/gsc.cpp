@@ -58,7 +58,6 @@ scr_function_t scriptFunctions[] = {
 	{"test_returnVector", gsc_test_returnVector, 0},
 	{"test_returnArray", gsc_test_returnArray, 0},
 	{"test_getAll", gsc_test_getAll, 0},
-	{"test_allOk", gsc_test_allOk, 0},
 	#endif
 
 	{"stripColorCodes", gsc_player_stripColorCodes, 0},
@@ -84,14 +83,6 @@ scr_function_t scriptFunctions[] = {
 // Array of custom callbacks
 callback_t callbacks[] =
 {
-	#if DEBUG
-	{ &codecallback_test_onStartGameType, 			"_callback_tests", "callback_test_onStartGameType", true},
-	{ &codecallback_test_onStartGameType2, 			"_callback_tests", "callback_test_onStartGameType2", true},
-	{ &codecallback_test_onStartGameType3, 			"_callback_tests", "callback_test_onStartGameType3", true},
-	{ &codecallback_test_onPlayerConnect, 			"_callback_tests", "callback_test_onPlayerConnect", true},
-	{ &codecallback_test_onPlayerConnect2, 			"_callback_tests", "callback_test_onPlayerConnect2", true},
-	#endif
-
 	// Callback to do any action before current level is exited after map change / restart / kill
 	{ &codecallback_OnStopGameType, 	"maps/mp/gametypes/_callbacksetup", "CodeCallback_StopGameType", false},
 };
@@ -144,26 +135,8 @@ xmethod_t Scr_GetCustomMethod(const char **fname, qboolean *fdev)
 	return NULL;
 }
 
-// Called when CodeCallback_PlayerConnect is called
-void gsc_onPlayerConnect(int entnum) {
-	gsc_test_onPlayerConnect(entnum);
-}
-short CodeCallback_PlayerConnect_Win32(int entnum, int classnum, int paramcount) {
-	int handle; ASM( movr, handle, "eax" );
-	gsc_onPlayerConnect(entnum);
-	short ret;
-	ASM_CALL(RETURN(ret), 0x00482190, 3, EAX(handle), PUSH(entnum), PUSH(classnum), PUSH(paramcount));
-	return ret;
-}
-void CodeCallback_PlayerConnect_Linux(gentity_t *ent) {
-	gsc_onPlayerConnect(ent->s.number);
-	ASM_CALL(RETURN_VOID, 0x08118350, 1, PUSH(ent));
-}
-
-
 // Called when CodeCallback_StartGameType is called
 void gsc_onStartGameType() {
-	gsc_test_onStartGameType();
 	match_onStartGameType();
 }
 short CodeCallback_StartGameType_Win32(int paramcount) {
@@ -326,9 +299,5 @@ void gsc_patch()
 	WL(
 		patch_call(0x004fc79a, (unsigned int)CodeCallback_StartGameType_Win32),
 		patch_call(0x08109499, (unsigned int)CodeCallback_StartGameType_Linux);
-	);
-	WL(
-		patch_call(0x004fe43a, (unsigned int)CodeCallback_PlayerConnect_Win32),
-		patch_call(0x080f9091, (unsigned int)CodeCallback_PlayerConnect_Linux);
 	);
 }

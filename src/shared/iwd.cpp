@@ -724,7 +724,7 @@ inline void FS_PureServerSetLoadedIwds(const char* iwdSums, const char* iwdNames
 void SV_SpawnServer_FS_Restart(int checksumFeed) {
     // CoD2x: listen server - the host client still has the pure IWD list of the previous map from its
     // systeminfo. FS_Restart would load only those IWD files and loose files from folders (main/*.gsc of a mod
-    // in development, _callback_tests.gsc) could not be opened, so every map change while the host was
+    // in development) could not be opened, so every map change while the host was
     // connected ended with "Could not find script". Cleared like on disconnect, the host gets the list of the
     // new map again when it connects.
     if (dedicated->value.integer == 0)
