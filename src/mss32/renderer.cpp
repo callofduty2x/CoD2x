@@ -57,8 +57,6 @@ typedef void (__cdecl *R_SetLodOrigin_t)(const refdef_t* refdef);
 #define RENDERER_CMD_ID         34
 
 // Backend state of the device (dxState)
-#define dx_targetWidth          (*((int*)(gfx_module_addr + 0x009ba51c)))          // size of the current render target, RB_ClearScreenCmd clears this viewport
-#define dx_targetHeight         (*((int*)(gfx_module_addr + 0x009ba520)))
 #define dx_viewport             ((int*)(gfx_module_addr + 0x009ba530))             // dxState.viewport x, y, width, height - last viewport set to the device (1003ed10 sets it only when it differs)
 #define dx_renderTargets        ((char*)(gfx_module_addr + 0x001d4820))            // render targets, 0x14 bytes each: +0x0c width, +0x10 height (0 = back buffer)
 #define DX_RENDER_TARGET_SIZE   0x14
@@ -112,8 +110,25 @@ static void renderer_viewportCmd(const void* data);
 static void renderer_viewEndCmd(const void* data);
 #define RENDERER_CMD_VIEWEND        1
 
-static renderer_cmdFunc_t renderer_cmdFuncs[RENDERER_MAX_CMD_TYPES] = { renderer_viewportCmd, renderer_viewEndCmd };
-static int renderer_numCmdTypes = 2;
+// Type 2: clip rectangle of the following drawing
+struct RendererClipCmd {
+    int32_t x, y, width, height;
+};
+static void renderer_clipCmd(const void* data);
+#define RENDERER_CMD_CLIP           2
+
+// Type 3: end of the clip rectangle (no data)
+static void renderer_clipEndCmd(const void* data);
+#define RENDERER_CMD_CLIPEND        3
+
+// Free space of the render command list needed to start clipping, so there is room left for the command that ends it
+#define RENDERER_CLIP_MIN_FREE      0x2000
+
+static renderer_cmdFunc_t renderer_cmdFuncs[RENDERER_MAX_CMD_TYPES] = { renderer_viewportCmd, renderer_viewEndCmd, renderer_clipCmd, renderer_clipEndCmd };
+static int renderer_numCmdTypes = 4;
+
+// Frontend: a clip rectangle is set and its end command is not in the list yet
+static bool renderer_clipOpen = false;
 
 // Backend (render thread): the viewport of the additional view being drawn
 static bool renderer_backendInView = false;
@@ -194,6 +209,62 @@ void* renderer_addCmd(int type, int dataSize) {
     cmd->byteCount = (uint16_t)size;
     cmd->type = type;
     return cmd + 1;
+}
+
+
+// ======================================================================================================
+// Clip rectangle
+// ======================================================================================================
+
+/**
+ * Backend of the clip command: turns on the scissor test of Direct3D with the rectangle. The game never uses the scissor
+ * test (it is off all the time), so everything drawn until the end command is cut by the rectangle - the quads of the
+ * texts and materials (drawn by the next RB_EndSurface, at the latest before the end command) and our own commands.
+ */
+static void renderer_clipCmd(const void* data) {
+    const RendererClipCmd* cmd = (const RendererClipCmd*)data;
+
+    // Direct3D refuses a rectangle that is not inside the render target
+    RECT rect = { cmd->x, cmd->y, cmd->x + cmd->width, cmd->y + cmd->height };
+    if (rect.left < 0) rect.left = 0;
+    if (rect.top < 0) rect.top = 0;
+    if (rect.right > dx_targetWidth) rect.right = dx_targetWidth;
+    if (rect.bottom > dx_targetHeight) rect.bottom = dx_targetHeight;
+    if (rect.right < rect.left) rect.right = rect.left;
+    if (rect.bottom < rect.top) rect.bottom = rect.top;
+
+    d3d9_device->SetScissorRect(&rect);
+    d3d9_device->SetRenderState(D3DRS_SCISSORTESTENABLE, TRUE);
+}
+
+static void renderer_clipEndCmd(const void* data) {
+    (void)data;
+    d3d9_device->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
+}
+
+bool renderer_setClip(int x, int y, int width, int height) {
+    if (renderer_clipOpen)
+        return false;
+    char* list = s_cmdlist;
+    if (!list || CMDLIST_SIZE - *(int*)(list + CMDLIST_SIZE) < RENDERER_CLIP_MIN_FREE)
+        return false;
+
+    RendererClipCmd* cmd = (RendererClipCmd*)renderer_addCmd(RENDERER_CMD_CLIP, sizeof(RendererClipCmd));
+    if (!cmd)
+        return false;
+    cmd->x = x;
+    cmd->y = y;
+    cmd->width = width;
+    cmd->height = height;
+    renderer_clipOpen = true;
+    return true;
+}
+
+void renderer_clearClip() {
+    // The list can be full by now (the rest of the frame is not drawn then): R_EndFrame adds the command as the first
+    // one of the next frame, the clip must not stay
+    if (renderer_clipOpen && renderer_addCmd(RENDERER_CMD_CLIPEND, 0))
+        renderer_clipOpen = false;
 }
 
 
@@ -450,6 +521,10 @@ static void R_EndFrame()
     // CoD2x: End
 
     renderer_gfxOriginalEndFrame();
+
+    // CoD2x: a clip rectangle whose end did not fit into the commands of the frame is ended by the first command of the next one
+    renderer_clearClip();
+    // CoD2x: End
 }
 
 // 10012270 (gfx)    void R_ReleaseForShutdownOrReset()

@@ -27,6 +27,8 @@
 #define s_cmdlist               (*((char**)(gfx_module_addr + 0x00438780)))        // render commands being added: commands at 0, +0x30000 used bytes, +0x30004 extra size, +0x30008 last command
 #define rb_renderCommandTable   ((void**)(gfx_module_addr + 0x00190518))            // backend functions by command id (RB_ExecuteRenderCommands)
 #define CMDLIST_SIZE            0x30000
+#define dx_targetWidth          (*((int*)(gfx_module_addr + 0x009ba51c)))          // dxState: size of the current render target, RB_ClearScreenCmd clears this viewport
+#define dx_targetHeight         (*((int*)(gfx_module_addr + 0x009ba520)))
 
 // Scene being built by the frontend (R_ClearScene resets it once per frame)
 #define frontEndDataOut         (*((char**)(gfx_module_addr + 0x001da9e0)))        // data of the frame: +4 number of draw surfaces, +8 draw surfaces (8 bytes each)
@@ -108,6 +110,14 @@ typedef void (*renderer_cmdFunc_t)(const void* data);
 int renderer_registerCmd(renderer_cmdFunc_t func);          // type of the command, -1 if there is no free type
 void* renderer_addCmd(int type, int dataSize);              // zeroed data of a new command, NULL if not available (list full, renderer not hooked)
 bool renderer_cmdsAvailable();                              // the commands are in the renderer (the next frame runs them)
+
+/**
+ * Clip rectangle of the 2D drawing (frontend, main thread): everything drawn between renderer_setClip and renderer_clearClip
+ * - texts, materials and own render commands - is cut by the rectangle (real screen pixels). One rectangle at a time.
+ * renderer_setClip returns false if clipping is not available (the caller then has to draw only what fits).
+ */
+bool renderer_setClip(int x, int y, int width, int height);
+void renderer_clearClip();
 
 /**
  * Called after the frontend R_RenderScene of the view of the player (CG_DrawActive), before the 2D drawing - only when

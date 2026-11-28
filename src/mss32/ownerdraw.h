@@ -1,0 +1,30 @@
+#ifndef OWNERDRAW_H
+#define OWNERDRAW_H
+
+#include "../shared/cod2_menu.h"
+
+// Menu items drawn by CoD2x, see ownerdraw.cpp. CG_OwnerDraw uses 5 .. 109, UI_OwnerDraw 205 .. 270.
+
+// 401 ..: items of the menus of CoD2x
+#define UI_OWNERDRAW_COD2X_ANNOUNCEMENTS    401
+#define UI_OWNERDRAW_COD2X_UPDATE_CHANGES   402
+#define UI_OWNERDRAW_COD2X_VERSIONS         403
+
+// 501 ..: universal items, also for the menus of mods
+#define UI_OWNERDRAW_COD2X_TEXT_MD          501
+#define UI_OWNERDRAW_COD2X_WEB_IMAGE        502
+
+// Where and how a menu item is drawn: the arguments of UI_OwnerDraw
+struct ownerDraw_t {
+    itemDef_t* item;                // the menu item
+    float x, y, w, h;               // its rectangle in units of the 640x480 screen, placed by the aligns
+    float paddingX, paddingY;       // of the text inside the rectangle (textalignx / textaligny of the item)
+    int horzAlign, vertAlign;
+    float scale;                    // of the text
+    const float* color;             // of the text
+    int textStyle;
+};
+
+void ownerdraw_patch();
+
+#endif

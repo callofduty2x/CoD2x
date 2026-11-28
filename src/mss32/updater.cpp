@@ -2,6 +2,8 @@
 #include "../shared/http_download.h"
 
 #include "updater.h"
+#include "ownerdraw_announcements.h"
+#include "ownerdraw_release_notes.h"
 
 #include <windows.h>
 #include <shellapi.h>
@@ -42,6 +44,13 @@ char                updater_downloadingVersion[64];     // server: version of th
 std::string         updater_dllStamp;                   // the DLL this process was started from
 struct netaddr_s    updater_address = { NA_INIT, {0}, 0, {0} };
 dvar_t*             sv_update;
+
+// Debug builds: JSON file used as the response of the update check of the client, the master server is not asked
+// (path relative to the game folder). To test the update dialog and the panel of the main menu:
+//   +set cl_updateTestFile ../../tests/announcements/content.json
+#if DEBUG
+static dvar_t*      cl_updateTestFile = NULL;
+#endif
 
 extern dvar_t *cl_hwid;
 extern dvar_t *cl_hwid2;
@@ -332,6 +341,10 @@ static void updater_sendHttpsRequest(bool periodic) {
         request.hwid2DiffCnt = hwid_changed_count;
         request.hwid2Diff = hwid_changed_diff;
         request.systemInfo = SYS_VERSION_INFO;
+        #if DEBUG
+        if (cl_updateTestFile)
+            request.testResponseFile = cl_updateTestFile->value.string;
+        #endif
     } else {
         request.type = "server";
     }
@@ -495,12 +508,22 @@ static void updater_processHttpsResult(const UpdaterHttpsResult& result)
         // A CoD2x downgrade must not be installed before the zPAM versions it can't run are blocked
         bool zpamSafe = zpam_applyManifest(result.zpam);
 
+        // Client: events and announcements for the panel of the main menu, changes of the update for the update dialog
+        if (dedicated->value.boolean == 0) {
+            ownerdraw_announcements_setContent(result.events, result.announcements);
+            ownerdraw_release_notes_setChangeList(result.changeList);
+        }
+
         if (applyUpdate && zpamSafe)
             updater_processResponse(result.available, result.url.c_str(), result.version.c_str());
         return;
     }
 
     Com_Printf("Auto-Updater: Request failed: %s\n", result.error.c_str());
+
+    // The UDP response has no change list
+    if (dedicated->value.boolean == 0)
+        ownerdraw_release_notes_setChangeList(std::vector<std::string>());
 
     // Fallback to the legacy UDP request (the master server logs UDP requests from new versions as HTTPS failures)
     if (applyUpdate && !result.periodic) {
@@ -594,6 +617,10 @@ void updater_frame() {
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void updater_init() {
     sv_update = Dvar_RegisterBool("sv_update", true, (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+
+    #if DEBUG
+    cl_updateTestFile = Dvar_RegisterString("cl_updateTestFile", "", (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    #endif
 
     // Interrupted downloads and backups of instances that were restarted since, a file in use can't be removed
     files_removeOld(EXE_DIRECTORY_PATH, "mss32_new", ".dll", UPDATER_FILE_MAX_AGE_SECONDS);

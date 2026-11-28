@@ -27,6 +27,11 @@
 #include "text.h"
 #include "renderer.h"
 #include "filmtweak.h"
+#include "picture.h"
+#include "ownerdraw.h"
+#include "ownerdraw_release_notes.h"
+#include "ownerdraw_text_md.h"
+#include "ownerdraw_web_image.h"
 #include "master_server.h"
 #include "error.h"
 #include "downloading.h"
@@ -122,6 +127,10 @@ void hook_Com_Frame()
         text_frame();
         renderer_frame();
         filmtweak_frame();
+        picture_frame();
+        ownerdraw_web_image_frame();
+        ownerdraw_text_md_frame();
+        ownerdraw_release_notes_frame();
         competitive_frame();
         cgame_frame();
         xray_frame();
@@ -232,6 +241,8 @@ void hook_CL_Init() {
     drawing_init();
     text_init();
     filmtweak_init();
+    picture_init();
+    ownerdraw_release_notes_init();
     radar_init();
     demo_init();
     vmix_init();
@@ -361,6 +372,7 @@ bool hook_patch() {
     downloading_patch();
     drawing_patch();
     text_patch();
+    ownerdraw_patch();
     radar_patch();
     demo_patch();
     vmix_patch();
