@@ -40,6 +40,11 @@ class HttpClient {
     // Without it a redirect is reported as an error.
     std::function<void(const std::string& location)> onRedirect;
 
+    // get / post / request: for a url that is not trusted (it comes from a game server). The request is refused
+    // when the host resolves to an address of a local network, see is_public_address. Check the url itself with
+    // is_public_url before.
+    bool publicOnly = false;
+
 
     HttpClient() {
         mg_log_set(MG_LL_NONE);
@@ -303,6 +308,7 @@ class HttpClient {
         std::memcpy(ctx->data.data(), data, data_length);
         ctx->onDone = std::move(onDone);
         ctx->onError = std::move(onError);
+        ctx->publicOnly = publicOnly;
 
         if (timeout_ms <= 0)
             connect_timeout_ms = 0;
@@ -362,6 +368,63 @@ class HttpClient {
         return true;
     }
 
+    /**
+     * True for a url a web browser would load for a web page: http(s), no user name / password in it and not
+     * a port of another service (the "bad ports" of the Fetch standard, https://fetch.spec.whatwg.org/#port-blocking).
+     * For urls that are not trusted, together with publicOnly.
+     */
+    static bool is_public_url(const char* url) {
+        if (!is_valid_url(url))
+            return false;
+        if (mg_strcasecmp(mg_str_n(url, 7), mg_str("http://")) != 0 && mg_strcasecmp(mg_str_n(url, 8), mg_str("https://")) != 0)
+            return false;
+        if (mg_url_host(url).len == 0 || mg_url_user(url).len > 0 || mg_url_pass(url).len > 0)
+            return false;
+
+        static const unsigned short badPorts[] = {
+            0, 1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79, 87, 95, 101, 102, 103, 104,
+            109, 110, 111, 113, 115, 117, 119, 123, 135, 137, 139, 143, 161, 179, 389, 427, 465, 512, 513, 514, 515,
+            526, 530, 531, 532, 540, 548, 554, 556, 563, 587, 601, 636, 989, 990, 993, 995, 1719, 1720, 1723, 2049,
+            3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080,
+        };
+        unsigned short port = mg_url_port(url);
+        for (unsigned short badPort : badPorts) {
+            if (port == badPort)
+                return false;
+        }
+        return true;
+    }
+
+    /**
+     * True for an address of the internet. False for the computer itself, the local network (private, link-local
+     * and shared addresses) and multicast - what web browsers do not let a public web page reach (Private / Local
+     * Network Access).
+     */
+    static bool is_public_address(const struct mg_addr& addr) {
+        const uint8_t* ip = addr.ip;
+
+        if (addr.is_ip6) {
+            static const uint8_t mapped[12] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff }; // ::ffff:a.b.c.d
+            static const uint8_t zero[15] = {};
+            if (memcmp(ip, mapped, sizeof(mapped)) != 0) {
+                if (memcmp(ip, zero, sizeof(zero)) == 0 && ip[15] <= 1)
+                    return false; // :: and ::1
+                if ((ip[0] & 0xfe) == 0xfc || (ip[0] == 0xfe && (ip[1] & 0xc0) == 0x80) || ip[0] == 0xff)
+                    return false; // fc00::/7 private, fe80::/10 link-local, ff00::/8 multicast
+                return true;
+            }
+            ip += 12;
+        }
+
+        if (ip[0] == 0 || ip[0] == 10 || ip[0] == 127 || ip[0] >= 224)
+            return false; // this network, private, loopback, multicast and reserved
+        if ((ip[0] == 169 && ip[1] == 254) || (ip[0] == 172 && ip[1] >= 16 && ip[1] <= 31) || (ip[0] == 192 && ip[1] == 168))
+            return false; // link-local, private
+        if (ip[0] == 100 && ip[1] >= 64 && ip[1] <= 127)
+            return false; // shared (carrier NAT)
+        return true;
+    }
+
   private:
 
 
@@ -384,6 +447,7 @@ class HttpClient {
         bool connected = false;               // Track if connection is established
         bool error_occurred = false;          // Track if an error has occurred
         bool finished = false;                // Track if request is finished
+        bool publicOnly = false;              // Refuse a host of a local network
 
         // Download-specific fields
         DownloadCallback onDownload;
@@ -618,8 +682,17 @@ class HttpClient {
 
             }
 
+        // Host name resolved (also for an IP address in the url), before the connection is made
+        } else if (ev == MG_EV_RESOLVE) {
+            if (ctx->publicOnly && !is_public_address(c->rem))
+                mg_error(c, "Address of a local network is not allowed");
+
         // TCP connection established
         } else if (ev == MG_EV_CONNECT) {
+            // Refused in MG_EV_RESOLVE, nothing is sent
+            if (ctx->error_occurred)
+                return;
+
             // Mark connection as established
             ctx->connected = true;
 

@@ -1,41 +1,46 @@
 #ifndef COD2_MENU_H
 #define COD2_MENU_H
 
-// UI menus of the Windows client (menuDef / itemDef / displayContextDef of Quake 3 - the Windows build has no names).
-// Only the fields CoD2x reads, by offset. Windows only.
+// UI menus of the Windows client: the structures of Quake 3 (displayContextDef_t, windowDef_t, menuDef_t, itemDef_t) -
+// the Windows build has no names. Only the fields CoD2x knows are named, the rest is field_<offset>. The offsets
+// are checked by the static_asserts under the structures. Windows only.
 
+#include <stddef.h>
 #include <stdint.h>
 
 #include "assembly.h"
 
-
-// ======================================================================================================
-// Display context
-// ======================================================================================================
-
-// Display context of the UI menus (the HUD menus have their own)
-#define ui_displayContext           (*((char**)0x005dcb10))
-#define DISPLAYCONTEXT_REALTIME(dc) (*((int32_t*)((dc) + 0x4)))     // time of the frame in ms
-#define DISPLAYCONTEXT_CURSOR_X(dc) (*((int32_t*)((dc) + 0xc)))     // cursor in units of the 640x480 screen
-#define DISPLAYCONTEXT_CURSOR_Y(dc) (*((int32_t*)((dc) + 0x10)))
-#define DISPLAYCONTEXT_MENUS(dc)        ((char**)((dc) + 0x2c))             // all loaded menus
-#define DISPLAYCONTEXT_MENUCOUNT(dc)    (*((int32_t*)((dc) + 0x22c)))       // Q3 Menu_Count()
-#define DISPLAYCONTEXT_MENUSTACK(dc)    ((char**)((dc) + 0x230))            // open menus, the last one is on top
-#define DISPLAYCONTEXT_OPENMENUCOUNT(dc) (*((int32_t*)((dc) + 0x270)))
-
-// Scale of the cursor (units of the 640x480 screen) to real screen pixels, x and y - the item hit test (0053a460) multiplies the cursor by it
-#define scrPlace_scaleVirtualToFull     ((float*)0x00c94c10)
+struct menuDef_t;
+struct itemDef_t;
 
 
 // ======================================================================================================
-// Window header - menuDef and itemDef start with it
+// Window - menuDef_t and itemDef_t start with it
 // ======================================================================================================
 
-#define WINDOWDEF_RECT(w)           ((float*)(w))                                       // x, y, w, h in units of the 640x480 screen
-#define WINDOWDEF_HORZALIGN(w)      (*((int32_t*)((char*)(w) + 0x10)))                  // horizontalAlign_e of the rect
-#define WINDOWDEF_VERTALIGN(w)      (*((int32_t*)((char*)(w) + 0x14)))                  // verticalAlign_e of the rect
-#define WINDOWDEF_NAME(w)           (*((const char**)((char*)(w) + 0xc0)))              // "name", NULL if none
-#define WINDOWDEF_FLAGS(w)          (*((int32_t*)((char*)(w) + 0xe8)))                  // WINDOW_*
+struct rectDef_t {
+    float x, y, w, h;               // in units of the 640x480 screen
+    int32_t horzAlign;              // horizontalAlign_e
+    int32_t vertAlign;              // verticalAlign_e
+};
+
+struct windowDef_t {
+    rectDef_t rect;                 // 0x00  "rect"
+    rectDef_t rectClient;           // 0x18
+    char field_30[0x90];
+    const char* name;               // 0xc0  "name", NULL if none
+    char field_c4[0x14];
+    int32_t ownerDraw;              // 0xd8  "ownerdraw"
+    int32_t ownerDrawFlags;         // 0xdc  "ownerdrawFlag"
+    char field_e0[0x8];
+    int32_t flags;                  // 0xe8  WINDOW_*
+    char field_ec[0xe0];
+    float foreColor[4];             // 0x1cc "forecolor"
+    float backColor[4];             // 0x1dc "backcolor"
+    float borderColor[4];           // 0x1ec "bordercolor"
+    float outlineColor[4];          // 0x1fc "outlinecolor"
+    char field_20c[0x4];
+};                                  // 0x210, the size is not verified (by the fields of the menu that follow)
 
 #define WINDOW_HASFOCUS             0x2
 #define WINDOW_VISIBLE              0x4
@@ -45,24 +50,98 @@
 // Menu (menuDef) and menu item (itemDef)
 // ======================================================================================================
 
-// Menu item (itemDef)
-#define ITEMDEF_TEXT(item)          (*((const char**)((char*)(item) + 0x294)))  // "text", "@KEY" = localized string
-#define ITEMDEF_PARENT(item)        (*((char**)((char*)(item) + 0x29c)))        // menu of the item
-#define ITEMDEF_MOUSEENTER(item)    (*((const char**)((char*)(item) + 0x2a8)))  // script "mouseEnter"
-#define ITEMDEF_ACTION(item)        (*((const char**)((char*)(item) + 0x2b0)))  // script "action"
-#define ITEMDEF_DVAR(item)          (*((const char**)((char*)(item) + 0x2c0)))  // name of the dvar, "dvar"
-#define ITEMDEF_CVARFLAGS(item)     (*((int32_t*)((char*)(item) + 0x2d0)))      // CVAR_* conditions of the item
+struct itemDef_t {
+    windowDef_t window;
+    char field_210[0x60];
+    int32_t type;                   // 0x270 ITEM_TYPE_*
+    char field_274[0x10];
+    float textalignx;               // 0x284 "textalignx"
+    float textaligny;               // 0x288 "textaligny"
+    char field_28c[0x8];
+    const char* text;               // 0x294 "text", "@KEY" = localized string, NULL if none
+    char field_298[0x4];
+    menuDef_t* parent;              // 0x29c menu of the item
+    char field_2a0[0x8];
+    const char* mouseEnter;         // 0x2a8 script "mouseEnter"
+    char field_2ac[0x4];
+    const char* action;             // 0x2b0 script "action"
+    char field_2b4[0xc];
+    const char* dvar;               // 0x2c0 name of the dvar, "dvar"
+    char field_2c4[0xc];
+    int32_t dvarFlags;              // 0x2d0 CVAR_* conditions of the item
+    char field_2d4[0x8];
+    int32_t cursorPos;              // 0x2dc cursor of an edit field (bytes)
+    void* typeData;                 // 0x2e0 data of the item type (list box, edit field, ...)
+    char field_2e4[0xc];
+};                                  // 0x2f0
 
-// Dvar conditions of an item (ITEMDEF_CVARFLAGS), checked with Item_EnableShowViaCvar
+// Dvar conditions of an item (itemDef_t::dvarFlags), checked with Item_EnableShowViaCvar
 #define CVAR_ENABLE                 0x1     // "enableDvar"
 #define CVAR_DISABLE                0x2     // "disableDvar"
 #define CVAR_SHOW                   0x4     // "showDvar"
 #define CVAR_HIDE                   0x8     // "hideDvar"
 
-// Menu (menuDef)
-#define MENUDEF_ITEMCOUNT(menu)     (*((int32_t*)((menu) + 0x218)))
-#define MENUDEF_FOCUSCOLOR(menu)    ((const float*)((menu) + 0x25c))            // "focusColor"
-#define MENUDEF_ITEMS(menu)         (*((char***)((menu) + 0x27c)))
+struct menuDef_t {
+    windowDef_t window;
+    char field_210[0x8];
+    int32_t itemCount;              // 0x218
+    char field_21c[0x40];
+    float focusColor[4];            // 0x25c "focusColor"
+    char field_26c[0x10];
+    itemDef_t** items;              // 0x27c
+};                                  // the end is not known
+
+static_assert(sizeof(rectDef_t) == 0x18, "rectDef_t");
+static_assert(offsetof(windowDef_t, name) == 0xc0, "windowDef_t::name");
+static_assert(offsetof(windowDef_t, ownerDraw) == 0xd8, "windowDef_t::ownerDraw");
+static_assert(offsetof(windowDef_t, flags) == 0xe8, "windowDef_t::flags");
+static_assert(offsetof(windowDef_t, foreColor) == 0x1cc, "windowDef_t::foreColor");
+static_assert(sizeof(windowDef_t) == 0x210, "windowDef_t");
+static_assert(offsetof(itemDef_t, type) == 0x270, "itemDef_t::type");
+static_assert(offsetof(itemDef_t, textalignx) == 0x284, "itemDef_t::textalignx");
+static_assert(offsetof(itemDef_t, text) == 0x294, "itemDef_t::text");
+static_assert(offsetof(itemDef_t, parent) == 0x29c, "itemDef_t::parent");
+static_assert(offsetof(itemDef_t, mouseEnter) == 0x2a8, "itemDef_t::mouseEnter");
+static_assert(offsetof(itemDef_t, action) == 0x2b0, "itemDef_t::action");
+static_assert(offsetof(itemDef_t, dvar) == 0x2c0, "itemDef_t::dvar");
+static_assert(offsetof(itemDef_t, dvarFlags) == 0x2d0, "itemDef_t::dvarFlags");
+static_assert(offsetof(itemDef_t, cursorPos) == 0x2dc, "itemDef_t::cursorPos");
+static_assert(offsetof(itemDef_t, typeData) == 0x2e0, "itemDef_t::typeData");
+static_assert(sizeof(itemDef_t) == 0x2f0, "itemDef_t");
+static_assert(offsetof(menuDef_t, itemCount) == 0x218, "menuDef_t::itemCount");
+static_assert(offsetof(menuDef_t, focusColor) == 0x25c, "menuDef_t::focusColor");
+static_assert(offsetof(menuDef_t, items) == 0x27c, "menuDef_t::items");
+
+
+// ======================================================================================================
+// Display context
+// ======================================================================================================
+
+struct displayContextDef_t {
+    char field_0[0x4];
+    int32_t realTime;               // 0x4   time of the frame in ms
+    char field_8[0x4];
+    int32_t cursorx;                // 0xc   cursor in units of the 640x480 screen
+    int32_t cursory;                // 0x10
+    char field_14[0x18];
+    menuDef_t* menus[128];          // 0x2c  all loaded menus
+    int32_t menuCount;              // 0x22c Q3 Menu_Count()
+    menuDef_t* menuStack[16];       // 0x230 open menus, the last one is on top
+    int32_t openMenuCount;          // 0x270
+};                                  // the end is not known
+
+static_assert(offsetof(displayContextDef_t, realTime) == 0x4, "displayContextDef_t::realTime");
+static_assert(offsetof(displayContextDef_t, cursorx) == 0xc, "displayContextDef_t::cursorx");
+static_assert(offsetof(displayContextDef_t, menus) == 0x2c, "displayContextDef_t::menus");
+static_assert(offsetof(displayContextDef_t, menuCount) == 0x22c, "displayContextDef_t::menuCount");
+static_assert(offsetof(displayContextDef_t, menuStack) == 0x230, "displayContextDef_t::menuStack");
+static_assert(offsetof(displayContextDef_t, openMenuCount) == 0x270, "displayContextDef_t::openMenuCount");
+
+// Display context of the UI menus (the HUD menus have their own)
+#define ui_displayContext           (*((displayContextDef_t**)0x005dcb10))
+
+// Scale of the cursor (units of the 640x480 screen) to real screen pixels, x and y - the item hit test (0053a460) multiplies the cursor by it
+#define scrPlace_scaleVirtualToFull     ((float*)0x00c94c10)
 
 
 // ======================================================================================================
@@ -87,8 +166,8 @@
  * (a popup over the main menu, not the main menu), NULL when no menu is open.
  */
 // 00542120    void* Menu_GetFocused(void* dc)
-inline void* Menu_GetFocused(void* dc) {
-    void* menu;
+inline menuDef_t* Menu_GetFocused(displayContextDef_t* dc) {
+    menuDef_t* menu;
     ASM_CALL(RETURN(menu), 0x00542120, 1, PUSH(dc));
     return menu;
 }
@@ -100,18 +179,18 @@ inline void* Menu_GetFocused(void* dc) {
  * dc is the display context of the menu (UI or HUD). Named after Quake 3, the function has no name in the Windows build.
  */
 // 0053bd30    void Item_RunScript(void* dc, void* item, char* script)
-inline void Item_RunScript(void* dc, void* item, const char* script) {
+inline void Item_RunScript(displayContextDef_t* dc, itemDef_t* item, const char* script) {
     ASM_CALL(RETURN_VOID, 0x0053bd30, 3, PUSH(dc), PUSH(item), PUSH(script));
 }
 
 /**
- * Checks the dvar condition of a menu item (ITEMDEF_CVARFLAGS): flag CVAR_ENABLE = enableDvar / disableDvar (the item reacts to
+ * Checks the dvar condition of a menu item (itemDef_t::dvarFlags): flag CVAR_ENABLE = enableDvar / disableDvar (the item reacts to
  * the mouse), CVAR_SHOW = showDvar / hideDvar (the item is drawn). Returns nonzero if the condition allows it. Call only when the
  * item has such a condition (CVAR_ENABLE | CVAR_DISABLE, CVAR_SHOW | CVAR_HIDE), like the item hit test Menu_HandleMouseMove
  * (00542330) does. Named after Quake 3, the function has no name in the Windows build.
  */
 // 00546c50    int32_t Item_EnableShowViaCvar(struct itemDef_t* item, int32_t flag)
-inline int Item_EnableShowViaCvar(void* item, int flag) {
+inline int Item_EnableShowViaCvar(itemDef_t* item, int flag) {
     ASM_CALL_RETURN(int, 0x00546c50, 2, PUSH(item), PUSH(flag));
 }
 
@@ -121,7 +200,7 @@ inline int Item_EnableShowViaCvar(void* item, int flag) {
  * Called by UI_MouseEvent (00538490) when a menu is loaded. Named after Quake 3, the function has no name in the Windows build.
  */
 // 00542d60    void Display_MouseMove(void* dc, void* item, int32_t x, int32_t y)
-inline void Display_MouseMove(void* dc, void* item, int32_t x, int32_t y) {
+inline void Display_MouseMove(displayContextDef_t* dc, itemDef_t* item, int32_t x, int32_t y) {
     ASM_CALL(RETURN_VOID, 0x00542d60, 4, PUSH(dc), PUSH(item), PUSH(x), PUSH(y));
 }
 

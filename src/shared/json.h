@@ -43,14 +43,25 @@ static inline bool json_get_str(const char *json, const char *path, char *out, s
     return false;
 }
 
-// Appends the items of a string array to 'out', stops at the first item that is missing
-static inline void json_get_str_array(const char *json, const char *path, std::vector<std::string> *out) {
-    char buf[1024];
-    for (int i = 0; ; i++) {
+// Get string field of any length. Empty when it is missing, null or not a string.
+static inline std::string json_get_string(const char *json, const char *path) {
+    char *s = mg_json_get_str(mg_str(json), path);
+    if (s == NULL)
+        return std::string();
+    std::string value = s;
+    mg_free(s);
+    return value;
+}
+
+// Appends the items of a string array to 'out', stops at the first item that is missing and after maxItems
+static inline void json_get_str_array(const char *json, const char *path, std::vector<std::string> *out, int maxItems = 1000) {
+    for (int i = 0; i < maxItems; i++) {
         std::string itemPath = std::string(path) + "[" + std::to_string(i) + "]";
-        if (!json_get_str(json, itemPath.c_str(), buf, sizeof(buf)))
+        char *s = mg_json_get_str(mg_str(json), itemPath.c_str()); // of any length
+        if (s == NULL)
             break;
-        out->push_back(buf);
+        out->push_back(s);
+        mg_free(s);
     }
 }
 

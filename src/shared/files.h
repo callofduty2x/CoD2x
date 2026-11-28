@@ -15,6 +15,9 @@ typedef intptr_t FileLock;
 FileLock files_lockFolder(const std::string& dirPath, const char* name);
 void files_unlockFolder(FileLock lock);
 
+// Reads the whole file into 'out'. Returns false if it can not be read or is bigger than maxSize.
+bool files_read(const char* path, size_t maxSize, std::string* out);
+
 // Text that changes when the file is replaced, empty if the file does not exist
 std::string files_getStamp(const char* path);
 

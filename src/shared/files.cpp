@@ -96,3 +96,20 @@ void files_removeOld(const char* directory, const char* prefix, const char* suff
     }
     closedir(dir);
 }
+
+
+bool files_read(const char* path, size_t maxSize, std::string* out) {
+    out->clear();
+
+    FILE* file = fopen(path, "rb");
+    if (!file)
+        return false;
+
+    char buffer[4096];
+    size_t read;
+    while ((read = fread(buffer, 1, sizeof(buffer), file)) > 0 && out->size() <= maxSize)
+        out->append(buffer, read);
+    bool ok = !ferror(file) && out->size() <= maxSize;
+    fclose(file);
+    return ok;
+}
