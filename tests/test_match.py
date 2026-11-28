@@ -191,8 +191,8 @@ def test_create(s):
     s.log.wait(r"Match started successfully", mark, 30)
     s.log.wait(r"^READY map=mp_toujane activated=1", mark, 30)
     check(True, "match 5v5 started on mp_toujane")
-    check(re.search(r"^CALLBACK onStartGameType activated=1 map=mp_toujane", s.log.since(mark), re.MULTILINE) is not None,
-          "callback onStartGameType: activated")
+    check(re.search(r"^EVENT onStartGameType activated=1 map=mp_toujane", s.log.since(mark), re.MULTILINE) is not None,
+          "onStartGameType: the match is activated")
     new = match_requests("5v5", "GET")[gets:]
     check(len(new) == 1 and new[0]["token"] == TOKEN and new[0]["status"] == 200, "match data downloaded once with the token: %s" % new)
     check(s.dvar("sv_hideServerIp") == "1", "hideServerIp: sv_hideServerIp = %s" % s.dvar("sv_hideServerIp"))
@@ -237,8 +237,8 @@ def test_logins(s):
                                            "debug": "Player's UUID is not part of any team"}, "unknown login")
     expect(s.gsc("player - " + keys), {"allowed": "0", "uuid": "", "team": "",
                                       "debug": "Player did not login with /match login <uuid>"}, "no login")
-    connects = len(re.findall(r"^CALLBACK onPlayerConnect ", s.log.since(mark), re.MULTILINE))
-    check(connects == 4, "callback onPlayerConnect for each bot: %d" % connects)
+    connects = len(re.findall(r"^EVENT onConnecting ", s.log.since(mark), re.MULTILINE))
+    check(connects == 4, "onConnecting for each bot: %d" % connects)
 
 
 def test_progress(s, match):
@@ -316,8 +316,8 @@ def test_map_change(s):
     s.cmd("map mp_burgundy", reply_timeout=60)
     s.log.wait(r"^READY map=mp_burgundy activated=1", mark, 60)
     text = s.log.since(mark)
-    check(re.search(r"^CALLBACK onStopGameType fromScript=0 bComplete=1 shutdown=0 source=map activated=1", text, re.MULTILINE) is not None,
-          "callback onStopGameType: source=map, match active")
+    check(re.search(r"^EVENT onStopGameType fromScript=0 bComplete=1 shutdown=0 source=map activated=1", text, re.MULTILINE) is not None,
+          "onStopGameType: source=map, match active")
     check("Match started successfully" not in text, "the match is not started again")
     expect(s.gsc("get match_id team1_score"), {"match_id": "test-5v5", "team1_score": "3"}, "after the map change")
 
@@ -329,8 +329,8 @@ def test_cancel_gsc(s):
     expect(s.gsc("cancel test reason"), {"ok": "1"}, "matchCancel(reason)")
     s.log.wait(r"^READY map=mp_burgundy activated=0", mark, 60)
     text = s.log.since(mark)
-    check(re.search(r"^CALLBACK onStopGameType fromScript=0 bComplete=1 shutdown=0 source=fast_restart activated=1", text, re.MULTILINE) is not None,
-          "callback onStopGameType: source=fast_restart, match still active")
+    check(re.search(r"^EVENT onStopGameType fromScript=0 bComplete=1 shutdown=0 source=fast_restart activated=1", text, re.MULTILINE) is not None,
+          "onStopGameType: source=fast_restart, match still active")
     check("Match ended." in text, "'Match ended.' printed")
     error = last_post("5v5", "error", before)
     check(error is not None and error.get("error") == "Match canceled" and error.get("errorMessage") == "Match was canceled. Reason: test reason",

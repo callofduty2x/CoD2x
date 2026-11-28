@@ -6,10 +6,6 @@
 #include "server.h"
 #include "match.h"
 
-int codecallback_test_match_onStartGameType;
-int codecallback_test_match_onPlayerConnect;
-int codecallback_test_match_onStopGameType;
-
 
 void gsc_match_playerGetSetData(int action, scr_entref_t ref) {
 	int id = ref.entnum;
@@ -464,52 +460,5 @@ void gsc_match_finish() {
 	match_finish();
 
 	Scr_AddBool(true);
-}
-
-
-/**
- * Called before a map change, restart or shutdown that can be triggered from a script or a command.
- * Returns true to proceed, false to cancel the operation. Return value is ignored when shutdown is true.
- * @param fromScript true if map change was triggered from a script, false if from a command.
- * @param bComplete true if map change or restart is complete, false if it's a round restart so persistent variables are kept.
- * @param shutdown true if the server is shutting down, false otherwise.
- * @param source the source of the map change or restart.
- */
-bool gsc_match_beforeMapChangeOrRestart(bool fromScript, bool bComplete, bool shutdown, sv_map_change_source_e source) {
-	
-	#if DEBUG
-		if (codecallback_test_match_onStopGameType && Scr_IsSystemActive())
-		{
-			const char* sourceStr = sv_map_change_source_to_string(source);
-			Scr_AddString(sourceStr);
-			Scr_AddBool(shutdown);
-			Scr_AddBool(bComplete);
-			Scr_AddBool(fromScript);
-			unsigned short thread_id = Scr_ExecThread(codecallback_test_match_onStopGameType, 4);
-			Scr_FreeThread(thread_id);
-		}
-	#endif
-
-	return true;
-}
-
-void gsc_match_onPlayerConnect(int entnum) {
-	#if DEBUG
-		if (codecallback_test_match_onPlayerConnect && Scr_IsSystemActive())
-		{
-			unsigned short thread_id = Scr_ExecEntThreadNum(g_entities[entnum].s.number, 0, codecallback_test_match_onPlayerConnect, 0);
-			Scr_FreeThread(thread_id);
-		}
-	#endif
-}
-
-void gsc_match_onStartGameType() {
-	#if DEBUG
-		if (codecallback_test_match_onStartGameType && Scr_IsSystemActive())
-		{
-			unsigned short thread_id = Scr_ExecThread(codecallback_test_match_onStartGameType, 0);
-			Scr_FreeThread(thread_id);
-		}
-	#endif
 }
 

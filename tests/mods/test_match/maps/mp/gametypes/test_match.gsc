@@ -6,6 +6,7 @@
 	data from the local match server tools/match_server) and checks what the server uploads; this gametype adds bots with
 	match logins (test_playerSetUserinfo, debug build) and calls the match functions.
 
+	zPAM's events are logged as "EVENT onStartGameType ...", "EVENT onConnecting ..." and "EVENT onStopGameType ...".
 	Every start of the map writes "READY map=<map> activated=<0|1>". Commands come in the cvar scr_test_cmd as
 	"<seq> <command> <args...>", one at a time; each writes its results as "RESULT <seq> <key>=<value>" lines and then
 	"DONE <seq>" (console and games_mp.log):
@@ -36,6 +37,7 @@ main()
 	addEventListener("onStartGameType", ::onStartGameType);
 	addEventListener("onConnecting", ::onConnecting);
 	addEventListener("onPlayerDamaging", ::onPlayerDamaging);
+	addEventListener("onStopGameType", ::onStopGameType);
 
 	level.onAfterConnected = ::onAfterConnected;
 	level.onAfterPlayerDamaged = ::onAfterPlayerDamaged;
@@ -90,7 +92,17 @@ onStartGameType()
 
 	level.testSpot = getent("mp_global_intermission", "classname");
 
+	testLog("EVENT onStartGameType activated=" + matchIsActivated() + " map=" + getCvar("mapname"));
+
 	level thread commandLoop();
+}
+
+// CodeCallback_StopGameType (CoD2x) through zPAM's event: called before a map change / restart / shutdown, before the
+// match code ends a canceled match. source: "map", "fast_restart", "map_restart", "map_rotate", "shutdown"
+onStopGameType(fromScript, bComplete, shutdown, source)
+{
+	testLog("EVENT onStopGameType fromScript=" + fromScript + " bComplete=" + bComplete + " shutdown=" + shutdown +
+		" source=" + source + " activated=" + matchIsActivated());
 }
 
 testLog(text)
@@ -329,6 +341,7 @@ getBotByLogin(login)
 
 onConnecting(firstTime)
 {
+	testLog("EVENT onConnecting name=" + self.name);
 	self.pers["modDownloaded"] = true;
 	self.pers["downloadDisableResponse"] = false;
 }

@@ -90,10 +90,6 @@ callback_t callbacks[] =
 	{ &codecallback_test_onStartGameType3, 			"_callback_tests", "callback_test_onStartGameType3", true},
 	{ &codecallback_test_onPlayerConnect, 			"_callback_tests", "callback_test_onPlayerConnect", true},
 	{ &codecallback_test_onPlayerConnect2, 			"_callback_tests", "callback_test_onPlayerConnect2", true},
-
-	{ &codecallback_test_match_onStartGameType, 	"_callback_match", "callback_match_onStartGameType", true},
-	{ &codecallback_test_match_onPlayerConnect, 	"_callback_match", "callback_match_onPlayerConnect", true},
-	{ &codecallback_test_match_onStopGameType, 		"_callback_match", "callback_match_onStopGameType", true},
 	#endif
 
 	// Callback to do any action before current level is exited after map change / restart / kill
@@ -151,7 +147,6 @@ xmethod_t Scr_GetCustomMethod(const char **fname, qboolean *fdev)
 // Called when CodeCallback_PlayerConnect is called
 void gsc_onPlayerConnect(int entnum) {
 	gsc_test_onPlayerConnect(entnum);
-	gsc_match_onPlayerConnect(entnum);
 }
 short CodeCallback_PlayerConnect_Win32(int entnum, int classnum, int paramcount) {
 	int handle; ASM( movr, handle, "eax" );
@@ -170,7 +165,6 @@ void CodeCallback_PlayerConnect_Linux(gentity_t *ent) {
 void gsc_onStartGameType() {
 	gsc_test_onStartGameType();
 	match_onStartGameType();
-	gsc_match_onStartGameType();
 }
 short CodeCallback_StartGameType_Win32(int paramcount) {
 	int handle; ASM( movr, handle, "eax" );
