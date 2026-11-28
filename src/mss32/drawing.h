@@ -165,6 +165,25 @@ inline void CalcScreenPlacement(float* x, float* y, float* w, float* h, int horz
     ASM_CALL(RETURN_VOID, 0x0044be80, 2, PUSH(x), PUSH(y), EAX(w), EDX(h), EDI(horzAlign), EBX(vertAlign));
 }
 
+/**
+ * Rectangle in real screen pixels.
+ */
+struct screenRect_t {
+    float x = 0.0f, y = 0.0f, w = 0.0f, h = 0.0f;
+    bool contains(float px, float py) const { return px >= x && px < x + w && py >= y && py < y + h; }
+};
+
+/** Rectangle of the virtual 640x480 screen (placed by the aligns like a menu item) in real screen pixels. */
+inline screenRect_t drawing_screenRect(float x, float y, float w, float h, int horzAlign, int vertAlign) {
+    screenRect_t rect;
+    rect.x = x;
+    rect.y = y;
+    rect.w = w;
+    rect.h = h;
+    CalcScreenPlacement(&rect.x, &rect.y, &rect.w, &rect.h, horzAlign, vertAlign);
+    return rect;
+}
+
 void drawing_frame();
 void drawing_init();
 void drawing_patch();

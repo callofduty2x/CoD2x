@@ -2,6 +2,7 @@
 #define UPDATER_HTTPS_H
 
 #include <string>
+#include <vector>
 
 #include "zpam.h"
 
@@ -28,6 +29,19 @@ struct UpdaterHttpsRequest {
     int         hwid2DiffCnt = 0;
     std::string hwid2Diff;      // description of what changed in HWID2
     std::string systemInfo;     // short system info string
+    std::string testResponseFile;   // test: this JSON file is the response, the master server is not asked (path relative to the game folder)
+};
+
+// Item of the content the master server sends with the update check: an event or an announcement, shown
+// in the main menu of the client (mss32/ownerdraw_announcements.cpp). Fields the server sends as null are empty.
+struct UpdaterContentItem {
+    std::string title;
+    std::string body;           // markdown text
+    std::string url;            // web page with more
+    std::string imageUrl;       // picture (uncompressed BMP)
+    std::string startsAt;       // ISO 8601 dates, the server sends only the items that are active now
+    std::string endsAt;
+    std::string publishedAt;
 };
 
 // Result of a finished update check.
@@ -38,7 +52,10 @@ struct UpdaterHttpsResult {
     int         available = 0;  // 0 = none, 1 = optional update, 2 = forced update
     std::string url;            // URL of the file to download
     std::string version;        // version string of the available update
+    std::vector<std::string> changeList;    // changes of all versions between this and the available one, a line each, newest first
     ZpamManifest zpam;          // zPAM files for servers, empty if not sent
+    std::vector<UpdaterContentItem> events;         // content for the main menu, empty if not sent
+    std::vector<UpdaterContentItem> announcements;
 };
 
 // Starts an update check in the background. Returns false if a check is already running.
