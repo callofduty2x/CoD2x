@@ -5,6 +5,7 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 
 | Mod | Tests |
 |---|---|
+| `test_gsc` | GSC functions without a client: values passed between the scripts and CoD2x, player methods on a bot (automated, dedicated server) |
 | `test_killfeed` | the killfeed: extended GSC `obituary` with icons, `cg_gameMessage*` cvars |
 | `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
 
@@ -74,6 +75,20 @@ match data are `tools/match_server/matches/<id>.json` (`5v5`: two maps, two team
 `tc-a1` .. `tc-a6`, `tc-b1` .. `tc-b6`), created with `match create "http://127.0.0.1:28999/match/<id>"`. Its control
 API lets a test serve other match data, answer with errors or late, and read what the game uploaded (`match_control`).
 The same server works for manual testing; the uploads of the game are printed and saved (see its `--help`).
+
+## test_gsc
+
+The GSC functions of CoD2x that need no client, on a dedicated server, run automatically:
+
+```
+python tests/test_gsc.py           exit 0 = passed, 1 = a check failed, 2 = the server crashed
+```
+
+The gametype runs its checks once the map starts and writes `CHECK PASS|FAIL <text>` and `TESTS DONE ...`; the runner
+reports them. It checks that values pass between the scripts and CoD2x unchanged (the debug functions `test_return*`
+for each type, `test_getAll` with every parameter type and a function that CoD2x runs), `stripColorCodes`, and the
+player methods on a bot (`test_playerGetName`, `getIp`, `getHWID`, `getCDKeyHash`, `getAuthorizationStatus`,
+`getViewOrigin`, `getStance`, `isUsingTurret`). Logs: `bin/windows/mods/test/gsc_results/`.
 
 ## test_killfeed
 

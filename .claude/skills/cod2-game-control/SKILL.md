@@ -105,8 +105,8 @@ python tools/game_pipe.py --pid $c.Id "openscriptmenu team_britishgerman spectat
 python tools/game_pipe.py --pid $s.Id --wait-log "menuresponse\(team_britishgerman, spectator\)" --timeout 10
 ```
 Test server (zPAM): its own `fs_basepath` / `fs_homepath` whose `main` holds only the original `iw_*.iwd` (hardlinks
-are fine), one zPAM iwd, `zpam_maps_v7.iwd`, `players/active.txt` + a profile folder, and `_callback_tests.gsc`
-copied from `bin/windows/main`; `+set dedicated 1 +set developer_script 1 +set logfile 2
+are fine), one zPAM iwd, `zpam_maps_v7.iwd`, `players/active.txt` + a profile folder;
+`+set dedicated 1 +set developer_script 1 +set logfile 2
 +set sv_wwwDownload 1 +set sv_wwwBaseURL ...` on a free UDP port (`Get-NetUDPEndpoint`; other sessions use 28970).
 Start it from its own exe folder (hardlinks of `bin/windows` + its own `mss32.dll` copy) if the client may hot reload
 - two games hot reloading from one folder race for `mss32_hotreload_N.dll` and one stops in an error box.
@@ -133,8 +133,8 @@ A crash never makes a test wait for its timeout:
 
 ### Listen server with zPAM / test scripts
 `+set g_gametype strat +devmap mp_carentan_fix` works on a listen server (the map command loads the listen server
-iwds first, `iwd_beforeMapCommand`), and map changes while connected keep loose scripts like
-`main/_callback_tests.gsc` (`SV_SpawnServer_FS_Restart`, iwd.cpp). The
+iwds first, `iwd_beforeMapCommand`), and map changes while connected keep loose scripts in
+`main` (`SV_SpawnServer_FS_Restart`, iwd.cpp). The
 listen server loads from `main` only the original, CoD2x and newest zPAM iwds - put test scripts as loose files in
 `main` (or in an `fs_game` folder), a test iwd in `main` is ignored. `+set fs_homepath <scratchpad>\home` keeps the
 config and logs out of `bin/windows`.
