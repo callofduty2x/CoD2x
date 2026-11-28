@@ -153,7 +153,6 @@ what the match server received:
 - a map change keeps the match and its data; `matchCancel(reason)`, `match cancel` and `matchFinish`
 
 The gametype runs the GSC match functions on command: the runner sets `scr_test_cmd` to `<seq> <command> <args>`, the
-gametype writes `RESULT <seq> <key>=<value>` lines and `DONE <seq>` (commands: see `test_match.gsc`). The mod has its own
-`_callback_match.gsc`, so the one in `bin/windows/main` (it uploads on its own) does not run; it logs the match
-callbacks (`CALLBACK onStopGameType ... source=fast_restart activated=1`). Logs and uploads:
+gametype writes `RESULT <seq> <key>=<value>` lines and `DONE <seq>` (commands: see `test_match.gsc`). It also logs zPAM's events, e.g. CoD2x's `CodeCallback_StopGameType`
+before a map change (`EVENT onStopGameType ... source=fast_restart activated=1`). Logs and uploads:
 `bin/windows/mods/test/match_results/`.

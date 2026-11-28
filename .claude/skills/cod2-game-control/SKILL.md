@@ -105,8 +105,8 @@ python tools/game_pipe.py --pid $c.Id "openscriptmenu team_britishgerman spectat
 python tools/game_pipe.py --pid $s.Id --wait-log "menuresponse\(team_britishgerman, spectator\)" --timeout 10
 ```
 Test server (zPAM): its own `fs_basepath` / `fs_homepath` whose `main` holds only the original `iw_*.iwd` (hardlinks
-are fine), one zPAM iwd, `zpam_maps_v7.iwd`, `players/active.txt` + a profile folder, and `_callback_tests.gsc` /
-`_callback_match.gsc` copied from `bin/windows/main`; `+set dedicated 1 +set developer_script 1 +set logfile 2
+are fine), one zPAM iwd, `zpam_maps_v7.iwd`, `players/active.txt` + a profile folder, and `_callback_tests.gsc`
+copied from `bin/windows/main`; `+set dedicated 1 +set developer_script 1 +set logfile 2
 +set sv_wwwDownload 1 +set sv_wwwBaseURL ...` on a free UDP port (`Get-NetUDPEndpoint`; other sessions use 28970).
 Start it from its own exe folder (hardlinks of `bin/windows` + its own `mss32.dll` copy) if the client may hot reload
 - two games hot reloading from one folder race for `mss32_hotreload_N.dll` and one stops in an error box.
