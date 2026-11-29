@@ -1,0 +1,15 @@
+// Danish translation of CoD2 pc_patch_1_1.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           UNEXPECTEDDOWNLOADMESSAGE
+LANG_DANISH         "Uventet www-downloadbesked."
+
+REFERENCE           DOWNLOADDISCONNECTED
+LANG_DANISH         "Klienten afbrudt for at downloade filer."
+
+REFERENCE           SD_OBJECTIVES
+LANG_DANISH         "Allierede:  Ødelæg mål A eller B ved at plantere sprængstof ved et af stederne.\nAksen:  Beskyt mål A og B mod at blive ødelagt. Hvis der planteres sprængstof ved et af stederne, så desarmér det, før det eksploderer.\n"
+
+ENDMARKER

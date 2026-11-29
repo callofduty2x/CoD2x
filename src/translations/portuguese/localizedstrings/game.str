@@ -1,0 +1,267 @@
+// Brazilian Portuguese translation of CoD2 game.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_PORTUGUESE     "Objetivos atualizados."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_PORTUGUESE     "Objetivo concluído."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_PORTUGUESE     "Objetivo falhou."
+
+REFERENCE           MISSIONFAILED
+LANG_PORTUGUESE     "Missão fracassada"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_PORTUGUESE     "Você precisa estar com as granadas selecionadas para pegar outro tipo de granada."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_PORTUGUESE     "Você precisa estar com a pistola selecionada para pegar outra pistola."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_PORTUGUESE     "Você precisa estar com uma arma primária selecionada para pegar outra arma primária."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_PORTUGUESE     "Você precisa estar com as granadas de fumaça selecionadas para pegar outro tipo de granada de fumaça."
+
+REFERENCE           PICKUP_AMMO
+LANG_PORTUGUESE     "Você pegou munição para &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_PORTUGUESE     "Não dá para carregar mais munição de &&1."
+
+REFERENCE           PICKUP_HEALTH
+LANG_PORTUGUESE     "Você pegou &&1 de saúde."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_PORTUGUESE     "Dificuldade: Novato"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_PORTUGUESE     "Dificuldade: Regular"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_PORTUGUESE     "Dificuldade: Experiente"
+
+REFERENCE           DIFFICULTY_FU
+LANG_PORTUGUESE     "Dificuldade: Veterano"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_PORTUGUESE     "Dificuldade: Desconhecida"
+
+REFERENCE           HEALTH
+LANG_PORTUGUESE     "Saúde"
+
+REFERENCE           LEVELTIME
+LANG_PORTUGUESE     "Tempo da fase"
+
+REFERENCE           BADCLIENTSLOT
+LANG_PORTUGUESE     "Slot de cliente inválido:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_PORTUGUESE     "O cliente &&1 não está ativo"
+
+REFERENCE           USERNOTONSERVER
+LANG_PORTUGUESE     "O usuário &&1 não está no servidor."
+
+REFERENCE           CALLEDAVOTE
+LANG_PORTUGUESE     "&&1 iniciou uma votação."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_PORTUGUESE     "Cliente não está no servidor."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_PORTUGUESE     "Reclamação registrada contra você. (&&1 até ser expulso)"
+
+REFERENCE           WARNING
+LANG_PORTUGUESE     "AVISO"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_PORTUGUESE     "foi expulso após muitas reclamações."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_PORTUGUESE     "Nenhuma votação em andamento."
+
+REFERENCE           VOTEALREADYCAST
+LANG_PORTUGUESE     "Você já votou."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_PORTUGUESE     "Espectadores não podem votar."
+
+REFERENCE           VOTECAST
+LANG_PORTUGUESE     "Voto registrado."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_PORTUGUESE     "A votação não está ativada neste servidor."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_PORTUGUESE     "Já existe uma votação em andamento."
+
+REFERENCE           MAXVOTESCALLED
+LANG_PORTUGUESE     "Você já iniciou o número máximo de votações."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_PORTUGUESE     "Espectadores não podem iniciar votações."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_PORTUGUESE     "Comando de votação inválido."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_PORTUGUESE     "Os comandos de votação são:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_PORTUGUESE     "Modo de jogo inválido."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_PORTUGUESE     "nextmap não definido."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_PORTUGUESE     "Trapaças não estão ativadas neste servidor."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_PORTUGUESE     "Você precisa estar vivo para usar este comando."
+
+REFERENCE           USAGE
+LANG_PORTUGUESE     "uso"
+
+REFERENCE           CHANGEDTO
+LANG_PORTUGUESE     "alterado para"
+
+REFERENCE           SERVER
+LANG_PORTUGUESE     "Servidor"
+
+REFERENCE           VOICECHATIGNORED
+LANG_PORTUGUESE     "Chat de voz ignorado"
+
+REFERENCE           SPAMPROTECT
+LANG_PORTUGUESE     "Proteção contra spam"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_PORTUGUESE     "Mantenha sua posição."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_PORTUGUESE     "Segure esta posição."
+
+REFERENCE           GC_COMEHERE
+LANG_PORTUGUESE     "Venha aqui."
+
+REFERENCE           GC_COVERME
+LANG_PORTUGUESE     "Me dê cobertura."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_PORTUGUESE     "Vigie o local."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_PORTUGUESE     "Buscar e destruir."
+
+REFERENCE           GC_REPORT
+LANG_PORTUGUESE     "Relatório."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_PORTUGUESE     "Comando desconhecido &&1"
+
+REFERENCE           GODMODE_ON
+LANG_PORTUGUESE     "godmode LIGADO"
+
+REFERENCE           GODMODE_OFF
+LANG_PORTUGUESE     "godmode DESLIGADO"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_PORTUGUESE     "modo semideus LIGADO"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_PORTUGUESE     "modo semideus DESLIGADO"
+
+REFERENCE           NOTARGETON
+LANG_PORTUGUESE     "notarget LIGADO"
+
+REFERENCE           NOTARGETOFF
+LANG_PORTUGUESE     "notarget DESLIGADO"
+
+REFERENCE           NOCLIPON
+LANG_PORTUGUESE     "noclip LIGADO"
+
+REFERENCE           NOCLIPOFF
+LANG_PORTUGUESE     "noclip DESLIGADO"
+
+REFERENCE           UFOON
+LANG_PORTUGUESE     "ufomode LIGADO"
+
+REFERENCE           UFOOFF
+LANG_PORTUGUESE     "ufomode DESLIGADO"
+
+REFERENCE           VOTEFAILED
+LANG_PORTUGUESE     "A votação falhou."
+
+REFERENCE           VOTEPASSED
+LANG_PORTUGUESE     "Votação aprovada."
+
+REFERENCE           ALLIES
+LANG_PORTUGUESE     "Aliados"
+
+REFERENCE           AXIS
+LANG_PORTUGUESE     "Eixo"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_PORTUGUESE     "Você pegou munição de &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_PORTUGUESE     "Modo de jogo: "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_PORTUGUESE     "Reiniciar mapa"
+
+REFERENCE           VOTE_MAP
+LANG_PORTUGUESE     "Mapa: "
+
+REFERENCE           VOTE_NEXTMAP
+LANG_PORTUGUESE     "Próximo mapa"
+
+REFERENCE           VOTE_KICK
+LANG_PORTUGUESE     "Expulsar jogador: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_PORTUGUESE     "O jogo salvo está desatualizado ou corrompido."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_PORTUGUESE     "A votação não mudaria o modo de jogo nem o mapa."
+
+REFERENCE           SPECTATOR
+LANG_PORTUGUESE     "Espectador"
+
+REFERENCE           DEAD
+LANG_PORTUGUESE     "Morto"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_PORTUGUESE     "Espaço livre em disco insuficiente.\n\nLibere pelo menos 5 MB de espaço no disco do jogo."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_PORTUGUESE     "Aviso: você está prestes a ser expulso por inatividade."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_PORTUGUESE     "Expulso do servidor por inatividade."
+
+REFERENCE           INVALIDPASSWORD
+LANG_PORTUGUESE     "Senha inválida."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_PORTUGUESE     "Não foi possível acessar o dispositivo de gravação. Verifique se você tem um perfil de usuário válido (conta Xbox Live. Use 'Tools' no Xenon Launcher)."
+
+REFERENCE           GET_TO_COVER
+LANG_PORTUGUESE     "Você está ferido. Procure abrigo!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_PORTUGUESE     "Jogo salvo de Call of Duty 2"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_PORTUGUESE     "Não foi possível ler o dispositivo de memória. Verifique se ele está inserido corretamente."
+
+REFERENCE           STAND_BLOCKED
+LANG_PORTUGUESE     "Não dá para ficar em pé aqui"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_PORTUGUESE     "Não dá para agachar aqui"
+
+ENDMARKER

@@ -1,0 +1,153 @@
+// Brazilian Portuguese translation of CoD2 key.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OR
+LANG_PORTUGUESE     "ou"
+
+REFERENCE           UNBOUND
+LANG_PORTUGUESE     "Nenhuma"
+
+REFERENCE           ESCAPE
+LANG_PORTUGUESE     "Esc"
+
+REFERENCE           SPACE
+LANG_PORTUGUESE     "Espaço"
+
+REFERENCE           UPARROW
+LANG_PORTUGUESE     "Seta p/ cima"
+
+REFERENCE           DOWNARROW
+LANG_PORTUGUESE     "Seta p/ baixo"
+
+REFERENCE           LEFTARROW
+LANG_PORTUGUESE     "Seta esquerda"
+
+REFERENCE           RIGHTARROW
+LANG_PORTUGUESE     "Seta direita"
+
+REFERENCE           MOUSE1
+LANG_PORTUGUESE     "Botão esquerdo"
+
+REFERENCE           MOUSE2
+LANG_PORTUGUESE     "Botão direito"
+
+REFERENCE           MOUSE3
+LANG_PORTUGUESE     "Botão do meio"
+
+REFERENCE           MWHEELUP
+LANG_PORTUGUESE     "Roda p/ cima"
+
+REFERENCE           MWHEELDOWN
+LANG_PORTUGUESE     "Roda p/ baixo"
+
+REFERENCE           AUX1
+LANG_PORTUGUESE     "Auxiliar 1"
+
+REFERENCE           AUX2
+LANG_PORTUGUESE     "Auxiliar 2"
+
+REFERENCE           AUX3
+LANG_PORTUGUESE     "Auxiliar 3"
+
+REFERENCE           AUX4
+LANG_PORTUGUESE     "Auxiliar 4"
+
+REFERENCE           AUX5
+LANG_PORTUGUESE     "Auxiliar 5"
+
+REFERENCE           AUX6
+LANG_PORTUGUESE     "Auxiliar 6"
+
+REFERENCE           AUX7
+LANG_PORTUGUESE     "Auxiliar 7"
+
+REFERENCE           AUX8
+LANG_PORTUGUESE     "Auxiliar 8"
+
+REFERENCE           AUX9
+LANG_PORTUGUESE     "Auxiliar 9"
+
+REFERENCE           AUX10
+LANG_PORTUGUESE     "Auxiliar 10"
+
+REFERENCE           AUX11
+LANG_PORTUGUESE     "Auxiliar 11"
+
+REFERENCE           AUX12
+LANG_PORTUGUESE     "Auxiliar 12"
+
+REFERENCE           AUX13
+LANG_PORTUGUESE     "Auxiliar 13"
+
+REFERENCE           AUX14
+LANG_PORTUGUESE     "Auxiliar 14"
+
+REFERENCE           AUX15
+LANG_PORTUGUESE     "Auxiliar 15"
+
+REFERENCE           AUX16
+LANG_PORTUGUESE     "Auxiliar 16"
+
+REFERENCE           KP_HOME
+LANG_PORTUGUESE     "Num Home"
+
+REFERENCE           KP_UPARROW
+LANG_PORTUGUESE     "Num Cima"
+
+REFERENCE           KP_PGUP
+LANG_PORTUGUESE     "Num Page Up"
+
+REFERENCE           KP_LEFTARROW
+LANG_PORTUGUESE     "Num Esquerda"
+
+REFERENCE           KP_5
+LANG_PORTUGUESE     "Num 5"
+
+REFERENCE           KP_RIGHTARROW
+LANG_PORTUGUESE     "Num Direita"
+
+REFERENCE           KP_END
+LANG_PORTUGUESE     "Num End"
+
+REFERENCE           KP_DOWNARROW
+LANG_PORTUGUESE     "Num Baixo"
+
+REFERENCE           KP_PGDN
+LANG_PORTUGUESE     "Num Page Down"
+
+REFERENCE           KP_ENTER
+LANG_PORTUGUESE     "Num Enter"
+
+REFERENCE           KP_INS
+LANG_PORTUGUESE     "Num Ins"
+
+REFERENCE           KP_DEL
+LANG_PORTUGUESE     "Num Del"
+
+REFERENCE           KP_SLASH
+LANG_PORTUGUESE     "Num /"
+
+REFERENCE           KP_MINUS
+LANG_PORTUGUESE     "Num -"
+
+REFERENCE           KP_PLUS
+LANG_PORTUGUESE     "Num +"
+
+REFERENCE           KP_STAR
+LANG_PORTUGUESE     "Num *"
+
+REFERENCE           KP_EQUALS
+LANG_PORTUGUESE     "Num ="
+
+REFERENCE           SEMICOLON
+LANG_PORTUGUESE     "Ponto e vírgula"
+
+REFERENCE           COMMAND
+LANG_PORTUGUESE     "Comando"
+
+REFERENCE           USE
+LANG_PORTUGUESE     "usar"
+
+ENDMARKER

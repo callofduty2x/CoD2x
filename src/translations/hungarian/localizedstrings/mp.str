@@ -1,0 +1,804 @@
+// Hungarian translation of CoD2 mp.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ROUNDCAM
+LANG_HUNGARIAN      "KÖRKAMERA"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_HUNGARIAN      "Új kör indul..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_HUNGARIAN      "Átugrás a Támadás gombbal"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_HUNGARIAN      "Átugrás a Használat gombbal"
+
+REFERENCE           AMERICAN_FORCES
+LANG_HUNGARIAN      "Amerikai erők"
+
+REFERENCE           BRITISH_FORCES
+LANG_HUNGARIAN      "Brit erők"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_HUNGARIAN      "Szovjet erők"
+
+REFERENCE           GERMAN_FORCES
+LANG_HUNGARIAN      "Német erők"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_HUNGARIAN      "Az M1A1 karabély tiltott fegyver."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_HUNGARIAN      "Az M1 Garand tiltott fegyver."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Thompson tiltott fegyver."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_HUNGARIAN      "A BAR tiltott fegyver."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Springfield tiltott fegyver."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Lee-Enfield tiltott fegyver."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Sten tiltott fegyver."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Bren LMG tiltott fegyver."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_HUNGARIAN      "A Springfield tiltott fegyver."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Mosin-Nagant tiltott fegyver."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A PPSh tiltott fegyver."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_HUNGARIAN      "A távcsöves Mosin-Nagant tiltott fegyver."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Kar98k tiltott fegyver."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_HUNGARIAN      "Az MP40 tiltott fegyver."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_HUNGARIAN      "Az MP44 tiltott fegyver."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A távcsöves Kar98k tiltott fegyver."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Panzerfaust tiltott fegyver."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Panzerschreck tiltott fegyver."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_HUNGARIAN      "Az M9 Bazooka tiltott fegyver."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A Browning .30 Cal tiltott fegyver."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_HUNGARIAN      "Az M1897 Trenchgun tiltott fegyver."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_HUNGARIAN      "Az M3 Greasegun tiltott fegyver."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_HUNGARIAN      "A DP tiltott fegyver."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_HUNGARIAN      "Ismeretlen fegyvert választottál."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_HUNGARIAN      "Újraéledés a Támadás gombbal"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_HUNGARIAN      "Újraéledés a Használat gombbal"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_HUNGARIAN      "Újraéledéshez nyomd meg: [[{+activate}]]"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_HUNGARIAN      "Átugráshoz nyomd meg: [[{+activate}]]"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_HUNGARIAN      "Újraéledéshez nyomd meg: [[{+usereload}]]"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_HUNGARIAN      "Átugráshoz nyomd meg: [[{+usereload}]]"
+
+REFERENCE           CONNECTED
+LANG_HUNGARIAN      "&&1 csatlakozott"
+
+REFERENCE           DISCONNECTED
+LANG_HUNGARIAN      "&&1 lecsatlakozott"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_HUNGARIAN      "Pontszámkorlát elérve."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_HUNGARIAN      "Körkorlát elérve."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_HUNGARIAN      "Időkorlát elérve."
+
+REFERENCE           ALLIES_WIN
+LANG_HUNGARIAN      "A Szövetségesek győztek!"
+
+REFERENCE           AXIS_WIN
+LANG_HUNGARIAN      "A Tengelyhatalmak győztek!"
+
+REFERENCE           WINS
+LANG_HUNGARIAN      "&&1 győzött!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_HUNGARIAN      "A játék döntetlen!"
+
+REFERENCE           JOINED_ALLIES
+LANG_HUNGARIAN      "&&1 a Szövetségesekhez csatlakozott"
+
+REFERENCE           JOINED_AXIS
+LANG_HUNGARIAN      "&&1 a Tengelyhatalmakhoz csatlakozott"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_HUNGARIAN      "Csapattársra lőni tilos!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_HUNGARIAN      "A következő körben szövetségesként ezzel indulsz: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_HUNGARIAN      "A következő körben szövetségesként ezzel indulsz: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_HUNGARIAN      "A következő körben a Tengelyhatalmaknál ezzel indulsz: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_HUNGARIAN      "A következő körben a Tengelyhatalmaknál ezzel indulsz: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_HUNGARIAN      "Ezzel éledsz újra: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_HUNGARIAN      "Ezzel éledsz újra: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_HUNGARIAN      "Következő szövetséges újraéledéskor ez lesz nálad: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_HUNGARIAN      "Következő szövetséges újraéledéskor ez lesz nálad: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_HUNGARIAN      "Következő tengelyhatalmi újraéledéskor ez lesz nálad: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_HUNGARIAN      "Következő tengelyhatalmi újraéledéskor ez lesz nálad: &&1"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_HUNGARIAN      "A csapatok a következő körben automatikusan kiegyenlítődnek"
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_HUNGARIAN      "A csapatok &&1 másodperc múlva automatikusan kiegyenlítődnek"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_HUNGARIAN      "Csapatok automatikus kiegyenlítése"
+
+REFERENCE           VOTE_CALLED
+LANG_HUNGARIAN      "Szavazás indult:  "
+
+REFERENCE           VOTE_YES
+LANG_HUNGARIAN      "(F1) Igen:  "
+
+REFERENCE           VOTE_NO
+LANG_HUNGARIAN      "(F2)  Nem:  "
+
+REFERENCE           NEUTRAL
+LANG_HUNGARIAN      "Semleges:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_HUNGARIAN      "Pálya újraindítása"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_HUNGARIAN      "Következő pálya"
+
+REFERENCE           CALLEDAVOTE
+LANG_HUNGARIAN      "&&1 szavazást indított."
+
+REFERENCE           VOTECAST
+LANG_HUNGARIAN      "Szavazat leadva."
+
+REFERENCE           VOTEPASSED
+LANG_HUNGARIAN      "A szavazás elfogadva."
+
+REFERENCE           VOTEFAILED
+LANG_HUNGARIAN      "A szavazás elbukott."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_HUNGARIAN      "Nézőként nem indíthatsz szavazást."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_HUNGARIAN      "Nézőként nem szavazhatsz."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_HUNGARIAN      "Nincs folyamatban szavazás."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_HUNGARIAN      "Már folyamatban van egy szavazás."
+
+REFERENCE           MAXVOTESCALLED
+LANG_HUNGARIAN      "Már annyi szavazást indítottál, amennyit lehet."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_HUNGARIAN      "Érvénytelen játékmód."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_HUNGARIAN      "Érvénytelen szavazás."
+
+REFERENCE           VOTECOMMANDS
+LANG_HUNGARIAN      "Szavazási parancsok: map_restart, map_rotate, map <pályanév>, g_gametype <játékmód>, typemap <játékmód> <pályanév>, kick <játékos>, clientkick <kliensszám>, tempBanUser <játékos>, tempBanClient <kliensszám>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_HUNGARIAN      "Pályaváltás: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_HUNGARIAN      "Játékmód: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_HUNGARIAN      "Játékos kirúgása: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_HUNGARIAN      "Játékos ideiglenes kitiltása: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_HUNGARIAN      "Ez a pálya nincs meg a szerveren."
+
+REFERENCE           PRIVATE
+LANG_HUNGARIAN      "Közlegény"
+
+REFERENCE           CORPORAL
+LANG_HUNGARIAN      "Tizedes"
+
+REFERENCE           SERGEANT
+LANG_HUNGARIAN      "Őrmester"
+
+REFERENCE           LIEUTENANT
+LANG_HUNGARIAN      "Hadnagy"
+
+REFERENCE           CAPTAIN
+LANG_HUNGARIAN      "Százados"
+
+REFERENCE           MAJOR
+LANG_HUNGARIAN      "Őrnagy"
+
+REFERENCE           COLONEL
+LANG_HUNGARIAN      "Ezredes"
+
+REFERENCE           GENERAL
+LANG_HUNGARIAN      "Tábornok"
+
+REFERENCE           UNKNOWN
+LANG_HUNGARIAN      "Ismeretlen"
+
+REFERENCE           FIRSTSQUAD
+LANG_HUNGARIAN      "1. osztag"
+
+REFERENCE           SECONDSQUAD
+LANG_HUNGARIAN      "2. osztag"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_HUNGARIAN      "Legjobb pillanatok"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_HUNGARIAN      "Pisztolyos ölés"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_HUNGARIAN      "Közelharci ölés"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_HUNGARIAN      "Távoli lövés"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_HUNGARIAN      "Összezúzva!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_HUNGARIAN      "Fejlövés"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_HUNGARIAN      "Utolsó ölés"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_HUNGARIAN      "Többszörös ölés"
+
+REFERENCE           BEACON
+LANG_HUNGARIAN      "Jeladó"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_HUNGARIAN      "Szerezd meg a jeladót (sárga csillag), és vidd el a kúriához. (Kék négyzet)"
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_HUNGARIAN      "Védd meg a jeladót (sárga csillag) a Tengelyhatalmaktól. Ne hagyd, hogy a kúriához vigyék. (Kék négyzet)"
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_HUNGARIAN      "Tengelyhatalmak: Szerezd meg a jeladót (sárga csillag), és vidd el a kúriához. (Kék négyzet)\nSzövetségesek: Védd meg a jeladót (sárga csillag) a Tengelyhatalmaktól. Ne hagyd, hogy a kúriához vigyék. (Kék négyzet)"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_HUNGARIAN      "A csapatok kiegyenlítése miatt átkerültél a németekhez"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_HUNGARIAN      "A csapatok kiegyenlítése miatt átkerültél a britekhez"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_HUNGARIAN      "A csapatok kiegyenlítése miatt átkerültél a szovjetekhez"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_HUNGARIAN      "A csapatok kiegyenlítése miatt átkerültél az amerikaiakhoz"
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_HUNGARIAN      "Ha a németekhez csatlakoznál, a csapatok létszáma kiegyensúlyozatlan lenne. Válaszd inkább ezt: &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_HUNGARIAN      "Ha a szovjetekhez csatlakoznál, a csapatok létszáma kiegyensúlyozatlan lenne. Válaszd inkább a németeket."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_HUNGARIAN      "Ha a britekhez csatlakoznál, a csapatok létszáma kiegyensúlyozatlan lenne. Válaszd inkább a németeket."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_HUNGARIAN      "Ha az amerikaiakhoz csatlakoznál, a csapatok létszáma kiegyensúlyozatlan lenne. Válaszd inkább a németeket."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_HUNGARIAN      "Ha a németekhez csatlakoznál, a csapatok létszáma kiegyensúlyozatlan lenne."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_HUNGARIAN      "Ha ehhez a csapathoz csatlakoznál (&&1), a létszám kiegyensúlyozatlan lenne. Válaszd inkább a németeket."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_HUNGARIAN      "Ha ehhez a csapathoz csatlakoznál (&&1), a létszám kiegyensúlyozatlan lenne."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_HUNGARIAN      "Szerezd meg a tüzérségi térképet (sárga csillag), és vidd vissza a tanya fakapujához. (Kék négyzet)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_HUNGARIAN      "Védd meg a tüzérségi térképet (sárga csillag). Ne hagyd, hogy a Szövetségesek a tanya fakapujához vigyék. (Kék négyzet)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_HUNGARIAN      "Szövetségesek: Szerezd meg a tüzérségi térképet (sárga csillag), és vidd el a tanya fakapujához. (Kék négyzet)\nTengelyhatalmak: Védd meg a tüzérségi térképet (sárga csillag), és ne hagyd, hogy a Szövetségesek a tanya fakapujához vigyék. (Kék négyzet)"
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_HUNGARIAN      "Szerezd meg a tüzérségi térképet a németektől.\nVidd vissza a tanya fakapujához.\nA tüzérségi térkép a sárga csillag az iránytűdön.\nA tanya fakapuja a kék négyzet az iránytűdön."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_HUNGARIAN      "Védd meg a tüzérségi térképet a Szövetségesektől.\nNe hagyd, hogy a tanya fakapujához vigyék.\nA tüzérségi térkép a sárga csillag az iránytűdön.\nA tanya fakapuja a kék négyzet az iránytűdön."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_HUNGARIAN      "Öld meg a többi játékost."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_HUNGARIAN      "Öld meg a Tengelyhatalmak játékosait."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_HUNGARIAN      "Öld meg a Szövetségesek játékosait."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_HUNGARIAN      "Szövetségesek: Öljétek meg a Tengelyhatalmak játékosait.\nTengelyhatalmak: Öljétek meg a Szövetségesek játékosait."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_HUNGARIAN      "A Tengelyhatalmak felszámolták a szövetséges főhadiszállást"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_HUNGARIAN      "A Szövetségesek felszámolták a tengelyhatalmi főhadiszállást"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_HUNGARIAN      "A Szövetségesek felállították a főhadiszállásukat"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_HUNGARIAN      "A Tengelyhatalmak felállították a főhadiszállásukat"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_HUNGARIAN      "Pontot szerzel, ha ellopod az ellenség zászlaját, és a bázisotokon megérinted vele a saját zászlótokat. Az a csapat nyer, amelyik elsőként szerez &&1 zászlót."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_HUNGARIAN      "Pontot szerzel, ha ellopod az ellenség zászlaját, és a bázisotokon megérinted vele a saját zászlótokat."
+
+REFERENCE           OBJ_TEXT
+LANG_HUNGARIAN      "Pontot szerzel, ha semleges főhadiszállásokat foglalsz el és védesz meg 2 percig, vagy ha elpusztítod az ellenséges főhadiszállást. Az a csapat nyer, amelyik elsőként szerez &&1 pontot."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_HUNGARIAN      "Pontot szerzel, ha semleges főhadiszállásokat foglalsz el és védesz meg 2 percig, vagy ha elpusztítod az ellenséges főhadiszállást."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_HUNGARIAN      "Pontot szerzel, ha kiiktatod a többi játékost. Az a játékos nyer, aki elsőként szerez &&1 pontot."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_HUNGARIAN      "Pontot szerzel, ha kiiktatod a többi játékost."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_HUNGARIAN      "Pontot szerzel, ha kiiktatod az ellenséges játékosokat. Az a csapat nyer, amelyik elsőként szerez &&1 pontot."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_HUNGARIAN      "Pontot szerzel, ha kiiktatod az ellenséges játékosokat."
+
+REFERENCE           REINFORCEMENTS
+LANG_HUNGARIAN      "Az erősítés &&1 másodperc múlva érkezik"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_HUNGARIAN      "Erősítés: &&1"
+
+REFERENCE           INSTANT
+LANG_HUNGARIAN      "azonnal"
+
+REFERENCE           SCORED_ALLIES
+LANG_HUNGARIAN      "A Szövetségesek &&1 pontot szereztek!"
+
+REFERENCE           SCORED_AXIS
+LANG_HUNGARIAN      "A Tengelyhatalmak &&1 pontot szereztek!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_HUNGARIAN      "Főhadiszállás felállítása"
+
+REFERENCE           DESTROYING_HQ
+LANG_HUNGARIAN      "Főhadiszállás lerombolása"
+
+REFERENCE           LOSING_HQ
+LANG_HUNGARIAN      "Veszélyben a főhadiszállás!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_HUNGARIAN      "&&1 csapata a maximális ideig, &&2 perc &&3 másodpercig tartotta a rádiót!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_HUNGARIAN      "&&1 csapata sikeresen megvédte a főhadiszállást!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_HUNGARIAN      "&&1 csapata a maximális ideig, &&2 másodpercig tartotta a rádiót!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_HUNGARIAN      "A Szövetségesek a maximális ideig, &&1 percig tartották a rádiót!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_HUNGARIAN      "A Tengelyhatalmak a maximális ideig, &&1 percig tartották a rádiót!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_HUNGARIAN      "Újraéledés: "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_HUNGARIAN      "Halott vagy, amíg a főhadiszállást semlegesítik"
+
+REFERENCE           MATCHSTARTING
+LANG_HUNGARIAN      "A meccs kezdődik"
+
+REFERENCE           MATCHRESUMING
+LANG_HUNGARIAN      "A meccs folytatódik"
+
+REFERENCE           ROUNDDRAW
+LANG_HUNGARIAN      "A kör döntetlen"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_HUNGARIAN      "A Szövetségesek teljesítették a küldetést"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_HUNGARIAN      "A Tengelyhatalmak teljesítették a küldetést"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_HUNGARIAN      "A Szövetségeseket kiiktatták"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_HUNGARIAN      "A Tengelyhatalmakat kiiktatták"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_HUNGARIAN      "Lejárt az idő"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_HUNGARIAN      "Robbanószer élesítve"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_HUNGARIAN      "Robbanószer hatástalanítva"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_HUNGARIAN      "Pusztítsd el az A vagy a B célpontot úgy, hogy robbanószert helyezel el valamelyiknél. Az a csapat nyer, amelyik elsőként szerez &&1 pontot."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_HUNGARIAN      "Pusztítsd el az A vagy a B célpontot úgy, hogy robbanószert helyezel el valamelyiknél."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_HUNGARIAN      "Védd meg az A és a B célpontot a megsemmisüléstől. Ha valamelyiknél robbanószert élesítenek, hatástalanítsd, mielőtt felrobban. Az a csapat nyer, amelyik elsőként szerez &&1 pontot."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_HUNGARIAN      "Védd meg az A és a B célpontot a megsemmisüléstől. Ha valamelyiknél robbanószert élesítenek, hatástalanítsd, mielőtt felrobban."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_HUNGARIAN      "Szövetségesek: Pusztítsátok el az A vagy a B célpontot úgy, hogy robbanószert helyeztek el valamelyiknél.\n\nTengelyhatalmak: Védjétek meg az A és a B célpontot a megsemmisüléstől. Ha valamelyiknél robbanószert élesítenek, hatástalanítsátok, mielőtt felrobban."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_HUNGARIAN      "Szövetségesek: Védjétek meg az A és a B célpontot a megsemmisüléstől. Ha valamelyiknél robbanószert élesítenek, hatástalanítsátok, mielőtt felrobban.\n\nTengelyhatalmak: Pusztítsátok el az A vagy a B célpontot úgy, hogy robbanószert helyeztek el valamelyiknél."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_HUNGARIAN      "A Szövetségesek megtartották a célpontot"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_HUNGARIAN      "A Tengelyhatalmak megtartották a célpontot."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_HUNGARIAN      "A Szövetségesek elfoglalták a célpontot"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_HUNGARIAN      "A Tengelyhatalmak elfoglalták a célpontot."
+
+REFERENCE           ALLIESWINMATCH
+LANG_HUNGARIAN      "A Szövetségesek megnyerték a meccset!"
+
+REFERENCE           AXISWINMATCH
+LANG_HUNGARIAN      "A Tengelyhatalmak megnyerték a meccset!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_HUNGARIAN      "Célpont elfoglalása..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_HUNGARIAN      "Az ellenség elfoglalja a célpontot!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_HUNGARIAN      "Támadd meg a Tengelyhatalmak által tartott célpontot!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_HUNGARIAN      "Védd meg a célpontot a Tengelyhatalmak támadásától!"
+
+REFERENCE           AXIS_ATTACK
+LANG_HUNGARIAN      "Támadd meg a Szövetségesek által tartott célpontot!"
+
+REFERENCE           AXIS_DEFEND
+LANG_HUNGARIAN      "Védd meg a célpontot a Szövetségesek támadásától!"
+
+REFERENCE           WAITING_MATCH
+LANG_HUNGARIAN      "Várakozás a meccs kezdetére."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_HUNGARIAN      "Te vagy a Szövetségesek szakaszparancsnoka!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_HUNGARIAN      "Te vagy a Tengelyhatalmak szakaszparancsnoka!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_HUNGARIAN      "%s a csapatod szakaszparancsnoka."
+
+REFERENCE           LEFT_PLAYS
+LANG_HUNGARIAN      "Bal oldali taktikák"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_HUNGARIAN      "Középső taktikák"
+
+REFERENCE           RIGHT_PLAYS
+LANG_HUNGARIAN      "Jobb oldali taktikák"
+
+REFERENCE           ALL_PLAYS
+LANG_HUNGARIAN      "Összes taktika"
+
+REFERENCE           PREV_PLAY
+LANG_HUNGARIAN      "Előző taktika"
+
+REFERENCE           NEXT_PLAY
+LANG_HUNGARIAN      "Következő taktika"
+
+REFERENCE           THIS_PLAY
+LANG_HUNGARIAN      "Ezt a taktikát választom"
+
+REFERENCE           EDIT_PLAY
+LANG_HUNGARIAN      "Taktika szerkesztése"
+
+REFERENCE           NEW_PLAY
+LANG_HUNGARIAN      "Új taktika"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_HUNGARIAN      "Új bal oldali taktika"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_HUNGARIAN      "Új középső taktika"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_HUNGARIAN      "Új jobb oldali taktika"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_HUNGARIAN      "Új taktika elvetése"
+
+REFERENCE           NEXT_SQUAD
+LANG_HUNGARIAN      "Következő osztag"
+
+REFERENCE           PREV_SQUAD
+LANG_HUNGARIAN      "Előző osztag"
+
+REFERENCE           ADD_SQUAD
+LANG_HUNGARIAN      "Osztag hozzáadása"
+
+REFERENCE           DELETE_SQUAD
+LANG_HUNGARIAN      "Osztag törlése"
+
+REFERENCE           DELETE_YES
+LANG_HUNGARIAN      "Törlés megerősítése"
+
+REFERENCE           DELETE_NO
+LANG_HUNGARIAN      "Törlés elvetése"
+
+REFERENCE           SAVE_PLAY
+LANG_HUNGARIAN      "Taktika mentése"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_HUNGARIAN      "Útpontok elhelyezése"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_HUNGARIAN      "1. Mozgási útpont elhelyezése"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_HUNGARIAN      "2. Gyülekezési útpont elhelyezése"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_HUNGARIAN      "2. Védelmi útpont elhelyezése"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_HUNGARIAN      "3. Utolsó útpont törlése"
+
+REFERENCE           4_PREV_SQUAD
+LANG_HUNGARIAN      "4. Előző osztag"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_HUNGARIAN      "5. Következő osztag"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_HUNGARIAN      "6. Taktikamódosítások elvetése"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_HUNGARIAN      "7. Taktikamódosítások mentése"
+
+REFERENCE           RETURN_EDITOR
+LANG_HUNGARIAN      "Vissza a küldetéslistához"
+
+REFERENCE           PLAY_TYPE
+LANG_HUNGARIAN      "Taktika típusának kiválasztása"
+
+REFERENCE           ATTACK_PLAY
+LANG_HUNGARIAN      "Támadó taktika"
+
+REFERENCE           DEFEND_PLAY
+LANG_HUNGARIAN      "Védekező taktika"
+
+REFERENCE           TEAM_TYPE
+LANG_HUNGARIAN      "Csapattípus kiválasztása"
+
+REFERENCE           UPTEAM
+LANG_HUNGARIAN      "Szövetségesek"
+
+REFERENCE           DOWNTEAM
+LANG_HUNGARIAN      "Tengelyhatalmak"
+
+REFERENCE           CHOOSE_OBJ
+LANG_HUNGARIAN      "Célpont kiválasztása"
+
+REFERENCE           PREV_OBJ
+LANG_HUNGARIAN      "Előző célpont"
+
+REFERENCE           NEXT_OBJ
+LANG_HUNGARIAN      "Következő célpont"
+
+REFERENCE           THIS_OBJ
+LANG_HUNGARIAN      "Ez a célpont"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_HUNGARIAN      "Nem található védekező taktika"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_HUNGARIAN      "Nem található támadó taktika"
+
+REFERENCE           LEFT_SQUAD
+LANG_HUNGARIAN      "Bal szárny"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_HUNGARIAN      "Frontális támadás"
+
+REFERENCE           RIGHT_SQUAD
+LANG_HUNGARIAN      "Jobb szárny"
+
+REFERENCE           ONE_SQUAD
+LANG_HUNGARIAN      "Egy osztag"
+
+REFERENCE           TWO_SQUADS
+LANG_HUNGARIAN      "Két osztag"
+
+REFERENCE           THREE_SQUADS
+LANG_HUNGARIAN      "Három osztag"
+
+REFERENCE           LEFT_MIDDLE
+LANG_HUNGARIAN      "Bal-közép"
+
+REFERENCE           PINCER
+LANG_HUNGARIAN      "Harapófogó"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_HUNGARIAN      "Jobb-közép"
+
+REFERENCE           RALLY_REACHED
+LANG_HUNGARIAN      "Gyülekezőpont elérve"
+
+REFERENCE           DEFEND_AREA
+LANG_HUNGARIAN      "Védd ezt a területet"
+
+REFERENCE           BACK
+LANG_HUNGARIAN      "Vissza"
+
+REFERENCE           CLOSE
+LANG_HUNGARIAN      "Bezárás"
+
+REFERENCE           WAITING_RESUME
+LANG_HUNGARIAN      "Várakozás a játékosokra a meccs folytatásához"
+
+REFERENCE           CANT_SWITCH
+LANG_HUNGARIAN      "Csapatot csak a kör kezdetekor válthatsz"
+
+REFERENCE           JOINED_AUTO
+LANG_HUNGARIAN      "%s a küldetés kezdetén osztagot kap"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_HUNGARIAN      "A következő körben az 1. osztaghoz csatlakozol"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_HUNGARIAN      "A következő körben a 2. osztaghoz csatlakozol"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_HUNGARIAN      "A következő körben automatikusan osztagot kapsz"
+
+REFERENCE           JOINED_ONE
+LANG_HUNGARIAN      "%s csatlakozott az 1. osztaghoz"
+
+REFERENCE           JOINED_TWO
+LANG_HUNGARIAN      "%s csatlakozott a 2. osztaghoz"
+
+REFERENCE           RANK_REQUIRED
+LANG_HUNGARIAN      "Ehhez a fegyverhez szükséges rang: %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_HUNGARIAN      "Némítás be/ki"
+
+REFERENCE           MUTED
+LANG_HUNGARIAN      "Némítva"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_HUNGARIAN      "Állítsátok fel és védjétek meg a főhadiszállásotokat."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_HUNGARIAN      "Szerezd meg az ellenség zászlaját."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_HUNGARIAN      "Pusztítsd el a célpontot."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_HUNGARIAN      "Védd meg a célpontot."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_HUNGARIAN      "Iktasd ki az ellenfeleket."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_HUNGARIAN      "Iktasd ki az ellenséget."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_HUNGARIAN      "Ellenséges zászló megszerezve!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_HUNGARIAN      "Az ellenség megszerezte a zászlótokat"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_HUNGARIAN      "A zászlótok visszakerült"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_HUNGARIAN      "Felvették a zászlótokat!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_HUNGARIAN      "Ellenséges zászló felvéve!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_HUNGARIAN      "A rádiók &&1 másodperc múlva jelennek meg"
+
+ENDMARKER

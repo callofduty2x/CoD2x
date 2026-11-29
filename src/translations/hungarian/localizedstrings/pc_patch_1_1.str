@@ -1,0 +1,15 @@
+// Hungarian translation of CoD2 pc_patch_1_1.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           UNEXPECTEDDOWNLOADMESSAGE
+LANG_HUNGARIAN      "Váratlan www letöltési üzenet."
+
+REFERENCE           DOWNLOADDISCONNECTED
+LANG_HUNGARIAN      "A kliens lecsatlakozott a fájlok letöltéséhez."
+
+REFERENCE           SD_OBJECTIVES
+LANG_HUNGARIAN      "Szövetségesek:  Semmisítsétek meg az A vagy a B célpontot robbanóanyag elhelyezésével.\nTengelyhatalmak:  Védjétek meg az A és a B célpontot. Ha valamelyiknél robbanóanyagot helyeznek el, hatástalanítsátok, mielőtt felrobban.\n"
+
+ENDMARKER

@@ -1,0 +1,267 @@
+// Slovenian translation of CoD2 game.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_SLOVENIAN      "Cilji posodobljeni."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_SLOVENIAN      "Cilj izpolnjen."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_SLOVENIAN      "Cilj ni izpolnjen."
+
+REFERENCE           MISSIONFAILED
+LANG_SLOVENIAN      "Misija ni uspela"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_SLOVENIAN      "Za pobiranje drugačnih granat moraš imeti izbrane granate."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_SLOVENIAN      "Za pobiranje druge pištole moraš imeti izbrano pištolo."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_SLOVENIAN      "Za pobiranje drugega glavnega orožja moraš imeti izbrano glavno orožje."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_SLOVENIAN      "Za pobiranje drugačnih dimnih granat moraš imeti izbrane dimne granate."
+
+REFERENCE           PICKUP_AMMO
+LANG_SLOVENIAN      "Pobral si strelivo za: &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_SLOVENIAN      "Ne moreš nositi več streliva za: &&1."
+
+REFERENCE           PICKUP_HEALTH
+LANG_SLOVENIAN      "Pobral si zdravje: &&1."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_SLOVENIAN      "Težavnost: Zelenec"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_SLOVENIAN      "Težavnost: Vojak"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_SLOVENIAN      "Težavnost: Izkušen"
+
+REFERENCE           DIFFICULTY_FU
+LANG_SLOVENIAN      "Težavnost: Veteran"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_SLOVENIAN      "Težavnost: Neznana"
+
+REFERENCE           HEALTH
+LANG_SLOVENIAN      "Zdravje"
+
+REFERENCE           LEVELTIME
+LANG_SLOVENIAN      "Čas stopnje"
+
+REFERENCE           BADCLIENTSLOT
+LANG_SLOVENIAN      "Napačno mesto odjemalca:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_SLOVENIAN      "Odjemalec ni aktiven: &&1"
+
+REFERENCE           USERNOTONSERVER
+LANG_SLOVENIAN      "Uporabnika ni na strežniku: &&1"
+
+REFERENCE           CALLEDAVOTE
+LANG_SLOVENIAN      "Glasovanje je sprožil: &&1"
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_SLOVENIAN      "Odjemalca ni na strežniku."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_SLOVENIAN      "Proti tebi je bila vložena pritožba. (Do izključitve: &&1)"
+
+REFERENCE           WARNING
+LANG_SLOVENIAN      "OPOZORILO"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_SLOVENIAN      "izključen zaradi preveč pritožb."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_SLOVENIAN      "Glasovanje ne poteka."
+
+REFERENCE           VOTEALREADYCAST
+LANG_SLOVENIAN      "Že si glasoval."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_SLOVENIAN      "Kot gledalec ne moreš glasovati."
+
+REFERENCE           VOTECAST
+LANG_SLOVENIAN      "Glas oddan."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_SLOVENIAN      "Glasovanje na tem strežniku ni omogočeno."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_SLOVENIAN      "Glasovanje že poteka."
+
+REFERENCE           MAXVOTESCALLED
+LANG_SLOVENIAN      "Sprožil si največje dovoljeno število glasovanj."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_SLOVENIAN      "Kot gledalec ne moreš sprožiti glasovanja."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_SLOVENIAN      "Neveljavno glasovanje."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_SLOVENIAN      "Ukazi za glasovanje:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_SLOVENIAN      "Neveljaven način igre."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_SLOVENIAN      "nextmap ni nastavljen."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_SLOVENIAN      "Goljufije na tem strežniku niso omogočene."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_SLOVENIAN      "Za ta ukaz moraš biti živ."
+
+REFERENCE           USAGE
+LANG_SLOVENIAN      "uporaba"
+
+REFERENCE           CHANGEDTO
+LANG_SLOVENIAN      "spremenjeno v"
+
+REFERENCE           SERVER
+LANG_SLOVENIAN      "Strežnik"
+
+REFERENCE           VOICECHATIGNORED
+LANG_SLOVENIAN      "Glasovni klepet prezrt"
+
+REFERENCE           SPAMPROTECT
+LANG_SLOVENIAN      "Zaščita pred smetenjem"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_SLOVENIAN      "Drži svoj položaj."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_SLOVENIAN      "Drži ta položaj."
+
+REFERENCE           GC_COMEHERE
+LANG_SLOVENIAN      "Pridi sem."
+
+REFERENCE           GC_COVERME
+LANG_SLOVENIAN      "Krij me."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_SLOVENIAN      "Varuj območje."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_SLOVENIAN      "Poišči in uniči."
+
+REFERENCE           GC_REPORT
+LANG_SLOVENIAN      "Poročaj."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_SLOVENIAN      "Neznan ukaz: &&1"
+
+REFERENCE           GODMODE_ON
+LANG_SLOVENIAN      "godmode VKLOP"
+
+REFERENCE           GODMODE_OFF
+LANG_SLOVENIAN      "godmode IZKLOP"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_SLOVENIAN      "demigod mode VKLOP"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_SLOVENIAN      "demigod mode IZKLOP"
+
+REFERENCE           NOTARGETON
+LANG_SLOVENIAN      "notarget VKLOP"
+
+REFERENCE           NOTARGETOFF
+LANG_SLOVENIAN      "notarget IZKLOP"
+
+REFERENCE           NOCLIPON
+LANG_SLOVENIAN      "noclip VKLOP"
+
+REFERENCE           NOCLIPOFF
+LANG_SLOVENIAN      "noclip IZKLOP"
+
+REFERENCE           UFOON
+LANG_SLOVENIAN      "ufomode VKLOP"
+
+REFERENCE           UFOOFF
+LANG_SLOVENIAN      "ufomode IZKLOP"
+
+REFERENCE           VOTEFAILED
+LANG_SLOVENIAN      "Glasovanje ni uspelo."
+
+REFERENCE           VOTEPASSED
+LANG_SLOVENIAN      "Glasovanje je uspelo."
+
+REFERENCE           ALLIES
+LANG_SLOVENIAN      "Zavezniki"
+
+REFERENCE           AXIS
+LANG_SLOVENIAN      "Sile osi"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_SLOVENIAN      "Pobral si strelivo: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_SLOVENIAN      "Način igre: "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_SLOVENIAN      "Ponovni zagon mape"
+
+REFERENCE           VOTE_MAP
+LANG_SLOVENIAN      "Mapa: "
+
+REFERENCE           VOTE_NEXTMAP
+LANG_SLOVENIAN      "Naslednja mapa"
+
+REFERENCE           VOTE_KICK
+LANG_SLOVENIAN      "Izključi igralca: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_SLOVENIAN      "Shranjena igra je zastarela ali poškodovana."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_SLOVENIAN      "Glasovanje ne bi spremenilo načina igre ali mape."
+
+REFERENCE           SPECTATOR
+LANG_SLOVENIAN      "Gledalec"
+
+REFERENCE           DEAD
+LANG_SLOVENIAN      "Mrtev"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_SLOVENIAN      "Premalo prostora na disku.\n\nNa disku z igro sprosti vsaj 5 MB prostora."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_SLOVENIAN      "Opozorilo: zaradi neaktivnosti boš kmalu izključen."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_SLOVENIAN      "Izključen s strežnika zaradi neaktivnosti."
+
+REFERENCE           INVALIDPASSWORD
+LANG_SLOVENIAN      "Neveljavno geslo."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_SLOVENIAN      "Do naprave za shranjevanje ni mogoče dostopati. Preveri, ali imaš veljaven uporabniški profil (račun Xbox Live. Uporabi 'Tools' v Xenon Launcherju)."
+
+REFERENCE           GET_TO_COVER
+LANG_SLOVENIAN      "Ranjen si. Poišči zaklon!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_SLOVENIAN      "Shranjena igra Call of Duty 2"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_SLOVENIAN      "S pomnilniške naprave ni mogoče brati. Preveri, ali je naprava pravilno vstavljena."
+
+REFERENCE           STAND_BLOCKED
+LANG_SLOVENIAN      "Tu ne moreš vstati"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_SLOVENIAN      "Tu ne moreš počepniti"
+
+ENDMARKER

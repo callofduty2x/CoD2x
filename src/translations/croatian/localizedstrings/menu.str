@@ -1,0 +1,2217 @@
+// Croatian translation of CoD2 menu.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_CROATIAN       "Korištenje više grafičkih kartica"
+
+REFERENCE           YES
+LANG_CROATIAN       "Da"
+
+REFERENCE           MULTIPLAYER
+LANG_CROATIAN       "Više igrača"
+
+REFERENCE           QUIT
+LANG_CROATIAN       "Izlaz"
+
+REFERENCE           OPTIONS
+LANG_CROATIAN       "Opcije"
+
+REFERENCE           SAVELOADGAME
+LANG_CROATIAN       "Spremi/učitaj igru"
+
+REFERENCE           LOADGAME
+LANG_CROATIAN       "Učitaj igru"
+
+REFERENCE           NEWGAME
+LANG_CROATIAN       "Nova igra"
+
+REFERENCE           TRAINING
+LANG_CROATIAN       "Obuka"
+
+REFERENCE           RESUMEGAME
+LANG_CROATIAN       "Nastavi igru"
+
+REFERENCE           BACKTOGAME
+LANG_CROATIAN       "Nazad u igru"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_CROATIAN       "Trenutno si u igri"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_CROATIAN       "Želiš li nastaviti?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_CROATIAN       "Odaberi razinu težine"
+
+REFERENCE           GREENHORN
+LANG_CROATIAN       "Novak"
+
+REFERENCE           REGULAR
+LANG_CROATIAN       "Vojnik"
+
+REFERENCE           HARDENED
+LANG_CROATIAN       "Iskusan"
+
+REFERENCE           VETERAN
+LANG_CROATIAN       "Veteran"
+
+REFERENCE           BACK
+LANG_CROATIAN       "Nazad"
+
+REFERENCE           STARTTRAINING
+LANG_CROATIAN       "Započeti obuku?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_CROATIAN       "Prijeći na igru za više igrača?"
+
+REFERENCE           NO
+LANG_CROATIAN       "Ne"
+
+REFERENCE           SAVEGAMELIST
+LANG_CROATIAN       "Popis spremljenih igara"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_CROATIAN       "Prikaži automatska spremanja"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_CROATIAN       "Prikaži ručna spremanja"
+
+REFERENCE           NAME
+LANG_CROATIAN       "Ime"
+
+REFERENCE           DATE
+LANG_CROATIAN       "Datum"
+
+REFERENCE           SAVEAS
+LANG_CROATIAN       "Spremi kao:"
+
+REFERENCE           DELETE
+LANG_CROATIAN       "Obriši"
+
+REFERENCE           LOAD
+LANG_CROATIAN       "Učitaj"
+
+REFERENCE           SAVE
+LANG_CROATIAN       "Spremi"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_CROATIAN       "Obrisati odabranu spremljenu igru?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_CROATIAN       "Prepisati postojeću datoteku?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_CROATIAN       "Moraš upisati ime datoteke!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_CROATIAN       "Sigurno želiš izaći?"
+
+REFERENCE           CONTROLS
+LANG_CROATIAN       "Kontrole"
+
+REFERENCE           LOOK
+LANG_CROATIAN       "Pogled"
+
+REFERENCE           MOVE
+LANG_CROATIAN       "Kretanje"
+
+REFERENCE           SHOOT
+LANG_CROATIAN       "Pucanje"
+
+REFERENCE           SAVE_INTERACT
+LANG_CROATIAN       "Spremanje/interakcija"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_CROATIAN       "Zadane kontrole"
+
+REFERENCE           SYSTEM
+LANG_CROATIAN       "Sustav"
+
+REFERENCE           GRAPHICS
+LANG_CROATIAN       "Grafika"
+
+REFERENCE           SOUND
+LANG_CROATIAN       "Zvuk"
+
+REFERENCE           PERFORMANCE
+LANG_CROATIAN       "Performanse"
+
+REFERENCE           DRIVERINFO
+LANG_CROATIAN       "Podaci o driveru"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_CROATIAN       "Optimalne postavke sustava"
+
+REFERENCE           CREDITS
+LANG_CROATIAN       "Zasluge"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_CROATIAN       "Vrati na zadano"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_CROATIAN       "Svaka postavka bit će vraćena"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_CROATIAN       "na zadanu vrijednost."
+
+REFERENCE           ARE_YOU_SURE
+LANG_CROATIAN       "Jesi li siguran?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_CROATIAN       "Tvoje kontrole su sada vraćene"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_CROATIAN       "na izvorne zadane vrijednosti."
+
+REFERENCE           CLOSE
+LANG_CROATIAN       "Zatvori"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_CROATIAN       "Opcije - Sustav"
+
+REFERENCE           SET_RECOMMENDED
+LANG_CROATIAN       "Postavi preporučeno"
+
+REFERENCE           QUALITY
+LANG_CROATIAN       "Kvaliteta"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_CROATIAN       "Kvaliteta:  Preporučeno"
+
+REFERENCE           VIDEO_MODE
+LANG_CROATIAN       "Video način"
+
+REFERENCE           COLOR_DEPTH
+LANG_CROATIAN       "Dubina boja"
+
+REFERENCE           FULLSCREEN
+LANG_CROATIAN       "Cijeli zaslon"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_CROATIAN       "Geometrijski detalji"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_CROATIAN       "Teksture likova"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_CROATIAN       "Opće teksture"
+
+REFERENCE           TEXTURE_FILTER
+LANG_CROATIAN       "Filtar tekstura"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_CROATIAN       "Kvaliteta tekstura"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_CROATIAN       "Nvidia magla u daljini"
+
+REFERENCE           BRIGHTNESS
+LANG_CROATIAN       "Svjetlina"
+
+REFERENCE           LANGUAGE
+LANG_CROATIAN       "Jezik"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_CROATIAN       "Primijeni promjenu jezika"
+
+REFERENCE           APPLY
+LANG_CROATIAN       "Primijeni"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_CROATIAN       "Tvoje postavke su sada vraćene"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_CROATIAN       "Opcije - Kontrole"
+
+REFERENCE           LOOK_UP
+LANG_CROATIAN       "Pogled gore"
+
+REFERENCE           LOOK_DOWN
+LANG_CROATIAN       "Pogled dolje"
+
+REFERENCE           MOUSE_LOOK
+LANG_CROATIAN       "Pogled mišem"
+
+REFERENCE           CENTER_VIEW
+LANG_CROATIAN       "Centriraj pogled"
+
+REFERENCE           FREE_LOOK
+LANG_CROATIAN       "Slobodan pogled"
+
+REFERENCE           INVERT_MOUSE
+LANG_CROATIAN       "Obrnuti miš"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_CROATIAN       "Izglađeni miš"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_CROATIAN       "Osjetljivost miša"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_CROATIAN       "Prikaži ciljeve/bodove"
+
+REFERENCE           USE
+LANG_CROATIAN       "Koristi"
+
+REFERENCE           QUICK_SAVE
+LANG_CROATIAN       "Brzo spremanje"
+
+REFERENCE           QUICK_LOAD
+LANG_CROATIAN       "Brzo učitavanje"
+
+REFERENCE           SCREENSHOT
+LANG_CROATIAN       "Snimka zaslona"
+
+REFERENCE           FORWARD
+LANG_CROATIAN       "Naprijed"
+
+REFERENCE           BACKPEDAL
+LANG_CROATIAN       "Natraške"
+
+REFERENCE           MOVE_LEFT
+LANG_CROATIAN       "Ulijevo"
+
+REFERENCE           MOVE_RIGHT
+LANG_CROATIAN       "Udesno"
+
+REFERENCE           LEAN_LEFT
+LANG_CROATIAN       "Nagni se lijevo"
+
+REFERENCE           LEAN_RIGHT
+LANG_CROATIAN       "Nagni se desno"
+
+REFERENCE           STAND
+LANG_CROATIAN       "Ustani"
+
+REFERENCE           CROUCH
+LANG_CROATIAN       "Čučni"
+
+REFERENCE           PRONE
+LANG_CROATIAN       "Lezi"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_CROATIAN       "Skok/podigni stav"
+
+REFERENCE           STANCE_DOWN
+LANG_CROATIAN       "Spusti stav"
+
+REFERENCE           STANCE_UP
+LANG_CROATIAN       "Podigni stav"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_CROATIAN       "Čučanj uklj./isklj."
+
+REFERENCE           TOGGLE_PRONE
+LANG_CROATIAN       "Ležanje uklj./isklj."
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_CROATIAN       "Drži za čučanj"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_CROATIAN       "Drži za ležanje"
+
+REFERENCE           TURN_LEFT
+LANG_CROATIAN       "Okreni se lijevo"
+
+REFERENCE           TURN_RIGHT
+LANG_CROATIAN       "Okreni se desno"
+
+REFERENCE           STRAFE
+LANG_CROATIAN       "Bočni korak"
+
+REFERENCE           WALL_MARKS
+LANG_CROATIAN       "Tragovi na zidovima"
+
+REFERENCE           EJECTING_BRASS
+LANG_CROATIAN       "Izbacivanje čahura"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_CROATIAN       "Dinamična svjetla"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_CROATIAN       "Nebo niske kvalitete"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_CROATIAN       "Sinkronizacija svake slike"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_CROATIAN       "Vrsta Nvidia magle"
+
+REFERENCE           ATTACK
+LANG_CROATIAN       "Pucaj"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_CROATIAN       "Nišanjenje uklj./isklj."
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_CROATIAN       "Nišanjenje"
+
+REFERENCE           MELEE_ATTACK
+LANG_CROATIAN       "Udarac"
+
+REFERENCE           RELOAD_WEAPON
+LANG_CROATIAN       "Napuni oružje"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_CROATIAN       "Poluautomatski uklj./isklj. "
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_CROATIAN       "Prvo oružje"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_CROATIAN       "Drugo oružje"
+
+REFERENCE           SELECT_PISTOL
+LANG_CROATIAN       "Pištolj"
+
+REFERENCE           SELECT_GRENADE
+LANG_CROATIAN       "Granata"
+
+REFERENCE           NEXT_WEAPON
+LANG_CROATIAN       "Sljedeće oružje"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_CROATIAN       "Prethodno oružje"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_CROATIAN       "Zadnje korišteno oružje"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_CROATIAN       "Glasnoća efekata"
+
+REFERENCE           MUSIC_VOLUME
+LANG_CROATIAN       "Glasnoća glazbe"
+
+REFERENCE           SOUND_QUALITY
+LANG_CROATIAN       "Kvaliteta zvuka"
+
+REFERENCE           SOUND_PROVIDER
+LANG_CROATIAN       "Zvučni sustav"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_CROATIAN       "Ovime ćeš primijeniti zvučne"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_CROATIAN       "postavke i vratiti se"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_CROATIAN       "u glavni izbornik."
+
+REFERENCE           NOTICE
+LANG_CROATIAN       "Obavijest"
+
+REFERENCE           ERROR
+LANG_CROATIAN       "Greška"
+
+REFERENCE           EXIT
+LANG_CROATIAN       "Izlaz"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_CROATIAN       "Ovime ćeš primijeniti video"
+
+REFERENCE           RESTART_LEVEL
+LANG_CROATIAN       "Ponovno pokreni razinu"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_CROATIAN       "Učitaj zadnje spremanje"
+
+REFERENCE           MAIN_MENU
+LANG_CROATIAN       "Glavni izbornik"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_CROATIAN       "Klikni za početak misije"
+
+REFERENCE           NEXT_LEVEL
+LANG_CROATIAN       "Sljedeća razina"
+
+REFERENCE           THIS_WILL_SET
+LANG_CROATIAN       "Ovime ćeš postaviti"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_CROATIAN       "preporučene video postavke"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_CROATIAN       "i vratiti se u glavni izbornik."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_CROATIAN       "Pridruži se internetskoj igri"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_CROATIAN       "Pridruži se LAN igri"
+
+REFERENCE           DISCONNECT
+LANG_CROATIAN       "Prekini vezu"
+
+REFERENCE           START_NEW_SERVER
+LANG_CROATIAN       "Pokreni novi server"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_CROATIAN       "Opcije za više igrača"
+
+REFERENCE           MODS
+LANG_CROATIAN       "Modovi"
+
+REFERENCE           MODSWITHCOLON
+LANG_CROATIAN       "Modovi:"
+
+REFERENCE           SINGLE_PLAYER
+LANG_CROATIAN       "Jedan igrač"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_CROATIAN       "Klikni za automatsko ažuriranje"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_CROATIAN       "Prijeći na igru za jednog igrača?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_CROATIAN       "Preuzeti zakrpu za automatsko ažuriranje?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_CROATIAN       "Instalirana inačica:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_CROATIAN       "Dostupna inačica:"
+
+REFERENCE           CDKEY
+LANG_CROATIAN       "CD KLJUČ"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_CROATIAN       "Upiši svoj ključ za šifriranje u polje ispod."
+
+REFERENCE           KEY
+LANG_CROATIAN       "Ključ:"
+
+REFERENCE           CANCEL
+LANG_CROATIAN       "Odustani"
+
+REFERENCE           VERIFY
+LANG_CROATIAN       "Provjeri"
+
+REFERENCE           NEW_FAVORITE
+LANG_CROATIAN       "Novi omiljeni"
+
+REFERENCE           NAME1
+LANG_CROATIAN       "Ime: "
+
+REFERENCE           IP_ADDRESS
+LANG_CROATIAN       "IP adresa: "
+
+REFERENCE           FILTER_SERVERS
+LANG_CROATIAN       "Filtriraj servere"
+
+REFERENCE           VIEW_EMPTY
+LANG_CROATIAN       "Prikaži prazne:"
+
+REFERENCE           VIEW_FULL
+LANG_CROATIAN       "Prikaži pune:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_CROATIAN       "Prijateljska vatra:  "
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_CROATIAN       "Prikaži najviše života:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_CROATIAN       "Prikaži turnir:"
+
+REFERENCE           TYPE
+LANG_CROATIAN       "Vrsta:"
+
+REFERENCE           SERVER
+LANG_CROATIAN       "Ime servera"
+
+REFERENCE           MAP_NAME
+LANG_CROATIAN       "Ime mape"
+
+REFERENCE           NUMPLAYERS
+LANG_CROATIAN       "#Igrača"
+
+REFERENCE           GET_NEW_LIST
+LANG_CROATIAN       "Dohvati novi popis"
+
+REFERENCE           REFRESH_LIST
+LANG_CROATIAN       "Osvježi popis"
+
+REFERENCE           PASSWORD
+LANG_CROATIAN       "Lozinka"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_CROATIAN       "Dodaj u omiljene"
+
+REFERENCE           DEL_FAVORITE
+LANG_CROATIAN       "Ukloni omiljeni"
+
+REFERENCE           SERVER_INFO
+LANG_CROATIAN       "Podaci o serveru"
+
+REFERENCE           FIND_FRIEND
+LANG_CROATIAN       "Pronađi prijatelja"
+
+REFERENCE           ACCEPT
+LANG_CROATIAN       "Prihvati"
+
+REFERENCE           CONNECTION_TYPE
+LANG_CROATIAN       "Vrsta veze:"
+
+REFERENCE           LAUNCH
+LANG_CROATIAN       "Pokreni"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_CROATIAN       "Odaberi mod za pokretanje"
+
+REFERENCE           JOIN_SERVER
+LANG_CROATIAN       "Pridruži se serveru"
+
+REFERENCE           CREATE_SERVER
+LANG_CROATIAN       "Stvori server"
+
+REFERENCE           ENTER
+LANG_CROATIAN       "Upiši CD ključ"
+
+REFERENCE           SHOW_SCORES
+LANG_CROATIAN       "Prikaži bodove:"
+
+REFERENCE           TEAM_CHAT
+LANG_CROATIAN       "Timski chat"
+
+REFERENCE           QUICK_CHAT
+LANG_CROATIAN       "Brzi chat"
+
+REFERENCE           SHOW_COMPASS
+LANG_CROATIAN       "Prikaži kompas:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_CROATIAN       "Prikaz tima:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_CROATIAN       "Trajanje ikone chata:"
+
+REFERENCE           NET_DATA_RATE
+LANG_CROATIAN       "Brzina mreže:"
+
+REFERENCE           PLAYER_NAME
+LANG_CROATIAN       "Ime igrača"
+
+REFERENCE           REFRESH
+LANG_CROATIAN       "Osvježi"
+
+REFERENCE           CONTINUE
+LANG_CROATIAN       "Nastavi"
+
+REFERENCE           HIGHQUALITY
+LANG_CROATIAN       "Visoka kvaliteta"
+
+REFERENCE           NORMAL
+LANG_CROATIAN       "Normalno"
+
+REFERENCE           FAST
+LANG_CROATIAN       "Brzo"
+
+REFERENCE           FASTEST
+LANG_CROATIAN       "Najbrže"
+
+REFERENCE           CUSTOM
+LANG_CROATIAN       "Prilagođeno"
+
+REFERENCE           INTERACT
+LANG_CROATIAN       "Interakcija"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_CROATIAN       "Postavi zadane kontrole"
+
+REFERENCE           STANDJUMP
+LANG_CROATIAN       "Ustani/skoči"
+
+REFERENCE           GO_TO_CROUCH
+LANG_CROATIAN       "Čučni"
+
+REFERENCE           GO_TO_PRONE
+LANG_CROATIAN       "Lezi"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_CROATIAN       "Učitati odabranu igru?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_CROATIAN       "Ukloniti odabrani omiljeni server s popisa?"
+
+REFERENCE           VOTE_YES
+LANG_CROATIAN       "Glasaj Da"
+
+REFERENCE           VOTE_NO
+LANG_CROATIAN       "Glasaj Ne"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_CROATIAN       "Promijeni brzinu paljbe"
+
+REFERENCE           DRAW_HUD
+LANG_CROATIAN       "Prikaži HUD"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_CROATIAN       "Prikaži križić"
+
+REFERENCE           QUICK_REFRESH
+LANG_CROATIAN       "Brzo osvježavanje"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_CROATIAN       "Kvaliteta dinamičnog svjetla okoline"
+
+REFERENCE           SHOW_BLOOD
+LANG_CROATIAN       "Prikaži krv"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_CROATIAN       "Ovime ćeš primijeniti"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_CROATIAN       "promjenu jezika i vratiti se"
+
+REFERENCE           LOW
+LANG_CROATIAN       "Nisko"
+
+REFERENCE           HIGH
+LANG_CROATIAN       "Visoko"
+
+REFERENCE           EXTRA
+LANG_CROATIAN       "Ekstra"
+
+REFERENCE           BILINEAR
+LANG_CROATIAN       "Bilinearno"
+
+REFERENCE           TRILINEAR
+LANG_CROATIAN       "Trilinearno"
+
+REFERENCE           ANISOTROPIC
+LANG_CROATIAN       "Anizotropno"
+
+REFERENCE           DEFAULT
+LANG_CROATIAN       "Zadano"
+
+REFERENCE           16BIT
+LANG_CROATIAN       "16-bitno"
+
+REFERENCE           32BIT
+LANG_CROATIAN       "32-bitno"
+
+REFERENCE           ENGLISH
+LANG_CROATIAN       "Engleski"
+
+REFERENCE           FRENCH
+LANG_CROATIAN       "Francuski"
+
+REFERENCE           GERMAN
+LANG_CROATIAN       "Njemački"
+
+REFERENCE           ITALIAN
+LANG_CROATIAN       "Talijanski"
+
+REFERENCE           SPANISH
+LANG_CROATIAN       "Španjolski"
+
+REFERENCE           BRITISH
+LANG_CROATIAN       "Britanski"
+
+REFERENCE           RUSSIAN
+LANG_CROATIAN       "Ruski"
+
+REFERENCE           KOREAN
+LANG_CROATIAN       "Korejski"
+
+REFERENCE           TAIWANESE
+LANG_CROATIAN       "Tajvanski"
+
+REFERENCE           JAPANESE
+LANG_CROATIAN       "Japanski"
+
+REFERENCE           CHINESE
+LANG_CROATIAN       "Kineski"
+
+REFERENCE           THAI
+LANG_CROATIAN       "Tajlandski"
+
+REFERENCE           ON
+LANG_CROATIAN       "Uključeno"
+
+REFERENCE           OFF
+LANG_CROATIAN       "Isključeno"
+
+REFERENCE           EVERYTHING
+LANG_CROATIAN       "Sve"
+
+REFERENCE           MODELS_ONLY
+LANG_CROATIAN       "Samo modeli"
+
+REFERENCE           NONE
+LANG_CROATIAN       "Ništa"
+
+REFERENCE           NICEST
+LANG_CROATIAN       "Najljepše"
+
+REFERENCE           NV_RADIAL
+LANG_CROATIAN       "NV radijalno"
+
+REFERENCE           NV_PLANE
+LANG_CROATIAN       "NV ravnina"
+
+REFERENCE           11KHZ__
+LANG_CROATIAN       "11khz (niska kvaliteta, najmanje memorije)"
+
+REFERENCE           22KHZ__
+LANG_CROATIAN       "22khz (normalna kvaliteta, srednje memorije)"
+
+REFERENCE           44KHZ__
+LANG_CROATIAN       "44khz (visoka kvaliteta, najviše memorije)"
+
+REFERENCE           MILES_FAST_2D_POSITIONAL_AUDIO
+LANG_CROATIAN       "Miles brzi 2D pozicijski zvuk"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_CROATIAN       "Postavke načina igre"
+
+REFERENCE           SERVER_SETTINGS
+LANG_CROATIAN       "Postavke servera"
+
+REFERENCE           GAME_TYPE
+LANG_CROATIAN       "Način igre:  "
+
+REFERENCE           SERVER_NAME
+LANG_CROATIAN       "Ime servera:  "
+
+REFERENCE           DEDICATED
+LANG_CROATIAN       "Namjenski:  "
+
+REFERENCE           PURE
+LANG_CROATIAN       "Čisti:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_CROATIAN       "Najviše igrača:  "
+
+REFERENCE           MINIMUM_PING
+LANG_CROATIAN       "Najmanji ping:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_CROATIAN       "Najveći ping:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_CROATIAN       "Najveća brzina:  "
+
+REFERENCE           PASSWORD1
+LANG_CROATIAN       "Lozinka:  "
+
+REFERENCE           BOTH
+LANG_CROATIAN       "Oboje"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_CROATIAN       "LAN/kabel/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_CROATIAN       "Ograničenje bodova (igrač):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_CROATIAN       "Ograničenje bodova (tim):  "
+
+REFERENCE           TIME_LIMIT
+LANG_CROATIAN       "Vremensko ograničenje (min):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_CROATIAN       "Prisilno pojavljivanje:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_CROATIAN       "Oznake suigrača:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_CROATIAN       "Oznaka nositelja:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_CROATIAN       "Početni period (s):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_CROATIAN       "Trajanje runde (min):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_CROATIAN       "Ograničenje rundi (runde):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_CROATIAN       "Prijeći na Call of Duty za jednog igrača?"
+
+REFERENCE           TO_THE_GAME
+LANG_CROATIAN       "u igru."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_CROATIAN       "Broj leševa"
+
+REFERENCE           TINY
+LANG_CROATIAN       "Vrlo malo"
+
+REFERENCE           SMALL
+LANG_CROATIAN       "Malo"
+
+REFERENCE           MEDIUM
+LANG_CROATIAN       "Srednje"
+
+REFERENCE           LARGE
+LANG_CROATIAN       "Puno"
+
+REFERENCE           INSANE
+LANG_CROATIAN       "Ludo puno"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_CROATIAN       "Postavke će se primijeniti"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_CROATIAN       "kad se igra sljedeći put"
+
+REFERENCE           IS_STARTED
+LANG_CROATIAN       "pokrene."
+
+REFERENCE           JOIN
+LANG_CROATIAN       "Pridruži se"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_CROATIAN       "Sav trenutni napredak bit će izgubljen."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_CROATIAN       "Igraj demo razinu"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_CROATIAN       "Uključi konzolu"
+
+REFERENCE           SUBTITLES
+LANG_CROATIAN       "Titlovi"
+
+REFERENCE           AGGRESSIVE
+LANG_CROATIAN       "Agresivno"
+
+REFERENCE           JOIN_A_GAME
+LANG_CROATIAN       "Pridruži se igri"
+
+REFERENCE           RESUMEGAME_Q
+LANG_CROATIAN       "Nastaviti igru?"
+
+REFERENCE           CONNECTION
+LANG_CROATIAN       "Veza"
+
+REFERENCE           TYPE1
+LANG_CROATIAN       "Vrsta"
+
+REFERENCE           RESET_TO
+LANG_CROATIAN       "Vrati"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_CROATIAN       "na optimalnu vrijednost."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_CROATIAN       "Ponovno pokrenuti razinu?"
+
+REFERENCE           START
+LANG_CROATIAN       "Pokreni"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_CROATIAN       "Razina detalja:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_CROATIAN       "Dodati odabrani server u omiljene?"
+
+REFERENCE           REFLECT
+LANG_CROATIAN       "Odraz"
+
+REFERENCE           SHARED
+LANG_CROATIAN       "Dijeljeno"
+
+REFERENCE           ALLOW_VOTING
+LANG_CROATIAN       "Dopusti glasanje:  "
+
+REFERENCE           AUTO_UPDATE
+LANG_CROATIAN       "Automatsko ažuriranje"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_CROATIAN       "Dopusti snajperske puške:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_CROATIAN       "Dopusti Panzerfauste:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_CROATIAN       "Dopusti FG42:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_CROATIAN       "S lozinkom:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_CROATIAN       "Bez lozinke:"
+
+REFERENCE           VIEW_PURE
+LANG_CROATIAN       "Samo čisti serveri:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_CROATIAN       "Prijateljska vatra:"
+
+REFERENCE           ALL
+LANG_CROATIAN       "Sve"
+
+REFERENCE           MASTER_VOLUME
+LANG_CROATIAN       "Glavna glasnoća"
+
+REFERENCE           MODEL_DETAIL
+LANG_CROATIAN       "Detalji modela"
+
+REFERENCE           MINIMUM
+LANG_CROATIAN       "Najmanje"
+
+REFERENCE           UNLIMITED
+LANG_CROATIAN       "Neograničeno"
+
+REFERENCE           MAXIMUM
+LANG_CROATIAN       "Najviše"
+
+REFERENCE           POLISH
+LANG_CROATIAN       "Poljski"
+
+REFERENCE           SAFE
+LANG_CROATIAN       "Sigurno"
+
+REFERENCE           SAFE_MODE
+LANG_CROATIAN       "Sigurni način"
+
+REFERENCE           DEDICATEDONLY
+LANG_CROATIAN       "Samo namjenski:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_CROATIAN       "Automatsko izjednačavanje timova:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_CROATIAN       "Dopusti promatranje neprijatelja:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_CROATIAN       "Dopusti slobodno promatranje:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_CROATIAN       "Dopusti preuzimanje"
+
+REFERENCE           PRESS_START
+LANG_CROATIAN       "Pritisni START"
+
+REFERENCE           PLAYTOUJANE
+LANG_CROATIAN       "Igraj Toujane"
+
+REFERENCE           SPLIT_SCREEN
+LANG_CROATIAN       "Podijeljeni zaslon"
+
+REFERENCE           START_GAME
+LANG_CROATIAN       "Pokreni igru"
+
+REFERENCE           JOIN_GAME
+LANG_CROATIAN       "Pridruži se igri"
+
+REFERENCE           CYCLE_ITEMS
+LANG_CROATIAN       "Izmjena predmeta:  "
+
+REFERENCE           USE_ITEM
+LANG_CROATIAN       "Koristi predmet:  "
+
+REFERENCE           HOLD_BREATH
+LANG_CROATIAN       "Zadrži dah"
+
+REFERENCE           MELEE_BREATH
+LANG_CROATIAN       "Udarac/zadrži dah"
+
+REFERENCE           VOICECHAT
+LANG_CROATIAN       "Glasovni chat"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_CROATIAN       "Razina snimanja"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_CROATIAN       "Podešavanje razine"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_CROATIAN       "Pokazivač razine"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_CROATIAN       "Opcije za više igrača"
+
+REFERENCE           VOICE
+LANG_CROATIAN       "Glas"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_CROATIAN       "Glasovni chat"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_CROATIAN       "Glasovni chat:"
+
+REFERENCE           CAMPAIGN
+LANG_CROATIAN       "Kampanja"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_CROATIAN       "Osjetljivost pogleda"
+
+REFERENCE           VERY_HIGH
+LANG_CROATIAN       "Vrlo visoko"
+
+REFERENCE           LOOK_INVERSION
+LANG_CROATIAN       "Obrnuti pogled"
+
+REFERENCE           ENABLED
+LANG_CROATIAN       "Uključeno"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_CROATIAN       "Uključeno (zadano)"
+
+REFERENCE           DISABLED
+LANG_CROATIAN       "Isključeno"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_CROATIAN       "Isključeno (zadano)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_CROATIAN       "Vibracija kontrolera"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_CROATIAN       "Raspored palica"
+
+REFERENCE           CLASSIC
+LANG_CROATIAN       "Klasično"
+
+REFERENCE           LEFTY
+LANG_CROATIAN       "Ljevak"
+
+REFERENCE           FINEST_HOUR
+LANG_CROATIAN       "Najsjajniji trenutak"
+
+REFERENCE           DIVER
+LANG_CROATIAN       "Ronilac"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_CROATIAN       "Raspored tipki"
+
+REFERENCE           SOUTHPAW
+LANG_CROATIAN       "Ljevoruki"
+
+REFERENCE           LEGACY
+LANG_CROATIAN       "Stari"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_CROATIAN       "Stari ljevoruki"
+
+REFERENCE           SYSTEM_LINK
+LANG_CROATIAN       "Sistemska veza"
+
+REFERENCE           JOIN_GAME1
+LANG_CROATIAN       "Pridruži se igri"
+
+REFERENCE           CREATE_GAME
+LANG_CROATIAN       "Stvori igru"
+
+REFERENCE           SOVIETS
+LANG_CROATIAN       "Sovjeti"
+
+REFERENCE           AMERICANS
+LANG_CROATIAN       "Amerikanci"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_CROATIAN       "Odaberi sljedeću misiju"
+
+REFERENCE           COMPLETED
+LANG_CROATIAN       "Završeno"
+
+REFERENCE           LOCKED
+LANG_CROATIAN       "Zaključano"
+
+REFERENCE           UNLOCK
+LANG_CROATIAN       "Otključaj"
+
+REFERENCE           RESET
+LANG_CROATIAN       "Vrati"
+
+REFERENCE           LOAD_MISSION
+LANG_CROATIAN       "Učitati misiju?"
+
+REFERENCE           STATUS
+LANG_CROATIAN       "Stanje:"
+
+REFERENCE           NOT_STARTED
+LANG_CROATIAN       "Nije započeto"
+
+REFERENCE           IN_PROGRESS
+LANG_CROATIAN       "U tijeku"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_CROATIAN       "Završeno: Novak"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_CROATIAN       "Završeno: Vojnik"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_CROATIAN       "Završeno: Iskusan"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_CROATIAN       "Završeno: Veteran"
+
+REFERENCE           ASPECT_RATIO
+LANG_CROATIAN       "Omjer slike"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_CROATIAN       "Rezolucija tekstura"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_CROATIAN       "Rezolucija normal mapa"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_CROATIAN       "Rezolucija specular mapa"
+
+REFERENCE           VERY_LOW
+LANG_CROATIAN       "Vrlo nisko"
+
+REFERENCE           AUTO
+LANG_CROATIAN       "Automatski"
+
+REFERENCE           STANDARD
+LANG_CROATIAN       "Standardno"
+
+REFERENCE           WIDE_16_9
+LANG_CROATIAN       "Široko 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_CROATIAN       "Široko 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_CROATIAN       "Izbornik nije pronađen!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_CROATIAN       "Podigni stav/skoči"
+
+REFERENCE           USE_RELOAD
+LANG_CROATIAN       "Koristi/napuni"
+
+REFERENCE           SWITCH_WEAPON
+LANG_CROATIAN       "Promijeni oružje"
+
+REFERENCE           THROW_GRENADE
+LANG_CROATIAN       "Baci granatu"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_CROATIAN       "Promijeni vrstu granate"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_CROATIAN       "Nišanjenje"
+
+REFERENCE           FIRE_WEAPON
+LANG_CROATIAN       "Pucaj"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_CROATIAN       "Ciljevi/izbornik"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_CROATIAN       "Promijeni težinu"
+
+REFERENCE           RIGHT
+LANG_CROATIAN       "Desno"
+
+REFERENCE           MOVE_FORWARD
+LANG_CROATIAN       "Naprijed"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_CROATIAN       "Okretanje lijevo/desno"
+
+REFERENCE           MOVE_BACK
+LANG_CROATIAN       "Natrag"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_CROATIAN       "Bočni korak lijevo/desno"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_CROATIAN       "Čekanje još igrača"
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_CROATIAN       "Meč počinje za:"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_CROATIAN       "Xbox Live predvorje"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_CROATIAN       "Brzi meč: Standardni"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_CROATIAN       "Igraj brzi meč koji ne utječe na tvoj rang"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_CROATIAN       "Brzi meč: Rangirani"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_CROATIAN       "Igraj brzi meč koji utječe na tvoj rang"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_CROATIAN       "Prilagođeni meč: Standardni"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_CROATIAN       "Igraj prilagođeni meč koji ne utječe na tvoj rang"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_CROATIAN       "Prilagođeni meč: Rangirani"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_CROATIAN       "Igraj prilagođeni meč koji utječe na tvoj rang"
+
+REFERENCE           TIME_LIMIT1
+LANG_CROATIAN       "Vremensko ograničenje"
+
+REFERENCE           2_MINUTES
+LANG_CROATIAN       "2 minute"
+
+REFERENCE           3_MINUTES
+LANG_CROATIAN       "3 minute"
+
+REFERENCE           4_MINUTES
+LANG_CROATIAN       "4 minute"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_CROATIAN       "4 minute (zadano)"
+
+REFERENCE           5_MINUTES
+LANG_CROATIAN       "5 minuta"
+
+REFERENCE           10_MINUTES
+LANG_CROATIAN       "10 minuta"
+
+REFERENCE           15_MINUTES
+LANG_CROATIAN       "15 minuta"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_CROATIAN       "15 minuta (zadano)"
+
+REFERENCE           30_MINUTES
+LANG_CROATIAN       "30 minuta"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_CROATIAN       "30 minuta (zadano)"
+
+REFERENCE           45_MINUTES
+LANG_CROATIAN       "45 minuta"
+
+REFERENCE           1_HOUR
+LANG_CROATIAN       "1 sat"
+
+REFERENCE           SCORE_LIMIT
+LANG_CROATIAN       "Ograničenje bodova"
+
+REFERENCE           5_POINTS
+LANG_CROATIAN       "5 bodova"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_CROATIAN       "5 bodova (zadano)"
+
+REFERENCE           10_POINTS
+LANG_CROATIAN       "10 bodova"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_CROATIAN       "10 bodova (zadano)"
+
+REFERENCE           15_POINTS
+LANG_CROATIAN       "15 bodova"
+
+REFERENCE           20_POINTS
+LANG_CROATIAN       "20 bodova"
+
+REFERENCE           25_POINTS
+LANG_CROATIAN       "25 bodova"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_CROATIAN       "25 bodova (zadano)"
+
+REFERENCE           30_POINTS
+LANG_CROATIAN       "30 bodova"
+
+REFERENCE           50_POINTS
+LANG_CROATIAN       "50 bodova"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_CROATIAN       "50 bodova (zadano)"
+
+REFERENCE           100_POINTS
+LANG_CROATIAN       "100 bodova"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_CROATIAN       "100 bodova (zadano)"
+
+REFERENCE           200_POINTS
+LANG_CROATIAN       "200 bodova"
+
+REFERENCE           300_POINTS
+LANG_CROATIAN       "300 bodova"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_CROATIAN       "300 bodova (zadano)"
+
+REFERENCE           400_POINTS
+LANG_CROATIAN       "400 bodova"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_CROATIAN       "400 bodova (zadano)"
+
+REFERENCE           450_POINTS
+LANG_CROATIAN       "450 bodova"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_CROATIAN       "450 bodova (zadano)"
+
+REFERENCE           600_POINTS
+LANG_CROATIAN       "600 bodova"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_CROATIAN       "600 bodova (zadano)"
+
+REFERENCE           800_POINTS
+LANG_CROATIAN       "800 bodova"
+
+REFERENCE           1000_POINTS
+LANG_CROATIAN       "1000 bodova"
+
+REFERENCE           SIGN_IN
+LANG_CROATIAN       "Prijava"
+
+REFERENCE           QUICK_OPTIONS
+LANG_CROATIAN       "Brze opcije"
+
+REFERENCE           5_ROUNDS
+LANG_CROATIAN       "5 rundi"
+
+REFERENCE           10_ROUNDS
+LANG_CROATIAN       "10 rundi"
+
+REFERENCE           15_ROUNDS
+LANG_CROATIAN       "15 rundi"
+
+REFERENCE           20_ROUNDS
+LANG_CROATIAN       "20 rundi"
+
+REFERENCE           ROUND_LENGTH1
+LANG_CROATIAN       "Trajanje runde"
+
+REFERENCE           ROUND_LIMIT1
+LANG_CROATIAN       "Ograničenje rundi"
+
+REFERENCE           PLAYERS
+LANG_CROATIAN       "Igrači"
+
+REFERENCE           MODIFIERS
+LANG_CROATIAN       "Modifikatori"
+
+REFERENCE           MAPS
+LANG_CROATIAN       "Mape"
+
+REFERENCE           RANDOM
+LANG_CROATIAN       "Nasumično"
+
+REFERENCE           BELTOT_FRANCE
+LANG_CROATIAN       "Beltot, Francuska"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_CROATIAN       "Brecourt, Francuska"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_CROATIAN       "Burgundija, Francuska"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_CROATIAN       "Carentan, Francuska"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_CROATIAN       "Sjeverni Caen, Francuska"
+
+REFERENCE           CAEN_FRANCE
+LANG_CROATIAN       "Caen, Francuska"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_CROATIAN       "St. Mere Eglise, Francuska"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_CROATIAN       "Matmata, Tunis"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_CROATIAN       "Toujane, Tunis"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_CROATIAN       "El Alamein, Egipat"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_CROATIAN       "Lenjingrad, Rusija"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_CROATIAN       "Moskva, Rusija"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_CROATIAN       "Staljingrad, Rusija"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_CROATIAN       "Villers-Bocage, Francuska"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_CROATIAN       "Beltot, Francuska"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_CROATIAN       "Brecourt, Francuska"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_CROATIAN       "Burgundija, Francuska"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_CROATIAN       "Carentan, Francuska"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_CROATIAN       "Sjeverni Caen, Francuska"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_CROATIAN       "Caen, Francuska"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_CROATIAN       "St. Mere Eglise, Francuska"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_CROATIAN       "Matmata, Tunis"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_CROATIAN       "Toujane, Tunis"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_CROATIAN       "El Alamein, Egipat"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_CROATIAN       "Lenjingrad, Rusija"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_CROATIAN       "Moskva, Rusija"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_CROATIAN       "Staljingrad, Rusija"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_CROATIAN       "Villers-Bocage, Francuska"
+
+REFERENCE           GAME_TYPES
+LANG_CROATIAN       "Načini igre"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_CROATIAN       "Način igre bit će odabran nasumično."
+
+REFERENCE           DEATHMATCH
+LANG_CROATIAN       "Svi protiv svih"
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_CROATIAN       "Sam si.  Eliminiraj sve ostale."
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_CROATIAN       "Timska borba"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_CROATIAN       "Osovina protiv Saveznika.  Eliminiraj neprijateljski tim."
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_CROATIAN       "Osvajanje zastave"
+
+REFERENCE           CTF_DESC
+LANG_CROATIAN       "Otmi neprijateljsku zastavu i brani svoju.  Kad s neprijateljskom zastavom dotakneš svoju, osvajaš bod."
+
+REFERENCE           HEADQUARTERS
+LANG_CROATIAN       "Stožer"
+
+REFERENCE           HQ_DESC
+LANG_CROATIAN       "Timovi se natječu tko će prvi postaviti radio i braniti ga za bodove.  Ako neprijatelj postavi radio, moraš ga uništiti."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_CROATIAN       "Traži i uništi"
+
+REFERENCE           SD_DESC
+LANG_CROATIAN       "Saveznici pokušavaju uništiti ciljeve Osovine postavljanjem eksploziva.  Osovina mora deaktivirati postavljeni eksploziv."
+
+REFERENCE           CUSTOM_MATCH
+LANG_CROATIAN       "Prilagođeni meč"
+
+REFERENCE           START_GAME_LOBBY
+LANG_CROATIAN       "Pokreni predvorje igre"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_CROATIAN       "Promijeni način igre"
+
+REFERENCE           GAME_SETUP
+LANG_CROATIAN       "Postavke igre"
+
+REFERENCE           LOCATION
+LANG_CROATIAN       "Lokacija:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_CROATIAN       "Primijeniti postavke?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_CROATIAN       "Postavke će se primijeniti kad se"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_CROATIAN       "igra sljedeći put pokrene."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_CROATIAN       "Glasovni chat bit će isključen jer su"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_CROATIAN       "tvoje mrežne postavke"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_CROATIAN       "preniske za glasovni chat."
+
+REFERENCE           VOICE_CHAT
+LANG_CROATIAN       "Glasovni chat"
+
+REFERENCE           CHANGE_WEAPON
+LANG_CROATIAN       "Promijeni oružje"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_CROATIAN       "Primijeniti postavke jezika?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_CROATIAN       "Zimski rat"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_CROATIAN       "Kod Moskve, SSSR - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_CROATIAN       "Obuka Crvene armije"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_CROATIAN       "Nauči se boriti za domovinu."
+
+REFERENCE           MISSION_01_02
+LANG_CROATIAN       "Rušenje"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_CROATIAN       "Odbij neprijateljski napad i uništi njihovo uporište."
+
+REFERENCE           MISSION_02
+LANG_CROATIAN       "Bitka kod El Alameina"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_CROATIAN       "Sjeverni Egipat - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_CROATIAN       "Diverzantski napad"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_CROATIAN       "Jurišaj na rovove i napadni neprijateljsko skladište opskrbe."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_CROATIAN       "Držanje linije"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_CROATIAN       "Obrani malo pustinjsko selo na britanskoj liniji južno od El Alameina."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_CROATIAN       "Operacija Supercharge"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_CROATIAN       "Pomozi svojim tenkovima probiti liniju kod Alameina."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_CROATIAN       "Kraj početka"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_CROATIAN       "Zauzmi grad El Daba na sredozemnoj obali."
+
+REFERENCE           MISSION_03_TITLE
+LANG_CROATIAN       "'Ni koraka nazad!'"
+
+REFERENCE           MISSION_03_LOCATION
+LANG_CROATIAN       "Staljingrad, SSSR - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_CROATIAN       "Popravak voda"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_CROATIAN       "Popravi prekinutu poljsku telefonsku liniju i uništi neprijateljske tenkove ljepljivim bombama."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_CROATIAN       "Željeznička stanica br. 1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_CROATIAN       "Uvuci se kroz cjevovod i ponovno zauzmi ranžirni kolodvor."
+
+REFERENCE           MISSION_04_TITLE
+LANG_CROATIAN       "Tvrđava Staljingrad"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_CROATIAN       "Staljingrad, SSSR - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_CROATIAN       "Napad na središte grada"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_CROATIAN       "Ponovno zauzmi niz stambenih blokova u gradu, a zatim podrži napad na neprijateljsko skladište opskrbe."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_CROATIAN       "Gradska vijećnica Staljingrada"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_CROATIAN       "Probij se ulicama do gradske vijećnice."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_CROATIAN       "Drug snajperist"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_CROATIAN       "Snajperskom puškom podrži obranu gradske vijećnice."
+
+REFERENCE           MISSION_05_TITLE
+LANG_CROATIAN       "Tenkovske eskadrile"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_CROATIAN       "Sjeveroistočna Libija - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_CROATIAN       "Juriš Crusadera"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_CROATIAN       "Sukobi se s nadmoćnijim tenkovima Afrika Korpsa u libijskoj pustinji."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_CROATIAN       "'Greben 88'"
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_CROATIAN       "Zaobiđi i uništi protuoklopne topove 88 mm na pustinjskom grebenu u Libiji."
+
+REFERENCE           MISSION_06_TITLE
+LANG_CROATIAN       "Rommelova posljednja obrana"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_CROATIAN       "Središnji Tunis - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_CROATIAN       "Bijeg oklopnim vozilom"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_CROATIAN       "Povuci se iz Toujanea u zarobljenom oklopnom vozilu."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_CROATIAN       "Ponovno zauzimanje Toujanea"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_CROATIAN       "Istjeraj Afrika Korps iz grada Toujanea."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_CROATIAN       "Napad na Matmatu"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_CROATIAN       "Osiguraj put od Matmate do Tunisa i obori neprijateljske zrakoplove protuzračnim topom."
+
+REFERENCE           MISSION_07_TITLE
+LANG_CROATIAN       "Dan D"
+
+REFERENCE           MISSION_07_LOCATION
+LANG_CROATIAN       "Normandija, Francuska - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_CROATIAN       "Bitka za Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_CROATIAN       "Pronađi i uništi obalne topove te osiguraj bunkere koje drži neprijatelj."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_CROATIAN       "Obrana Pointea"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_CROATIAN       "Odbij snažan protunapad kod Pointe du Hoca."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_CROATIAN       "Silos"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_CROATIAN       "Zauzmi selo, a zatim tijekom protunapada s vrha razrušenog silosa snajperom uklanjaj neprijateljske minobacačke posade."
+
+REFERENCE           MISSION_08_TITLE
+LANG_CROATIAN       "Bitka za Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_CROATIAN       "Normandija, Francuska - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_CROATIAN       "Ratni zarobljenici"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_CROATIAN       "Izvidi grad Beltot, a zatim nabavi kamion za prijevoz ranjenih Amerikanaca."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_CROATIAN       "Raskrižje"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_CROATIAN       "Osiguraj raskrižje kod Anctovillea i neutraliziraj njemačku radiostanicu."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_CROATIAN       "'Tigar'"
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_CROATIAN       "Zauzmi gradsku vijećnicu, crkvu, poštu i njemački poljski stožer u gradu St. Louet. "
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_CROATIAN       "'Brigadni obruč'"
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_CROATIAN       "Zauzmi njemački poljski stožer, a zatim odbij neprijateljske protunapade."
+
+REFERENCE           MISSION_09_TITLE
+LANG_CROATIAN       "Kota 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_CROATIAN       "Šuma Hürtgen, Njemačka  - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_CROATIAN       "Očisti grad u podnožju Kote 400, sobu po sobu, kuću po kuću."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_CROATIAN       "'Rangeri predvode'"
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_CROATIAN       "Probij se do vrha i eliminiraj njemačke snage koje drže brdo."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_CROATIAN       "Bitka za Kotu 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_CROATIAN       "Odbij više protunapada na vrhu Kote 400 dok ne stignu prijateljske snage."
+
+REFERENCE           MISSION_10_TITLE
+LANG_CROATIAN       "Prelazak Rajne"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_CROATIAN       "Wallendar, Njemačka - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_CROATIAN       "Mjesto prijelaza"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_CROATIAN       "Zauzmi njemački grad Wallendar i osiguraj Saveznicima mjesto prijelaza preko Rajne."
+
+REFERENCE           SELECT_LEVEL
+LANG_CROATIAN       "Odaberi razinu"
+
+REFERENCE           BINOCULARS
+LANG_CROATIAN       "Dalekozor"
+
+REFERENCE           VETERAN_DESC
+LANG_CROATIAN       "Nećeš preživjeti."
+
+REFERENCE           SKILLED
+LANG_CROATIAN       "Vješt"
+
+REFERENCE           REGULAR_DESC
+LANG_CROATIAN       "Slomit ćeš njemački"
+
+REFERENCE           SKILLED_DESC
+LANG_CROATIAN       "Tvoje borbene sposobnosti"
+
+REFERENCE           HARDENED_DESC
+LANG_CROATIAN       "Tvoje vještine bit će napregnute"
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_CROATIAN       "Automatsko ciljanje pri nišanjenju"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_CROATIAN       "Težina: Vojnik"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_CROATIAN       "Težina: Vješt"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_CROATIAN       "Težina: Iskusan"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_CROATIAN       "Težina: Veteran"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_CROATIAN       "Završeno: Vješt"
+
+REFERENCE           REGULAR_DESC_2
+LANG_CROATIAN       "ratni stroj bez poteškoća."
+
+REFERENCE           SKILLED_DESC_2
+LANG_CROATIAN       "bit će na kušnji."
+
+REFERENCE           HARDENED_DESC_2
+LANG_CROATIAN       "do točke loma."
+
+REFERENCE           REGULAR_DESC_3
+LANG_CROATIAN       "Za igrače koji su novi"
+
+REFERENCE           REGULAR_DESC_4
+LANG_CROATIAN       "u akcijskim igrama iz prvog lica."
+
+REFERENCE           MISSION_SELECT
+LANG_CROATIAN       "Odabir misije"
+
+REFERENCE           USA_NAME
+LANG_CROATIAN       "Desetnik Bill Taylor"
+
+REFERENCE           BRIT_NAME
+LANG_CROATIAN       "Narednik John Davis"
+
+REFERENCE           BRIT_NAME_2
+LANG_CROATIAN       "Zapovjednik David Welsh, 'Fox Three'"
+
+REFERENCE           USSR_NAME
+LANG_CROATIAN       "Vojnik Vasilij Ivanovič Kozlov"
+
+REFERENCE           WEAPON_MENU
+LANG_CROATIAN       "Izbornik oružja"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_CROATIAN       "Broj dinamičnih svjetala"
+
+REFERENCE           RED
+LANG_CROATIAN       "Crvena"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_CROATIAN       "Uključi križić"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_CROATIAN       "Boja križića"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_CROATIAN       "Prisili DirectX® 7 način"
+
+REFERENCE           AUTOMATIC
+LANG_CROATIAN       "Automatski"
+
+REFERENCE           MANUAL
+LANG_CROATIAN       "Ručno"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_CROATIAN       "Izbornik odabira misije"
+
+REFERENCE           NEXT_MISSION
+LANG_CROATIAN       "Sljedeća misija"
+
+REFERENCE           CONTINUE_MISSION
+LANG_CROATIAN       "Nastavi misiju"
+
+REFERENCE           PROFILE_WARNING
+LANG_CROATIAN       "Nisi prijavljen u profil.\nAko se ne prijaviš, nećeš moći\nspremiti svoj napredak. \nŽeliš li nastaviti?"
+
+REFERENCE           QUIT_WARNING
+LANG_CROATIAN       "Sigurno želiš izaći?"
+
+REFERENCE           WARNING
+LANG_CROATIAN       "Upozorenje"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_CROATIAN       "Ograničenje osvajanja:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_CROATIAN       "Nastaviti s ponovnim pokretanjem?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_CROATIAN       "Ako sada ponovno pokreneš, izgubit ćeš "
+
+REFERENCE           RESTART_TEXT_2
+LANG_CROATIAN       "sav napredak koji si ostvario "
+
+REFERENCE           RESTART_TEXT_3
+LANG_CROATIAN       "u ovoj misiji."
+
+REFERENCE           CONTINUE_SAVING
+LANG_CROATIAN       "Nastaviti sa spremanjem?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_CROATIAN       "Ako sada spremiš, "
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_CROATIAN       "izgubit ćeš sav napredak "
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_CROATIAN       "od zadnje kontrolne točke. "
+
+REFERENCE           CROSSHAIR
+LANG_CROATIAN       "Križić"
+
+REFERENCE           SCORE_LIMIT1
+LANG_CROATIAN       "Ograničenje bodova:"
+
+REFERENCE           TIME_LIMIT2
+LANG_CROATIAN       "Vremensko ograničenje:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_CROATIAN       "Ograničenje rundi:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_CROATIAN       "Trajanje runde:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_CROATIAN       "Odbijena šteta"
+
+REFERENCE           SHARED_DAMAGE
+LANG_CROATIAN       "Dijeljena šteta"
+
+REFERENCE           SERVER_INFORMATION
+LANG_CROATIAN       "Podaci o serveru"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_CROATIAN       "Odaberi uređaj za spremanje"
+
+REFERENCE           SAVE_ERROR
+LANG_CROATIAN       "Nije moguće pisati na zadani uređaj za spremanje."
+
+REFERENCE           EXTRA_LOW
+LANG_CROATIAN       "Ekstra nisko"
+
+REFERENCE           RETRY_SAVE
+LANG_CROATIAN       "Pokušaj ponovno spremiti"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_CROATIAN       "Izađi bez spremanja"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_CROATIAN       "Nastavi bez spremanja."
+
+REFERENCE           FIND_GAME
+LANG_CROATIAN       "Pronađi igru"
+
+REFERENCE           SCOREBOARD
+LANG_CROATIAN       "Tablica rezultata"
+
+REFERENCE           EASY
+LANG_CROATIAN       "Lako"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_CROATIAN       "Težina: Lako"
+
+REFERENCE           COMPLETED_EASY
+LANG_CROATIAN       "Završeno: Lako"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_CROATIAN       "Varka otključana"
+
+REFERENCE           HOST_NAME
+LANG_CROATIAN       "Domaćin"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_CROATIAN       "Potrebno je još spremnih igrača: &&1"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_CROATIAN       "Potreban je još 1 spreman igrač"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_CROATIAN       "Meč uskoro počinje"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_CROATIAN       "Ulazak u predvorje igre"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_CROATIAN       "Omekšaj rubove dima"
+
+REFERENCE           WORLD_ONLY
+LANG_CROATIAN       "Samo svijet"
+
+REFERENCE           PLAYER_SELECT
+LANG_CROATIAN       "Odabir igrača"
+
+REFERENCE           NEW
+LANG_CROATIAN       "Novi"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_CROATIAN       "Ime novog igrača"
+
+REFERENCE           DELETE_PROFILE
+LANG_CROATIAN       "Obrisati odabrani profil?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_CROATIAN       "Profil s istim imenom već postoji"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_CROATIAN       "Nema slobodnih mjesta za profil.\n\nPrvo ukloni neki stari profil."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_CROATIAN       "Stvaranje profila nije uspjelo.\n\nProvjeri da disk nije pun i\nda imaš dozvolu za pisanje datoteka.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_CROATIAN       "Brisanje profila nije uspjelo.\n\nMožda postoje datoteke samo za čitanje\nili nemaš dozvolu za pisanje datoteka.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_CROATIAN       "Baci dimnu granatu"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_CROATIAN       "Baci granatu"
+
+REFERENCE           LOADING_DOTS
+LANG_CROATIAN       "Učitavanje..."
+
+REFERENCE           CONNECTION_COLON
+LANG_CROATIAN       "Veza:  "
+
+REFERENCE           RANKING
+LANG_CROATIAN       "Rangiranje:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_CROATIAN       "Ako sada izađeš, izgubit ćeš "
+
+REFERENCE           CONTINUE_QUIT
+LANG_CROATIAN       "Izaći iz igre?"
+
+REFERENCE           RETURN
+LANG_CROATIAN       "Povratak u igru"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_CROATIAN       "Pronađi rangiranu igru"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_CROATIAN       "Pronađi standardnu igru"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_CROATIAN       "Pronađi nerangirani meč u koji možeš pozvati prijatelje."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_CROATIAN       "Pronađi rangirani meč za natjecateljsku igru. Prijatelje nije moguće pozvati u rangirane mečeve."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_CROATIAN       "Odaberi način igre."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_CROATIAN       "Posebni sadržaji"
+
+REFERENCE           MELEE_STEADY
+LANG_CROATIAN       "Udarac/smiri snajpersku pušku"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_CROATIAN       "Smiri snajpersku pušku"
+
+REFERENCE           GAME_OPTIONS
+LANG_CROATIAN       "Opcije igre"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_CROATIAN       "Stvori profil igrača"
+
+REFERENCE           ANTIALIASING
+LANG_CROATIAN       "Zaglađivanje rubova"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_CROATIAN       "Optimiziraj za SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_CROATIAN       "Klikni za nastavak"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_CROATIAN       "Za igranje igre Call of Duty 2 potreban ti je profil igrača."
+
+REFERENCE           SELECT_PROFILE
+LANG_CROATIAN       "Odaberi profil"
+
+REFERENCE           KEY_CODE
+LANG_CROATIAN       "Ključ"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_CROATIAN       "Upiši ključ"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_CROATIAN       "Upiši svoj ključ u polje ispod."
+
+REFERENCE           11KHZ
+LANG_CROATIAN       "11KHZ (niska kvaliteta)"
+
+REFERENCE           22KHZ
+LANG_CROATIAN       "22KHZ (srednja kvaliteta)"
+
+REFERENCE           44KHZ
+LANG_CROATIAN       "44KHZ (visoka kvaliteta)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_CROATIAN       "Ne možeš mijenjati profil igrača tijekom igre."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_CROATIAN       "Izaći iz trenutne igre?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_CROATIAN       "Ne možeš mijenjati postavke dok si mrtav"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_CROATIAN       "Učitavanjem razine izgubit ćeš napredak u razini koju još nisi završio."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_CROATIAN       "Britanska kampanja je otključana u izborniku odabira misije."
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_CROATIAN       "Američka kampanja je otključana u izborniku odabira misije."
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_CROATIAN       "Završio si britansku kampanju."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_CROATIAN       "Završio si rusku kampanju."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_CROATIAN       "Završio si rusku kampanju. Američka kampanja je otključana u izborniku odabira misije."
+
+REFERENCE           CONGRATULATIONS
+LANG_CROATIAN       "Čestitamo"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_CROATIAN       "Pronađi standardni meč"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_CROATIAN       "Pronađi rangirani meč"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_CROATIAN       "Postavke se ne mogu mijenjati"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_CROATIAN       "dok je server pokrenut."
+
+REFERENCE           SHADOWS
+LANG_CROATIAN       "Sjene"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_CROATIAN       "Frekvencija osvježavanja"
+
+REFERENCE           EXTRAS
+LANG_CROATIAN       "Dodaci"
+
+REFERENCE           CROUCH_PRONE
+LANG_CROATIAN       "Čučanj/ležanje"
+
+REFERENCE           JUMP
+LANG_CROATIAN       "Skok"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_CROATIAN       "Željeni način iscrtavanja"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_CROATIAN       "Preporučujemo 'Optimalne postavke sustava'.  Ručna promjena postavki može smanjiti performanse."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_CROATIAN       "Promjena težine ponovno će pokrenuti trenutnu razinu."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_CROATIAN       "Igraj iz zabave s igračima sličnih profila."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_CROATIAN       "Igraj natjecateljske mečeve i poboljšaj svoj TrueSkill™ rang."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_CROATIAN       "Brzo uđi u igru. Postavke igre biraju se nasumično."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_CROATIAN       "Pronađi sesiju s postavkama igre koje odrediš."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_CROATIAN       "Odaberi način igre"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_CROATIAN       "Odaberi vrstu meča"
+
+REFERENCE           PLAYER_MATCH
+LANG_CROATIAN       "Igrački meč"
+
+REFERENCE           RANKED_MATCH
+LANG_CROATIAN       "Rangirani meč"
+
+REFERENCE           QUICK_MATCH
+LANG_CROATIAN       "Brzi meč"
+
+REFERENCE           SPECTATOR_MODE
+LANG_CROATIAN       "Način promatrača"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_CROATIAN       "Iskustvo igre može se promijeniti tijekom online igranja."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_CROATIAN       "Postavke tekstura"
+
+ENDMARKER

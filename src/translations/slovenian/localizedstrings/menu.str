@@ -1,0 +1,2217 @@
+// Slovenian translation of CoD2 menu.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_SLOVENIAN      "Uporaba več grafičnih kartic"
+
+REFERENCE           YES
+LANG_SLOVENIAN      "Da"
+
+REFERENCE           MULTIPLAYER
+LANG_SLOVENIAN      "Več igralcev"
+
+REFERENCE           QUIT
+LANG_SLOVENIAN      "Izhod"
+
+REFERENCE           OPTIONS
+LANG_SLOVENIAN      "Nastavitve"
+
+REFERENCE           SAVELOADGAME
+LANG_SLOVENIAN      "Shrani/naloži igro"
+
+REFERENCE           LOADGAME
+LANG_SLOVENIAN      "Naloži igro"
+
+REFERENCE           NEWGAME
+LANG_SLOVENIAN      "Nova igra"
+
+REFERENCE           TRAINING
+LANG_SLOVENIAN      "Urjenje"
+
+REFERENCE           RESUMEGAME
+LANG_SLOVENIAN      "Nadaljuj igro"
+
+REFERENCE           BACKTOGAME
+LANG_SLOVENIAN      "Nazaj v igro"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_SLOVENIAN      "Trenutno si v igri"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_SLOVENIAN      "Želiš nadaljevati?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_SLOVENIAN      "Izberi težavnost"
+
+REFERENCE           GREENHORN
+LANG_SLOVENIAN      "Zelenec"
+
+REFERENCE           REGULAR
+LANG_SLOVENIAN      "Vojak"
+
+REFERENCE           HARDENED
+LANG_SLOVENIAN      "Izkušen"
+
+REFERENCE           BACK
+LANG_SLOVENIAN      "Nazaj"
+
+REFERENCE           STARTTRAINING
+LANG_SLOVENIAN      "Začnem urjenje?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_SLOVENIAN      "Preklopim na igro za več igralcev?"
+
+REFERENCE           NO
+LANG_SLOVENIAN      "Ne"
+
+REFERENCE           SAVEGAMELIST
+LANG_SLOVENIAN      "Seznam shranjenih iger"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_SLOVENIAN      "Pokaži samodejna shranjevanja"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_SLOVENIAN      "Pokaži ročna shranjevanja"
+
+REFERENCE           NAME
+LANG_SLOVENIAN      "Ime"
+
+REFERENCE           DATE
+LANG_SLOVENIAN      "Datum"
+
+REFERENCE           SAVEAS
+LANG_SLOVENIAN      "Shrani kot:"
+
+REFERENCE           DELETE
+LANG_SLOVENIAN      "Izbriši"
+
+REFERENCE           LOAD
+LANG_SLOVENIAN      "Naloži"
+
+REFERENCE           SAVE
+LANG_SLOVENIAN      "Shrani"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_SLOVENIAN      "Izbrišem izbrano shranjeno igro?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_SLOVENIAN      "Prepišem obstoječo datoteko?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_SLOVENIAN      "Vnesti moraš ime datoteke!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_SLOVENIAN      "Res želiš končati?"
+
+REFERENCE           CONTROLS
+LANG_SLOVENIAN      "Kontrole"
+
+REFERENCE           LOOK
+LANG_SLOVENIAN      "Pogled"
+
+REFERENCE           MOVE
+LANG_SLOVENIAN      "Premikanje"
+
+REFERENCE           SHOOT
+LANG_SLOVENIAN      "Streljanje"
+
+REFERENCE           SAVE_INTERACT
+LANG_SLOVENIAN      "Shrani/uporaba"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_SLOVENIAN      "Privzete kontrole"
+
+REFERENCE           SYSTEM
+LANG_SLOVENIAN      "Sistem"
+
+REFERENCE           GRAPHICS
+LANG_SLOVENIAN      "Grafika"
+
+REFERENCE           SOUND
+LANG_SLOVENIAN      "Zvok"
+
+REFERENCE           PERFORMANCE
+LANG_SLOVENIAN      "Zmogljivost"
+
+REFERENCE           DRIVERINFO
+LANG_SLOVENIAN      "Podatki o gonilniku"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_SLOVENIAN      "Optimalne sistemske nastavitve"
+
+REFERENCE           CREDITS
+LANG_SLOVENIAN      "Zasluge"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_SLOVENIAN      "Ponastavi na privzeto"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_SLOVENIAN      "Vsaka nastavitev bo ponastavljena"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_SLOVENIAN      "na privzeto vrednost."
+
+REFERENCE           ARE_YOU_SURE
+LANG_SLOVENIAN      "Si prepričan?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_SLOVENIAN      "Kontrole so zdaj nastavljene"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_SLOVENIAN      "na prvotne privzete vrednosti."
+
+REFERENCE           CLOSE
+LANG_SLOVENIAN      "Zapri"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_SLOVENIAN      "Nastavitve - sistem"
+
+REFERENCE           SET_RECOMMENDED
+LANG_SLOVENIAN      "Nastavi priporočeno"
+
+REFERENCE           QUALITY
+LANG_SLOVENIAN      "Kakovost"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_SLOVENIAN      "Kakovost:  priporočena"
+
+REFERENCE           VIDEO_MODE
+LANG_SLOVENIAN      "Video način"
+
+REFERENCE           COLOR_DEPTH
+LANG_SLOVENIAN      "Barvna globina"
+
+REFERENCE           FULLSCREEN
+LANG_SLOVENIAN      "Celoten zaslon"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_SLOVENIAN      "Geometrijske podrobnosti"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_SLOVENIAN      "Teksture likov"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_SLOVENIAN      "Splošne teksture"
+
+REFERENCE           TEXTURE_FILTER
+LANG_SLOVENIAN      "Filter tekstur"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_SLOVENIAN      "Kakovost tekstur"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_SLOVENIAN      "Nvidia megla v daljavi"
+
+REFERENCE           BRIGHTNESS
+LANG_SLOVENIAN      "Svetlost"
+
+REFERENCE           LANGUAGE
+LANG_SLOVENIAN      "Jezik"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_SLOVENIAN      "Uveljavi spremembo jezika"
+
+REFERENCE           APPLY
+LANG_SLOVENIAN      "Uveljavi"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_SLOVENIAN      "Nastavitve so zdaj nastavljene"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_SLOVENIAN      "Nastavitve - kontrole"
+
+REFERENCE           LOOK_UP
+LANG_SLOVENIAN      "Pogled gor"
+
+REFERENCE           LOOK_DOWN
+LANG_SLOVENIAN      "Pogled dol"
+
+REFERENCE           MOUSE_LOOK
+LANG_SLOVENIAN      "Pogled z miško"
+
+REFERENCE           CENTER_VIEW
+LANG_SLOVENIAN      "Sredinski pogled"
+
+REFERENCE           FREE_LOOK
+LANG_SLOVENIAN      "Prosti pogled"
+
+REFERENCE           INVERT_MOUSE
+LANG_SLOVENIAN      "Obrni miško"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_SLOVENIAN      "Glajenje miške"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_SLOVENIAN      "Občutljivost miške"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_SLOVENIAN      "Pokaži cilje/točke"
+
+REFERENCE           USE
+LANG_SLOVENIAN      "Uporabi"
+
+REFERENCE           QUICK_SAVE
+LANG_SLOVENIAN      "Hitro shranjevanje"
+
+REFERENCE           QUICK_LOAD
+LANG_SLOVENIAN      "Hitro nalaganje"
+
+REFERENCE           SCREENSHOT
+LANG_SLOVENIAN      "Posnetek zaslona"
+
+REFERENCE           FORWARD
+LANG_SLOVENIAN      "Naprej"
+
+REFERENCE           BACKPEDAL
+LANG_SLOVENIAN      "Nazaj"
+
+REFERENCE           MOVE_LEFT
+LANG_SLOVENIAN      "Levo"
+
+REFERENCE           MOVE_RIGHT
+LANG_SLOVENIAN      "Desno"
+
+REFERENCE           LEAN_LEFT
+LANG_SLOVENIAN      "Nagib levo"
+
+REFERENCE           LEAN_RIGHT
+LANG_SLOVENIAN      "Nagib desno"
+
+REFERENCE           STAND
+LANG_SLOVENIAN      "Vstani"
+
+REFERENCE           CROUCH
+LANG_SLOVENIAN      "Počepni"
+
+REFERENCE           PRONE
+LANG_SLOVENIAN      "Lezi"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_SLOVENIAN      "Skok/višja drža"
+
+REFERENCE           STANCE_DOWN
+LANG_SLOVENIAN      "Nižja drža"
+
+REFERENCE           STANCE_UP
+LANG_SLOVENIAN      "Višja drža"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_SLOVENIAN      "Preklopi počep"
+
+REFERENCE           TOGGLE_PRONE
+LANG_SLOVENIAN      "Preklopi ležanje"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_SLOVENIAN      "Drži za počep"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_SLOVENIAN      "Drži za ležanje"
+
+REFERENCE           TURN_LEFT
+LANG_SLOVENIAN      "Obrat levo"
+
+REFERENCE           TURN_RIGHT
+LANG_SLOVENIAN      "Obrat desno"
+
+REFERENCE           STRAFE
+LANG_SLOVENIAN      "Stranski korak"
+
+REFERENCE           WALL_MARKS
+LANG_SLOVENIAN      "Sledi na stenah"
+
+REFERENCE           EJECTING_BRASS
+LANG_SLOVENIAN      "Izmetavanje tulcev"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_SLOVENIAN      "Dinamične luči"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_SLOVENIAN      "Nebo nizke kakovosti"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_SLOVENIAN      "Sinhroniziraj vsako sliko"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_SLOVENIAN      "Vrsta megle Nvidia"
+
+REFERENCE           ATTACK
+LANG_SLOVENIAN      "Napad"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_SLOVENIAN      "Preklopi merjenje"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_SLOVENIAN      "Merjenje"
+
+REFERENCE           MELEE_ATTACK
+LANG_SLOVENIAN      "Udarec"
+
+REFERENCE           RELOAD_WEAPON
+LANG_SLOVENIAN      "Polnjenje orožja"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_SLOVENIAN      "Preklopi polavtomatsko "
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_SLOVENIAN      "Prvo orožje"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_SLOVENIAN      "Drugo orožje"
+
+REFERENCE           SELECT_PISTOL
+LANG_SLOVENIAN      "Pištola"
+
+REFERENCE           SELECT_GRENADE
+LANG_SLOVENIAN      "Granata"
+
+REFERENCE           NEXT_WEAPON
+LANG_SLOVENIAN      "Naslednje orožje"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_SLOVENIAN      "Prejšnje orožje"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_SLOVENIAN      "Zadnje uporabljeno orožje"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_SLOVENIAN      "Glasnost učinkov"
+
+REFERENCE           MUSIC_VOLUME
+LANG_SLOVENIAN      "Glasnost glasbe"
+
+REFERENCE           SOUND_QUALITY
+LANG_SLOVENIAN      "Kakovost zvoka"
+
+REFERENCE           SOUND_PROVIDER
+LANG_SLOVENIAN      "Ponudnik zvoka"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_SLOVENIAN      "S tem uveljaviš zvočne"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_SLOVENIAN      "nastavitve in se vrneš"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_SLOVENIAN      "v glavni meni."
+
+REFERENCE           NOTICE
+LANG_SLOVENIAN      "Obvestilo"
+
+REFERENCE           ERROR
+LANG_SLOVENIAN      "Napaka"
+
+REFERENCE           EXIT
+LANG_SLOVENIAN      "Izhod"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_SLOVENIAN      "S tem uveljaviš video"
+
+REFERENCE           RESTART_LEVEL
+LANG_SLOVENIAN      "Znova začni stopnjo"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_SLOVENIAN      "Naloži zadnjo shranjeno"
+
+REFERENCE           MAIN_MENU
+LANG_SLOVENIAN      "Glavni meni"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_SLOVENIAN      "Klikni za začetek misije"
+
+REFERENCE           NEXT_LEVEL
+LANG_SLOVENIAN      "Naslednja stopnja"
+
+REFERENCE           THIS_WILL_SET
+LANG_SLOVENIAN      "S tem nastaviš"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_SLOVENIAN      "priporočene video nastavitve"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_SLOVENIAN      "in se vrneš v glavni meni."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_SLOVENIAN      "Pridruži se internetni igri"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_SLOVENIAN      "Pridruži se igri v LAN"
+
+REFERENCE           DISCONNECT
+LANG_SLOVENIAN      "Prekini povezavo"
+
+REFERENCE           START_NEW_SERVER
+LANG_SLOVENIAN      "Zaženi nov strežnik"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_SLOVENIAN      "Nastavitve za več igralcev"
+
+REFERENCE           MODS
+LANG_SLOVENIAN      "Modi"
+
+REFERENCE           MODSWITHCOLON
+LANG_SLOVENIAN      "Modi:"
+
+REFERENCE           SINGLE_PLAYER
+LANG_SLOVENIAN      "En igralec"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_SLOVENIAN      "Klikni za samodejno posodobitev"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_SLOVENIAN      "Preklopim na igro za enega igralca?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_SLOVENIAN      "Prenesem popravek s samodejno posodobitvijo?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_SLOVENIAN      "Nameščena različica:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_SLOVENIAN      "Razpoložljiva različica:"
+
+REFERENCE           CDKEY
+LANG_SLOVENIAN      "KLJUČ CD"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_SLOVENIAN      "V spodnje polje vnesi svoj šifrirni ključ."
+
+REFERENCE           KEY
+LANG_SLOVENIAN      "Ključ:"
+
+REFERENCE           CANCEL
+LANG_SLOVENIAN      "Prekliči"
+
+REFERENCE           VERIFY
+LANG_SLOVENIAN      "Preveri"
+
+REFERENCE           NEW_FAVORITE
+LANG_SLOVENIAN      "Nov priljubljeni"
+
+REFERENCE           NAME1
+LANG_SLOVENIAN      "Ime: "
+
+REFERENCE           IP_ADDRESS
+LANG_SLOVENIAN      "Naslov IP: "
+
+REFERENCE           FILTER_SERVERS
+LANG_SLOVENIAN      "Filtriraj strežnike"
+
+REFERENCE           VIEW_EMPTY
+LANG_SLOVENIAN      "Prikaži prazne:"
+
+REFERENCE           VIEW_FULL
+LANG_SLOVENIAN      "Prikaži polne:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_SLOVENIAN      "Streljanje na soigralce:  "
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_SLOVENIAN      "Prikaži največ življenj:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_SLOVENIAN      "Prikaži turnir:"
+
+REFERENCE           TYPE
+LANG_SLOVENIAN      "Vrsta:"
+
+REFERENCE           SERVER
+LANG_SLOVENIAN      "Ime strežnika"
+
+REFERENCE           MAP_NAME
+LANG_SLOVENIAN      "Ime mape"
+
+REFERENCE           NUMPLAYERS
+LANG_SLOVENIAN      "#Igralcev"
+
+REFERENCE           GET_NEW_LIST
+LANG_SLOVENIAN      "Pridobi nov seznam"
+
+REFERENCE           REFRESH_LIST
+LANG_SLOVENIAN      "Osveži seznam"
+
+REFERENCE           PASSWORD
+LANG_SLOVENIAN      "Geslo"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_SLOVENIAN      "Dodaj med priljubljene"
+
+REFERENCE           DEL_FAVORITE
+LANG_SLOVENIAN      "Odstrani priljubljeni"
+
+REFERENCE           SERVER_INFO
+LANG_SLOVENIAN      "Podatki o strežniku"
+
+REFERENCE           FIND_FRIEND
+LANG_SLOVENIAN      "Najdi prijatelja"
+
+REFERENCE           ACCEPT
+LANG_SLOVENIAN      "Sprejmi"
+
+REFERENCE           CONNECTION_TYPE
+LANG_SLOVENIAN      "Vrsta povezave:"
+
+REFERENCE           LAUNCH
+LANG_SLOVENIAN      "Zaženi"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_SLOVENIAN      "Izberi mod za zagon"
+
+REFERENCE           JOIN_SERVER
+LANG_SLOVENIAN      "Pridruži se strežniku"
+
+REFERENCE           CREATE_SERVER
+LANG_SLOVENIAN      "Ustvari strežnik"
+
+REFERENCE           ENTER
+LANG_SLOVENIAN      "Vnesi ključ CD"
+
+REFERENCE           SHOW_SCORES
+LANG_SLOVENIAN      "Prikaži točke:"
+
+REFERENCE           CHAT
+LANG_SLOVENIAN      "Klepet"
+
+REFERENCE           TEAM_CHAT
+LANG_SLOVENIAN      "Ekipni klepet"
+
+REFERENCE           QUICK_CHAT
+LANG_SLOVENIAN      "Hitri klepet"
+
+REFERENCE           SHOW_COMPASS
+LANG_SLOVENIAN      "Prikaži kompas:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_SLOVENIAN      "Prekrivni prikaz ekipe:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_SLOVENIAN      "Čas ikone klepeta:"
+
+REFERENCE           NET_DATA_RATE
+LANG_SLOVENIAN      "Hitrost omrežja:"
+
+REFERENCE           PLAYER_NAME
+LANG_SLOVENIAN      "Ime igralca"
+
+REFERENCE           REFRESH
+LANG_SLOVENIAN      "Osveži"
+
+REFERENCE           CONTINUE
+LANG_SLOVENIAN      "Nadaljuj"
+
+REFERENCE           HIGHQUALITY
+LANG_SLOVENIAN      "Visoka kakovost"
+
+REFERENCE           NORMAL
+LANG_SLOVENIAN      "Običajno"
+
+REFERENCE           FAST
+LANG_SLOVENIAN      "Hitro"
+
+REFERENCE           FASTEST
+LANG_SLOVENIAN      "Najhitreje"
+
+REFERENCE           CUSTOM
+LANG_SLOVENIAN      "Po meri"
+
+REFERENCE           INTERACT
+LANG_SLOVENIAN      "Uporaba"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_SLOVENIAN      "Nastavi privzete kontrole"
+
+REFERENCE           STANDJUMP
+LANG_SLOVENIAN      "Vstani/skok"
+
+REFERENCE           GO_TO_CROUCH
+LANG_SLOVENIAN      "Počepni"
+
+REFERENCE           GO_TO_PRONE
+LANG_SLOVENIAN      "Lezi"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_SLOVENIAN      "Naložim izbrano igro?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_SLOVENIAN      "Odstranim izbrani priljubljeni strežnik s seznama?"
+
+REFERENCE           VOTE_YES
+LANG_SLOVENIAN      "Glasuj za"
+
+REFERENCE           VOTE_NO
+LANG_SLOVENIAN      "Glasuj proti"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_SLOVENIAN      "Spremeni hitrost streljanja"
+
+REFERENCE           DRAW_HUD
+LANG_SLOVENIAN      "Prikaži HUD"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_SLOVENIAN      "Prikaži merek"
+
+REFERENCE           QUICK_REFRESH
+LANG_SLOVENIAN      "Hitra osvežitev"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_SLOVENIAN      "Kakovost dinamične svetlobe sveta"
+
+REFERENCE           SHOW_BLOOD
+LANG_SLOVENIAN      "Prikaži kri"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_SLOVENIAN      "S tem uveljaviš"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_SLOVENIAN      "spremembo jezika in se vrneš"
+
+REFERENCE           LOW
+LANG_SLOVENIAN      "Nizko"
+
+REFERENCE           HIGH
+LANG_SLOVENIAN      "Visoko"
+
+REFERENCE           EXTRA
+LANG_SLOVENIAN      "Ekstra"
+
+REFERENCE           BILINEAR
+LANG_SLOVENIAN      "Bilinearno"
+
+REFERENCE           TRILINEAR
+LANG_SLOVENIAN      "Trilinearno"
+
+REFERENCE           ANISOTROPIC
+LANG_SLOVENIAN      "Anizotropno"
+
+REFERENCE           DEFAULT
+LANG_SLOVENIAN      "Privzeto"
+
+REFERENCE           16BIT
+LANG_SLOVENIAN      "16-bitno"
+
+REFERENCE           32BIT
+LANG_SLOVENIAN      "32-bitno"
+
+REFERENCE           ENGLISH
+LANG_SLOVENIAN      "Angleščina"
+
+REFERENCE           FRENCH
+LANG_SLOVENIAN      "Francoščina"
+
+REFERENCE           GERMAN
+LANG_SLOVENIAN      "Nemščina"
+
+REFERENCE           ITALIAN
+LANG_SLOVENIAN      "Italijanščina"
+
+REFERENCE           SPANISH
+LANG_SLOVENIAN      "Španščina"
+
+REFERENCE           BRITISH
+LANG_SLOVENIAN      "Angleščina (VB)"
+
+REFERENCE           RUSSIAN
+LANG_SLOVENIAN      "Ruščina"
+
+REFERENCE           KOREAN
+LANG_SLOVENIAN      "Korejščina"
+
+REFERENCE           TAIWANESE
+LANG_SLOVENIAN      "Tajvanščina"
+
+REFERENCE           JAPANESE
+LANG_SLOVENIAN      "Japonščina"
+
+REFERENCE           CHINESE
+LANG_SLOVENIAN      "Kitajščina"
+
+REFERENCE           THAI
+LANG_SLOVENIAN      "Tajščina"
+
+REFERENCE           ON
+LANG_SLOVENIAN      "Vklop"
+
+REFERENCE           OFF
+LANG_SLOVENIAN      "Izklop"
+
+REFERENCE           EVERYTHING
+LANG_SLOVENIAN      "Vse"
+
+REFERENCE           MODELS_ONLY
+LANG_SLOVENIAN      "Samo modeli"
+
+REFERENCE           NONE
+LANG_SLOVENIAN      "Brez"
+
+REFERENCE           NICEST
+LANG_SLOVENIAN      "Najlepše"
+
+REFERENCE           NV_RADIAL
+LANG_SLOVENIAN      "NV radialno"
+
+REFERENCE           NV_PLANE
+LANG_SLOVENIAN      "NV ravninsko"
+
+REFERENCE           11KHZ__
+LANG_SLOVENIAN      "11 kHz (nizka kakovost, najmanj pomnilnika)"
+
+REFERENCE           22KHZ__
+LANG_SLOVENIAN      "22 kHz (običajna kakovost, srednje pomnilnika)"
+
+REFERENCE           44KHZ__
+LANG_SLOVENIAN      "44 kHz (visoka kakovost, največ pomnilnika)"
+
+REFERENCE           MILES_FAST_2D_POSITIONAL_AUDIO
+LANG_SLOVENIAN      "Miles Fast 2D pozicijski zvok"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_SLOVENIAN      "Nastavitve načina igre"
+
+REFERENCE           SERVER_SETTINGS
+LANG_SLOVENIAN      "Nastavitve strežnika"
+
+REFERENCE           GAME_TYPE
+LANG_SLOVENIAN      "Način igre:  "
+
+REFERENCE           SERVER_NAME
+LANG_SLOVENIAN      "Ime strežnika:  "
+
+REFERENCE           DEDICATED
+LANG_SLOVENIAN      "Namenski:  "
+
+REFERENCE           PURE
+LANG_SLOVENIAN      "Čist:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_SLOVENIAN      "Največ igralcev:  "
+
+REFERENCE           MINIMUM_PING
+LANG_SLOVENIAN      "Najmanjši ping:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_SLOVENIAN      "Največji ping:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_SLOVENIAN      "Največja hitrost:  "
+
+REFERENCE           PASSWORD1
+LANG_SLOVENIAN      "Geslo:  "
+
+REFERENCE           BOTH
+LANG_SLOVENIAN      "Oboje"
+
+REFERENCE           288K
+LANG_SLOVENIAN      "<=28,8k"
+
+REFERENCE           336K
+LANG_SLOVENIAN      "33,6k"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_SLOVENIAN      "LAN/kabel/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_SLOVENIAN      "Omejitev točk (igralec):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_SLOVENIAN      "Omejitev točk (ekipa):  "
+
+REFERENCE           TIME_LIMIT
+LANG_SLOVENIAN      "Časovna omejitev (minute):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_SLOVENIAN      "Prisilni ponovni vstop:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_SLOVENIAN      "Oznake soigralcev:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_SLOVENIAN      "Oznaka nosilca:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_SLOVENIAN      "Čas milosti (sekunde):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_SLOVENIAN      "Dolžina runde (minute):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_SLOVENIAN      "Omejitev rund (runde):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_SLOVENIAN      "Preklopim na Call of Duty za enega igralca?"
+
+REFERENCE           TO_THE_GAME
+LANG_SLOVENIAN      "v igro."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_SLOVENIAN      "Število trupel"
+
+REFERENCE           TINY
+LANG_SLOVENIAN      "Zelo malo"
+
+REFERENCE           SMALL
+LANG_SLOVENIAN      "Malo"
+
+REFERENCE           MEDIUM
+LANG_SLOVENIAN      "Srednje"
+
+REFERENCE           LARGE
+LANG_SLOVENIAN      "Veliko"
+
+REFERENCE           INSANE
+LANG_SLOVENIAN      "Noro"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_SLOVENIAN      "Nastavitve bodo uveljavljene"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_SLOVENIAN      "ob naslednjem zagonu"
+
+REFERENCE           IS_STARTED
+LANG_SLOVENIAN      "igre."
+
+REFERENCE           JOIN
+LANG_SLOVENIAN      "Pridruži se"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_SLOVENIAN      "Ves trenutni napredek bo izgubljen."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_SLOVENIAN      "Igraj demo stopnjo"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_SLOVENIAN      "Omogoči konzolo"
+
+REFERENCE           SUBTITLES
+LANG_SLOVENIAN      "Podnapisi"
+
+REFERENCE           AGGRESSIVE
+LANG_SLOVENIAN      "Agresivno"
+
+REFERENCE           JOIN_A_GAME
+LANG_SLOVENIAN      "Pridruži se igri"
+
+REFERENCE           RESUMEGAME_Q
+LANG_SLOVENIAN      "Nadaljujem igro?"
+
+REFERENCE           CONNECTION
+LANG_SLOVENIAN      "Povezava"
+
+REFERENCE           TYPE1
+LANG_SLOVENIAN      "Vrsta"
+
+REFERENCE           RESET_TO
+LANG_SLOVENIAN      "Ponastavi"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_SLOVENIAN      "na optimalno vrednost."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_SLOVENIAN      "Znova začnem stopnjo?"
+
+REFERENCE           START
+LANG_SLOVENIAN      "Začni"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_SLOVENIAN      "Raven podrobnosti:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_SLOVENIAN      "Dodam izbrani strežnik med priljubljene?"
+
+REFERENCE           REFLECT
+LANG_SLOVENIAN      "Zrcaljenje"
+
+REFERENCE           SHARED
+LANG_SLOVENIAN      "Deljeno"
+
+REFERENCE           ALLOW_VOTING
+LANG_SLOVENIAN      "Dovoli glasovanje:  "
+
+REFERENCE           AUTO_UPDATE
+LANG_SLOVENIAN      "Samodejna posodobitev"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_SLOVENIAN      "Dovoli ostrostrelne puške:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_SLOVENIAN      "Dovoli Panzerfauste:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_SLOVENIAN      "Dovoli FG42:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_SLOVENIAN      "Z geslom:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_SLOVENIAN      "Brez gesla:"
+
+REFERENCE           VIEW_PURE
+LANG_SLOVENIAN      "Samo čisti strežniki:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_SLOVENIAN      "Streljanje na soigralce:"
+
+REFERENCE           ALL
+LANG_SLOVENIAN      "Vse"
+
+REFERENCE           MASTER_VOLUME
+LANG_SLOVENIAN      "Skupna glasnost"
+
+REFERENCE           MODEL_DETAIL
+LANG_SLOVENIAN      "Podrobnost modelov"
+
+REFERENCE           MINIMUM
+LANG_SLOVENIAN      "Najmanj"
+
+REFERENCE           UNLIMITED
+LANG_SLOVENIAN      "Neomejeno"
+
+REFERENCE           MAXIMUM
+LANG_SLOVENIAN      "Največ"
+
+REFERENCE           POLISH
+LANG_SLOVENIAN      "Poljščina"
+
+REFERENCE           SAFE
+LANG_SLOVENIAN      "Varno"
+
+REFERENCE           SAFE_MODE
+LANG_SLOVENIAN      "Varni način"
+
+REFERENCE           DEDICATEDONLY
+LANG_SLOVENIAN      "Samo namenski:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_SLOVENIAN      "Samodejno izenači ekipe:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_SLOVENIAN      "Dovoli opazovanje sovražnikov:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_SLOVENIAN      "Dovoli prosto opazovanje:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_SLOVENIAN      "Dovoli prenos"
+
+REFERENCE           PRESS_START
+LANG_SLOVENIAN      "Pritisni START"
+
+REFERENCE           PLAYTOUJANE
+LANG_SLOVENIAN      "Igraj Toujane"
+
+REFERENCE           SPLIT_SCREEN
+LANG_SLOVENIAN      "Deljen zaslon"
+
+REFERENCE           START_GAME
+LANG_SLOVENIAN      "Začni igro"
+
+REFERENCE           JOIN_GAME
+LANG_SLOVENIAN      "Pridruži se igri"
+
+REFERENCE           CYCLE_ITEMS
+LANG_SLOVENIAN      "Menjava predmetov:  "
+
+REFERENCE           USE_ITEM
+LANG_SLOVENIAN      "Uporabi predmet:  "
+
+REFERENCE           HOLD_BREATH
+LANG_SLOVENIAN      "Zadrži dih"
+
+REFERENCE           MELEE_BREATH
+LANG_SLOVENIAN      "Udarec/zadrži dih"
+
+REFERENCE           VOICECHAT
+LANG_SLOVENIAN      "Glasovni klepet"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_SLOVENIAN      "Raven snemanja"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_SLOVENIAN      "Prilagoditev ravni"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_SLOVENIAN      "Kazalnik ravni"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_SLOVENIAN      "Nastavitve za več igralcev"
+
+REFERENCE           VOICE
+LANG_SLOVENIAN      "Glas"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_SLOVENIAN      "Glasovni klepet"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_SLOVENIAN      "Glasovni klepet:"
+
+REFERENCE           CAMPAIGN
+LANG_SLOVENIAN      "Kampanja"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_SLOVENIAN      "Občutljivost pogleda"
+
+REFERENCE           VERY_HIGH
+LANG_SLOVENIAN      "Zelo visoko"
+
+REFERENCE           LOOK_INVERSION
+LANG_SLOVENIAN      "Obrnjen pogled"
+
+REFERENCE           ENABLED
+LANG_SLOVENIAN      "Omogočeno"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_SLOVENIAN      "Omogočeno (privzeto)"
+
+REFERENCE           DISABLED
+LANG_SLOVENIAN      "Onemogočeno"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_SLOVENIAN      "Onemogočeno (privzeto)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_SLOVENIAN      "Vibriranje krmilnika"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_SLOVENIAN      "Postavitev palic"
+
+REFERENCE           CLASSIC
+LANG_SLOVENIAN      "Klasično"
+
+REFERENCE           LEFTY
+LANG_SLOVENIAN      "Levičar"
+
+REFERENCE           DIVER
+LANG_SLOVENIAN      "Potapljač"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_SLOVENIAN      "Postavitev gumbov"
+
+REFERENCE           SOUTHPAW
+LANG_SLOVENIAN      "Levak"
+
+REFERENCE           LEGACY
+LANG_SLOVENIAN      "Starejše"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_SLOVENIAN      "Starejše levak"
+
+REFERENCE           JOIN_GAME1
+LANG_SLOVENIAN      "Pridruži se igri"
+
+REFERENCE           CREATE_GAME
+LANG_SLOVENIAN      "Ustvari igro"
+
+REFERENCE           SOVIETS
+LANG_SLOVENIAN      "Sovjeti"
+
+REFERENCE           AMERICANS
+LANG_SLOVENIAN      "Američani"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_SLOVENIAN      "Izberi naslednjo misijo"
+
+REFERENCE           COMPLETED
+LANG_SLOVENIAN      "Končano"
+
+REFERENCE           LOCKED
+LANG_SLOVENIAN      "Zaklenjeno"
+
+REFERENCE           UNLOCK
+LANG_SLOVENIAN      "Odkleni"
+
+REFERENCE           RESET
+LANG_SLOVENIAN      "Ponastavi"
+
+REFERENCE           LOAD_MISSION
+LANG_SLOVENIAN      "Naložim misijo?"
+
+REFERENCE           STATUS
+LANG_SLOVENIAN      "Stanje:"
+
+REFERENCE           NOT_STARTED
+LANG_SLOVENIAN      "Ni začeto"
+
+REFERENCE           IN_PROGRESS
+LANG_SLOVENIAN      "V teku"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_SLOVENIAN      "Končano: Zelenec"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_SLOVENIAN      "Končano: Vojak"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_SLOVENIAN      "Končano: Izkušen"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_SLOVENIAN      "Končano: Veteran"
+
+REFERENCE           ASPECT_RATIO
+LANG_SLOVENIAN      "Razmerje stranic"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_SLOVENIAN      "Ločljivost tekstur"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_SLOVENIAN      "Ločljivost normalnih map"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_SLOVENIAN      "Ločljivost zrcalnih map"
+
+REFERENCE           VERY_LOW
+LANG_SLOVENIAN      "Zelo nizko"
+
+REFERENCE           AUTO
+LANG_SLOVENIAN      "Samodejno"
+
+REFERENCE           STANDARD
+LANG_SLOVENIAN      "Standardno"
+
+REFERENCE           WIDE_16_9
+LANG_SLOVENIAN      "Široko 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_SLOVENIAN      "Široko 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_SLOVENIAN      "Menija ni mogoče najti!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_SLOVENIAN      "Višja drža/skok"
+
+REFERENCE           USE_RELOAD
+LANG_SLOVENIAN      "Uporabi/polnjenje"
+
+REFERENCE           SWITCH_WEAPON
+LANG_SLOVENIAN      "Zamenjaj orožje"
+
+REFERENCE           THROW_GRENADE
+LANG_SLOVENIAN      "Vrzi granato"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_SLOVENIAN      "Zamenjaj vrsto granate"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_SLOVENIAN      "Merjenje"
+
+REFERENCE           FIRE_WEAPON
+LANG_SLOVENIAN      "Streljaj"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_SLOVENIAN      "Cilji/meni"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_SLOVENIAN      "Spremeni težavnost"
+
+REFERENCE           RIGHT
+LANG_SLOVENIAN      "Desno"
+
+REFERENCE           MOVE_FORWARD
+LANG_SLOVENIAN      "Naprej"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_SLOVENIAN      "Obrat levo/desno"
+
+REFERENCE           MOVE_BACK
+LANG_SLOVENIAN      "Nazaj"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_SLOVENIAN      "Stranski korak levo/desno"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_SLOVENIAN      "Čakanje na več igralcev"
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_SLOVENIAN      "Tekma se začne čez:"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_SLOVENIAN      "Preddverje Xbox Live"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_SLOVENIAN      "Hitra tekma: standardna"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_SLOVENIAN      "Igraj hitro tekmo, ki ne vpliva na tvojo uvrstitev"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_SLOVENIAN      "Hitra tekma: rangirana"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_SLOVENIAN      "Igraj hitro tekmo, ki vpliva na tvojo uvrstitev"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_SLOVENIAN      "Tekma po meri: standardna"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_SLOVENIAN      "Igraj tekmo po meri, ki ne vpliva na tvojo uvrstitev"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_SLOVENIAN      "Tekma po meri: rangirana"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_SLOVENIAN      "Igraj tekmo po meri, ki vpliva na tvojo uvrstitev"
+
+REFERENCE           TIME_LIMIT1
+LANG_SLOVENIAN      "Časovna omejitev"
+
+REFERENCE           2_MINUTES
+LANG_SLOVENIAN      "2 minuti"
+
+REFERENCE           3_MINUTES
+LANG_SLOVENIAN      "3 minute"
+
+REFERENCE           4_MINUTES
+LANG_SLOVENIAN      "4 minute"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_SLOVENIAN      "4 minute (privzeto)"
+
+REFERENCE           5_MINUTES
+LANG_SLOVENIAN      "5 minut"
+
+REFERENCE           10_MINUTES
+LANG_SLOVENIAN      "10 minut"
+
+REFERENCE           15_MINUTES
+LANG_SLOVENIAN      "15 minut"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_SLOVENIAN      "15 minut (privzeto)"
+
+REFERENCE           30_MINUTES
+LANG_SLOVENIAN      "30 minut"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_SLOVENIAN      "30 minut (privzeto)"
+
+REFERENCE           45_MINUTES
+LANG_SLOVENIAN      "45 minut"
+
+REFERENCE           1_HOUR
+LANG_SLOVENIAN      "1 ura"
+
+REFERENCE           SCORE_LIMIT
+LANG_SLOVENIAN      "Omejitev točk"
+
+REFERENCE           5_POINTS
+LANG_SLOVENIAN      "5 točk"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_SLOVENIAN      "5 točk (privzeto)"
+
+REFERENCE           10_POINTS
+LANG_SLOVENIAN      "10 točk"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_SLOVENIAN      "10 točk (privzeto)"
+
+REFERENCE           15_POINTS
+LANG_SLOVENIAN      "15 točk"
+
+REFERENCE           20_POINTS
+LANG_SLOVENIAN      "20 točk"
+
+REFERENCE           25_POINTS
+LANG_SLOVENIAN      "25 točk"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_SLOVENIAN      "25 točk (privzeto)"
+
+REFERENCE           30_POINTS
+LANG_SLOVENIAN      "30 točk"
+
+REFERENCE           50_POINTS
+LANG_SLOVENIAN      "50 točk"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_SLOVENIAN      "50 točk (privzeto)"
+
+REFERENCE           100_POINTS
+LANG_SLOVENIAN      "100 točk"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_SLOVENIAN      "100 točk (privzeto)"
+
+REFERENCE           200_POINTS
+LANG_SLOVENIAN      "200 točk"
+
+REFERENCE           300_POINTS
+LANG_SLOVENIAN      "300 točk"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_SLOVENIAN      "300 točk (privzeto)"
+
+REFERENCE           400_POINTS
+LANG_SLOVENIAN      "400 točk"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_SLOVENIAN      "400 točk (privzeto)"
+
+REFERENCE           450_POINTS
+LANG_SLOVENIAN      "450 točk"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_SLOVENIAN      "450 točk (privzeto)"
+
+REFERENCE           600_POINTS
+LANG_SLOVENIAN      "600 točk"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_SLOVENIAN      "600 točk (privzeto)"
+
+REFERENCE           800_POINTS
+LANG_SLOVENIAN      "800 točk"
+
+REFERENCE           1000_POINTS
+LANG_SLOVENIAN      "1000 točk"
+
+REFERENCE           SIGN_IN
+LANG_SLOVENIAN      "Prijava"
+
+REFERENCE           QUICK_OPTIONS
+LANG_SLOVENIAN      "Hitre nastavitve"
+
+REFERENCE           5_ROUNDS
+LANG_SLOVENIAN      "5 rund"
+
+REFERENCE           10_ROUNDS
+LANG_SLOVENIAN      "10 rund"
+
+REFERENCE           15_ROUNDS
+LANG_SLOVENIAN      "15 rund"
+
+REFERENCE           20_ROUNDS
+LANG_SLOVENIAN      "20 rund"
+
+REFERENCE           ROUND_LENGTH1
+LANG_SLOVENIAN      "Dolžina runde"
+
+REFERENCE           ROUND_LIMIT1
+LANG_SLOVENIAN      "Omejitev rund"
+
+REFERENCE           PLAYERS
+LANG_SLOVENIAN      "Igralci"
+
+REFERENCE           MODIFIERS
+LANG_SLOVENIAN      "Prilagoditve"
+
+REFERENCE           MAPS
+LANG_SLOVENIAN      "Mape"
+
+REFERENCE           RANDOM
+LANG_SLOVENIAN      "Naključno"
+
+REFERENCE           BELTOT_FRANCE
+LANG_SLOVENIAN      "Beltot, Francija"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_SLOVENIAN      "Brecourt, Francija"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_SLOVENIAN      "Burgundija, Francija"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_SLOVENIAN      "Carentan, Francija"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_SLOVENIAN      "Severni Caen, Francija"
+
+REFERENCE           CAEN_FRANCE
+LANG_SLOVENIAN      "Caen, Francija"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_SLOVENIAN      "St. Mere Eglise, Francija"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_SLOVENIAN      "Matmata, Tunizija"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_SLOVENIAN      "Toujane, Tunizija"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_SLOVENIAN      "El Alamein, Egipt"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_SLOVENIAN      "Leningrad, Rusija"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_SLOVENIAN      "Moskva, Rusija"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_SLOVENIAN      "Stalingrad, Rusija"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_SLOVENIAN      "Villers-Bocage, Francija"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_SLOVENIAN      "Beltot, Francija"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_SLOVENIAN      "Brecourt, Francija"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_SLOVENIAN      "Burgundija, Francija"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_SLOVENIAN      "Carentan, Francija"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_SLOVENIAN      "Severni Caen, Francija"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_SLOVENIAN      "Caen, Francija"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_SLOVENIAN      "St. Mere Eglise, Francija"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_SLOVENIAN      "Matmata, Tunizija"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_SLOVENIAN      "Toujane, Tunizija"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_SLOVENIAN      "El Alamein, Egipt"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_SLOVENIAN      "Leningrad, Rusija"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_SLOVENIAN      "Moskva, Rusija"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_SLOVENIAN      "Stalingrad, Rusija"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_SLOVENIAN      "Villers-Bocage, Francija"
+
+REFERENCE           GAME_TYPES
+LANG_SLOVENIAN      "Načini igre"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_SLOVENIAN      "Način igre bo izbran naključno."
+
+REFERENCE           DEATHMATCH
+LANG_SLOVENIAN      "Smrtni boj"
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_SLOVENIAN      "Čisto sam si.  Odstrani vse druge."
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_SLOVENIAN      "Ekipni smrtni boj"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_SLOVENIAN      "Sile osi proti zaveznikom.  Odstrani sovražno ekipo."
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_SLOVENIAN      "Zajemi zastavo"
+
+REFERENCE           CTF_DESC
+LANG_SLOVENIAN      "Pridobi sovražnikovo zastavo in hkrati brani svojo.  Če se s sovražnikovo zastavo dotakneš svoje, si jo zajel."
+
+REFERENCE           HEADQUARTERS
+LANG_SLOVENIAN      "Štab"
+
+REFERENCE           HQ_DESC
+LANG_SLOVENIAN      "Ekipi tekmujeta, katera bo prva postavila radio in ga branila za točke.  Če sovražna ekipa postavi radio, ga moraš uničiti."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_SLOVENIAN      "Poišči in uniči"
+
+REFERENCE           SD_DESC
+LANG_SLOVENIAN      "Zavezniki skušajo z eksplozivom uničiti cilje, ki jih držijo sile osi.  Sile osi morajo postavljen eksploziv onesposobiti."
+
+REFERENCE           CUSTOM_MATCH
+LANG_SLOVENIAN      "Tekma po meri"
+
+REFERENCE           START_GAME_LOBBY
+LANG_SLOVENIAN      "Odpri preddverje igre"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_SLOVENIAN      "Zamenjaj način igre"
+
+REFERENCE           GAME_SETUP
+LANG_SLOVENIAN      "Nastavitev igre"
+
+REFERENCE           LOCATION
+LANG_SLOVENIAN      "Lokacija:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_SLOVENIAN      "Uveljavim nastavitve?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_SLOVENIAN      "Nastavitve bodo uveljavljene ob naslednjem"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_SLOVENIAN      "zagonu igre."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_SLOVENIAN      "Glasovni klepet bo onemogočen, ker"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_SLOVENIAN      "so tvoje omrežne nastavitve"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_SLOVENIAN      "prenizke za glasovni klepet."
+
+REFERENCE           VOICE_CHAT
+LANG_SLOVENIAN      "Glasovni klepet"
+
+REFERENCE           CHANGE_WEAPON
+LANG_SLOVENIAN      "Zamenjaj orožje"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_SLOVENIAN      "Uveljavim nastavitve jezika?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_SLOVENIAN      "Zimska vojna"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_SLOVENIAN      "Blizu Moskve, ZSSR - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_SLOVENIAN      "Urjenje Rdeče armade"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_SLOVENIAN      "Nauči se boriti za domovino."
+
+REFERENCE           MISSION_01_02
+LANG_SLOVENIAN      "Rušenje"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_SLOVENIAN      "Odbij sovražni napad in uniči njihovo utrdbo."
+
+REFERENCE           MISSION_02
+LANG_SLOVENIAN      "Bitka pri El Alameinu"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_SLOVENIAN      "Severni Egipt - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_SLOVENIAN      "Diverzijski napad"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_SLOVENIAN      "Napadi jarke in vdri v sovražno skladišče zalog."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_SLOVENIAN      "Držanje linije"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_SLOVENIAN      "Brani majhno puščavsko vas na britanski liniji južno od El Alameina."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_SLOVENIAN      "Operacija Supercharge"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_SLOVENIAN      "Pomagaj svojim tankom prebiti linijo pri Alameinu."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_SLOVENIAN      "Konec začetka"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_SLOVENIAN      "Zavzemi mesto El Daba na sredozemski obali."
+
+REFERENCE           MISSION_03_TITLE
+LANG_SLOVENIAN      "Niti koraka nazaj!"
+
+REFERENCE           MISSION_03_LOCATION
+LANG_SLOVENIAN      "Stalingrad, ZSSR - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_SLOVENIAN      "Popravilo žice"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_SLOVENIAN      "Popravi prekinjeno poljsko telefonsko linijo in uniči sovražne tanke z lepljivimi bombami."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_SLOVENIAN      "Železniška postaja št. 1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_SLOVENIAN      "Vdri skozi cevovod in ponovno zavzemi železniško postajo."
+
+REFERENCE           MISSION_04_TITLE
+LANG_SLOVENIAN      "Trdnjava Stalingrad"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_SLOVENIAN      "Stalingrad, ZSSR - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_SLOVENIAN      "Napad na središče mesta"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_SLOVENIAN      "Ponovno zavzemi vrsto stanovanjskih blokov v mestu, nato podpri napad na sovražno skladišče zalog."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_SLOVENIAN      "Mestna hiša Stalingrada"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_SLOVENIAN      "Prebij se po ulicah do mestne hiše."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_SLOVENIAN      "Tovariš ostrostrelec"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_SLOVENIAN      "Z ostrostrelno puško podpri obrambo mestne hiše."
+
+REFERENCE           MISSION_05_TITLE
+LANG_SLOVENIAN      "Tankovske eskadrilje"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_SLOVENIAN      "Severovzhodna Libija - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_SLOVENIAN      "Juriš Crusaderjev"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_SLOVENIAN      "Spopadi se z močnejšimi tanki Afriškega korpusa v libijski puščavi."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_SLOVENIAN      "Greben 88"
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_SLOVENIAN      "Obidi in uniči 88-milimetrske protitankovske topove na puščavskem grebenu v Libiji."
+
+REFERENCE           MISSION_06_TITLE
+LANG_SLOVENIAN      "Rommlov zadnji odpor"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_SLOVENIAN      "Osrednja Tunizija - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_SLOVENIAN      "Pobeg z oklepnim vozilom"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_SLOVENIAN      "Umakni se iz Toujana z zajetim oklepnim vozilom."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_SLOVENIAN      "Ponovno zavzetje Toujana"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_SLOVENIAN      "Preženi Afriški korpus iz mesta Toujane."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_SLOVENIAN      "Napad na Matmato"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_SLOVENIAN      "Zavaruj pot skozi Matmato do Tunisa in s protiletalskim topom sestreli sovražna letala."
+
+REFERENCE           MISSION_07_TITLE
+LANG_SLOVENIAN      "Dan D"
+
+REFERENCE           MISSION_07_LOCATION
+LANG_SLOVENIAN      "Normandija, Francija - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_SLOVENIAN      "Bitka za Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_SLOVENIAN      "Najdi in uniči obalne topove ter zavaruj bunkerje, ki jih drži sovražnik."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_SLOVENIAN      "Obramba Pointa"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_SLOVENIAN      "Odbij velik protinapad pri Pointe du Hoc."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_SLOVENIAN      "Silos"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_SLOVENIAN      "Zavzemi vas, nato med protinapadom z vrha uničenega silosa ostrostrelsko odstranjuj sovražne minometne posadke."
+
+REFERENCE           MISSION_08_TITLE
+LANG_SLOVENIAN      "Bitka za Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_SLOVENIAN      "Normandija, Francija - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_SLOVENIAN      "Vojni ujetniki"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_SLOVENIAN      "Izvidi mesto Beltot, nato priskrbi tovornjak za prevoz ranjenih Američanov."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_SLOVENIAN      "Križišče"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_SLOVENIAN      "Zavaruj križišče pri Anctovillu in onesposobi nemško radijsko postajo."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_SLOVENIAN      "Tiger"
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_SLOVENIAN      "Zavzemi mestno hišo, cerkev, pošto in nemški poljski štab v mestu St. Louet. "
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_SLOVENIAN      "Brigadni obroč"
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_SLOVENIAN      "Zavzemi nemški poljski štab, nato odbij sovražne protinapade."
+
+REFERENCE           MISSION_09_TITLE
+LANG_SLOVENIAN      "Hrib 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_SLOVENIAN      "Gozd Hurtgen, Nemčija  - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_SLOVENIAN      "Očisti mesto ob vznožju hriba 400, sobo za sobo, hišo za hišo."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_SLOVENIAN      "Rangerji gredo prvi"
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_SLOVENIAN      "Prebij se na vrh in odstrani nemške sile, ki držijo hrib."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_SLOVENIAN      "Bitka za hrib 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_SLOVENIAN      "Na vrhu hriba 400 odbijaj protinapade, dokler ne prispejo prijateljske sile."
+
+REFERENCE           MISSION_10_TITLE
+LANG_SLOVENIAN      "Prečkanje Rena"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_SLOVENIAN      "Wallendar, Nemčija - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_SLOVENIAN      "Točka prečkanja"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_SLOVENIAN      "Zavzemi nemško mesto Wallendar in zaveznikom zavaruj točko za prečkanje reke Ren."
+
+REFERENCE           SELECT_LEVEL
+LANG_SLOVENIAN      "Izberi stopnjo"
+
+REFERENCE           BINOCULARS
+LANG_SLOVENIAN      "Daljnogled"
+
+REFERENCE           VETERAN_DESC
+LANG_SLOVENIAN      "Ne boš preživel."
+
+REFERENCE           SKILLED
+LANG_SLOVENIAN      "Spreten"
+
+REFERENCE           REGULAR_DESC
+LANG_SLOVENIAN      "Nemški vojni stroj boš"
+
+REFERENCE           SKILLED_DESC
+LANG_SLOVENIAN      "Tvoje bojne sposobnosti"
+
+REFERENCE           HARDENED_DESC
+LANG_SLOVENIAN      "Tvoje sposobnosti bodo napete"
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_SLOVENIAN      "Samodejno ciljanje med merjenjem"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_SLOVENIAN      "Težavnost: Vojak"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_SLOVENIAN      "Težavnost: Spreten"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_SLOVENIAN      "Težavnost: Izkušen"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_SLOVENIAN      "Težavnost: Veteran"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_SLOVENIAN      "Končano: Spreten"
+
+REFERENCE           REGULAR_DESC_2
+LANG_SLOVENIAN      "brez težav zdrobil."
+
+REFERENCE           SKILLED_DESC_2
+LANG_SLOVENIAN      "bodo preizkušene."
+
+REFERENCE           HARDENED_DESC_2
+LANG_SLOVENIAN      "do skrajnih meja."
+
+REFERENCE           REGULAR_DESC_3
+LANG_SLOVENIAN      "Za igralce, ki so novinci"
+
+REFERENCE           REGULAR_DESC_4
+LANG_SLOVENIAN      "v prvoosebnih akcijskih igrah."
+
+REFERENCE           MISSION_SELECT
+LANG_SLOVENIAN      "Izbira misije"
+
+REFERENCE           USA_NAME
+LANG_SLOVENIAN      "Desetnik Bill Taylor"
+
+REFERENCE           BRIT_NAME
+LANG_SLOVENIAN      "Vodnik John Davis"
+
+REFERENCE           BRIT_NAME_2
+LANG_SLOVENIAN      "Poveljnik David Welsh, Fox Three"
+
+REFERENCE           USSR_NAME
+LANG_SLOVENIAN      "Vojak Vasilij Ivanovič Kozlov"
+
+REFERENCE           WEAPON_MENU
+LANG_SLOVENIAN      "Meni orožja"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_SLOVENIAN      "Število dinamičnih luči"
+
+REFERENCE           RED
+LANG_SLOVENIAN      "Rdeča"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_SLOVENIAN      "Omogoči merek"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_SLOVENIAN      "Barva merka"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_SLOVENIAN      "Vsili način DirectX® 7"
+
+REFERENCE           AUTOMATIC
+LANG_SLOVENIAN      "Samodejno"
+
+REFERENCE           MANUAL
+LANG_SLOVENIAN      "Ročno"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_SLOVENIAN      "Meni za izbiro misije"
+
+REFERENCE           NEXT_MISSION
+LANG_SLOVENIAN      "Naslednja misija"
+
+REFERENCE           CONTINUE_MISSION
+LANG_SLOVENIAN      "Nadaljuj misijo"
+
+REFERENCE           PROFILE_WARNING
+LANG_SLOVENIAN      "Nisi prijavljen v noben profil.\nČe se ne prijaviš, ne boš mogel\nshraniti napredka. \nŽeliš nadaljevati?"
+
+REFERENCE           QUIT_WARNING
+LANG_SLOVENIAN      "Res želiš končati?"
+
+REFERENCE           WARNING
+LANG_SLOVENIAN      "Opozorilo"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_SLOVENIAN      "Omejitev zajetij:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_SLOVENIAN      "Nadaljujem s ponovnim začetkom?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_SLOVENIAN      "Če zdaj začneš znova, izgubiš "
+
+REFERENCE           RESTART_TEXT_2
+LANG_SLOVENIAN      "ves napredek, ki si ga dosegel "
+
+REFERENCE           RESTART_TEXT_3
+LANG_SLOVENIAN      "v tej misiji."
+
+REFERENCE           CONTINUE_SAVING
+LANG_SLOVENIAN      "Nadaljujem s shranjevanjem?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_SLOVENIAN      "Če zdaj shraniš, "
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_SLOVENIAN      "izgubiš ves napredek "
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_SLOVENIAN      "od zadnje kontrolne točke. "
+
+REFERENCE           CROSSHAIR
+LANG_SLOVENIAN      "Merek"
+
+REFERENCE           SCORE_LIMIT1
+LANG_SLOVENIAN      "Omejitev točk:"
+
+REFERENCE           TIME_LIMIT2
+LANG_SLOVENIAN      "Časovna omejitev:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_SLOVENIAN      "Omejitev rund:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_SLOVENIAN      "Dolžina runde:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_SLOVENIAN      "Odbita škoda"
+
+REFERENCE           SHARED_DAMAGE
+LANG_SLOVENIAN      "Deljena škoda"
+
+REFERENCE           SERVER_INFORMATION
+LANG_SLOVENIAN      "Podatki o strežniku"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_SLOVENIAN      "Izberi napravo za shranjevanje"
+
+REFERENCE           SAVE_ERROR
+LANG_SLOVENIAN      "Na privzeto napravo za shranjevanje ni mogoče pisati."
+
+REFERENCE           EXTRA_LOW
+LANG_SLOVENIAN      "Zelo nizko"
+
+REFERENCE           RETRY_SAVE
+LANG_SLOVENIAN      "Poskusi znova shraniti"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_SLOVENIAN      "Končaj brez shranjevanja"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_SLOVENIAN      "Nadaljuj brez shranjevanja."
+
+REFERENCE           FIND_GAME
+LANG_SLOVENIAN      "Poišči igro"
+
+REFERENCE           SCOREBOARD
+LANG_SLOVENIAN      "Lestvica"
+
+REFERENCE           EASY
+LANG_SLOVENIAN      "Lahko"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_SLOVENIAN      "Težavnost: Lahko"
+
+REFERENCE           COMPLETED_EASY
+LANG_SLOVENIAN      "Končano: Lahko"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_SLOVENIAN      "Goljufija odklenjena"
+
+REFERENCE           HOST_NAME
+LANG_SLOVENIAN      "Gostitelj"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_SLOVENIAN      "Potrebnih je še pripravljenih igralcev: &&1"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_SLOVENIAN      "Potreben je še 1 pripravljen igralec"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_SLOVENIAN      "Tekma se bo kmalu začela"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_SLOVENIAN      "Pridruževanje preddverju igre"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_SLOVENIAN      "Mehki robovi dima"
+
+REFERENCE           WORLD_ONLY
+LANG_SLOVENIAN      "Samo svet"
+
+REFERENCE           PLAYER_SELECT
+LANG_SLOVENIAN      "Izbira igralca"
+
+REFERENCE           NEW
+LANG_SLOVENIAN      "Nov"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_SLOVENIAN      "Novo ime igralca"
+
+REFERENCE           DELETE_PROFILE
+LANG_SLOVENIAN      "Izbrišem izbrani profil?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_SLOVENIAN      "Profil s tem imenom že obstaja"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_SLOVENIAN      "Ni prostih mest za profile.\n\nNajprej odstrani star profil."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_SLOVENIAN      "Profila ni bilo mogoče ustvariti.\n\nPrepričaj se, da disk ni poln in\nda imaš pravice za pisanje datotek.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_SLOVENIAN      "Profila ni bilo mogoče izbrisati.\n\nMorda so nekatere datoteke samo za branje\nali pa nimaš pravic za pisanje datotek.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_SLOVENIAN      "Vrzi dimno granato"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_SLOVENIAN      "Vrzi razpršilno granato"
+
+REFERENCE           LOADING_DOTS
+LANG_SLOVENIAN      "Nalaganje..."
+
+REFERENCE           CONNECTION_COLON
+LANG_SLOVENIAN      "Povezava:  "
+
+REFERENCE           RANKING
+LANG_SLOVENIAN      "Uvrstitev:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_SLOVENIAN      "Če zdaj končaš, izgubiš "
+
+REFERENCE           CONTINUE_QUIT
+LANG_SLOVENIAN      "Končam igro?"
+
+REFERENCE           RETURN
+LANG_SLOVENIAN      "Nazaj v igro"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_SLOVENIAN      "Poišči rangirano igro"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_SLOVENIAN      "Poišči standardno igro"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_SLOVENIAN      "Poišči nerangirano tekmo, na katero lahko povabiš prijatelje."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_SLOVENIAN      "Poišči rangirano tekmo za tekmovalno igro. Na rangirane tekme prijateljev ni mogoče povabiti."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_SLOVENIAN      "Izberi način igre."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_SLOVENIAN      "Posebnosti"
+
+REFERENCE           MELEE_STEADY
+LANG_SLOVENIAN      "Udarec/umiri ostrostrelno puško"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_SLOVENIAN      "Umiri ostrostrelno puško"
+
+REFERENCE           GAME_OPTIONS
+LANG_SLOVENIAN      "Nastavitve igre"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_SLOVENIAN      "Ustvari profil igralca"
+
+REFERENCE           ANTIALIASING
+LANG_SLOVENIAN      "Glajenje robov"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_SLOVENIAN      "Optimiziraj za SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_SLOVENIAN      "Klikni za nadaljevanje"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_SLOVENIAN      "Za igranje Call of Duty 2 potrebuješ profil igralca."
+
+REFERENCE           SELECT_PROFILE
+LANG_SLOVENIAN      "Izberi profil"
+
+REFERENCE           KEY_CODE
+LANG_SLOVENIAN      "Ključ izdelka"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_SLOVENIAN      "Vnesi ključ izdelka"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_SLOVENIAN      "V spodnje polje vnesi ključ izdelka."
+
+REFERENCE           11KHZ
+LANG_SLOVENIAN      "11 kHz (nizka kakovost)"
+
+REFERENCE           22KHZ
+LANG_SLOVENIAN      "22 kHz (srednja kakovost)"
+
+REFERENCE           44KHZ
+LANG_SLOVENIAN      "44 kHz (visoka kakovost)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_SLOVENIAN      "Med igro ne moreš zamenjati profila igralca."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_SLOVENIAN      "Končam trenutno igro?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_SLOVENIAN      "Ko si mrtev, ne moreš spreminjati nastavitev"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_SLOVENIAN      "Če naložiš stopnjo, izgubiš napredek v stopnji, ki je še nisi končal."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_SLOVENIAN      "V meniju za izbiro misije je odklenjena britanska kampanja."
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_SLOVENIAN      "V meniju za izbiro misije je odklenjena ameriška kampanja."
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_SLOVENIAN      "Končal si britansko kampanjo."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_SLOVENIAN      "Končal si rusko kampanjo."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_SLOVENIAN      "Končal si rusko kampanjo. V meniju za izbiro misije je odklenjena ameriška kampanja."
+
+REFERENCE           CONGRATULATIONS
+LANG_SLOVENIAN      "Čestitke"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_SLOVENIAN      "Poišči standardno tekmo"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_SLOVENIAN      "Poišči rangirano tekmo"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_SLOVENIAN      "Nastavitev ni mogoče spremeniti,"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_SLOVENIAN      "medtem ko teče strežnik."
+
+REFERENCE           SHADOWS
+LANG_SLOVENIAN      "Sence"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_SLOVENIAN      "Osveževanje zaslona"
+
+REFERENCE           EXTRAS
+LANG_SLOVENIAN      "Dodatki"
+
+REFERENCE           CROUCH_PRONE
+LANG_SLOVENIAN      "Počep/leže"
+
+REFERENCE           JUMP
+LANG_SLOVENIAN      "Skok"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_SLOVENIAN      "Prednostni način izrisa"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_SLOVENIAN      "Priporočamo uporabo možnosti Optimalne sistemske nastavitve.  Ročno spreminjanje nastavitev lahko povzroči slabo delovanje."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_SLOVENIAN      "Sprememba težavnosti bo znova začela trenutno stopnjo."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_SLOVENIAN      "Igraj za zabavo z ljudmi s podobnimi profili."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_SLOVENIAN      "Igraj tekmovalne tekme in izboljšaj svojo uvrstitev TrueSkill™."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_SLOVENIAN      "Hitro se pridruži igri. Nastavitve igre so izbrane naključno."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_SLOVENIAN      "Poišči sejo z nastavitvami igre, ki jih določiš."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_SLOVENIAN      "Izberi način igre"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_SLOVENIAN      "Izberi vrsto tekme"
+
+REFERENCE           PLAYER_MATCH
+LANG_SLOVENIAN      "Tekma igralcev"
+
+REFERENCE           RANKED_MATCH
+LANG_SLOVENIAN      "Rangirana tekma"
+
+REFERENCE           QUICK_MATCH
+LANG_SLOVENIAN      "Hitra tekma"
+
+REFERENCE           SPECTATOR_MODE
+LANG_SLOVENIAN      "Način gledalca"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_SLOVENIAN      "Izkušnja igre se lahko med spletnim igranjem spremeni."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_SLOVENIAN      "Nastavitve tekstur"
+
+ENDMARKER

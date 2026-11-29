@@ -1,0 +1,210 @@
+// Slovenian translation of CoD2 quickmessage.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_SLOVENIAN      "Hitro sporočilo"
+
+REFERENCE           1_COMMANDS
+LANG_SLOVENIAN      "1. Ukazi"
+
+REFERENCE           2_STATEMENTS
+LANG_SLOVENIAN      "2. Izjave"
+
+REFERENCE           3_RESPONSES
+LANG_SLOVENIAN      "3. Odgovori"
+
+REFERENCE           ESC_EXIT
+LANG_SLOVENIAN      "Esc. Izhod"
+
+REFERENCE           1_FOLLOW_ME
+LANG_SLOVENIAN      "1. Za mano!"
+
+REFERENCE           2_MOVE_IN
+LANG_SLOVENIAN      "2. Naprej!"
+
+REFERENCE           3_FALL_BACK
+LANG_SLOVENIAN      "3. Umik!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_SLOVENIAN      "4. Zadrževalni ogenj!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_SLOVENIAN      "5. Napad na levi bok!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_SLOVENIAN      "6. Napad na desni bok!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_SLOVENIAN      "7. Držite ta položaj!"
+
+REFERENCE           8_REGROUP
+LANG_SLOVENIAN      "8. Zberite se!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_SLOVENIAN      "5. Odred, napad na levi bok!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_SLOVENIAN      "6. Odred, napad na desni bok!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_SLOVENIAN      "7. Odred, držite ta položaj!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_SLOVENIAN      "8. Odred, zberite se!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_SLOVENIAN      "1. Sovražnik opažen!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_SLOVENIAN      "2. Sovražnik padel!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_SLOVENIAN      "3. Sem na položaju."
+
+REFERENCE           4_AREA_SECURE
+LANG_SLOVENIAN      "4. Območje zavarovano!"
+
+REFERENCE           5_GRENADE
+LANG_SLOVENIAN      "5. Granata!"
+
+REFERENCE           6_SNIPER
+LANG_SLOVENIAN      "6. Ostrostrelec!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_SLOVENIAN      "7. Potrebujem okrepitve!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_SLOVENIAN      "8. Ne streljajte!"
+
+REFERENCE           1_YES_SIR
+LANG_SLOVENIAN      "1. Razumem!"
+
+REFERENCE           2_NO_SIR
+LANG_SLOVENIAN      "2. Ne, gospod!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_SLOVENIAN      "3. Že grem."
+
+REFERENCE           3_ON_MY_WAY
+LANG_SLOVENIAN      "3. Že grem."
+
+REFERENCE           4_SORRY
+LANG_SLOVENIAN      "4. Oprosti."
+
+REFERENCE           5_GREAT_SHOT
+LANG_SLOVENIAN      "5. Odličen strel!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_SLOVENIAN      "6. Pa je trajalo!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_SLOVENIAN      "7. Si znorel?"
+
+REFERENCE           FOLLOW_ME
+LANG_SLOVENIAN      "Za mano!"
+
+REFERENCE           MOVE_IN
+LANG_SLOVENIAN      "Naprej!"
+
+REFERENCE           FALL_BACK
+LANG_SLOVENIAN      "Umik!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_SLOVENIAN      "Zadrževalni ogenj!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_SLOVENIAN      "Napad na desni bok!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_SLOVENIAN      "Napad na levi bok!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_SLOVENIAN      "Držite ta položaj!"
+
+REFERENCE           REGROUP
+LANG_SLOVENIAN      "Zberite se!"
+
+REFERENCE           STICK_TOGETHER
+LANG_SLOVENIAN      "Ostanite skupaj!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_SLOVENIAN      "Odred, napad na desni bok!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_SLOVENIAN      "Odred, napad na levi bok!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_SLOVENIAN      "Odred, držite ta položaj!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_SLOVENIAN      "Odred, zberite se!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_SLOVENIAN      "Odred, ostanite skupaj!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_SLOVENIAN      "Sovražnik opažen!"
+
+REFERENCE           ENEMY_DOWN
+LANG_SLOVENIAN      "Sovražnik padel!"
+
+REFERENCE           IM_IN_POSITION
+LANG_SLOVENIAN      "Sem na položaju."
+
+REFERENCE           AREA_SECURE
+LANG_SLOVENIAN      "Območje zavarovano!"
+
+REFERENCE           GRENADE
+LANG_SLOVENIAN      "Granata!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_SLOVENIAN      "Sovražna granata!"
+
+REFERENCE           SNIPER
+LANG_SLOVENIAN      "Ostrostrelec!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_SLOVENIAN      "Potrebujem okrepitve!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_SLOVENIAN      "Ne streljajte!"
+
+REFERENCE           YES_SIR
+LANG_SLOVENIAN      "Razumem!"
+
+REFERENCE           NO_SIR
+LANG_SLOVENIAN      "Ne, gospod!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_SLOVENIAN      "Že grem."
+
+REFERENCE           ON_MY_WAY
+LANG_SLOVENIAN      "Že grem."
+
+REFERENCE           SORRY
+LANG_SLOVENIAN      "Oprosti."
+
+REFERENCE           GREAT_SHOT
+LANG_SLOVENIAN      "Odličen strel!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_SLOVENIAN      "Pa si se obiral!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_SLOVENIAN      "Pa je trajalo!"
+
+REFERENCE           YOURE_CRAZY
+LANG_SLOVENIAN      "Nor si!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_SLOVENIAN      "Si ob pamet?"
+
+REFERENCE           YOURE_NUTS
+LANG_SLOVENIAN      "Ti se je zmešalo!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_SLOVENIAN      "Si znorel?"
+
+ENDMARKER

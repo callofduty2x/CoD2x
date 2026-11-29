@@ -1,0 +1,207 @@
+// Dutch translation of CoD2 quickmessage.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_DUTCH          "Snelbericht"
+
+REFERENCE           1_COMMANDS
+LANG_DUTCH          "1. Bevelen"
+
+REFERENCE           2_STATEMENTS
+LANG_DUTCH          "2. Meldingen"
+
+REFERENCE           3_RESPONSES
+LANG_DUTCH          "3. Antwoorden"
+
+REFERENCE           ESC_EXIT
+LANG_DUTCH          "Esc. Sluiten"
+
+REFERENCE           1_FOLLOW_ME
+LANG_DUTCH          "1. Volg mij!"
+
+REFERENCE           2_MOVE_IN
+LANG_DUTCH          "2. Oprukken!"
+
+REFERENCE           3_FALL_BACK
+LANG_DUTCH          "3. Terugtrekken!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_DUTCH          "4. Dekkingsvuur!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_DUTCH          "5. Val de linkerflank aan!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_DUTCH          "6. Val de rechterflank aan!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_DUTCH          "7. Houd deze positie!"
+
+REFERENCE           8_REGROUP
+LANG_DUTCH          "8. Hergroeperen!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_DUTCH          "5. Squad, val de linkerflank aan!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_DUTCH          "6. Squad, val de rechterflank aan!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_DUTCH          "7. Squad, houd deze positie!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_DUTCH          "8. Squad, hergroeperen!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_DUTCH          "1. Vijand gezien!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_DUTCH          "2. Vijand uitgeschakeld!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_DUTCH          "3. Ik ben in positie."
+
+REFERENCE           4_AREA_SECURE
+LANG_DUTCH          "4. Gebied veilig!"
+
+REFERENCE           5_GRENADE
+LANG_DUTCH          "5. Granaat!"
+
+REFERENCE           6_SNIPER
+LANG_DUTCH          "6. Sluipschutter!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_DUTCH          "7. Versterking nodig!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_DUTCH          "8. Niet schieten!"
+
+REFERENCE           1_YES_SIR
+LANG_DUTCH          "1. Ja, meneer!"
+
+REFERENCE           2_NO_SIR
+LANG_DUTCH          "2. Nee, meneer!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_DUTCH          "3. Ik kom eraan."
+
+REFERENCE           3_ON_MY_WAY
+LANG_DUTCH          "3. Onderweg."
+
+REFERENCE           4_SORRY
+LANG_DUTCH          "4. Sorry."
+
+REFERENCE           5_GREAT_SHOT
+LANG_DUTCH          "5. Goed schot!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_DUTCH          "6. Dat duurde lang genoeg!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_DUTCH          "7. Ben je gek?"
+
+REFERENCE           FOLLOW_ME
+LANG_DUTCH          "Volg mij!"
+
+REFERENCE           MOVE_IN
+LANG_DUTCH          "Oprukken!"
+
+REFERENCE           FALL_BACK
+LANG_DUTCH          "Terugtrekken!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_DUTCH          "Dekkingsvuur!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_DUTCH          "Val de rechterflank aan!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_DUTCH          "Val de linkerflank aan!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_DUTCH          "Houd deze positie!"
+
+REFERENCE           REGROUP
+LANG_DUTCH          "Hergroeperen!"
+
+REFERENCE           STICK_TOGETHER
+LANG_DUTCH          "Blijf bij elkaar!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_DUTCH          "Squad, val de rechterflank aan!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_DUTCH          "Squad, val de linkerflank aan!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_DUTCH          "Squad, houd deze positie!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_DUTCH          "Squad, hergroeperen!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_DUTCH          "Squad, blijf bij elkaar!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_DUTCH          "Vijand gezien!"
+
+REFERENCE           ENEMY_DOWN
+LANG_DUTCH          "Vijand uitgeschakeld!"
+
+REFERENCE           IM_IN_POSITION
+LANG_DUTCH          "Ik ben in positie."
+
+REFERENCE           AREA_SECURE
+LANG_DUTCH          "Gebied veilig!"
+
+REFERENCE           GRENADE
+LANG_DUTCH          "Granaat!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_DUTCH          "Vijandelijke granaat!"
+
+REFERENCE           SNIPER
+LANG_DUTCH          "Sluipschutter!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_DUTCH          "Versterking nodig!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_DUTCH          "Niet schieten!"
+
+REFERENCE           YES_SIR
+LANG_DUTCH          "Ja, meneer!"
+
+REFERENCE           NO_SIR
+LANG_DUTCH          "Nee, meneer!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_DUTCH          "Ik kom eraan."
+
+REFERENCE           ON_MY_WAY
+LANG_DUTCH          "Onderweg."
+
+REFERENCE           GREAT_SHOT
+LANG_DUTCH          "Goed schot!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_DUTCH          "Dat duurde lang genoeg!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_DUTCH          "Dat duurde lang genoeg!"
+
+REFERENCE           YOURE_CRAZY
+LANG_DUTCH          "Je bent gek!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_DUTCH          "Ben je niet goed wijs?"
+
+REFERENCE           YOURE_NUTS
+LANG_DUTCH          "Je bent knettergek!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_DUTCH          "Ben je gek?"
+
+ENDMARKER

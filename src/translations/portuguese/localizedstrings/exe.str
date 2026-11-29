@@ -1,0 +1,423 @@
+// Brazilian Portuguese translation of CoD2 exe.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_PORTUGUESE     "O servidor está cheio."
+
+REFERENCE           KEYWAIT
+LANG_PORTUGUESE     "Aguardando nova tecla. Pressione ESC para cancelar ou BACKSPACE para limpar"
+
+REFERENCE           KEYCHANGE
+LANG_PORTUGUESE     "Pressione ENTER ou CLIQUE para alterar"
+
+REFERENCE           YES
+LANG_PORTUGUESE     "Sim"
+
+REFERENCE           NO
+LANG_PORTUGUESE     "Não"
+
+REFERENCE           ALL
+LANG_PORTUGUESE     "Todos"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_PORTUGUESE     "Aguardando resposta do servidor mestre"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_PORTUGUESE     "Obtendo informações de &&1 servidores (ESC para cancelar)"
+
+REFERENCE           REFRESHTIME
+LANG_PORTUGUESE     "Atualizado: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_PORTUGUESE     "A chave do produto parece ser válida."
+
+REFERENCE           CDKEYINVALID
+LANG_PORTUGUESE     "A chave do produto não parece ser válida."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_PORTUGUESE     "O último jogo salvo parece ter sido apagado. Carregue outro jogo salvo no menu Carregar jogo ou comece um novo jogo."
+
+REFERENCE           FAVORITELISTFULL
+LANG_PORTUGUESE     "A lista de favoritos está cheia."
+
+REFERENCE           FAVORITEADDED
+LANG_PORTUGUESE     "Servidor adicionado aos favoritos."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_PORTUGUESE     "Baixando atualização: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_PORTUGUESE     "Conectando a &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_PORTUGUESE     "Aguardando conexão...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_PORTUGUESE     "Aguardando desafio...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_PORTUGUESE     "Aguardando estado do jogo..."
+
+REFERENCE           GAMESAVED
+LANG_PORTUGUESE     "Jogo salvo"
+
+REFERENCE           PLAYERKICKED
+LANG_PORTUGUESE     "Jogador expulso."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_PORTUGUESE     "Não é possível expulsar o host."
+
+REFERENCE           SERVERKILLED
+LANG_PORTUGUESE     "Servidor encerrado."
+
+REFERENCE           SERVERQUIT
+LANG_PORTUGUESE     "O servidor foi encerrado"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_PORTUGUESE     "O cliente foi desconectado do próprio servidor local."
+
+REFERENCE           ENDOFGAME
+LANG_PORTUGUESE     "fim de jogo"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_PORTUGUESE     "O servidor não tinha o CD"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_PORTUGUESE     "Reiniciando o servidor por estouro do tempo"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_PORTUGUESE     "Reiniciando o servidor por estouro de &&1."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_PORTUGUESE     "Download inválido do servidor de atualização"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_PORTUGUESE     "Não foi possível baixar &&1 porque o download automático está desativado no cliente.\n\nVocê precisa obter este arquivo em outro lugar antes de conectar a este servidor, ou ativar o download automático nas suas configurações."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_PORTUGUESE     "Não é possível baixar automaticamente o arquivo IWD do jogo &&1."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_PORTUGUESE     "Não foi possível baixar &&1 porque o download automático está desativado no servidor.\n\nVocê precisa obter este arquivo em outro lugar antes de conectar a este servidor puro."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_PORTUGUESE     "Não foi possível baixar &&1 porque o download automático está desativado no servidor.\n\nDesative o download automático nas suas configurações e talvez consiga conectar se já tiver o arquivo."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_PORTUGUESE     "Arquivo &&1 não encontrado no servidor para download automático."
+
+REFERENCE           DISCONNECTED
+LANG_PORTUGUESE     "A sessão de jogo não está mais disponível"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_PORTUGUESE     "Cliente impuro detectado. Arquivos .IWD inválidos referenciados!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_PORTUGUESE     "Comandos confiáveis perdidos"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_PORTUGUESE     "Não foi possível validar o cliente puro!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_PORTUGUESE     "Estouro de comandos do servidor"
+
+REFERENCE           TIMEDOUT
+LANG_PORTUGUESE     "Tempo esgotado"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_PORTUGUESE     "Estouro de mensagens do servidor"
+
+REFERENCE           FAVORITES
+LANG_PORTUGUESE     "Favoritos"
+
+REFERENCE           NETSOURCE
+LANG_PORTUGUESE     "Fonte:     &&1"
+
+REFERENCE           SERVERFILTER
+LANG_PORTUGUESE     "Filtro: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_PORTUGUESE     "(nenhum jogo salvo)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_PORTUGUESE     "Aguardando autorização da chave"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_PORTUGUESE     "Servidor desconectado - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_PORTUGUESE     "Servidor desconectado"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_PORTUGUESE     "Falha ao iniciar o Miles Sound System.\nO jogo single player não funciona direito sem som.\nVerifique se você tem os drivers mais recentes da placa de som e o DirectX instalados."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_PORTUGUESE     "Não foi possível carregar &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_PORTUGUESE     "Verifique se Call of Duty está sendo executado da pasta correta."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_PORTUGUESE     "Memória insuficiente."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_PORTUGUESE     "Falha ao alocar &&1 MB para dados do hunk."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_PORTUGUESE     "Não foi possível carregar o OpenGL.  Verifique se você tem os drivers mais recentes da placa de vídeo no site do fabricante."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_PORTUGUESE     "Não foi possível registrar uma classe de janela. Este é um erro do Microsoft Windows(TM). Talvez seja preciso reiniciar."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_PORTUGUESE     "Não foi possível criar uma janela. Este é um erro do Microsoft Windows(TM). Talvez seja preciso reiniciar."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_PORTUGUESE     "Instale os drivers mais recentes da placa de vídeo, desinstalando antes os drivers antigos.  Se você já tem os drivers mais recentes, desinstale-os completamente e instale-os de novo.  Isso resolve a maioria dos problemas.  Se o jogo ainda não funcionar, talvez sua placa de vídeo não tenha os recursos mínimos necessários.  Consulte o leiame para mais informações, incluindo uma lista de placas de vídeo compatíveis."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_PORTUGUESE     "Parece que falta à sua placa de vídeo um ou mais recursos necessários para executar Call of Duty."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_PORTUGUESE     "Multitextura OpenGL 1.3 encontrada, mas falhou ao iniciar."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_PORTUGUESE     "Multitextura OpenGL 1.3 encontrada, mas não permite várias texturas."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_PORTUGUESE     "GL_ARB_multitexture encontrado, mas falhou ao iniciar."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_PORTUGUESE     "GL_ARB_multitexture encontrado, mas não permite várias texturas."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_PORTUGUESE     "Sua versão do Microsoft Windows(TM) não é compatível com Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_PORTUGUESE     "Não foi possível iniciar o renderizador"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_PORTUGUESE     "Erro ao ler o arquivo de journal"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_PORTUGUESE     "Erro ao gravar no arquivo de journal"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_PORTUGUESE     "&&1 não encontrado."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_PORTUGUESE     "Não foi possível configurar:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_PORTUGUESE     "O arquivo hunkusage.dat está corrompido."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_PORTUGUESE     "Não é possível criar &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_PORTUGUESE     "Não é possível gravar em &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_PORTUGUESE     "Não é possível gravar em hunkusage.dat, verifique se o disco está cheio."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_PORTUGUESE     "Estouro de comandos do cliente"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_PORTUGUESE     "Um comando confiável foi descartado."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_PORTUGUESE     "Comando solicitado não recebido."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_PORTUGUESE     "A chave do produto não é válida.\nDigite sua chave no menu Opções multiplayer/Digitar chave e tente conectar ao servidor de novo."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_PORTUGUESE     "O mapa &&1 tem o número de versão errado."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_PORTUGUESE     "deveria ser"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_PORTUGUESE     "Pasta do jogo inválida"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_PORTUGUESE     "O código do jogo (&&1) falhou na verificação de servidor puro"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_PORTUGUESE     "Não foi possível iniciar o processo: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_PORTUGUESE     "Não foi possível abrir o endereço: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_PORTUGUESE     "Falha fatal do servidor:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_PORTUGUESE     "Chave do produto em uso. Tente reconectar mais tarde."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_PORTUGUESE     "O servidor não é um servidor demo."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_PORTUGUESE     "O servidor é de outra versão:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_PORTUGUESE     "Desafio ausente ou inválido para o endereço."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_PORTUGUESE     "Servidor só para jogadores com ping alto."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_PORTUGUESE     "Servidor só para jogadores com ping baixo."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_PORTUGUESE     "Desconectado do servidor"
+
+REFERENCE           MONTH_ABV_FEBRUARY
+LANG_PORTUGUESE     "Fev"
+
+REFERENCE           MONTH_ABV_APRIL
+LANG_PORTUGUESE     "Abr"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_PORTUGUESE     "Mai"
+
+REFERENCE           MONTH_ABV_AUGUST
+LANG_PORTUGUESE     "Ago"
+
+REFERENCE           MONTH_ABV_SEPTEMBER
+LANG_PORTUGUESE     "Set"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_PORTUGUESE     "Out"
+
+REFERENCE           MONTH_ABV_DECEMBER
+LANG_PORTUGUESE     "Dez"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_PORTUGUESE     "Nome do servidor"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_PORTUGUESE     "Endereço IP"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_PORTUGUESE     "Nome do jogo"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_PORTUGUESE     "Modo de jogo"
+
+REFERENCE           SV_INFO_MAP
+LANG_PORTUGUESE     "Mapa"
+
+REFERENCE           SV_INFO_VERSION
+LANG_PORTUGUESE     "Versão"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_PORTUGUESE     "Versão do protocolo"
+
+REFERENCE           SV_INFO_NUM
+LANG_PORTUGUESE     "nº"
+
+REFERENCE           SV_INFO_SCORE
+LANG_PORTUGUESE     "pontos"
+
+REFERENCE           SV_INFO_NAME
+LANG_PORTUGUESE     "nome"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_PORTUGUESE     "Ping máx."
+
+REFERENCE           SV_INFO_MINPING
+LANG_PORTUGUESE     "Ping mín."
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_PORTUGUESE     "Taxa máx."
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_PORTUGUESE     "Proteção contra flood"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_PORTUGUESE     "Permitir anônimos"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_PORTUGUESE     "Máx. de jogadores"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_PORTUGUESE     "Vagas privadas"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_PORTUGUESE     "Fogo amigo"
+
+REFERENCE           HOURS
+LANG_PORTUGUESE     "h"
+
+REFERENCE           SECONDS
+LANG_PORTUGUESE     "s"
+
+REFERENCE           DOWNLOADING
+LANG_PORTUGUESE     "Baixando:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_PORTUGUESE     "Tempo restante estimado:"
+
+REFERENCE           TRANS_RATE
+LANG_PORTUGUESE     "Taxa de transferência:"
+
+REFERENCE           ESTIMATING
+LANG_PORTUGUESE     "estimando"
+
+REFERENCE           OF
+LANG_PORTUGUESE     "de"
+
+REFERENCE           COPIED
+LANG_PORTUGUESE     "copiado"
+
+REFERENCE           BADSERVERADDRESS
+LANG_PORTUGUESE     "Endereço de servidor inválido."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_PORTUGUESE     "Chave do produto inválida."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_PORTUGUESE     "A conexão com o servidor expirou."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_PORTUGUESE     "Protegido por senha"
+
+REFERENCE           FAVORITEINLIST
+LANG_PORTUGUESE     "Este servidor já está nos favoritos."
+
+REFERENCE           SV_INFO_PURE
+LANG_PORTUGUESE     "Servidor puro"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_PORTUGUESE     "O nome do servidor está vazio."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_PORTUGUESE     "O endereço do servidor está vazio."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_PORTUGUESE     "Anti-lag"
+
+REFERENCE           SV_INFO_VOICE
+LANG_PORTUGUESE     "Voz"
+
+REFERENCE           TRANSMITERROR
+LANG_PORTUGUESE     "Desconectado por erro de transmissão"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_PORTUGUESE     "Checkpoint alcançado"
+
+REFERENCE           HOSTUNREACH
+LANG_PORTUGUESE     "O host não está respondendo"
+
+REFERENCE           MATCHENDED
+LANG_PORTUGUESE     "A partida terminou"
+
+REFERENCE           LOSTCONNECTION
+LANG_PORTUGUESE     "Conexão de rede perdida"
+
+ENDMARKER

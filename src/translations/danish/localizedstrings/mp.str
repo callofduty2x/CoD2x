@@ -1,0 +1,798 @@
+// Danish translation of CoD2 mp.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ROUNDCAM
+LANG_DANISH         "RUNDEKAMERA"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_DANISH         "Ny runde starter..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_DANISH         "Tryk Angrib for at springe over"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_DANISH         "Tryk Brug for at springe over"
+
+REFERENCE           AMERICAN_FORCES
+LANG_DANISH         "Amerikanske styrker"
+
+REFERENCE           BRITISH_FORCES
+LANG_DANISH         "Britiske styrker"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_DANISH         "Russiske styrker"
+
+REFERENCE           GERMAN_FORCES
+LANG_DANISH         "Tyske styrker"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_DANISH         "M1A1-karabinen er ikke tilladt."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_DANISH         "M1 Garand er ikke tilladt."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_DANISH         "Thompson er ikke tilladt."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_DANISH         "BAR er ikke tilladt."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_DANISH         "Springfield er ikke tilladt."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_DANISH         "Lee-Enfield er ikke tilladt."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_DANISH         "Sten er ikke tilladt."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_DANISH         "Bren LMG er ikke tilladt."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_DANISH         "Springfield er ikke tilladt."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_DANISH         "Mosin-Nagant er ikke tilladt."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_DANISH         "PPSh er ikke tilladt."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_DANISH         "Mosin-Nagant m. kikkertsigte er ikke tilladt."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_DANISH         "Kar98k er ikke tilladt."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_DANISH         "MP40 er ikke tilladt."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_DANISH         "MP44 er ikke tilladt."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_DANISH         "Kar98k m. kikkertsigte er ikke tilladt."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_DANISH         "Panzerfaust er ikke tilladt."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_DANISH         "Panzerschreck er ikke tilladt."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_DANISH         "M9 Bazooka er ikke tilladt."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_DANISH         "Browning .30 Cal er ikke tilladt."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_DANISH         "M1897 Trenchgun er ikke tilladt."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_DANISH         "M3 Greasegun er ikke tilladt."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_DANISH         "DP  er ikke tilladt."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_DANISH         "Ukendt våben valgt."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_DANISH         "Tryk Angrib for at genopstå"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_DANISH         "Tryk Brug for at genopstå"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_DANISH         "Tryk [[{+activate}]] for at genopstå"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_DANISH         "Tryk [[{+activate}]] for at springe over"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_DANISH         "Tryk [[{+usereload}]] for at genopstå"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_DANISH         "Tryk [[{+usereload}]] for at springe over"
+
+REFERENCE           CONNECTED
+LANG_DANISH         "&&1 har forbundet"
+
+REFERENCE           DISCONNECTED
+LANG_DANISH         "&&1 har afbrudt"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_DANISH         "Pointgrænsen er nået."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_DANISH         "Rundegrænsen er nået."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_DANISH         "Tidsgrænsen er nået."
+
+REFERENCE           ALLIES_WIN
+LANG_DANISH         "De allierede vinder!"
+
+REFERENCE           AXIS_WIN
+LANG_DANISH         "Aksen vinder!"
+
+REFERENCE           WINS
+LANG_DANISH         "&&1 vinder!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_DANISH         "Spillet endte uafgjort!"
+
+REFERENCE           JOINED_ALLIES
+LANG_DANISH         "&&1 gik til de allierede"
+
+REFERENCE           JOINED_AXIS
+LANG_DANISH         "&&1 gik til Aksen"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_DANISH         "Beskydning af egne tolereres ikke!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_DANISH         "Du spawner som allieret med &&1 næste runde"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_DANISH         "Du spawner som allieret med &&1 næste runde"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_DANISH         "Du spawner som Akse med &&1 næste runde"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_DANISH         "Du spawner som Akse med &&1 næste runde"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_DANISH         "Du genopstår med &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_DANISH         "Du genopstår med &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_DANISH         "Du får &&1, næste gang du genopstår som allieret"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_DANISH         "Du får &&1, næste gang du genopstår som allieret"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_DANISH         "Du får &&1, næste gang du genopstår som Akse"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_DANISH         "Du får &&1, næste gang du genopstår som Akse"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_DANISH         "Holdene bliver automatisk udlignet næste runde"
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_DANISH         "Holdene bliver automatisk udlignet om &&1 sekunder"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_DANISH         "Udligner holdene automatisk"
+
+REFERENCE           VOTE_CALLED
+LANG_DANISH         "Afstemning:  "
+
+REFERENCE           VOTE_YES
+LANG_DANISH         "(F1) Ja:  "
+
+REFERENCE           VOTE_NO
+LANG_DANISH         "(F2)  Nej:  "
+
+REFERENCE           NEUTRAL
+LANG_DANISH         "Neutral:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_DANISH         "Genstart bane"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_DANISH         "Næste bane"
+
+REFERENCE           CALLEDAVOTE
+LANG_DANISH         "&&1 startede en afstemning."
+
+REFERENCE           VOTECAST
+LANG_DANISH         "Stemme afgivet."
+
+REFERENCE           VOTEPASSED
+LANG_DANISH         "Afstemningen blev vedtaget."
+
+REFERENCE           VOTEFAILED
+LANG_DANISH         "Afstemningen faldt."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_DANISH         "Tilskuere må ikke starte en afstemning."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_DANISH         "Tilskuere må ikke stemme."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_DANISH         "Ingen afstemning i gang."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_DANISH         "En afstemning er allerede i gang."
+
+REFERENCE           MAXVOTESCALLED
+LANG_DANISH         "Du har startet det maksimale antal afstemninger."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_DANISH         "Ugyldig spiltype."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_DANISH         "Ugyldig afstemningstekst."
+
+REFERENCE           VOTECOMMANDS
+LANG_DANISH         "Afstemningskommandoer: map_restart, map_rotate, map <banenavn>, g_gametype <typenavn>, typemap <typenavn> <banenavn>, kick <spiller>, clientkick <klientnr>, tempBanUser <spiller>, tempBanClient <klientnr>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_DANISH         "Skift bane: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_DANISH         "Spiltype: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_DANISH         "Smid spiller ud: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_DANISH         "Udeluk spiller midlertidigt: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_DANISH         "Serveren har ikke den bane."
+
+REFERENCE           PRIVATE
+LANG_DANISH         "Menig"
+
+REFERENCE           CORPORAL
+LANG_DANISH         "Korporal"
+
+REFERENCE           SERGEANT
+LANG_DANISH         "Sergent"
+
+REFERENCE           LIEUTENANT
+LANG_DANISH         "Løjtnant"
+
+REFERENCE           CAPTAIN
+LANG_DANISH         "Kaptajn"
+
+REFERENCE           COLONEL
+LANG_DANISH         "Oberst"
+
+REFERENCE           UNKNOWN
+LANG_DANISH         "Ukendt"
+
+REFERENCE           FIRSTSQUAD
+LANG_DANISH         "1. gruppe"
+
+REFERENCE           SECONDSQUAD
+LANG_DANISH         "2. gruppe"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_DANISH         "Højdepunkter"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_DANISH         "Pistoldrab"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_DANISH         "Nærkampsdrab"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_DANISH         "Langdistanceskud"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_DANISH         "Knust!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_DANISH         "Hovedskud"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_DANISH         "Sidste drab"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_DANISH         "Multidrab"
+
+REFERENCE           BEACON
+LANG_DANISH         "Pejlesender"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_DANISH         "Erobr pejlesenderen (gul stjerne), og bring den til herregården. (Blå boks)"
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_DANISH         "Forsvar pejlesenderen (gul stjerne) mod Aksen. Hold den væk fra herregården. (Blå boks)"
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_DANISH         "Aksen: Erobr pejlesenderen (gul stjerne), og bring den til herregården. (Blå boks)\nAllierede: Forsvar pejlesenderen (gul stjerne) mod Aksen. Hold den væk fra herregården. (Blå boks)"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_DANISH         "Du blev flyttet til tyskerne for at udligne holdene"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_DANISH         "Du blev flyttet til briterne for at udligne holdene"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_DANISH         "Du blev flyttet til russerne for at udligne holdene"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_DANISH         "Du blev flyttet til amerikanerne for at udligne holdene"
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_DANISH         "Hvis du går til tyskerne, bliver holdene ujævne. Prøv at gå til &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_DANISH         "Hvis du går til russerne, bliver holdene ujævne. Prøv at gå til tyskerne."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_DANISH         "Hvis du går til briterne, bliver holdene ujævne. Prøv at gå til tyskerne."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_DANISH         "Hvis du går til amerikanerne, bliver holdene ujævne. Prøv at gå til tyskerne."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_DANISH         "Hvis du går til tyskerne, bliver holdene ujævne."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_DANISH         "Hvis du går til &&1, bliver holdene ujævne. Prøv at gå til tyskerne."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_DANISH         "Hvis du går til &&1, bliver holdene ujævne."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_DANISH         "Erobr artillerikortet (gul stjerne), og bring det tilbage til gårdens træport. (Blå boks)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_DANISH         "Forsvar artillerikortet (gul stjerne). Forhindr de allierede i at bringe det til gårdens træport. (Blå boks)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_DANISH         "Allierede: Erobr artillerikortet (gul stjerne), og bring det til gårdens træport. (Blå boks)\nAksen: Forsvar artillerikortet (gul stjerne), og forhindr de allierede i at bringe det til gårdens træport. (Blå boks)"
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_DANISH         "Tag artillerikortet fra tyskerne.\nBring det tilbage til gårdens træport.\nArtillerikortet er den gule stjerne på dit kompas.\nGårdens træport er den blå firkant på dit kompas."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_DANISH         "Forsvar artillerikortet mod de allierede.\nLad ikke de allierede bringe det til gårdens træport.\nArtillerikortet er den gule stjerne på dit kompas.\nGårdens træport er den blå firkant på dit kompas."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_DANISH         "Dræb andre spillere."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_DANISH         "Dræb Akse-spillere."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_DANISH         "Dræb allierede spillere."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_DANISH         "Allierede: Dræb Akse-spillere.\nAksen: Dræb allierede spillere."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_DANISH         "Aksen har lukket de allieredes HQ"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_DANISH         "De allierede har lukket Aksens HQ"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_DANISH         "De allierede har oprettet deres HQ"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_DANISH         "Aksen har oprettet sit HQ"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_DANISH         "Få point ved at stjæle fjendens flag og røre dit eget flag i din base. Første hold med &&1 erobringer vinder."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_DANISH         "Få point ved at stjæle fjendens flag og røre dit eget flag i din base."
+
+REFERENCE           OBJ_TEXT
+LANG_DANISH         "Få point ved at erobre og forsvare neutrale HQ'er i 2 minutter eller ved at ødelægge fjendens HQ'er. Første hold med &&1 point vinder."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_DANISH         "Få point ved at erobre og forsvare neutrale HQ'er i 2 minutter eller ved at ødelægge fjendens HQ'er."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_DANISH         "Få point ved at eliminere andre spillere. Første spiller med &&1 point vinder."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_DANISH         "Få point ved at eliminere andre spillere."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_DANISH         "Få point ved at eliminere fjendtlige spillere. Første hold med &&1 point vinder."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_DANISH         "Få point ved at eliminere fjendtlige spillere."
+
+REFERENCE           REINFORCEMENTS
+LANG_DANISH         "Forstærkninger ankommer om &&1 sekunder"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_DANISH         "Forstærkninger: &&1"
+
+REFERENCE           INSTANT
+LANG_DANISH         "straks"
+
+REFERENCE           SCORED_ALLIES
+LANG_DANISH         "De allierede fik &&1 point!"
+
+REFERENCE           SCORED_AXIS
+LANG_DANISH         "Aksen fik &&1 point!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_DANISH         "Opretter HQ"
+
+REFERENCE           DESTROYING_HQ
+LANG_DANISH         "Ødelægger HQ"
+
+REFERENCE           LOSING_HQ
+LANG_DANISH         "Mister HQ!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_DANISH         "&&1 holdt radioen i den maksimale tid på &&2 minutter &&3 sekunder!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_DANISH         "&&1 forsvarede HQ med succes!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_DANISH         "&&1 holdt radioen i den maksimale tid på &&2 sekunder!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_DANISH         "De allierede holdt radioen i den maksimale tid på &&1 minutter!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_DANISH         "Aksen holdt radioen i den maksimale tid på &&1 minutter!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_DANISH         "Spawner om "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_DANISH         "Død, indtil HQ er neutraliseret"
+
+REFERENCE           MATCHSTARTING
+LANG_DANISH         "Kampen starter"
+
+REFERENCE           MATCHRESUMING
+LANG_DANISH         "Kampen genoptages"
+
+REFERENCE           ROUNDDRAW
+LANG_DANISH         "Runden endte uafgjort"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_DANISH         "De allieredes mission er fuldført"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_DANISH         "Aksens mission er fuldført"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_DANISH         "De allierede er elimineret"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_DANISH         "Aksen er elimineret"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_DANISH         "Tiden er udløbet"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_DANISH         "Sprængstof plantet"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_DANISH         "Sprængstof desarmeret"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_DANISH         "Ødelæg mål A eller B ved at plantere sprængstof ved et af stederne. Første hold med &&1 point vinder."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_DANISH         "Ødelæg mål A eller B ved at plantere sprængstof ved et af stederne."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_DANISH         "Beskyt mål A og B mod at blive ødelagt. Hvis der planteres sprængstof ved et af stederne, så desarmér det, før det eksploderer. Første hold med &&1 point vinder."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_DANISH         "Beskyt mål A og B mod at blive ødelagt. Hvis der planteres sprængstof ved et af stederne, så desarmér det, før det eksploderer."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_DANISH         "Allierede: Ødelæg mål A eller B ved at plantere sprængstof ved et af stederne.\n\nAksen: Beskyt mål A og B mod at blive ødelagt. Hvis der planteres sprængstof ved et af stederne, så desarmér det, før det eksploderer."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_DANISH         "Allierede: Beskyt mål A og B mod at blive ødelagt. Hvis der planteres sprængstof ved et af stederne, så desarmér det, før det eksploderer.\n\nAksen: Ødelæg mål A eller B ved at plantere sprængstof ved et af stederne."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_DANISH         "De allierede har holdt målet"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_DANISH         "Aksen har holdt målet."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_DANISH         "De allierede har erobret målet"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_DANISH         "Aksen har erobret målet."
+
+REFERENCE           ALLIESWINMATCH
+LANG_DANISH         "De allierede har vundet kampen!"
+
+REFERENCE           AXISWINMATCH
+LANG_DANISH         "Aksen har vundet kampen!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_DANISH         "Erobrer målet..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_DANISH         "Fjenden erobrer målet!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_DANISH         "Angrib målet, som Aksen holder!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_DANISH         "Forsvar målet mod Aksens angreb!"
+
+REFERENCE           AXIS_ATTACK
+LANG_DANISH         "Angrib målet, som de allierede holder!"
+
+REFERENCE           AXIS_DEFEND
+LANG_DANISH         "Forsvar målet mod de allieredes angreb!"
+
+REFERENCE           WAITING_MATCH
+LANG_DANISH         "Venter på at kampen begynder."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_DANISH         "Du er de allieredes delingsfører!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_DANISH         "Du er Aksens delingsfører!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_DANISH         "%s er dit holds delingsfører."
+
+REFERENCE           LEFT_PLAYS
+LANG_DANISH         "Venstre taktikker"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_DANISH         "Midterste taktikker"
+
+REFERENCE           RIGHT_PLAYS
+LANG_DANISH         "Højre taktikker"
+
+REFERENCE           ALL_PLAYS
+LANG_DANISH         "Alle taktikker"
+
+REFERENCE           PREV_PLAY
+LANG_DANISH         "Forrige taktik"
+
+REFERENCE           NEXT_PLAY
+LANG_DANISH         "Næste taktik"
+
+REFERENCE           THIS_PLAY
+LANG_DANISH         "Vælg denne taktik"
+
+REFERENCE           EDIT_PLAY
+LANG_DANISH         "Redigér taktik"
+
+REFERENCE           NEW_PLAY
+LANG_DANISH         "Ny taktik"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_DANISH         "Ny venstre taktik"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_DANISH         "Ny midterste taktik"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_DANISH         "Ny højre taktik"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_DANISH         "Annullér ny taktik"
+
+REFERENCE           NEXT_SQUAD
+LANG_DANISH         "Næste gruppe"
+
+REFERENCE           PREV_SQUAD
+LANG_DANISH         "Forrige gruppe"
+
+REFERENCE           ADD_SQUAD
+LANG_DANISH         "Tilføj gruppe"
+
+REFERENCE           DELETE_SQUAD
+LANG_DANISH         "Slet gruppe"
+
+REFERENCE           DELETE_YES
+LANG_DANISH         "Bekræft sletning"
+
+REFERENCE           DELETE_NO
+LANG_DANISH         "Annullér sletning"
+
+REFERENCE           SAVE_PLAY
+LANG_DANISH         "Gem taktik"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_DANISH         "Placér waypoints"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_DANISH         "1. Placér bevægelsespunkt"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_DANISH         "2. Placér samlingspunkt"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_DANISH         "2. Placér forsvarspunkt"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_DANISH         "3. Slet sidste punkt"
+
+REFERENCE           4_PREV_SQUAD
+LANG_DANISH         "4. Forrige gruppe"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_DANISH         "5. Næste gruppe"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_DANISH         "6. Kassér ændringer"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_DANISH         "7. Gem ændringer"
+
+REFERENCE           RETURN_EDITOR
+LANG_DANISH         "Tilbage til missionslisten"
+
+REFERENCE           PLAY_TYPE
+LANG_DANISH         "Vælg taktiktype"
+
+REFERENCE           ATTACK_PLAY
+LANG_DANISH         "Angrebstaktik"
+
+REFERENCE           DEFEND_PLAY
+LANG_DANISH         "Forsvarstaktik"
+
+REFERENCE           TEAM_TYPE
+LANG_DANISH         "Vælg holdtype"
+
+REFERENCE           UPTEAM
+LANG_DANISH         "Allierede"
+
+REFERENCE           DOWNTEAM
+LANG_DANISH         "Aksen"
+
+REFERENCE           CHOOSE_OBJ
+LANG_DANISH         "Vælg mål"
+
+REFERENCE           PREV_OBJ
+LANG_DANISH         "Forrige mål"
+
+REFERENCE           NEXT_OBJ
+LANG_DANISH         "Næste mål"
+
+REFERENCE           THIS_OBJ
+LANG_DANISH         "Dette mål"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_DANISH         "Ingen forsvarstaktikker fundet"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_DANISH         "Ingen angrebstaktikker fundet"
+
+REFERENCE           LEFT_SQUAD
+LANG_DANISH         "Venstre flanke"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_DANISH         "Frontalangreb"
+
+REFERENCE           RIGHT_SQUAD
+LANG_DANISH         "Højre flanke"
+
+REFERENCE           ONE_SQUAD
+LANG_DANISH         "Én gruppe"
+
+REFERENCE           TWO_SQUADS
+LANG_DANISH         "To grupper"
+
+REFERENCE           THREE_SQUADS
+LANG_DANISH         "Tre grupper"
+
+REFERENCE           LEFT_MIDDLE
+LANG_DANISH         "Venstre midte"
+
+REFERENCE           PINCER
+LANG_DANISH         "Knibtangsangreb"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_DANISH         "Højre midte"
+
+REFERENCE           RALLY_REACHED
+LANG_DANISH         "Samlingspunkt nået"
+
+REFERENCE           DEFEND_AREA
+LANG_DANISH         "Forsvar dette område"
+
+REFERENCE           BACK
+LANG_DANISH         "Tilbage"
+
+REFERENCE           CLOSE
+LANG_DANISH         "Luk"
+
+REFERENCE           WAITING_RESUME
+LANG_DANISH         "Venter på at spillerne genoptager kampen"
+
+REFERENCE           CANT_SWITCH
+LANG_DANISH         "Kan ikke skifte hold, før runden starter"
+
+REFERENCE           JOINED_AUTO
+LANG_DANISH         "%s får tildelt en gruppe ved missionens start"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_DANISH         "Du kommer i gruppe 1 næste runde"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_DANISH         "Du kommer i gruppe 2 næste runde"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_DANISH         "Du får automatisk tildelt en gruppe næste runde"
+
+REFERENCE           JOINED_ONE
+LANG_DANISH         "%s kom i gruppe 1"
+
+REFERENCE           JOINED_TWO
+LANG_DANISH         "%s kom i gruppe 2"
+
+REFERENCE           RANK_REQUIRED
+LANG_DANISH         "Det våben kræver rangen %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_DANISH         "Slå lyd til/fra"
+
+REFERENCE           MUTED
+LANG_DANISH         "Lyd slået fra"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_DANISH         "Opret og forsvar dit hovedkvarter."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_DANISH         "Erobr fjendens flag."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_DANISH         "Ødelæg målet."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_DANISH         "Forsvar målet."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_DANISH         "Eliminér fjender."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_DANISH         "Eliminér fjenden."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_DANISH         "Fjendens flag erobret!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_DANISH         "Dit flag blev erobret"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_DANISH         "Dit flag blev returneret"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_DANISH         "Dit flag blev taget!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_DANISH         "Fjendens flag taget!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_DANISH         "Radioer dukker op om &&1 sekunder"
+
+ENDMARKER

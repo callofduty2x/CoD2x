@@ -1,0 +1,2133 @@
+// Danish translation of CoD2 menu.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_DANISH         "Bruger flere grafikkort"
+
+REFERENCE           YES
+LANG_DANISH         "Ja"
+
+REFERENCE           QUIT
+LANG_DANISH         "Afslut"
+
+REFERENCE           OPTIONS
+LANG_DANISH         "Indstillinger"
+
+REFERENCE           SAVELOADGAME
+LANG_DANISH         "Gem/indlæs spil"
+
+REFERENCE           LOADGAME
+LANG_DANISH         "Indlæs spil"
+
+REFERENCE           NEWGAME
+LANG_DANISH         "Nyt spil"
+
+REFERENCE           TRAINING
+LANG_DANISH         "Træning"
+
+REFERENCE           RESUMEGAME
+LANG_DANISH         "Genoptag spil"
+
+REFERENCE           BACKTOGAME
+LANG_DANISH         "Tilbage til spillet"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_DANISH         "Du er i gang med et spil"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_DANISH         "Vil du fortsætte?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_DANISH         "Vælg sværhedsgrad"
+
+REFERENCE           GREENHORN
+LANG_DANISH         "Grønskolling"
+
+REFERENCE           REGULAR
+LANG_DANISH         "Menig"
+
+REFERENCE           HARDENED
+LANG_DANISH         "Hærdet"
+
+REFERENCE           BACK
+LANG_DANISH         "Tilbage"
+
+REFERENCE           STARTTRAINING
+LANG_DANISH         "Start træning?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_DANISH         "Skift til multiplayer?"
+
+REFERENCE           NO
+LANG_DANISH         "Nej"
+
+REFERENCE           SAVEGAMELIST
+LANG_DANISH         "Gemte spil"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_DANISH         "Vis autogemte"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_DANISH         "Vis manuelt gemte"
+
+REFERENCE           NAME
+LANG_DANISH         "Navn"
+
+REFERENCE           DATE
+LANG_DANISH         "Dato"
+
+REFERENCE           SAVEAS
+LANG_DANISH         "Gem som:"
+
+REFERENCE           DELETE
+LANG_DANISH         "Slet"
+
+REFERENCE           LOAD
+LANG_DANISH         "Indlæs"
+
+REFERENCE           SAVE
+LANG_DANISH         "Gem"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_DANISH         "Slet det valgte gemte spil?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_DANISH         "Overskriv eksisterende fil?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_DANISH         "Du skal angive et filnavn!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_DANISH         "Er du sikker på, at du vil afslutte?"
+
+REFERENCE           CONTROLS
+LANG_DANISH         "Styring"
+
+REFERENCE           LOOK
+LANG_DANISH         "Kig"
+
+REFERENCE           MOVE
+LANG_DANISH         "Bevægelse"
+
+REFERENCE           SHOOT
+LANG_DANISH         "Skyd"
+
+REFERENCE           SAVE_INTERACT
+LANG_DANISH         "Gem/interagér"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_DANISH         "Standardstyring"
+
+REFERENCE           GRAPHICS
+LANG_DANISH         "Grafik"
+
+REFERENCE           SOUND
+LANG_DANISH         "Lyd"
+
+REFERENCE           PERFORMANCE
+LANG_DANISH         "Ydelse"
+
+REFERENCE           DRIVERINFO
+LANG_DANISH         "Driverinfo"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_DANISH         "Optimale indstillinger"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_DANISH         "Nulstil til standard"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_DANISH         "Alle indstillinger nulstilles"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_DANISH         "til deres standardværdi."
+
+REFERENCE           ARE_YOU_SURE
+LANG_DANISH         "Er du sikker?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_DANISH         "Din styring er nu sat"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_DANISH         "til de oprindelige standardværdier."
+
+REFERENCE           CLOSE
+LANG_DANISH         "Luk"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_DANISH         "Indstillinger - System"
+
+REFERENCE           SET_RECOMMENDED
+LANG_DANISH         "Brug anbefalede"
+
+REFERENCE           QUALITY
+LANG_DANISH         "Kvalitet"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_DANISH         "Kvalitet:  Anbefalet"
+
+REFERENCE           VIDEO_MODE
+LANG_DANISH         "Videotilstand"
+
+REFERENCE           COLOR_DEPTH
+LANG_DANISH         "Farvedybde"
+
+REFERENCE           FULLSCREEN
+LANG_DANISH         "Fuld skærm"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_DANISH         "Geometriske detaljer"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_DANISH         "Figurteksturer"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_DANISH         "Generelle teksturer"
+
+REFERENCE           TEXTURE_FILTER
+LANG_DANISH         "Teksturfilter"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_DANISH         "Teksturkvalitet"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_DANISH         "Nvidia afstandståge"
+
+REFERENCE           BRIGHTNESS
+LANG_DANISH         "Lysstyrke"
+
+REFERENCE           LANGUAGE
+LANG_DANISH         "Sprog"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_DANISH         "Anvend sprogskift"
+
+REFERENCE           APPLY
+LANG_DANISH         "Anvend"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_DANISH         "Dine indstillinger er nu sat"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_DANISH         "Indstillinger - Styring"
+
+REFERENCE           LOOK_UP
+LANG_DANISH         "Kig op"
+
+REFERENCE           LOOK_DOWN
+LANG_DANISH         "Kig ned"
+
+REFERENCE           MOUSE_LOOK
+LANG_DANISH         "Musestyret kig"
+
+REFERENCE           CENTER_VIEW
+LANG_DANISH         "Centrér visning"
+
+REFERENCE           FREE_LOOK
+LANG_DANISH         "Frit kig"
+
+REFERENCE           INVERT_MOUSE
+LANG_DANISH         "Omvendt mus"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_DANISH         "Udjævn mus"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_DANISH         "Musefølsomhed"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_DANISH         "Vis mål/point"
+
+REFERENCE           USE
+LANG_DANISH         "Brug"
+
+REFERENCE           QUICK_SAVE
+LANG_DANISH         "Hurtiggem"
+
+REFERENCE           QUICK_LOAD
+LANG_DANISH         "Hurtigindlæs"
+
+REFERENCE           SCREENSHOT
+LANG_DANISH         "Skærmbillede"
+
+REFERENCE           FORWARD
+LANG_DANISH         "Frem"
+
+REFERENCE           BACKPEDAL
+LANG_DANISH         "Tilbage"
+
+REFERENCE           MOVE_LEFT
+LANG_DANISH         "Gå til venstre"
+
+REFERENCE           MOVE_RIGHT
+LANG_DANISH         "Gå til højre"
+
+REFERENCE           LEAN_LEFT
+LANG_DANISH         "Læn til venstre"
+
+REFERENCE           LEAN_RIGHT
+LANG_DANISH         "Læn til højre"
+
+REFERENCE           STAND
+LANG_DANISH         "Stå"
+
+REFERENCE           CROUCH
+LANG_DANISH         "Huk"
+
+REFERENCE           PRONE
+LANG_DANISH         "Ligge ned"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_DANISH         "Hop/stilling op"
+
+REFERENCE           STANCE_DOWN
+LANG_DANISH         "Stilling ned"
+
+REFERENCE           STANCE_UP
+LANG_DANISH         "Stilling op"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_DANISH         "Skift huk"
+
+REFERENCE           TOGGLE_PRONE
+LANG_DANISH         "Skift ligge ned"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_DANISH         "Hold for huk"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_DANISH         "Hold for ligge ned"
+
+REFERENCE           TURN_LEFT
+LANG_DANISH         "Drej til venstre"
+
+REFERENCE           TURN_RIGHT
+LANG_DANISH         "Drej til højre"
+
+REFERENCE           STRAFE
+LANG_DANISH         "Sidelæns"
+
+REFERENCE           WALL_MARKS
+LANG_DANISH         "Mærker på vægge"
+
+REFERENCE           EJECTING_BRASS
+LANG_DANISH         "Udkastede hylstre"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_DANISH         "Dynamisk lys"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_DANISH         "Himmel i lav kvalitet"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_DANISH         "Synk hvert billede"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_DANISH         "Nvidia tågetype"
+
+REFERENCE           ATTACK
+LANG_DANISH         "Angrib"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_DANISH         "Skift sigte"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_DANISH         "Sigt"
+
+REFERENCE           MELEE_ATTACK
+LANG_DANISH         "Nærkampsangreb"
+
+REFERENCE           RELOAD_WEAPON
+LANG_DANISH         "Genlad våben"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_DANISH         "Skift halvautomatisk "
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_DANISH         "Vælg første våben"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_DANISH         "Vælg andet våben"
+
+REFERENCE           SELECT_PISTOL
+LANG_DANISH         "Vælg pistol"
+
+REFERENCE           SELECT_GRENADE
+LANG_DANISH         "Vælg granat"
+
+REFERENCE           NEXT_WEAPON
+LANG_DANISH         "Næste våben"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_DANISH         "Forrige våben"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_DANISH         "Sidst brugte våben"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_DANISH         "Effektlydstyrke"
+
+REFERENCE           MUSIC_VOLUME
+LANG_DANISH         "Musiklydstyrke"
+
+REFERENCE           SOUND_QUALITY
+LANG_DANISH         "Lydkvalitet"
+
+REFERENCE           SOUND_PROVIDER
+LANG_DANISH         "Lydudbyder"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_DANISH         "Dette anvender lyd-"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_DANISH         "indstillingerne og vender tilbage"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_DANISH         "til hovedmenuen."
+
+REFERENCE           NOTICE
+LANG_DANISH         "Bemærk"
+
+REFERENCE           ERROR
+LANG_DANISH         "Fejl"
+
+REFERENCE           EXIT
+LANG_DANISH         "Afslut"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_DANISH         "Dette anvender video-"
+
+REFERENCE           RESTART_LEVEL
+LANG_DANISH         "Genstart bane"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_DANISH         "Indlæs sidst gemte"
+
+REFERENCE           MAIN_MENU
+LANG_DANISH         "Hovedmenu"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_DANISH         "Klik for at starte missionen"
+
+REFERENCE           NEXT_LEVEL
+LANG_DANISH         "Næste bane"
+
+REFERENCE           THIS_WILL_SET
+LANG_DANISH         "Dette vælger de"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_DANISH         "anbefalede videoindstillinger"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_DANISH         "og vender tilbage til hovedmenuen."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_DANISH         "Deltag i et internetspil"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_DANISH         "Deltag i et LAN-spil"
+
+REFERENCE           DISCONNECT
+LANG_DANISH         "Afbryd"
+
+REFERENCE           START_NEW_SERVER
+LANG_DANISH         "Start ny server"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_DANISH         "Multiplayer-indstillinger"
+
+REFERENCE           SINGLE_PLAYER
+LANG_DANISH         "Singleplayer"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_DANISH         "Klik for autoopdatering"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_DANISH         "Skift til singleplayer?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_DANISH         "Download autoopdateringspatch?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_DANISH         "Installeret version:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_DANISH         "Tilgængelig version:"
+
+REFERENCE           CDKEY
+LANG_DANISH         "CD-NØGLE"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_DANISH         "Indtast din krypteringsnøgle i feltet nedenfor."
+
+REFERENCE           KEY
+LANG_DANISH         "Nøgle:"
+
+REFERENCE           CANCEL
+LANG_DANISH         "Annullér"
+
+REFERENCE           VERIFY
+LANG_DANISH         "Bekræft"
+
+REFERENCE           NEW_FAVORITE
+LANG_DANISH         "Ny favorit"
+
+REFERENCE           NAME1
+LANG_DANISH         "Navn: "
+
+REFERENCE           IP_ADDRESS
+LANG_DANISH         "IP-adresse: "
+
+REFERENCE           FILTER_SERVERS
+LANG_DANISH         "Filtrér servere"
+
+REFERENCE           VIEW_EMPTY
+LANG_DANISH         "Vis tomme:"
+
+REFERENCE           VIEW_FULL
+LANG_DANISH         "Vis fulde:"
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_DANISH         "Vis maks. liv:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_DANISH         "Vis turnering:"
+
+REFERENCE           TYPE
+LANG_DANISH         "Type:"
+
+REFERENCE           SERVER
+LANG_DANISH         "Servernavn"
+
+REFERENCE           MAP_NAME
+LANG_DANISH         "Banenavn"
+
+REFERENCE           NUMPLAYERS
+LANG_DANISH         "#Spillere"
+
+REFERENCE           GET_NEW_LIST
+LANG_DANISH         "Hent ny liste"
+
+REFERENCE           REFRESH_LIST
+LANG_DANISH         "Opdatér liste"
+
+REFERENCE           PASSWORD
+LANG_DANISH         "Adgangskode"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_DANISH         "Tilføj til favoritter"
+
+REFERENCE           DEL_FAVORITE
+LANG_DANISH         "Slet favorit"
+
+REFERENCE           SERVER_INFO
+LANG_DANISH         "Serverinfo"
+
+REFERENCE           FIND_FRIEND
+LANG_DANISH         "Find ven"
+
+REFERENCE           ACCEPT
+LANG_DANISH         "Acceptér"
+
+REFERENCE           CONNECTION_TYPE
+LANG_DANISH         "Forbindelsestype:"
+
+REFERENCE           LAUNCH
+LANG_DANISH         "Start"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_DANISH         "Vælg MOD, der skal startes"
+
+REFERENCE           JOIN_SERVER
+LANG_DANISH         "Deltag på server"
+
+REFERENCE           CREATE_SERVER
+LANG_DANISH         "Opret server"
+
+REFERENCE           ENTER
+LANG_DANISH         "Indtast CD-nøgle"
+
+REFERENCE           SHOW_SCORES
+LANG_DANISH         "Vis point:"
+
+REFERENCE           TEAM_CHAT
+LANG_DANISH         "Holdchat"
+
+REFERENCE           QUICK_CHAT
+LANG_DANISH         "Hurtigchat"
+
+REFERENCE           SHOW_COMPASS
+LANG_DANISH         "Vis kompas:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_DANISH         "Holdoverlay:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_DANISH         "Chatikon-tid:"
+
+REFERENCE           NET_DATA_RATE
+LANG_DANISH         "Netværkshastighed:"
+
+REFERENCE           PLAYER_NAME
+LANG_DANISH         "Spillernavn"
+
+REFERENCE           REFRESH
+LANG_DANISH         "Opdatér"
+
+REFERENCE           CONTINUE
+LANG_DANISH         "Fortsæt"
+
+REFERENCE           HIGHQUALITY
+LANG_DANISH         "Høj kvalitet"
+
+REFERENCE           FAST
+LANG_DANISH         "Hurtig"
+
+REFERENCE           FASTEST
+LANG_DANISH         "Hurtigst"
+
+REFERENCE           CUSTOM
+LANG_DANISH         "Brugerdefineret"
+
+REFERENCE           INTERACT
+LANG_DANISH         "Interagér"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_DANISH         "Brug standardstyring"
+
+REFERENCE           STANDJUMP
+LANG_DANISH         "Stå/hop"
+
+REFERENCE           GO_TO_CROUCH
+LANG_DANISH         "Gå i hug"
+
+REFERENCE           GO_TO_PRONE
+LANG_DANISH         "Læg dig ned"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_DANISH         "Indlæs det valgte spil?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_DANISH         "Slet den valgte favorit fra listen?"
+
+REFERENCE           VOTE_YES
+LANG_DANISH         "Stem ja"
+
+REFERENCE           VOTE_NO
+LANG_DANISH         "Stem nej"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_DANISH         "Skift skudhastighed"
+
+REFERENCE           DRAW_HUD
+LANG_DANISH         "Vis HUD"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_DANISH         "Vis sigtekorn"
+
+REFERENCE           QUICK_REFRESH
+LANG_DANISH         "Hurtig opdatering"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_DANISH         "Kvalitet af dynamisk lys"
+
+REFERENCE           SHOW_BLOOD
+LANG_DANISH         "Vis blod"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_DANISH         "Dette anvender"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_DANISH         "sprogskiftet og vender tilbage"
+
+REFERENCE           LOW
+LANG_DANISH         "Lav"
+
+REFERENCE           HIGH
+LANG_DANISH         "Høj"
+
+REFERENCE           EXTRA
+LANG_DANISH         "Ekstra"
+
+REFERENCE           BILINEAR
+LANG_DANISH         "Bilineær"
+
+REFERENCE           TRILINEAR
+LANG_DANISH         "Trilineær"
+
+REFERENCE           ANISOTROPIC
+LANG_DANISH         "Anisotropisk"
+
+REFERENCE           DEFAULT
+LANG_DANISH         "Standard"
+
+REFERENCE           ENGLISH
+LANG_DANISH         "Engelsk"
+
+REFERENCE           FRENCH
+LANG_DANISH         "Fransk"
+
+REFERENCE           GERMAN
+LANG_DANISH         "Tysk"
+
+REFERENCE           ITALIAN
+LANG_DANISH         "Italiensk"
+
+REFERENCE           SPANISH
+LANG_DANISH         "Spansk"
+
+REFERENCE           BRITISH
+LANG_DANISH         "Britisk"
+
+REFERENCE           RUSSIAN
+LANG_DANISH         "Russisk"
+
+REFERENCE           KOREAN
+LANG_DANISH         "Koreansk"
+
+REFERENCE           TAIWANESE
+LANG_DANISH         "Taiwansk"
+
+REFERENCE           JAPANESE
+LANG_DANISH         "Japansk"
+
+REFERENCE           CHINESE
+LANG_DANISH         "Kinesisk"
+
+REFERENCE           THAI
+LANG_DANISH         "Thai"
+
+REFERENCE           ON
+LANG_DANISH         "Til"
+
+REFERENCE           OFF
+LANG_DANISH         "Fra"
+
+REFERENCE           EVERYTHING
+LANG_DANISH         "Alt"
+
+REFERENCE           MODELS_ONLY
+LANG_DANISH         "Kun modeller"
+
+REFERENCE           NONE
+LANG_DANISH         "Ingen"
+
+REFERENCE           NICEST
+LANG_DANISH         "Pænest"
+
+REFERENCE           11KHZ__
+LANG_DANISH         "11khz (lav kvalitet, mindst hukommelse)"
+
+REFERENCE           22KHZ__
+LANG_DANISH         "22khz (normal kvalitet, middel hukommelse)"
+
+REFERENCE           44KHZ__
+LANG_DANISH         "44khz (høj kvalitet, mest hukommelse)"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_DANISH         "Spiltype-indstillinger"
+
+REFERENCE           SERVER_SETTINGS
+LANG_DANISH         "Serverindstillinger"
+
+REFERENCE           GAME_TYPE
+LANG_DANISH         "Spiltype:  "
+
+REFERENCE           SERVER_NAME
+LANG_DANISH         "Servernavn:  "
+
+REFERENCE           DEDICATED
+LANG_DANISH         "Dedikeret:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_DANISH         "Maks. spillere:  "
+
+REFERENCE           MINIMUM_PING
+LANG_DANISH         "Min. ping:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_DANISH         "Maks. ping:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_DANISH         "Maks. rate:  "
+
+REFERENCE           PASSWORD1
+LANG_DANISH         "Adgangskode:  "
+
+REFERENCE           BOTH
+LANG_DANISH         "Begge"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_DANISH         "LAN/kabel/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_DANISH         "Pointgrænse (spillerpoint):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_DANISH         "Pointgrænse (holdpoint):  "
+
+REFERENCE           TIME_LIMIT
+LANG_DANISH         "Tidsgrænse (minutter):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_DANISH         "Tving genopståen:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_DANISH         "Vis holdkammerater:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_DANISH         "Vis bærer:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_DANISH         "Frist (sekunder):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_DANISH         "Rundelængde (minutter):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_DANISH         "Rundegrænse (runder):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_DANISH         "Gå til Call of Duty singleplayer?"
+
+REFERENCE           TO_THE_GAME
+LANG_DANISH         "til spillet."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_DANISH         "Antal lig"
+
+REFERENCE           TINY
+LANG_DANISH         "Meget få"
+
+REFERENCE           SMALL
+LANG_DANISH         "Få"
+
+REFERENCE           MEDIUM
+LANG_DANISH         "Middel"
+
+REFERENCE           LARGE
+LANG_DANISH         "Mange"
+
+REFERENCE           INSANE
+LANG_DANISH         "Vanvittigt mange"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_DANISH         "Indstillingerne anvendes"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_DANISH         "næste gang spillet"
+
+REFERENCE           IS_STARTED
+LANG_DANISH         "startes."
+
+REFERENCE           JOIN
+LANG_DANISH         "Deltag"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_DANISH         "Alle nuværende fremskridt går tabt."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_DANISH         "Spil demobane"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_DANISH         "Aktivér konsol"
+
+REFERENCE           SUBTITLES
+LANG_DANISH         "Undertekster"
+
+REFERENCE           LOD
+LANG_DANISH         "Detaljer:  "
+
+REFERENCE           AGGRESSIVE
+LANG_DANISH         "Aggressiv"
+
+REFERENCE           JOIN_A_GAME
+LANG_DANISH         "Deltag i et spil"
+
+REFERENCE           RESUMEGAME_Q
+LANG_DANISH         "Genoptag spil?"
+
+REFERENCE           CONNECTION
+LANG_DANISH         "Forbindelse"
+
+REFERENCE           RESET_TO
+LANG_DANISH         "Nulstil"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_DANISH         "til den optimale værdi."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_DANISH         "Genstart bane?"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_DANISH         "Detaljeniveau:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_DANISH         "Tilføj den valgte server til favoritter?"
+
+REFERENCE           REFLECT
+LANG_DANISH         "Reflektér"
+
+REFERENCE           SHARED
+LANG_DANISH         "Delt"
+
+REFERENCE           ALLOW_VOTING
+LANG_DANISH         "Tillad afstemning:  "
+
+REFERENCE           AUTO_UPDATE
+LANG_DANISH         "Autoopdatering"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_DANISH         "Tillad snigskytterifler:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_DANISH         "Tillad Panzerfaust:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_DANISH         "Tillad FG42:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_DANISH         "Med adgangskode:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_DANISH         "Uden adgangskode:"
+
+REFERENCE           VIEW_PURE
+LANG_DANISH         "Kun pure-servere:"
+
+REFERENCE           ALL
+LANG_DANISH         "Alle"
+
+REFERENCE           MASTER_VOLUME
+LANG_DANISH         "Samlet lydstyrke"
+
+REFERENCE           MODEL_DETAIL
+LANG_DANISH         "Modeldetaljer"
+
+REFERENCE           MINIMUM
+LANG_DANISH         "Minimum"
+
+REFERENCE           UNLIMITED
+LANG_DANISH         "Ubegrænset"
+
+REFERENCE           MAXIMUM
+LANG_DANISH         "Maksimum"
+
+REFERENCE           POLISH
+LANG_DANISH         "Polsk"
+
+REFERENCE           SAFE
+LANG_DANISH         "Sikker"
+
+REFERENCE           SAFE_MODE
+LANG_DANISH         "Fejlsikret tilstand"
+
+REFERENCE           DEDICATEDONLY
+LANG_DANISH         "Kun dedikerede:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_DANISH         "Udlign hold automatisk:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_DANISH         "Tillad at se fjenden:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_DANISH         "Tillad frit tilskuerkamera:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_DANISH         "Tillad download"
+
+REFERENCE           PRESS_START
+LANG_DANISH         "Tryk START"
+
+REFERENCE           PLAYTOUJANE
+LANG_DANISH         "Spil Toujane"
+
+REFERENCE           SPLIT_SCREEN
+LANG_DANISH         "Delt skærm"
+
+REFERENCE           START_GAME
+LANG_DANISH         "Start spil"
+
+REFERENCE           JOIN_GAME
+LANG_DANISH         "Deltag i spil"
+
+REFERENCE           CYCLE_ITEMS
+LANG_DANISH         "Skift genstand:  "
+
+REFERENCE           USE_ITEM
+LANG_DANISH         "Brug genstand:  "
+
+REFERENCE           HOLD_BREATH
+LANG_DANISH         "Hold vejret"
+
+REFERENCE           MELEE_BREATH
+LANG_DANISH         "Nærkamp/hold vejret"
+
+REFERENCE           VOICECHAT
+LANG_DANISH         "Stemmechat"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_DANISH         "Optageniveau"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_DANISH         "Niveaujustering"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_DANISH         "Niveauindikator"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_DANISH         "Multiplayer-indstillinger"
+
+REFERENCE           VOICE
+LANG_DANISH         "Stemme"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_DANISH         "Stemmechat"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_DANISH         "Stemmechat:"
+
+REFERENCE           CAMPAIGN
+LANG_DANISH         "Kampagne"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_DANISH         "Sigtefølsomhed"
+
+REFERENCE           VERY_HIGH
+LANG_DANISH         "Meget høj"
+
+REFERENCE           LOOK_INVERSION
+LANG_DANISH         "Omvendt sigte"
+
+REFERENCE           ENABLED
+LANG_DANISH         "Aktiveret"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_DANISH         "Aktiveret (standard)"
+
+REFERENCE           DISABLED
+LANG_DANISH         "Deaktiveret"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_DANISH         "Deaktiveret (standard)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_DANISH         "Controller-vibration"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_DANISH         "Stick-layout"
+
+REFERENCE           CLASSIC
+LANG_DANISH         "Klassisk"
+
+REFERENCE           LEFTY
+LANG_DANISH         "Venstrehåndet"
+
+REFERENCE           DIVER
+LANG_DANISH         "Dykker"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_DANISH         "Knap-layout"
+
+REFERENCE           SOUTHPAW
+LANG_DANISH         "Venstrehåndet"
+
+REFERENCE           LEGACY
+LANG_DANISH         "Gammel"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_DANISH         "Gammel venstrehåndet"
+
+REFERENCE           JOIN_GAME1
+LANG_DANISH         "Deltag i spil"
+
+REFERENCE           CREATE_GAME
+LANG_DANISH         "Opret spil"
+
+REFERENCE           SOVIETS
+LANG_DANISH         "Sovjetter"
+
+REFERENCE           AMERICANS
+LANG_DANISH         "Amerikanere"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_DANISH         "Vælg næste mission"
+
+REFERENCE           COMPLETED
+LANG_DANISH         "Fuldført"
+
+REFERENCE           LOCKED
+LANG_DANISH         "Låst"
+
+REFERENCE           UNLOCK
+LANG_DANISH         "Lås op"
+
+REFERENCE           RESET
+LANG_DANISH         "Nulstil"
+
+REFERENCE           LOAD_MISSION
+LANG_DANISH         "Indlæs mission?"
+
+REFERENCE           NOT_STARTED
+LANG_DANISH         "Ikke startet"
+
+REFERENCE           IN_PROGRESS
+LANG_DANISH         "I gang"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_DANISH         "Fuldført på Grønskolling"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_DANISH         "Fuldført på Menig"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_DANISH         "Fuldført på Hærdet"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_DANISH         "Fuldført på Veteran"
+
+REFERENCE           ASPECT_RATIO
+LANG_DANISH         "Billedformat"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_DANISH         "Teksturopløsning"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_DANISH         "Normal map-opløsning"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_DANISH         "Specular map-opløsning"
+
+REFERENCE           VERY_LOW
+LANG_DANISH         "Meget lav"
+
+REFERENCE           WIDE_16_9
+LANG_DANISH         "Bred 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_DANISH         "Bred 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_DANISH         "Menuen blev ikke fundet!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_DANISH         "Stilling op/hop"
+
+REFERENCE           USE_RELOAD
+LANG_DANISH         "Brug/genlad"
+
+REFERENCE           SWITCH_WEAPON
+LANG_DANISH         "Skift våben"
+
+REFERENCE           THROW_GRENADE
+LANG_DANISH         "Kast granat"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_DANISH         "Skift granattype"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_DANISH         "Sigt"
+
+REFERENCE           FIRE_WEAPON
+LANG_DANISH         "Skyd"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_DANISH         "Mål/menu"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_DANISH         "Skift sværhedsgrad"
+
+REFERENCE           RIGHT
+LANG_DANISH         "Højre"
+
+REFERENCE           MOVE_FORWARD
+LANG_DANISH         "Gå frem"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_DANISH         "Drej venstre/højre"
+
+REFERENCE           MOVE_BACK
+LANG_DANISH         "Gå tilbage"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_DANISH         "Sidelæns venstre/højre"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_DANISH         "Venter på flere spillere"
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_DANISH         "Kampen begynder om:"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_DANISH         "Xbox Live-lobby"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_DANISH         "Hurtig kamp: Standard"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_DANISH         "Spil en hurtig kamp, der ikke påvirker din rang"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_DANISH         "Hurtig kamp: Rangeret"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_DANISH         "Spil en hurtig kamp, der påvirker din rang"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_DANISH         "Tilpasset kamp: Standard"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_DANISH         "Spil en tilpasset kamp, der ikke påvirker din rang"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_DANISH         "Tilpasset kamp: Rangeret"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_DANISH         "Spil en tilpasset kamp, der påvirker din rang"
+
+REFERENCE           TIME_LIMIT1
+LANG_DANISH         "Tidsgrænse"
+
+REFERENCE           2_MINUTES
+LANG_DANISH         "2 minutter"
+
+REFERENCE           3_MINUTES
+LANG_DANISH         "3 minutter"
+
+REFERENCE           4_MINUTES
+LANG_DANISH         "4 minutter"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_DANISH         "4 minutter (standard)"
+
+REFERENCE           5_MINUTES
+LANG_DANISH         "5 minutter"
+
+REFERENCE           10_MINUTES
+LANG_DANISH         "10 minutter"
+
+REFERENCE           15_MINUTES
+LANG_DANISH         "15 minutter"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_DANISH         "15 minutter (standard)"
+
+REFERENCE           30_MINUTES
+LANG_DANISH         "30 minutter"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_DANISH         "30 minutter (standard)"
+
+REFERENCE           45_MINUTES
+LANG_DANISH         "45 minutter"
+
+REFERENCE           1_HOUR
+LANG_DANISH         "1 time"
+
+REFERENCE           SCORE_LIMIT
+LANG_DANISH         "Pointgrænse"
+
+REFERENCE           5_POINTS
+LANG_DANISH         "5 point"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_DANISH         "5 point (standard)"
+
+REFERENCE           10_POINTS
+LANG_DANISH         "10 point"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_DANISH         "10 point (standard)"
+
+REFERENCE           15_POINTS
+LANG_DANISH         "15 point"
+
+REFERENCE           20_POINTS
+LANG_DANISH         "20 point"
+
+REFERENCE           25_POINTS
+LANG_DANISH         "25 point"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_DANISH         "25 point (standard)"
+
+REFERENCE           30_POINTS
+LANG_DANISH         "30 point"
+
+REFERENCE           50_POINTS
+LANG_DANISH         "50 point"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_DANISH         "50 point (standard)"
+
+REFERENCE           100_POINTS
+LANG_DANISH         "100 point"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_DANISH         "100 point (standard)"
+
+REFERENCE           200_POINTS
+LANG_DANISH         "200 point"
+
+REFERENCE           300_POINTS
+LANG_DANISH         "300 point"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_DANISH         "300 point (standard)"
+
+REFERENCE           400_POINTS
+LANG_DANISH         "400 point"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_DANISH         "400 point (standard)"
+
+REFERENCE           450_POINTS
+LANG_DANISH         "450 point"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_DANISH         "450 point (standard)"
+
+REFERENCE           600_POINTS
+LANG_DANISH         "600 point"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_DANISH         "600 point (standard)"
+
+REFERENCE           800_POINTS
+LANG_DANISH         "800 point"
+
+REFERENCE           1000_POINTS
+LANG_DANISH         "1000 point"
+
+REFERENCE           SIGN_IN
+LANG_DANISH         "Log ind"
+
+REFERENCE           QUICK_OPTIONS
+LANG_DANISH         "Hurtige indstillinger"
+
+REFERENCE           5_ROUNDS
+LANG_DANISH         "5 runder"
+
+REFERENCE           10_ROUNDS
+LANG_DANISH         "10 runder"
+
+REFERENCE           15_ROUNDS
+LANG_DANISH         "15 runder"
+
+REFERENCE           20_ROUNDS
+LANG_DANISH         "20 runder"
+
+REFERENCE           ROUND_LENGTH1
+LANG_DANISH         "Rundelængde"
+
+REFERENCE           ROUND_LIMIT1
+LANG_DANISH         "Rundegrænse"
+
+REFERENCE           PLAYERS
+LANG_DANISH         "Spillere"
+
+REFERENCE           MODIFIERS
+LANG_DANISH         "Modifikatorer"
+
+REFERENCE           MAPS
+LANG_DANISH         "Baner"
+
+REFERENCE           RANDOM
+LANG_DANISH         "Tilfældig"
+
+REFERENCE           BELTOT_FRANCE
+LANG_DANISH         "Beltot, Frankrig"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_DANISH         "Brecourt, Frankrig"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_DANISH         "Burgundy, Frankrig"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_DANISH         "Carentan, Frankrig"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_DANISH         "Nordlige Caen, Frankrig"
+
+REFERENCE           CAEN_FRANCE
+LANG_DANISH         "Caen, Frankrig"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_DANISH         "St. Mere Eglise, Frankrig"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_DANISH         "Matmata, Tunesien"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_DANISH         "Toujane, Tunesien"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_DANISH         "El Alamein, Egypten"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_DANISH         "Leningrad, Rusland"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_DANISH         "Moskva, Rusland"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_DANISH         "Stalingrad, Rusland"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_DANISH         "Villers-Bocage, Frankrig"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_DANISH         "Beltot, Frankrig"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_DANISH         "Brecourt, Frankrig"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_DANISH         "Burgundy, Frankrig"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_DANISH         "Carentan, Frankrig"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_DANISH         "Nordlige Caen, Frankrig"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_DANISH         "Caen, Frankrig"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_DANISH         "St. Mere Eglise, Frankrig"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_DANISH         "Matmata, Tunesien"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_DANISH         "Toujane, Tunesien"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_DANISH         "El Alamein, Egypten"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_DANISH         "Leningrad, Rusland"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_DANISH         "Moskva, Rusland"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_DANISH         "Stalingrad, Rusland"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_DANISH         "Villers-Bocage, Frankrig"
+
+REFERENCE           GAME_TYPES
+LANG_DANISH         "Spiltyper"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_DANISH         "En spiltype vælges tilfældigt."
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_DANISH         "Du er helt alene.  Eliminér alle andre."
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_DANISH         "Aksen mod de allierede.  Eliminér fjendens hold."
+
+REFERENCE           CTF_DESC
+LANG_DANISH         "Tag fjendens flag, mens du forsvarer dit eget.  Når du rører dit flag, mens du bærer fjendens flag, er det en erobring."
+
+REFERENCE           HQ_DESC
+LANG_DANISH         "Holdene kæmper om at opsætte en radio og forsvare den for at få point.  Hvis fjenden opsætter en radio, skal du ødelægge den."
+
+REFERENCE           SD_DESC
+LANG_DANISH         "De allierede forsøger at ødelægge mål, som Aksen holder, ved at plantere sprængstof.  Aksen skal desarmere sprængstoffet, hvis det bliver plantet."
+
+REFERENCE           CUSTOM_MATCH
+LANG_DANISH         "Tilpasset kamp"
+
+REFERENCE           START_GAME_LOBBY
+LANG_DANISH         "Start spillobby"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_DANISH         "Skift spiltype"
+
+REFERENCE           GAME_SETUP
+LANG_DANISH         "Spilopsætning"
+
+REFERENCE           LOCATION
+LANG_DANISH         "Sted:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_DANISH         "Anvend indstillinger?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_DANISH         "Indstillingerne anvendes næste gang"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_DANISH         "spillet startes."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_DANISH         "Stemmechat deaktiveres, fordi"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_DANISH         "dine netværksindstillinger"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_DANISH         "er for lave til stemmechat."
+
+REFERENCE           VOICE_CHAT
+LANG_DANISH         "Stemmechat"
+
+REFERENCE           CHANGE_WEAPON
+LANG_DANISH         "Skift våben"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_DANISH         "Anvend sprogindstillinger?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_DANISH         "Vinterkrigen"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_DANISH         "Nær Moskva, USSR - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_DANISH         "Den Røde Hærs træning"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_DANISH         "Lær at kæmpe for moderlandet."
+
+REFERENCE           MISSION_01_02
+LANG_DANISH         "Nedrivning"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_DANISH         "Slå fjendens angreb tilbage, og ødelæg deres støttepunkt."
+
+REFERENCE           MISSION_02
+LANG_DANISH         "Slaget ved El Alamein"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_DANISH         "Nordlige Egypten - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_DANISH         "Afledningsangrebet"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_DANISH         "Storm skyttegravene, og angrib fjendens forsyningsdepot."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_DANISH         "Hold linjen"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_DANISH         "Forsvar en lille ørkenlandsby på den britiske linje syd for El Alamein."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_DANISH         "Operation Supercharge"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_DANISH         "Hjælp dine kampvogne med at bryde gennem Alamein-linjen."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_DANISH         "Slutningen på begyndelsen"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_DANISH         "Erobr byen El Daba ved Middelhavskysten."
+
+REFERENCE           MISSION_03_TITLE
+LANG_DANISH         "'Ikke ét skridt tilbage!'"
+
+REFERENCE           MISSION_03_LOCATION
+LANG_DANISH         "Stalingrad, USSR - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_DANISH         "Reparation af ledningen"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_DANISH         "Reparér den overskårne felttelefonledning, og ødelæg fjendens kampvogne med klæbebomber."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_DANISH         "Banegård nr. 1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_DANISH         "Snig dig ind gennem rørledningen, og generobr rangerterrænet."
+
+REFERENCE           MISSION_04_TITLE
+LANG_DANISH         "Fæstningen Stalingrad"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_DANISH         "Stalingrad, USSR - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_DANISH         "Angreb i centrum"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_DANISH         "Generobr en række boligblokke i byen, og støt derefter et angreb på fjendens forsyningsdepot."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_DANISH         "Stalingrads rådhus"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_DANISH         "Kæmp dig gennem gaderne til rådhuset."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_DANISH         "Kammerat snigskytte"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_DANISH         "Brug en snigskytteriffel til at støtte forsvaret af rådhuset."
+
+REFERENCE           MISSION_05_TITLE
+LANG_DANISH         "Kampvognseskadronerne"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_DANISH         "Nordøstlige Libyen - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_DANISH         "Crusader-angrebet"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_DANISH         "Bekæmp Afrika Korps' overlegne kampvogne i den libyske ørken."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_DANISH         "'88-højderyggen'"
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_DANISH         "Omgå og ødelæg 88mm-panserværnskanoner på en højderyg i den libyske ørken."
+
+REFERENCE           MISSION_06_TITLE
+LANG_DANISH         "Rommels sidste stand"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_DANISH         "Centrale Tunesien - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_DANISH         "Flugt i panservogn"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_DANISH         "Træk dig tilbage fra Toujane i en erobret panservogn."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_DANISH         "Generobringen af Toujane"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_DANISH         "Driv Afrika Korps ud af byen Toujane."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_DANISH         "Angrebet på Matmata"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_DANISH         "Sikr Matmata-ruten til Tunis, og skyd fjendtlige fly ned med en luftværnskanon."
+
+REFERENCE           MISSION_07_TITLE
+LANG_DANISH         "D-dag"
+
+REFERENCE           MISSION_07_LOCATION
+LANG_DANISH         "Normandiet, Frankrig - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_DANISH         "Slaget om Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_DANISH         "Find og ødelæg kystkanonerne, og sikr de bunkere, fjenden holder."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_DANISH         "Forsvaret af Pointe du Hoc"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_DANISH         "Slå et stort modangreb tilbage ved Pointe du Hoc."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_DANISH         "Siloen"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_DANISH         "Erobr landsbyen, og skyd derefter fjendens morterhold fra toppen af den ødelagte silo under modangrebet."
+
+REFERENCE           MISSION_08_TITLE
+LANG_DANISH         "Slaget om Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_DANISH         "Normandiet, Frankrig - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_DANISH         "Krigsfanger"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_DANISH         "Rekognoscér byen Beltot, og skaf derefter en lastbil til at transportere sårede amerikanere."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_DANISH         "Korsvejen"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_DANISH         "Sikr korsvejen ved Anctoville, og neutralisér en tysk radiostation."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_DANISH         "'Tigeren'"
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_DANISH         "Erobr rådhuset, kirken, postkontoret og det tyske felt-HQ i byen St. Louet. "
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_DANISH         "'Brigadeboksen'"
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_DANISH         "Erobr et tysk felt-HQ, og slå derefter fjendens modangreb tilbage."
+
+REFERENCE           MISSION_09_TITLE
+LANG_DANISH         "Bakke 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_DANISH         "Hürtgenskoven, Tyskland  - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_DANISH         "Ryd byen ved foden af Bakke 400, rum for rum, hus for hus."
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_DANISH         "Kæmp dig op til toppen, og eliminér de tyske styrker, der holder bakken."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_DANISH         "Slaget om Bakke 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_DANISH         "Slå flere modangreb tilbage på toppen af Bakke 400, indtil venlige styrker ankommer."
+
+REFERENCE           MISSION_10_TITLE
+LANG_DANISH         "Krydsningen af Rhinen"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_DANISH         "Wallendar, Tyskland - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_DANISH         "Overgangsstedet"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_DANISH         "Erobr den tyske by Wallendar, og sikr et overgangssted over Rhinen for de allierede."
+
+REFERENCE           SELECT_LEVEL
+LANG_DANISH         "Vælg bane"
+
+REFERENCE           BINOCULARS
+LANG_DANISH         "Kikkert"
+
+REFERENCE           VETERAN_DESC
+LANG_DANISH         "Du vil ikke overleve."
+
+REFERENCE           SKILLED
+LANG_DANISH         "Øvet"
+
+REFERENCE           REGULAR_DESC
+LANG_DANISH         "Du knuser den tyske"
+
+REFERENCE           SKILLED_DESC
+LANG_DANISH         "Dine kampevner"
+
+REFERENCE           HARDENED_DESC
+LANG_DANISH         "Dine evner presses"
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_DANISH         "Autosigte, når du sigter"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_DANISH         "Sværhedsgrad: Menig"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_DANISH         "Sværhedsgrad: Øvet"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_DANISH         "Sværhedsgrad: Hærdet"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_DANISH         "Sværhedsgrad: Veteran"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_DANISH         "Fuldført på Øvet"
+
+REFERENCE           REGULAR_DESC_2
+LANG_DANISH         "krigsmaskine uden besvær."
+
+REFERENCE           SKILLED_DESC_2
+LANG_DANISH         "bliver sat på prøve."
+
+REFERENCE           HARDENED_DESC_2
+LANG_DANISH         "til bristepunktet."
+
+REFERENCE           REGULAR_DESC_3
+LANG_DANISH         "For spillere, der er nye"
+
+REFERENCE           REGULAR_DESC_4
+LANG_DANISH         "i førstepersons actionspil."
+
+REFERENCE           MISSION_SELECT
+LANG_DANISH         "Vælg mission"
+
+REFERENCE           USA_NAME
+LANG_DANISH         "Korporal Bill Taylor"
+
+REFERENCE           BRIT_NAME
+LANG_DANISH         "Sergent John Davis"
+
+REFERENCE           BRIT_NAME_2
+LANG_DANISH         "Kommandør David Welsh, 'Fox Three'"
+
+REFERENCE           USSR_NAME
+LANG_DANISH         "Menig Vasili Ivanovich Koslov"
+
+REFERENCE           WEAPON_MENU
+LANG_DANISH         "Våbenmenu"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_DANISH         "Antal dynamiske lys"
+
+REFERENCE           RED
+LANG_DANISH         "Rød"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_DANISH         "Aktivér sigtekorn"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_DANISH         "Sigtekornsfarve"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_DANISH         "Gennemtving DirectX® 7-tilstand"
+
+REFERENCE           AUTOMATIC
+LANG_DANISH         "Automatisk"
+
+REFERENCE           MANUAL
+LANG_DANISH         "Manuel"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_DANISH         "Missionsmenu"
+
+REFERENCE           NEXT_MISSION
+LANG_DANISH         "Næste mission"
+
+REFERENCE           CONTINUE_MISSION
+LANG_DANISH         "Fortsæt mission"
+
+REFERENCE           PROFILE_WARNING
+LANG_DANISH         "Du er ikke logget ind på en profil.\nHvis du ikke logger ind, kan du ikke\ngemme dine fremskridt. \nVil du fortsætte?"
+
+REFERENCE           QUIT_WARNING
+LANG_DANISH         "Er du sikker på, at du vil afslutte?"
+
+REFERENCE           WARNING
+LANG_DANISH         "Advarsel"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_DANISH         "Erobringsgrænse:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_DANISH         "Vil du genstarte?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_DANISH         "Hvis du genstarter nu, mister du "
+
+REFERENCE           RESTART_TEXT_2
+LANG_DANISH         "alle fremskridt, du har gjort "
+
+REFERENCE           RESTART_TEXT_3
+LANG_DANISH         "i denne mission."
+
+REFERENCE           CONTINUE_SAVING
+LANG_DANISH         "Vil du gemme?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_DANISH         "Hvis du gemmer nu, "
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_DANISH         "mister du alle fremskridt "
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_DANISH         "siden dit sidste checkpoint. "
+
+REFERENCE           CROSSHAIR
+LANG_DANISH         "Sigtekorn"
+
+REFERENCE           SCORE_LIMIT1
+LANG_DANISH         "Pointgrænse:"
+
+REFERENCE           TIME_LIMIT2
+LANG_DANISH         "Tidsgrænse:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_DANISH         "Rundegrænse:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_DANISH         "Rundelængde:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_DANISH         "Reflekteret skade"
+
+REFERENCE           SHARED_DAMAGE
+LANG_DANISH         "Delt skade"
+
+REFERENCE           SERVER_INFORMATION
+LANG_DANISH         "Serverinformation"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_DANISH         "Vælg lagerenhed"
+
+REFERENCE           SAVE_ERROR
+LANG_DANISH         "Kan ikke skrive til standardlagerenheden."
+
+REFERENCE           EXTRA_LOW
+LANG_DANISH         "Ekstra lav"
+
+REFERENCE           RETRY_SAVE
+LANG_DANISH         "Prøv at gemme igen"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_DANISH         "Afslut uden at gemme"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_DANISH         "Fortsæt uden at gemme."
+
+REFERENCE           FIND_GAME
+LANG_DANISH         "Find spil"
+
+REFERENCE           SCOREBOARD
+LANG_DANISH         "Resultattavle"
+
+REFERENCE           EASY
+LANG_DANISH         "Let"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_DANISH         "Sværhedsgrad: Let"
+
+REFERENCE           COMPLETED_EASY
+LANG_DANISH         "Fuldført på Let"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_DANISH         "Snyd låst op"
+
+REFERENCE           HOST_NAME
+LANG_DANISH         "Vært"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_DANISH         "Mangler &&1 spillere, der er klar"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_DANISH         "Mangler 1 spiller mere, der er klar"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_DANISH         "Kampen begynder om lidt"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_DANISH         "Går ind i spillobbyen"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_DANISH         "Bløde røgkanter"
+
+REFERENCE           WORLD_ONLY
+LANG_DANISH         "Kun verden"
+
+REFERENCE           PLAYER_SELECT
+LANG_DANISH         "Vælg spiller"
+
+REFERENCE           NEW
+LANG_DANISH         "Ny"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_DANISH         "Nyt spillernavn"
+
+REFERENCE           DELETE_PROFILE
+LANG_DANISH         "Slet den valgte profil?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_DANISH         "Der findes allerede en profil med samme navn"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_DANISH         "Der er ingen ledige profilpladser.\n\nFjern først en gammel profil."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_DANISH         "Profilen kunne ikke oprettes.\n\nSørg for, at disken ikke er fuld, og\nat du har skriverettigheder.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_DANISH         "Profilen kunne ikke slettes.\n\nNogle filer er måske skrivebeskyttede,\neller du har måske ikke skriverettigheder.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_DANISH         "Kast røggranat"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_DANISH         "Kast splintgranat"
+
+REFERENCE           LOADING_DOTS
+LANG_DANISH         "Indlæser..."
+
+REFERENCE           CONNECTION_COLON
+LANG_DANISH         "Forbindelse:  "
+
+REFERENCE           RANKING
+LANG_DANISH         "Rangering:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_DANISH         "Hvis du afslutter nu, mister du "
+
+REFERENCE           CONTINUE_QUIT
+LANG_DANISH         "Afslut spil?"
+
+REFERENCE           RETURN
+LANG_DANISH         "Tilbage til spillet"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_DANISH         "Find rangeret spil"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_DANISH         "Find standardspil"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_DANISH         "Find en urangeret kamp, som du kan invitere venner til."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_DANISH         "Find en rangeret kamp til konkurrencespil. Venner kan ikke inviteres til rangerede kampe."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_DANISH         "Vælg den spiltype, du vil spille."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_DANISH         "Ekstramateriale"
+
+REFERENCE           MELEE_STEADY
+LANG_DANISH         "Nærkamp/stabilisér snigskytteriffel"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_DANISH         "Stabilisér snigskytteriffel"
+
+REFERENCE           GAME_OPTIONS
+LANG_DANISH         "Spilindstillinger"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_DANISH         "Opret spillerprofil"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_DANISH         "Optimér til SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_DANISH         "Klik for at fortsætte"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_DANISH         "Du skal have en spillerprofil for at spille Call of Duty 2."
+
+REFERENCE           SELECT_PROFILE
+LANG_DANISH         "Vælg profil"
+
+REFERENCE           KEY_CODE
+LANG_DANISH         "Nøglekode"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_DANISH         "Indtast nøglekode"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_DANISH         "Indtast din nøglekode i feltet nedenfor."
+
+REFERENCE           11KHZ
+LANG_DANISH         "11KHZ (lav kvalitet)"
+
+REFERENCE           22KHZ
+LANG_DANISH         "22KHZ (middel kvalitet)"
+
+REFERENCE           44KHZ
+LANG_DANISH         "44KHZ (høj kvalitet)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_DANISH         "Du kan ikke skifte spillerprofil under spillet."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_DANISH         "Afslut det nuværende spil?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_DANISH         "Du kan ikke ændre indstillinger, mens du er død"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_DANISH         "Hvis du indlæser en bane, mister du dine fremskridt på en bane, du endnu ikke har fuldført."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_DANISH         "Den britiske kampagne er låst op i missionsmenuen."
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_DANISH         "Den amerikanske kampagne er låst op i missionsmenuen."
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_DANISH         "Du har fuldført den britiske kampagne."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_DANISH         "Du har fuldført den russiske kampagne."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_DANISH         "Du har fuldført den russiske kampagne. Den amerikanske kampagne er låst op i missionsmenuen."
+
+REFERENCE           CONGRATULATIONS
+LANG_DANISH         "Tillykke"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_DANISH         "Find standardkamp"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_DANISH         "Find rangeret kamp"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_DANISH         "Kan ikke ændre indstillinger"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_DANISH         "mens du kører en server."
+
+REFERENCE           SHADOWS
+LANG_DANISH         "Skygger"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_DANISH         "Skærmens opdateringshastighed"
+
+REFERENCE           EXTRAS
+LANG_DANISH         "Ekstra"
+
+REFERENCE           CROUCH_PRONE
+LANG_DANISH         "Huk/ligge ned"
+
+REFERENCE           JUMP
+LANG_DANISH         "Hop"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_DANISH         "Foretrukken renderingsmetode"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_DANISH         "Vi anbefaler at bruge 'Optimale indstillinger'.  Manuel ændring af indstillinger kan give dårlig ydelse."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_DANISH         "Hvis du skifter sværhedsgrad, genstartes den nuværende bane."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_DANISH         "Spil for sjov med folk, der har lignende profiler."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_DANISH         "Spil konkurrencekampe for at forbedre din TrueSkill™-rangering."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_DANISH         "Kom hurtigt i gang med et spil. Spilindstillingerne vælges tilfældigt."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_DANISH         "Find en session med de spilindstillinger, du angiver."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_DANISH         "Vælg spiltype"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_DANISH         "Vælg kamptype"
+
+REFERENCE           PLAYER_MATCH
+LANG_DANISH         "Spillerkamp"
+
+REFERENCE           RANKED_MATCH
+LANG_DANISH         "Rangeret kamp"
+
+REFERENCE           QUICK_MATCH
+LANG_DANISH         "Hurtig kamp"
+
+REFERENCE           SPECTATOR_MODE
+LANG_DANISH         "Tilskuertilstand"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_DANISH         "Spiloplevelsen kan ændre sig ved onlinespil."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_DANISH         "Teksturindstillinger"
+
+ENDMARKER

@@ -1,0 +1,78 @@
+// Dutch translation of CoD2 key.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OR
+LANG_DUTCH          "of"
+
+REFERENCE           UNBOUND
+LANG_DUTCH          "Niet toegewezen"
+
+REFERENCE           SPACE
+LANG_DUTCH          "Spatie"
+
+REFERENCE           UPARROW
+LANG_DUTCH          "Pijl omhoog"
+
+REFERENCE           DOWNARROW
+LANG_DUTCH          "Pijl omlaag"
+
+REFERENCE           LEFTARROW
+LANG_DUTCH          "Pijl links"
+
+REFERENCE           RIGHTARROW
+LANG_DUTCH          "Pijl rechts"
+
+REFERENCE           MOUSE1
+LANG_DUTCH          "Linkermuis"
+
+REFERENCE           MOUSE2
+LANG_DUTCH          "Rechtermuis"
+
+REFERENCE           MOUSE3
+LANG_DUTCH          "Middelste muis"
+
+REFERENCE           MOUSE4
+LANG_DUTCH          "Muis 4"
+
+REFERENCE           MOUSE5
+LANG_DUTCH          "Muis 5"
+
+REFERENCE           MWHEELUP
+LANG_DUTCH          "Wiel omhoog"
+
+REFERENCE           MWHEELDOWN
+LANG_DUTCH          "Wiel omlaag"
+
+REFERENCE           KP_UPARROW
+LANG_DUTCH          "KP Pijl omhoog"
+
+REFERENCE           KP_LEFTARROW
+LANG_DUTCH          "KP Pijl links"
+
+REFERENCE           KP_RIGHTARROW
+LANG_DUTCH          "KP Pijl rechts"
+
+REFERENCE           KP_DOWNARROW
+LANG_DUTCH          "KP Pijl omlaag"
+
+REFERENCE           KP_MINUS
+LANG_DUTCH          "KP Min"
+
+REFERENCE           KP_STAR
+LANG_DUTCH          "KP Ster"
+
+REFERENCE           KP_EQUALS
+LANG_DUTCH          "KP Is"
+
+REFERENCE           SEMICOLON
+LANG_DUTCH          "Puntkomma"
+
+REFERENCE           COMMAND
+LANG_DUTCH          "Commando"
+
+REFERENCE           USE
+LANG_DUTCH          "gebruiken"
+
+ENDMARKER

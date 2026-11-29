@@ -1,0 +1,2214 @@
+// Turkish translation of CoD2 menu.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_TURKISH        "Birden Fazla Ekran Kartı Kullanılıyor"
+
+REFERENCE           YES
+LANG_TURKISH        "Evet"
+
+REFERENCE           MULTIPLAYER
+LANG_TURKISH        "Çok Oyunculu"
+
+REFERENCE           QUIT
+LANG_TURKISH        "Çıkış"
+
+REFERENCE           OPTIONS
+LANG_TURKISH        "Seçenekler"
+
+REFERENCE           SAVELOADGAME
+LANG_TURKISH        "Kaydet/Yükle"
+
+REFERENCE           LOADGAME
+LANG_TURKISH        "Oyun Yükle"
+
+REFERENCE           NEWGAME
+LANG_TURKISH        "Yeni Oyun"
+
+REFERENCE           TRAINING
+LANG_TURKISH        "Eğitim"
+
+REFERENCE           RESUMEGAME
+LANG_TURKISH        "Oyuna Devam Et"
+
+REFERENCE           BACKTOGAME
+LANG_TURKISH        "Oyuna Dön"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_TURKISH        "Şu anda bir oyundasın"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_TURKISH        "Devam etmek istiyor musun?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_TURKISH        "Zorluk Seviyeni Seç"
+
+REFERENCE           GREENHORN
+LANG_TURKISH        "Acemi"
+
+REFERENCE           REGULAR
+LANG_TURKISH        "Asker"
+
+REFERENCE           HARDENED
+LANG_TURKISH        "Tecrübeli"
+
+REFERENCE           VETERAN
+LANG_TURKISH        "Kıdemli"
+
+REFERENCE           BACK
+LANG_TURKISH        "Geri"
+
+REFERENCE           STARTTRAINING
+LANG_TURKISH        "Eğitim başlasın mı?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_TURKISH        "Çok Oyunculuya geçilsin mi?"
+
+REFERENCE           NO
+LANG_TURKISH        "Hayır"
+
+REFERENCE           SAVEGAMELIST
+LANG_TURKISH        "Kayıtlı Oyunlar"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_TURKISH        "Otomatik Kayıtları Göster"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_TURKISH        "Elle Kayıtları Göster"
+
+REFERENCE           NAME
+LANG_TURKISH        "İsim"
+
+REFERENCE           DATE
+LANG_TURKISH        "Tarih"
+
+REFERENCE           SAVEAS
+LANG_TURKISH        "Farklı Kaydet:"
+
+REFERENCE           DELETE
+LANG_TURKISH        "Sil"
+
+REFERENCE           LOAD
+LANG_TURKISH        "Yükle"
+
+REFERENCE           SAVE
+LANG_TURKISH        "Kaydet"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_TURKISH        "Seçili kayıtlı oyun silinsin mi?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_TURKISH        "Mevcut dosyanın üzerine yazılsın mı?"
+
+REFERENCE           OK
+LANG_TURKISH        "Tamam"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_TURKISH        "Bir dosya adı belirtmelisin!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_TURKISH        "Çıkmak istediğinden emin misin?"
+
+REFERENCE           CONTROLS
+LANG_TURKISH        "Kontroller"
+
+REFERENCE           LOOK
+LANG_TURKISH        "Bakış"
+
+REFERENCE           MOVE
+LANG_TURKISH        "Hareket"
+
+REFERENCE           SHOOT
+LANG_TURKISH        "Atış"
+
+REFERENCE           SAVE_INTERACT
+LANG_TURKISH        "Kaydet/Etkileşim"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_TURKISH        "Varsayılan Kontroller"
+
+REFERENCE           SYSTEM
+LANG_TURKISH        "Sistem"
+
+REFERENCE           GRAPHICS
+LANG_TURKISH        "Grafik"
+
+REFERENCE           SOUND
+LANG_TURKISH        "Ses"
+
+REFERENCE           PERFORMANCE
+LANG_TURKISH        "Performans"
+
+REFERENCE           DRIVERINFO
+LANG_TURKISH        "Sürücü Bilgisi"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_TURKISH        "En İyi Sistem Ayarları"
+
+REFERENCE           CREDITS
+LANG_TURKISH        "Yapımcılar"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_TURKISH        "Varsayılana Sıfırla"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_TURKISH        "Tüm ayarlar varsayılan"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_TURKISH        "değerlerine döndürülecek."
+
+REFERENCE           ARE_YOU_SURE
+LANG_TURKISH        "Emin misin?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_TURKISH        "Kontrollerin artık"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_TURKISH        "orijinal varsayılan değerlerinde."
+
+REFERENCE           CLOSE
+LANG_TURKISH        "Kapat"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_TURKISH        "Seçenekler - Sistem"
+
+REFERENCE           SET_RECOMMENDED
+LANG_TURKISH        "Önerileni Ayarla"
+
+REFERENCE           QUALITY
+LANG_TURKISH        "Kalite"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_TURKISH        "Kalite:  Önerilen"
+
+REFERENCE           VIDEO_MODE
+LANG_TURKISH        "Görüntü Modu"
+
+REFERENCE           COLOR_DEPTH
+LANG_TURKISH        "Renk Derinliği"
+
+REFERENCE           FULLSCREEN
+LANG_TURKISH        "Tam Ekran"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_TURKISH        "Geometrik Detay"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_TURKISH        "Karakter Dokuları"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_TURKISH        "Genel Dokular"
+
+REFERENCE           TEXTURE_FILTER
+LANG_TURKISH        "Doku Filtresi"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_TURKISH        "Doku Kalitesi"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_TURKISH        "Nvidia Mesafe Sisi"
+
+REFERENCE           BRIGHTNESS
+LANG_TURKISH        "Parlaklık"
+
+REFERENCE           LANGUAGE
+LANG_TURKISH        "Dil"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_TURKISH        "Dil Değişikliğini Uygula"
+
+REFERENCE           APPLY
+LANG_TURKISH        "Uygula"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_TURKISH        "Ayarların artık"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_TURKISH        "Seçenekler - Kontroller"
+
+REFERENCE           LOOK_UP
+LANG_TURKISH        "Yukarı Bak"
+
+REFERENCE           LOOK_DOWN
+LANG_TURKISH        "Aşağı Bak"
+
+REFERENCE           MOUSE_LOOK
+LANG_TURKISH        "Fareyle Bakış"
+
+REFERENCE           CENTER_VIEW
+LANG_TURKISH        "Görüşü Ortala"
+
+REFERENCE           FREE_LOOK
+LANG_TURKISH        "Serbest Bakış"
+
+REFERENCE           INVERT_MOUSE
+LANG_TURKISH        "Fareyi Ters Çevir"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_TURKISH        "Yumuşak Fare"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_TURKISH        "Fare Hassasiyeti"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_TURKISH        "Hedefleri/Skorları Göster"
+
+REFERENCE           USE
+LANG_TURKISH        "Kullan"
+
+REFERENCE           QUICK_SAVE
+LANG_TURKISH        "Hızlı Kayıt"
+
+REFERENCE           QUICK_LOAD
+LANG_TURKISH        "Hızlı Yükleme"
+
+REFERENCE           SCREENSHOT
+LANG_TURKISH        "Ekran Görüntüsü"
+
+REFERENCE           FORWARD
+LANG_TURKISH        "İleri"
+
+REFERENCE           BACKPEDAL
+LANG_TURKISH        "Geri"
+
+REFERENCE           MOVE_LEFT
+LANG_TURKISH        "Sola Git"
+
+REFERENCE           MOVE_RIGHT
+LANG_TURKISH        "Sağa Git"
+
+REFERENCE           LEAN_LEFT
+LANG_TURKISH        "Sola Eğil"
+
+REFERENCE           LEAN_RIGHT
+LANG_TURKISH        "Sağa Eğil"
+
+REFERENCE           STAND
+LANG_TURKISH        "Ayağa Kalk"
+
+REFERENCE           CROUCH
+LANG_TURKISH        "Çömel"
+
+REFERENCE           PRONE
+LANG_TURKISH        "Yere Yat"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_TURKISH        "Zıpla/Duruş Yukarı"
+
+REFERENCE           STANCE_DOWN
+LANG_TURKISH        "Duruş Aşağı"
+
+REFERENCE           STANCE_UP
+LANG_TURKISH        "Duruş Yukarı"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_TURKISH        "Çömelme Aç/Kapa"
+
+REFERENCE           TOGGLE_PRONE
+LANG_TURKISH        "Yere Yatma Aç/Kapa"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_TURKISH        "Basılı Tut: Çömel"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_TURKISH        "Basılı Tut: Yere Yat"
+
+REFERENCE           TURN_LEFT
+LANG_TURKISH        "Sola Dön"
+
+REFERENCE           TURN_RIGHT
+LANG_TURKISH        "Sağa Dön"
+
+REFERENCE           STRAFE
+LANG_TURKISH        "Yan Adım"
+
+REFERENCE           WALL_MARKS
+LANG_TURKISH        "Duvar İzleri"
+
+REFERENCE           EJECTING_BRASS
+LANG_TURKISH        "Kovan Fırlatma"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_TURKISH        "Dinamik Işıklar"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_TURKISH        "Düşük Kaliteli Gökyüzü"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_TURKISH        "Her Kareyi Eşitle"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_TURKISH        "Nvidia sis türü"
+
+REFERENCE           ATTACK
+LANG_TURKISH        "Ateş"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_TURKISH        "Nişan Alma Aç/Kapa"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_TURKISH        "Nişan Al"
+
+REFERENCE           MELEE_ATTACK
+LANG_TURKISH        "Yakın Dövüş Saldırısı"
+
+REFERENCE           RELOAD_WEAPON
+LANG_TURKISH        "Şarjör Değiştir"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_TURKISH        "Yarı Otomatik Aç/Kapa "
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_TURKISH        "Birinci Silahı Seç"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_TURKISH        "İkinci Silahı Seç"
+
+REFERENCE           SELECT_PISTOL
+LANG_TURKISH        "Tabancayı Seç"
+
+REFERENCE           SELECT_GRENADE
+LANG_TURKISH        "El Bombasını Seç"
+
+REFERENCE           NEXT_WEAPON
+LANG_TURKISH        "Sonraki Silah"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_TURKISH        "Önceki Silah"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_TURKISH        "Son Kullanılan Silah"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_TURKISH        "Efekt Sesi"
+
+REFERENCE           MUSIC_VOLUME
+LANG_TURKISH        "Müzik Sesi"
+
+REFERENCE           SOUND_QUALITY
+LANG_TURKISH        "Ses Kalitesi"
+
+REFERENCE           SOUND_PROVIDER
+LANG_TURKISH        "Ses Sağlayıcı"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_TURKISH        "Bu işlem ses"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_TURKISH        "ayarlarını uygulayıp"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_TURKISH        "Ana Menüye döner."
+
+REFERENCE           NOTICE
+LANG_TURKISH        "Bildirim"
+
+REFERENCE           ERROR
+LANG_TURKISH        "Hata"
+
+REFERENCE           EXIT
+LANG_TURKISH        "Çıkış"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_TURKISH        "Bu işlem görüntü"
+
+REFERENCE           RESTART_LEVEL
+LANG_TURKISH        "Bölümü Yeniden Başlat"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_TURKISH        "Son Kaydı Yükle"
+
+REFERENCE           MAIN_MENU
+LANG_TURKISH        "Ana Menü"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_TURKISH        "Görevi Başlatmak İçin Tıkla"
+
+REFERENCE           NEXT_LEVEL
+LANG_TURKISH        "Sonraki Bölüm"
+
+REFERENCE           THIS_WILL_SET
+LANG_TURKISH        "Bu işlem önerilen"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_TURKISH        "görüntü ayarlarını yapıp"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_TURKISH        "Ana Menüye döner."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_TURKISH        "İnternet Oyununa Katıl"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_TURKISH        "LAN Oyununa Katıl"
+
+REFERENCE           DISCONNECT
+LANG_TURKISH        "Bağlantıyı Kes"
+
+REFERENCE           START_NEW_SERVER
+LANG_TURKISH        "Yeni Sunucu Başlat"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_TURKISH        "Çok Oyunculu Seçenekleri"
+
+REFERENCE           MODS
+LANG_TURKISH        "Modlar"
+
+REFERENCE           MODSWITHCOLON
+LANG_TURKISH        "Modlar:"
+
+REFERENCE           SINGLE_PLAYER
+LANG_TURKISH        "Tek Oyunculu"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_TURKISH        "Otomatik Güncelleme İçin Tıkla"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_TURKISH        "Tek Oyunculuya geçilsin mi?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_TURKISH        "Otomatik güncelleme yaması indirilsin mi?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_TURKISH        "Yüklü Sürüm:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_TURKISH        "Mevcut Sürüm:"
+
+REFERENCE           CDKEY
+LANG_TURKISH        "CD ANAHTARI"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_TURKISH        "Şifreleme anahtarını aşağıdaki alana gir."
+
+REFERENCE           KEY
+LANG_TURKISH        "Anahtar:"
+
+REFERENCE           CANCEL
+LANG_TURKISH        "İptal"
+
+REFERENCE           VERIFY
+LANG_TURKISH        "Doğrula"
+
+REFERENCE           NEW_FAVORITE
+LANG_TURKISH        "Yeni Favori"
+
+REFERENCE           NAME1
+LANG_TURKISH        "İsim: "
+
+REFERENCE           IP_ADDRESS
+LANG_TURKISH        "IP Adresi: "
+
+REFERENCE           FILTER_SERVERS
+LANG_TURKISH        "Sunucuları Filtrele"
+
+REFERENCE           VIEW_EMPTY
+LANG_TURKISH        "Boşları Göster:"
+
+REFERENCE           VIEW_FULL
+LANG_TURKISH        "Dolu Göster:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_TURKISH        "Dost Ateşi:  "
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_TURKISH        "Maks. Can Göster:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_TURKISH        "Turnuva Göster:"
+
+REFERENCE           TYPE
+LANG_TURKISH        "Tür:"
+
+REFERENCE           SERVER
+LANG_TURKISH        "Sunucu Adı"
+
+REFERENCE           MAP_NAME
+LANG_TURKISH        "Harita Adı"
+
+REFERENCE           NUMPLAYERS
+LANG_TURKISH        "Oyuncu"
+
+REFERENCE           GET_NEW_LIST
+LANG_TURKISH        "Yeni Liste Al"
+
+REFERENCE           REFRESH_LIST
+LANG_TURKISH        "Listeyi Yenile"
+
+REFERENCE           PASSWORD
+LANG_TURKISH        "Şifre"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_TURKISH        "Favorilere Ekle"
+
+REFERENCE           DEL_FAVORITE
+LANG_TURKISH        "Favoriyi Sil"
+
+REFERENCE           SERVER_INFO
+LANG_TURKISH        "Sunucu Bilgisi"
+
+REFERENCE           FIND_FRIEND
+LANG_TURKISH        "Arkadaş Bul"
+
+REFERENCE           ACCEPT
+LANG_TURKISH        "Kabul Et"
+
+REFERENCE           CONNECTION_TYPE
+LANG_TURKISH        "Bağlantı Türü:"
+
+REFERENCE           LAUNCH
+LANG_TURKISH        "Başlat"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_TURKISH        "Başlatılacak MOD'u seç"
+
+REFERENCE           JOIN_SERVER
+LANG_TURKISH        "Sunucuya Katıl"
+
+REFERENCE           CREATE_SERVER
+LANG_TURKISH        "Sunucu Oluştur"
+
+REFERENCE           ENTER
+LANG_TURKISH        "CD Anahtarı Gir"
+
+REFERENCE           SHOW_SCORES
+LANG_TURKISH        "Skorları Göster:"
+
+REFERENCE           CHAT
+LANG_TURKISH        "Sohbet"
+
+REFERENCE           TEAM_CHAT
+LANG_TURKISH        "Takım Sohbeti"
+
+REFERENCE           QUICK_CHAT
+LANG_TURKISH        "Hızlı Sohbet"
+
+REFERENCE           SHOW_COMPASS
+LANG_TURKISH        "Pusulayı Göster:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_TURKISH        "Takım Bilgisi:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_TURKISH        "Sohbet Simgesi Süresi:"
+
+REFERENCE           NET_DATA_RATE
+LANG_TURKISH        "Ağ Veri Hızı:"
+
+REFERENCE           PLAYER_NAME
+LANG_TURKISH        "Oyuncu Adı"
+
+REFERENCE           REFRESH
+LANG_TURKISH        "Yenile"
+
+REFERENCE           CONTINUE
+LANG_TURKISH        "Devam"
+
+REFERENCE           HIGHQUALITY
+LANG_TURKISH        "Yüksek Kalite"
+
+REFERENCE           FAST
+LANG_TURKISH        "Hızlı"
+
+REFERENCE           FASTEST
+LANG_TURKISH        "En Hızlı"
+
+REFERENCE           CUSTOM
+LANG_TURKISH        "Özel"
+
+REFERENCE           INTERACT
+LANG_TURKISH        "Etkileşim"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_TURKISH        "Varsayılan Kontrolleri Ayarla"
+
+REFERENCE           STANDJUMP
+LANG_TURKISH        "Ayağa Kalk/Zıpla"
+
+REFERENCE           GO_TO_CROUCH
+LANG_TURKISH        "Çömel"
+
+REFERENCE           GO_TO_PRONE
+LANG_TURKISH        "Yere Yat"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_TURKISH        "Seçili oyun yüklensin mi?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_TURKISH        "Seçili favori listeden silinsin mi?"
+
+REFERENCE           VOTE_YES
+LANG_TURKISH        "Evet Oyu Ver"
+
+REFERENCE           VOTE_NO
+LANG_TURKISH        "Hayır Oyu Ver"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_TURKISH        "Atış Hızını Değiştir"
+
+REFERENCE           DRAW_HUD
+LANG_TURKISH        "HUD Göster"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_TURKISH        "Nişangahı Göster"
+
+REFERENCE           QUICK_REFRESH
+LANG_TURKISH        "Hızlı Yenile"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_TURKISH        "Dinamik Işık Kalitesi"
+
+REFERENCE           SHOW_BLOOD
+LANG_TURKISH        "Kanı Göster"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_TURKISH        "Bu işlem dil"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_TURKISH        "değişikliğini uygulayıp"
+
+REFERENCE           LOW
+LANG_TURKISH        "Düşük"
+
+REFERENCE           HIGH
+LANG_TURKISH        "Yüksek"
+
+REFERENCE           EXTRA
+LANG_TURKISH        "Ekstra"
+
+REFERENCE           BILINEAR
+LANG_TURKISH        "Bilineer"
+
+REFERENCE           TRILINEAR
+LANG_TURKISH        "Trilineer"
+
+REFERENCE           ANISOTROPIC
+LANG_TURKISH        "Anizotropik"
+
+REFERENCE           DEFAULT
+LANG_TURKISH        "Varsayılan"
+
+REFERENCE           ENGLISH
+LANG_TURKISH        "İngilizce"
+
+REFERENCE           FRENCH
+LANG_TURKISH        "Fransızca"
+
+REFERENCE           GERMAN
+LANG_TURKISH        "Almanca"
+
+REFERENCE           ITALIAN
+LANG_TURKISH        "İtalyanca"
+
+REFERENCE           SPANISH
+LANG_TURKISH        "İspanyolca"
+
+REFERENCE           BRITISH
+LANG_TURKISH        "İngiliz"
+
+REFERENCE           RUSSIAN
+LANG_TURKISH        "Rusça"
+
+REFERENCE           KOREAN
+LANG_TURKISH        "Korece"
+
+REFERENCE           TAIWANESE
+LANG_TURKISH        "Tayvanca"
+
+REFERENCE           JAPANESE
+LANG_TURKISH        "Japonca"
+
+REFERENCE           CHINESE
+LANG_TURKISH        "Çince"
+
+REFERENCE           THAI
+LANG_TURKISH        "Tayca"
+
+REFERENCE           ON
+LANG_TURKISH        "Açık"
+
+REFERENCE           OFF
+LANG_TURKISH        "Kapalı"
+
+REFERENCE           EVERYTHING
+LANG_TURKISH        "Her Şey"
+
+REFERENCE           MODELS_ONLY
+LANG_TURKISH        "Yalnızca Modeller"
+
+REFERENCE           NONE
+LANG_TURKISH        "Hiçbiri"
+
+REFERENCE           NICEST
+LANG_TURKISH        "En Güzel"
+
+REFERENCE           11KHZ__
+LANG_TURKISH        "11khz (Düşük Kalite, En Az Bellek)"
+
+REFERENCE           22KHZ__
+LANG_TURKISH        "22khz (Normal Kalite, Orta Bellek)"
+
+REFERENCE           44KHZ__
+LANG_TURKISH        "44khz (Yüksek Kalite, En Çok Bellek)"
+
+REFERENCE           MILES_FAST_2D_POSITIONAL_AUDIO
+LANG_TURKISH        "Miles Hızlı 2D Konumsal Ses"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_TURKISH        "Oyun Modu Ayarları"
+
+REFERENCE           SERVER_SETTINGS
+LANG_TURKISH        "Sunucu Ayarları"
+
+REFERENCE           GAME_TYPE
+LANG_TURKISH        "Oyun Modu:  "
+
+REFERENCE           SERVER_NAME
+LANG_TURKISH        "Sunucu Adı:  "
+
+REFERENCE           DEDICATED
+LANG_TURKISH        "Ayrılmış:  "
+
+REFERENCE           PURE
+LANG_TURKISH        "Saf:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_TURKISH        "Maks. Oyuncu:  "
+
+REFERENCE           MINIMUM_PING
+LANG_TURKISH        "Min. Ping:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_TURKISH        "Maks. Ping:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_TURKISH        "Maks. Hız:  "
+
+REFERENCE           PASSWORD1
+LANG_TURKISH        "Şifre:  "
+
+REFERENCE           BOTH
+LANG_TURKISH        "İkisi de"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_TURKISH        "LAN/Kablo/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_TURKISH        "Skor Sınırı (oyuncu puanı):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_TURKISH        "Skor Sınırı (takım puanı):  "
+
+REFERENCE           TIME_LIMIT
+LANG_TURKISH        "Süre Sınırı (dakika):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_TURKISH        "Zorunlu Yeniden Doğma:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_TURKISH        "Dost Göstergeleri:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_TURKISH        "Taşıyıcı Göstergesi:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_TURKISH        "Hazırlık Süresi (saniye):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_TURKISH        "Raunt Süresi (dakika):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_TURKISH        "Raunt Sınırı (raunt):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_TURKISH        "Tek oyunculu Call of Duty'ye geçilsin mi?"
+
+REFERENCE           TO_THE_GAME
+LANG_TURKISH        "oyuna döner."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_TURKISH        "Ceset Sayısı"
+
+REFERENCE           TINY
+LANG_TURKISH        "Çok Az"
+
+REFERENCE           SMALL
+LANG_TURKISH        "Az"
+
+REFERENCE           MEDIUM
+LANG_TURKISH        "Orta"
+
+REFERENCE           LARGE
+LANG_TURKISH        "Çok"
+
+REFERENCE           INSANE
+LANG_TURKISH        "Çılgın"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_TURKISH        "Ayarlar, oyun bir sonraki"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_TURKISH        "sefer başlatıldığında"
+
+REFERENCE           IS_STARTED
+LANG_TURKISH        "uygulanacak."
+
+REFERENCE           JOIN
+LANG_TURKISH        "Katıl"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_TURKISH        "Mevcut tüm ilerleme kaybolacak."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_TURKISH        "Demo Bölümünü Oyna"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_TURKISH        "Konsolu Etkinleştir"
+
+REFERENCE           SUBTITLES
+LANG_TURKISH        "Altyazılar"
+
+REFERENCE           AGGRESSIVE
+LANG_TURKISH        "Agresif"
+
+REFERENCE           JOIN_A_GAME
+LANG_TURKISH        "Bir Oyuna Katıl"
+
+REFERENCE           RESUMEGAME_Q
+LANG_TURKISH        "Oyuna devam edilsin mi?"
+
+REFERENCE           CONNECTION
+LANG_TURKISH        "Bağlantı"
+
+REFERENCE           TYPE1
+LANG_TURKISH        "Tür"
+
+REFERENCE           RESET_TO
+LANG_TURKISH        "Sıfırla:"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_TURKISH        "en uygun değerine."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_TURKISH        "Bölüm yeniden başlatılsın mı?"
+
+REFERENCE           START
+LANG_TURKISH        "Başlat"
+
+REFERENCE           INTERNET
+LANG_TURKISH        "İnternet"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_TURKISH        "Detay Seviyesi:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_TURKISH        "Seçili sunucu favorilere eklensin mi?"
+
+REFERENCE           REFLECT
+LANG_TURKISH        "Yansıtma"
+
+REFERENCE           SHARED
+LANG_TURKISH        "Paylaşımlı"
+
+REFERENCE           KILLCAM
+LANG_TURKISH        "Ölüm Kamerası:  "
+
+REFERENCE           ALLOW_VOTING
+LANG_TURKISH        "Oylamaya İzin Ver:  "
+
+REFERENCE           AUTO_UPDATE
+LANG_TURKISH        "Otomatik Güncelleme"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_TURKISH        "Keskin Nişancı Tüfekleri:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_TURKISH        "Panzerfaust İzni:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_TURKISH        "FG42 İzni:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_TURKISH        "Şifreli:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_TURKISH        "Şifresiz:"
+
+REFERENCE           VIEW_PURE
+LANG_TURKISH        "Yalnızca Saf Sunucular:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_TURKISH        "Dost Ateşi:"
+
+REFERENCE           VIEW_KILLCAM
+LANG_TURKISH        "Ölüm Kamerası:"
+
+REFERENCE           ALL
+LANG_TURKISH        "Tümü"
+
+REFERENCE           MASTER_VOLUME
+LANG_TURKISH        "Ana Ses"
+
+REFERENCE           MODEL_DETAIL
+LANG_TURKISH        "Model Detayı"
+
+REFERENCE           MINIMUM
+LANG_TURKISH        "Asgari"
+
+REFERENCE           UNLIMITED
+LANG_TURKISH        "Sınırsız"
+
+REFERENCE           MAXIMUM
+LANG_TURKISH        "Azami"
+
+REFERENCE           POLISH
+LANG_TURKISH        "Lehçe"
+
+REFERENCE           SAFE
+LANG_TURKISH        "Güvenli"
+
+REFERENCE           SAFE_MODE
+LANG_TURKISH        "Güvenli Mod"
+
+REFERENCE           DEDICATEDONLY
+LANG_TURKISH        "Yalnızca Ayrılmış:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_TURKISH        "Otomatik Takım Dengesi:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_TURKISH        "Düşmanı İzlemeye İzin Ver:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_TURKISH        "Serbest İzlemeye İzin Ver:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_TURKISH        "İndirmeye İzin Ver"
+
+REFERENCE           PRESS_START
+LANG_TURKISH        "START'a Bas"
+
+REFERENCE           PLAYTOUJANE
+LANG_TURKISH        "Toujane'i Oyna"
+
+REFERENCE           SPLIT_SCREEN
+LANG_TURKISH        "Bölünmüş Ekran"
+
+REFERENCE           START_GAME
+LANG_TURKISH        "Oyunu Başlat"
+
+REFERENCE           JOIN_GAME
+LANG_TURKISH        "Oyuna Katıl"
+
+REFERENCE           CYCLE_ITEMS
+LANG_TURKISH        "Eşya Değiştir:  "
+
+REFERENCE           USE_ITEM
+LANG_TURKISH        "Eşya Kullan:  "
+
+REFERENCE           HOLD_BREATH
+LANG_TURKISH        "Nefesini Tut"
+
+REFERENCE           MELEE_BREATH
+LANG_TURKISH        "Yakın Dövüş/Nefes Tut"
+
+REFERENCE           VOICECHAT
+LANG_TURKISH        "Sesli Sohbet"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_TURKISH        "Kayıt Seviyesi"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_TURKISH        "Seviye Ayarı"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_TURKISH        "Seviye Göstergesi"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_TURKISH        "Çok Oyunculu Seçenekleri"
+
+REFERENCE           VOICE
+LANG_TURKISH        "Ses"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_TURKISH        "Sesli Sohbet"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_TURKISH        "Sesli Sohbet:"
+
+REFERENCE           CAMPAIGN
+LANG_TURKISH        "Sefer"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_TURKISH        "Bakış Hassasiyeti"
+
+REFERENCE           VERY_HIGH
+LANG_TURKISH        "Çok Yüksek"
+
+REFERENCE           LOOK_INVERSION
+LANG_TURKISH        "Bakışı Ters Çevir"
+
+REFERENCE           ENABLED
+LANG_TURKISH        "Açık"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_TURKISH        "Açık (Varsayılan)"
+
+REFERENCE           DISABLED
+LANG_TURKISH        "Kapalı"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_TURKISH        "Kapalı (Varsayılan)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_TURKISH        "Kumanda Titreşimi"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_TURKISH        "Çubuk Düzeni"
+
+REFERENCE           CLASSIC
+LANG_TURKISH        "Klasik"
+
+REFERENCE           LEFTY
+LANG_TURKISH        "Solak"
+
+REFERENCE           FINEST_HOUR
+LANG_TURKISH        "Finest Hour"
+
+REFERENCE           DIVER
+LANG_TURKISH        "Dalgıç"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_TURKISH        "Tuş Düzeni"
+
+REFERENCE           SOUTHPAW
+LANG_TURKISH        "Solak"
+
+REFERENCE           LEGACY
+LANG_TURKISH        "Eski"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_TURKISH        "Eski Solak"
+
+REFERENCE           SYSTEM_LINK
+LANG_TURKISH        "Sistem Bağlantısı"
+
+REFERENCE           JOIN_GAME1
+LANG_TURKISH        "Oyuna Katıl"
+
+REFERENCE           CREATE_GAME
+LANG_TURKISH        "Oyun Oluştur"
+
+REFERENCE           SOVIETS
+LANG_TURKISH        "Sovyetler"
+
+REFERENCE           AMERICANS
+LANG_TURKISH        "Amerikalılar"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_TURKISH        "Sonraki Görevi Seç"
+
+REFERENCE           COMPLETED
+LANG_TURKISH        "Tamamlandı"
+
+REFERENCE           LOCKED
+LANG_TURKISH        "Kilitli"
+
+REFERENCE           UNLOCK
+LANG_TURKISH        "Kilidi Aç"
+
+REFERENCE           RESET
+LANG_TURKISH        "Sıfırla"
+
+REFERENCE           LOAD_MISSION
+LANG_TURKISH        "Görev yüklensin mi?"
+
+REFERENCE           STATUS
+LANG_TURKISH        "Durum:"
+
+REFERENCE           NOT_STARTED
+LANG_TURKISH        "Başlanmadı"
+
+REFERENCE           IN_PROGRESS
+LANG_TURKISH        "Devam Ediyor"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_TURKISH        "Acemi Tamamlandı"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_TURKISH        "Asker Tamamlandı"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_TURKISH        "Tecrübeli Tamamlandı"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_TURKISH        "Kıdemli Tamamlandı"
+
+REFERENCE           ASPECT_RATIO
+LANG_TURKISH        "En Boy Oranı"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_TURKISH        "Doku Çözünürlüğü"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_TURKISH        "Normal Harita Çözünürlüğü"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_TURKISH        "Yansıma Haritası Çözünürlüğü"
+
+REFERENCE           VERY_LOW
+LANG_TURKISH        "Çok Düşük"
+
+REFERENCE           AUTO
+LANG_TURKISH        "Otomatik"
+
+REFERENCE           STANDARD
+LANG_TURKISH        "Standart"
+
+REFERENCE           WIDE_16_9
+LANG_TURKISH        "Geniş 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_TURKISH        "Geniş 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_TURKISH        "Menü bulunamadı!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_TURKISH        "Duruş Yukarı/Zıpla"
+
+REFERENCE           USE_RELOAD
+LANG_TURKISH        "Kullan/Şarjör Değiştir"
+
+REFERENCE           SWITCH_WEAPON
+LANG_TURKISH        "Silah Değiştir"
+
+REFERENCE           THROW_GRENADE
+LANG_TURKISH        "El Bombası At"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_TURKISH        "Bomba Türünü Değiştir"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_TURKISH        "Nişan Al"
+
+REFERENCE           FIRE_WEAPON
+LANG_TURKISH        "Ateş Et"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_TURKISH        "Hedefler/Menü"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_TURKISH        "Zorluğu Değiştir"
+
+REFERENCE           RIGHT
+LANG_TURKISH        "Sağ"
+
+REFERENCE           MOVE_FORWARD
+LANG_TURKISH        "İleri Git"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_TURKISH        "Sola/Sağa Dön"
+
+REFERENCE           MOVE_BACK
+LANG_TURKISH        "Geri Git"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_TURKISH        "Sola/Sağa Yan Adım"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_TURKISH        "Daha fazla oyuncu bekleniyor"
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_TURKISH        "Maçın başlamasına:"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_TURKISH        "Xbox Live Lobisi"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_TURKISH        "Hızlı Maç: Standart"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_TURKISH        "Rütbeni etkilemeyen bir Hızlı Maç oyna"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_TURKISH        "Hızlı Maç: Dereceli"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_TURKISH        "Rütbeni etkileyen bir Hızlı Maç oyna"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_TURKISH        "Özel Maç: Standart"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_TURKISH        "Rütbeni etkilemeyen bir Özel Maç oyna"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_TURKISH        "Özel Maç: Dereceli"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_TURKISH        "Rütbeni etkileyen bir Özel Maç oyna"
+
+REFERENCE           TIME_LIMIT1
+LANG_TURKISH        "Süre Sınırı"
+
+REFERENCE           2_MINUTES
+LANG_TURKISH        "2 Dakika"
+
+REFERENCE           3_MINUTES
+LANG_TURKISH        "3 Dakika"
+
+REFERENCE           4_MINUTES
+LANG_TURKISH        "4 Dakika"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_TURKISH        "4 Dakika (Varsayılan)"
+
+REFERENCE           5_MINUTES
+LANG_TURKISH        "5 Dakika"
+
+REFERENCE           10_MINUTES
+LANG_TURKISH        "10 Dakika"
+
+REFERENCE           15_MINUTES
+LANG_TURKISH        "15 Dakika"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_TURKISH        "15 Dakika (Varsayılan)"
+
+REFERENCE           30_MINUTES
+LANG_TURKISH        "30 Dakika"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_TURKISH        "30 Dakika (Varsayılan)"
+
+REFERENCE           45_MINUTES
+LANG_TURKISH        "45 Dakika"
+
+REFERENCE           1_HOUR
+LANG_TURKISH        "1 Saat"
+
+REFERENCE           SCORE_LIMIT
+LANG_TURKISH        "Skor Sınırı"
+
+REFERENCE           5_POINTS
+LANG_TURKISH        "5 Puan"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_TURKISH        "5 Puan (Varsayılan)"
+
+REFERENCE           10_POINTS
+LANG_TURKISH        "10 Puan"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_TURKISH        "10 Puan (Varsayılan)"
+
+REFERENCE           15_POINTS
+LANG_TURKISH        "15 Puan"
+
+REFERENCE           20_POINTS
+LANG_TURKISH        "20 Puan"
+
+REFERENCE           25_POINTS
+LANG_TURKISH        "25 Puan"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_TURKISH        "25 Puan (Varsayılan)"
+
+REFERENCE           30_POINTS
+LANG_TURKISH        "30 Puan"
+
+REFERENCE           50_POINTS
+LANG_TURKISH        "50 Puan"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_TURKISH        "50 Puan (Varsayılan)"
+
+REFERENCE           100_POINTS
+LANG_TURKISH        "100 Puan"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_TURKISH        "100 Puan (Varsayılan)"
+
+REFERENCE           200_POINTS
+LANG_TURKISH        "200 Puan"
+
+REFERENCE           300_POINTS
+LANG_TURKISH        "300 Puan"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_TURKISH        "300 Puan (Varsayılan)"
+
+REFERENCE           400_POINTS
+LANG_TURKISH        "400 Puan"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_TURKISH        "400 Puan (Varsayılan)"
+
+REFERENCE           450_POINTS
+LANG_TURKISH        "450 Puan"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_TURKISH        "450 Puan (Varsayılan)"
+
+REFERENCE           600_POINTS
+LANG_TURKISH        "600 Puan"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_TURKISH        "600 Puan (Varsayılan)"
+
+REFERENCE           800_POINTS
+LANG_TURKISH        "800 Puan"
+
+REFERENCE           1000_POINTS
+LANG_TURKISH        "1000 Puan"
+
+REFERENCE           SIGN_IN
+LANG_TURKISH        "Oturum Aç"
+
+REFERENCE           QUICK_OPTIONS
+LANG_TURKISH        "Hızlı Seçenekler"
+
+REFERENCE           5_ROUNDS
+LANG_TURKISH        "5 Raunt"
+
+REFERENCE           10_ROUNDS
+LANG_TURKISH        "10 Raunt"
+
+REFERENCE           15_ROUNDS
+LANG_TURKISH        "15 Raunt"
+
+REFERENCE           20_ROUNDS
+LANG_TURKISH        "20 Raunt"
+
+REFERENCE           ROUND_LENGTH1
+LANG_TURKISH        "Raunt Süresi"
+
+REFERENCE           ROUND_LIMIT1
+LANG_TURKISH        "Raunt Sınırı"
+
+REFERENCE           PLAYERS
+LANG_TURKISH        "Oyuncular"
+
+REFERENCE           MODIFIERS
+LANG_TURKISH        "Değiştiriciler"
+
+REFERENCE           MAPS
+LANG_TURKISH        "Haritalar"
+
+REFERENCE           RANDOM
+LANG_TURKISH        "Rastgele"
+
+REFERENCE           BELTOT_FRANCE
+LANG_TURKISH        "Beltot, Fransa"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_TURKISH        "Brecourt, Fransa"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_TURKISH        "Burgonya, Fransa"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_TURKISH        "Carentan, Fransa"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_TURKISH        "Kuzey Caen, Fransa"
+
+REFERENCE           CAEN_FRANCE
+LANG_TURKISH        "Caen, Fransa"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_TURKISH        "St. Mere Eglise, Fransa"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_TURKISH        "Matmata, Tunus"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_TURKISH        "Toujane, Tunus"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_TURKISH        "El Alamein, Mısır"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_TURKISH        "Leningrad, Rusya"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_TURKISH        "Moskova, Rusya"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_TURKISH        "Stalingrad, Rusya"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_TURKISH        "Villers-Bocage, Fransa"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_TURKISH        "Beltot, Fransa"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_TURKISH        "Brecourt, Fransa"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_TURKISH        "Burgonya, Fransa"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_TURKISH        "Carentan, Fransa"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_TURKISH        "Kuzey Caen, Fransa"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_TURKISH        "Caen, Fransa"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_TURKISH        "St. Mere Eglise, Fransa"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_TURKISH        "Matmata, Tunus"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_TURKISH        "Toujane, Tunus"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_TURKISH        "El Alamein, Mısır"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_TURKISH        "Leningrad, Rusya"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_TURKISH        "Moskova, Rusya"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_TURKISH        "Stalingrad, Rusya"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_TURKISH        "Villers-Bocage, Fransa"
+
+REFERENCE           GAME_TYPES
+LANG_TURKISH        "Oyun Modları"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_TURKISH        "Oyun modu rastgele seçilecek."
+
+REFERENCE           DEATHMATCH
+LANG_TURKISH        "Ölüm Maçı"
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_TURKISH        "Tek başınasın.  Herkesi yok et."
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_TURKISH        "Takım Ölüm Maçı"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_TURKISH        "Mihver, Müttefiklere karşı.  Düşman takımı yok et."
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_TURKISH        "Bayrak Kapmaca"
+
+REFERENCE           CTF_DESC
+LANG_TURKISH        "Kendi bayrağını savunurken düşman bayrağını al.  Düşman bayrağı sendeyken kendi bayrağına dokunursan bayrağı kapmış olursun."
+
+REFERENCE           HEADQUARTERS
+LANG_TURKISH        "Karargah"
+
+REFERENCE           HQ_DESC
+LANG_TURKISH        "Takımlar puan için telsiz kurup savunmak üzere yarışır.  Düşman takım telsiz kurarsa onu yok etmelisin."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_TURKISH        "Ara ve Yok Et"
+
+REFERENCE           SD_DESC
+LANG_TURKISH        "Müttefikler patlayıcı kurarak Mihverin elindeki hedefleri yok etmeye çalışır.  Patlayıcı kurulursa Mihver onu imha etmelidir."
+
+REFERENCE           CUSTOM_MATCH
+LANG_TURKISH        "Özel Maç"
+
+REFERENCE           START_GAME_LOBBY
+LANG_TURKISH        "Oyun Lobisini Başlat"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_TURKISH        "Oyun Modunu Değiştir"
+
+REFERENCE           GAME_SETUP
+LANG_TURKISH        "Oyun Ayarları"
+
+REFERENCE           LOCATION
+LANG_TURKISH        "Konum:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_TURKISH        "Ayarlar uygulansın mı?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_TURKISH        "Ayarlar, oyun bir sonraki sefer"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_TURKISH        "başlatıldığında uygulanacak."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_TURKISH        "Sesli sohbet devre dışı kalacak, çünkü"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_TURKISH        "ağ ayarların sesli sohbeti"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_TURKISH        "desteklemek için çok düşük."
+
+REFERENCE           VOICE_CHAT
+LANG_TURKISH        "Sesli Sohbet"
+
+REFERENCE           CHANGE_WEAPON
+LANG_TURKISH        "Silah Değiştir"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_TURKISH        "Dil ayarları uygulansın mı?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_TURKISH        "Kış Savaşı"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_TURKISH        "Moskova yakınları, SSCB - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_TURKISH        "Kızıl Ordu Eğitimi"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_TURKISH        "Anavatan için savaşmayı öğren."
+
+REFERENCE           MISSION_01_02
+LANG_TURKISH        "Yıkım"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_TURKISH        "Düşman saldırısını püskürt ve tahkimatlarını yık."
+
+REFERENCE           MISSION_02
+LANG_TURKISH        "El Alamein Muharebesi"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_TURKISH        "Kuzey Mısır - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_TURKISH        "Oyalama Baskını"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_TURKISH        "Siperlere hücum et ve düşmanın ikmal deposuna baskın yap."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_TURKISH        "Hattı Tutmak"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_TURKISH        "El Alamein'in güneyindeki İngiliz hattında küçük bir çöl köyünü savun."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_TURKISH        "Supercharge Harekatı"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_TURKISH        "Tanklarının Alamein hattını yarmasına yardım et."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_TURKISH        "Başlangıcın Sonu"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_TURKISH        "Akdeniz kıyısındaki El Daba kasabasını ele geçir."
+
+REFERENCE           MISSION_03_TITLE
+LANG_TURKISH        "Bir Adım Bile Geri Yok!"
+
+REFERENCE           MISSION_03_LOCATION
+LANG_TURKISH        "Stalingrad, SSCB - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_TURKISH        "Hattı Onarmak"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_TURKISH        "Kopan sahra telefonu hattını onar ve düşman tanklarını yapışkan bombalarla yok et."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_TURKISH        "1 Numaralı Tren İstasyonu"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_TURKISH        "Boru hattından sız ve tren sahasını geri al."
+
+REFERENCE           MISSION_04_TITLE
+LANG_TURKISH        "Kale Stalingrad"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_TURKISH        "Stalingrad, SSCB - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_TURKISH        "Şehir Merkezi Saldırısı"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_TURKISH        "Şehirdeki bir dizi apartman bloğunu geri al, ardından düşmanın ikmal deposuna yapılan saldırıyı destekle."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_TURKISH        "Stalingrad Belediye Binası"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_TURKISH        "Sokaklarda savaşarak Belediye Binasına ilerle."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_TURKISH        "Yoldaş Keskin Nişancı"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_TURKISH        "Belediye Binasının savunmasını desteklemek için keskin nişancı tüfeği kullan."
+
+REFERENCE           MISSION_05_TITLE
+LANG_TURKISH        "Tank Filoları"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_TURKISH        "Kuzeydoğu Libya - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_TURKISH        "Crusader Hücumu"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_TURKISH        "Libya çölünde Afrika Kolordusu'nun üstün tanklarıyla çarpış."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_TURKISH        "88 Sırtı"
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_TURKISH        "Libya'da bir çöl sırtındaki 88 mm'lik tanksavar toplarının etrafından dolaş ve onları yok et."
+
+REFERENCE           MISSION_06_TITLE
+LANG_TURKISH        "Rommel'in Son Direnişi"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_TURKISH        "Orta Tunus - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_TURKISH        "Zırhlı Araçla Kaçış"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_TURKISH        "Ele geçirilmiş bir zırhlı araçla Toujane'den çekil."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_TURKISH        "Toujane'i Geri Almak"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_TURKISH        "Afrika Kolordusu'nu Toujane kasabasından püskürt."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_TURKISH        "Matmata Saldırısı"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_TURKISH        "Tunus'a giden Matmata yolunu güvenceye al ve uçaksavar topuyla düşman uçaklarını düşür."
+
+REFERENCE           MISSION_07_TITLE
+LANG_TURKISH        "D-Day"
+
+REFERENCE           MISSION_07_LOCATION
+LANG_TURKISH        "Normandiya, Fransa - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_TURKISH        "Pointe du Hoc Muharebesi"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_TURKISH        "Kıyı toplarını bul ve yok et, düşmanın elindeki sığınakları güvenceye al."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_TURKISH        "Pointe'u Savunmak"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_TURKISH        "Pointe du Hoc'ta büyük bir karşı saldırıyı püskürt."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_TURKISH        "Silo"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_TURKISH        "Köyü ele geçir, ardından karşı saldırı sırasında yıkık silonun tepesinden düşman havan ekiplerini vur."
+
+REFERENCE           MISSION_08_TITLE
+LANG_TURKISH        "Caen Muharebesi"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_TURKISH        "Normandiya, Fransa - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_TURKISH        "Savaş Esirleri"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_TURKISH        "Beltot kasabasında keşif yap, ardından yaralı Amerikalıları taşımak için bir kamyon bul."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_TURKISH        "Kavşak"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_TURKISH        "Anctoville'deki kavşağı güvenceye al ve bir Alman telsiz istasyonunu etkisiz hale getir."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_TURKISH        "Tiger"
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_TURKISH        "St. Louet kasabasındaki belediye binasını, kiliseyi, postaneyi ve Alman sahra karargahını ele geçir. "
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_TURKISH        "Tugay Kutusu"
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_TURKISH        "Bir Alman sahra karargahını ele geçir, ardından düşmanın karşı saldırılarını püskürt."
+
+REFERENCE           MISSION_09_TITLE
+LANG_TURKISH        "Tepe 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_TURKISH        "Hürtgen Ormanı, Almanya  - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_TURKISH        "Tepe 400'ün eteğindeki kasabayı oda oda, ev ev temizle."
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_TURKISH        "Tepeye kadar savaşarak ilerle ve tepeyi tutan Alman kuvvetlerini yok et."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_TURKISH        "Tepe 400 Muharebesi"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_TURKISH        "Dost kuvvetler gelene kadar Tepe 400'ün zirvesinde birçok karşı saldırıyı püskürt."
+
+REFERENCE           MISSION_10_TITLE
+LANG_TURKISH        "Ren'i Geçmek"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_TURKISH        "Wallendar, Almanya - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_TURKISH        "Geçiş Noktası"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_TURKISH        "Alman kasabası Wallendar'ı ele geçir ve Müttefikler için Ren Nehri üzerinde bir geçiş noktasını güvenceye al."
+
+REFERENCE           SELECT_LEVEL
+LANG_TURKISH        "Bölüm Seç"
+
+REFERENCE           BINOCULARS
+LANG_TURKISH        "Dürbün"
+
+REFERENCE           VETERAN_DESC
+LANG_TURKISH        "Hayatta kalamayacaksın."
+
+REFERENCE           SKILLED
+LANG_TURKISH        "Yetenekli"
+
+REFERENCE           REGULAR_DESC
+LANG_TURKISH        "Alman savaş makinesini"
+
+REFERENCE           SKILLED_DESC
+LANG_TURKISH        "Savaştaki yeteneklerin"
+
+REFERENCE           HARDENED_DESC
+LANG_TURKISH        "Yeteneklerin sonuna kadar"
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_TURKISH        "Nişan Alırken Otomatik Nişan"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_TURKISH        "Zorluk: Asker"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_TURKISH        "Zorluk: Yetenekli"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_TURKISH        "Zorluk: Tecrübeli"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_TURKISH        "Zorluk: Kıdemli"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_TURKISH        "Yetenekli Tamamlandı"
+
+REFERENCE           REGULAR_DESC_2
+LANG_TURKISH        "zorlanmadan ezeceksin."
+
+REFERENCE           SKILLED_DESC_2
+LANG_TURKISH        "sınanacak."
+
+REFERENCE           HARDENED_DESC_2
+LANG_TURKISH        "zorlanacak."
+
+REFERENCE           REGULAR_DESC_3
+LANG_TURKISH        "Birinci şahıs aksiyon oyunlarında"
+
+REFERENCE           REGULAR_DESC_4
+LANG_TURKISH        "yeni olan oyuncular için."
+
+REFERENCE           MISSION_SELECT
+LANG_TURKISH        "Görev Seçimi"
+
+REFERENCE           USA_NAME
+LANG_TURKISH        "Onbaşı Bill Taylor"
+
+REFERENCE           BRIT_NAME
+LANG_TURKISH        "Çavuş John Davis"
+
+REFERENCE           BRIT_NAME_2
+LANG_TURKISH        "Komutan David Welsh, 'Fox Three'"
+
+REFERENCE           USSR_NAME
+LANG_TURKISH        "Er Vasili Ivanovich Koslov"
+
+REFERENCE           WEAPON_MENU
+LANG_TURKISH        "Silah Menüsü"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_TURKISH        "Dinamik Işık Sayısı"
+
+REFERENCE           RED
+LANG_TURKISH        "Kırmızı"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_TURKISH        "Nişangahı Etkinleştir"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_TURKISH        "Nişangah Rengi"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_TURKISH        "DirectX® 7 Modunu Zorla"
+
+REFERENCE           AUTOMATIC
+LANG_TURKISH        "Otomatik"
+
+REFERENCE           MANUAL
+LANG_TURKISH        "Elle"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_TURKISH        "Görev Seçim Menüsü"
+
+REFERENCE           NEXT_MISSION
+LANG_TURKISH        "Sonraki Görev"
+
+REFERENCE           CONTINUE_MISSION
+LANG_TURKISH        "Göreve Devam Et"
+
+REFERENCE           PROFILE_WARNING
+LANG_TURKISH        "Geçerli bir profille oturum açmadın.\nOturum açmazsan ilerlemeni\nkaydedemezsin. \nDevam etmek istiyor musun?"
+
+REFERENCE           QUIT_WARNING
+LANG_TURKISH        "Çıkmak istediğinden emin misin?"
+
+REFERENCE           WARNING
+LANG_TURKISH        "Uyarı"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_TURKISH        "Bayrak Sınırı:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_TURKISH        "Yeniden başlatılsın mı?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_TURKISH        "Şimdi yeniden başlatırsan, "
+
+REFERENCE           RESTART_TEXT_2
+LANG_TURKISH        "bu görevde yaptığın tüm "
+
+REFERENCE           RESTART_TEXT_3
+LANG_TURKISH        "ilerlemeyi kaybedeceksin."
+
+REFERENCE           CONTINUE_SAVING
+LANG_TURKISH        "Kaydetmeye devam edilsin mi?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_TURKISH        "Şimdi kaydedersen, "
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_TURKISH        "son kontrol noktasından bu yana "
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_TURKISH        "yaptığın ilerlemeyi kaybedeceksin. "
+
+REFERENCE           CROSSHAIR
+LANG_TURKISH        "Nişangah"
+
+REFERENCE           SCORE_LIMIT1
+LANG_TURKISH        "Skor Sınırı:"
+
+REFERENCE           TIME_LIMIT2
+LANG_TURKISH        "Süre Sınırı:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_TURKISH        "Raunt Sınırı:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_TURKISH        "Raunt Süresi:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_TURKISH        "Yansıtılan Hasar"
+
+REFERENCE           SHARED_DAMAGE
+LANG_TURKISH        "Paylaşılan Hasar"
+
+REFERENCE           SERVER_INFORMATION
+LANG_TURKISH        "Sunucu Bilgisi"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_TURKISH        "Kayıt Cihazı Seç"
+
+REFERENCE           SAVE_ERROR
+LANG_TURKISH        "Varsayılan kayıt cihazına yazılamıyor."
+
+REFERENCE           EXTRA_LOW
+LANG_TURKISH        "Ekstra Düşük"
+
+REFERENCE           RETRY_SAVE
+LANG_TURKISH        "Yeniden Kaydetmeyi Dene"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_TURKISH        "Kaydetmeden çık"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_TURKISH        "Kaydetmeden devam et."
+
+REFERENCE           FIND_GAME
+LANG_TURKISH        "Oyun Bul"
+
+REFERENCE           SCOREBOARD
+LANG_TURKISH        "Skor Tablosu"
+
+REFERENCE           EASY
+LANG_TURKISH        "Kolay"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_TURKISH        "Zorluk: Kolay"
+
+REFERENCE           COMPLETED_EASY
+LANG_TURKISH        "Kolay Tamamlandı"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_TURKISH        "Hile Açıldı"
+
+REFERENCE           HOST_NAME
+LANG_TURKISH        "Sunucu"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_TURKISH        "&&1 oyuncunun hazır olması gerekiyor"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_TURKISH        "1 oyuncunun daha hazır olması gerekiyor"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_TURKISH        "Maç başlamak üzere"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_TURKISH        "Oyun lobisine katılınıyor"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_TURKISH        "Duman Kenarlarını Yumuşat"
+
+REFERENCE           WORLD_ONLY
+LANG_TURKISH        "Yalnızca Dünya"
+
+REFERENCE           PLAYER_SELECT
+LANG_TURKISH        "Oyuncu Seçimi"
+
+REFERENCE           NEW
+LANG_TURKISH        "Yeni"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_TURKISH        "Yeni Oyuncu Adı"
+
+REFERENCE           DELETE_PROFILE
+LANG_TURKISH        "Seçili profil silinsin mi?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_TURKISH        "Aynı isimde bir profil zaten var"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_TURKISH        "Boş profil yuvası yok.\n\nÖnce eski bir profili kaldır."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_TURKISH        "Profil oluşturulamadı.\n\nDiskin dolu olmadığından ve\ndosya yazma iznin olduğundan emin ol.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_TURKISH        "Profil silinemedi.\n\nSalt okunur dosyalar olabilir\nveya dosya yazma iznin olmayabilir.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_TURKISH        "Sis Bombası At"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_TURKISH        "Parçalı El Bombası At"
+
+REFERENCE           LOADING_DOTS
+LANG_TURKISH        "Yükleniyor..."
+
+REFERENCE           CONNECTION_COLON
+LANG_TURKISH        "Bağlantı:  "
+
+REFERENCE           RANKING
+LANG_TURKISH        "Sıralama:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_TURKISH        "Şimdi çıkarsan, "
+
+REFERENCE           CONTINUE_QUIT
+LANG_TURKISH        "Oyundan çıkılsın mı?"
+
+REFERENCE           RETURN
+LANG_TURKISH        "Oyuna dön"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_TURKISH        "Dereceli Oyun Bul"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_TURKISH        "Standart Oyun Bul"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_TURKISH        "Arkadaşlarını davet edebileceğin derecesiz bir maç bul."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_TURKISH        "Rekabetçi oyun için dereceli bir maç bul. Dereceli maçlara arkadaş davet edilemez."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_TURKISH        "Oynanacak oyun modunu seç."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_TURKISH        "Özel İçerikler"
+
+REFERENCE           MELEE_STEADY
+LANG_TURKISH        "Yakın Dövüş/Keskin Nişancı Tüfeğini Sabitle"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_TURKISH        "Keskin Nişancı Tüfeğini Sabitle"
+
+REFERENCE           GAME_OPTIONS
+LANG_TURKISH        "Oyun Seçenekleri"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_TURKISH        "Oyuncu Profili Oluştur"
+
+REFERENCE           ANTIALIASING
+LANG_TURKISH        "Kenar Yumuşatma"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_TURKISH        "SLI İçin En İyileştir"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_TURKISH        "Devam Etmek İçin Tıkla"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_TURKISH        "Call of Duty 2 oynamak için bir oyuncu profiline ihtiyacın var."
+
+REFERENCE           SELECT_PROFILE
+LANG_TURKISH        "Profil Seç"
+
+REFERENCE           KEY_CODE
+LANG_TURKISH        "Ürün Anahtarı"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_TURKISH        "Ürün Anahtarını Gir"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_TURKISH        "Ürün anahtarını aşağıdaki alana gir."
+
+REFERENCE           11KHZ
+LANG_TURKISH        "11KHZ (Düşük Kalite)"
+
+REFERENCE           22KHZ
+LANG_TURKISH        "22KHZ (Orta Kalite)"
+
+REFERENCE           44KHZ
+LANG_TURKISH        "44KHZ (Yüksek Kalite)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_TURKISH        "Oyundayken oyuncu profili değiştirilemez."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_TURKISH        "Mevcut oyundan çıkılsın mı?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_TURKISH        "Ölüyken ayarlar değiştirilemez"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_TURKISH        "Bir bölüm yüklemek, henüz tamamlamadığın bir bölümdeki ilerlemeni kaybetmene neden olur."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_TURKISH        "İngiliz seferi Görev Seçim Menüsünde açıldı."
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_TURKISH        "Amerikan seferi Görev Seçim Menüsünde açıldı."
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_TURKISH        "İngiliz seferini tamamladın."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_TURKISH        "Sovyet seferini tamamladın."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_TURKISH        "Sovyet seferini tamamladın. Amerikan seferi Görev Seçim Menüsünde açıldı."
+
+REFERENCE           CONGRATULATIONS
+LANG_TURKISH        "Tebrikler"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_TURKISH        "Standart Maç Bul"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_TURKISH        "Dereceli Maç Bul"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_TURKISH        "Sunucu çalışırken ayarlar"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_TURKISH        "değiştirilemez."
+
+REFERENCE           SHADOWS
+LANG_TURKISH        "Gölgeler"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_TURKISH        "Ekran Yenileme Hızı"
+
+REFERENCE           EXTRAS
+LANG_TURKISH        "Ekstralar"
+
+REFERENCE           CROUCH_PRONE
+LANG_TURKISH        "Çömel/Yere Yat"
+
+REFERENCE           JUMP
+LANG_TURKISH        "Zıpla"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_TURKISH        "Görüntü İşleme Yöntemi"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_TURKISH        "'En İyi Sistem Ayarları' kullanmanı öneririz.  Ayarları elle değiştirmek düşük performansa yol açabilir."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_TURKISH        "Zorluğu değiştirmek mevcut bölümü yeniden başlatır."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_TURKISH        "Benzer profillere sahip oyuncularla eğlencesine oyna."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_TURKISH        "TrueSkill™ sıralamanı yükseltmek için rekabetçi maçlar oyna."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_TURKISH        "Hızlıca bir oyuna gir. Oyun ayarları rastgele seçilir."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_TURKISH        "Belirlediğin oyun ayarlarına sahip bir oturum bul."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_TURKISH        "Oyun Modu Seç"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_TURKISH        "Maç Türü Seç"
+
+REFERENCE           PLAYER_MATCH
+LANG_TURKISH        "Oyuncu Maçı"
+
+REFERENCE           RANKED_MATCH
+LANG_TURKISH        "Dereceli Maç"
+
+REFERENCE           QUICK_MATCH
+LANG_TURKISH        "Hızlı Maç"
+
+REFERENCE           SPECTATOR_MODE
+LANG_TURKISH        "İzleyici Modu"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_TURKISH        "Çevrimiçi oyun sırasında oyun deneyimi değişebilir."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_TURKISH        "Doku Ayarları"
+
+ENDMARKER

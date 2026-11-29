@@ -1,0 +1,420 @@
+// Croatian translation of CoD2 exe.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_CROATIAN       "Server je pun."
+
+REFERENCE           KEYWAIT
+LANG_CROATIAN       "Čekam novu tipku. ESCAPE za odustajanje ili BACKSPACE za brisanje"
+
+REFERENCE           KEYCHANGE
+LANG_CROATIAN       "ENTER ili KLIK za promjenu"
+
+REFERENCE           YES
+LANG_CROATIAN       "Da"
+
+REFERENCE           NO
+LANG_CROATIAN       "Ne"
+
+REFERENCE           ALL
+LANG_CROATIAN       "Sve"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_CROATIAN       "Čekanje odgovora glavnog servera"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_CROATIAN       "Dohvaćanje podataka o serverima: &&1 (ESC za odustajanje)"
+
+REFERENCE           REFRESHTIME
+LANG_CROATIAN       "Vrijeme osvježavanja: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_CROATIAN       "Ključ izgleda ispravno."
+
+REFERENCE           CDKEYINVALID
+LANG_CROATIAN       "Ključ ne izgleda ispravno."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_CROATIAN       "Čini se da je zadnja spremljena igra obrisana. Učitaj drugu spremljenu igru iz izbornika Učitaj igru ili započni novu igru."
+
+REFERENCE           FAVORITELISTFULL
+LANG_CROATIAN       "Popis omiljenih je pun."
+
+REFERENCE           FAVORITEADDED
+LANG_CROATIAN       "Server je dodan u omiljene."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_CROATIAN       "Preuzimanje ažuriranja: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_CROATIAN       "Spajanje na: &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_CROATIAN       "Čekanje veze...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_CROATIAN       "Čekanje odgovora servera...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_CROATIAN       "Čekanje stanja igre..."
+
+REFERENCE           SAYTEAM
+LANG_CROATIAN       "timski chat"
+
+REFERENCE           SAY
+LANG_CROATIAN       "chat"
+
+REFERENCE           GAMESAVED
+LANG_CROATIAN       "Igra spremljena"
+
+REFERENCE           PLAYERKICKED
+LANG_CROATIAN       "Igrač izbačen."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_CROATIAN       "Domaćina nije moguće izbaciti."
+
+REFERENCE           SERVERKILLED
+LANG_CROATIAN       "Server je ugašen."
+
+REFERENCE           SERVERQUIT
+LANG_CROATIAN       "Server je zatvoren"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_CROATIAN       "Klijent je odspojen sa svog lokalnog servera."
+
+REFERENCE           ENDOFGAME
+LANG_CROATIAN       "kraj igre"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_CROATIAN       "Server nema CD"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_CROATIAN       "Ponovno pokretanje servera zbog prelijevanja vremena"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_CROATIAN       "Ponovno pokretanje servera zbog prelijevanja: &&1."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_CROATIAN       "Neispravno preuzimanje sa servera za ažuriranje"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_CROATIAN       "Nije moguće preuzeti &&1 jer je automatsko preuzimanje isključeno na klijentu.\n\nTu datoteku moraš nabaviti negdje drugdje prije spajanja na ovaj server ili u postavkama uključiti automatsko preuzimanje."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_CROATIAN       "Nije moguće automatski preuzeti IWD datoteku igre &&1."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_CROATIAN       "Nije moguće preuzeti &&1 jer je automatsko preuzimanje isključeno na serveru.\n\nTu datoteku moraš nabaviti negdje drugdje prije spajanja na ovaj čisti server."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_CROATIAN       "Nije moguće preuzeti &&1 jer je automatsko preuzimanje isključeno na serveru.\n\nIsključi automatsko preuzimanje u postavkama i možda se možeš spojiti ako već imaš tu datoteku."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_CROATIAN       "Datoteka &&1 za automatsko preuzimanje nije pronađena na serveru."
+
+REFERENCE           DISCONNECTED
+LANG_CROATIAN       "Sesija igre više nije dostupna"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_CROATIAN       "Otkriven nečisti klijent. Neispravne .IWD datoteke!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_CROATIAN       "Izgubljene pouzdane naredbe"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_CROATIAN       "Nije moguće potvrditi čisti klijent!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_CROATIAN       "Preljev naredbi servera"
+
+REFERENCE           TIMEDOUT
+LANG_CROATIAN       "Isteklo vrijeme"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_CROATIAN       "Preljev poruka servera"
+
+REFERENCE           LOCAL
+LANG_CROATIAN       "Lokalno"
+
+REFERENCE           FAVORITES
+LANG_CROATIAN       "Omiljeni"
+
+REFERENCE           NETSOURCE
+LANG_CROATIAN       "Izvor:     &&1"
+
+REFERENCE           SERVERFILTER
+LANG_CROATIAN       "Filtar: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_CROATIAN       "(nema spremljenih igara)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_CROATIAN       "Čekanje provjere ključa"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_CROATIAN       "Server odspojen - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_CROATIAN       "Server odspojen"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_CROATIAN       "Pokretanje zvučnog sustava Miles nije uspjelo.\nIgra za jednog igrača ne radi ispravno bez zvuka.\nProvjeri imaš li najnovije upravljačke programe zvučne kartice i instaliran DirectX."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_CROATIAN       "Nije moguće učitati &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_CROATIAN       "Provjeri pokrećeš li Call of Duty iz ispravne mape."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_CROATIAN       "Nema dovoljno memorije."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_CROATIAN       "Nije moguće zauzeti memoriju za hunk podatke (MB: &&1)."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_CROATIAN       "Nije moguće učitati OpenGL.  Provjeri imaš li najnovije upravljačke programe za grafičku karticu s web stranice proizvođača."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_CROATIAN       "Nije moguće registrirati klasu prozora. Ovo je greška sustava Microsoft Windows(TM). Možda trebaš ponovno pokrenuti računalo."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_CROATIAN       "Nije moguće stvoriti prozor. Ovo je greška sustava Microsoft Windows(TM). Možda trebaš ponovno pokrenuti računalo."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_CROATIAN       "Instaliraj najnovije upravljačke programe za grafičku karticu, ali prvo deinstaliraj stare.  Ako već imaš najnovije, potpuno ih deinstaliraj i zatim ponovno instaliraj.  To rješava većinu problema.  Ako igra i dalje ne radi, možda tvoja grafička kartica nema minimalne potrebne mogućnosti.  Više informacija, uključujući popis podržanih grafičkih kartica, potraži u datoteci readme."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_CROATIAN       "Čini se da tvojoj grafičkoj kartici nedostaje jedna ili više mogućnosti potrebnih za pokretanje igre Call of Duty."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_CROATIAN       "Pronađen je OpenGL 1.3 multitexture, ali ga nije moguće pokrenuti."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_CROATIAN       "Pronađen je OpenGL 1.3 multitexture, ali ne dopušta više tekstura."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_CROATIAN       "Pronađen je GL_ARB_multitexture, ali ga nije moguće pokrenuti."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_CROATIAN       "Pronađen je GL_ARB_multitexture, ali ne dopušta više tekstura."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_CROATIAN       "Tvoja inačica sustava Microsoft Windows(TM) ne podržava Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_CROATIAN       "Nije moguće pokrenuti iscrtavanje"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_CROATIAN       "Greška pri čitanju datoteke dnevnika"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_CROATIAN       "Greška pri pisanju u datoteku dnevnika"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_CROATIAN       "Nije pronađeno: &&1."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_CROATIAN       "Nije moguće konfigurirati:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_CROATIAN       "Datoteka hunkusage.dat je oštećena."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_CROATIAN       "Nije moguće stvoriti &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_CROATIAN       "Nije moguće pisati u &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_CROATIAN       "Nije moguće pisati u hunkusage.dat, provjeri je li disk pun."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_CROATIAN       "Preljev naredbi klijenta"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_CROATIAN       "Pouzdana naredba je izgubljena."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_CROATIAN       "Zatražena naredba nije primljena."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_CROATIAN       "Ključ nije ispravan.\nUnesi ključ u izborniku Opcije za više igrača/Unos ključa i zatim se ponovno pokušaj spojiti na server."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_CROATIAN       "Mapa &&1 ima pogrešan broj inačice."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_CROATIAN       "treba biti"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_CROATIAN       "Neispravna mapa igre"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_CROATIAN       "Kod igre (&&1) nije prošao provjeru čistog servera"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_CROATIAN       "Nije moguće pokrenuti proces: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_CROATIAN       "Nije moguće otvoriti URL: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_CROATIAN       "Kobni pad servera:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_CROATIAN       "Ključ se već koristi. Pokušaj se ponovno spojiti kasnije."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_CROATIAN       "Server nije demo server."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_CROATIAN       "Server je druge inačice:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_CROATIAN       "Nedostaje ili je neispravan izazov za adresu."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_CROATIAN       "Server je samo za igrače s visokim pingom."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_CROATIAN       "Server je samo za igrače s niskim pingom."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_CROATIAN       "Odspojen sa servera"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_CROATIAN       "Maj"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_CROATIAN       "Okt"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_CROATIAN       "COD2 za više igrača"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_CROATIAN       "Ime servera"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_CROATIAN       "IP adresa"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_CROATIAN       "Ime igre"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_CROATIAN       "Način igre"
+
+REFERENCE           SV_INFO_MAP
+LANG_CROATIAN       "Mapa"
+
+REFERENCE           SV_INFO_VERSION
+LANG_CROATIAN       "Inačica"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_CROATIAN       "Inačica protokola"
+
+REFERENCE           SV_INFO_NUM
+LANG_CROATIAN       "br."
+
+REFERENCE           SV_INFO_SCORE
+LANG_CROATIAN       "bodovi"
+
+REFERENCE           SV_INFO_NAME
+LANG_CROATIAN       "ime"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_CROATIAN       "Najveći ping"
+
+REFERENCE           SV_INFO_MINPING
+LANG_CROATIAN       "Najmanji ping"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_CROATIAN       "Najveća brzina"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_CROATIAN       "Zaštita od spama"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_CROATIAN       "Dopusti anonimne"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_CROATIAN       "Najviše klijenata"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_CROATIAN       "Privatni klijenti"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_CROATIAN       "Prijateljska vatra"
+
+REFERENCE           BYTES
+LANG_CROATIAN       "bajtova"
+
+REFERENCE           HOURS
+LANG_CROATIAN       "h"
+
+REFERENCE           SECONDS
+LANG_CROATIAN       "s"
+
+REFERENCE           DOWNLOADING
+LANG_CROATIAN       "Preuzimanje:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_CROATIAN       "Preostalo vrijeme:"
+
+REFERENCE           TRANS_RATE
+LANG_CROATIAN       "Brzina prijenosa:"
+
+REFERENCE           ESTIMATING
+LANG_CROATIAN       "procjena"
+
+REFERENCE           OF
+LANG_CROATIAN       "od"
+
+REFERENCE           COPIED
+LANG_CROATIAN       "kopirano"
+
+REFERENCE           BADSERVERADDRESS
+LANG_CROATIAN       "Neispravna adresa servera."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_CROATIAN       "Neispravan ključ."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_CROATIAN       "Isteklo vrijeme spajanja na server."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_CROATIAN       "Zaštićeno lozinkom"
+
+REFERENCE           FAVORITEINLIST
+LANG_CROATIAN       "Ovaj server je već među omiljenima."
+
+REFERENCE           SV_INFO_PURE
+LANG_CROATIAN       "Čisti server"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_CROATIAN       "Ime servera je prazno."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_CROATIAN       "Adresa servera je prazna."
+
+REFERENCE           SV_INFO_VOICE
+LANG_CROATIAN       "Glas"
+
+REFERENCE           TRANSMITERROR
+LANG_CROATIAN       "Odspojen zbog greške u prijenosu"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_CROATIAN       "Kontrolna točka dosegnuta"
+
+REFERENCE           HOSTUNREACH
+LANG_CROATIAN       "Domaćin ne odgovara"
+
+REFERENCE           MATCHENDED
+LANG_CROATIAN       "Meč je završio"
+
+REFERENCE           LOSTCONNECTION
+LANG_CROATIAN       "Mrežna veza je izgubljena"
+
+ENDMARKER

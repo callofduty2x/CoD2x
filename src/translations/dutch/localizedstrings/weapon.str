@@ -1,0 +1,102 @@
+// Dutch translation of CoD2 weapon.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SUPPORTGUNNER
+LANG_DUTCH          "Ondersteuningsschutter"
+
+REFERENCE           RIFLEMAN
+LANG_DUTCH          "Schutter"
+
+REFERENCE           M1A1CARBINE
+LANG_DUTCH          "M1A1-karabijn"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_DUTCH          "Mosin-Nagant met kijker"
+
+REFERENCE           SNIPER
+LANG_DUTCH          "Sluipschutter"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_DUTCH          "MP-schutter"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_DUTCH          "Mosin-Nagant-munitie"
+
+REFERENCE           ARMYENGINEER
+LANG_DUTCH          "Genist"
+
+REFERENCE           FASTAUTO
+LANG_DUTCH          "Snel-automatisch"
+
+REFERENCE           SLOWAUTO
+LANG_DUTCH          "Langzaam-automatisch"
+
+REFERENCE           FULLAUTO
+LANG_DUTCH          "Volautomatisch"
+
+REFERENCE           SEMIAUTO
+LANG_DUTCH          "Semi-automatisch"
+
+REFERENCE           M2FRAGGRENADE
+LANG_DUTCH          "M2-scherfgranaat"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_DUTCH          "MK1-scherfgranaat"
+
+REFERENCE           RUSSIANGRENADE
+LANG_DUTCH          "RGD-33-steelgranaat"
+
+REFERENCE           SCOPEDKAR98K
+LANG_DUTCH          "Kar98k met kijker"
+
+REFERENCE           HOLDPIN
+LANG_DUTCH          "Pin vasthouden"
+
+REFERENCE           COOKOFF
+LANG_DUTCH          "Pin trekken"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_DUTCH          "Hospik"
+
+REFERENCE           FRAGGRENADE
+LANG_DUTCH          "Scherf"
+
+REFERENCE           SMOKEGRENADE
+LANG_DUTCH          "Rook"
+
+REFERENCE           BINOCULARS
+LANG_DUTCH          "Verrekijker"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_DUTCH          "Lee-Enfield met kijker"
+
+REFERENCE           SCOPEDG43
+LANG_DUTCH          "Gewehr 43 met kijker"
+
+REFERENCE           DEFAULTWEAPON
+LANG_DUTCH          "Standaardwapen"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_DUTCH          "AN-M8-rookgranaat"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_DUTCH          "No.77 WP-rookgranaat"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_DUTCH          "RGD-1-rookgranaat"
+
+REFERENCE           POTATO
+LANG_DUTCH          "Aardappel"
+
+REFERENCE           NO_AMMO
+LANG_DUTCH          "Geen munitie"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_DUTCH          "Geen scherfgranaten meer"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_DUTCH          "Geen rookgranaten meer"
+
+ENDMARKER

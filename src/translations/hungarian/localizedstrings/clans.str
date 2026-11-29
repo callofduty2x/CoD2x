@@ -1,0 +1,48 @@
+// Hungarian translation of CoD2 clans.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CLANNAME
+LANG_HUNGARIAN      "Klán neve:"
+
+REFERENCE           CLANMOTTO
+LANG_HUNGARIAN      "Klán mottója:"
+
+REFERENCE           CLANINFO
+LANG_HUNGARIAN      "Klántagság"
+
+REFERENCE           CLANDESCRIPTION
+LANG_HUNGARIAN      "Klán leírása:"
+
+REFERENCE           CLANURL
+LANG_HUNGARIAN      "Klán weboldala:"
+
+REFERENCE           UPDATECLANINFO
+LANG_HUNGARIAN      "Adatok mentése"
+
+REFERENCE           CREATECLAN
+LANG_HUNGARIAN      "Klán létrehozása"
+
+REFERENCE           LEAVECLAN
+LANG_HUNGARIAN      "Kilépés a klánból"
+
+REFERENCE           VIEWMEMBERS
+LANG_HUNGARIAN      "Tagok"
+
+REFERENCE           REMOVEMEMBER
+LANG_HUNGARIAN      "Tag eltávolítása"
+
+REFERENCE           TITLE_ADMIN
+LANG_HUNGARIAN      "(Vezető) &&1"
+
+REFERENCE           MAKE_OFFICER
+LANG_HUNGARIAN      "Legyen admin"
+
+REFERENCE           MAKE_ADMIN
+LANG_HUNGARIAN      "Legyen vezető"
+
+REFERENCE           MAKE_PRIVATE
+LANG_HUNGARIAN      "Legyen tag"
+
+ENDMARKER

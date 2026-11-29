@@ -1,0 +1,444 @@
+// Hungarian translation of CoD2 exe.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_HUNGARIAN      "A szerver megtelt."
+
+REFERENCE           KEYWAIT
+LANG_HUNGARIAN      "Nyomd le az új billentyűt. ESCAPE: mégse, BACKSPACE: törlés"
+
+REFERENCE           KEYCHANGE
+LANG_HUNGARIAN      "Módosítás: ENTER vagy KATTINTÁS"
+
+REFERENCE           YES
+LANG_HUNGARIAN      "Igen"
+
+REFERENCE           NO
+LANG_HUNGARIAN      "Nem"
+
+REFERENCE           ALL
+LANG_HUNGARIAN      "Mind"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_HUNGARIAN      "Várakozás a mesterszerver válaszára"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_HUNGARIAN      "Adatok lekérése &&1 szerverről (ESC: mégse)"
+
+REFERENCE           REFRESHTIME
+LANG_HUNGARIAN      "Frissítés ideje: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_HUNGARIAN      "A CD-kulcs érvényesnek tűnik."
+
+REFERENCE           CDKEYINVALID
+LANG_HUNGARIAN      "A CD-kulcs érvénytelennek tűnik."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_HUNGARIAN      "Az utolsó mentés törölve lett. Tölts be egy másik mentést a Játék betöltése menüben, vagy kezdj új játékot."
+
+REFERENCE           FAVORITELISTFULL
+LANG_HUNGARIAN      "A kedvencek listája megtelt."
+
+REFERENCE           FAVORITEADDED
+LANG_HUNGARIAN      "Szerver hozzáadva a kedvencekhez."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_HUNGARIAN      "Frissítés letöltése: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_HUNGARIAN      "Csatlakozás: &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_HUNGARIAN      "Várakozás a kapcsolatra...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_HUNGARIAN      "Várakozás a szerver válaszára...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_HUNGARIAN      "Várakozás a játékállapotra..."
+
+REFERENCE           SAYTEAM
+LANG_HUNGARIAN      "Csapatchat"
+
+REFERENCE           SAY
+LANG_HUNGARIAN      "Chat"
+
+REFERENCE           GAMESAVED
+LANG_HUNGARIAN      "Játék elmentve"
+
+REFERENCE           PLAYERKICKED
+LANG_HUNGARIAN      "Játékos kirúgva."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_HUNGARIAN      "A hostot nem lehet kirúgni."
+
+REFERENCE           SERVERKILLED
+LANG_HUNGARIAN      "A szerver leállítva."
+
+REFERENCE           SERVERQUIT
+LANG_HUNGARIAN      "A szerver leállt"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_HUNGARIAN      "A kliens lecsatlakozott a saját szerveréről."
+
+REFERENCE           ENDOFGAME
+LANG_HUNGARIAN      "játék vége"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_HUNGARIAN      "A szerveren nincs CD"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_HUNGARIAN      "Szerver újraindítása az időszámláló túlcsordulása miatt"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_HUNGARIAN      "Szerver újraindítása túlcsordulás miatt: &&1."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_HUNGARIAN      "Érvénytelen letöltés a frissítési szerverről"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_HUNGARIAN      "A(z) &&1 nem tölthető le, mert az automatikus letöltés ki van kapcsolva a kliensen.\n\nSzerezd be máshonnan a fájlt, mielőtt csatlakozol erre a szerverre, vagy kapcsold be az automatikus letöltést a beállításokban."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_HUNGARIAN      "A játék IWD fájlja (&&1) nem tölthető le automatikusan."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_HUNGARIAN      "A(z) &&1 nem tölthető le, mert az automatikus letöltés ki van kapcsolva a szerveren.\n\nSzerezd be máshonnan a fájlt, mielőtt csatlakozol erre a pure szerverre."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_HUNGARIAN      "A(z) &&1 nem tölthető le, mert az automatikus letöltés ki van kapcsolva a szerveren.\n\nKapcsold ki az automatikus letöltést a beállításokban, és ha megvan a fájl, talán csatlakozni tudsz."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_HUNGARIAN      "A fájl (&&1) nem található a szerveren az automatikus letöltéshez."
+
+REFERENCE           DISCONNECTED
+LANG_HUNGARIAN      "A játékmenet már nem elérhető"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_HUNGARIAN      "Módosított kliens észlelve. Érvénytelen .IWD fájlok!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_HUNGARIAN      "Elveszett megbízható parancsok"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_HUNGARIAN      "A kliens fájljai nem ellenőrizhetők!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_HUNGARIAN      "Szerverparancs-túlcsordulás"
+
+REFERENCE           TIMEDOUT
+LANG_HUNGARIAN      "Időtúllépés"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_HUNGARIAN      "Szerverüzenet-túlcsordulás"
+
+REFERENCE           LOCAL
+LANG_HUNGARIAN      "Helyi"
+
+REFERENCE           FAVORITES
+LANG_HUNGARIAN      "Kedvencek"
+
+REFERENCE           NETSOURCE
+LANG_HUNGARIAN      "Forrás:     &&1"
+
+REFERENCE           SERVERFILTER
+LANG_HUNGARIAN      "Szűrő: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_HUNGARIAN      "(nincs mentés)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_HUNGARIAN      "Várakozás a CD-kulcs ellenőrzésére"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_HUNGARIAN      "Szerver lecsatlakoztatva - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_HUNGARIAN      "Szerver lecsatlakoztatva"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_HUNGARIAN      "A Miles hangrendszer indítása sikertelen.\nA játék hang nélkül nem működik megfelelően.\nTelepítsd a hangkártyád legújabb illesztőprogramját és a DirectX-et."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_HUNGARIAN      "Nem tölthető be: &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_HUNGARIAN      "Győződj meg róla, hogy a Call of Duty a megfelelő mappából indul."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_HUNGARIAN      "Elfogyott a memória."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_HUNGARIAN      "Nem sikerült &&1 MB memóriát lefoglalni (hunk)."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_HUNGARIAN      "Az OpenGL nem tölthető be. Telepítsd a videokártyád legújabb illesztőprogramját a gyártó weboldaláról."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_HUNGARIAN      "Nem sikerült ablakosztályt regisztrálni. Ez Microsoft Windows(TM) hiba. Lehet, hogy újra kell indítanod a gépet."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_HUNGARIAN      "Nem sikerült ablakot létrehozni. Ez Microsoft Windows(TM) hiba. Lehet, hogy újra kell indítanod a gépet."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_HUNGARIAN      "Telepítsd a videokártyád legújabb illesztőprogramját, de előtte távolítsd el a régit. Ha már a legújabb van fent, távolítsd el teljesen, majd telepítsd újra. Ez a legtöbb problémát megoldja. Ha a játék még így sem működik, lehet, hogy a videokártyád nem rendelkezik a szükséges minimális funkciókkal. További információt, köztük a támogatott videokártyák listáját, a readme fájlban találsz."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_HUNGARIAN      "A videokártyádból hiányzik egy vagy több funkció, amely a Call of Duty futtatásához szükséges."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_HUNGARIAN      "OpenGL 1.3 multitextúra megtalálva, de nem sikerült inicializálni."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_HUNGARIAN      "OpenGL 1.3 multitextúra megtalálva, de nem engedélyez több textúrát."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_HUNGARIAN      "GL_ARB_multitexture megtalálva, de nem sikerült inicializálni."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_HUNGARIAN      "GL_ARB_multitexture megtalálva, de nem engedélyez több textúrát."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_HUNGARIAN      "A Microsoft Windows(TM) ezen verziója nem támogatja a Call of Duty játékot."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_HUNGARIAN      "A megjelenítő nem inicializálható"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_HUNGARIAN      "Hiba a naplófájl olvasásakor"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_HUNGARIAN      "Hiba a naplófájl írásakor"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_HUNGARIAN      "Nem található: &&1."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_HUNGARIAN      "Nem konfigurálható:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_HUNGARIAN      "A hunkusage.dat fájl sérült."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_HUNGARIAN      "Nem hozható létre: &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_HUNGARIAN      "Nem írható: &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_HUNGARIAN      "A hunkusage.dat nem írható, ellenőrizd, nem telt-e meg a lemez."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_HUNGARIAN      "Kliensparancs-túlcsordulás"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_HUNGARIAN      "Egy megbízható parancs kiesett a pufferből."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_HUNGARIAN      "A kért parancs nem érkezett meg."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_HUNGARIAN      "A CD-kulcs érvénytelen.\nAdd meg a CD-kulcsot a Többjátékos beállítások/CD-kulcs megadása menüben, majd próbálj újra csatlakozni a szerverhez."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_HUNGARIAN      "A pálya (&&1) verziószáma hibás."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_HUNGARIAN      "helyett elvárt:"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_HUNGARIAN      "Érvénytelen játékmappa"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_HUNGARIAN      "A játékkód (&&1) nem felelt meg a pure szerver ellenőrzésének"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_HUNGARIAN      "A folyamat nem indítható el: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_HUNGARIAN      "Az URL nem nyitható meg: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_HUNGARIAN      "Végzetes szerverösszeomlás:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_HUNGARIAN      "A CD-kulcs már használatban van. Próbálj később újra csatlakozni."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_HUNGARIAN      "A szerver nem demószerver."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_HUNGARIAN      "A szerver más verziójú:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_HUNGARIAN      "Hiányzó vagy hibás challenge a címhez."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_HUNGARIAN      "A szerver csak magas pingű játékosoknak szól."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_HUNGARIAN      "A szerver csak alacsony pingű játékosoknak szól."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_HUNGARIAN      "Lecsatlakozva a szerverről"
+
+REFERENCE           MONTH_ABV_MARCH
+LANG_HUNGARIAN      "Márc"
+
+REFERENCE           MONTH_ABV_APRIL
+LANG_HUNGARIAN      "Ápr"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_HUNGARIAN      "Máj"
+
+REFERENCE           MONTH_ABV_JUN
+LANG_HUNGARIAN      "Jún"
+
+REFERENCE           MONTH_ABV_JUNE
+LANG_HUNGARIAN      "Jún"
+
+REFERENCE           MONTH_ABV_JULY
+LANG_HUNGARIAN      "Júl"
+
+REFERENCE           MONTH_ABV_SEPTEMBER
+LANG_HUNGARIAN      "Szept"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_HUNGARIAN      "Okt"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_HUNGARIAN      "COD2 többjátékos"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_HUNGARIAN      "Szervernév"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_HUNGARIAN      "IP-cím"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_HUNGARIAN      "Játék neve"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_HUNGARIAN      "Játékmód"
+
+REFERENCE           SV_INFO_MAP
+LANG_HUNGARIAN      "Pálya"
+
+REFERENCE           SV_INFO_VERSION
+LANG_HUNGARIAN      "Verzió"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_HUNGARIAN      "Protokollverzió"
+
+REFERENCE           SV_INFO_NUM
+LANG_HUNGARIAN      "sz."
+
+REFERENCE           SV_INFO_SCORE
+LANG_HUNGARIAN      "pont"
+
+REFERENCE           SV_INFO_NAME
+LANG_HUNGARIAN      "név"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_HUNGARIAN      "Max. ping"
+
+REFERENCE           SV_INFO_MINPING
+LANG_HUNGARIAN      "Min. ping"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_HUNGARIAN      "Max. ráta"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_HUNGARIAN      "Floodvédelem"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_HUNGARIAN      "Névtelenek engedélyezése"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_HUNGARIAN      "Max. kliens"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_HUNGARIAN      "Privát helyek"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_HUNGARIAN      "Csapattárs-sebzés"
+
+REFERENCE           BYTES
+LANG_HUNGARIAN      "bájt"
+
+REFERENCE           HOURS
+LANG_HUNGARIAN      "óra"
+
+REFERENCE           MINUTES
+LANG_HUNGARIAN      "perc"
+
+REFERENCE           SECONDS
+LANG_HUNGARIAN      "mp"
+
+REFERENCE           DOWNLOADING
+LANG_HUNGARIAN      "Letöltés:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_HUNGARIAN      "Becsült hátralévő idő:"
+
+REFERENCE           TRANS_RATE
+LANG_HUNGARIAN      "Átviteli sebesség:"
+
+REFERENCE           ESTIMATING
+LANG_HUNGARIAN      "becslés"
+
+REFERENCE           OF
+LANG_HUNGARIAN      "/"
+
+REFERENCE           COPIED
+LANG_HUNGARIAN      "másolva"
+
+REFERENCE           BADSERVERADDRESS
+LANG_HUNGARIAN      "Hibás szervercím."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_HUNGARIAN      "Hibás CD-kulcs."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_HUNGARIAN      "Időtúllépés a szerverkapcsolatban."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_HUNGARIAN      "Jelszóval védett"
+
+REFERENCE           FAVORITEINLIST
+LANG_HUNGARIAN      "Ez a szerver már a kedvencek között van."
+
+REFERENCE           SV_INFO_PURE
+LANG_HUNGARIAN      "Pure szerver"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_HUNGARIAN      "A szerver neve üres."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_HUNGARIAN      "A szerver címe üres."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_HUNGARIAN      "Anti-lag"
+
+REFERENCE           SV_INFO_VOICE
+LANG_HUNGARIAN      "Hangchat"
+
+REFERENCE           TRANSMITERROR
+LANG_HUNGARIAN      "Lecsatlakozva átviteli hiba miatt"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_HUNGARIAN      "Ellenőrzőpont elérve"
+
+REFERENCE           HOSTUNREACH
+LANG_HUNGARIAN      "A host nem válaszol"
+
+REFERENCE           MATCHENDED
+LANG_HUNGARIAN      "A meccs véget ért"
+
+REFERENCE           LOSTCONNECTION
+LANG_HUNGARIAN      "Megszakadt a hálózati kapcsolat"
+
+ENDMARKER

@@ -1,0 +1,84 @@
+// Slovenian translation of CoD2 platform.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOWNEXTPLAYER
+LANG_SLOVENIAN      "- Pritisni [&&1] za spremljanje naslednjega igralca"
+
+REFERENCE           FOLLOWPREVIOUSPLAYER
+LANG_SLOVENIAN      "- Pritisni [&&1] za spremljanje prejšnjega igralca"
+
+REFERENCE           FOLLOWSTOP
+LANG_SLOVENIAN      "- Pritisni [&&1] za konec spremljanja"
+
+REFERENCE           STANCEHINT_JUMP
+LANG_SLOVENIAN      "Pritisni [&&1] za skok"
+
+REFERENCE           STANCEHINT_STAND
+LANG_SLOVENIAN      "Pritisni [&&1], da vstaneš"
+
+REFERENCE           STANCEHINT_CROUCH
+LANG_SLOVENIAN      "Pritisni [&&1], da počepneš"
+
+REFERENCE           STANCEHINT_PRONE
+LANG_SLOVENIAN      "Pritisni [&&1], da se uležeš"
+
+REFERENCE           SWAPWEAPONS
+LANG_SLOVENIAN      "Pritisni UPORABI [&&1] za zamenjavo z orožjem:"
+
+REFERENCE           MANTLE
+LANG_SLOVENIAN      "Pritisni [&&1]:  "
+
+REFERENCE           HOLD_BREATH
+LANG_SLOVENIAN      "Drži tipko [&&1] za umiritev:"
+
+REFERENCE           USEFLAK88
+LANG_SLOVENIAN      "Pritisni UPORABI [&&1] za uporabo topa Flak 88"
+
+REFERENCE           PICKUPNEWWEAPON
+LANG_SLOVENIAN      "Pritisni UPORABI [&&1] za pobiranje:"
+
+REFERENCE           USEFLAKVIERLING
+LANG_SLOVENIAN      "Pritisni UPORABI [&&1] za uporabo topa Flak Vierling"
+
+REFERENCE           USEAION30CAL
+LANG_SLOVENIAN      "Pritisni UPORABI [&&1] za prevzem mitraljeza .30 cal"
+
+REFERENCE           USEAIONMG42
+LANG_SLOVENIAN      "Pritisni UPORABI [&&1] za prevzem mitraljeza MG42"
+
+REFERENCE           PRESS_TO_SKIP
+LANG_SLOVENIAN      "Pritisni UPORABI [[{+activate}]] za preskok"
+
+REFERENCE           PRESS_TO_SPAWN
+LANG_SLOVENIAN      "Pritisni UPORABI [[{+activate}]] za vstop v igro"
+
+REFERENCE           PRESS_TO_RESPAWN
+LANG_SLOVENIAN      "Pritisni UPORABI [[{+activate}]] za ponovni vstop"
+
+REFERENCE           HOLD_TO_USE
+LANG_SLOVENIAN      "Pritisni UPORABI [&&1] za uporabo"
+
+REFERENCE           HOLD_TO_DROP
+LANG_SLOVENIAN      "Pritisni UPORABI [&&1], da odvržeš"
+
+REFERENCE           HOLD_TO_PLANT_EXPLOSIVES
+LANG_SLOVENIAN      "Drži UPORABI [&&1] za postavitev eksploziva  "
+
+REFERENCE           HOLD_TO_DEFUSE_EXPLOSIVES
+LANG_SLOVENIAN      "Drži UPORABI [&&1] za onesposobitev eksploziva  "
+
+REFERENCE           TANK_BINOCULARS
+LANG_SLOVENIAN      "Pritisni [&&1] za uporabo daljnogleda, da opaziš oddaljene cilje."
+
+REFERENCE           HOLD_1_TO_TURN_THE_BASE
+LANG_SLOVENIAN      "Drži [&&1], da obrneš podvozje tanka v smer kupole."
+
+REFERENCE           PRESS_1_TO_USE_YOUR_BINOCULARS
+LANG_SLOVENIAN      "Pritisni [&&1] za uporabo daljnogleda."
+
+REFERENCE           WHILE_LOOKING_THROUGH
+LANG_SLOVENIAN      "Med gledanjem skozi daljnogled pritisni UPORABI [&&1] za klic topniške podpore."
+
+ENDMARKER

@@ -1,0 +1,15 @@
+// Brazilian Portuguese translation of CoD2 vehiclename.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CRUSADER_TANK
+LANG_PORTUGUESE     "Tanque Crusader"
+
+REFERENCE           SHERMAN_TANK
+LANG_PORTUGUESE     "Tanque Sherman"
+
+REFERENCE           ARMORED_CAR
+LANG_PORTUGUESE     "Carro blindado"
+
+ENDMARKER

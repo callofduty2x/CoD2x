@@ -1,0 +1,84 @@
+// Dutch translation of CoD2 platform.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOWNEXTPLAYER
+LANG_DUTCH          "- Druk op [&&1] om de volgende speler te volgen"
+
+REFERENCE           FOLLOWPREVIOUSPLAYER
+LANG_DUTCH          "- Druk op [&&1] om de vorige speler te volgen"
+
+REFERENCE           FOLLOWSTOP
+LANG_DUTCH          "- Druk op [&&1] om te stoppen met volgen"
+
+REFERENCE           STANCEHINT_JUMP
+LANG_DUTCH          "Druk op [&&1] om te springen"
+
+REFERENCE           STANCEHINT_STAND
+LANG_DUTCH          "Druk op [&&1] om op te staan"
+
+REFERENCE           STANCEHINT_CROUCH
+LANG_DUTCH          "Druk op [&&1] om te hurken"
+
+REFERENCE           STANCEHINT_PRONE
+LANG_DUTCH          "Druk op [&&1] om te gaan liggen"
+
+REFERENCE           SWAPWEAPONS
+LANG_DUTCH          "Druk op GEBRUIKEN [&&1] om te wisselen voor"
+
+REFERENCE           MANTLE
+LANG_DUTCH          "Druk op [&&1]:  "
+
+REFERENCE           HOLD_BREATH
+LANG_DUTCH          "Houd [&&1] ingedrukt om stil te richten"
+
+REFERENCE           USEFLAK88
+LANG_DUTCH          "Druk op GEBRUIKEN [&&1] om het Flak 88-kanon te gebruiken"
+
+REFERENCE           PICKUPNEWWEAPON
+LANG_DUTCH          "Druk op GEBRUIKEN [&&1] om op te pakken:"
+
+REFERENCE           USEFLAKVIERLING
+LANG_DUTCH          "Druk op GEBRUIKEN [&&1] om de Flak Vierling te gebruiken"
+
+REFERENCE           USEAION30CAL
+LANG_DUTCH          "Druk op GEBRUIKEN [&&1] om de .30 cal over te nemen"
+
+REFERENCE           USEAIONMG42
+LANG_DUTCH          "Druk op GEBRUIKEN [&&1] om de MG42 over te nemen"
+
+REFERENCE           PRESS_TO_SKIP
+LANG_DUTCH          "Druk op GEBRUIKEN [[{+activate}]] om over te slaan"
+
+REFERENCE           PRESS_TO_SPAWN
+LANG_DUTCH          "Druk op GEBRUIKEN [[{+activate}]] om te spawnen"
+
+REFERENCE           PRESS_TO_RESPAWN
+LANG_DUTCH          "Druk op GEBRUIKEN [[{+activate}]] om te respawnen"
+
+REFERENCE           HOLD_TO_USE
+LANG_DUTCH          "Druk op GEBRUIKEN [&&1] om te gebruiken:"
+
+REFERENCE           HOLD_TO_DROP
+LANG_DUTCH          "Druk op GEBRUIKEN [&&1] om neer te leggen:"
+
+REFERENCE           HOLD_TO_PLANT_EXPLOSIVES
+LANG_DUTCH          "Houd GEBRUIKEN [&&1] ingedrukt om explosieven te plaatsen  "
+
+REFERENCE           HOLD_TO_DEFUSE_EXPLOSIVES
+LANG_DUTCH          "Houd GEBRUIKEN [&&1] ingedrukt om explosieven onschadelijk te maken  "
+
+REFERENCE           TANK_BINOCULARS
+LANG_DUTCH          "Druk op [&&1] om je verrekijker te gebruiken en verre doelen te bekijken."
+
+REFERENCE           HOLD_1_TO_TURN_THE_BASE
+LANG_DUTCH          "Houd [&&1] ingedrukt om de tank in lijn met de geschutskoepel te draaien."
+
+REFERENCE           PRESS_1_TO_USE_YOUR_BINOCULARS
+LANG_DUTCH          "Druk op [&&1] om je verrekijker te gebruiken."
+
+REFERENCE           WHILE_LOOKING_THROUGH
+LANG_DUTCH          "Druk terwijl je door de verrekijker kijkt op GEBRUIKEN [&&1] om artillerie op te roepen."
+
+ENDMARKER

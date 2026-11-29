@@ -1,0 +1,105 @@
+// Turkish translation of CoD2 weapon.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           30CAL
+LANG_TURKISH        ".30 kalibre"
+
+REFERENCE           SUPPORTGUNNER
+LANG_TURKISH        "Destek Nişancısı"
+
+REFERENCE           RIFLEMAN
+LANG_TURKISH        "Tüfekçi"
+
+REFERENCE           M1A1CARBINE
+LANG_TURKISH        "M1A1 Karabina"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_TURKISH        "Dürbünlü Mosin-Nagant"
+
+REFERENCE           SNIPER
+LANG_TURKISH        "Keskin Nişancı"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_TURKISH        "Hafif Makineli Nişancı"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_TURKISH        "Mosin Nagant Cephanesi"
+
+REFERENCE           ARMYENGINEER
+LANG_TURKISH        "İstihkamcı"
+
+REFERENCE           FASTAUTO
+LANG_TURKISH        "Hızlı Otomatik"
+
+REFERENCE           SLOWAUTO
+LANG_TURKISH        "Yavaş Otomatik"
+
+REFERENCE           FULLAUTO
+LANG_TURKISH        "Tam Otomatik"
+
+REFERENCE           SEMIAUTO
+LANG_TURKISH        "Yarı Otomatik"
+
+REFERENCE           M2FRAGGRENADE
+LANG_TURKISH        "M2 Parçalı El Bombası"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_TURKISH        "MK1 Parçalı El Bombası"
+
+REFERENCE           RUSSIANGRENADE
+LANG_TURKISH        "RGD-33 Saplı El Bombası"
+
+REFERENCE           SCOPEDKAR98K
+LANG_TURKISH        "Dürbünlü Kar98k"
+
+REFERENCE           HOLDPIN
+LANG_TURKISH        "Pimi Tut"
+
+REFERENCE           COOKOFF
+LANG_TURKISH        "Bekletip At"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_TURKISH        "Sıhhiyeci"
+
+REFERENCE           FRAGGRENADE
+LANG_TURKISH        "Parçalı"
+
+REFERENCE           SMOKEGRENADE
+LANG_TURKISH        "Sis"
+
+REFERENCE           BINOCULARS
+LANG_TURKISH        "Dürbün"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_TURKISH        "Dürbünlü Lee-Enfield"
+
+REFERENCE           SCOPEDG43
+LANG_TURKISH        "Dürbünlü Gewehr 43"
+
+REFERENCE           DEFAULTWEAPON
+LANG_TURKISH        "Varsayılan Silah"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_TURKISH        "AN-M8 Sis Bombası"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_TURKISH        "No.77 WP Sis Bombası"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_TURKISH        "RGD-1 Sis Bombası"
+
+REFERENCE           POTATO
+LANG_TURKISH        "Patates"
+
+REFERENCE           NO_AMMO
+LANG_TURKISH        "Cephane Yok"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_TURKISH        "Parçalı El Bombası Kalmadı"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_TURKISH        "Sis Bombası Kalmadı"
+
+ENDMARKER

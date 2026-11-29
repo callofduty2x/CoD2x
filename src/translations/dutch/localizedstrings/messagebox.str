@@ -1,0 +1,42 @@
+// Dutch translation of CoD2 messagebox.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LOW_DESKTOP_COLOR_DEPTH
+LANG_DUTCH          "Lage kleurdiepte van het bureaublad"
+
+REFERENCE           IT_IS_HIGHLY_UNLIKELY
+LANG_DUTCH          "Het is zeer onwaarschijnlijk dat een correcte weergave in venstermodus kan worden gestart met de huidige kleurdiepte van het bureaublad. Kies 'OK' om het toch te proberen. Kies 'Annuleren' als je wilt afsluiten."
+
+REFERENCE           LOW_MEMORY
+LANG_DUTCH          "Weinig geheugen"
+
+REFERENCE           IT_LOOKS_LIKE_YOU_ARE
+LANG_DUTCH          "Je lijkt weinig virtueel geheugen te hebben. Hierdoor kan het spel traag worden of helemaal vastlopen. Het wordt sterk aangeraden om enkele programma's te sluiten voordat je Call of Duty start. Wil je Call of Duty toch starten?"
+
+REFERENCE           RECOMMENDED_SETTINGS
+LANG_DUTCH          "Aanbevolen instellingen bijgewerkt"
+
+REFERENCE           THE_RECOMMENDED_SETTINGS
+LANG_DUTCH          "De aanbevolen instellingen zijn bijgewerkt sinds je Call of Duty de vorige keer hebt gestart. Wil je dat het spel zichzelf optimaal instelt met deze nieuwe instellingen? Dit wordt voor de meeste mensen aangeraden. Je systeeminstellingen worden gewijzigd, maar je besturing niet."
+
+REFERENCE           HARDWARE_CHANGE_DETECTED
+LANG_DUTCH          "Hardwarewijziging gedetecteerd"
+
+REFERENCE           YOUR_COMPUTER_APPEARS
+LANG_DUTCH          "Je computer lijkt gewijzigd te zijn sinds je Call of Duty de vorige keer hebt gestart. Wil je dat het spel zichzelf optimaal instelt voor je nieuwe hardware? Dit wordt voor de meeste mensen aangeraden. Je systeeminstellingen worden gewijzigd, maar je besturing niet."
+
+REFERENCE           FILE_WRITE_ERROR
+LANG_DUTCH          "Fout bij schrijven van bestand"
+
+REFERENCE           CALL_OF_DUTY_COULDNT
+LANG_DUTCH          "Call of Duty kon een bestand niet schrijven. De harde schijf is waarschijnlijk vol."
+
+REFERENCE           IMPROPER_QUIT_DETECTED
+LANG_DUTCH          "Onjuist afsluiten gedetecteerd"
+
+REFERENCE           IT_APPEARS_THAT_CALL
+LANG_DUTCH          "Call of Duty is de vorige keer niet goed afgesloten. Wil je het spel in de veilige modus starten? Dit wordt voor de meeste mensen aangeraden. Je systeeminstellingen worden gewijzigd, maar je besturing niet."
+
+ENDMARKER

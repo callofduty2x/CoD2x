@@ -1,0 +1,108 @@
+// Slovenian translation of CoD2 weapon.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           30CAL
+LANG_SLOVENIAN      ".30 cal"
+
+REFERENCE           SUPPORTGUNNER
+LANG_SLOVENIAN      "Podporni mitraljezec"
+
+REFERENCE           RIFLEMAN
+LANG_SLOVENIAN      "Strelec"
+
+REFERENCE           M1A1CARBINE
+LANG_SLOVENIAN      "Karabinka M1A1"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_SLOVENIAN      "Mosin-Nagant z daljnogledom"
+
+REFERENCE           SNIPER
+LANG_SLOVENIAN      "Ostrostrelec"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_SLOVENIAN      "Strelec z brzostrelko"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_SLOVENIAN      "Strelivo Mosin-Nagant"
+
+REFERENCE           ARMYENGINEER
+LANG_SLOVENIAN      "Inženirec"
+
+REFERENCE           FASTAUTO
+LANG_SLOVENIAN      "Hitri rafal"
+
+REFERENCE           SLOWAUTO
+LANG_SLOVENIAN      "Počasni rafal"
+
+REFERENCE           FULLAUTO
+LANG_SLOVENIAN      "Rafal"
+
+REFERENCE           SEMIAUTO
+LANG_SLOVENIAN      "Polavtomatsko"
+
+REFERENCE           M2FRAGGRENADE
+LANG_SLOVENIAN      "Razpršilna granata M2"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_SLOVENIAN      "Razpršilna granata MK1"
+
+REFERENCE           RUSSIANGRENADE
+LANG_SLOVENIAN      "Ročna granata RGD-33"
+
+REFERENCE           SCOPEDKAR98K
+LANG_SLOVENIAN      "Kar98k z daljnogledom"
+
+REFERENCE           HOLDPIN
+LANG_SLOVENIAN      "Drži varovalko"
+
+REFERENCE           COOKOFF
+LANG_SLOVENIAN      "Odvita varovalka"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_SLOVENIAN      "Bolničar"
+
+REFERENCE           FRAGGRENADE
+LANG_SLOVENIAN      "Razpršilna"
+
+REFERENCE           SMOKEGRENADE
+LANG_SLOVENIAN      "Dimna"
+
+REFERENCE           SHOTGUN
+LANG_SLOVENIAN      "Šibrenica M1897"
+
+REFERENCE           BINOCULARS
+LANG_SLOVENIAN      "Daljnogled"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_SLOVENIAN      "Lee-Enfield z daljnogledom"
+
+REFERENCE           SCOPEDG43
+LANG_SLOVENIAN      "Gewehr 43 z daljnogledom"
+
+REFERENCE           DEFAULTWEAPON
+LANG_SLOVENIAN      "Privzeto orožje"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_SLOVENIAN      "Dimna granata AN-M8"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_SLOVENIAN      "Dimna granata No.77 WP"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_SLOVENIAN      "Dimna granata RGD-1"
+
+REFERENCE           POTATO
+LANG_SLOVENIAN      "Krompir"
+
+REFERENCE           NO_AMMO
+LANG_SLOVENIAN      "Ni streliva"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_SLOVENIAN      "Ni več razpršilnih granat"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_SLOVENIAN      "Ni več dimnih granat"
+
+ENDMARKER

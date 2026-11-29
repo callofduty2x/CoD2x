@@ -1,0 +1,210 @@
+// Brazilian Portuguese translation of CoD2 quickmessage.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_PORTUGUESE     "Mensagem rápida"
+
+REFERENCE           1_COMMANDS
+LANG_PORTUGUESE     "1. Comandos"
+
+REFERENCE           2_STATEMENTS
+LANG_PORTUGUESE     "2. Avisos"
+
+REFERENCE           3_RESPONSES
+LANG_PORTUGUESE     "3. Respostas"
+
+REFERENCE           ESC_EXIT
+LANG_PORTUGUESE     "Esc. Sair"
+
+REFERENCE           1_FOLLOW_ME
+LANG_PORTUGUESE     "1. Siga-me!"
+
+REFERENCE           2_MOVE_IN
+LANG_PORTUGUESE     "2. Avançar!"
+
+REFERENCE           3_FALL_BACK
+LANG_PORTUGUESE     "3. Recuar!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_PORTUGUESE     "4. Fogo de supressão!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_PORTUGUESE     "5. Atacar pelo flanco esquerdo!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_PORTUGUESE     "6. Atacar pelo flanco direito!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_PORTUGUESE     "7. Segurem esta posição!"
+
+REFERENCE           8_REGROUP
+LANG_PORTUGUESE     "8. Reagrupar!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_PORTUGUESE     "5. Esquadrão, flanco esquerdo!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_PORTUGUESE     "6. Esquadrão, flanco direito!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_PORTUGUESE     "7. Esquadrão, segurem a posição!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_PORTUGUESE     "8. Esquadrão, reagrupar!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_PORTUGUESE     "1. Inimigo avistado!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_PORTUGUESE     "2. Inimigo abatido!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_PORTUGUESE     "3. Estou em posição."
+
+REFERENCE           4_AREA_SECURE
+LANG_PORTUGUESE     "4. Área segura!"
+
+REFERENCE           5_GRENADE
+LANG_PORTUGUESE     "5. Granada!"
+
+REFERENCE           6_SNIPER
+LANG_PORTUGUESE     "6. Sniper!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_PORTUGUESE     "7. Precisamos de reforços!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_PORTUGUESE     "8. Cessar fogo!"
+
+REFERENCE           1_YES_SIR
+LANG_PORTUGUESE     "1. Sim, senhor!"
+
+REFERENCE           2_NO_SIR
+LANG_PORTUGUESE     "2. Não, senhor!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_PORTUGUESE     "3. Estou a caminho."
+
+REFERENCE           3_ON_MY_WAY
+LANG_PORTUGUESE     "3. A caminho."
+
+REFERENCE           4_SORRY
+LANG_PORTUGUESE     "4. Foi mal."
+
+REFERENCE           5_GREAT_SHOT
+LANG_PORTUGUESE     "5. Belo tiro!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_PORTUGUESE     "6. Até que enfim!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_PORTUGUESE     "7. Ficou maluco?"
+
+REFERENCE           FOLLOW_ME
+LANG_PORTUGUESE     "Siga-me!"
+
+REFERENCE           MOVE_IN
+LANG_PORTUGUESE     "Avançar!"
+
+REFERENCE           FALL_BACK
+LANG_PORTUGUESE     "Recuar!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_PORTUGUESE     "Fogo de supressão!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_PORTUGUESE     "Atacar pelo flanco direito!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_PORTUGUESE     "Atacar pelo flanco esquerdo!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_PORTUGUESE     "Segurem esta posição!"
+
+REFERENCE           REGROUP
+LANG_PORTUGUESE     "Reagrupar!"
+
+REFERENCE           STICK_TOGETHER
+LANG_PORTUGUESE     "Fiquem juntos!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_PORTUGUESE     "Esquadrão, atacar pelo flanco direito!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_PORTUGUESE     "Esquadrão, atacar pelo flanco esquerdo!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_PORTUGUESE     "Esquadrão, segurem esta posição!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_PORTUGUESE     "Esquadrão, reagrupar!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_PORTUGUESE     "Esquadrão, fiquem juntos!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_PORTUGUESE     "Inimigo avistado!"
+
+REFERENCE           ENEMY_DOWN
+LANG_PORTUGUESE     "Inimigo abatido!"
+
+REFERENCE           IM_IN_POSITION
+LANG_PORTUGUESE     "Estou em posição."
+
+REFERENCE           AREA_SECURE
+LANG_PORTUGUESE     "Área segura!"
+
+REFERENCE           GRENADE
+LANG_PORTUGUESE     "Granada!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_PORTUGUESE     "Granada inimiga!"
+
+REFERENCE           SNIPER
+LANG_PORTUGUESE     "Sniper!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_PORTUGUESE     "Precisamos de reforços!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_PORTUGUESE     "Cessar fogo!"
+
+REFERENCE           YES_SIR
+LANG_PORTUGUESE     "Sim, senhor!"
+
+REFERENCE           NO_SIR
+LANG_PORTUGUESE     "Não, senhor!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_PORTUGUESE     "Estou a caminho."
+
+REFERENCE           ON_MY_WAY
+LANG_PORTUGUESE     "A caminho."
+
+REFERENCE           SORRY
+LANG_PORTUGUESE     "Foi mal."
+
+REFERENCE           GREAT_SHOT
+LANG_PORTUGUESE     "Belo tiro!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_PORTUGUESE     "Você demorou, hein!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_PORTUGUESE     "Até que enfim!"
+
+REFERENCE           YOURE_CRAZY
+LANG_PORTUGUESE     "Você está maluco!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_PORTUGUESE     "Perdeu o juízo?"
+
+REFERENCE           YOURE_NUTS
+LANG_PORTUGUESE     "Você é doido!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_PORTUGUESE     "Ficou maluco?"
+
+ENDMARKER
