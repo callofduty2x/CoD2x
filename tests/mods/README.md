@@ -8,6 +8,7 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 | `test_gsc` | GSC functions without a client: values passed between the scripts and CoD2x, player methods on a bot (automated, dedicated server) |
 | `test_killfeed` | the killfeed: extended GSC `obituary` with icons, `cg_gameMessage*` cvars |
 | `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
+| `test_language` | translations per player (`.str` with all languages), GSC `getLanguage()`, font sets `cl_fontStyle` |
 
 ## Run
 
@@ -171,3 +172,15 @@ The gametype runs the GSC match functions on command: the runner sets `scr_test_
 gametype writes `RESULT <seq> <key>=<value>` lines and `DONE <seq>` (commands: see `test_match.gsc`). It also logs zPAM's events, e.g. CoD2x's `CodeCallback_StopGameType`
 before a map change (`EVENT onStopGameType ... source=fast_restart activated=1`). Logs and uploads:
 `bin/windows/mods/test/match_results/`.
+
+## test_language
+
+Hud elements and messages with localized strings from `localizedstrings/test_language.str` (english, french, german,
+czech, polish, russian in one file), plain strings chosen on the server with `getLanguage()`, font samples.
+
+- The `.str` file is UTF-8. CoD2x converts it to the code page of the fonts of the player when it is loaded (cp1252
+  western, cp1250 czech / polish, cp1251 russian, ...), the game itself has no Unicode.
+- `loc_language` (the engine language) needs the localized IWDs of the language in `main` (`localized_<language>_iw*.iwd`),
+  a language without them falls back to the language of the install.
+- The texts of the languages and the CoD4 fonts are in the CoD2x language IWD (`main/localized_CoD2x_01.iwd`). Run it with
+  `+set loc_textLanguage czech`, `french`, `russian`, `hungarian`, ... In the game `F5` = `cl_fontStyle cod4`, `F6` = fonts of the game, `F7` = `cl_fontStyle arial`.
