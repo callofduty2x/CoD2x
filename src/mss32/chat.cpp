@@ -16,8 +16,7 @@
 #include "charset.h"
 #include "language.h"
 #include "../shared/cod2_dvars.h"
-
-extern dvar_t* g_cod2x;
+#include "../shared/game.h"
 
 // Protocol of the server since chat messages are UTF-8 (1.4.7.x)
 #define CHAT_UTF8_PROTOCOL 7

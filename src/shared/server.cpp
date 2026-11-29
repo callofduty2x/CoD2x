@@ -18,6 +18,7 @@
 #include "match.h"
 #include "playerinfo.h"
 #include "iwd.h"
+#include "game.h"
 #if COD2X_WIN32
 #include "../mss32/updater.h"
 #endif
@@ -41,8 +42,6 @@ int 		nextIPTime = 0;
 dvar_t*		g_competitive;
 dvar_t*		sv_hideServerIp;
 bool		server_ignoreMapChangeThisFrame = false;
-
-extern dvar_t* g_cod2x;
 
 
 
