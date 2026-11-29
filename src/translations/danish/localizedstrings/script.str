@@ -1,0 +1,72 @@
+// Danish translation of CoD2 script.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_DANISH         "Du er en forræder mod moderlandet!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_DANISH         "Beskydning af egne tropper tolereres ikke!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_DANISH         "Beskydning af egne tropper tolereres ikke!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_DANISH         "Du skød en holdkammerat!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_DANISH         "Stjernen på dit kompas markerer dit næste mål"
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_DANISH         "Ødelæg 'Flakpanzer'-luftværnskampvognene. [&&1 tilbage]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_DANISH         "Rapportér til kaptajn Foley ved korsvejen."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_DANISH         "Denne dør kan ikke åbnes. Du behøver aldrig at prøve at åbne lukkede døre."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_DANISH         "SPRÆNGSTOF PLANTET. TRÆD TILBAGE!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_DANISH         "For at samle ammunition op fra et andet våben skal du gå tæt på det eller kigge på det og trykke BRUG [&&1]."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_DANISH         "Du bevæger dig langsommere, mens du læner dig."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_DANISH         "Du kan ikke bære flere granater."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_DANISH         "Samlede nogle Stielhandgranaten op."
+
+REFERENCE           GLOWING_MARKER
+LANG_DANISH         "Kig efter den lysende markør på det tyske luftværnskøretøj."
+
+REFERENCE           CLEARBUILDING
+LANG_DANISH         "Ryd bygningen med maskingeværerne."
+
+REFERENCE           TAKELEFTFLANK
+LANG_DANISH         "Tag venstre flanke."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_DANISH         "Klik SKYD for at springe over."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_DANISH         "Brug Panzerfaust-panserværnsvåbnene bag bunkeren til at ødelægge kampvognene."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_DANISH         "Du er for langt fra din radiomand til at bruge artilleri."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_DANISH         "Eliminér Flak 88-besætningerne."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_DANISH         "Eliminér Flak 88-besætningerne. [&&1 tilbage]"
+
+REFERENCE           GRENADE_DEATH
+LANG_DANISH         "Du blev dræbt af en granat.\nHold øje med granatadvarslen."
+
+ENDMARKER

@@ -1,0 +1,138 @@
+// Brazilian Portuguese translation of CoD2 cgame.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_PORTUGUESE     "Espectadores não podem usar o chat de voz."
+
+REFERENCE           SPECTATOR
+LANG_PORTUGUESE     "ESPECTADOR"
+
+REFERENCE           COMPLAINTFILED
+LANG_PORTUGUESE     "Sua reclamação foi registrada"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_PORTUGUESE     "Reclamação descartada"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_PORTUGUESE     "Não é possível reclamar do host do servidor"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_PORTUGUESE     "Você foi morto pelo host do servidor, que é do seu time"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_PORTUGUESE     "Registrar reclamação contra &&1 por matar companheiro de time?"
+
+REFERENCE           PRESSYESNO
+LANG_PORTUGUESE     "Pressione '&&1' para SIM ou '&&2' para NÃO"
+
+REFERENCE           VOTE
+LANG_PORTUGUESE     "VOTAÇÃO"
+
+REFERENCE           YES
+LANG_PORTUGUESE     "SIM"
+
+REFERENCE           NO
+LANG_PORTUGUESE     "NÃO"
+
+REFERENCE           FOLLOWING
+LANG_PORTUGUESE     "seguindo"
+
+REFERENCE           YOUKILLED
+LANG_PORTUGUESE     "Você matou &&1"
+
+REFERENCE           TEAMMATE
+LANG_PORTUGUESE     "COMPANHEIRO"
+
+REFERENCE           UNKNOWN
+LANG_PORTUGUESE     "desconhecido"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_PORTUGUESE     "Objetivos da missão"
+
+REFERENCE           PAUSED
+LANG_PORTUGUESE     "Pausado"
+
+REFERENCE           PLAYERRENAMES
+LANG_PORTUGUESE     "mudou o nome para"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_PORTUGUESE     "Conexão interrompida"
+
+REFERENCE           SB_PLAYER
+LANG_PORTUGUESE     "&&1 jogador"
+
+REFERENCE           SB_PLAYERS
+LANG_PORTUGUESE     "&&1 jogadores"
+
+REFERENCE           SPECTATORS
+LANG_PORTUGUESE     "Espectadores"
+
+REFERENCE           SB_SCORE
+LANG_PORTUGUESE     "Pontos"
+
+REFERENCE           SB_DEATHS
+LANG_PORTUGUESE     "Mortes"
+
+REFERENCE           FOR
+LANG_PORTUGUESE     "por"
+
+REFERENCE           DIED
+LANG_PORTUGUESE     "morreu"
+
+REFERENCE           MELEE
+LANG_PORTUGUESE     "corpo a corpo"
+
+REFERENCE           SUICIDE
+LANG_PORTUGUESE     "suicídio"
+
+REFERENCE           FALLING
+LANG_PORTUGUESE     "queda"
+
+REFERENCE           CRUSH
+LANG_PORTUGUESE     "esmagado"
+
+REFERENCE           DROWN
+LANG_PORTUGUESE     "afogado"
+
+REFERENCE           SLIME
+LANG_PORTUGUESE     "gosma"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_PORTUGUESE     "Aguardando o servidor carregar o novo mapa"
+
+REFERENCE           HEAD_SHOT
+LANG_PORTUGUESE     "tiro na cabeça"
+
+REFERENCE           PRONE_BLOCKED
+LANG_PORTUGUESE     "Não dá para deitar aqui"
+
+REFERENCE           HEALTH
+LANG_PORTUGUESE     "Saúde"
+
+REFERENCE           LISTENSERVER
+LANG_PORTUGUESE     "Servidor local"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_PORTUGUESE     "Esta arma não tem modo alternativo."
+
+REFERENCE           YOUWEREKILLED
+LANG_PORTUGUESE     "Morto por &&1"
+
+REFERENCE           NOW_SAVING
+LANG_PORTUGUESE     "Salvando..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_PORTUGUESE     "Salvar e sair"
+
+REFERENCE           SAVE_WARNING
+LANG_PORTUGUESE     "Se você salvar agora, perderá todo o progresso \ndesde o último checkpoint. \n\nContinuar salvando?"
+
+REFERENCE           RESTART_WARNING
+LANG_PORTUGUESE     "Se você reiniciar agora, perderá \ntodo o progresso feito \nnesta missão\n\nContinuar reiniciando?"
+
+REFERENCE           SAVE_VICTORY
+LANG_PORTUGUESE     "Deseja salvar o progresso do jogo?"
+
+ENDMARKER

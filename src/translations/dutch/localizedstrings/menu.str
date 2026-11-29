@@ -1,0 +1,2130 @@
+// Dutch translation of CoD2 menu.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_DUTCH          "Meerdere videokaarten gebruiken"
+
+REFERENCE           YES
+LANG_DUTCH          "Ja"
+
+REFERENCE           QUIT
+LANG_DUTCH          "Afsluiten"
+
+REFERENCE           OPTIONS
+LANG_DUTCH          "Opties"
+
+REFERENCE           SAVELOADGAME
+LANG_DUTCH          "Spel opslaan/laden"
+
+REFERENCE           LOADGAME
+LANG_DUTCH          "Spel laden"
+
+REFERENCE           NEWGAME
+LANG_DUTCH          "Nieuw spel"
+
+REFERENCE           RESUMEGAME
+LANG_DUTCH          "Spel hervatten"
+
+REFERENCE           BACKTOGAME
+LANG_DUTCH          "Terug naar spel"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_DUTCH          "Je zit momenteel in een spel"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_DUTCH          "Wil je doorgaan?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_DUTCH          "Kies je moeilijkheidsgraad"
+
+REFERENCE           GREENHORN
+LANG_DUTCH          "Groentje"
+
+REFERENCE           REGULAR
+LANG_DUTCH          "Soldaat"
+
+REFERENCE           HARDENED
+LANG_DUTCH          "Gehard"
+
+REFERENCE           VETERAN
+LANG_DUTCH          "Veteraan"
+
+REFERENCE           BACK
+LANG_DUTCH          "Terug"
+
+REFERENCE           STARTTRAINING
+LANG_DUTCH          "Training starten?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_DUTCH          "Overschakelen naar multiplayer?"
+
+REFERENCE           NO
+LANG_DUTCH          "Nee"
+
+REFERENCE           SAVEGAMELIST
+LANG_DUTCH          "Opgeslagen spellen"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_DUTCH          "Autosaves tonen"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_DUTCH          "Handmatige saves tonen"
+
+REFERENCE           NAME
+LANG_DUTCH          "Naam"
+
+REFERENCE           DATE
+LANG_DUTCH          "Datum"
+
+REFERENCE           SAVEAS
+LANG_DUTCH          "Opslaan als:"
+
+REFERENCE           DELETE
+LANG_DUTCH          "Verwijderen"
+
+REFERENCE           LOAD
+LANG_DUTCH          "Laden"
+
+REFERENCE           SAVE
+LANG_DUTCH          "Opslaan"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_DUTCH          "Geselecteerd opgeslagen spel verwijderen?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_DUTCH          "Bestaand bestand overschrijven?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_DUTCH          "Je moet een bestandsnaam opgeven!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_DUTCH          "Weet je zeker dat je wilt afsluiten?"
+
+REFERENCE           CONTROLS
+LANG_DUTCH          "Besturing"
+
+REFERENCE           LOOK
+LANG_DUTCH          "Kijken"
+
+REFERENCE           MOVE
+LANG_DUTCH          "Bewegen"
+
+REFERENCE           SHOOT
+LANG_DUTCH          "Schieten"
+
+REFERENCE           SAVE_INTERACT
+LANG_DUTCH          "Opslaan/interactie"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_DUTCH          "Standaardbesturing"
+
+REFERENCE           SYSTEM
+LANG_DUTCH          "Systeem"
+
+REFERENCE           GRAPHICS
+LANG_DUTCH          "Graphics"
+
+REFERENCE           SOUND
+LANG_DUTCH          "Geluid"
+
+REFERENCE           PERFORMANCE
+LANG_DUTCH          "Prestaties"
+
+REFERENCE           DRIVERINFO
+LANG_DUTCH          "Driverinfo"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_DUTCH          "Optimale systeeminstellingen"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_DUTCH          "Standaard herstellen"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_DUTCH          "Elke instelling wordt teruggezet"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_DUTCH          "naar de standaardwaarde."
+
+REFERENCE           ARE_YOU_SURE
+LANG_DUTCH          "Weet je het zeker?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_DUTCH          "Je besturing is nu teruggezet"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_DUTCH          "naar de oorspronkelijke standaardwaarden."
+
+REFERENCE           CLOSE
+LANG_DUTCH          "Sluiten"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_DUTCH          "Opties - Systeem"
+
+REFERENCE           SET_RECOMMENDED
+LANG_DUTCH          "Aanbevolen instellen"
+
+REFERENCE           QUALITY
+LANG_DUTCH          "Kwaliteit"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_DUTCH          "Kwaliteit:  Aanbevolen"
+
+REFERENCE           VIDEO_MODE
+LANG_DUTCH          "Videomodus"
+
+REFERENCE           COLOR_DEPTH
+LANG_DUTCH          "Kleurdiepte"
+
+REFERENCE           FULLSCREEN
+LANG_DUTCH          "Volledig scherm"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_DUTCH          "Geometrisch detail"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_DUTCH          "Personagetextures"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_DUTCH          "Algemene textures"
+
+REFERENCE           TEXTURE_FILTER
+LANG_DUTCH          "Texturefilter"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_DUTCH          "Texturekwaliteit"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_DUTCH          "Nvidia-afstandsmist"
+
+REFERENCE           BRIGHTNESS
+LANG_DUTCH          "Helderheid"
+
+REFERENCE           LANGUAGE
+LANG_DUTCH          "Taal"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_DUTCH          "Taalwijziging toepassen"
+
+REFERENCE           APPLY
+LANG_DUTCH          "Toepassen"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_DUTCH          "Je instellingen zijn nu ingesteld"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_DUTCH          "Opties - Besturing"
+
+REFERENCE           LOOK_UP
+LANG_DUTCH          "Omhoog kijken"
+
+REFERENCE           LOOK_DOWN
+LANG_DUTCH          "Omlaag kijken"
+
+REFERENCE           MOUSE_LOOK
+LANG_DUTCH          "Rondkijken met muis"
+
+REFERENCE           CENTER_VIEW
+LANG_DUTCH          "Zicht centreren"
+
+REFERENCE           FREE_LOOK
+LANG_DUTCH          "Vrij rondkijken"
+
+REFERENCE           INVERT_MOUSE
+LANG_DUTCH          "Muis omkeren"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_DUTCH          "Muis vloeiend"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_DUTCH          "Muisgevoeligheid"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_DUTCH          "Doelen/scores tonen"
+
+REFERENCE           USE
+LANG_DUTCH          "Gebruiken"
+
+REFERENCE           QUICK_SAVE
+LANG_DUTCH          "Snel opslaan"
+
+REFERENCE           QUICK_LOAD
+LANG_DUTCH          "Snel laden"
+
+REFERENCE           FORWARD
+LANG_DUTCH          "Vooruit"
+
+REFERENCE           BACKPEDAL
+LANG_DUTCH          "Achteruit"
+
+REFERENCE           MOVE_LEFT
+LANG_DUTCH          "Naar links"
+
+REFERENCE           MOVE_RIGHT
+LANG_DUTCH          "Naar rechts"
+
+REFERENCE           LEAN_LEFT
+LANG_DUTCH          "Naar links leunen"
+
+REFERENCE           LEAN_RIGHT
+LANG_DUTCH          "Naar rechts leunen"
+
+REFERENCE           STAND
+LANG_DUTCH          "Staan"
+
+REFERENCE           CROUCH
+LANG_DUTCH          "Hurken"
+
+REFERENCE           PRONE
+LANG_DUTCH          "Liggen"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_DUTCH          "Springen/houding omhoog"
+
+REFERENCE           STANCE_DOWN
+LANG_DUTCH          "Houding omlaag"
+
+REFERENCE           STANCE_UP
+LANG_DUTCH          "Houding omhoog"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_DUTCH          "Hurken aan/uit"
+
+REFERENCE           TOGGLE_PRONE
+LANG_DUTCH          "Liggen aan/uit"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_DUTCH          "Hurken (vasthouden)"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_DUTCH          "Liggen (vasthouden)"
+
+REFERENCE           TURN_LEFT
+LANG_DUTCH          "Links draaien"
+
+REFERENCE           TURN_RIGHT
+LANG_DUTCH          "Rechts draaien"
+
+REFERENCE           STRAFE
+LANG_DUTCH          "Zijwaarts"
+
+REFERENCE           WALL_MARKS
+LANG_DUTCH          "Kogelgaten"
+
+REFERENCE           EJECTING_BRASS
+LANG_DUTCH          "Uitgeworpen hulzen"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_DUTCH          "Dynamische lichten"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_DUTCH          "Lage kwaliteit lucht"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_DUTCH          "Elk frame synchroniseren"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_DUTCH          "Nvidia-misttype"
+
+REFERENCE           ATTACK
+LANG_DUTCH          "Aanvallen"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_DUTCH          "Richten aan/uit"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_DUTCH          "Richten"
+
+REFERENCE           MELEE_ATTACK
+LANG_DUTCH          "Melee-aanval"
+
+REFERENCE           RELOAD_WEAPON
+LANG_DUTCH          "Wapen herladen"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_DUTCH          "Semi-automatisch aan/uit "
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_DUTCH          "Eerste wapen kiezen"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_DUTCH          "Tweede wapen kiezen"
+
+REFERENCE           SELECT_PISTOL
+LANG_DUTCH          "Pistool kiezen"
+
+REFERENCE           SELECT_GRENADE
+LANG_DUTCH          "Granaat kiezen"
+
+REFERENCE           NEXT_WEAPON
+LANG_DUTCH          "Volgend wapen"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_DUTCH          "Vorig wapen"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_DUTCH          "Laatst gebruikte wapen"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_DUTCH          "Volume effecten"
+
+REFERENCE           MUSIC_VOLUME
+LANG_DUTCH          "Volume muziek"
+
+REFERENCE           SOUND_QUALITY
+LANG_DUTCH          "Geluidskwaliteit"
+
+REFERENCE           SOUND_PROVIDER
+LANG_DUTCH          "Geluidsprovider"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_DUTCH          "Dit past de geluids-"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_DUTCH          "instellingen toe en keert"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_DUTCH          "terug naar het hoofdmenu."
+
+REFERENCE           NOTICE
+LANG_DUTCH          "Melding"
+
+REFERENCE           ERROR
+LANG_DUTCH          "Fout"
+
+REFERENCE           EXIT
+LANG_DUTCH          "Afsluiten"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_DUTCH          "Dit past de beeld-"
+
+REFERENCE           RESTART_LEVEL
+LANG_DUTCH          "Level herstarten"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_DUTCH          "Laatste save laden"
+
+REFERENCE           MAIN_MENU
+LANG_DUTCH          "Hoofdmenu"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_DUTCH          "Klik om de missie te starten"
+
+REFERENCE           NEXT_LEVEL
+LANG_DUTCH          "Volgend level"
+
+REFERENCE           THIS_WILL_SET
+LANG_DUTCH          "Dit stelt de aanbevolen"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_DUTCH          "beeldinstellingen in"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_DUTCH          "en keert terug naar het hoofdmenu."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_DUTCH          "Internetspel joinen"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_DUTCH          "LAN-spel joinen"
+
+REFERENCE           DISCONNECT
+LANG_DUTCH          "Verbinding verbreken"
+
+REFERENCE           START_NEW_SERVER
+LANG_DUTCH          "Nieuwe server starten"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_DUTCH          "Multiplayer-opties"
+
+REFERENCE           SINGLE_PLAYER
+LANG_DUTCH          "Singleplayer"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_DUTCH          "Klik voor auto-update"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_DUTCH          "Overschakelen naar singleplayer?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_DUTCH          "Auto-update-patch downloaden?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_DUTCH          "Geïnstalleerde versie:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_DUTCH          "Beschikbare versie:"
+
+REFERENCE           CDKEY
+LANG_DUTCH          "CD-KEY"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_DUTCH          "Voer je sleutelcode in het veld hieronder in."
+
+REFERENCE           KEY
+LANG_DUTCH          "Sleutel:"
+
+REFERENCE           CANCEL
+LANG_DUTCH          "Annuleren"
+
+REFERENCE           VERIFY
+LANG_DUTCH          "Controleren"
+
+REFERENCE           NEW_FAVORITE
+LANG_DUTCH          "Nieuwe favoriet"
+
+REFERENCE           NAME1
+LANG_DUTCH          "Naam: "
+
+REFERENCE           IP_ADDRESS
+LANG_DUTCH          "IP-adres: "
+
+REFERENCE           FILTER_SERVERS
+LANG_DUTCH          "Servers filteren"
+
+REFERENCE           VIEW_EMPTY
+LANG_DUTCH          "Lege tonen:"
+
+REFERENCE           VIEW_FULL
+LANG_DUTCH          "Volle tonen:"
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_DUTCH          "Max. levens tonen:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_DUTCH          "Toernooi tonen:"
+
+REFERENCE           SERVER
+LANG_DUTCH          "Servernaam"
+
+REFERENCE           MAP_NAME
+LANG_DUTCH          "Mapnaam"
+
+REFERENCE           NUMPLAYERS
+LANG_DUTCH          "#Spelers"
+
+REFERENCE           GET_NEW_LIST
+LANG_DUTCH          "Nieuwe lijst"
+
+REFERENCE           REFRESH_LIST
+LANG_DUTCH          "Lijst vernieuwen"
+
+REFERENCE           PASSWORD
+LANG_DUTCH          "Wachtwoord"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_DUTCH          "Aan favorieten toevoegen"
+
+REFERENCE           DEL_FAVORITE
+LANG_DUTCH          "Fav. verwijderen"
+
+REFERENCE           SERVER_INFO
+LANG_DUTCH          "Serverinfo"
+
+REFERENCE           FIND_FRIEND
+LANG_DUTCH          "Vriend zoeken"
+
+REFERENCE           ACCEPT
+LANG_DUTCH          "Accepteren"
+
+REFERENCE           CONNECTION_TYPE
+LANG_DUTCH          "Verbindingstype:"
+
+REFERENCE           LAUNCH
+LANG_DUTCH          "Starten"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_DUTCH          "Kies een MOD om te starten"
+
+REFERENCE           JOIN_SERVER
+LANG_DUTCH          "Server joinen"
+
+REFERENCE           CREATE_SERVER
+LANG_DUTCH          "Server maken"
+
+REFERENCE           ENTER
+LANG_DUTCH          "CD-key invoeren"
+
+REFERENCE           SHOW_SCORES
+LANG_DUTCH          "Scores tonen:"
+
+REFERENCE           TEAM_CHAT
+LANG_DUTCH          "Teamchat"
+
+REFERENCE           QUICK_CHAT
+LANG_DUTCH          "Snelchat"
+
+REFERENCE           SHOW_COMPASS
+LANG_DUTCH          "Kompas tonen:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_DUTCH          "Teaminfo:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_DUTCH          "Tijd chaticoon:"
+
+REFERENCE           NET_DATA_RATE
+LANG_DUTCH          "Netwerksnelheid:"
+
+REFERENCE           PLAYER_NAME
+LANG_DUTCH          "Spelersnaam"
+
+REFERENCE           REFRESH
+LANG_DUTCH          "Vernieuwen"
+
+REFERENCE           CONTINUE
+LANG_DUTCH          "Doorgaan"
+
+REFERENCE           HIGHQUALITY
+LANG_DUTCH          "Hoge kwaliteit"
+
+REFERENCE           NORMAL
+LANG_DUTCH          "Normaal"
+
+REFERENCE           FAST
+LANG_DUTCH          "Snel"
+
+REFERENCE           FASTEST
+LANG_DUTCH          "Snelst"
+
+REFERENCE           CUSTOM
+LANG_DUTCH          "Aangepast"
+
+REFERENCE           INTERACT
+LANG_DUTCH          "Interactie"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_DUTCH          "Standaardbesturing instellen"
+
+REFERENCE           STANDJUMP
+LANG_DUTCH          "Staan/springen"
+
+REFERENCE           GO_TO_CROUCH
+LANG_DUTCH          "Hurken"
+
+REFERENCE           GO_TO_PRONE
+LANG_DUTCH          "Liggen"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_DUTCH          "Geselecteerd spel laden?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_DUTCH          "Geselecteerde favoriet uit de lijst verwijderen?"
+
+REFERENCE           VOTE_YES
+LANG_DUTCH          "Ja stemmen"
+
+REFERENCE           VOTE_NO
+LANG_DUTCH          "Nee stemmen"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_DUTCH          "Vuursnelheid wijzigen"
+
+REFERENCE           DRAW_HUD
+LANG_DUTCH          "HUD tonen"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_DUTCH          "Vizier tonen"
+
+REFERENCE           QUICK_REFRESH
+LANG_DUTCH          "Snel vernieuwen"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_DUTCH          "Kwaliteit dynamisch licht"
+
+REFERENCE           SHOW_BLOOD
+LANG_DUTCH          "Bloed tonen"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_DUTCH          "Dit past de"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_DUTCH          "taalwijziging toe en keert"
+
+REFERENCE           LOW
+LANG_DUTCH          "Laag"
+
+REFERENCE           HIGH
+LANG_DUTCH          "Hoog"
+
+REFERENCE           ANISOTROPIC
+LANG_DUTCH          "Anisotroop"
+
+REFERENCE           DEFAULT
+LANG_DUTCH          "Standaard"
+
+REFERENCE           16BIT
+LANG_DUTCH          "16-bit"
+
+REFERENCE           32BIT
+LANG_DUTCH          "32-bit"
+
+REFERENCE           ENGLISH
+LANG_DUTCH          "Engels"
+
+REFERENCE           FRENCH
+LANG_DUTCH          "Frans"
+
+REFERENCE           GERMAN
+LANG_DUTCH          "Duits"
+
+REFERENCE           ITALIAN
+LANG_DUTCH          "Italiaans"
+
+REFERENCE           SPANISH
+LANG_DUTCH          "Spaans"
+
+REFERENCE           BRITISH
+LANG_DUTCH          "Brits-Engels"
+
+REFERENCE           RUSSIAN
+LANG_DUTCH          "Russisch"
+
+REFERENCE           KOREAN
+LANG_DUTCH          "Koreaans"
+
+REFERENCE           TAIWANESE
+LANG_DUTCH          "Taiwanees"
+
+REFERENCE           JAPANESE
+LANG_DUTCH          "Japans"
+
+REFERENCE           CHINESE
+LANG_DUTCH          "Chinees"
+
+REFERENCE           THAI
+LANG_DUTCH          "Thais"
+
+REFERENCE           ON
+LANG_DUTCH          "Aan"
+
+REFERENCE           OFF
+LANG_DUTCH          "Uit"
+
+REFERENCE           EVERYTHING
+LANG_DUTCH          "Alles"
+
+REFERENCE           MODELS_ONLY
+LANG_DUTCH          "Alleen modellen"
+
+REFERENCE           NONE
+LANG_DUTCH          "Geen"
+
+REFERENCE           NICEST
+LANG_DUTCH          "Mooist"
+
+REFERENCE           NV_RADIAL
+LANG_DUTCH          "NV radiaal"
+
+REFERENCE           NV_PLANE
+LANG_DUTCH          "NV vlak"
+
+REFERENCE           11KHZ__
+LANG_DUTCH          "11khz (lage kwaliteit, minste geheugen)"
+
+REFERENCE           22KHZ__
+LANG_DUTCH          "22khz (normale kwaliteit, gemiddeld geheugen)"
+
+REFERENCE           44KHZ__
+LANG_DUTCH          "44khz (hoge kwaliteit, meeste geheugen)"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_DUTCH          "Instellingen spelmodus"
+
+REFERENCE           SERVER_SETTINGS
+LANG_DUTCH          "Serverinstellingen"
+
+REFERENCE           GAME_TYPE
+LANG_DUTCH          "Spelmodus:  "
+
+REFERENCE           SERVER_NAME
+LANG_DUTCH          "Servernaam:  "
+
+REFERENCE           DEDICATED
+LANG_DUTCH          "Dedicated:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_DUTCH          "Max. spelers:  "
+
+REFERENCE           MINIMUM_PING
+LANG_DUTCH          "Min. ping:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_DUTCH          "Max. ping:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_DUTCH          "Max. rate:  "
+
+REFERENCE           PASSWORD1
+LANG_DUTCH          "Wachtwoord:  "
+
+REFERENCE           BOTH
+LANG_DUTCH          "Beide"
+
+REFERENCE           288K
+LANG_DUTCH          "<=28,8k"
+
+REFERENCE           336K
+LANG_DUTCH          "33,6k"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_DUTCH          "LAN/kabel/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_DUTCH          "Scorelimiet (spelerspunten):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_DUTCH          "Scorelimiet (teampunten):  "
+
+REFERENCE           TIME_LIMIT
+LANG_DUTCH          "Tijdslimiet (minuten):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_DUTCH          "Respawn forceren:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_DUTCH          "Teamgenoot-markeringen:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_DUTCH          "Dragermarkering:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_DUTCH          "Respijttijd (seconden):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_DUTCH          "Rondeduur (minuten):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_DUTCH          "Rondelimiet (rondes):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_DUTCH          "Naar singleplayer van Call of Duty gaan?"
+
+REFERENCE           TO_THE_GAME
+LANG_DUTCH          "terug naar het spel."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_DUTCH          "Aantal lijken"
+
+REFERENCE           TINY
+LANG_DUTCH          "Piepklein"
+
+REFERENCE           SMALL
+LANG_DUTCH          "Klein"
+
+REFERENCE           MEDIUM
+LANG_DUTCH          "Gemiddeld"
+
+REFERENCE           LARGE
+LANG_DUTCH          "Groot"
+
+REFERENCE           INSANE
+LANG_DUTCH          "Krankzinnig"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_DUTCH          "Instellingen worden toegepast"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_DUTCH          "de volgende keer dat het spel"
+
+REFERENCE           IS_STARTED
+LANG_DUTCH          "wordt gestart."
+
+REFERENCE           JOIN
+LANG_DUTCH          "Joinen"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_DUTCH          "Alle huidige voortgang gaat verloren."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_DUTCH          "Demolevel spelen"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_DUTCH          "Console inschakelen"
+
+REFERENCE           SUBTITLES
+LANG_DUTCH          "Ondertitels"
+
+REFERENCE           AGGRESSIVE
+LANG_DUTCH          "Agressief"
+
+REFERENCE           JOIN_A_GAME
+LANG_DUTCH          "Spel joinen"
+
+REFERENCE           RESUMEGAME_Q
+LANG_DUTCH          "Spel hervatten?"
+
+REFERENCE           CONNECTION
+LANG_DUTCH          "Verbinding"
+
+REFERENCE           RESET_TO
+LANG_DUTCH          "Terugzetten naar"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_DUTCH          "de optimale waarde."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_DUTCH          "Level herstarten?"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_DUTCH          "Detailniveau:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_DUTCH          "Geselecteerde server aan favorieten toevoegen?"
+
+REFERENCE           REFLECT
+LANG_DUTCH          "Terugkaatsen"
+
+REFERENCE           SHARED
+LANG_DUTCH          "Gedeeld"
+
+REFERENCE           ALLOW_VOTING
+LANG_DUTCH          "Stemmen toestaan:  "
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_DUTCH          "Sluipschuttersgeweren:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_DUTCH          "Panzerfausts toestaan:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_DUTCH          "FG42's toestaan:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_DUTCH          "Met wachtwoord:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_DUTCH          "Zonder wachtwoord:"
+
+REFERENCE           VIEW_PURE
+LANG_DUTCH          "Alleen pure servers:"
+
+REFERENCE           ALL
+LANG_DUTCH          "Alle"
+
+REFERENCE           MASTER_VOLUME
+LANG_DUTCH          "Hoofdvolume"
+
+REFERENCE           MODEL_DETAIL
+LANG_DUTCH          "Modeldetail"
+
+REFERENCE           MINIMUM
+LANG_DUTCH          "Minimaal"
+
+REFERENCE           UNLIMITED
+LANG_DUTCH          "Onbeperkt"
+
+REFERENCE           MAXIMUM
+LANG_DUTCH          "Maximaal"
+
+REFERENCE           POLISH
+LANG_DUTCH          "Pools"
+
+REFERENCE           SAFE
+LANG_DUTCH          "Veilig"
+
+REFERENCE           SAFE_MODE
+LANG_DUTCH          "Veilige modus"
+
+REFERENCE           DEDICATEDONLY
+LANG_DUTCH          "Alleen dedicated:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_DUTCH          "Teams auto-balanceren:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_DUTCH          "Vijand bekijken toestaan:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_DUTCH          "Vrij toekijken toestaan:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_DUTCH          "Downloaden toestaan"
+
+REFERENCE           PRESS_START
+LANG_DUTCH          "Druk op START"
+
+REFERENCE           PLAYTOUJANE
+LANG_DUTCH          "Toujane spelen"
+
+REFERENCE           SPLIT_SCREEN
+LANG_DUTCH          "Gesplitst scherm"
+
+REFERENCE           START_GAME
+LANG_DUTCH          "Spel starten"
+
+REFERENCE           JOIN_GAME
+LANG_DUTCH          "Spel joinen"
+
+REFERENCE           CYCLE_ITEMS
+LANG_DUTCH          "Items doorlopen:  "
+
+REFERENCE           USE_ITEM
+LANG_DUTCH          "Item gebruiken:  "
+
+REFERENCE           HOLD_BREATH
+LANG_DUTCH          "Adem inhouden"
+
+REFERENCE           MELEE_BREATH
+LANG_DUTCH          "Melee/adem inhouden"
+
+REFERENCE           VOICECHAT
+LANG_DUTCH          "Voicechat"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_DUTCH          "Opnameniveau"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_DUTCH          "Niveau aanpassen"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_DUTCH          "Niveaumeter"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_DUTCH          "Multiplayer-opties"
+
+REFERENCE           VOICE
+LANG_DUTCH          "Voicechat"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_DUTCH          "Voicechat"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_DUTCH          "Voicechat:"
+
+REFERENCE           CAMPAIGN
+LANG_DUTCH          "Campagne"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_DUTCH          "Kijkgevoeligheid"
+
+REFERENCE           VERY_HIGH
+LANG_DUTCH          "Zeer hoog"
+
+REFERENCE           LOOK_INVERSION
+LANG_DUTCH          "Kijken omkeren"
+
+REFERENCE           ENABLED
+LANG_DUTCH          "Ingeschakeld"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_DUTCH          "Ingeschakeld (standaard)"
+
+REFERENCE           DISABLED
+LANG_DUTCH          "Uitgeschakeld"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_DUTCH          "Uitgeschakeld (standaard)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_DUTCH          "Controllertrilling"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_DUTCH          "Stickindeling"
+
+REFERENCE           CLASSIC
+LANG_DUTCH          "Klassiek"
+
+REFERENCE           LEFTY
+LANG_DUTCH          "Linkshandig"
+
+REFERENCE           DIVER
+LANG_DUTCH          "Duiker"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_DUTCH          "Knopindeling"
+
+REFERENCE           SOUTHPAW
+LANG_DUTCH          "Linkshandig"
+
+REFERENCE           LEGACY
+LANG_DUTCH          "Klassiek oud"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_DUTCH          "Klassiek oud linkshandig"
+
+REFERENCE           JOIN_GAME1
+LANG_DUTCH          "Spel joinen"
+
+REFERENCE           CREATE_GAME
+LANG_DUTCH          "Spel maken"
+
+REFERENCE           SOVIETS
+LANG_DUTCH          "Sovjets"
+
+REFERENCE           AMERICANS
+LANG_DUTCH          "Amerikanen"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_DUTCH          "Kies volgende missie"
+
+REFERENCE           COMPLETED
+LANG_DUTCH          "Voltooid"
+
+REFERENCE           LOCKED
+LANG_DUTCH          "Vergrendeld"
+
+REFERENCE           UNLOCK
+LANG_DUTCH          "Ontgrendelen"
+
+REFERENCE           RESET
+LANG_DUTCH          "Resetten"
+
+REFERENCE           LOAD_MISSION
+LANG_DUTCH          "Missie laden?"
+
+REFERENCE           NOT_STARTED
+LANG_DUTCH          "Niet gestart"
+
+REFERENCE           IN_PROGRESS
+LANG_DUTCH          "Bezig"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_DUTCH          "Voltooid op Groentje"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_DUTCH          "Voltooid op Soldaat"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_DUTCH          "Voltooid op Gehard"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_DUTCH          "Voltooid op Veteraan"
+
+REFERENCE           ASPECT_RATIO
+LANG_DUTCH          "Beeldverhouding"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_DUTCH          "Textureresolutie"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_DUTCH          "Resolutie normal maps"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_DUTCH          "Resolutie specular maps"
+
+REFERENCE           VERY_LOW
+LANG_DUTCH          "Zeer laag"
+
+REFERENCE           AUTO
+LANG_DUTCH          "Automatisch"
+
+REFERENCE           STANDARD
+LANG_DUTCH          "Standaard"
+
+REFERENCE           WIDE_16_9
+LANG_DUTCH          "Breed 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_DUTCH          "Breed 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_DUTCH          "Menu niet gevonden!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_DUTCH          "Houding omhoog/springen"
+
+REFERENCE           USE_RELOAD
+LANG_DUTCH          "Gebruiken/herladen"
+
+REFERENCE           SWITCH_WEAPON
+LANG_DUTCH          "Wapen wisselen"
+
+REFERENCE           THROW_GRENADE
+LANG_DUTCH          "Granaat gooien"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_DUTCH          "Granaattype wisselen"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_DUTCH          "Richten"
+
+REFERENCE           FIRE_WEAPON
+LANG_DUTCH          "Vuren"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_DUTCH          "Doelen/menu"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_DUTCH          "Moeilijkheid wijzigen"
+
+REFERENCE           RIGHT
+LANG_DUTCH          "Rechts"
+
+REFERENCE           MOVE_FORWARD
+LANG_DUTCH          "Vooruit"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_DUTCH          "Links/rechts draaien"
+
+REFERENCE           MOVE_BACK
+LANG_DUTCH          "Achteruit"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_DUTCH          "Zijwaarts links/rechts"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_DUTCH          "Wachten op meer spelers"
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_DUTCH          "Wedstrijd begint over:"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_DUTCH          "Snelle wedstrijd: standaard"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_DUTCH          "Speel een snelle wedstrijd die je rang niet beïnvloedt"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_DUTCH          "Snelle wedstrijd: ranked"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_DUTCH          "Speel een snelle wedstrijd die je rang wel beïnvloedt"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_DUTCH          "Aangepaste wedstrijd: standaard"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_DUTCH          "Speel een aangepaste wedstrijd die je rang niet beïnvloedt"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_DUTCH          "Aangepaste wedstrijd: ranked"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_DUTCH          "Speel een aangepaste wedstrijd die je rang wel beïnvloedt"
+
+REFERENCE           TIME_LIMIT1
+LANG_DUTCH          "Tijdslimiet"
+
+REFERENCE           2_MINUTES
+LANG_DUTCH          "2 minuten"
+
+REFERENCE           3_MINUTES
+LANG_DUTCH          "3 minuten"
+
+REFERENCE           4_MINUTES
+LANG_DUTCH          "4 minuten"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_DUTCH          "4 minuten (standaard)"
+
+REFERENCE           5_MINUTES
+LANG_DUTCH          "5 minuten"
+
+REFERENCE           10_MINUTES
+LANG_DUTCH          "10 minuten"
+
+REFERENCE           15_MINUTES
+LANG_DUTCH          "15 minuten"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_DUTCH          "15 minuten (standaard)"
+
+REFERENCE           30_MINUTES
+LANG_DUTCH          "30 minuten"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_DUTCH          "30 minuten (standaard)"
+
+REFERENCE           45_MINUTES
+LANG_DUTCH          "45 minuten"
+
+REFERENCE           1_HOUR
+LANG_DUTCH          "1 uur"
+
+REFERENCE           SCORE_LIMIT
+LANG_DUTCH          "Scorelimiet"
+
+REFERENCE           5_POINTS
+LANG_DUTCH          "5 punten"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_DUTCH          "5 punten (standaard)"
+
+REFERENCE           10_POINTS
+LANG_DUTCH          "10 punten"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_DUTCH          "10 punten (standaard)"
+
+REFERENCE           15_POINTS
+LANG_DUTCH          "15 punten"
+
+REFERENCE           20_POINTS
+LANG_DUTCH          "20 punten"
+
+REFERENCE           25_POINTS
+LANG_DUTCH          "25 punten"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_DUTCH          "25 punten (standaard)"
+
+REFERENCE           30_POINTS
+LANG_DUTCH          "30 punten"
+
+REFERENCE           50_POINTS
+LANG_DUTCH          "50 punten"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_DUTCH          "50 punten (standaard)"
+
+REFERENCE           100_POINTS
+LANG_DUTCH          "100 punten"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_DUTCH          "100 punten (standaard)"
+
+REFERENCE           200_POINTS
+LANG_DUTCH          "200 punten"
+
+REFERENCE           300_POINTS
+LANG_DUTCH          "300 punten"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_DUTCH          "300 punten (standaard)"
+
+REFERENCE           400_POINTS
+LANG_DUTCH          "400 punten"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_DUTCH          "400 punten (standaard)"
+
+REFERENCE           450_POINTS
+LANG_DUTCH          "450 punten"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_DUTCH          "450 punten (standaard)"
+
+REFERENCE           600_POINTS
+LANG_DUTCH          "600 punten"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_DUTCH          "600 punten (standaard)"
+
+REFERENCE           800_POINTS
+LANG_DUTCH          "800 punten"
+
+REFERENCE           1000_POINTS
+LANG_DUTCH          "1000 punten"
+
+REFERENCE           SIGN_IN
+LANG_DUTCH          "Aanmelden"
+
+REFERENCE           QUICK_OPTIONS
+LANG_DUTCH          "Snelle opties"
+
+REFERENCE           5_ROUNDS
+LANG_DUTCH          "5 rondes"
+
+REFERENCE           10_ROUNDS
+LANG_DUTCH          "10 rondes"
+
+REFERENCE           15_ROUNDS
+LANG_DUTCH          "15 rondes"
+
+REFERENCE           20_ROUNDS
+LANG_DUTCH          "20 rondes"
+
+REFERENCE           ROUND_LENGTH1
+LANG_DUTCH          "Rondeduur"
+
+REFERENCE           ROUND_LIMIT1
+LANG_DUTCH          "Rondelimiet"
+
+REFERENCE           PLAYERS
+LANG_DUTCH          "Spelers"
+
+REFERENCE           MODIFIERS
+LANG_DUTCH          "Modificaties"
+
+REFERENCE           RANDOM
+LANG_DUTCH          "Willekeurig"
+
+REFERENCE           BELTOT_FRANCE
+LANG_DUTCH          "Beltot, Frankrijk"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_DUTCH          "Brecourt, Frankrijk"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_DUTCH          "Bourgondië, Frankrijk"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_DUTCH          "Carentan, Frankrijk"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_DUTCH          "Noord-Caen, Frankrijk"
+
+REFERENCE           CAEN_FRANCE
+LANG_DUTCH          "Caen, Frankrijk"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_DUTCH          "St. Mere Eglise, Frankrijk"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_DUTCH          "Matmata, Tunesië"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_DUTCH          "Toujane, Tunesië"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_DUTCH          "El Alamein, Egypte"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_DUTCH          "Leningrad, Rusland"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_DUTCH          "Moskou, Rusland"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_DUTCH          "Stalingrad, Rusland"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_DUTCH          "Villers-Bocage, Frankrijk"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_DUTCH          "Beltot, Frankrijk"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_DUTCH          "Brecourt, Frankrijk"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_DUTCH          "Bourgondië, Frankrijk"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_DUTCH          "Carentan, Frankrijk"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_DUTCH          "Noord-Caen, Frankrijk"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_DUTCH          "Caen, Frankrijk"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_DUTCH          "St. Mere Eglise, Frankrijk"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_DUTCH          "Matmata, Tunesië"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_DUTCH          "Toujane, Tunesië"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_DUTCH          "El Alamein, Egypte"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_DUTCH          "Leningrad, Rusland"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_DUTCH          "Moskou, Rusland"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_DUTCH          "Stalingrad, Rusland"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_DUTCH          "Villers-Bocage, Frankrijk"
+
+REFERENCE           GAME_TYPES
+LANG_DUTCH          "Spelmodi"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_DUTCH          "Er wordt willekeurig een spelmodus gekozen."
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_DUTCH          "Je staat er helemaal alleen voor.  Schakel alle anderen uit."
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_DUTCH          "Asmogendheden tegen Geallieerden.  Schakel het vijandelijke team uit."
+
+REFERENCE           CTF_DESC
+LANG_DUTCH          "Pak de vijandelijke vlag en verdedig je eigen vlag.  Raak je eigen vlag aan terwijl je de vijandelijke vlag hebt om te scoren."
+
+REFERENCE           HQ_DESC
+LANG_DUTCH          "Teams racen om een radio op te zetten en die te verdedigen voor punten.  Als het vijandelijke team een radio opzet, moet je die vernietigen."
+
+REFERENCE           SD_DESC
+LANG_DUTCH          "De Geallieerden proberen doelen van de Asmogendheden te vernietigen door explosieven te plaatsen.  De Asmogendheden moeten geplaatste explosieven onschadelijk maken."
+
+REFERENCE           CUSTOM_MATCH
+LANG_DUTCH          "Aangepaste wedstrijd"
+
+REFERENCE           START_GAME_LOBBY
+LANG_DUTCH          "Spellobby starten"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_DUTCH          "Spelmodus wijzigen"
+
+REFERENCE           GAME_SETUP
+LANG_DUTCH          "Spelinstellingen"
+
+REFERENCE           LOCATION
+LANG_DUTCH          "Locatie:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_DUTCH          "Instellingen toepassen?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_DUTCH          "Instellingen worden toegepast de volgende keer"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_DUTCH          "dat het spel wordt gestart."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_DUTCH          "Voicechat wordt uitgeschakeld omdat"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_DUTCH          "je netwerkinstellingen"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_DUTCH          "te laag zijn voor voicechat."
+
+REFERENCE           VOICE_CHAT
+LANG_DUTCH          "Voicechat"
+
+REFERENCE           CHANGE_WEAPON
+LANG_DUTCH          "Wapen wisselen"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_DUTCH          "Taalinstellingen toepassen?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_DUTCH          "De winteroorlog"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_DUTCH          "Bij Moskou, U.S.S.R. - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_DUTCH          "Training van het Rode Leger"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_DUTCH          "Leer hoe je voor het moederland vecht."
+
+REFERENCE           MISSION_01_02
+LANG_DUTCH          "Sloop"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_DUTCH          "Sla de vijandelijke aanval af en vernietig hun steunpunt."
+
+REFERENCE           MISSION_02
+LANG_DUTCH          "De slag om El Alamein"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_DUTCH          "Noord-Egypte - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_DUTCH          "De afleidingsaanval"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_DUTCH          "Bestorm de loopgraven en overval het vijandelijke bevoorradingsdepot."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_DUTCH          "De linie houden"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_DUTCH          "Verdedig een klein woestijndorp in de Britse linie ten zuiden van El Alamein."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_DUTCH          "Operatie Supercharge"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_DUTCH          "Help je tanks door de Alamein-linie te breken."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_DUTCH          "Het einde van het begin"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_DUTCH          "Verover de stad El Daba aan de Middellandse Zeekust."
+
+REFERENCE           MISSION_03_TITLE
+LANG_DUTCH          "Geen stap terug!"
+
+REFERENCE           MISSION_03_LOCATION
+LANG_DUTCH          "Stalingrad, U.S.S.R. - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_DUTCH          "De draad herstellen"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_DUTCH          "Herstel de doorgesneden veldtelefoonlijn en vernietig vijandelijke tanks met kleefbommen."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_DUTCH          "Treinstation nr. 1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_DUTCH          "Infiltreer via de pijpleiding en herover het rangeerterrein."
+
+REFERENCE           MISSION_04_TITLE
+LANG_DUTCH          "Vesting Stalingrad"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_DUTCH          "Stalingrad, U.S.S.R. - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_DUTCH          "Aanval op het centrum"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_DUTCH          "Herover een reeks flatgebouwen in de stad en ondersteun daarna een aanval op het vijandelijke bevoorradingsdepot."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_DUTCH          "Stadhuis van Stalingrad"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_DUTCH          "Vecht je door de straten naar het stadhuis."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_DUTCH          "Kameraad sluipschutter"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_DUTCH          "Gebruik een sluipschuttersgeweer om de verdediging van het stadhuis te steunen."
+
+REFERENCE           MISSION_05_TITLE
+LANG_DUTCH          "De tankeskaders"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_DUTCH          "Noordoost-Libië - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_DUTCH          "Crusader-aanval"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_DUTCH          "Bind de strijd aan met de superieure tanks van het Afrika Korps in de Libische woestijn."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_DUTCH          "De 88-heuvelrug"
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_DUTCH          "Omsingel en vernietig 88mm-antitankkanonnen op een heuvelrug in Libië."
+
+REFERENCE           MISSION_06_TITLE
+LANG_DUTCH          "Rommels laatste stand"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_DUTCH          "Centraal-Tunesië - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_DUTCH          "Ontsnapping in de pantserwagen"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_DUTCH          "Trek je terug uit Toujane in een buitgemaakte pantserwagen."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_DUTCH          "Herovering van Toujane"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_DUTCH          "Verdrijf het Afrika Korps uit het stadje Toujane."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_DUTCH          "Aanval op Matmata"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_DUTCH          "Beveilig de route via Matmata naar Tunis en schiet vijandelijke vliegtuigen neer met luchtafweergeschut."
+
+REFERENCE           MISSION_07_LOCATION
+LANG_DUTCH          "Normandië, Frankrijk - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_DUTCH          "De slag om Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_DUTCH          "Vind en vernietig de kustkanonnen en verover de vijandelijke bunkers."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_DUTCH          "De verdediging van de Pointe"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_DUTCH          "Sla een grote tegenaanval op Pointe du Hoc af."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_DUTCH          "De silo"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_DUTCH          "Verover het dorp en schakel tijdens de tegenaanval vijandelijke mortierteams uit vanaf de top van de verwoeste silo."
+
+REFERENCE           MISSION_08_TITLE
+LANG_DUTCH          "De slag om Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_DUTCH          "Normandië, Frankrijk - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_DUTCH          "Krijgsgevangenen"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_DUTCH          "Verken het stadje Beltot en regel daarna een truck om gewonde Amerikanen te vervoeren."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_DUTCH          "Het kruispunt"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_DUTCH          "Beveilig het kruispunt bij Anctoville en schakel een Duits radiostation uit."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_DUTCH          "'De Tiger'"
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_DUTCH          "Verover het stadhuis, de kerk, het postkantoor en het Duitse veldhoofdkwartier in het stadje St. Louet. "
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_DUTCH          "'De Brigade Box'"
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_DUTCH          "Verover een Duits veldhoofdkwartier en sla daarna de vijandelijke tegenaanvallen af."
+
+REFERENCE           MISSION_09_TITLE
+LANG_DUTCH          "Heuvel 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_DUTCH          "Hürtgenwald, Duitsland  - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_DUTCH          "Zuiver het dorp aan de voet van Heuvel 400, kamer voor kamer, huis voor huis."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_DUTCH          "'Rangers Lead The Way'"
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_DUTCH          "Vecht je een weg naar de top en schakel de Duitse troepen op de heuvel uit."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_DUTCH          "De slag om Heuvel 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_DUTCH          "Sla meerdere tegenaanvallen af op de top van Heuvel 400 tot er versterkingen arriveren."
+
+REFERENCE           MISSION_10_TITLE
+LANG_DUTCH          "De oversteek van de Rijn"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_DUTCH          "Wallendar, Duitsland - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_DUTCH          "Het oversteekpunt"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_DUTCH          "Verover het Duitse stadje Wallendar en beveilig een oversteekpunt op de Rijn voor de Geallieerden."
+
+REFERENCE           SELECT_LEVEL
+LANG_DUTCH          "Kies level"
+
+REFERENCE           BINOCULARS
+LANG_DUTCH          "Verrekijker"
+
+REFERENCE           VETERAN_DESC
+LANG_DUTCH          "Je zult het niet overleven."
+
+REFERENCE           SKILLED
+LANG_DUTCH          "Bekwaam"
+
+REFERENCE           REGULAR_DESC
+LANG_DUTCH          "Je verplettert de Duitse"
+
+REFERENCE           SKILLED_DESC
+LANG_DUTCH          "Je gevechtsvaardigheden"
+
+REFERENCE           HARDENED_DESC
+LANG_DUTCH          "Je vaardigheden worden"
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_DUTCH          "Autoaim bij richten"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_DUTCH          "Moeilijkheid: Soldaat"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_DUTCH          "Moeilijkheid: Bekwaam"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_DUTCH          "Moeilijkheid: Gehard"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_DUTCH          "Moeilijkheid: Veteraan"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_DUTCH          "Voltooid op Bekwaam"
+
+REFERENCE           REGULAR_DESC_2
+LANG_DUTCH          "oorlogsmachine zonder moeite."
+
+REFERENCE           SKILLED_DESC_2
+LANG_DUTCH          "worden op de proef gesteld."
+
+REFERENCE           HARDENED_DESC_2
+LANG_DUTCH          "tot het uiterste beproefd."
+
+REFERENCE           REGULAR_DESC_3
+LANG_DUTCH          "Voor spelers die nieuw zijn"
+
+REFERENCE           REGULAR_DESC_4
+LANG_DUTCH          "in first-person actiegames."
+
+REFERENCE           MISSION_SELECT
+LANG_DUTCH          "Missie kiezen"
+
+REFERENCE           USA_NAME
+LANG_DUTCH          "Korporaal Bill Taylor"
+
+REFERENCE           BRIT_NAME_2
+LANG_DUTCH          "Commandant David Welsh, 'Fox Three'"
+
+REFERENCE           USSR_NAME
+LANG_DUTCH          "Soldaat Vasili Ivanovich Koslov"
+
+REFERENCE           WEAPON_MENU
+LANG_DUTCH          "Wapenmenu"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_DUTCH          "Aantal dynamische lichten"
+
+REFERENCE           RED
+LANG_DUTCH          "Rood"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_DUTCH          "Vizier inschakelen"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_DUTCH          "Kleur vizier"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_DUTCH          "DirectX® 7-modus forceren"
+
+REFERENCE           AUTOMATIC
+LANG_DUTCH          "Automatisch"
+
+REFERENCE           MANUAL
+LANG_DUTCH          "Handmatig"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_DUTCH          "Missiekeuzemenu"
+
+REFERENCE           NEXT_MISSION
+LANG_DUTCH          "Volgende missie"
+
+REFERENCE           CONTINUE_MISSION
+LANG_DUTCH          "Missie voortzetten"
+
+REFERENCE           PROFILE_WARNING
+LANG_DUTCH          "Je bent niet aangemeld bij een profiel.\nAls je je niet aanmeldt, kun je je\nvoortgang niet opslaan. \nWil je doorgaan?"
+
+REFERENCE           QUIT_WARNING
+LANG_DUTCH          "Weet je zeker dat je wilt afsluiten?"
+
+REFERENCE           WARNING
+LANG_DUTCH          "Waarschuwing"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_DUTCH          "Veroveringslimiet:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_DUTCH          "Toch herstarten?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_DUTCH          "Als je nu herstart, verlies je "
+
+REFERENCE           RESTART_TEXT_2
+LANG_DUTCH          "alle voortgang die je hebt gemaakt "
+
+REFERENCE           RESTART_TEXT_3
+LANG_DUTCH          "in deze missie."
+
+REFERENCE           CONTINUE_SAVING
+LANG_DUTCH          "Toch opslaan?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_DUTCH          "Als je nu opslaat, "
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_DUTCH          "verlies je alle voortgang "
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_DUTCH          "sinds je laatste checkpoint. "
+
+REFERENCE           CROSSHAIR
+LANG_DUTCH          "Vizier"
+
+REFERENCE           SCORE_LIMIT1
+LANG_DUTCH          "Scorelimiet:"
+
+REFERENCE           TIME_LIMIT2
+LANG_DUTCH          "Tijdslimiet:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_DUTCH          "Rondelimiet:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_DUTCH          "Rondeduur:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_DUTCH          "Teruggekaatste schade"
+
+REFERENCE           SHARED_DAMAGE
+LANG_DUTCH          "Gedeelde schade"
+
+REFERENCE           SERVER_INFORMATION
+LANG_DUTCH          "Serverinformatie"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_DUTCH          "Kies opslagapparaat"
+
+REFERENCE           SAVE_ERROR
+LANG_DUTCH          "Kan niet naar het standaard opslagapparaat schrijven."
+
+REFERENCE           EXTRA_LOW
+LANG_DUTCH          "Extra laag"
+
+REFERENCE           RETRY_SAVE
+LANG_DUTCH          "Opnieuw opslaan"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_DUTCH          "Afsluiten zonder opslaan"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_DUTCH          "Doorgaan zonder opslaan."
+
+REFERENCE           FIND_GAME
+LANG_DUTCH          "Spel zoeken"
+
+REFERENCE           SCOREBOARD
+LANG_DUTCH          "Scorebord"
+
+REFERENCE           EASY
+LANG_DUTCH          "Makkelijk"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_DUTCH          "Moeilijkheid: Makkelijk"
+
+REFERENCE           COMPLETED_EASY
+LANG_DUTCH          "Voltooid op Makkelijk"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_DUTCH          "Cheat ontgrendeld"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_DUTCH          "Nog &&1 spelers moeten klaar zijn"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_DUTCH          "Nog 1 speler moet klaar zijn"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_DUTCH          "De wedstrijd begint zo"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_DUTCH          "Spellobby joinen"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_DUTCH          "Zachte rookranden"
+
+REFERENCE           WORLD_ONLY
+LANG_DUTCH          "Alleen wereld"
+
+REFERENCE           PLAYER_SELECT
+LANG_DUTCH          "Speler kiezen"
+
+REFERENCE           NEW
+LANG_DUTCH          "Nieuw"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_DUTCH          "Nieuwe spelersnaam"
+
+REFERENCE           DELETE_PROFILE
+LANG_DUTCH          "Geselecteerd profiel verwijderen?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_DUTCH          "Er bestaat al een profiel met deze naam"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_DUTCH          "Er zijn geen vrije profielplaatsen.\n\nVerwijder eerst een oud profiel."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_DUTCH          "Profiel aanmaken mislukt.\n\nZorg dat de schijf niet vol is en\ndat je schrijfrechten hebt.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_DUTCH          "Profiel verwijderen mislukt.\n\nEr zijn misschien alleen-lezen bestanden,\nof je hebt geen schrijfrechten.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_DUTCH          "Rookgranaat gooien"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_DUTCH          "Scherfgranaat gooien"
+
+REFERENCE           LOADING_DOTS
+LANG_DUTCH          "Laden..."
+
+REFERENCE           CONNECTION_COLON
+LANG_DUTCH          "Verbinding:  "
+
+REFERENCE           RANKING
+LANG_DUTCH          "Rang:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_DUTCH          "Als je nu afsluit, verlies je "
+
+REFERENCE           CONTINUE_QUIT
+LANG_DUTCH          "Spel afsluiten?"
+
+REFERENCE           RETURN
+LANG_DUTCH          "Terug naar spel"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_DUTCH          "Ranked spel zoeken"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_DUTCH          "Standaardspel zoeken"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_DUTCH          "Zoek een unranked wedstrijd waarvoor je vrienden kunt uitnodigen."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_DUTCH          "Zoek een ranked wedstrijd voor competitief spel. Vrienden kunnen niet worden uitgenodigd voor ranked wedstrijden."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_DUTCH          "Kies de spelmodus die je wilt spelen."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_DUTCH          "Extra's"
+
+REFERENCE           MELEE_STEADY
+LANG_DUTCH          "Melee/sluipschuttersgeweer stil"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_DUTCH          "Sluipschuttersgeweer stil houden"
+
+REFERENCE           GAME_OPTIONS
+LANG_DUTCH          "Spelopties"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_DUTCH          "Spelersprofiel maken"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_DUTCH          "Optimaliseren voor SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_DUTCH          "Klik om door te gaan"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_DUTCH          "Je hebt een spelersprofiel nodig om Call of Duty 2 te spelen."
+
+REFERENCE           SELECT_PROFILE
+LANG_DUTCH          "Kies profiel"
+
+REFERENCE           KEY_CODE
+LANG_DUTCH          "Sleutelcode"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_DUTCH          "Sleutelcode invoeren"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_DUTCH          "Voer je sleutelcode in het veld hieronder in."
+
+REFERENCE           11KHZ
+LANG_DUTCH          "11KHZ (lage kwaliteit)"
+
+REFERENCE           22KHZ
+LANG_DUTCH          "22KHZ (gemiddelde kwaliteit)"
+
+REFERENCE           44KHZ
+LANG_DUTCH          "44KHZ (hoge kwaliteit)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_DUTCH          "Je kunt geen ander spelersprofiel kiezen tijdens een spel."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_DUTCH          "Huidig spel afsluiten?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_DUTCH          "Je kunt geen instellingen wijzigen als je dood bent"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_DUTCH          "Als je een level laadt, verlies je je voortgang in een level dat je nog niet hebt voltooid."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_DUTCH          "De Britse campagne is ontgrendeld in het missiekeuzemenu."
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_DUTCH          "De Amerikaanse campagne is ontgrendeld in het missiekeuzemenu."
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_DUTCH          "Je hebt de Britse campagne voltooid."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_DUTCH          "Je hebt de Russische campagne voltooid."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_DUTCH          "Je hebt de Russische campagne voltooid. De Amerikaanse campagne is ontgrendeld in het missiekeuzemenu."
+
+REFERENCE           CONGRATULATIONS
+LANG_DUTCH          "Gefeliciteerd"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_DUTCH          "Standaardwedstrijd zoeken"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_DUTCH          "Ranked wedstrijd zoeken"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_DUTCH          "Instellingen kunnen niet worden"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_DUTCH          "gewijzigd terwijl een server draait."
+
+REFERENCE           SHADOWS
+LANG_DUTCH          "Schaduwen"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_DUTCH          "Verversingssnelheid scherm"
+
+REFERENCE           EXTRAS
+LANG_DUTCH          "Extra's"
+
+REFERENCE           CROUCH_PRONE
+LANG_DUTCH          "Hurken/liggen"
+
+REFERENCE           JUMP
+LANG_DUTCH          "Springen"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_DUTCH          "Voorkeur rendermethode"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_DUTCH          "We raden aan 'Optimale systeeminstellingen' te gebruiken.  Handmatig wijzigen van instellingen kan tot slechte prestaties leiden."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_DUTCH          "Als je de moeilijkheid wijzigt, wordt het huidige level herstart."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_DUTCH          "Speel voor de lol met mensen met een vergelijkbaar profiel."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_DUTCH          "Speel competitieve wedstrijden om je TrueSkill™-ranking te verbeteren."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_DUTCH          "Snel in een spel. De spelinstellingen worden willekeurig gekozen."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_DUTCH          "Zoek een sessie met de spelinstellingen die jij opgeeft."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_DUTCH          "Kies spelmodus"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_DUTCH          "Kies type wedstrijd"
+
+REFERENCE           PLAYER_MATCH
+LANG_DUTCH          "Spelerswedstrijd"
+
+REFERENCE           RANKED_MATCH
+LANG_DUTCH          "Ranked wedstrijd"
+
+REFERENCE           QUICK_MATCH
+LANG_DUTCH          "Snelle wedstrijd"
+
+REFERENCE           SPECTATOR_MODE
+LANG_DUTCH          "Toeschouwermodus"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_DUTCH          "De spelervaring kan veranderen tijdens online spelen."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_DUTCH          "Texture-instellingen"
+
+ENDMARKER

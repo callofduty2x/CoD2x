@@ -1,0 +1,42 @@
+// Turkish translation of CoD2 messagebox.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LOW_DESKTOP_COLOR_DEPTH
+LANG_TURKISH        "Düşük Masaüstü Renk Derinliği"
+
+REFERENCE           IT_IS_HIGHLY_UNLIKELY
+LANG_TURKISH        "Mevcut masaüstü renk derinliğiyle pencere modunda doğru bir görüntü başlatılması pek olası değil. Yine de denemek için 'Tamam'ı seç. Çıkmak istiyorsan 'İptal'e bas."
+
+REFERENCE           LOW_MEMORY
+LANG_TURKISH        "Düşük Bellek"
+
+REFERENCE           IT_LOOKS_LIKE_YOU_ARE
+LANG_TURKISH        "Sanal belleğin azalmış görünüyor. Bu durum oyunun yavaş çalışmasına, hatta tamamen durmasına neden olabilir. Call of Duty'yi çalıştırmadan önce bazı programları kapatman şiddetle önerilir. Call of Duty yine de çalıştırılsın mı?"
+
+REFERENCE           RECOMMENDED_SETTINGS
+LANG_TURKISH        "Önerilen Ayarlar Güncellendi"
+
+REFERENCE           THE_RECOMMENDED_SETTINGS
+LANG_TURKISH        "Call of Duty'yi son çalıştırdığından bu yana önerilen ayarlar güncellendi. Oyun bu yeni ayarlarla kendini en uygun şekilde yapılandırsın mı? Çoğu kullanıcı için önerilir. Sistem ayarların değişir, ancak kontrollerin değişmez."
+
+REFERENCE           HARDWARE_CHANGE_DETECTED
+LANG_TURKISH        "Donanım Değişikliği Algılandı"
+
+REFERENCE           YOUR_COMPUTER_APPEARS
+LANG_TURKISH        "Call of Duty'yi son çalıştırdığından bu yana bilgisayarın değişmiş görünüyor. Oyun yeni donanımın için kendini en uygun şekilde yapılandırsın mı? Çoğu kullanıcı için önerilir. Sistem ayarların değişir, ancak kontrollerin değişmez."
+
+REFERENCE           FILE_WRITE_ERROR
+LANG_TURKISH        "Dosya Yazma Hatası"
+
+REFERENCE           CALL_OF_DUTY_COULDNT
+LANG_TURKISH        "Call of Duty bir dosyayı yazamadı. Sabit disk muhtemelen dolu."
+
+REFERENCE           IMPROPER_QUIT_DETECTED
+LANG_TURKISH        "Hatalı Çıkış Algılandı"
+
+REFERENCE           IT_APPEARS_THAT_CALL
+LANG_TURKISH        "Call of Duty son çalıştırıldığında düzgün kapanmamış görünüyor. Oyun güvenli modda çalıştırılsın mı? Çoğu kullanıcı için önerilir. Sistem ayarların değişir, ancak kontrollerin değişmez."
+
+ENDMARKER

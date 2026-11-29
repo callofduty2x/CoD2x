@@ -1,0 +1,351 @@
+// Hungarian translation of CoD2 mpui.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DEATHMATCH
+LANG_HUNGARIAN      "Halálmeccs"
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_HUNGARIAN      "Csapatos halálmeccs"
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_HUNGARIAN      "Zászlószerzés"
+
+REFERENCE           HEADQUARTERS
+LANG_HUNGARIAN      "Főhadiszállás"
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_HUNGARIAN      "Keresés és megsemmisítés"
+
+REFERENCE           SQUADWARFARE
+LANG_HUNGARIAN      "Osztagharc"
+
+REFERENCE           MAIN_MENU
+LANG_HUNGARIAN      "Főmenü"
+
+REFERENCE           TEAM
+LANG_HUNGARIAN      "Csapat"
+
+REFERENCE           WEAPON
+LANG_HUNGARIAN      "Fegyver"
+
+REFERENCE           VIEW_MAP
+LANG_HUNGARIAN      "Térkép megtekintése"
+
+REFERENCE           CALL_VOTE
+LANG_HUNGARIAN      "Szavazás"
+
+REFERENCE           AUTOASSIGN
+LANG_HUNGARIAN      "Automatikus"
+
+REFERENCE           AMERICAN
+LANG_HUNGARIAN      "Amerikaiak"
+
+REFERENCE           BRITISH
+LANG_HUNGARIAN      "Britek"
+
+REFERENCE           RUSSIAN
+LANG_HUNGARIAN      "Szovjetek"
+
+REFERENCE           GERMAN
+LANG_HUNGARIAN      "Németek"
+
+REFERENCE           SPECTATE
+LANG_HUNGARIAN      "Nézés"
+
+REFERENCE           M1A1_CARBINE
+LANG_HUNGARIAN      "M1A1 karabély"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_HUNGARIAN      "Távcsöves Lee-Enfield"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_HUNGARIAN      "Távcsöves Mosin-Nagant"
+
+REFERENCE           SCOPED_KAR98K
+LANG_HUNGARIAN      "Távcsöves Kar98k"
+
+REFERENCE           1_AMERICAN
+LANG_HUNGARIAN      "1. Amerikaiak"
+
+REFERENCE           2_AMERICAN
+LANG_HUNGARIAN      "2. Amerikaiak"
+
+REFERENCE           1_BRITISH
+LANG_HUNGARIAN      "1. Britek"
+
+REFERENCE           2_BRITISH
+LANG_HUNGARIAN      "2. Britek"
+
+REFERENCE           1_RUSSIAN
+LANG_HUNGARIAN      "1. Szovjetek"
+
+REFERENCE           2_RUSSIAN
+LANG_HUNGARIAN      "2. Szovjetek"
+
+REFERENCE           2_GERMAN
+LANG_HUNGARIAN      "2. Németek"
+
+REFERENCE           3_GERMAN
+LANG_HUNGARIAN      "3. Németek"
+
+REFERENCE           1_AUTOASSIGN
+LANG_HUNGARIAN      "1. Automatikus"
+
+REFERENCE           2_AUTOASSIGN
+LANG_HUNGARIAN      "2. Automatikus"
+
+REFERENCE           3_AUTOASSIGN
+LANG_HUNGARIAN      "3. Automatikus"
+
+REFERENCE           2_SPECTATE
+LANG_HUNGARIAN      "2. Nézés"
+
+REFERENCE           4_SPECTATE
+LANG_HUNGARIAN      "4. Nézés"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_HUNGARIAN      "1. M1A1 karabély"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_HUNGARIAN      "2. M1A1 karabély"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_HUNGARIAN      "3. M1A1 karabély"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_HUNGARIAN      "5. M1A1 karabély"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_HUNGARIAN      "4. Távcsöves Lee-Enfield"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_HUNGARIAN      "3. Távcsöves Mosin-Nagant"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_HUNGARIAN      "4. Távcsöves Mosin-Nagant"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_HUNGARIAN      "7. Távcsöves Mosin-Nagant"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_HUNGARIAN      "4. Távcsöves Kar98k"
+
+REFERENCE           CHANGE_MAP
+LANG_HUNGARIAN      "Pályaváltás"
+
+REFERENCE           3_CHANGE_MAP
+LANG_HUNGARIAN      "3. Pályaváltás"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_HUNGARIAN      "Játékmód/pálya váltása"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_HUNGARIAN      "4. Játékmód/pálya váltása"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_HUNGARIAN      "Játékmód váltása"
+
+REFERENCE           KICK_PLAYER
+LANG_HUNGARIAN      "Játékos kirúgása"
+
+REFERENCE           5_KICK_PLAYER
+LANG_HUNGARIAN      "5. Játékos kirúgása"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_HUNGARIAN      "Pontosság:\nSebzés:\nMozgékonyság:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_HUNGARIAN      "Az M1A1 karabély könnyű és pontos félautomata puska. Nincs olyan átütőereje, mint a nagyobb puskáknak, de kis mérete miatt jobban lehet vele mozogni."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_HUNGARIAN      "Az M1 Garand erős és pontos félautomata puska. Fő hátránya, hogy a tölténytárat félig üresen nem lehet gyorsan újratölteni."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_HUNGARIAN      "A Thompson közelharcban halálos, erős .45 ACP lőszert tüzel. Nagyobb távolságon köztudottan pontatlan, ezt viszont magas tűzgyorsasággal ellensúlyozza."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_HUNGARIAN      "A Browning gépkarabély osztagtámogató fegyver, amellyel pontos lefogó tüzet lehet zúdítani az ellenséges állásokra. Hasalva a leghatékonyabb."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_HUNGARIAN      "Ez egy 4x-es nagyítású távcsővel felszerelt mesterlövészpuska. Hasalva a leghatékonyabb. Ismétlőpuskaként lassú a tűzgyorsasága, és egyesével kell újratölteni."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_HUNGARIAN      "A Lee-Enfield erős ismétlőpuska, nagy távolságon is hatékony. Legfeljebb tíz töltényt fogad be, két 5 töltényes töltőléccel tölthető."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_HUNGARIAN      "A Sten Mark 2 egy 9 mm-es géppisztoly, helyiségek és lövészárkok megtisztítására kiváló. Könnyű és kompakt, így remekül lehet vele mozogni."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_HUNGARIAN      "A Bren kiváló géppuska osztagtámogató szerepben. Nagy mérete korlátozza a mozgást, de hasalva pontos sorozatlövést lehet leadni vele."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_HUNGARIAN      "A Mosin-Nagant ismétlőpuska, nagy távolságon nagyon pontos és erős. Alacsony tűzgyorsasága viszont hátrány a közelharcban."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_HUNGARIAN      "A PPSh41 géppisztoly tára 71 szovjet pisztolytöltényt fogad be, tűzgyorsasága nagyon magas. Nagy távolságon hatástalan, és viszonylag gyengébb lőszert tüzel."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_HUNGARIAN      "A távcsöves Mosin-Nagant a Mosin-Nagant 4x-es nagyítású távcsővel felszerelt mesterlövész változata."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_HUNGARIAN      "A Kar98k a német gyalogság rendszeresített puskája. Nagy távolságon pontos és halálos, de ismétlőzáras szerkezete miatt lassú a tűzgyorsasága."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_HUNGARIAN      "Az MP40 géppisztoly hatékony fegyver helyiségek megtisztítására. A csöve viszonylag keveset emelkedik, még hosszabb sorozatoknál is."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_HUNGARIAN      "Az MP44 gépkarabély, amely különleges 'rövid' puskatöltényt tüzel. Közelről géppisztolyként, nagyobb távolságon puskaként használható."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_HUNGARIAN      "Ez a Kar98k változat ZF-41 céltávcsővel van felszerelve. A nagy nagyítás miatt a célzás hasalva a legstabilabb. A távcső elhelyezése miatt egyesével kell újratölteni."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_HUNGARIAN      "A Springfield M1903 egy 4x-es nagyítású távcsővel felszerelt mesterlövészpuska. Ismétlőpuskaként lassú a tűzgyorsasága, és egyesével kell újratölteni. Hasalva a leghatékonyabb."
+
+REFERENCE           TEMPORARY_BAN
+LANG_HUNGARIAN      "Ideiglenes kitiltás"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_HUNGARIAN      "Játékos ideiglenes kitiltása"
+
+REFERENCE           NEXT_MAP
+LANG_HUNGARIAN      "Következő pálya"
+
+REFERENCE           2_NEXT_MAP
+LANG_HUNGARIAN      "2. Következő pálya"
+
+REFERENCE           NEWREF
+LANG_HUNGARIAN      "Véletlenszerű"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_HUNGARIAN      "Játékmód/pálya váltása"
+
+REFERENCE           ON
+LANG_HUNGARIAN      "Be"
+
+REFERENCE           OFF
+LANG_HUNGARIAN      "Ki"
+
+REFERENCE           REFLECT
+LANG_HUNGARIAN      "Visszaverés"
+
+REFERENCE           ENABLE_VOTING
+LANG_HUNGARIAN      "Szavazás engedélyezése"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_HUNGARIAN      "Újracsatlakozási korlát"
+
+REFERENCE           RESTART_MAP
+LANG_HUNGARIAN      "Pálya újraindítása"
+
+REFERENCE           1_RESTART_MAP
+LANG_HUNGARIAN      "1. Pálya újraindítása"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_HUNGARIAN      "Fegyver amerikaiként"
+
+REFERENCE           GERMAN_WEAPON
+LANG_HUNGARIAN      "Fegyver németként"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_HUNGARIAN      "Fegyver szovjetként"
+
+REFERENCE           BRITISH_WEAPON
+LANG_HUNGARIAN      "Fegyver britként"
+
+REFERENCE           PLAYERSUSING
+LANG_HUNGARIAN      "Használók:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_HUNGARIAN      "Kattints a folytatáshoz"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_HUNGARIAN      "Folytatás: (A) gomb"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_HUNGARIAN      "PunkBuster-szerverhez csak akkor csatlakozhatsz, ha a kliensen is engedélyezed a PunkBustert.\nEngedélyezed a PunkBustert és csatlakozol?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_HUNGARIAN      "Nem dedikált szerver indítása előtt engedélyezned kell a PunkBustert a kliensen.\nEngedélyezed a PunkBustert és indítod?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_HUNGARIAN      "1. Fegyvercsere"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_HUNGARIAN      "2. Csapatváltás"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_HUNGARIAN      "3. Játékosok némítása"
+
+REFERENCE           4_CALL_VOTE
+LANG_HUNGARIAN      "4. Szavazás indítása"
+
+REFERENCE           5_LEAVE_GAME
+LANG_HUNGARIAN      "5. Kilépés a játékból"
+
+REFERENCE           CHANGE_WEAPON
+LANG_HUNGARIAN      "Fegyvercsere"
+
+REFERENCE           CHANGE_TEAM
+LANG_HUNGARIAN      "Csapatváltás"
+
+REFERENCE           LEAVE_GAME
+LANG_HUNGARIAN      "Kilépés a játékból"
+
+REFERENCE           LEAVE_GAME1
+LANG_HUNGARIAN      "Kilépsz a játékból?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_HUNGARIAN      "Karok kiosztása:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_HUNGARIAN      "Gombkiosztás:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_HUNGARIAN      "Nézési érzékenység:"
+
+REFERENCE           LOOK_INVERSION
+LANG_HUNGARIAN      "Nézés megfordítása:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_HUNGARIAN      "Kontroller rezgése:"
+
+REFERENCE           END_GAME
+LANG_HUNGARIAN      "Játék befejezése"
+
+REFERENCE           END_GAME1
+LANG_HUNGARIAN      "Befejezed a játékot?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_HUNGARIAN      "Szovjet fegyverek"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_HUNGARIAN      "Német fegyverek"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_HUNGARIAN      "Brit fegyverek"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_HUNGARIAN      "Amerikai fegyverek"
+
+REFERENCE           TEAMS
+LANG_HUNGARIAN      "Csapatok"
+
+REFERENCE           1_YES
+LANG_HUNGARIAN      "1. Igen"
+
+REFERENCE           2_NO
+LANG_HUNGARIAN      "2. Nem"
+
+REFERENCE           MUTE_PLAYERS
+LANG_HUNGARIAN      "Játékosok némítása"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_HUNGARIAN      "Hangcsevegés be"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_HUNGARIAN      "Hangcsevegés ki"
+
+ENDMARKER

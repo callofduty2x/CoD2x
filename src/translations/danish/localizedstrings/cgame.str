@@ -1,0 +1,135 @@
+// Danish translation of CoD2 cgame.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_DANISH         "Du kan ikke bruge stemmechat som tilskuer."
+
+REFERENCE           SPECTATOR
+LANG_DANISH         "TILSKUER"
+
+REFERENCE           COMPLAINTFILED
+LANG_DANISH         "Din klage er indsendt"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_DANISH         "Klage afvist"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_DANISH         "Der kan ikke klages over serverværten"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_DANISH         "Du blev dræbt af serverværten, som er på dit hold"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_DANISH         "Klag over &&1 for at dræbe en holdkammerat?"
+
+REFERENCE           PRESSYESNO
+LANG_DANISH         "Tryk '&&1' for JA eller '&&2' for NEJ"
+
+REFERENCE           VOTE
+LANG_DANISH         "AFSTEMNING"
+
+REFERENCE           YES
+LANG_DANISH         "JA"
+
+REFERENCE           NO
+LANG_DANISH         "NEJ"
+
+REFERENCE           FOLLOWING
+LANG_DANISH         "følger"
+
+REFERENCE           YOUKILLED
+LANG_DANISH         "Du dræbte &&1"
+
+REFERENCE           TEAMMATE
+LANG_DANISH         "HOLDKAMMERAT"
+
+REFERENCE           UNKNOWN
+LANG_DANISH         "ukendt"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_DANISH         "Missionsmål"
+
+REFERENCE           PAUSED
+LANG_DANISH         "Pause"
+
+REFERENCE           PLAYERRENAMES
+LANG_DANISH         "skiftede navn til"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_DANISH         "Forbindelsen afbrudt"
+
+REFERENCE           SB_PLAYER
+LANG_DANISH         "&&1 spiller"
+
+REFERENCE           SB_PLAYERS
+LANG_DANISH         "&&1 spillere"
+
+REFERENCE           SPECTATORS
+LANG_DANISH         "Tilskuere"
+
+REFERENCE           SB_SCORE
+LANG_DANISH         "Point"
+
+REFERENCE           SB_DEATHS
+LANG_DANISH         "Døde"
+
+REFERENCE           DIED
+LANG_DANISH         "døde"
+
+REFERENCE           MELEE
+LANG_DANISH         "nærkamp"
+
+REFERENCE           SUICIDE
+LANG_DANISH         "selvmord"
+
+REFERENCE           FALLING
+LANG_DANISH         "fald"
+
+REFERENCE           CRUSH
+LANG_DANISH         "knust"
+
+REFERENCE           DROWN
+LANG_DANISH         "druknet"
+
+REFERENCE           SLIME
+LANG_DANISH         "slim"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_DANISH         "Venter på at serveren indlæser ny bane"
+
+REFERENCE           HEAD_SHOT
+LANG_DANISH         "hovedskud"
+
+REFERENCE           PRONE_BLOCKED
+LANG_DANISH         "Kan ikke ligge ned her"
+
+REFERENCE           HEALTH
+LANG_DANISH         "Liv"
+
+REFERENCE           LISTENSERVER
+LANG_DANISH         "Listen-server"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_DANISH         "Dette våben har ingen alternativ tilstand."
+
+REFERENCE           YOUWEREKILLED
+LANG_DANISH         "Dræbt af &&1"
+
+REFERENCE           NOW_SAVING
+LANG_DANISH         "Gemmer..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_DANISH         "Gem og afslut"
+
+REFERENCE           SAVE_WARNING
+LANG_DANISH         "Hvis du gemmer nu, mister du alle fremskridt \nsiden dit sidste checkpoint. \n\nVil du fortsætte med at gemme?"
+
+REFERENCE           RESTART_WARNING
+LANG_DANISH         "Hvis du genstarter nu, mister du \nalle fremskridt, du har gjort \ni denne mission\n\nVil du genstarte?"
+
+REFERENCE           SAVE_VICTORY
+LANG_DANISH         "Vil du gemme dine fremskridt i spillet?"
+
+ENDMARKER

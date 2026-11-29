@@ -1,0 +1,366 @@
+// Croatian translation of CoD2 mpui.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DEATHMATCH
+LANG_CROATIAN       "Svi protiv svih"
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_CROATIAN       "Timska borba"
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_CROATIAN       "Osvajanje zastave"
+
+REFERENCE           HEADQUARTERS
+LANG_CROATIAN       "Stožer"
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_CROATIAN       "Traži i uništi"
+
+REFERENCE           SQUADWARFARE
+LANG_CROATIAN       "Borba odreda"
+
+REFERENCE           MAIN_MENU
+LANG_CROATIAN       "Glavni izbornik"
+
+REFERENCE           TEAM
+LANG_CROATIAN       "Tim"
+
+REFERENCE           WEAPON
+LANG_CROATIAN       "Oružje"
+
+REFERENCE           VIEW_MAP
+LANG_CROATIAN       "Prikaži mapu"
+
+REFERENCE           CALL_VOTE
+LANG_CROATIAN       "Pokreni glasanje"
+
+REFERENCE           AUTOASSIGN
+LANG_CROATIAN       "Automatski"
+
+REFERENCE           AMERICAN
+LANG_CROATIAN       "Amerikanci"
+
+REFERENCE           BRITISH
+LANG_CROATIAN       "Britanci"
+
+REFERENCE           RUSSIAN
+LANG_CROATIAN       "Rusi"
+
+REFERENCE           GERMAN
+LANG_CROATIAN       "Nijemci"
+
+REFERENCE           SPECTATE
+LANG_CROATIAN       "Promatraj"
+
+REFERENCE           M1A1_CARBINE
+LANG_CROATIAN       "M1A1 karabin"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_CROATIAN       "Lee-Enfield s optikom"
+
+REFERENCE           BREN_LMG
+LANG_CROATIAN       "Bren puškomitraljez"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_CROATIAN       "Mosin-Nagant s optikom"
+
+REFERENCE           SCOPED_KAR98K
+LANG_CROATIAN       "Kar98k s optikom"
+
+REFERENCE           SHOTGUN
+LANG_CROATIAN       "M1897 sačmarica"
+
+REFERENCE           1_AMERICAN
+LANG_CROATIAN       "1. Amerikanci"
+
+REFERENCE           2_AMERICAN
+LANG_CROATIAN       "2. Amerikanci"
+
+REFERENCE           1_BRITISH
+LANG_CROATIAN       "1. Britanci"
+
+REFERENCE           2_BRITISH
+LANG_CROATIAN       "2. Britanci"
+
+REFERENCE           1_RUSSIAN
+LANG_CROATIAN       "1. Rusi"
+
+REFERENCE           2_RUSSIAN
+LANG_CROATIAN       "2. Rusi"
+
+REFERENCE           2_GERMAN
+LANG_CROATIAN       "2. Nijemci"
+
+REFERENCE           3_GERMAN
+LANG_CROATIAN       "3. Nijemci"
+
+REFERENCE           1_AUTOASSIGN
+LANG_CROATIAN       "1. Automatski"
+
+REFERENCE           2_AUTOASSIGN
+LANG_CROATIAN       "2. Automatski"
+
+REFERENCE           3_AUTOASSIGN
+LANG_CROATIAN       "3. Automatski"
+
+REFERENCE           2_SPECTATE
+LANG_CROATIAN       "2. Promatraj"
+
+REFERENCE           4_SPECTATE
+LANG_CROATIAN       "4. Promatraj"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_CROATIAN       "1. M1A1 karabin"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_CROATIAN       "2. M1A1 karabin"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_CROATIAN       "3. M1A1 karabin"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_CROATIAN       "5. M1A1 karabin"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_CROATIAN       "4. Lee-Enfield s optikom"
+
+REFERENCE           7_BREN_LMG
+LANG_CROATIAN       "7. Bren puškomitraljez"
+
+REFERENCE           3_BREN_LMG
+LANG_CROATIAN       "3. Bren puškomitraljez"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_CROATIAN       "3. Mosin-Nagant s optikom"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_CROATIAN       "4. Mosin-Nagant s optikom"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_CROATIAN       "7. Mosin-Nagant s optikom"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_CROATIAN       "4. Kar98k s optikom"
+
+REFERENCE           5_SHOTGUN
+LANG_CROATIAN       "5. M1897 sačmarica"
+
+REFERENCE           CHANGE_MAP
+LANG_CROATIAN       "Promijeni mapu"
+
+REFERENCE           3_CHANGE_MAP
+LANG_CROATIAN       "3. Promijeni mapu"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_CROATIAN       "Promijeni način igre/mapu"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_CROATIAN       "4. Promijeni način igre/mapu"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_CROATIAN       "Promijeni način igre"
+
+REFERENCE           KICK_PLAYER
+LANG_CROATIAN       "Izbaci igrača"
+
+REFERENCE           5_KICK_PLAYER
+LANG_CROATIAN       "5. Izbaci igrača"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_CROATIAN       "Preciznost:\nŠteta:\nPokretljivost:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_CROATIAN       "M1A1 karabin je lagana i precizna poluautomatska puška. Nema zaustavnu moć većih pušaka, ali zbog male veličine pruža veću pokretljivost."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_CROATIAN       "M1 Garand je snažna i precizna poluautomatska puška. Glavni nedostatak je što se en-bloc okvir ne može brzo napuniti dok je djelomično prazan."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_CROATIAN       "Thompson je smrtonosan na bliskoj udaljenosti i ispaljuje snažno .45 ACP streljivo. Na većim udaljenostima je poznato neprecizan, ali to nadoknađuje velikom brzinom paljbe."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_CROATIAN       "Browning automatska puška je oružje za potporu odreda, za preciznu zaštitnu vatru po neprijateljskim položajima. Najučinkovitija je u ležećem položaju."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_CROATIAN       "Ovo je snajperska puška s optikom povećanja 4x. Najbolje se koristi u ležećem položaju. Kao repetirka ima sporu paljbu i puni se metak po metak."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_CROATIAN       "Lee-Enfield je repetirka, snažna i učinkovita na velikoj udaljenosti. Nosi do deset metaka, koji se pune s dva okvira po 5 metaka."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_CROATIAN       "Sten Mark 2 je strojnica kalibra 9 mm, učinkovita za čišćenje prostorija i rovova. Mala težina i kompaktna izvedba pružaju izvrsnu pokretljivost."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_CROATIAN       "Bren je izvrstan puškomitraljez za potporu odreda. Zbog veličine ograničava pokretljivost, ali u ležećem položaju omogućuje preciznu automatsku paljbu."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_CROATIAN       "Mosin-Nagant je repetirka sposobna za vrlo preciznu i snažnu paljbu na velike udaljenosti. Ipak, spora paljba je nedostatak u bliskoj borbi."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_CROATIAN       "Strojnica PPSh41 prima 71 metak sovjetskog pištoljskog streljiva i ima vrlo veliku brzinu paljbe. Neučinkovita je na velikoj udaljenosti i ispaljuje razmjerno slabije metke."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_CROATIAN       "Mosin-Nagant s optikom je snajperska inačica puške Mosin-Nagant, s optikom povećanja 4x."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_CROATIAN       "Kar98k je standardna puška njemačkog pješaštva. Precizna je i smrtonosna na velikoj udaljenosti, ali zbog repetirajućeg mehanizma ima sporu paljbu."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_CROATIAN       "Strojnica MP40 je učinkovito oružje za čišćenje prostorija. Cijev se razmjerno malo podiže čak i pri dugim automatskim rafalima."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_CROATIAN       "MP44 je jurišna puška koja ispaljuje jedinstveni 'kratki' puščani metak. Izbliza se može koristiti kao strojnica, a na većim udaljenostima kao puška."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_CROATIAN       "Ova inačica puške Kar98k koristi optiku ZF-41. Zbog velikog povećanja nišan je najmirniji u ležećem položaju. Zbog položaja optike puni se metak po metak."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_CROATIAN       "Springfield M1903 je snajperska puška s optikom povećanja 4x. Kao repetirka ima sporu paljbu i puni se metak po metak. Najbolje se koristi u ležećem položaju."
+
+REFERENCE           TEMPORARY_BAN
+LANG_CROATIAN       "Privremena zabrana"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_CROATIAN       "Privremeno zabrani igrača"
+
+REFERENCE           NEXT_MAP
+LANG_CROATIAN       "Sljedeća mapa"
+
+REFERENCE           2_NEXT_MAP
+LANG_CROATIAN       "2. Sljedeća mapa"
+
+REFERENCE           NEWREF
+LANG_CROATIAN       "Nasumično"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_CROATIAN       "Promijeni način igre/mapu"
+
+REFERENCE           ON
+LANG_CROATIAN       "Uključeno"
+
+REFERENCE           OFF
+LANG_CROATIAN       "Isključeno"
+
+REFERENCE           REFLECT
+LANG_CROATIAN       "Zrcaljenje"
+
+REFERENCE           ENABLE_VOTING
+LANG_CROATIAN       "Uključi glasanje"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_CROATIAN       "Ograničenje ponovnog spajanja"
+
+REFERENCE           RESTART_MAP
+LANG_CROATIAN       "Ponovno pokreni mapu"
+
+REFERENCE           1_RESTART_MAP
+LANG_CROATIAN       "1. Ponovno pokreni mapu"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_CROATIAN       "Oružje za Amerikance"
+
+REFERENCE           GERMAN_WEAPON
+LANG_CROATIAN       "Oružje za Nijemce"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_CROATIAN       "Oružje za Ruse"
+
+REFERENCE           BRITISH_WEAPON
+LANG_CROATIAN       "Oružje za Britance"
+
+REFERENCE           PLAYERSUSING
+LANG_CROATIAN       "Igrači koji koriste:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_CROATIAN       "Klikni za nastavak"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_CROATIAN       "Pritisni (A) za nastavak"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_CROATIAN       "Moraš uključiti PunkBuster na klijentu za spajanje na server s PunkBusterom.\nUključiti PunkBuster i spojiti se?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_CROATIAN       "Moraš uključiti PunkBuster na klijentu prije pokretanja nenamjenskog servera.\nUključiti PunkBuster i pokrenuti?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_CROATIAN       "1. Promijeni oružje"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_CROATIAN       "2. Promijeni tim"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_CROATIAN       "3. Utišaj igrače"
+
+REFERENCE           4_CALL_VOTE
+LANG_CROATIAN       "4. Pokreni glasanje"
+
+REFERENCE           5_LEAVE_GAME
+LANG_CROATIAN       "5. Napusti igru"
+
+REFERENCE           CHANGE_WEAPON
+LANG_CROATIAN       "Promijeni oružje"
+
+REFERENCE           CHANGE_TEAM
+LANG_CROATIAN       "Promijeni tim"
+
+REFERENCE           LEAVE_GAME
+LANG_CROATIAN       "Napusti igru"
+
+REFERENCE           LEAVE_GAME1
+LANG_CROATIAN       "Napustiti igru?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_CROATIAN       "Raspored palica:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_CROATIAN       "Raspored tipki:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_CROATIAN       "Osjetljivost pogleda:"
+
+REFERENCE           LOOK_INVERSION
+LANG_CROATIAN       "Obrnuti pogled:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_CROATIAN       "Vibracija kontrolera:"
+
+REFERENCE           END_GAME
+LANG_CROATIAN       "Završi igru"
+
+REFERENCE           END_GAME1
+LANG_CROATIAN       "Završiti igru?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_CROATIAN       "Ruska oružja"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_CROATIAN       "Njemačka oružja"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_CROATIAN       "Britanska oružja"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_CROATIAN       "Američka oružja"
+
+REFERENCE           TEAMS
+LANG_CROATIAN       "Timovi"
+
+REFERENCE           1_YES
+LANG_CROATIAN       "1. Da"
+
+REFERENCE           2_NO
+LANG_CROATIAN       "2. Ne"
+
+REFERENCE           MUTE_PLAYERS
+LANG_CROATIAN       "Utišaj igrače"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_CROATIAN       "Uključi glasovni chat"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_CROATIAN       "Isključi glasovni chat"
+
+ENDMARKER

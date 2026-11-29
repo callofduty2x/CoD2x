@@ -1,0 +1,2220 @@
+// Hungarian translation of CoD2 menu.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_HUNGARIAN      "Több videokártya használata"
+
+REFERENCE           YES
+LANG_HUNGARIAN      "Igen"
+
+REFERENCE           MULTIPLAYER
+LANG_HUNGARIAN      "Többjátékos"
+
+REFERENCE           QUIT
+LANG_HUNGARIAN      "Kilépés"
+
+REFERENCE           OPTIONS
+LANG_HUNGARIAN      "Beállítások"
+
+REFERENCE           SAVELOADGAME
+LANG_HUNGARIAN      "Mentés/Betöltés"
+
+REFERENCE           LOADGAME
+LANG_HUNGARIAN      "Játék betöltése"
+
+REFERENCE           NEWGAME
+LANG_HUNGARIAN      "Új játék"
+
+REFERENCE           TRAINING
+LANG_HUNGARIAN      "Kiképzés"
+
+REFERENCE           RESUMEGAME
+LANG_HUNGARIAN      "Játék folytatása"
+
+REFERENCE           BACKTOGAME
+LANG_HUNGARIAN      "Vissza a játékba"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_HUNGARIAN      "Jelenleg játékban vagy"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_HUNGARIAN      "Szeretnéd folytatni?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_HUNGARIAN      "Válassz nehézségi szintet"
+
+REFERENCE           GREENHORN
+LANG_HUNGARIAN      "Újonc"
+
+REFERENCE           REGULAR
+LANG_HUNGARIAN      "Közkatona"
+
+REFERENCE           HARDENED
+LANG_HUNGARIAN      "Edzett"
+
+REFERENCE           VETERAN
+LANG_HUNGARIAN      "Veterán"
+
+REFERENCE           BACK
+LANG_HUNGARIAN      "Vissza"
+
+REFERENCE           STARTTRAINING
+LANG_HUNGARIAN      "Kezdődjön a kiképzés?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_HUNGARIAN      "Váltás többjátékos módra?"
+
+REFERENCE           NO
+LANG_HUNGARIAN      "Nem"
+
+REFERENCE           SAVEGAMELIST
+LANG_HUNGARIAN      "Mentések listája"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_HUNGARIAN      "Automatikus mentések"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_HUNGARIAN      "Saját mentések"
+
+REFERENCE           NAME
+LANG_HUNGARIAN      "Név"
+
+REFERENCE           DATE
+LANG_HUNGARIAN      "Dátum"
+
+REFERENCE           SAVEAS
+LANG_HUNGARIAN      "Mentés másként:"
+
+REFERENCE           DELETE
+LANG_HUNGARIAN      "Törlés"
+
+REFERENCE           LOAD
+LANG_HUNGARIAN      "Betöltés"
+
+REFERENCE           SAVE
+LANG_HUNGARIAN      "Mentés"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_HUNGARIAN      "Törlöd a kijelölt mentést?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_HUNGARIAN      "Felülírod a létező fájlt?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_HUNGARIAN      "Meg kell adnod egy fájlnevet!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_HUNGARIAN      "Biztosan ki akarsz lépni?"
+
+REFERENCE           CONTROLS
+LANG_HUNGARIAN      "Irányítás"
+
+REFERENCE           LOOK
+LANG_HUNGARIAN      "Nézelődés"
+
+REFERENCE           MOVE
+LANG_HUNGARIAN      "Mozgás"
+
+REFERENCE           SHOOT
+LANG_HUNGARIAN      "Lövés"
+
+REFERENCE           SAVE_INTERACT
+LANG_HUNGARIAN      "Mentés/Interakció"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_HUNGARIAN      "Alapértelmezett irányítás"
+
+REFERENCE           SYSTEM
+LANG_HUNGARIAN      "Rendszer"
+
+REFERENCE           GRAPHICS
+LANG_HUNGARIAN      "Grafika"
+
+REFERENCE           SOUND
+LANG_HUNGARIAN      "Hang"
+
+REFERENCE           PERFORMANCE
+LANG_HUNGARIAN      "Teljesítmény"
+
+REFERENCE           DRIVERINFO
+LANG_HUNGARIAN      "Illesztőprogram"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_HUNGARIAN      "Optimális beállítások"
+
+REFERENCE           CREDITS
+LANG_HUNGARIAN      "Készítők"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_HUNGARIAN      "Alapértelmezés"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_HUNGARIAN      "Minden beállítás visszaáll"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_HUNGARIAN      "az alapértelmezett értékre."
+
+REFERENCE           ARE_YOU_SURE
+LANG_HUNGARIAN      "Biztos vagy benne?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_HUNGARIAN      "Az irányítás visszaállt"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_HUNGARIAN      "az eredeti alapértékekre."
+
+REFERENCE           CLOSE
+LANG_HUNGARIAN      "Bezárás"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_HUNGARIAN      "Beállítások - Rendszer"
+
+REFERENCE           SET_RECOMMENDED
+LANG_HUNGARIAN      "Ajánlott beállítás"
+
+REFERENCE           QUALITY
+LANG_HUNGARIAN      "Minőség"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_HUNGARIAN      "Minőség:  Ajánlott"
+
+REFERENCE           VIDEO_MODE
+LANG_HUNGARIAN      "Felbontás"
+
+REFERENCE           COLOR_DEPTH
+LANG_HUNGARIAN      "Színmélység"
+
+REFERENCE           FULLSCREEN
+LANG_HUNGARIAN      "Teljes képernyő"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_HUNGARIAN      "Geometriai részletesség"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_HUNGARIAN      "Karaktertextúrák"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_HUNGARIAN      "Általános textúrák"
+
+REFERENCE           TEXTURE_FILTER
+LANG_HUNGARIAN      "Textúraszűrés"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_HUNGARIAN      "Textúraminőség"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_HUNGARIAN      "Nvidia távolsági köd"
+
+REFERENCE           BRIGHTNESS
+LANG_HUNGARIAN      "Fényerő"
+
+REFERENCE           LANGUAGE
+LANG_HUNGARIAN      "Nyelv"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_HUNGARIAN      "Nyelvváltás alkalmazása"
+
+REFERENCE           APPLY
+LANG_HUNGARIAN      "Alkalmaz"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_HUNGARIAN      "A beállítások érvénybe léptek"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_HUNGARIAN      "Beállítások - Irányítás"
+
+REFERENCE           LOOK_UP
+LANG_HUNGARIAN      "Nézz fel"
+
+REFERENCE           LOOK_DOWN
+LANG_HUNGARIAN      "Nézz le"
+
+REFERENCE           MOUSE_LOOK
+LANG_HUNGARIAN      "Egeres nézelődés"
+
+REFERENCE           CENTER_VIEW
+LANG_HUNGARIAN      "Nézet középre"
+
+REFERENCE           FREE_LOOK
+LANG_HUNGARIAN      "Szabad nézelődés"
+
+REFERENCE           INVERT_MOUSE
+LANG_HUNGARIAN      "Egér megfordítása"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_HUNGARIAN      "Egérsimítás"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_HUNGARIAN      "Egérérzékenység"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_HUNGARIAN      "Célpontok/Pontok"
+
+REFERENCE           USE
+LANG_HUNGARIAN      "Használat"
+
+REFERENCE           QUICK_SAVE
+LANG_HUNGARIAN      "Gyorsmentés"
+
+REFERENCE           QUICK_LOAD
+LANG_HUNGARIAN      "Gyorsbetöltés"
+
+REFERENCE           SCREENSHOT
+LANG_HUNGARIAN      "Képernyőkép"
+
+REFERENCE           FORWARD
+LANG_HUNGARIAN      "Előre"
+
+REFERENCE           BACKPEDAL
+LANG_HUNGARIAN      "Hátra"
+
+REFERENCE           MOVE_LEFT
+LANG_HUNGARIAN      "Balra"
+
+REFERENCE           MOVE_RIGHT
+LANG_HUNGARIAN      "Jobbra"
+
+REFERENCE           LEAN_LEFT
+LANG_HUNGARIAN      "Kihajolás balra"
+
+REFERENCE           LEAN_RIGHT
+LANG_HUNGARIAN      "Kihajolás jobbra"
+
+REFERENCE           STAND
+LANG_HUNGARIAN      "Állás"
+
+REFERENCE           CROUCH
+LANG_HUNGARIAN      "Guggolás"
+
+REFERENCE           PRONE
+LANG_HUNGARIAN      "Hasalás"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_HUNGARIAN      "Ugrás/Testhelyzet fel"
+
+REFERENCE           STANCE_DOWN
+LANG_HUNGARIAN      "Testhelyzet le"
+
+REFERENCE           STANCE_UP
+LANG_HUNGARIAN      "Testhelyzet fel"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_HUNGARIAN      "Guggolás be/ki"
+
+REFERENCE           TOGGLE_PRONE
+LANG_HUNGARIAN      "Hasalás be/ki"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_HUNGARIAN      "Guggolás nyomva tartva"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_HUNGARIAN      "Hasalás nyomva tartva"
+
+REFERENCE           TURN_LEFT
+LANG_HUNGARIAN      "Fordulás balra"
+
+REFERENCE           TURN_RIGHT
+LANG_HUNGARIAN      "Fordulás jobbra"
+
+REFERENCE           STRAFE
+LANG_HUNGARIAN      "Oldalazás"
+
+REFERENCE           WALL_MARKS
+LANG_HUNGARIAN      "Becsapódásnyomok"
+
+REFERENCE           EJECTING_BRASS
+LANG_HUNGARIAN      "Kirepülő hüvelyek"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_HUNGARIAN      "Dinamikus fények"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_HUNGARIAN      "Gyenge minőségű égbolt"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_HUNGARIAN      "Képszinkronizálás"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_HUNGARIAN      "Nvidia ködtípus"
+
+REFERENCE           ATTACK
+LANG_HUNGARIAN      "Támadás"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_HUNGARIAN      "Célzás be/ki"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_HUNGARIAN      "Célzás"
+
+REFERENCE           MELEE_ATTACK
+LANG_HUNGARIAN      "Közelharc"
+
+REFERENCE           RELOAD_WEAPON
+LANG_HUNGARIAN      "Újratöltés"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_HUNGARIAN      "Félautomata be/ki "
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_HUNGARIAN      "Első fegyver"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_HUNGARIAN      "Második fegyver"
+
+REFERENCE           SELECT_PISTOL
+LANG_HUNGARIAN      "Pisztoly"
+
+REFERENCE           SELECT_GRENADE
+LANG_HUNGARIAN      "Gránát"
+
+REFERENCE           NEXT_WEAPON
+LANG_HUNGARIAN      "Következő fegyver"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_HUNGARIAN      "Előző fegyver"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_HUNGARIAN      "Utoljára használt fegyver"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_HUNGARIAN      "Effektek hangereje"
+
+REFERENCE           MUSIC_VOLUME
+LANG_HUNGARIAN      "Zene hangereje"
+
+REFERENCE           SOUND_QUALITY
+LANG_HUNGARIAN      "Hangminőség"
+
+REFERENCE           SOUND_PROVIDER
+LANG_HUNGARIAN      "Hangkezelő"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_HUNGARIAN      "Ezzel alkalmazod a hang-"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_HUNGARIAN      "beállításokat, és visszatérsz"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_HUNGARIAN      "a főmenübe."
+
+REFERENCE           NOTICE
+LANG_HUNGARIAN      "Figyelem"
+
+REFERENCE           ERROR
+LANG_HUNGARIAN      "Hiba"
+
+REFERENCE           EXIT
+LANG_HUNGARIAN      "Kilépés"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_HUNGARIAN      "Ezzel alkalmazod a grafikai"
+
+REFERENCE           RESTART_LEVEL
+LANG_HUNGARIAN      "Pálya újrakezdése"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_HUNGARIAN      "Utolsó mentés betöltése"
+
+REFERENCE           MAIN_MENU
+LANG_HUNGARIAN      "Főmenü"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_HUNGARIAN      "Kattints a küldetés indításához"
+
+REFERENCE           NEXT_LEVEL
+LANG_HUNGARIAN      "Következő pálya"
+
+REFERENCE           THIS_WILL_SET
+LANG_HUNGARIAN      "Ezzel beállítod az"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_HUNGARIAN      "ajánlott grafikai beállításokat,"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_HUNGARIAN      "és visszatérsz a főmenübe."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_HUNGARIAN      "Csatlakozás internetes játékhoz"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_HUNGARIAN      "Csatlakozás LAN-játékhoz"
+
+REFERENCE           DISCONNECT
+LANG_HUNGARIAN      "Kapcsolat bontása"
+
+REFERENCE           START_NEW_SERVER
+LANG_HUNGARIAN      "Új szerver indítása"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_HUNGARIAN      "Többjátékos beállítások"
+
+REFERENCE           MODS
+LANG_HUNGARIAN      "Modok"
+
+REFERENCE           MODSWITHCOLON
+LANG_HUNGARIAN      "Modok:"
+
+REFERENCE           SINGLE_PLAYER
+LANG_HUNGARIAN      "Egyjátékos"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_HUNGARIAN      "Automatikus frissítés"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_HUNGARIAN      "Váltás egyjátékos módra?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_HUNGARIAN      "Letöltöd a frissítést?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_HUNGARIAN      "Telepített verzió:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_HUNGARIAN      "Elérhető verzió:"
+
+REFERENCE           CDKEY
+LANG_HUNGARIAN      "CD-KULCS"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_HUNGARIAN      "Írd be a kulcsodat az alábbi mezőbe."
+
+REFERENCE           KEY
+LANG_HUNGARIAN      "Kulcs:"
+
+REFERENCE           CANCEL
+LANG_HUNGARIAN      "Mégse"
+
+REFERENCE           VERIFY
+LANG_HUNGARIAN      "Ellenőrzés"
+
+REFERENCE           NEW_FAVORITE
+LANG_HUNGARIAN      "Új kedvenc"
+
+REFERENCE           NAME1
+LANG_HUNGARIAN      "Név: "
+
+REFERENCE           IP_ADDRESS
+LANG_HUNGARIAN      "IP-cím: "
+
+REFERENCE           FILTER_SERVERS
+LANG_HUNGARIAN      "Szerverszűrés"
+
+REFERENCE           VIEW_EMPTY
+LANG_HUNGARIAN      "Üresek:"
+
+REFERENCE           VIEW_FULL
+LANG_HUNGARIAN      "Teltek:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_HUNGARIAN      "Csapattárs-sebzés:  "
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_HUNGARIAN      "Max. életek:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_HUNGARIAN      "Verseny:"
+
+REFERENCE           TYPE
+LANG_HUNGARIAN      "Típus:"
+
+REFERENCE           SERVER
+LANG_HUNGARIAN      "Szerver neve"
+
+REFERENCE           MAP_NAME
+LANG_HUNGARIAN      "Pálya neve"
+
+REFERENCE           NUMPLAYERS
+LANG_HUNGARIAN      "Játékosok"
+
+REFERENCE           GET_NEW_LIST
+LANG_HUNGARIAN      "Új lista"
+
+REFERENCE           REFRESH_LIST
+LANG_HUNGARIAN      "Lista frissítése"
+
+REFERENCE           PASSWORD
+LANG_HUNGARIAN      "Jelszó"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_HUNGARIAN      "Kedvencekhez"
+
+REFERENCE           DEL_FAVORITE
+LANG_HUNGARIAN      "Kedvenc törlése"
+
+REFERENCE           SERVER_INFO
+LANG_HUNGARIAN      "Szerverinfó"
+
+REFERENCE           FIND_FRIEND
+LANG_HUNGARIAN      "Barát keresése"
+
+REFERENCE           ACCEPT
+LANG_HUNGARIAN      "Elfogad"
+
+REFERENCE           CONNECTION_TYPE
+LANG_HUNGARIAN      "Kapcsolat típusa:"
+
+REFERENCE           LAUNCH
+LANG_HUNGARIAN      "Indítás"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_HUNGARIAN      "Válaszd ki az indítandó modot"
+
+REFERENCE           JOIN_SERVER
+LANG_HUNGARIAN      "Csatlakozás"
+
+REFERENCE           CREATE_SERVER
+LANG_HUNGARIAN      "Szerver létrehozása"
+
+REFERENCE           ENTER
+LANG_HUNGARIAN      "CD-kulcs megadása"
+
+REFERENCE           SHOW_SCORES
+LANG_HUNGARIAN      "Pontszámok:"
+
+REFERENCE           CHAT
+LANG_HUNGARIAN      "Csevegés"
+
+REFERENCE           TEAM_CHAT
+LANG_HUNGARIAN      "Csapatcsevegés"
+
+REFERENCE           QUICK_CHAT
+LANG_HUNGARIAN      "Gyorsüzenet"
+
+REFERENCE           SHOW_COMPASS
+LANG_HUNGARIAN      "Iránytű:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_HUNGARIAN      "Csapatinfó:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_HUNGARIAN      "Csevegésikon ideje:"
+
+REFERENCE           NET_DATA_RATE
+LANG_HUNGARIAN      "Adatátviteli sebesség:"
+
+REFERENCE           PLAYER_NAME
+LANG_HUNGARIAN      "Játékosnév"
+
+REFERENCE           REFRESH
+LANG_HUNGARIAN      "Frissítés"
+
+REFERENCE           CONTINUE
+LANG_HUNGARIAN      "Folytatás"
+
+REFERENCE           HIGHQUALITY
+LANG_HUNGARIAN      "Kiváló minőség"
+
+REFERENCE           NORMAL
+LANG_HUNGARIAN      "Normál"
+
+REFERENCE           FAST
+LANG_HUNGARIAN      "Gyors"
+
+REFERENCE           FASTEST
+LANG_HUNGARIAN      "Leggyorsabb"
+
+REFERENCE           CUSTOM
+LANG_HUNGARIAN      "Egyéni"
+
+REFERENCE           INTERACT
+LANG_HUNGARIAN      "Interakció"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_HUNGARIAN      "Alapértelmezett irányítás"
+
+REFERENCE           STANDJUMP
+LANG_HUNGARIAN      "Állás/Ugrás"
+
+REFERENCE           GO_TO_CROUCH
+LANG_HUNGARIAN      "Guggolás"
+
+REFERENCE           GO_TO_PRONE
+LANG_HUNGARIAN      "Hasalás"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_HUNGARIAN      "Betöltöd a kijelölt játékot?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_HUNGARIAN      "Törlöd a kijelölt kedvencet a listáról?"
+
+REFERENCE           VOTE_YES
+LANG_HUNGARIAN      "Igen szavazat"
+
+REFERENCE           VOTE_NO
+LANG_HUNGARIAN      "Nem szavazat"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_HUNGARIAN      "Tüzelési mód váltása"
+
+REFERENCE           DRAW_HUD
+LANG_HUNGARIAN      "HUD megjelenítése"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_HUNGARIAN      "Célkereszt megjelenítése"
+
+REFERENCE           QUICK_REFRESH
+LANG_HUNGARIAN      "Gyorsfrissítés"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_HUNGARIAN      "Dinamikus fények minősége"
+
+REFERENCE           SHOW_BLOOD
+LANG_HUNGARIAN      "Vér megjelenítése"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_HUNGARIAN      "Ezzel alkalmazod a"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_HUNGARIAN      "nyelvváltást, és visszatérsz"
+
+REFERENCE           LOW
+LANG_HUNGARIAN      "Alacsony"
+
+REFERENCE           HIGH
+LANG_HUNGARIAN      "Magas"
+
+REFERENCE           BILINEAR
+LANG_HUNGARIAN      "Bilineáris"
+
+REFERENCE           TRILINEAR
+LANG_HUNGARIAN      "Trilineáris"
+
+REFERENCE           ANISOTROPIC
+LANG_HUNGARIAN      "Anizotróp"
+
+REFERENCE           DEFAULT
+LANG_HUNGARIAN      "Alapértelmezett"
+
+REFERENCE           16BIT
+LANG_HUNGARIAN      "16 bites"
+
+REFERENCE           32BIT
+LANG_HUNGARIAN      "32 bites"
+
+REFERENCE           ENGLISH
+LANG_HUNGARIAN      "Angol"
+
+REFERENCE           FRENCH
+LANG_HUNGARIAN      "Francia"
+
+REFERENCE           GERMAN
+LANG_HUNGARIAN      "Német"
+
+REFERENCE           ITALIAN
+LANG_HUNGARIAN      "Olasz"
+
+REFERENCE           SPANISH
+LANG_HUNGARIAN      "Spanyol"
+
+REFERENCE           BRITISH
+LANG_HUNGARIAN      "Brit angol"
+
+REFERENCE           RUSSIAN
+LANG_HUNGARIAN      "Orosz"
+
+REFERENCE           KOREAN
+LANG_HUNGARIAN      "Koreai"
+
+REFERENCE           TAIWANESE
+LANG_HUNGARIAN      "Tajvani"
+
+REFERENCE           JAPANESE
+LANG_HUNGARIAN      "Japán"
+
+REFERENCE           CHINESE
+LANG_HUNGARIAN      "Kínai"
+
+REFERENCE           THAI
+LANG_HUNGARIAN      "Thai"
+
+REFERENCE           ON
+LANG_HUNGARIAN      "Be"
+
+REFERENCE           OFF
+LANG_HUNGARIAN      "Ki"
+
+REFERENCE           EVERYTHING
+LANG_HUNGARIAN      "Minden"
+
+REFERENCE           MODELS_ONLY
+LANG_HUNGARIAN      "Csak modellek"
+
+REFERENCE           NONE
+LANG_HUNGARIAN      "Nincs"
+
+REFERENCE           NICEST
+LANG_HUNGARIAN      "Legszebb"
+
+REFERENCE           NV_RADIAL
+LANG_HUNGARIAN      "NV radiális"
+
+REFERENCE           NV_PLANE
+LANG_HUNGARIAN      "NV sík"
+
+REFERENCE           11KHZ__
+LANG_HUNGARIAN      "11khz (gyenge minőség, legkevesebb memória)"
+
+REFERENCE           22KHZ__
+LANG_HUNGARIAN      "22khz (normál minőség, közepes memória)"
+
+REFERENCE           44KHZ__
+LANG_HUNGARIAN      "44khz (kiváló minőség, legtöbb memória)"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_HUNGARIAN      "Játékmód beállításai"
+
+REFERENCE           SERVER_SETTINGS
+LANG_HUNGARIAN      "Szerverbeállítások"
+
+REFERENCE           GAME_TYPE
+LANG_HUNGARIAN      "Játékmód:  "
+
+REFERENCE           SERVER_NAME
+LANG_HUNGARIAN      "Szerver neve:  "
+
+REFERENCE           DEDICATED
+LANG_HUNGARIAN      "Dedikált:  "
+
+REFERENCE           PURE
+LANG_HUNGARIAN      "Tiszta:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_HUNGARIAN      "Max. játékosszám:  "
+
+REFERENCE           MINIMUM_PING
+LANG_HUNGARIAN      "Minimális ping:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_HUNGARIAN      "Maximális ping:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_HUNGARIAN      "Maximális sebesség:  "
+
+REFERENCE           PASSWORD1
+LANG_HUNGARIAN      "Jelszó:  "
+
+REFERENCE           BOTH
+LANG_HUNGARIAN      "Mindkettő"
+
+REFERENCE           288K
+LANG_HUNGARIAN      "<=28,8k"
+
+REFERENCE           336K
+LANG_HUNGARIAN      "33,6k"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_HUNGARIAN      "LAN/Kábel/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_HUNGARIAN      "Pontlimit (játékospont):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_HUNGARIAN      "Pontlimit (csapatpont):  "
+
+REFERENCE           TIME_LIMIT
+LANG_HUNGARIAN      "Időlimit (perc):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_HUNGARIAN      "Kényszerített újraéledés:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_HUNGARIAN      "Csapattárs-jelzők:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_HUNGARIAN      "Hordozó jelzése:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_HUNGARIAN      "Türelmi idő (másodperc):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_HUNGARIAN      "Kör hossza (perc):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_HUNGARIAN      "Körlimit (kör):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_HUNGARIAN      "Váltás az egyjátékos Call of Dutyra?"
+
+REFERENCE           TO_THE_GAME
+LANG_HUNGARIAN      "a játékba."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_HUNGARIAN      "Holttestek száma"
+
+REFERENCE           TINY
+LANG_HUNGARIAN      "Nagyon kevés"
+
+REFERENCE           SMALL
+LANG_HUNGARIAN      "Kevés"
+
+REFERENCE           MEDIUM
+LANG_HUNGARIAN      "Közepes"
+
+REFERENCE           LARGE
+LANG_HUNGARIAN      "Sok"
+
+REFERENCE           INSANE
+LANG_HUNGARIAN      "Őrült"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_HUNGARIAN      "A beállítások a játék"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_HUNGARIAN      "következő indításakor"
+
+REFERENCE           IS_STARTED
+LANG_HUNGARIAN      "lépnek érvénybe."
+
+REFERENCE           JOIN
+LANG_HUNGARIAN      "Csatlakozás"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_HUNGARIAN      "Minden jelenlegi előrehaladás elvész."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_HUNGARIAN      "Demópálya indítása"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_HUNGARIAN      "Konzol engedélyezése"
+
+REFERENCE           SUBTITLES
+LANG_HUNGARIAN      "Feliratok"
+
+REFERENCE           LOD
+LANG_HUNGARIAN      "Részletesség:  "
+
+REFERENCE           AGGRESSIVE
+LANG_HUNGARIAN      "Agresszív"
+
+REFERENCE           JOIN_A_GAME
+LANG_HUNGARIAN      "Csatlakozás"
+
+REFERENCE           RESUMEGAME_Q
+LANG_HUNGARIAN      "Folytatod a játékot?"
+
+REFERENCE           CONNECTION
+LANG_HUNGARIAN      "Kapcsolat"
+
+REFERENCE           TYPE1
+LANG_HUNGARIAN      "Típus"
+
+REFERENCE           RESET_TO
+LANG_HUNGARIAN      "Visszaállítás"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_HUNGARIAN      "az optimális értékre."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_HUNGARIAN      "Újrakezded a pályát?"
+
+REFERENCE           START
+LANG_HUNGARIAN      "Indítás"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_HUNGARIAN      "Részletesség:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_HUNGARIAN      "Hozzáadod a kijelölt szervert a kedvencekhez?"
+
+REFERENCE           REFLECT
+LANG_HUNGARIAN      "Visszaverődés"
+
+REFERENCE           SHARED
+LANG_HUNGARIAN      "Megosztott"
+
+REFERENCE           KILLCAM
+LANG_HUNGARIAN      "Killcam:  "
+
+REFERENCE           ALLOW_VOTING
+LANG_HUNGARIAN      "Szavazás engedélyezése:  "
+
+REFERENCE           AUTO_UPDATE
+LANG_HUNGARIAN      "Automatikus frissítés"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_HUNGARIAN      "Mesterlövészpuskák:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_HUNGARIAN      "Panzerfaustok:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_HUNGARIAN      "FG42-k:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_HUNGARIAN      "Jelszóval:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_HUNGARIAN      "Jelszó nélkül:"
+
+REFERENCE           VIEW_PURE
+LANG_HUNGARIAN      "Csak tiszta szerverek:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_HUNGARIAN      "Csapattárs-sebzés:"
+
+REFERENCE           ALL
+LANG_HUNGARIAN      "Mind"
+
+REFERENCE           MASTER_VOLUME
+LANG_HUNGARIAN      "Fő hangerő"
+
+REFERENCE           MODEL_DETAIL
+LANG_HUNGARIAN      "Modellek részletessége"
+
+REFERENCE           MINIMUM
+LANG_HUNGARIAN      "Minimális"
+
+REFERENCE           UNLIMITED
+LANG_HUNGARIAN      "Korlátlan"
+
+REFERENCE           MAXIMUM
+LANG_HUNGARIAN      "Maximális"
+
+REFERENCE           POLISH
+LANG_HUNGARIAN      "Lengyel"
+
+REFERENCE           SAFE
+LANG_HUNGARIAN      "Biztonságos"
+
+REFERENCE           SAFE_MODE
+LANG_HUNGARIAN      "Csökkentett mód"
+
+REFERENCE           DEDICATEDONLY
+LANG_HUNGARIAN      "Csak dedikált:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_HUNGARIAN      "Csapatok kiegyenlítése:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_HUNGARIAN      "Ellenség nézése:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_HUNGARIAN      "Szabad nézés:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_HUNGARIAN      "Letöltés engedélyezése"
+
+REFERENCE           PRESS_START
+LANG_HUNGARIAN      "Nyomd meg a START gombot"
+
+REFERENCE           PLAYTOUJANE
+LANG_HUNGARIAN      "Toujane indítása"
+
+REFERENCE           SPLIT_SCREEN
+LANG_HUNGARIAN      "Osztott képernyő"
+
+REFERENCE           START_GAME
+LANG_HUNGARIAN      "Játék indítása"
+
+REFERENCE           JOIN_GAME
+LANG_HUNGARIAN      "Csatlakozás"
+
+REFERENCE           CYCLE_ITEMS
+LANG_HUNGARIAN      "Tárgyváltás:  "
+
+REFERENCE           USE_ITEM
+LANG_HUNGARIAN      "Tárgy használata:  "
+
+REFERENCE           HOLD_BREATH
+LANG_HUNGARIAN      "Lélegzet visszatartása"
+
+REFERENCE           MELEE_BREATH
+LANG_HUNGARIAN      "Közelharc/Lélegzet visszatartása"
+
+REFERENCE           VOICECHAT
+LANG_HUNGARIAN      "Hangalapú csevegés"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_HUNGARIAN      "Felvételi szint"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_HUNGARIAN      "Szint beállítása"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_HUNGARIAN      "Szintjelző"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_HUNGARIAN      "Többjátékos beállítások"
+
+REFERENCE           VOICE
+LANG_HUNGARIAN      "Hang"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_HUNGARIAN      "Hangalapú csevegés"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_HUNGARIAN      "Hangcsevegés:"
+
+REFERENCE           CAMPAIGN
+LANG_HUNGARIAN      "Hadjárat"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_HUNGARIAN      "Nézelődés érzékenysége"
+
+REFERENCE           VERY_HIGH
+LANG_HUNGARIAN      "Nagyon magas"
+
+REFERENCE           LOOK_INVERSION
+LANG_HUNGARIAN      "Nézelődés megfordítása"
+
+REFERENCE           ENABLED
+LANG_HUNGARIAN      "Engedélyezve"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_HUNGARIAN      "Engedélyezve (alapért.)"
+
+REFERENCE           DISABLED
+LANG_HUNGARIAN      "Letiltva"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_HUNGARIAN      "Letiltva (alapért.)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_HUNGARIAN      "Kontroller rezgése"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_HUNGARIAN      "Kar kiosztása"
+
+REFERENCE           CLASSIC
+LANG_HUNGARIAN      "Klasszikus"
+
+REFERENCE           LEFTY
+LANG_HUNGARIAN      "Balkezes"
+
+REFERENCE           DIVER
+LANG_HUNGARIAN      "Búvár"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_HUNGARIAN      "Gombkiosztás"
+
+REFERENCE           SOUTHPAW
+LANG_HUNGARIAN      "Balkezes"
+
+REFERENCE           LEGACY
+LANG_HUNGARIAN      "Régi"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_HUNGARIAN      "Régi balkezes"
+
+REFERENCE           JOIN_GAME1
+LANG_HUNGARIAN      "Csatlakozás"
+
+REFERENCE           CREATE_GAME
+LANG_HUNGARIAN      "Játék létrehozása"
+
+REFERENCE           SOVIETS
+LANG_HUNGARIAN      "Szovjetek"
+
+REFERENCE           AMERICANS
+LANG_HUNGARIAN      "Amerikaiak"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_HUNGARIAN      "Következő küldetés"
+
+REFERENCE           COMPLETED
+LANG_HUNGARIAN      "Teljesítve"
+
+REFERENCE           LOCKED
+LANG_HUNGARIAN      "Zárolva"
+
+REFERENCE           UNLOCK
+LANG_HUNGARIAN      "Feloldás"
+
+REFERENCE           RESET
+LANG_HUNGARIAN      "Visszaállítás"
+
+REFERENCE           LOAD_MISSION
+LANG_HUNGARIAN      "Betöltöd a küldetést?"
+
+REFERENCE           STATUS
+LANG_HUNGARIAN      "Állapot:"
+
+REFERENCE           NOT_STARTED
+LANG_HUNGARIAN      "Nincs elkezdve"
+
+REFERENCE           IN_PROGRESS
+LANG_HUNGARIAN      "Folyamatban"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_HUNGARIAN      "Teljesítve: Újonc"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_HUNGARIAN      "Teljesítve: Közkatona"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_HUNGARIAN      "Teljesítve: Edzett"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_HUNGARIAN      "Teljesítve: Veterán"
+
+REFERENCE           ASPECT_RATIO
+LANG_HUNGARIAN      "Képarány"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_HUNGARIAN      "Textúrafelbontás"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_HUNGARIAN      "Normal map felbontás"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_HUNGARIAN      "Specular map felbontás"
+
+REFERENCE           VERY_LOW
+LANG_HUNGARIAN      "Nagyon alacsony"
+
+REFERENCE           AUTO
+LANG_HUNGARIAN      "Automatikus"
+
+REFERENCE           STANDARD
+LANG_HUNGARIAN      "Normál"
+
+REFERENCE           WIDE_16_9
+LANG_HUNGARIAN      "Széles 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_HUNGARIAN      "Széles 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_HUNGARIAN      "A menü nem található!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_HUNGARIAN      "Testhelyzet fel/Ugrás"
+
+REFERENCE           USE_RELOAD
+LANG_HUNGARIAN      "Használat/Újratöltés"
+
+REFERENCE           SWITCH_WEAPON
+LANG_HUNGARIAN      "Fegyverváltás"
+
+REFERENCE           THROW_GRENADE
+LANG_HUNGARIAN      "Gránát eldobása"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_HUNGARIAN      "Gránáttípus váltása"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_HUNGARIAN      "Célzás"
+
+REFERENCE           FIRE_WEAPON
+LANG_HUNGARIAN      "Tüzelés"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_HUNGARIAN      "Célpontok/Menü"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_HUNGARIAN      "Nehézség módosítása"
+
+REFERENCE           RIGHT
+LANG_HUNGARIAN      "Jobbra"
+
+REFERENCE           MOVE_FORWARD
+LANG_HUNGARIAN      "Előre"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_HUNGARIAN      "Fordulás balra/jobbra"
+
+REFERENCE           MOVE_BACK
+LANG_HUNGARIAN      "Hátra"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_HUNGARIAN      "Oldalazás balra/jobbra"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_HUNGARIAN      "Várakozás további játékosokra"
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_HUNGARIAN      "A meccs kezdetéig:"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_HUNGARIAN      "Xbox Live előtér"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_HUNGARIAN      "Gyorsmeccs: Normál"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_HUNGARIAN      "Gyorsmeccs, amely nem befolyásolja a rangodat"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_HUNGARIAN      "Gyorsmeccs: Rangsorolt"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_HUNGARIAN      "Gyorsmeccs, amely befolyásolja a rangodat"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_HUNGARIAN      "Egyéni meccs: Normál"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_HUNGARIAN      "Egyéni meccs, amely nem befolyásolja a rangodat"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_HUNGARIAN      "Egyéni meccs: Rangsorolt"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_HUNGARIAN      "Egyéni meccs, amely befolyásolja a rangodat"
+
+REFERENCE           TIME_LIMIT1
+LANG_HUNGARIAN      "Időlimit"
+
+REFERENCE           2_MINUTES
+LANG_HUNGARIAN      "2 perc"
+
+REFERENCE           3_MINUTES
+LANG_HUNGARIAN      "3 perc"
+
+REFERENCE           4_MINUTES
+LANG_HUNGARIAN      "4 perc"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_HUNGARIAN      "4 perc (alapért.)"
+
+REFERENCE           5_MINUTES
+LANG_HUNGARIAN      "5 perc"
+
+REFERENCE           10_MINUTES
+LANG_HUNGARIAN      "10 perc"
+
+REFERENCE           15_MINUTES
+LANG_HUNGARIAN      "15 perc"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_HUNGARIAN      "15 perc (alapért.)"
+
+REFERENCE           30_MINUTES
+LANG_HUNGARIAN      "30 perc"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_HUNGARIAN      "30 perc (alapért.)"
+
+REFERENCE           45_MINUTES
+LANG_HUNGARIAN      "45 perc"
+
+REFERENCE           1_HOUR
+LANG_HUNGARIAN      "1 óra"
+
+REFERENCE           SCORE_LIMIT
+LANG_HUNGARIAN      "Pontlimit"
+
+REFERENCE           5_POINTS
+LANG_HUNGARIAN      "5 pont"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_HUNGARIAN      "5 pont (alapért.)"
+
+REFERENCE           10_POINTS
+LANG_HUNGARIAN      "10 pont"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_HUNGARIAN      "10 pont (alapért.)"
+
+REFERENCE           15_POINTS
+LANG_HUNGARIAN      "15 pont"
+
+REFERENCE           20_POINTS
+LANG_HUNGARIAN      "20 pont"
+
+REFERENCE           25_POINTS
+LANG_HUNGARIAN      "25 pont"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_HUNGARIAN      "25 pont (alapért.)"
+
+REFERENCE           30_POINTS
+LANG_HUNGARIAN      "30 pont"
+
+REFERENCE           50_POINTS
+LANG_HUNGARIAN      "50 pont"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_HUNGARIAN      "50 pont (alapért.)"
+
+REFERENCE           100_POINTS
+LANG_HUNGARIAN      "100 pont"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_HUNGARIAN      "100 pont (alapért.)"
+
+REFERENCE           200_POINTS
+LANG_HUNGARIAN      "200 pont"
+
+REFERENCE           300_POINTS
+LANG_HUNGARIAN      "300 pont"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_HUNGARIAN      "300 pont (alapért.)"
+
+REFERENCE           400_POINTS
+LANG_HUNGARIAN      "400 pont"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_HUNGARIAN      "400 pont (alapért.)"
+
+REFERENCE           450_POINTS
+LANG_HUNGARIAN      "450 pont"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_HUNGARIAN      "450 pont (alapért.)"
+
+REFERENCE           600_POINTS
+LANG_HUNGARIAN      "600 pont"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_HUNGARIAN      "600 pont (alapért.)"
+
+REFERENCE           800_POINTS
+LANG_HUNGARIAN      "800 pont"
+
+REFERENCE           1000_POINTS
+LANG_HUNGARIAN      "1000 pont"
+
+REFERENCE           SIGN_IN
+LANG_HUNGARIAN      "Bejelentkezés"
+
+REFERENCE           QUICK_OPTIONS
+LANG_HUNGARIAN      "Gyors beállítások"
+
+REFERENCE           5_ROUNDS
+LANG_HUNGARIAN      "5 kör"
+
+REFERENCE           10_ROUNDS
+LANG_HUNGARIAN      "10 kör"
+
+REFERENCE           15_ROUNDS
+LANG_HUNGARIAN      "15 kör"
+
+REFERENCE           20_ROUNDS
+LANG_HUNGARIAN      "20 kör"
+
+REFERENCE           ROUND_LENGTH1
+LANG_HUNGARIAN      "Kör hossza"
+
+REFERENCE           ROUND_LIMIT1
+LANG_HUNGARIAN      "Körlimit"
+
+REFERENCE           PLAYERS
+LANG_HUNGARIAN      "Játékosok"
+
+REFERENCE           MODIFIERS
+LANG_HUNGARIAN      "Módosítók"
+
+REFERENCE           MAPS
+LANG_HUNGARIAN      "Pályák"
+
+REFERENCE           RANDOM
+LANG_HUNGARIAN      "Véletlenszerű"
+
+REFERENCE           BELTOT_FRANCE
+LANG_HUNGARIAN      "Beltot, Franciaország"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_HUNGARIAN      "Brecourt, Franciaország"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_HUNGARIAN      "Burgundia, Franciaország"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_HUNGARIAN      "Carentan, Franciaország"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_HUNGARIAN      "Észak-Caen, Franciaország"
+
+REFERENCE           CAEN_FRANCE
+LANG_HUNGARIAN      "Caen, Franciaország"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_HUNGARIAN      "St. Mere Eglise, Franciaország"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_HUNGARIAN      "Matmata, Tunézia"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_HUNGARIAN      "Toujane, Tunézia"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_HUNGARIAN      "El Alamein, Egyiptom"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_HUNGARIAN      "Leningrád, Oroszország"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_HUNGARIAN      "Moszkva, Oroszország"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_HUNGARIAN      "Sztálingrád, Oroszország"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_HUNGARIAN      "Villers-Bocage, Franciaország"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_HUNGARIAN      "Beltot, Franciaország"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_HUNGARIAN      "Brecourt, Franciaország"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_HUNGARIAN      "Burgundia, Franciaország"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_HUNGARIAN      "Carentan, Franciaország"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_HUNGARIAN      "Észak-Caen, Franciaország"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_HUNGARIAN      "Caen, Franciaország"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_HUNGARIAN      "St. Mere Eglise, Franciaország"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_HUNGARIAN      "Matmata, Tunézia"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_HUNGARIAN      "Toujane, Tunézia"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_HUNGARIAN      "El Alamein, Egyiptom"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_HUNGARIAN      "Leningrád, Oroszország"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_HUNGARIAN      "Moszkva, Oroszország"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_HUNGARIAN      "Sztálingrád, Oroszország"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_HUNGARIAN      "Villers-Bocage, Franciaország"
+
+REFERENCE           GAME_TYPES
+LANG_HUNGARIAN      "Játékmódok"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_HUNGARIAN      "A játékmód véletlenszerűen lesz kiválasztva."
+
+REFERENCE           DEATHMATCH
+LANG_HUNGARIAN      "Halálmeccs"
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_HUNGARIAN      "Egyedül vagy.  Iktass ki mindenki mást."
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_HUNGARIAN      "Csapatos halálmeccs"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_HUNGARIAN      "Tengelyhatalmak a Szövetségesek ellen.  Iktasd ki az ellenséges csapatot."
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_HUNGARIAN      "Zászlószerzés"
+
+REFERENCE           CTF_DESC
+LANG_HUNGARIAN      "Szerezd meg az ellenség zászlaját, és közben védd a sajátodat.  Ha az ellenséges zászlóval megérinted a sajátodat, az pontot ér."
+
+REFERENCE           HEADQUARTERS
+LANG_HUNGARIAN      "Főhadiszállás"
+
+REFERENCE           HQ_DESC
+LANG_HUNGARIAN      "A csapatok versenyeznek, ki állít fel előbb rádiót, és védi pontokért.  Ha az ellenség állít fel rádiót, meg kell semmisítened."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_HUNGARIAN      "Keresés és megsemmisítés"
+
+REFERENCE           SD_DESC
+LANG_HUNGARIAN      "A Szövetségesek robbanószerrel próbálják megsemmisíteni a Tengelyhatalmak által védett célpontokat.  A Tengelyhatalmaknak hatástalanítaniuk kell az élesített robbanószert."
+
+REFERENCE           CUSTOM_MATCH
+LANG_HUNGARIAN      "Egyéni meccs"
+
+REFERENCE           START_GAME_LOBBY
+LANG_HUNGARIAN      "Előtér indítása"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_HUNGARIAN      "Játékmód váltása"
+
+REFERENCE           GAME_SETUP
+LANG_HUNGARIAN      "Játék beállítása"
+
+REFERENCE           LOCATION
+LANG_HUNGARIAN      "Helyszín:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_HUNGARIAN      "Alkalmazod a beállításokat?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_HUNGARIAN      "A beállítások a játék következő"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_HUNGARIAN      "indításakor lépnek érvénybe."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_HUNGARIAN      "A hangcsevegés le lesz tiltva, mert"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_HUNGARIAN      "a hálózati beállításaid"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_HUNGARIAN      "túl alacsonyak a hangcsevegéshez."
+
+REFERENCE           VOICE_CHAT
+LANG_HUNGARIAN      "Hangalapú csevegés"
+
+REFERENCE           CHANGE_WEAPON
+LANG_HUNGARIAN      "Fegyverváltás"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_HUNGARIAN      "Alkalmazod a nyelvi beállításokat?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_HUNGARIAN      "A téli háború"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_HUNGARIAN      "Moszkva közelében, Szovjetunió - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_HUNGARIAN      "A Vörös Hadsereg kiképzése"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_HUNGARIAN      "Tanuld meg, hogyan harcolj a hazáért."
+
+REFERENCE           MISSION_01_02
+LANG_HUNGARIAN      "Rombolás"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_HUNGARIAN      "Verd vissza az ellenséges rohamot, és rombold le az erődített állásukat."
+
+REFERENCE           MISSION_02
+LANG_HUNGARIAN      "Az el-alameini csata"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_HUNGARIAN      "Észak-Egyiptom - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_HUNGARIAN      "Az elterelő rajtaütés"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_HUNGARIAN      "Rohamozd meg a lövészárkokat, és csapj le az ellenség utánpótlásraktárára."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_HUNGARIAN      "Tartsd a vonalat"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_HUNGARIAN      "Védj meg egy kis sivatagi falut a brit vonalon, El Alameintől délre."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_HUNGARIAN      "Supercharge hadművelet"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_HUNGARIAN      "Segítsd a harckocsikat áttörni az alameini vonalat."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_HUNGARIAN      "A kezdet vége"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_HUNGARIAN      "Foglald el El Daba városát a Földközi-tenger partján."
+
+REFERENCE           MISSION_03_TITLE
+LANG_HUNGARIAN      "Egy lépést se hátra!"
+
+REFERENCE           MISSION_03_LOCATION
+LANG_HUNGARIAN      "Sztálingrád, Szovjetunió - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_HUNGARIAN      "A vezeték javítása"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_HUNGARIAN      "Javítsd meg az elvágott tábori telefonvonalat, és semmisítsd meg az ellenséges harckocsikat tapadóaknákkal."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_HUNGARIAN      "1-es számú vasútállomás"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_HUNGARIAN      "Szivárogj be a csővezetéken át, és foglald vissza a pályaudvart."
+
+REFERENCE           MISSION_04_TITLE
+LANG_HUNGARIAN      "Sztálingrád erődje"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_HUNGARIAN      "Sztálingrád, Szovjetunió - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_HUNGARIAN      "Roham a belvárosban"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_HUNGARIAN      "Foglalj vissza néhány lakótömböt a városban, majd támogasd az ellenséges utánpótlásraktár elleni támadást."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_HUNGARIAN      "A sztálingrádi városháza"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_HUNGARIAN      "Küzdd át magad az utcákon a városházáig."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_HUNGARIAN      "Mesterlövész elvtárs"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_HUNGARIAN      "Mesterlövészpuskával segítsd a városháza védelmét."
+
+REFERENCE           MISSION_05_TITLE
+LANG_HUNGARIAN      "A harckocsiszázadok"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_HUNGARIAN      "Északkelet-Líbia - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_HUNGARIAN      "Crusader-roham"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_HUNGARIAN      "Vedd fel a harcot az Afrika Korps fölényben lévő harckocsijaival a líbiai sivatagban."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_HUNGARIAN      "A 88-as gerinc"
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_HUNGARIAN      "Kerítsd be és semmisítsd meg a 88 mm-es páncéltörő ágyúkat egy líbiai sivatagi gerincen."
+
+REFERENCE           MISSION_06_TITLE
+LANG_HUNGARIAN      "Rommel utolsó csatája"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_HUNGARIAN      "Közép-Tunézia - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_HUNGARIAN      "Menekülés páncélautóval"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_HUNGARIAN      "Vonulj vissza Toujane-ból egy zsákmányolt páncélautóval."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_HUNGARIAN      "Toujane visszafoglalása"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_HUNGARIAN      "Űzd ki az Afrika Korpsot Toujane városából."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_HUNGARIAN      "Támadás Matmata ellen"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_HUNGARIAN      "Biztosítsd a Tuniszba vezető matmatai utat, és lőj le ellenséges repülőgépeket egy légvédelmi ágyúval."
+
+REFERENCE           MISSION_07_TITLE
+LANG_HUNGARIAN      "A D-nap"
+
+REFERENCE           MISSION_07_LOCATION
+LANG_HUNGARIAN      "Normandia, Franciaország - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_HUNGARIAN      "A Pointe du Hoc-i csata"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_HUNGARIAN      "Keresd meg és semmisítsd meg a parti ágyúkat, és biztosítsd az ellenség által tartott bunkereket."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_HUNGARIAN      "A Pointe védelme"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_HUNGARIAN      "Verj vissza egy nagy ellentámadást Pointe du Hocnál."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_HUNGARIAN      "A siló"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_HUNGARIAN      "Foglald el a falut, majd az ellentámadás alatt a lerombolt siló tetejéről lődd ki az ellenséges aknavetősöket."
+
+REFERENCE           MISSION_08_TITLE
+LANG_HUNGARIAN      "A caeni csata"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_HUNGARIAN      "Normandia, Franciaország - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_HUNGARIAN      "Hadifoglyok"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_HUNGARIAN      "Derítsd fel Beltot városát, majd szerezz egy teherautót a sebesült amerikaiak szállításához."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_HUNGARIAN      "A kereszteződés"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_HUNGARIAN      "Biztosítsd az anctoville-i kereszteződést, és iktass ki egy német rádióállomást."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_HUNGARIAN      "A Tigris"
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_HUNGARIAN      "Foglald el a városházát, a templomot, a postát és a német tábori főhadiszállást St. Louet városában. "
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_HUNGARIAN      "A dandárállás"
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_HUNGARIAN      "Foglalj el egy német tábori főhadiszállást, majd verd vissza az ellenséges ellentámadásokat."
+
+REFERENCE           MISSION_09_TITLE
+LANG_HUNGARIAN      "A 400-as domb"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_HUNGARIAN      "Hürtgeni erdő, Németország  - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_HUNGARIAN      "Tisztítsd meg a 400-as domb lábánál fekvő várost, szobáról szobára, házról házra."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_HUNGARIAN      "A Rangerek az élen"
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_HUNGARIAN      "Küzdd fel magad a csúcsra, és iktasd ki a dombot tartó német erőket."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_HUNGARIAN      "Csata a 400-as dombért"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_HUNGARIAN      "Verj vissza több ellentámadást a 400-as domb tetején, amíg meg nem érkezik az erősítés."
+
+REFERENCE           MISSION_10_TITLE
+LANG_HUNGARIAN      "Átkelés a Rajnán"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_HUNGARIAN      "Wallendar, Németország - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_HUNGARIAN      "Az átkelési pont"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_HUNGARIAN      "Foglald el a német Wallendar városát, és biztosíts átkelési pontot a Rajnán a Szövetségeseknek."
+
+REFERENCE           SELECT_LEVEL
+LANG_HUNGARIAN      "Pályaválasztás"
+
+REFERENCE           BINOCULARS
+LANG_HUNGARIAN      "Távcső"
+
+REFERENCE           VETERAN_DESC
+LANG_HUNGARIAN      "Nem fogod túlélni."
+
+REFERENCE           SKILLED
+LANG_HUNGARIAN      "Tapasztalt"
+
+REFERENCE           REGULAR_DESC
+LANG_HUNGARIAN      "Könnyedén legyűröd a német"
+
+REFERENCE           SKILLED_DESC
+LANG_HUNGARIAN      "Harci képességeid"
+
+REFERENCE           HARDENED_DESC
+LANG_HUNGARIAN      "Képességeid a végsőkig"
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_HUNGARIAN      "Automatikus célzás irányzékkal"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_HUNGARIAN      "Nehézség: Közkatona"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_HUNGARIAN      "Nehézség: Tapasztalt"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_HUNGARIAN      "Nehézség: Edzett"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_HUNGARIAN      "Nehézség: Veterán"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_HUNGARIAN      "Teljesítve: Tapasztalt"
+
+REFERENCE           REGULAR_DESC_2
+LANG_HUNGARIAN      "hadigépezetet."
+
+REFERENCE           SKILLED_DESC_2
+LANG_HUNGARIAN      "próbára lesznek téve."
+
+REFERENCE           HARDENED_DESC_2
+LANG_HUNGARIAN      "igénybe lesznek véve."
+
+REFERENCE           REGULAR_DESC_3
+LANG_HUNGARIAN      "Azoknak a játékosoknak, akik még"
+
+REFERENCE           REGULAR_DESC_4
+LANG_HUNGARIAN      "nem játszottak FPS-játékkal."
+
+REFERENCE           MISSION_SELECT
+LANG_HUNGARIAN      "Küldetésválasztás"
+
+REFERENCE           USA_NAME
+LANG_HUNGARIAN      "Bill Taylor tizedes"
+
+REFERENCE           BRIT_NAME
+LANG_HUNGARIAN      "John Davis őrmester"
+
+REFERENCE           BRIT_NAME_2
+LANG_HUNGARIAN      "David Welsh parancsnok, 'Fox Three'"
+
+REFERENCE           USSR_NAME
+LANG_HUNGARIAN      "Vaszilij Ivanovics Kozlov közlegény"
+
+REFERENCE           WEAPON_MENU
+LANG_HUNGARIAN      "Fegyvermenü"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_HUNGARIAN      "Dinamikus fények száma"
+
+REFERENCE           RED
+LANG_HUNGARIAN      "Piros"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_HUNGARIAN      "Célkereszt engedélyezése"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_HUNGARIAN      "Célkereszt színe"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_HUNGARIAN      "DirectX® 7 mód kényszerítése"
+
+REFERENCE           AUTOMATIC
+LANG_HUNGARIAN      "Automatikus"
+
+REFERENCE           MANUAL
+LANG_HUNGARIAN      "Kézi"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_HUNGARIAN      "Küldetésválasztó menü"
+
+REFERENCE           NEXT_MISSION
+LANG_HUNGARIAN      "Következő küldetés"
+
+REFERENCE           CONTINUE_MISSION
+LANG_HUNGARIAN      "Küldetés folytatása"
+
+REFERENCE           PROFILE_WARNING
+LANG_HUNGARIAN      "Nem vagy bejelentkezve egy profilba sem.\nHa nem jelentkezel be, nem tudod\nmenteni az előrehaladásodat. \nSzeretnéd folytatni?"
+
+REFERENCE           QUIT_WARNING
+LANG_HUNGARIAN      "Biztosan ki akarsz lépni?"
+
+REFERENCE           WARNING
+LANG_HUNGARIAN      "Figyelmeztetés"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_HUNGARIAN      "Zászlólimit:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_HUNGARIAN      "Biztosan újrakezded?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_HUNGARIAN      "Ha most újrakezded, elveszíted "
+
+REFERENCE           RESTART_TEXT_2
+LANG_HUNGARIAN      "az előrehaladásodat "
+
+REFERENCE           RESTART_TEXT_3
+LANG_HUNGARIAN      "ebben a küldetésben."
+
+REFERENCE           CONTINUE_SAVING
+LANG_HUNGARIAN      "Biztosan mentesz?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_HUNGARIAN      "Ha most mentesz, "
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_HUNGARIAN      "elveszíted az előrehaladásodat "
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_HUNGARIAN      "az utolsó ellenőrzőpont óta. "
+
+REFERENCE           CROSSHAIR
+LANG_HUNGARIAN      "Célkereszt"
+
+REFERENCE           SCORE_LIMIT1
+LANG_HUNGARIAN      "Pontlimit:"
+
+REFERENCE           TIME_LIMIT2
+LANG_HUNGARIAN      "Időlimit:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_HUNGARIAN      "Körlimit:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_HUNGARIAN      "Kör hossza:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_HUNGARIAN      "Visszavert sebzés"
+
+REFERENCE           SHARED_DAMAGE
+LANG_HUNGARIAN      "Megosztott sebzés"
+
+REFERENCE           SERVER_INFORMATION
+LANG_HUNGARIAN      "Szerverinformáció"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_HUNGARIAN      "Mentési eszköz kiválasztása"
+
+REFERENCE           SAVE_ERROR
+LANG_HUNGARIAN      "Nem lehet írni az alapértelmezett mentési eszközre."
+
+REFERENCE           EXTRA_LOW
+LANG_HUNGARIAN      "Rendkívül alacsony"
+
+REFERENCE           RETRY_SAVE
+LANG_HUNGARIAN      "Mentés újra"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_HUNGARIAN      "Kilépés mentés nélkül"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_HUNGARIAN      "Folytatás mentés nélkül."
+
+REFERENCE           FIND_GAME
+LANG_HUNGARIAN      "Játék keresése"
+
+REFERENCE           SCOREBOARD
+LANG_HUNGARIAN      "Eredménytábla"
+
+REFERENCE           EASY
+LANG_HUNGARIAN      "Könnyű"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_HUNGARIAN      "Nehézség: Könnyű"
+
+REFERENCE           COMPLETED_EASY
+LANG_HUNGARIAN      "Teljesítve: Könnyű"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_HUNGARIAN      "Csalás feloldva"
+
+REFERENCE           HOST_NAME
+LANG_HUNGARIAN      "Gazda"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_HUNGARIAN      "Még &&1 játékosnak kell készen állnia"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_HUNGARIAN      "Még 1 játékosnak kell készen állnia"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_HUNGARIAN      "A meccs hamarosan kezdődik"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_HUNGARIAN      "Csatlakozás az előtérhez"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_HUNGARIAN      "Lágy füstszélek"
+
+REFERENCE           WORLD_ONLY
+LANG_HUNGARIAN      "Csak a pálya"
+
+REFERENCE           PLAYER_SELECT
+LANG_HUNGARIAN      "Játékosválasztás"
+
+REFERENCE           NEW
+LANG_HUNGARIAN      "Új"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_HUNGARIAN      "Új játékosnév"
+
+REFERENCE           DELETE_PROFILE
+LANG_HUNGARIAN      "Törlöd a kijelölt profilt?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_HUNGARIAN      "Már létezik ilyen nevű profil"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_HUNGARIAN      "Nincs szabad profilhely.\n\nElőbb törölj egy régi profilt."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_HUNGARIAN      "A profil létrehozása sikertelen.\n\nEllenőrizd, hogy nincs-e tele a lemez,\nés van-e írási jogosultságod.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_HUNGARIAN      "A profil törlése sikertelen.\n\nLehet, hogy egyes fájlok írásvédettek,\nvagy nincs írási jogosultságod.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_HUNGARIAN      "Füstgránát eldobása"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_HUNGARIAN      "Repeszgránát eldobása"
+
+REFERENCE           LOADING_DOTS
+LANG_HUNGARIAN      "Betöltés..."
+
+REFERENCE           CONNECTION_COLON
+LANG_HUNGARIAN      "Kapcsolat:  "
+
+REFERENCE           RANKING
+LANG_HUNGARIAN      "Rang:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_HUNGARIAN      "Ha most kilépsz, elveszíted "
+
+REFERENCE           CONTINUE_QUIT
+LANG_HUNGARIAN      "Kilépsz a játékból?"
+
+REFERENCE           RETURN
+LANG_HUNGARIAN      "Vissza a játékba"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_HUNGARIAN      "Rangsorolt játék keresése"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_HUNGARIAN      "Normál játék keresése"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_HUNGARIAN      "Keress egy nem rangsorolt meccset, amelyre a barátaidat is meghívhatod."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_HUNGARIAN      "Keress egy rangsorolt meccset a versengéshez. A rangsorolt meccsekre nem hívhatsz meg barátokat."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_HUNGARIAN      "Válaszd ki a játékmódot."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_HUNGARIAN      "Extrák"
+
+REFERENCE           MELEE_STEADY
+LANG_HUNGARIAN      "Közelharc/Mesterlövészpuska stabilizálása"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_HUNGARIAN      "Mesterlövészpuska stabilizálása"
+
+REFERENCE           GAME_OPTIONS
+LANG_HUNGARIAN      "Játékbeállítások"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_HUNGARIAN      "Játékosprofil létrehozása"
+
+REFERENCE           ANTIALIASING
+LANG_HUNGARIAN      "Élsimítás"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_HUNGARIAN      "Optimalizálás SLI-hez"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_HUNGARIAN      "Kattints a folytatáshoz"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_HUNGARIAN      "A Call of Duty 2 játékhoz játékosprofil szükséges."
+
+REFERENCE           SELECT_PROFILE
+LANG_HUNGARIAN      "Profil kiválasztása"
+
+REFERENCE           KEY_CODE
+LANG_HUNGARIAN      "Kulcs"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_HUNGARIAN      "Kulcs megadása"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_HUNGARIAN      "Írd be a kulcsodat az alábbi mezőbe."
+
+REFERENCE           11KHZ
+LANG_HUNGARIAN      "11KHZ (gyenge minőség)"
+
+REFERENCE           22KHZ
+LANG_HUNGARIAN      "22KHZ (közepes minőség)"
+
+REFERENCE           44KHZ
+LANG_HUNGARIAN      "44KHZ (kiváló minőség)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_HUNGARIAN      "Játék közben nem válthatsz profilt."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_HUNGARIAN      "Kilépsz a jelenlegi játékból?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_HUNGARIAN      "Halottan nem módosíthatod a beállításokat"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_HUNGARIAN      "Pálya betöltésekor elveszíted az előrehaladásodat a még nem teljesített pályán."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_HUNGARIAN      "A brit hadjárat feloldva a küldetésválasztó menüben."
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_HUNGARIAN      "Az amerikai hadjárat feloldva a küldetésválasztó menüben."
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_HUNGARIAN      "Teljesítetted a brit hadjáratot."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_HUNGARIAN      "Teljesítetted a szovjet hadjáratot."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_HUNGARIAN      "Teljesítetted a szovjet hadjáratot. Az amerikai hadjárat feloldva a küldetésválasztó menüben."
+
+REFERENCE           CONGRATULATIONS
+LANG_HUNGARIAN      "Gratulálunk"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_HUNGARIAN      "Normál meccs keresése"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_HUNGARIAN      "Rangsorolt meccs keresése"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_HUNGARIAN      "A beállítások nem módosíthatók,"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_HUNGARIAN      "amíg szervert futtatsz."
+
+REFERENCE           SHADOWS
+LANG_HUNGARIAN      "Árnyékok"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_HUNGARIAN      "Képfrissítési frekvencia"
+
+REFERENCE           EXTRAS
+LANG_HUNGARIAN      "Extrák"
+
+REFERENCE           CROUCH_PRONE
+LANG_HUNGARIAN      "Guggolás/Hasalás"
+
+REFERENCE           JUMP
+LANG_HUNGARIAN      "Ugrás"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_HUNGARIAN      "Megjelenítési mód"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_HUNGARIAN      "Az 'Optimális beállítások' használata ajánlott.  A beállítások kézi módosítása gyenge teljesítményt okozhat."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_HUNGARIAN      "A nehézség módosítása újraindítja a jelenlegi pályát."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_HUNGARIAN      "Játssz szórakozásból hasonló profilú játékosokkal."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_HUNGARIAN      "Játssz versengő meccseket, hogy javíts a TrueSkill™ rangodon."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_HUNGARIAN      "Lépj be gyorsan egy játékba. A beállítások véletlenszerűek."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_HUNGARIAN      "Keress egy játékot az általad megadott beállításokkal."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_HUNGARIAN      "Játékmód kiválasztása"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_HUNGARIAN      "Meccstípus kiválasztása"
+
+REFERENCE           PLAYER_MATCH
+LANG_HUNGARIAN      "Játékosmeccs"
+
+REFERENCE           RANKED_MATCH
+LANG_HUNGARIAN      "Rangsorolt meccs"
+
+REFERENCE           QUICK_MATCH
+LANG_HUNGARIAN      "Gyorsmeccs"
+
+REFERENCE           SPECTATOR_MODE
+LANG_HUNGARIAN      "Néző mód"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_HUNGARIAN      "A játékélmény online játék közben változhat."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_HUNGARIAN      "Textúrabeállítások"
+
+ENDMARKER

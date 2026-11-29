@@ -1,0 +1,333 @@
+// Danish translation of CoD2 mpui.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MAIN_MENU
+LANG_DANISH         "Hovedmenu"
+
+REFERENCE           TEAM
+LANG_DANISH         "Hold"
+
+REFERENCE           WEAPON
+LANG_DANISH         "Våben"
+
+REFERENCE           VIEW_MAP
+LANG_DANISH         "Vis bane"
+
+REFERENCE           CALL_VOTE
+LANG_DANISH         "Start afstemning"
+
+REFERENCE           AUTOASSIGN
+LANG_DANISH         "Automatisk"
+
+REFERENCE           AMERICAN
+LANG_DANISH         "Amerikanere"
+
+REFERENCE           BRITISH
+LANG_DANISH         "Briter"
+
+REFERENCE           RUSSIAN
+LANG_DANISH         "Russere"
+
+REFERENCE           GERMAN
+LANG_DANISH         "Tyskere"
+
+REFERENCE           SPECTATE
+LANG_DANISH         "Se på"
+
+REFERENCE           M1A1_CARBINE
+LANG_DANISH         "M1A1 karabin"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_DANISH         "Lee-Enfield m. kikkertsigte"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_DANISH         "Mosin-Nagant m. kikkertsigte"
+
+REFERENCE           SCOPED_KAR98K
+LANG_DANISH         "Kar98k m. kikkertsigte"
+
+REFERENCE           1_AMERICAN
+LANG_DANISH         "1. Amerikanere"
+
+REFERENCE           2_AMERICAN
+LANG_DANISH         "2. Amerikanere"
+
+REFERENCE           1_BRITISH
+LANG_DANISH         "1. Briter"
+
+REFERENCE           2_BRITISH
+LANG_DANISH         "2. Briter"
+
+REFERENCE           1_RUSSIAN
+LANG_DANISH         "1. Russere"
+
+REFERENCE           2_RUSSIAN
+LANG_DANISH         "2. Russere"
+
+REFERENCE           2_GERMAN
+LANG_DANISH         "2. Tyskere"
+
+REFERENCE           3_GERMAN
+LANG_DANISH         "3. Tyskere"
+
+REFERENCE           1_AUTOASSIGN
+LANG_DANISH         "1. Automatisk"
+
+REFERENCE           2_AUTOASSIGN
+LANG_DANISH         "2. Automatisk"
+
+REFERENCE           3_AUTOASSIGN
+LANG_DANISH         "3. Automatisk"
+
+REFERENCE           2_SPECTATE
+LANG_DANISH         "2. Se på"
+
+REFERENCE           4_SPECTATE
+LANG_DANISH         "4. Se på"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_DANISH         "1. M1A1 karabin"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_DANISH         "2. M1A1 karabin"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_DANISH         "3. M1A1 karabin"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_DANISH         "5. M1A1 karabin"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_DANISH         "4. Lee-Enfield m. kikkertsigte"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_DANISH         "3. Mosin-Nagant m. kikkertsigte"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_DANISH         "4. Mosin-Nagant m. kikkertsigte"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_DANISH         "7. Mosin-Nagant m. kikkertsigte"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_DANISH         "4. Kar98k m. kikkertsigte"
+
+REFERENCE           CHANGE_MAP
+LANG_DANISH         "Skift bane"
+
+REFERENCE           3_CHANGE_MAP
+LANG_DANISH         "3. Skift bane"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_DANISH         "Skift spiltype/bane"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_DANISH         "4. Skift spiltype/bane"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_DANISH         "Skift spiltype"
+
+REFERENCE           KICK_PLAYER
+LANG_DANISH         "Smid spiller ud"
+
+REFERENCE           5_KICK_PLAYER
+LANG_DANISH         "5. Smid spiller ud"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_DANISH         "Præcision:\nSkade:\nMobilitet:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_DANISH         "M1A1-karabinen er en let og præcis halvautomatisk riffel. Den mangler de større riflers stopkraft, men dens kompakte størrelse giver større mobilitet."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_DANISH         "M1 Garand er en kraftig og præcis halvautomatisk riffel. Dens største ulempe er, at en-bloc-laderammen ikke kan genlades hurtigt, når den er delvist tom."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_DANISH         "Thompson er dødbringende på tæt hold og affyrer den kraftige .45 ACP-patron. Den er berygtet upræcis ud over korte afstande, men kompenserer med en høj skudhastighed."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_DANISH         "Browning Automatic Rifle er et støttevåben til gruppen, der bruges til præcis nedholdende ild mod fjendens stillinger. Den er mest effektiv, når du ligger ned."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_DANISH         "Dette er en snigskytteriffel med et 4x kikkertsigte. Den bruges bedst liggende. Som repetergevær har den en lav skudhastighed og lades én patron ad gangen."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_DANISH         "Lee-Enfield er et repetergevær, kraftigt og effektivt på lang afstand. Det rummer op til ti patroner, ladet med to laderammer á 5 patroner."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_DANISH         "Sten Mark 2 er en 9mm maskinpistol, der er effektiv til at rydde rum og skyttegrave. Dens lave vægt og kompakte form giver fremragende mobilitet."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_DANISH         "Bren er et fremragende maskingevær som støttevåben for gruppen. Dens størrelse begrænser mobiliteten, men giver præcis automatisk ild, når der skydes liggende."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_DANISH         "Mosin-Nagant er et repetergevær, der kan levere meget præcis og kraftig ild på lang afstand. Den lave skudhastighed er dog en ulempe i nærkamp."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_DANISH         "PPSh41-maskinpistolen rummer 71 sovjetiske pistolpatroner og har en meget høj skudhastighed. Den er ineffektiv på lang afstand og affyrer en relativt svag patron."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_DANISH         "Mosin-Nagant med kikkertsigte er snigskyttevarianten af Mosin-Nagant med et 4x kikkertsigte."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_DANISH         "Kar98k er det tyske infanteris standardgevær. Det er præcist og dødbringende på lang afstand, men har en lav skudhastighed på grund af repetermekanismen."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_DANISH         "MP40-maskinpistolen er et effektivt våben til at rydde rum. Den har relativt lidt rekyl opad, selv ved fuldautomatisk ild i lange salver."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_DANISH         "MP44 er en stormriffel, der affyrer en særlig 'kort' riffelpatron. På tæt hold kan den bruges som maskinpistol, mens den på længere afstand fungerer som riffel."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_DANISH         "Denne Kar98k-variant bruger ZF-41-kikkertsigtet. På grund af den store forstørrelse er sigtet mest stabilt liggende. Sigtets placering betyder, at patronerne skal lades én ad gangen."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_DANISH         "Springfield M1903 er en snigskytteriffel med et 4x kikkertsigte. Som repetergevær har den en lav skudhastighed og lades én patron ad gangen. Den bruges bedst liggende."
+
+REFERENCE           TEMPORARY_BAN
+LANG_DANISH         "Midlertidig udelukkelse"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_DANISH         "Udeluk spiller midlertidigt"
+
+REFERENCE           NEXT_MAP
+LANG_DANISH         "Næste bane"
+
+REFERENCE           2_NEXT_MAP
+LANG_DANISH         "2. Næste bane"
+
+REFERENCE           NEWREF
+LANG_DANISH         "Tilfældig"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_DANISH         "Skift spiltype/bane"
+
+REFERENCE           ON
+LANG_DANISH         "Til"
+
+REFERENCE           OFF
+LANG_DANISH         "Fra"
+
+REFERENCE           REFLECT
+LANG_DANISH         "Reflektér"
+
+REFERENCE           ENABLE_VOTING
+LANG_DANISH         "Aktivér afstemning"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_DANISH         "Genforbindelsesgrænse"
+
+REFERENCE           RESTART_MAP
+LANG_DANISH         "Genstart bane"
+
+REFERENCE           1_RESTART_MAP
+LANG_DANISH         "1. Genstart bane"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_DANISH         "Våben som amerikaner"
+
+REFERENCE           GERMAN_WEAPON
+LANG_DANISH         "Våben som tysker"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_DANISH         "Våben som russer"
+
+REFERENCE           BRITISH_WEAPON
+LANG_DANISH         "Våben som brite"
+
+REFERENCE           PLAYERSUSING
+LANG_DANISH         "Spillere, der bruger:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_DANISH         "Klik for at fortsætte"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_DANISH         "Tryk (A) for at fortsætte"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_DANISH         "Du skal aktivere PunkBuster på klienten for at forbinde til en server med PunkBuster.\nAktivér PunkBuster og forbind?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_DANISH         "Du skal aktivere PunkBuster på klienten, før du starter en ikke-dedikeret server.\nAktivér PunkBuster og start?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_DANISH         "1. Skift våben"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_DANISH         "2. Skift hold"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_DANISH         "3. Slå lyd fra spillere"
+
+REFERENCE           4_CALL_VOTE
+LANG_DANISH         "4. Start afstemning"
+
+REFERENCE           5_LEAVE_GAME
+LANG_DANISH         "5. Forlad spil"
+
+REFERENCE           CHANGE_WEAPON
+LANG_DANISH         "Skift våben"
+
+REFERENCE           CHANGE_TEAM
+LANG_DANISH         "Skift hold"
+
+REFERENCE           LEAVE_GAME
+LANG_DANISH         "Forlad spil"
+
+REFERENCE           LEAVE_GAME1
+LANG_DANISH         "Forlad spil?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_DANISH         "Stick-layout:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_DANISH         "Knap-layout:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_DANISH         "Sigtefølsomhed:"
+
+REFERENCE           LOOK_INVERSION
+LANG_DANISH         "Omvendt sigte:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_DANISH         "Controller-vibration:"
+
+REFERENCE           END_GAME
+LANG_DANISH         "Afslut spil"
+
+REFERENCE           END_GAME1
+LANG_DANISH         "Afslut spil?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_DANISH         "Russiske våben"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_DANISH         "Tyske våben"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_DANISH         "Britiske våben"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_DANISH         "Amerikanske våben"
+
+REFERENCE           TEAMS
+LANG_DANISH         "Hold"
+
+REFERENCE           1_YES
+LANG_DANISH         "1. Ja"
+
+REFERENCE           2_NO
+LANG_DANISH         "2. Nej"
+
+REFERENCE           MUTE_PLAYERS
+LANG_DANISH         "Slå lyd fra spillere"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_DANISH         "Aktivér stemmechat"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_DANISH         "Deaktivér stemmechat"
+
+ENDMARKER

@@ -1,0 +1,426 @@
+// Slovenian translation of CoD2 exe.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_SLOVENIAN      "Strežnik je poln."
+
+REFERENCE           KEYWAIT
+LANG_SLOVENIAN      "Čakam na novo tipko. Pritisni ESCAPE za preklic ali BACKSPACE za brisanje"
+
+REFERENCE           KEYCHANGE
+LANG_SLOVENIAN      "Pritisni ENTER ali KLIKNI za spremembo"
+
+REFERENCE           YES
+LANG_SLOVENIAN      "Da"
+
+REFERENCE           NO
+LANG_SLOVENIAN      "Ne"
+
+REFERENCE           ALL
+LANG_SLOVENIAN      "Vse"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_SLOVENIAN      "Čakam na odziv glavnega strežnika"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_SLOVENIAN      "Pridobivam podatke o strežnikih: &&1 (ESC za preklic)"
+
+REFERENCE           REFRESHTIME
+LANG_SLOVENIAN      "Čas osvežitve: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_SLOVENIAN      "Ključ izdelka je videti veljaven."
+
+REFERENCE           CDKEYINVALID
+LANG_SLOVENIAN      "Ključ izdelka ni videti veljaven."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_SLOVENIAN      "Zadnja shranjena igra je bila izbrisana. Naloži drugo shranjeno igro v meniju Naloži igro ali začni novo igro."
+
+REFERENCE           FAVORITELISTFULL
+LANG_SLOVENIAN      "Seznam priljubljenih je poln."
+
+REFERENCE           FAVORITEADDED
+LANG_SLOVENIAN      "Strežnik dodan med priljubljene."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_SLOVENIAN      "Prenašam posodobitev: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_SLOVENIAN      "Povezujem se: &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_SLOVENIAN      "Čakam na povezavo...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_SLOVENIAN      "Čakam na izziv...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_SLOVENIAN      "Čakam na stanje igre..."
+
+REFERENCE           SAYTEAM
+LANG_SLOVENIAN      "Ekipni klepet"
+
+REFERENCE           SAY
+LANG_SLOVENIAN      "Klepet"
+
+REFERENCE           GAMESAVED
+LANG_SLOVENIAN      "Igra shranjena"
+
+REFERENCE           PLAYERKICKED
+LANG_SLOVENIAN      "Igralec izključen."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_SLOVENIAN      "Gostitelja ni mogoče izključiti."
+
+REFERENCE           SERVERKILLED
+LANG_SLOVENIAN      "Strežnik ustavljen."
+
+REFERENCE           SERVERQUIT
+LANG_SLOVENIAN      "Strežnik se je zaprl"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_SLOVENIAN      "Odjemalec je dobil ukaz za prekinitev povezave z lastnim lokalnim strežnikom."
+
+REFERENCE           ENDOFGAME
+LANG_SLOVENIAN      "konec igre"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_SLOVENIAN      "Strežnik ni imel CD-ja"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_SLOVENIAN      "Ponovni zagon strežnika zaradi preliva časa"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_SLOVENIAN      "Ponovni zagon strežnika zaradi preliva: &&1."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_SLOVENIAN      "Neveljaven prenos s strežnika za posodobitve"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_SLOVENIAN      "Datoteke &&1 ni mogoče prenesti, ker je samodejni prenos pri tebi onemogočen.\n\nPreden se lahko povežeš s tem strežnikom, moraš datoteko dobiti drugje ali v nastavitvah vklopiti samodejni prenos."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_SLOVENIAN      "Datoteke IWD igre ni mogoče samodejno prenesti: &&1."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_SLOVENIAN      "Datoteke &&1 ni mogoče prenesti, ker je samodejni prenos na strežniku onemogočen.\n\nPreden se lahko povežeš s tem čistim strežnikom, moraš datoteko dobiti drugje."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_SLOVENIAN      "Datoteke &&1 ni mogoče prenesti, ker je samodejni prenos na strežniku onemogočen.\n\nV nastavitvah izklopi samodejni prenos in morda se boš lahko povezal, če datoteko že imaš."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_SLOVENIAN      "Datoteke za samodejni prenos ni na strežniku: &&1."
+
+REFERENCE           DISCONNECTED
+LANG_SLOVENIAN      "Seja igre ni več na voljo"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_SLOVENIAN      "Zaznan nečist odjemalec. Uporabljene so neveljavne datoteke .IWD!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_SLOVENIAN      "Izgubljeni zanesljivi ukazi"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_SLOVENIAN      "Čistega odjemalca ni mogoče preveriti!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_SLOVENIAN      "Preliv ukazov strežnika"
+
+REFERENCE           TIMEDOUT
+LANG_SLOVENIAN      "Čas je potekel"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_SLOVENIAN      "Preliv sporočil strežnika"
+
+REFERENCE           LOCAL
+LANG_SLOVENIAN      "Lokalno"
+
+REFERENCE           FAVORITES
+LANG_SLOVENIAN      "Priljubljeni"
+
+REFERENCE           NETSOURCE
+LANG_SLOVENIAN      "Vir:     &&1"
+
+REFERENCE           SERVERFILTER
+LANG_SLOVENIAN      "Filter: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_SLOVENIAN      "(ni shranjenih iger)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_SLOVENIAN      "Čakam na overitev ključa izdelka"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_SLOVENIAN      "Strežnik je prekinil povezavo - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_SLOVENIAN      "Strežnik je prekinil povezavo"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_SLOVENIAN      "Inicializacija zvočnega sistema Miles ni uspela.\nIgra za enega igralca brez zvoka ne deluje pravilno.\nPrepričaj se, da imaš nameščene najnovejše gonilnike zvočne kartice in DirectX."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_SLOVENIAN      "Ni mogoče naložiti: &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_SLOVENIAN      "Prepričaj se, da Call of Duty zaganjaš iz pravilne mape."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_SLOVENIAN      "Zmanjkalo je pomnilnika."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_SLOVENIAN      "Podatkom hunk ni uspelo dodeliti &&1 MB."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_SLOVENIAN      "OpenGL ni mogoče naložiti.  Prepričaj se, da imaš najnovejše gonilnike za grafično kartico s spletne strani proizvajalca."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_SLOVENIAN      "Razreda okna ni mogoče registrirati. To je napaka sistema Microsoft Windows(TM). Morda boš moral znova zagnati računalnik."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_SLOVENIAN      "Okna ni mogoče ustvariti. To je napaka sistema Microsoft Windows(TM). Morda boš moral znova zagnati računalnik."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_SLOVENIAN      "Namesti najnovejše gonilnike za grafično kartico, pred tem pa odstrani stare gonilnike.  Če že imaš najnovejše gonilnike, jih v celoti odstrani in nato znova namesti.  To odpravi večino težav.  Če igra še vedno ne deluje, tvoja grafična kartica morda nima najnujnejših zmožnosti.  Več informacij, tudi seznam podprtih grafičnih kartic, najdeš v datoteki readme."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_SLOVENIAN      "Tvoji grafični kartici manjka ena ali več zmožnosti, potrebnih za Call of Duty."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_SLOVENIAN      "Najden je OpenGL 1.3 multitexture, vendar se ni inicializiral."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_SLOVENIAN      "Najden je OpenGL 1.3 multitexture, vendar ne omogoča več tekstur."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_SLOVENIAN      "Najden je GL_ARB_multitexture, vendar se ni inicializiral."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_SLOVENIAN      "Najden je GL_ARB_multitexture, vendar ne omogoča več tekstur."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_SLOVENIAN      "Tvoja različica sistema Microsoft Windows(TM) ne podpira igre Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_SLOVENIAN      "Osveževanja ni mogoče inicializirati"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_SLOVENIAN      "Napaka pri branju datoteke dnevnika"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_SLOVENIAN      "Napaka pri pisanju v datoteko dnevnika"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_SLOVENIAN      "Ni najdeno: &&1."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_SLOVENIAN      "Ni mogoče konfigurirati:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_SLOVENIAN      "Datoteka hunkusage.dat je poškodovana."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_SLOVENIAN      "Ni mogoče ustvariti: &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_SLOVENIAN      "Ni mogoče pisati: &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_SLOVENIAN      "V hunkusage.dat ni mogoče pisati, preveri, ali je disk poln."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_SLOVENIAN      "Preliv ukazov odjemalca"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_SLOVENIAN      "Zanesljiv ukaz je bil izrinjen."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_SLOVENIAN      "Zahtevan je bil ukaz, ki ni bil prejet."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_SLOVENIAN      "Ključ izdelka ni veljaven.\nVnesi ključ izdelka v meniju Nastavitve za več igralcev/Vnesi ključ izdelka in se znova poskusi povezati s strežnikom."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_SLOVENIAN      "Mapa &&1 ima napačno številko različice."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_SLOVENIAN      "biti bi morala"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_SLOVENIAN      "Neveljavna mapa igre"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_SLOVENIAN      "Koda igre (&&1) ni prestala preverjanja čistega strežnika"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_SLOVENIAN      "Procesa ni mogoče zagnati: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_SLOVENIAN      "URL-ja ni mogoče odpreti: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_SLOVENIAN      "Usodna napaka strežnika:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_SLOVENIAN      "Ključ izdelka je že v uporabi. Poskusi se znova povezati pozneje."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_SLOVENIAN      "Strežnik ni demo strežnik."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_SLOVENIAN      "Strežnik ima drugo različico:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_SLOVENIAN      "Za naslov ni izziva ali je napačen."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_SLOVENIAN      "Strežnik je samo za igralce z visokim pingom."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_SLOVENIAN      "Strežnik je samo za igralce z nizkim pingom."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_SLOVENIAN      "Povezava s strežnikom prekinjena"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_SLOVENIAN      "Maj"
+
+REFERENCE           MONTH_ABV_AUGUST
+LANG_SLOVENIAN      "Avg"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_SLOVENIAN      "Okt"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_SLOVENIAN      "COD2 za več igralcev"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_SLOVENIAN      "Ime strežnika"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_SLOVENIAN      "Naslov IP"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_SLOVENIAN      "Ime igre"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_SLOVENIAN      "Način igre"
+
+REFERENCE           SV_INFO_MAP
+LANG_SLOVENIAN      "Mapa"
+
+REFERENCE           SV_INFO_VERSION
+LANG_SLOVENIAN      "Različica"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_SLOVENIAN      "Različica protokola"
+
+REFERENCE           SV_INFO_NUM
+LANG_SLOVENIAN      "št."
+
+REFERENCE           SV_INFO_SCORE
+LANG_SLOVENIAN      "točke"
+
+REFERENCE           SV_INFO_NAME
+LANG_SLOVENIAN      "ime"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_SLOVENIAN      "Najv. ping"
+
+REFERENCE           SV_INFO_MINPING
+LANG_SLOVENIAN      "Najm. ping"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_SLOVENIAN      "Najv. hitrost"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_SLOVENIAN      "Zaščita pred poplavo"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_SLOVENIAN      "Dovoli anonimne"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_SLOVENIAN      "Najv. odjemalcev"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_SLOVENIAN      "Zasebni odjemalci"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_SLOVENIAN      "Streljanje na soigralce"
+
+REFERENCE           BYTES
+LANG_SLOVENIAN      "bajtov"
+
+REFERENCE           HOURS
+LANG_SLOVENIAN      "h"
+
+REFERENCE           SECONDS
+LANG_SLOVENIAN      "s"
+
+REFERENCE           DOWNLOADING
+LANG_SLOVENIAN      "Prenašam:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_SLOVENIAN      "Preostali čas:"
+
+REFERENCE           TRANS_RATE
+LANG_SLOVENIAN      "Hitrost prenosa:"
+
+REFERENCE           ESTIMATING
+LANG_SLOVENIAN      "ocenjujem"
+
+REFERENCE           OF
+LANG_SLOVENIAN      "od"
+
+REFERENCE           COPIED
+LANG_SLOVENIAN      "preneseno"
+
+REFERENCE           BADSERVERADDRESS
+LANG_SLOVENIAN      "Napačen naslov strežnika."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_SLOVENIAN      "Napačen ključ izdelka."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_SLOVENIAN      "Čas za povezavo s strežnikom je potekel."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_SLOVENIAN      "Zaščiteno z geslom"
+
+REFERENCE           FAVORITEINLIST
+LANG_SLOVENIAN      "Ta strežnik je že med priljubljenimi."
+
+REFERENCE           SV_INFO_PURE
+LANG_SLOVENIAN      "Čist strežnik"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_SLOVENIAN      "Ime strežnika je prazno."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_SLOVENIAN      "Naslov strežnika je prazen."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_SLOVENIAN      "Anti-lag"
+
+REFERENCE           SV_INFO_VOICE
+LANG_SLOVENIAN      "Glas"
+
+REFERENCE           TRANSMITERROR
+LANG_SLOVENIAN      "Povezava prekinjena zaradi napake pri prenosu"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_SLOVENIAN      "Kontrolna točka dosežena"
+
+REFERENCE           HOSTUNREACH
+LANG_SLOVENIAN      "Gostitelj se ne odziva"
+
+REFERENCE           MATCHENDED
+LANG_SLOVENIAN      "Tekma je končana"
+
+REFERENCE           LOSTCONNECTION
+LANG_SLOVENIAN      "Omrežna povezava izgubljena"
+
+ENDMARKER

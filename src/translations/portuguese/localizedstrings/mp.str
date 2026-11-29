@@ -1,0 +1,795 @@
+// Brazilian Portuguese translation of CoD2 mp.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_PORTUGUESE     "Começando nova rodada..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_PORTUGUESE     "Pressione Atirar para pular"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_PORTUGUESE     "Pressione Usar para pular"
+
+REFERENCE           AMERICAN_FORCES
+LANG_PORTUGUESE     "Forças americanas"
+
+REFERENCE           BRITISH_FORCES
+LANG_PORTUGUESE     "Forças britânicas"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_PORTUGUESE     "Forças russas"
+
+REFERENCE           GERMAN_FORCES
+LANG_PORTUGUESE     "Forças alemãs"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_PORTUGUESE     "A Carabina M1A1 é uma arma restrita."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_PORTUGUESE     "M1 Garand é uma arma restrita."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Thompson é uma arma restrita."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_PORTUGUESE     "BAR é uma arma restrita."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Springfield é uma arma restrita."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Lee-Enfield é uma arma restrita."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Sten é uma arma restrita."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Bren LMG é uma arma restrita."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_PORTUGUESE     "Springfield é uma arma restrita."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Mosin-Nagant é uma arma restrita."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_PORTUGUESE     "PPSh é uma arma restrita."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_PORTUGUESE     "Mosin-Nagant com luneta é uma arma restrita."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Kar98k é uma arma restrita."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_PORTUGUESE     "MP40 é uma arma restrita."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_PORTUGUESE     "MP44 é uma arma restrita."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Kar98k com luneta é uma arma restrita."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Panzerfaust é uma arma restrita."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Panzerschreck é uma arma restrita."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Bazuca M9 é uma arma restrita."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Browning .30 Cal é uma arma restrita."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_PORTUGUESE     "Escopeta M1897 é uma arma restrita."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_PORTUGUESE     "M3 Greasegun é uma arma restrita."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_PORTUGUESE     "DP  é uma arma restrita."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_PORTUGUESE     "Arma desconhecida selecionada."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_PORTUGUESE     "Pressione Atirar para renascer"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_PORTUGUESE     "Pressione Usar para renascer"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_PORTUGUESE     "Pressione [[{+activate}]] para renascer"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_PORTUGUESE     "Pressione [[{+activate}]] para pular"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_PORTUGUESE     "Pressione [[{+usereload}]] para renascer"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_PORTUGUESE     "Pressione [[{+usereload}]] para pular"
+
+REFERENCE           CONNECTED
+LANG_PORTUGUESE     "&&1 conectou"
+
+REFERENCE           DISCONNECTED
+LANG_PORTUGUESE     "&&1 desconectou"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_PORTUGUESE     "Limite de pontos atingido."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_PORTUGUESE     "Limite de rodadas atingido."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_PORTUGUESE     "Limite de tempo atingido."
+
+REFERENCE           ALLIES_WIN
+LANG_PORTUGUESE     "Os Aliados venceram!"
+
+REFERENCE           AXIS_WIN
+LANG_PORTUGUESE     "O Eixo venceu!"
+
+REFERENCE           WINS
+LANG_PORTUGUESE     "&&1 venceu!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_PORTUGUESE     "O jogo empatou!"
+
+REFERENCE           JOINED_ALLIES
+LANG_PORTUGUESE     "&&1 entrou nos Aliados"
+
+REFERENCE           JOINED_AXIS
+LANG_PORTUGUESE     "&&1 entrou no Eixo"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_PORTUGUESE     "Fogo amigo não será tolerado!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_PORTUGUESE     "Na próxima rodada você entrará nos Aliados com: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_PORTUGUESE     "Na próxima rodada você entrará nos Aliados com: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_PORTUGUESE     "Na próxima rodada você entrará no Eixo com: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_PORTUGUESE     "Na próxima rodada você entrará no Eixo com: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_PORTUGUESE     "Você renascerá com: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_PORTUGUESE     "Você renascerá com: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_PORTUGUESE     "Ao renascer nos Aliados você terá: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_PORTUGUESE     "Ao renascer nos Aliados você terá: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_PORTUGUESE     "Ao renascer no Eixo você terá: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_PORTUGUESE     "Ao renascer no Eixo você terá: &&1"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_PORTUGUESE     "Os times serão balanceados na próxima rodada"
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_PORTUGUESE     "Os times serão balanceados em &&1 segundos"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_PORTUGUESE     "Balanceando os times"
+
+REFERENCE           VOTE_CALLED
+LANG_PORTUGUESE     "Votação:  "
+
+REFERENCE           VOTE_YES
+LANG_PORTUGUESE     "(F1) Sim:  "
+
+REFERENCE           VOTE_NO
+LANG_PORTUGUESE     "(F2)  Não:  "
+
+REFERENCE           NEUTRAL
+LANG_PORTUGUESE     "Neutro:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_PORTUGUESE     "Reiniciar mapa"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_PORTUGUESE     "Próximo mapa"
+
+REFERENCE           CALLEDAVOTE
+LANG_PORTUGUESE     "&&1 iniciou uma votação."
+
+REFERENCE           VOTECAST
+LANG_PORTUGUESE     "Voto registrado."
+
+REFERENCE           VOTEPASSED
+LANG_PORTUGUESE     "Votação aprovada."
+
+REFERENCE           VOTEFAILED
+LANG_PORTUGUESE     "A votação falhou."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_PORTUGUESE     "Espectadores não podem iniciar votações."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_PORTUGUESE     "Espectadores não podem votar."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_PORTUGUESE     "Nenhuma votação em andamento."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_PORTUGUESE     "Já existe uma votação em andamento."
+
+REFERENCE           MAXVOTESCALLED
+LANG_PORTUGUESE     "Você já iniciou o número máximo de votações."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_PORTUGUESE     "Modo de jogo inválido."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_PORTUGUESE     "Comando de votação inválido."
+
+REFERENCE           VOTECOMMANDS
+LANG_PORTUGUESE     "Comandos de votação: map_restart, map_rotate, map <mapa>, g_gametype <modo>, typemap <modo> <mapa>, kick <jogador>, clientkick <nºcliente>, tempBanUser <jogador>, tempBanClient <nºcliente>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_PORTUGUESE     "Mudar mapa: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_PORTUGUESE     "Modo de jogo: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_PORTUGUESE     "Expulsar jogador: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_PORTUGUESE     "Banir temporariamente: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_PORTUGUESE     "O servidor não tem esse mapa."
+
+REFERENCE           PRIVATE
+LANG_PORTUGUESE     "Soldado"
+
+REFERENCE           CORPORAL
+LANG_PORTUGUESE     "Cabo"
+
+REFERENCE           SERGEANT
+LANG_PORTUGUESE     "Sargento"
+
+REFERENCE           LIEUTENANT
+LANG_PORTUGUESE     "Tenente"
+
+REFERENCE           CAPTAIN
+LANG_PORTUGUESE     "Capitão"
+
+REFERENCE           COLONEL
+LANG_PORTUGUESE     "Coronel"
+
+REFERENCE           UNKNOWN
+LANG_PORTUGUESE     "Desconhecido"
+
+REFERENCE           FIRSTSQUAD
+LANG_PORTUGUESE     "1º esquadrão"
+
+REFERENCE           SECONDSQUAD
+LANG_PORTUGUESE     "2º esquadrão"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_PORTUGUESE     "Melhores momentos"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_PORTUGUESE     "Abate com pistola"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_PORTUGUESE     "Abate corpo a corpo"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_PORTUGUESE     "Tiro de longe"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_PORTUGUESE     "Esmagado!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_PORTUGUESE     "Tiro na cabeça"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_PORTUGUESE     "Abate final"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_PORTUGUESE     "Abate múltiplo"
+
+REFERENCE           BEACON
+LANG_PORTUGUESE     "Sinalizador"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_PORTUGUESE     "Capture o sinalizador (estrela amarela) e leve-o até a casa de campo. (Caixa azul)"
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_PORTUGUESE     "Defenda o sinalizador (estrela amarela) do Eixo. Não deixe que ele chegue à casa de campo. (Caixa azul)"
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_PORTUGUESE     "Eixo: capture o sinalizador (estrela amarela) e leve-o até a casa de campo. (Caixa azul)\nAliados: defendam o sinalizador (estrela amarela) do Eixo. Não deixem que ele chegue à casa de campo. (Caixa azul)"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_PORTUGUESE     "Você foi movido para os alemães para balancear os times"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_PORTUGUESE     "Você foi movido para os britânicos para balancear os times"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_PORTUGUESE     "Você foi movido para os russos para balancear os times"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_PORTUGUESE     "Você foi movido para os americanos para balancear os times"
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_PORTUGUESE     "Entrar nos alemães deixaria esse time com jogadores demais. Tente entrar em: &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_PORTUGUESE     "Entrar nos russos deixaria esse time com jogadores demais. Tente entrar nos alemães."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_PORTUGUESE     "Entrar nos britânicos deixaria esse time com jogadores demais. Tente entrar nos alemães."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_PORTUGUESE     "Entrar nos americanos deixaria esse time com jogadores demais. Tente entrar nos alemães."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_PORTUGUESE     "Entrar nos alemães deixaria esse time com jogadores demais."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_PORTUGUESE     "Entrar em &&1 deixaria esse time com jogadores demais. Tente entrar nos alemães."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_PORTUGUESE     "Entrar em &&1 deixaria esse time com jogadores demais."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_PORTUGUESE     "Capture o mapa da artilharia (estrela amarela) e leve-o até o portão de madeira da fazenda. (Caixa azul)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_PORTUGUESE     "Defenda o mapa da artilharia (estrela amarela). Não deixe os Aliados levá-lo até o portão de madeira da fazenda. (Caixa azul)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_PORTUGUESE     "Aliados: capturem o mapa da artilharia (estrela amarela) e levem-no até o portão de madeira da fazenda. (Caixa azul)\nEixo: defendam o mapa da artilharia (estrela amarela) e não deixem os Aliados levá-lo até o portão de madeira da fazenda. (Caixa azul)"
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_PORTUGUESE     "Tome o mapa da artilharia dos alemães.\nLeve-o até o portão de madeira da fazenda.\nO mapa da artilharia é a estrela amarela na sua bússola.\nO portão de madeira da fazenda é o quadrado azul na sua bússola."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_PORTUGUESE     "Defenda o mapa da artilharia dos Aliados.\nNão deixe os Aliados levá-lo até o portão de madeira da fazenda.\nO mapa da artilharia é a estrela amarela na sua bússola.\nO portão de madeira da fazenda é o quadrado azul na sua bússola."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_PORTUGUESE     "Mate os outros jogadores."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_PORTUGUESE     "Mate os jogadores do Eixo."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_PORTUGUESE     "Mate os jogadores Aliados."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_PORTUGUESE     "Aliados: matem os jogadores do Eixo.\nEixo: matem os jogadores Aliados."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_PORTUGUESE     "O Eixo desativou o QG Aliado"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_PORTUGUESE     "Os Aliados desativaram o QG do Eixo"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_PORTUGUESE     "Os Aliados montaram o QG"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_PORTUGUESE     "O Eixo montou o QG"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_PORTUGUESE     "Ganhe pontos roubando a bandeira inimiga e tocando na sua bandeira na sua base. Vence o primeiro time a fazer &&1 capturas."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_PORTUGUESE     "Ganhe pontos roubando a bandeira inimiga e tocando na sua bandeira na sua base."
+
+REFERENCE           OBJ_TEXT
+LANG_PORTUGUESE     "Ganhe pontos capturando e defendendo QGs neutros por 2 minutos ou destruindo QGs inimigos. Vence o primeiro time a fazer &&1 pontos."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_PORTUGUESE     "Ganhe pontos capturando e defendendo QGs neutros por 2 minutos ou destruindo QGs inimigos."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_PORTUGUESE     "Ganhe pontos eliminando outros jogadores. Vence o primeiro jogador a fazer &&1 pontos."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_PORTUGUESE     "Ganhe pontos eliminando outros jogadores."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_PORTUGUESE     "Ganhe pontos eliminando jogadores inimigos. Vence o primeiro time a fazer &&1 pontos."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_PORTUGUESE     "Ganhe pontos eliminando jogadores inimigos."
+
+REFERENCE           REINFORCEMENTS
+LANG_PORTUGUESE     "Reforços chegam em &&1 segundos"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_PORTUGUESE     "Reforços: &&1"
+
+REFERENCE           INSTANT
+LANG_PORTUGUESE     "instantâneo"
+
+REFERENCE           SCORED_ALLIES
+LANG_PORTUGUESE     "Os Aliados fizeram &&1 pontos!"
+
+REFERENCE           SCORED_AXIS
+LANG_PORTUGUESE     "O Eixo fez &&1 pontos!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_PORTUGUESE     "Montando o QG"
+
+REFERENCE           DESTROYING_HQ
+LANG_PORTUGUESE     "Destruindo o QG"
+
+REFERENCE           LOSING_HQ
+LANG_PORTUGUESE     "Perdendo o QG!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_PORTUGUESE     "&&1 manteve o rádio pelo tempo máximo de &&2 minutos e &&3 segundos!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_PORTUGUESE     "&&1 defendeu o QG com sucesso!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_PORTUGUESE     "&&1 manteve o rádio pelo tempo máximo de &&2 segundos!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_PORTUGUESE     "Os Aliados mantiveram o rádio pelo tempo máximo de &&1 minutos!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_PORTUGUESE     "O Eixo manteve o rádio pelo tempo máximo de &&1 minutos!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_PORTUGUESE     "Renasce em "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_PORTUGUESE     "Morto até o QG ser neutralizado"
+
+REFERENCE           MATCHSTARTING
+LANG_PORTUGUESE     "Partida começando"
+
+REFERENCE           MATCHRESUMING
+LANG_PORTUGUESE     "Partida recomeçando"
+
+REFERENCE           ROUNDDRAW
+LANG_PORTUGUESE     "Rodada empatada"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_PORTUGUESE     "Missão Aliada cumprida"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_PORTUGUESE     "Missão do Eixo cumprida"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_PORTUGUESE     "Os Aliados foram eliminados"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_PORTUGUESE     "O Eixo foi eliminado"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_PORTUGUESE     "O tempo acabou"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_PORTUGUESE     "Explosivos plantados"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_PORTUGUESE     "Explosivos desarmados"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_PORTUGUESE     "Destrua o alvo A ou B plantando explosivos em um dos locais. Vence o primeiro time a fazer &&1 pontos."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_PORTUGUESE     "Destrua o alvo A ou B plantando explosivos em um dos locais."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_PORTUGUESE     "Proteja os alvos A e B. Se forem plantados explosivos em um dos locais, desarme-os antes que explodam. Vence o primeiro time a fazer &&1 pontos."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_PORTUGUESE     "Proteja os alvos A e B. Se forem plantados explosivos em um dos locais, desarme-os antes que explodam."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_PORTUGUESE     "Aliados: destruam o alvo A ou B plantando explosivos em um dos locais.\n\nEixo: protejam os alvos A e B. Se forem plantados explosivos em um dos locais, desarmem-nos antes que explodam."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_PORTUGUESE     "Aliados: protejam os alvos A e B. Se forem plantados explosivos em um dos locais, desarmem-nos antes que explodam.\n\nEixo: destruam o alvo A ou B plantando explosivos em um dos locais."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_PORTUGUESE     "Os Aliados mantiveram o objetivo"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_PORTUGUESE     "O Eixo manteve o objetivo."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_PORTUGUESE     "Os Aliados capturaram o objetivo"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_PORTUGUESE     "O Eixo capturou o objetivo."
+
+REFERENCE           ALLIESWINMATCH
+LANG_PORTUGUESE     "Os Aliados venceram a partida!"
+
+REFERENCE           AXISWINMATCH
+LANG_PORTUGUESE     "O Eixo venceu a partida!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_PORTUGUESE     "Capturando o objetivo..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_PORTUGUESE     "O inimigo está capturando o objetivo!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_PORTUGUESE     "Ataque o objetivo dominado pelo Eixo!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_PORTUGUESE     "Defenda o objetivo do ataque do Eixo!"
+
+REFERENCE           AXIS_ATTACK
+LANG_PORTUGUESE     "Ataque o objetivo dominado pelos Aliados!"
+
+REFERENCE           AXIS_DEFEND
+LANG_PORTUGUESE     "Defenda o objetivo do ataque Aliado!"
+
+REFERENCE           WAITING_MATCH
+LANG_PORTUGUESE     "Aguardando o início da partida."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_PORTUGUESE     "Você é o líder de pelotão Aliado!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_PORTUGUESE     "Você é o líder de pelotão do Eixo!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_PORTUGUESE     "%s é o líder de pelotão do seu time."
+
+REFERENCE           LEFT_PLAYS
+LANG_PORTUGUESE     "Táticas pela esquerda"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_PORTUGUESE     "Táticas pelo centro"
+
+REFERENCE           RIGHT_PLAYS
+LANG_PORTUGUESE     "Táticas pela direita"
+
+REFERENCE           ALL_PLAYS
+LANG_PORTUGUESE     "Todas as táticas"
+
+REFERENCE           PREV_PLAY
+LANG_PORTUGUESE     "Tática anterior"
+
+REFERENCE           NEXT_PLAY
+LANG_PORTUGUESE     "Próxima tática"
+
+REFERENCE           THIS_PLAY
+LANG_PORTUGUESE     "Escolher esta tática"
+
+REFERENCE           EDIT_PLAY
+LANG_PORTUGUESE     "Editar tática"
+
+REFERENCE           NEW_PLAY
+LANG_PORTUGUESE     "Nova tática"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_PORTUGUESE     "Nova tática pela esquerda"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_PORTUGUESE     "Nova tática pelo centro"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_PORTUGUESE     "Nova tática pela direita"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_PORTUGUESE     "Cancelar nova tática"
+
+REFERENCE           NEXT_SQUAD
+LANG_PORTUGUESE     "Próximo esquadrão"
+
+REFERENCE           PREV_SQUAD
+LANG_PORTUGUESE     "Esquadrão anterior"
+
+REFERENCE           ADD_SQUAD
+LANG_PORTUGUESE     "Adicionar esquadrão"
+
+REFERENCE           DELETE_SQUAD
+LANG_PORTUGUESE     "Excluir esquadrão"
+
+REFERENCE           DELETE_YES
+LANG_PORTUGUESE     "Confirmar exclusão"
+
+REFERENCE           DELETE_NO
+LANG_PORTUGUESE     "Cancelar exclusão"
+
+REFERENCE           SAVE_PLAY
+LANG_PORTUGUESE     "Salvar tática"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_PORTUGUESE     "Colocar waypoints"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_PORTUGUESE     "1. Waypoint de movimento"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_PORTUGUESE     "2. Waypoint de reunião"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_PORTUGUESE     "2. Waypoint de defesa"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_PORTUGUESE     "3. Excluir último waypoint"
+
+REFERENCE           4_PREV_SQUAD
+LANG_PORTUGUESE     "4. Esquadrão anterior"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_PORTUGUESE     "5. Próximo esquadrão"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_PORTUGUESE     "6. Descartar alterações"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_PORTUGUESE     "7. Salvar alterações"
+
+REFERENCE           RETURN_EDITOR
+LANG_PORTUGUESE     "Voltar à lista de missões"
+
+REFERENCE           PLAY_TYPE
+LANG_PORTUGUESE     "Escolha o tipo de tática"
+
+REFERENCE           ATTACK_PLAY
+LANG_PORTUGUESE     "Tática de ataque"
+
+REFERENCE           DEFEND_PLAY
+LANG_PORTUGUESE     "Tática de defesa"
+
+REFERENCE           TEAM_TYPE
+LANG_PORTUGUESE     "Escolha o tipo de time"
+
+REFERENCE           UPTEAM
+LANG_PORTUGUESE     "Aliados"
+
+REFERENCE           DOWNTEAM
+LANG_PORTUGUESE     "Eixo"
+
+REFERENCE           CHOOSE_OBJ
+LANG_PORTUGUESE     "Escolha o objetivo"
+
+REFERENCE           PREV_OBJ
+LANG_PORTUGUESE     "Objetivo anterior"
+
+REFERENCE           NEXT_OBJ
+LANG_PORTUGUESE     "Próximo objetivo"
+
+REFERENCE           THIS_OBJ
+LANG_PORTUGUESE     "Este objetivo"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_PORTUGUESE     "Nenhuma tática defensiva encontrada"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_PORTUGUESE     "Nenhuma tática ofensiva encontrada"
+
+REFERENCE           LEFT_SQUAD
+LANG_PORTUGUESE     "Flanco esquerdo"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_PORTUGUESE     "Ataque frontal"
+
+REFERENCE           RIGHT_SQUAD
+LANG_PORTUGUESE     "Flanco direito"
+
+REFERENCE           ONE_SQUAD
+LANG_PORTUGUESE     "Um esquadrão"
+
+REFERENCE           TWO_SQUADS
+LANG_PORTUGUESE     "Dois esquadrões"
+
+REFERENCE           THREE_SQUADS
+LANG_PORTUGUESE     "Três esquadrões"
+
+REFERENCE           LEFT_MIDDLE
+LANG_PORTUGUESE     "Centro-esquerda"
+
+REFERENCE           PINCER
+LANG_PORTUGUESE     "Pinça"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_PORTUGUESE     "Centro-direita"
+
+REFERENCE           RALLY_REACHED
+LANG_PORTUGUESE     "Ponto de reunião alcançado"
+
+REFERENCE           DEFEND_AREA
+LANG_PORTUGUESE     "Defenda esta área"
+
+REFERENCE           BACK
+LANG_PORTUGUESE     "Voltar"
+
+REFERENCE           CLOSE
+LANG_PORTUGUESE     "Fechar"
+
+REFERENCE           WAITING_RESUME
+LANG_PORTUGUESE     "Aguardando jogadores para retomar a partida"
+
+REFERENCE           CANT_SWITCH
+LANG_PORTUGUESE     "Não é possível trocar de time até a rodada começar"
+
+REFERENCE           JOINED_AUTO
+LANG_PORTUGUESE     "%s receberá um esquadrão no início da missão"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_PORTUGUESE     "Você entrará no esquadrão um na próxima rodada"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_PORTUGUESE     "Você entrará no esquadrão dois na próxima rodada"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_PORTUGUESE     "Você receberá um esquadrão automaticamente na próxima rodada"
+
+REFERENCE           JOINED_ONE
+LANG_PORTUGUESE     "%s entrou no esquadrão um"
+
+REFERENCE           JOINED_TWO
+LANG_PORTUGUESE     "%s entrou no esquadrão dois"
+
+REFERENCE           RANK_REQUIRED
+LANG_PORTUGUESE     "Essa arma exige a patente %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_PORTUGUESE     "Silenciar/ativar som"
+
+REFERENCE           MUTED
+LANG_PORTUGUESE     "Silenciado"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_PORTUGUESE     "Monte e defenda o seu quartel-general."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_PORTUGUESE     "Capture a bandeira inimiga."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_PORTUGUESE     "Destrua o objetivo."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_PORTUGUESE     "Defenda o objetivo."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_PORTUGUESE     "Elimine os inimigos."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_PORTUGUESE     "Elimine o inimigo."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_PORTUGUESE     "Bandeira inimiga capturada!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_PORTUGUESE     "Sua bandeira foi capturada"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_PORTUGUESE     "Sua bandeira foi devolvida"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_PORTUGUESE     "Sua bandeira foi roubada!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_PORTUGUESE     "Bandeira inimiga roubada!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_PORTUGUESE     "Os rádios aparecem em &&1 segundos"
+
+ENDMARKER

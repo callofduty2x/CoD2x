@@ -1,0 +1,42 @@
+// Slovenian translation of CoD2 messagebox.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LOW_DESKTOP_COLOR_DEPTH
+LANG_SLOVENIAN      "Nizka barvna globina namizja"
+
+REFERENCE           IT_IS_HIGHLY_UNLIKELY
+LANG_SLOVENIAN      "Zelo malo verjetno je, da bo prikaz v oknu pravilno deloval s trenutno barvno globino namizja. Izberi 'OK', če vseeno želiš poskusiti. Pritisni 'Prekliči', če želiš končati."
+
+REFERENCE           LOW_MEMORY
+LANG_SLOVENIAN      "Malo pomnilnika"
+
+REFERENCE           IT_LOOKS_LIKE_YOU_ARE
+LANG_SLOVENIAN      "Zdi se, da ti zmanjkuje navideznega pomnilnika. Zaradi tega lahko igra teče počasi ali se povsem ustavi. Zelo priporočamo, da pred zagonom igre Call of Duty zapreš nekaj programov. Želiš vseeno zagnati Call of Duty?"
+
+REFERENCE           RECOMMENDED_SETTINGS
+LANG_SLOVENIAN      "Priporočene nastavitve posodobljene"
+
+REFERENCE           THE_RECOMMENDED_SETTINGS
+LANG_SLOVENIAN      "Priporočene nastavitve so se od zadnjega zagona igre Call of Duty spremenile. Želiš, da igra z novimi nastavitvami samodejno izbere optimalno konfiguracijo? To priporočamo večini uporabnikov. Spremenile se bodo sistemske nastavitve, kontrole pa ne."
+
+REFERENCE           HARDWARE_CHANGE_DETECTED
+LANG_SLOVENIAN      "Zaznana sprememba strojne opreme"
+
+REFERENCE           YOUR_COMPUTER_APPEARS
+LANG_SLOVENIAN      "Zdi se, da se je tvoj računalnik od zadnjega zagona igre Call of Duty spremenil. Želiš, da igra samodejno izbere optimalno konfiguracijo za novo strojno opremo? To priporočamo večini uporabnikov. Spremenile se bodo sistemske nastavitve, kontrole pa ne."
+
+REFERENCE           FILE_WRITE_ERROR
+LANG_SLOVENIAN      "Napaka pri pisanju datoteke"
+
+REFERENCE           CALL_OF_DUTY_COULDNT
+LANG_SLOVENIAN      "Call of Duty ni mogel zapisati datoteke. Trdi disk je verjetno poln."
+
+REFERENCE           IMPROPER_QUIT_DETECTED
+LANG_SLOVENIAN      "Zaznan nepravilen izhod"
+
+REFERENCE           IT_APPEARS_THAT_CALL
+LANG_SLOVENIAN      "Zdi se, da se Call of Duty ob zadnjem zagonu ni pravilno končal. Želiš zagnati igro v varnem načinu? To priporočamo večini uporabnikov. Spremenile se bodo sistemske nastavitve, kontrole pa ne."
+
+ENDMARKER

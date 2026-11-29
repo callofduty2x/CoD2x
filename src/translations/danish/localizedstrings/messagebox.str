@@ -1,0 +1,42 @@
+// Danish translation of CoD2 messagebox.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LOW_DESKTOP_COLOR_DEPTH
+LANG_DANISH         "Lav farvedybde på skrivebordet"
+
+REFERENCE           IT_IS_HIGHLY_UNLIKELY
+LANG_DANISH         "Det er meget usandsynligt, at en korrekt visning i vindue kan startes med skrivebordets nuværende farvedybde. Vælg 'OK' for at prøve alligevel. Tryk på 'Annullér', hvis du vil afslutte."
+
+REFERENCE           LOW_MEMORY
+LANG_DANISH         "Lav hukommelse"
+
+REFERENCE           IT_LOOKS_LIKE_YOU_ARE
+LANG_DANISH         "Det ser ud til, at du mangler virtuel hukommelse. Det kan få spillet til at køre langsomt, og det kan stoppe helt. Det anbefales kraftigt, at du lukker nogle programmer, før du kører Call of Duty. Vil du køre Call of Duty alligevel?"
+
+REFERENCE           RECOMMENDED_SETTINGS
+LANG_DANISH         "Anbefalede indstillinger opdateret"
+
+REFERENCE           THE_RECOMMENDED_SETTINGS
+LANG_DANISH         "De anbefalede indstillinger er blevet opdateret, siden du sidst kørte Call of Duty. Vil du have, at spillet konfigurerer sig optimalt med de nye indstillinger? Dette anbefales for de fleste. Det ændrer dine systemindstillinger, men ikke din styring."
+
+REFERENCE           HARDWARE_CHANGE_DETECTED
+LANG_DANISH         "Ændret hardware fundet"
+
+REFERENCE           YOUR_COMPUTER_APPEARS
+LANG_DANISH         "Din computer ser ud til at være ændret, siden du sidst kørte Call of Duty. Vil du have, at spillet konfigurerer sig optimalt til din nye hardware? Dette anbefales for de fleste. Det ændrer dine systemindstillinger, men ikke din styring."
+
+REFERENCE           FILE_WRITE_ERROR
+LANG_DANISH         "Fejl ved skrivning af fil"
+
+REFERENCE           CALL_OF_DUTY_COULDNT
+LANG_DANISH         "Call of Duty kunne ikke skrive en fil. Harddisken er sandsynligvis fuld."
+
+REFERENCE           IMPROPER_QUIT_DETECTED
+LANG_DANISH         "Forkert afslutning fundet"
+
+REFERENCE           IT_APPEARS_THAT_CALL
+LANG_DANISH         "Det ser ud til, at Call of Duty ikke blev afsluttet korrekt sidste gang. Vil du køre spillet i fejlsikret tilstand? Dette anbefales for de fleste. Det ændrer dine systemindstillinger, men ikke din styring."
+
+ENDMARKER

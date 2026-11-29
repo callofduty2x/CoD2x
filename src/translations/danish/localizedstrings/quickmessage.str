@@ -1,0 +1,210 @@
+// Danish translation of CoD2 quickmessage.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_DANISH         "Hurtigbesked"
+
+REFERENCE           1_COMMANDS
+LANG_DANISH         "1. Ordrer"
+
+REFERENCE           2_STATEMENTS
+LANG_DANISH         "2. Meldinger"
+
+REFERENCE           3_RESPONSES
+LANG_DANISH         "3. Svar"
+
+REFERENCE           ESC_EXIT
+LANG_DANISH         "Esc. Luk"
+
+REFERENCE           1_FOLLOW_ME
+LANG_DANISH         "1. Følg mig!"
+
+REFERENCE           2_MOVE_IN
+LANG_DANISH         "2. Ryk frem!"
+
+REFERENCE           3_FALL_BACK
+LANG_DANISH         "3. Træk jer tilbage!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_DANISH         "4. Nedholdende ild!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_DANISH         "5. Angrib venstre flanke!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_DANISH         "6. Angrib højre flanke!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_DANISH         "7. Hold denne position!"
+
+REFERENCE           8_REGROUP
+LANG_DANISH         "8. Saml jer!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_DANISH         "5. Gruppe, angrib venstre flanke!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_DANISH         "6. Gruppe, angrib højre flanke!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_DANISH         "7. Gruppe, hold denne position!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_DANISH         "8. Gruppe, saml jer!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_DANISH         "1. Fjende spottet!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_DANISH         "2. Fjende nede!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_DANISH         "3. Jeg er i position."
+
+REFERENCE           4_AREA_SECURE
+LANG_DANISH         "4. Området er sikret!"
+
+REFERENCE           5_GRENADE
+LANG_DANISH         "5. Granat!"
+
+REFERENCE           6_SNIPER
+LANG_DANISH         "6. Snigskytte!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_DANISH         "7. Har brug for forstærkninger!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_DANISH         "8. Hold inde med ilden!"
+
+REFERENCE           1_YES_SIR
+LANG_DANISH         "1. Javel, hr.!"
+
+REFERENCE           2_NO_SIR
+LANG_DANISH         "2. Nej, hr.!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_DANISH         "3. Jeg er på vej."
+
+REFERENCE           3_ON_MY_WAY
+LANG_DANISH         "3. På vej."
+
+REFERENCE           4_SORRY
+LANG_DANISH         "4. Undskyld."
+
+REFERENCE           5_GREAT_SHOT
+LANG_DANISH         "5. Flot skud!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_DANISH         "6. Det tog sin tid!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_DANISH         "7. Er du skør?"
+
+REFERENCE           FOLLOW_ME
+LANG_DANISH         "Følg mig!"
+
+REFERENCE           MOVE_IN
+LANG_DANISH         "Ryk frem!"
+
+REFERENCE           FALL_BACK
+LANG_DANISH         "Træk jer tilbage!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_DANISH         "Nedholdende ild!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_DANISH         "Angrib højre flanke!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_DANISH         "Angrib venstre flanke!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_DANISH         "Hold denne position!"
+
+REFERENCE           REGROUP
+LANG_DANISH         "Saml jer!"
+
+REFERENCE           STICK_TOGETHER
+LANG_DANISH         "Hold sammen!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_DANISH         "Gruppe, angrib højre flanke!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_DANISH         "Gruppe, angrib venstre flanke!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_DANISH         "Gruppe, hold denne position!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_DANISH         "Gruppe, saml jer!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_DANISH         "Gruppe, hold sammen!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_DANISH         "Fjende spottet!"
+
+REFERENCE           ENEMY_DOWN
+LANG_DANISH         "Fjende nede!"
+
+REFERENCE           IM_IN_POSITION
+LANG_DANISH         "Jeg er i position."
+
+REFERENCE           AREA_SECURE
+LANG_DANISH         "Området er sikret!"
+
+REFERENCE           GRENADE
+LANG_DANISH         "Granat!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_DANISH         "Fjendtlig granat!"
+
+REFERENCE           SNIPER
+LANG_DANISH         "Snigskytte!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_DANISH         "Har brug for forstærkninger!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_DANISH         "Hold inde med ilden!"
+
+REFERENCE           YES_SIR
+LANG_DANISH         "Javel, hr.!"
+
+REFERENCE           NO_SIR
+LANG_DANISH         "Nej, hr.!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_DANISH         "Jeg er på vej."
+
+REFERENCE           ON_MY_WAY
+LANG_DANISH         "På vej."
+
+REFERENCE           SORRY
+LANG_DANISH         "Undskyld."
+
+REFERENCE           GREAT_SHOT
+LANG_DANISH         "Flot skud!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_DANISH         "Det tog dig sin tid!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_DANISH         "Det tog sin tid!"
+
+REFERENCE           YOURE_CRAZY
+LANG_DANISH         "Du er skør!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_DANISH         "Er du fra forstanden?"
+
+REFERENCE           YOURE_NUTS
+LANG_DANISH         "Du er jo tosset!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_DANISH         "Er du skør?"
+
+ENDMARKER

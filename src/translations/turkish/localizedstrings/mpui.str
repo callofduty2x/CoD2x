@@ -1,0 +1,354 @@
+// Turkish translation of CoD2 mpui.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DEATHMATCH
+LANG_TURKISH        "Ölüm Maçı"
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_TURKISH        "Takım Ölüm Maçı"
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_TURKISH        "Bayrak Kapmaca"
+
+REFERENCE           HEADQUARTERS
+LANG_TURKISH        "Karargah"
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_TURKISH        "Ara ve Yok Et"
+
+REFERENCE           SQUADWARFARE
+LANG_TURKISH        "Tim Savaşı"
+
+REFERENCE           MAIN_MENU
+LANG_TURKISH        "Ana Menü"
+
+REFERENCE           TEAM
+LANG_TURKISH        "Takım"
+
+REFERENCE           WEAPON
+LANG_TURKISH        "Silah"
+
+REFERENCE           VIEW_MAP
+LANG_TURKISH        "Haritayı Gör"
+
+REFERENCE           CALL_VOTE
+LANG_TURKISH        "Oylama Başlat"
+
+REFERENCE           AUTOASSIGN
+LANG_TURKISH        "Otomatik"
+
+REFERENCE           AMERICAN
+LANG_TURKISH        "Amerikan"
+
+REFERENCE           BRITISH
+LANG_TURKISH        "İngiliz"
+
+REFERENCE           RUSSIAN
+LANG_TURKISH        "Sovyet"
+
+REFERENCE           GERMAN
+LANG_TURKISH        "Alman"
+
+REFERENCE           SPECTATE
+LANG_TURKISH        "İzle"
+
+REFERENCE           M1A1_CARBINE
+LANG_TURKISH        "M1A1 Karabina"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_TURKISH        "Dürbünlü Lee-Enfield"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_TURKISH        "Dürbünlü Mosin-Nagant"
+
+REFERENCE           SCOPED_KAR98K
+LANG_TURKISH        "Dürbünlü Kar98k"
+
+REFERENCE           1_AMERICAN
+LANG_TURKISH        "1. Amerikan"
+
+REFERENCE           2_AMERICAN
+LANG_TURKISH        "2. Amerikan"
+
+REFERENCE           1_BRITISH
+LANG_TURKISH        "1. İngiliz"
+
+REFERENCE           2_BRITISH
+LANG_TURKISH        "2. İngiliz"
+
+REFERENCE           1_RUSSIAN
+LANG_TURKISH        "1. Sovyet"
+
+REFERENCE           2_RUSSIAN
+LANG_TURKISH        "2. Sovyet"
+
+REFERENCE           2_GERMAN
+LANG_TURKISH        "2. Alman"
+
+REFERENCE           3_GERMAN
+LANG_TURKISH        "3. Alman"
+
+REFERENCE           1_AUTOASSIGN
+LANG_TURKISH        "1. Otomatik"
+
+REFERENCE           2_AUTOASSIGN
+LANG_TURKISH        "2. Otomatik"
+
+REFERENCE           3_AUTOASSIGN
+LANG_TURKISH        "3. Otomatik"
+
+REFERENCE           2_SPECTATE
+LANG_TURKISH        "2. İzle"
+
+REFERENCE           4_SPECTATE
+LANG_TURKISH        "4. İzle"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_TURKISH        "1. M1A1 Karabina"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_TURKISH        "2. M1A1 Karabina"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_TURKISH        "3. M1A1 Karabina"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_TURKISH        "5. M1A1 Karabina"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_TURKISH        "4. Dürbünlü Lee-Enfield"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_TURKISH        "3. Dürbünlü Mosin-Nagant"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_TURKISH        "4. Dürbünlü Mosin-Nagant"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_TURKISH        "7. Dürbünlü Mosin-Nagant"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_TURKISH        "4. Dürbünlü Kar98k"
+
+REFERENCE           CHANGE_MAP
+LANG_TURKISH        "Harita Değiştir"
+
+REFERENCE           3_CHANGE_MAP
+LANG_TURKISH        "3. Harita Değiştir"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_TURKISH        "Oyun Modu/Harita Değiştir"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_TURKISH        "4. Oyun Modu/Harita Değiştir"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_TURKISH        "Oyun Modu Değiştir"
+
+REFERENCE           KICK_PLAYER
+LANG_TURKISH        "Oyuncu At"
+
+REFERENCE           5_KICK_PLAYER
+LANG_TURKISH        "5. Oyuncu At"
+
+REFERENCE           OK
+LANG_TURKISH        "Tamam"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_TURKISH        "İsabet:\nHasar:\nHareket:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_TURKISH        "M1A1 Karabina hafif ve isabetli bir yarı otomatik tüfektir. Büyük tüfeklerin durdurma gücünden yoksundur, ancak kompakt boyutu daha fazla hareket kabiliyeti sağlar."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_TURKISH        "M1 Garand güçlü ve isabetli bir yarı otomatik tüfektir. En büyük dezavantajı, en-bloc şarjörün yarı boşken hızla doldurulamamasıdır."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_TURKISH        "Güçlü .45 ACP mermisi atan Thompson yakın mesafede ölümcüldür. Kısa mesafenin ötesinde isabetsizliğiyle bilinir, ancak bunu yüksek atış hızıyla telafi eder."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_TURKISH        "Browning Otomatik Tüfeği, düşman mevzilerine isabetli baskı ateşi açmak için kullanılan bir tim destek silahıdır. En etkili kullanımı yere yatarkendir."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_TURKISH        "Bu, 4x yakınlaştırmalı dürbüne sahip bir keskin nişancı tüfeğidir. En iyi yere yatarak kullanılır. Sürgülü bir silah olduğu için atış hızı düşüktür ve mermiler tek tek doldurulur."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_TURKISH        "Lee-Enfield, uzun menzilde güçlü ve etkili bir sürgülü tüfektir. İki adet 5 mermilik tarakla doldurulan on mermi taşır."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_TURKISH        "Sten Mark 2, odaları ve siperleri temizlemekte etkili 9 mm'lik bir hafif makineli tüfektir. Hafifliği ve kompakt gövdesi mükemmel hareket kabiliyeti sağlar."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_TURKISH        "Bren, tim destek rolünde mükemmel bir makineli tüfektir. Büyük boyutu hareketi kısıtlar, ancak yere yatarak ateş edildiğinde isabetli otomatik atış yapabilir."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_TURKISH        "Mosin-Nagant, uzun menzilde çok isabetli ve güçlü atış yapabilen sürgülü bir tüfektir. Ancak düşük atış hızı yakın dövüşte dezavantajdır."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_TURKISH        "PPSh41 hafif makineli tüfeği 71 adet Sovyet tabanca mermisi alır ve atış hızı çok yüksektir. Uzun menzilde etkisizdir ve görece zayıf mermi atar."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_TURKISH        "Dürbünlü Mosin-Nagant, Mosin-Nagant'ın 4x yakınlaştırmalı dürbüne sahip keskin nişancı versiyonudur."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_TURKISH        "Kar98k, Alman piyadesinin standart tüfeğidir. Uzun menzilde isabetli ve ölümcüldür, ancak sürgülü mekanizması nedeniyle atış hızı düşüktür."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_TURKISH        "MP40 hafif makineli tüfeği oda temizlemede etkili bir silahtır. Uzun seriler halinde tam otomatik ateşlendiğinde bile namlu kalkması görece azdır."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_TURKISH        "MP44, kendine özgü 'kısa' tüfek mermisi atan bir saldırı tüfeğidir. Yakın mesafede hafif makineli tüfek gibi, uzak mesafede ise tüfek gibi kullanılabilir."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_TURKISH        "Bu Kar98k versiyonu ZF-41 dürbününü kullanır. Yüksek yakınlaştırma nedeniyle dürbünlü görüş en çok yere yatarken sabittir. Dürbünün konumu nedeniyle mermiler tek tek doldurulur."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_TURKISH        "Springfield M1903, 4x yakınlaştırmalı dürbüne sahip bir keskin nişancı tüfeğidir. Sürgülü bir silah olduğu için atış hızı düşüktür ve mermiler tek tek doldurulur. En iyi yere yatarak kullanılır."
+
+REFERENCE           TEMPORARY_BAN
+LANG_TURKISH        "Geçici Yasak"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_TURKISH        "Oyuncuyu Geçici Yasakla"
+
+REFERENCE           NEXT_MAP
+LANG_TURKISH        "Sonraki Harita"
+
+REFERENCE           2_NEXT_MAP
+LANG_TURKISH        "2. Sonraki Harita"
+
+REFERENCE           NEWREF
+LANG_TURKISH        "Rastgele"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_TURKISH        "Oyun Modu/Harita Değiştir"
+
+REFERENCE           ON
+LANG_TURKISH        "Açık"
+
+REFERENCE           OFF
+LANG_TURKISH        "Kapalı"
+
+REFERENCE           REFLECT
+LANG_TURKISH        "Yansıt"
+
+REFERENCE           ENABLE_VOTING
+LANG_TURKISH        "Oylamayı Etkinleştir"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_TURKISH        "Yeniden Bağlanma Sınırı"
+
+REFERENCE           RESTART_MAP
+LANG_TURKISH        "Haritayı Yeniden Başlat"
+
+REFERENCE           1_RESTART_MAP
+LANG_TURKISH        "1. Haritayı Yeniden Başlat"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_TURKISH        "Amerikan iken silah"
+
+REFERENCE           GERMAN_WEAPON
+LANG_TURKISH        "Alman iken silah"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_TURKISH        "Sovyet iken silah"
+
+REFERENCE           BRITISH_WEAPON
+LANG_TURKISH        "İngiliz iken silah"
+
+REFERENCE           PLAYERSUSING
+LANG_TURKISH        "Kullanan Oyuncular:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_TURKISH        "Devam Etmek İçin Tıkla"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_TURKISH        "Devam Etmek İçin (A) Tuşuna Bas"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_TURKISH        "PunkBuster etkin bir sunucuya bağlanmak için istemcide PunkBuster'ı etkinleştirmelisin.\nPunkBuster etkinleştirilip bağlanılsın mı?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_TURKISH        "Ayrılmış olmayan bir sunucu başlatmadan önce istemcide PunkBuster'ı etkinleştirmelisin.\nPunkBuster etkinleştirilip başlatılsın mı?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_TURKISH        "1. Silah Değiştir"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_TURKISH        "2. Takım Değiştir"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_TURKISH        "3. Oyuncuları Sustur"
+
+REFERENCE           4_CALL_VOTE
+LANG_TURKISH        "4. Oylama Başlat"
+
+REFERENCE           5_LEAVE_GAME
+LANG_TURKISH        "5. Oyundan Çık"
+
+REFERENCE           CHANGE_WEAPON
+LANG_TURKISH        "Silah Değiştir"
+
+REFERENCE           CHANGE_TEAM
+LANG_TURKISH        "Takım Değiştir"
+
+REFERENCE           LEAVE_GAME
+LANG_TURKISH        "Oyundan Çık"
+
+REFERENCE           LEAVE_GAME1
+LANG_TURKISH        "Oyundan Çıkılsın mı?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_TURKISH        "Çubuk Düzeni:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_TURKISH        "Tuş Düzeni:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_TURKISH        "Bakış Hassasiyeti:"
+
+REFERENCE           LOOK_INVERSION
+LANG_TURKISH        "Bakışı Ters Çevir:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_TURKISH        "Kumanda Titreşimi:"
+
+REFERENCE           END_GAME
+LANG_TURKISH        "Oyunu Bitir"
+
+REFERENCE           END_GAME1
+LANG_TURKISH        "Oyun Bitirilsin mi?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_TURKISH        "Sovyet Silahları"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_TURKISH        "Alman Silahları"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_TURKISH        "İngiliz Silahları"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_TURKISH        "Amerikan Silahları"
+
+REFERENCE           TEAMS
+LANG_TURKISH        "Takımlar"
+
+REFERENCE           1_YES
+LANG_TURKISH        "1. Evet"
+
+REFERENCE           2_NO
+LANG_TURKISH        "2. Hayır"
+
+REFERENCE           MUTE_PLAYERS
+LANG_TURKISH        "Oyuncuları Sustur"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_TURKISH        "Sesli Sohbeti Aç"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_TURKISH        "Sesli Sohbeti Kapat"
+
+ENDMARKER

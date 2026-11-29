@@ -1,0 +1,798 @@
+// Dutch translation of CoD2 mp.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_DUTCH          "Nieuwe ronde begint..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_DUTCH          "Druk op Vuren om over te slaan"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_DUTCH          "Druk op Gebruiken om over te slaan"
+
+REFERENCE           AMERICAN_FORCES
+LANG_DUTCH          "Amerikaanse troepen"
+
+REFERENCE           BRITISH_FORCES
+LANG_DUTCH          "Britse troepen"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_DUTCH          "Russische troepen"
+
+REFERENCE           GERMAN_FORCES
+LANG_DUTCH          "Duitse troepen"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_DUTCH          "M1A1-karabijn is een verboden wapen."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_DUTCH          "M1 Garand is een verboden wapen."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_DUTCH          "Thompson is een verboden wapen."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_DUTCH          "BAR is een verboden wapen."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_DUTCH          "Springfield is een verboden wapen."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_DUTCH          "Lee-Enfield is een verboden wapen."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_DUTCH          "Sten is een verboden wapen."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_DUTCH          "Bren LMG is een verboden wapen."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_DUTCH          "Springfield is een verboden wapen."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_DUTCH          "Mosin-Nagant is een verboden wapen."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_DUTCH          "PPSh is een verboden wapen."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_DUTCH          "Mosin-Nagant met kijker is een verboden wapen."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_DUTCH          "Kar98k is een verboden wapen."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_DUTCH          "MP40 is een verboden wapen."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_DUTCH          "MP44 is een verboden wapen."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_DUTCH          "Kar98k met kijker is een verboden wapen."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_DUTCH          "Panzerfaust is een verboden wapen."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_DUTCH          "Panzerschreck is een verboden wapen."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_DUTCH          "M9 Bazooka is een verboden wapen."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_DUTCH          "Browning .30 Cal is een verboden wapen."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_DUTCH          "M1897 Trenchgun is een verboden wapen."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_DUTCH          "M3 Greasegun is een verboden wapen."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_DUTCH          "DP  is een verboden wapen."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_DUTCH          "Onbekend wapen geselecteerd."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_DUTCH          "Druk op Vuren om te respawnen"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_DUTCH          "Druk op Gebruiken om te respawnen"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_DUTCH          "Druk op [[{+activate}]] om te respawnen"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_DUTCH          "Druk op [[{+activate}]] om over te slaan"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_DUTCH          "Druk op [[{+usereload}]] om te respawnen"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_DUTCH          "Druk op [[{+usereload}]] om over te slaan"
+
+REFERENCE           CONNECTED
+LANG_DUTCH          "&&1 is verbonden"
+
+REFERENCE           DISCONNECTED
+LANG_DUTCH          "&&1 heeft de verbinding verbroken"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_DUTCH          "Scorelimiet bereikt."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_DUTCH          "Rondelimiet bereikt."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_DUTCH          "Tijdslimiet bereikt."
+
+REFERENCE           ALLIES_WIN
+LANG_DUTCH          "Geallieerden winnen!"
+
+REFERENCE           AXIS_WIN
+LANG_DUTCH          "Asmogendheden winnen!"
+
+REFERENCE           WINS
+LANG_DUTCH          "&&1 wint!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_DUTCH          "Het is gelijkspel!"
+
+REFERENCE           JOINED_ALLIES
+LANG_DUTCH          "&&1 gaat naar de Geallieerden"
+
+REFERENCE           JOINED_AXIS
+LANG_DUTCH          "&&1 gaat naar de As"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_DUTCH          "Friendly fire wordt niet getolereerd!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_DUTCH          "Je spawnt volgende ronde bij de Geallieerden met een &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_DUTCH          "Je spawnt volgende ronde bij de Geallieerden met een &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_DUTCH          "Je spawnt volgende ronde bij de Asmogendheden met een &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_DUTCH          "Je spawnt volgende ronde bij de Asmogendheden met een &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_DUTCH          "Je respawnt met een &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_DUTCH          "Je respawnt met een &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_DUTCH          "Je hebt een &&1 bij je volgende respawn bij de Geallieerden"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_DUTCH          "Je hebt een &&1 bij je volgende respawn bij de Geallieerden"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_DUTCH          "Je hebt een &&1 bij je volgende respawn bij de Asmogendheden"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_DUTCH          "Je hebt een &&1 bij je volgende respawn bij de Asmogendheden"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_DUTCH          "Teams worden volgende ronde automatisch gebalanceerd"
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_DUTCH          "Teams worden over &&1 seconden automatisch gebalanceerd"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_DUTCH          "Teams worden automatisch gebalanceerd"
+
+REFERENCE           VOTE_CALLED
+LANG_DUTCH          "Stemming:  "
+
+REFERENCE           VOTE_YES
+LANG_DUTCH          "(F1) Ja:  "
+
+REFERENCE           VOTE_NO
+LANG_DUTCH          "(F2)  Nee:  "
+
+REFERENCE           NEUTRAL
+LANG_DUTCH          "Neutraal:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_DUTCH          "Map herstarten"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_DUTCH          "Volgende map"
+
+REFERENCE           CALLEDAVOTE
+LANG_DUTCH          "&&1 heeft een stemming gestart."
+
+REFERENCE           VOTECAST
+LANG_DUTCH          "Stem uitgebracht."
+
+REFERENCE           VOTEPASSED
+LANG_DUTCH          "Stemming aangenomen."
+
+REFERENCE           VOTEFAILED
+LANG_DUTCH          "Stemming mislukt."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_DUTCH          "Toeschouwers mogen geen stemming starten."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_DUTCH          "Toeschouwers mogen niet stemmen."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_DUTCH          "Er loopt geen stemming."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_DUTCH          "Er loopt al een stemming."
+
+REFERENCE           MAXVOTESCALLED
+LANG_DUTCH          "Je hebt het maximale aantal stemmingen gestart."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_DUTCH          "Ongeldige spelmodus."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_DUTCH          "Ongeldige stemming."
+
+REFERENCE           VOTECOMMANDS
+LANG_DUTCH          "Stemcommando's: map_restart, map_rotate, map <mapnaam>, g_gametype <modusnaam>, typemap <modusnaam> <mapnaam>, kick <speler>, clientkick <clientnr>, tempBanUser <speler>, tempBanClient <clientnr>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_DUTCH          "Map wijzigen: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_DUTCH          "Spelmodus: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_DUTCH          "Speler kicken: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_DUTCH          "Speler tijdelijk bannen: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_DUTCH          "De server heeft deze map niet."
+
+REFERENCE           PRIVATE
+LANG_DUTCH          "Soldaat"
+
+REFERENCE           CORPORAL
+LANG_DUTCH          "Korporaal"
+
+REFERENCE           SERGEANT
+LANG_DUTCH          "Sergeant"
+
+REFERENCE           LIEUTENANT
+LANG_DUTCH          "Luitenant"
+
+REFERENCE           CAPTAIN
+LANG_DUTCH          "Kapitein"
+
+REFERENCE           MAJOR
+LANG_DUTCH          "Majoor"
+
+REFERENCE           COLONEL
+LANG_DUTCH          "Kolonel"
+
+REFERENCE           UNKNOWN
+LANG_DUTCH          "Onbekend"
+
+REFERENCE           FIRSTSQUAD
+LANG_DUTCH          "1e squad"
+
+REFERENCE           SECONDSQUAD
+LANG_DUTCH          "2e squad"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_DUTCH          "Hoogtepunten"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_DUTCH          "Pistoolkill"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_DUTCH          "Kill van dichtbij"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_DUTCH          "Afstandsschot"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_DUTCH          "Verpletterd!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_DUTCH          "Headshot"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_DUTCH          "Laatste kill"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_DUTCH          "Multikill"
+
+REFERENCE           BEACON
+LANG_DUTCH          "Baken"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_DUTCH          "Verover het baken (gele ster) en breng het naar het landhuis. (blauw vak)"
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_DUTCH          "Verdedig het baken (gele ster) tegen de Asmogendheden. Houd het weg van het landhuis. (blauw vak)"
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_DUTCH          "Asmogendheden: verover het baken (gele ster) en breng het naar het landhuis. (blauw vak)\nGeallieerden: verdedig het baken (gele ster) tegen de Asmogendheden. Houd het weg van het landhuis. (blauw vak)"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_DUTCH          "Je bent naar de Duitsers verplaatst om de teams te balanceren"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_DUTCH          "Je bent naar de Britten verplaatst om de teams te balanceren"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_DUTCH          "Je bent naar de Russen verplaatst om de teams te balanceren"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_DUTCH          "Je bent naar de Amerikanen verplaatst om de teams te balanceren"
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_DUTCH          "Als je bij de Duitsers gaat, worden de teams ongelijk. Probeer &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_DUTCH          "Als je bij de Russen gaat, worden de teams ongelijk. Probeer de Duitsers."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_DUTCH          "Als je bij de Britten gaat, worden de teams ongelijk. Probeer de Duitsers."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_DUTCH          "Als je bij de Amerikanen gaat, worden de teams ongelijk. Probeer de Duitsers."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_DUTCH          "Als je bij de Duitsers gaat, worden de teams ongelijk."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_DUTCH          "Als je bij &&1 gaat, worden de teams ongelijk. Probeer de Duitsers."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_DUTCH          "Als je bij &&1 gaat, worden de teams ongelijk."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_DUTCH          "Verover de artilleriekaart (gele ster) en breng hem terug naar het houten hek van de boerderij. (blauw vak)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_DUTCH          "Verdedig de artilleriekaart (gele ster). Voorkom dat de Geallieerden hem naar het houten hek van de boerderij brengen. (blauw vak)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_DUTCH          "Geallieerden: verover de artilleriekaart (gele ster) en breng hem naar het houten hek van de boerderij. (blauw vak)\nAsmogendheden: verdedig de artilleriekaart (gele ster) en voorkom dat de Geallieerden hem naar het houten hek van de boerderij brengen. (blauw vak)"
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_DUTCH          "Pak de artilleriekaart af van de Duitsers.\nBreng hem terug naar het houten hek van de boerderij.\nDe artilleriekaart is de gele ster op je kompas.\nHet houten hek is het blauwe vierkant op je kompas."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_DUTCH          "Verdedig de artilleriekaart tegen de Geallieerden.\nLaat de Geallieerden hem niet naar het houten hek van de boerderij brengen.\nDe artilleriekaart is de gele ster op je kompas.\nHet houten hek is het blauwe vierkant op je kompas."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_DUTCH          "Dood andere spelers."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_DUTCH          "Dood spelers van de Asmogendheden."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_DUTCH          "Dood geallieerde spelers."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_DUTCH          "Geallieerden: dood spelers van de Asmogendheden.\nAsmogendheden: dood geallieerde spelers."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_DUTCH          "De As schakelde het geallieerde HQ uit"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_DUTCH          "Geallieerden schakelden het As-HQ uit"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_DUTCH          "De Geallieerden hebben hun HQ opgezet"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_DUTCH          "De Asmogendheden hebben hun HQ opgezet"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_DUTCH          "Verdien punten door de vijandelijke vlag te stelen en daarna je eigen vlag in je basis aan te raken. Het eerste team met &&1 veroveringen wint."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_DUTCH          "Verdien punten door de vijandelijke vlag te stelen en daarna je eigen vlag in je basis aan te raken."
+
+REFERENCE           OBJ_TEXT
+LANG_DUTCH          "Verdien punten door neutrale HQ's te veroveren en 2 minuten te verdedigen of door vijandelijke HQ's te vernietigen. Het eerste team met &&1 punten wint."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_DUTCH          "Verdien punten door neutrale HQ's te veroveren en 2 minuten te verdedigen of door vijandelijke HQ's te vernietigen."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_DUTCH          "Verdien punten door andere spelers uit te schakelen. De eerste speler met &&1 punten wint."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_DUTCH          "Verdien punten door andere spelers uit te schakelen."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_DUTCH          "Verdien punten door vijandelijke spelers uit te schakelen. Het eerste team met &&1 punten wint."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_DUTCH          "Verdien punten door vijandelijke spelers uit te schakelen."
+
+REFERENCE           REINFORCEMENTS
+LANG_DUTCH          "Versterkingen spawnen over &&1 seconden"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_DUTCH          "Versterkingen: &&1"
+
+REFERENCE           INSTANT
+LANG_DUTCH          "direct"
+
+REFERENCE           SCORED_ALLIES
+LANG_DUTCH          "Geallieerden scoren &&1 punten!"
+
+REFERENCE           SCORED_AXIS
+LANG_DUTCH          "Asmogendheden scoren &&1 punten!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_DUTCH          "HQ wordt opgezet"
+
+REFERENCE           DESTROYING_HQ
+LANG_DUTCH          "HQ wordt vernietigd"
+
+REFERENCE           LOSING_HQ
+LANG_DUTCH          "HQ gaat verloren!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_DUTCH          "&&1 heeft de radio de maximale tijd van &&2 minuten &&3 seconden vastgehouden!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_DUTCH          "&&1 heeft het HQ met succes verdedigd!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_DUTCH          "&&1 heeft de radio de maximale tijd van &&2 seconden vastgehouden!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_DUTCH          "De Geallieerden hebben de radio de maximale tijd van &&1 minuten vastgehouden!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_DUTCH          "De Asmogendheden hebben de radio de maximale tijd van &&1 minuten vastgehouden!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_DUTCH          "Spawn over "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_DUTCH          "Dood tot het HQ geneutraliseerd is"
+
+REFERENCE           MATCHSTARTING
+LANG_DUTCH          "Wedstrijd begint"
+
+REFERENCE           MATCHRESUMING
+LANG_DUTCH          "Wedstrijd wordt hervat"
+
+REFERENCE           ROUNDDRAW
+LANG_DUTCH          "Ronde gelijkspel"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_DUTCH          "Geallieerde missie geslaagd"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_DUTCH          "Missie van de Asmogendheden geslaagd"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_DUTCH          "De Geallieerden zijn uitgeschakeld"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_DUTCH          "De Asmogendheden zijn uitgeschakeld"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_DUTCH          "De tijd is om"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_DUTCH          "Explosieven geplaatst"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_DUTCH          "Explosieven onschadelijk gemaakt"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_DUTCH          "Vernietig doel A of B door bij een van beide explosieven te plaatsen. Het eerste team met &&1 punten wint."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_DUTCH          "Vernietig doel A of B door bij een van beide explosieven te plaatsen."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_DUTCH          "Bescherm doel A en B tegen vernietiging. Als er explosieven bij een van beide worden geplaatst, maak ze dan onschadelijk voordat ze ontploffen. Het eerste team met &&1 punten wint."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_DUTCH          "Bescherm doel A en B tegen vernietiging. Als er explosieven bij een van beide worden geplaatst, maak ze dan onschadelijk voordat ze ontploffen."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_DUTCH          "Geallieerden: vernietig doel A of B door bij een van beide explosieven te plaatsen.\n\nAsmogendheden: bescherm doel A en B tegen vernietiging. Als er explosieven bij een van beide worden geplaatst, maak ze dan onschadelijk voordat ze ontploffen."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_DUTCH          "Geallieerden: bescherm doel A en B tegen vernietiging. Als er explosieven bij een van beide worden geplaatst, maak ze dan onschadelijk voordat ze ontploffen.\n\nAsmogendheden: vernietig doel A of B door bij een van beide explosieven te plaatsen."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_DUTCH          "De Geallieerden hebben het doel behouden"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_DUTCH          "De Asmogendheden hebben het doel behouden."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_DUTCH          "De Geallieerden hebben het doel veroverd"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_DUTCH          "De Asmogendheden hebben het doel veroverd."
+
+REFERENCE           ALLIESWINMATCH
+LANG_DUTCH          "De Geallieerden hebben de wedstrijd gewonnen!"
+
+REFERENCE           AXISWINMATCH
+LANG_DUTCH          "De Asmogendheden hebben de wedstrijd gewonnen!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_DUTCH          "Doel wordt veroverd..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_DUTCH          "De vijand verovert het doel!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_DUTCH          "Val het doel van de Asmogendheden aan!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_DUTCH          "Verdedig het doel tegen de Asmogendheden!"
+
+REFERENCE           AXIS_ATTACK
+LANG_DUTCH          "Val het doel van de Geallieerden aan!"
+
+REFERENCE           AXIS_DEFEND
+LANG_DUTCH          "Verdedig het doel tegen de Geallieerden!"
+
+REFERENCE           WAITING_MATCH
+LANG_DUTCH          "Wachten tot de wedstrijd begint."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_DUTCH          "Jij bent de geallieerde pelotonsleider!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_DUTCH          "Jij bent de pelotonsleider van de Asmogendheden!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_DUTCH          "%s is de pelotonsleider van je team."
+
+REFERENCE           LEFT_PLAYS
+LANG_DUTCH          "Tactieken links"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_DUTCH          "Tactieken midden"
+
+REFERENCE           RIGHT_PLAYS
+LANG_DUTCH          "Tactieken rechts"
+
+REFERENCE           ALL_PLAYS
+LANG_DUTCH          "Alle tactieken"
+
+REFERENCE           PREV_PLAY
+LANG_DUTCH          "Vorige tactiek"
+
+REFERENCE           NEXT_PLAY
+LANG_DUTCH          "Volgende tactiek"
+
+REFERENCE           THIS_PLAY
+LANG_DUTCH          "Deze tactiek kiezen"
+
+REFERENCE           EDIT_PLAY
+LANG_DUTCH          "Tactiek bewerken"
+
+REFERENCE           NEW_PLAY
+LANG_DUTCH          "Nieuwe tactiek"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_DUTCH          "Nieuwe tactiek links"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_DUTCH          "Nieuwe tactiek midden"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_DUTCH          "Nieuwe tactiek rechts"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_DUTCH          "Nieuwe tactiek annuleren"
+
+REFERENCE           NEXT_SQUAD
+LANG_DUTCH          "Volgende squad"
+
+REFERENCE           PREV_SQUAD
+LANG_DUTCH          "Vorige squad"
+
+REFERENCE           ADD_SQUAD
+LANG_DUTCH          "Squad toevoegen"
+
+REFERENCE           DELETE_SQUAD
+LANG_DUTCH          "Squad verwijderen"
+
+REFERENCE           DELETE_YES
+LANG_DUTCH          "Verwijderen bevestigen"
+
+REFERENCE           DELETE_NO
+LANG_DUTCH          "Verwijderen annuleren"
+
+REFERENCE           SAVE_PLAY
+LANG_DUTCH          "Tactiek opslaan"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_DUTCH          "Waypoints plaatsen"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_DUTCH          "1. Bewegingswaypoint plaatsen"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_DUTCH          "2. Verzamelwaypoint plaatsen"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_DUTCH          "2. Verdedigingswaypoint plaatsen"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_DUTCH          "3. Laatste waypoint verwijderen"
+
+REFERENCE           4_PREV_SQUAD
+LANG_DUTCH          "4. Vorige squad"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_DUTCH          "5. Volgende squad"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_DUTCH          "6. Wijzigingen tactiek negeren"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_DUTCH          "7. Wijzigingen tactiek opslaan"
+
+REFERENCE           RETURN_EDITOR
+LANG_DUTCH          "Terug naar missielijst"
+
+REFERENCE           PLAY_TYPE
+LANG_DUTCH          "Kies type tactiek"
+
+REFERENCE           ATTACK_PLAY
+LANG_DUTCH          "Aanvalstactiek"
+
+REFERENCE           DEFEND_PLAY
+LANG_DUTCH          "Verdedigingstactiek"
+
+REFERENCE           TEAM_TYPE
+LANG_DUTCH          "Kies type team"
+
+REFERENCE           UPTEAM
+LANG_DUTCH          "Geallieerden"
+
+REFERENCE           DOWNTEAM
+LANG_DUTCH          "Asmogendheden"
+
+REFERENCE           CHOOSE_OBJ
+LANG_DUTCH          "Kies doel"
+
+REFERENCE           PREV_OBJ
+LANG_DUTCH          "Vorig doel"
+
+REFERENCE           NEXT_OBJ
+LANG_DUTCH          "Volgend doel"
+
+REFERENCE           THIS_OBJ
+LANG_DUTCH          "Dit doel"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_DUTCH          "Geen verdedigingstactieken gevonden"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_DUTCH          "Geen aanvalstactieken gevonden"
+
+REFERENCE           LEFT_SQUAD
+LANG_DUTCH          "Linkerflank"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_DUTCH          "Frontale aanval"
+
+REFERENCE           RIGHT_SQUAD
+LANG_DUTCH          "Rechterflank"
+
+REFERENCE           ONE_SQUAD
+LANG_DUTCH          "Eén squad"
+
+REFERENCE           TWO_SQUADS
+LANG_DUTCH          "Twee squads"
+
+REFERENCE           THREE_SQUADS
+LANG_DUTCH          "Drie squads"
+
+REFERENCE           LEFT_MIDDLE
+LANG_DUTCH          "Links-midden"
+
+REFERENCE           PINCER
+LANG_DUTCH          "Tangbeweging"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_DUTCH          "Rechts-midden"
+
+REFERENCE           RALLY_REACHED
+LANG_DUTCH          "Verzamelpunt bereikt"
+
+REFERENCE           DEFEND_AREA
+LANG_DUTCH          "Verdedig dit gebied"
+
+REFERENCE           BACK
+LANG_DUTCH          "Terug"
+
+REFERENCE           CLOSE
+LANG_DUTCH          "Sluiten"
+
+REFERENCE           WAITING_RESUME
+LANG_DUTCH          "Wachten tot spelers de wedstrijd hervatten"
+
+REFERENCE           CANT_SWITCH
+LANG_DUTCH          "Je kunt pas van team wisselen als de ronde begint"
+
+REFERENCE           JOINED_AUTO
+LANG_DUTCH          "%s krijgt bij de start van de missie een squad toegewezen"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_DUTCH          "Je gaat volgende ronde naar squad één"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_DUTCH          "Je gaat volgende ronde naar squad twee"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_DUTCH          "Je krijgt volgende ronde automatisch een squad toegewezen"
+
+REFERENCE           JOINED_ONE
+LANG_DUTCH          "%s zit nu in squad één"
+
+REFERENCE           JOINED_TWO
+LANG_DUTCH          "%s zit nu in squad twee"
+
+REFERENCE           RANK_REQUIRED
+LANG_DUTCH          "Voor dat wapen heb je de rang %s nodig"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_DUTCH          "Dempen aan/uit"
+
+REFERENCE           MUTED
+LANG_DUTCH          "Gedempt"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_DUTCH          "Zet je hoofdkwartier op en verdedig het."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_DUTCH          "Verover de vijandelijke vlag."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_DUTCH          "Vernietig het doel."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_DUTCH          "Verdedig het doel."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_DUTCH          "Schakel vijanden uit."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_DUTCH          "Schakel de vijand uit."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_DUTCH          "Vijandelijke vlag veroverd!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_DUTCH          "Je vlag is veroverd"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_DUTCH          "Je vlag is teruggebracht"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_DUTCH          "Je vlag is gepakt!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_DUTCH          "Vijandelijke vlag gepakt!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_DUTCH          "Radio's verschijnen over &&1 seconden"
+
+ENDMARKER

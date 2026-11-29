@@ -1,0 +1,105 @@
+// Brazilian Portuguese translation of CoD2 weapon.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SUPPORTGUNNER
+LANG_PORTUGUESE     "Metralhador de apoio"
+
+REFERENCE           RIFLEMAN
+LANG_PORTUGUESE     "Fuzileiro"
+
+REFERENCE           M1A1CARBINE
+LANG_PORTUGUESE     "Carabina M1A1"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_PORTUGUESE     "Mosin-Nagant com luneta"
+
+REFERENCE           SNIPER
+LANG_PORTUGUESE     "Atirador de elite"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_PORTUGUESE     "Submetralhador"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_PORTUGUESE     "Munição Mosin-Nagant"
+
+REFERENCE           ARMYENGINEER
+LANG_PORTUGUESE     "Engenheiro do exército"
+
+REFERENCE           FASTAUTO
+LANG_PORTUGUESE     "Auto rápido"
+
+REFERENCE           SLOWAUTO
+LANG_PORTUGUESE     "Auto lento"
+
+REFERENCE           FULLAUTO
+LANG_PORTUGUESE     "Automático"
+
+REFERENCE           SEMIAUTO
+LANG_PORTUGUESE     "Semiautomático"
+
+REFERENCE           M2FRAGGRENADE
+LANG_PORTUGUESE     "Granada de fragmentação M2"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_PORTUGUESE     "Granada de fragmentação MK1"
+
+REFERENCE           RUSSIANGRENADE
+LANG_PORTUGUESE     "Granada de cabo RGD-33"
+
+REFERENCE           SCOPEDKAR98K
+LANG_PORTUGUESE     "Kar98k com luneta"
+
+REFERENCE           HOLDPIN
+LANG_PORTUGUESE     "Segurar pino"
+
+REFERENCE           COOKOFF
+LANG_PORTUGUESE     "Cozinhar"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_PORTUGUESE     "Médico"
+
+REFERENCE           FRAGGRENADE
+LANG_PORTUGUESE     "Fragmentação"
+
+REFERENCE           SMOKEGRENADE
+LANG_PORTUGUESE     "Fumaça"
+
+REFERENCE           SHOTGUN
+LANG_PORTUGUESE     "Escopeta M1897"
+
+REFERENCE           BINOCULARS
+LANG_PORTUGUESE     "Binóculo"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_PORTUGUESE     "Lee-Enfield com luneta"
+
+REFERENCE           SCOPEDG43
+LANG_PORTUGUESE     "Gewehr 43 com luneta"
+
+REFERENCE           DEFAULTWEAPON
+LANG_PORTUGUESE     "Arma padrão"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_PORTUGUESE     "Granada de fumaça AN-M8"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_PORTUGUESE     "Granada de fumaça WP No.77"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_PORTUGUESE     "Granada de fumaça RGD-1"
+
+REFERENCE           POTATO
+LANG_PORTUGUESE     "Batata"
+
+REFERENCE           NO_AMMO
+LANG_PORTUGUESE     "Sem munição"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_PORTUGUESE     "Sem granadas de fragmentação"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_PORTUGUESE     "Sem granadas de fumaça"
+
+ENDMARKER

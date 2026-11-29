@@ -1,0 +1,108 @@
+// Hungarian translation of CoD2 weapon.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SUPPORTGUNNER
+LANG_HUNGARIAN      "Támogató géppuskás"
+
+REFERENCE           BREN
+LANG_HUNGARIAN      "Bren golyószóró"
+
+REFERENCE           RIFLEMAN
+LANG_HUNGARIAN      "Lövész"
+
+REFERENCE           M1A1CARBINE
+LANG_HUNGARIAN      "M1A1 karabély"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_HUNGARIAN      "Távcsöves Mosin-Nagant"
+
+REFERENCE           SNIPER
+LANG_HUNGARIAN      "Mesterlövész"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_HUNGARIAN      "Géppisztolyos"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_HUNGARIAN      "Mosin-Nagant lőszer"
+
+REFERENCE           ARMYENGINEER
+LANG_HUNGARIAN      "Utász"
+
+REFERENCE           FASTAUTO
+LANG_HUNGARIAN      "Gyors sorozat"
+
+REFERENCE           SLOWAUTO
+LANG_HUNGARIAN      "Lassú sorozat"
+
+REFERENCE           FULLAUTO
+LANG_HUNGARIAN      "Sorozatlövés"
+
+REFERENCE           SEMIAUTO
+LANG_HUNGARIAN      "Félautomata"
+
+REFERENCE           M2FRAGGRENADE
+LANG_HUNGARIAN      "M2 repeszgránát"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_HUNGARIAN      "MK1 repeszgránát"
+
+REFERENCE           RUSSIANGRENADE
+LANG_HUNGARIAN      "RGD-33 nyeles gránát"
+
+REFERENCE           SCOPEDKAR98K
+LANG_HUNGARIAN      "Távcsöves Kar98k"
+
+REFERENCE           HOLDPIN
+LANG_HUNGARIAN      "Szeg bent"
+
+REFERENCE           COOKOFF
+LANG_HUNGARIAN      "Szeg kihúzva"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_HUNGARIAN      "Szanitéc"
+
+REFERENCE           FRAGGRENADE
+LANG_HUNGARIAN      "Repesz"
+
+REFERENCE           SMOKEGRENADE
+LANG_HUNGARIAN      "Füst"
+
+REFERENCE           SHOTGUN
+LANG_HUNGARIAN      "M1897 sörétes puska"
+
+REFERENCE           BINOCULARS
+LANG_HUNGARIAN      "Látcső"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_HUNGARIAN      "Távcsöves Lee-Enfield"
+
+REFERENCE           SCOPEDG43
+LANG_HUNGARIAN      "Távcsöves Gewehr 43"
+
+REFERENCE           DEFAULTWEAPON
+LANG_HUNGARIAN      "Alapértelmezett fegyver"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_HUNGARIAN      "AN-M8 füstgránát"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_HUNGARIAN      "No.77 WP füstgránát"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_HUNGARIAN      "RGD-1 füstgránát"
+
+REFERENCE           POTATO
+LANG_HUNGARIAN      "Krumpli"
+
+REFERENCE           NO_AMMO
+LANG_HUNGARIAN      "Nincs lőszer"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_HUNGARIAN      "Nincs több repeszgránát"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_HUNGARIAN      "Nincs több füstgránát"
+
+ENDMARKER

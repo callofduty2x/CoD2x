@@ -1,0 +1,72 @@
+// Dutch translation of CoD2 script.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_DUTCH          "Je bent een verrader van het moederland!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_DUTCH          "Friendly fire wordt niet getolereerd!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_DUTCH          "Friendly fire wordt niet getolereerd!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_DUTCH          "Je hebt een teamgenoot neergeschoten!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_DUTCH          "De ster op je kompas geeft je volgende doel aan"
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_DUTCH          "Vernietig de 'Flakpanzer' luchtafweertanks. [nog &&1]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_DUTCH          "Meld je bij kapitein Foley op het kruispunt."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_DUTCH          "Deze deur kan niet worden geopend. Je hoeft nooit gesloten deuren te openen."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_DUTCH          "EXPLOSIEVEN GEPLAATST. ACHTERUIT!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_DUTCH          "Om munitie van een ander wapen op te pakken, loop je ernaartoe of kijk je ernaar en druk je op GEBRUIKEN [&&1]."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_DUTCH          "Je beweegt langzamer terwijl je leunt."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_DUTCH          "Je kunt geen granaten meer dragen."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_DUTCH          "Stielhandgranaten opgepakt."
+
+REFERENCE           GLOWING_MARKER
+LANG_DUTCH          "Zoek de oplichtende markering op het Duitse luchtafweervoertuig."
+
+REFERENCE           CLEARBUILDING
+LANG_DUTCH          "Zuiver het gebouw met de machinegeweren."
+
+REFERENCE           TAKELEFTFLANK
+LANG_DUTCH          "Neem de linkerflank."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_DUTCH          "Klik op VUREN om over te slaan."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_DUTCH          "Gebruik de Panzerfaust-antitankwapens achter de bunker om de tanks te vernietigen."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_DUTCH          "Je bent te ver van je marconist om artillerie in te zetten."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_DUTCH          "Schakel de bemanningen van de Flak 88 uit."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_DUTCH          "Schakel de bemanningen van de Flak 88 uit. [nog &&1]"
+
+REFERENCE           GRENADE_DEATH
+LANG_DUTCH          "Je bent gedood door een granaat.\nLet op de waarschuwing voor granaatgevaar."
+
+ENDMARKER
