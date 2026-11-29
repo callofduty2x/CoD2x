@@ -58,7 +58,7 @@ The test commands below make the reply `error` (tool exit code 1) when they fail
 ## Test commands (debug_input.cpp, debug_screenshot.cpp)
 | Command | What it does |
 | --- | --- |
-| `players` | id, team, health, distance, alive / dead and name of every player (`(you)` = this client) |
+| `players` | id, team, health, distance, alive / dead, match color (`color`, see `playercolor.h`) and name of every player (`(you)` = this client) |
 | `bones <id\|name>` | body parts that can be aimed at and their bones / positions |
 | `aim <id\|name> [part\|bone] [ms\|hold]` | turns the view to the body part (default `head`); with ms / `hold` follows it each frame (`aim off`). Prints the angles and the **line of fire**: `clear`, `blocked by player <id> <name>` or `blocked by the world` |
 | `look <pitch> <yaw>` / `turn <pitch> <yaw>` | absolute world view angles (pitch < 0 = up) / relative turn (yaw > 0 = left) |

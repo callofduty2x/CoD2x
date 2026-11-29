@@ -5,7 +5,8 @@
  * They are normal console commands - type them in the console or send them through the control pipe
  * (debug_pipe.cpp, tools/game_pipe.py). Nothing focuses the window or sends Windows input:
  *
- *   players                          players with id, team, health, distance, visibility and name
+ *   players                          players with id, team, health, distance, state, match color (index sent by the server,
+ *                                    see playercolor.h) and name
  *   bones <id|name>                  which body parts / bones of the player can be aimed at
  *   aim <id|name> [part|bone] [ms|hold]   turns the view to the body part (default head) of the player; with ms or "hold"
  *                                    keeps following it for ms / until "aim off"
@@ -42,6 +43,7 @@
 #include "xray.h"
 #include "debug_pipe.h"
 #include "charset.h"
+#include "../shared/playercolor.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_math.h"
@@ -340,7 +342,7 @@ static void debug_input_cmdPlayers() {
     static const char* teams[TEAM_NUM_TEAMS] = { "free", "axis", "allies", "spectator" };
     bool playing = cg.snap->ps.clientNum == cg.clientNum && !(cg.snap->ps.pm_flags & PMF_SPECTATING);
 
-    Com_Printf(" id  team       hp  dist  state    name\n");
+    Com_Printf(" id  team       hp  dist  state    color  name\n");
     for (int i = 0; i < 64; i++) {
         clientInfo_t* ci = &clientInfo[i];
         if (!ci->infoValid) {
@@ -368,10 +370,16 @@ static void debug_input_cmdPlayers() {
             snprintf(dist, sizeof(dist), "%d", (int)VectorLength(d));
         }
 
+        char color[16] = "-";
+        int colorIndex = inSnapshot ? playercolor_unpack(&cent->currentState) : PLAYERCOLOR_NONE;
+        if (colorIndex != PLAYERCOLOR_NONE) {
+            snprintf(color, sizeof(color), "%d", colorIndex);
+        }
+
         char name[64];
         debug_input_cleanText(ci->name, name, sizeof(name), false);
         const char* team = (ci->team >= 0 && ci->team < TEAM_NUM_TEAMS) ? teams[ci->team] : "?";
-        Com_Printf("%3d  %-9s %4s %5s  %-7s  %s%s\n", i, team, hp, dist, state, name, self ? "  (you)" : "");
+        Com_Printf("%3d  %-9s %4s %5s  %-7s  %-5s  %s%s\n", i, team, hp, dist, state, color, name, self ? "  (you)" : "");
     }
 }
 

@@ -192,7 +192,12 @@ typedef struct entityState_s
 	trajectory_t apos;		// 0x30  angles
 	int time;				// 0x54  32 bits, ET_MISSILE: level.time + 50 at launch (fire_rocket, fire_grenade); exploded missile: effect start;
 							//       EV_EARTHQUAKE: duration (ms)
-	int time2;				// 0x58  32 bits, exploded missile: effect end time
+	union {
+		int time2;			// 0x58  32 bits, exploded missile: effect end time
+		// CoD2x: for ET_PLAYER the server reuses this field for the player color in a match (see playercolor.h)
+		int playerColor;	//       ET_PLAYER: color index, PLAYERCOLOR_SIGNATURE in the top byte
+		// CoD2x: End
+	};
 	vec3_t origin2;			// 0x5c  floats, ET_LOOP_FX: forward direction
 	vec3_t angles2;			// 0x68  floats, ET_PLAYER / ET_PLAYER_CORPSE: [1] movement direction; ET_TURRET: gun pitch, yaw, barrel roll;
 							//       ET_LOOP_FX: [0] cull distance, [1] repeat period (ms); EV_EARTHQUAKE: [0] scale, [1] radius
