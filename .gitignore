@@ -52,3 +52,5 @@ zip/linux/libCoD2x.so
 *.log
 # Uploads saved by the local match server
 tools/match_server/uploads/
+# Python caches of the scripts in tools
+__pycache__/

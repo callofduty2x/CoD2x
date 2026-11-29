@@ -102,6 +102,18 @@ struct searchpath_t {
     int32_t language;       // language of the localized assets
 };
 #define fs_searchpaths                  (*((searchpath_t**)0x019a1b6c))
+// Number of the buffers of FS_ReadFile that are not freed yet (FS_ReadFile +1, FS_FreeFile -1)
+#define fs_loadStack                    (*((int32_t*)0x00b1b6d4))
+
+// Allocates temporary memory, the buffer of FS_ReadFile (freed by FS_FreeFile). While the hunk is in use the memory is
+// a stack: the buffers must be freed in the reverse order they were allocated. Too much temporary memory ends with
+// an error (ERR_DROP).
+// 0042cd60    void* Hunk_AllocateTempMemory(int32_t size)
+inline void* Hunk_AllocateTempMemory(int32_t size) {
+    void* ret;
+    ASM_CALL(RETURN(ret), 0x0042cd60, 1, PUSH(size));
+    return ret;
+}
 
 // Creates all the folders of the path, the last part is the file name and is not created.
 // Returns non-zero if the path is invalid (contains ".." or "::").

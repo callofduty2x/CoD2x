@@ -1,0 +1,109 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in Duhoc defend go in this file."
+
+REFERENCE           OBJ_1
+LANG_FRENCH         "Défendez le barrage routier sud."
+LANG_GERMAN         "Verteidigen Sie die südliche Straßensperre."
+LANG_ITALIAN        "Difendi il posto di blocco a sud."
+LANG_SPANISH        "Defiende el control sur de carretera."
+LANG_RUSSIAN        "Защитите южную заставу."
+LANG_POLISH         "Broń południowej barykady."
+LANG_CZECH          "Ubraň jižní zátarasy."
+LANG_ENGLISH        "Defend the south roadblock."
+
+REFERENCE           OBJ_1B
+LANG_FRENCH         "Défendez le barrage routier ouest."
+LANG_GERMAN         "Verteidigen Sie die westliche Straßenblockade."
+LANG_ITALIAN        "Difendi il posto di blocco a ovest."
+LANG_SPANISH        "Defiende el control de carretera del oeste."
+LANG_RUSSIAN        "Защитите западную заставу."
+LANG_POLISH         "Broń zachodniej barykady."
+LANG_CZECH          "Ubraň západní zátarasy."
+LANG_ENGLISH        "Defend the west roadblock."
+
+REFERENCE           OBJ_2
+LANG_FRENCH         "Battez en retraite et défendez le verger."
+LANG_GERMAN         "Ziehen Sie sich zurück und verteidigen Sie den Obstgarten."
+LANG_ITALIAN        "Ripiega e difendi il frutteto."
+LANG_SPANISH        "Repliégate y defiende el huerto."
+LANG_RUSSIAN        "Отступайте в сад и отстреливайтесь."
+LANG_POLISH         "Wycofaj się i broń sadu."
+LANG_CZECH          "Stáhni se a braň sad."
+LANG_ENGLISH        "Fall back and defend the orchard."
+
+REFERENCE           OBJ_3
+LANG_FRENCH         "Retournez à la mitrailleuse au premier étage pour fournir un tir de couverture."
+LANG_GERMAN         "Ziehen Sie sich zum Maschinengewehr im ersten Stock zurück und geben Sie Feuerschutz."
+LANG_ITALIAN        "Ripiega fino alla mitragliatrice al secondo piano e fornisci fuoco di copertura."
+LANG_SPANISH        "Repliégate a la ametralladora de la segunda planta y proporciona fuego de cobertura."
+LANG_RUSSIAN        "Отступите на второй этаж и обеспечьте прикрытие пулеметным огнем."
+LANG_POLISH         "Wycofaj się do karabinu maszynowego na drugim piętrze i daj osłonę ogniową."
+LANG_CZECH          "Stáhni se ke kulometu ve druhém patře a poskytni krycí palbu."
+LANG_ENGLISH        "Fall back to the machine gun on the second floor and provide covering fire."
+
+REFERENCE           OBJ_4
+LANG_FRENCH         "Battez en retraite et défendez la Pointe du Hoc."
+LANG_GERMAN         "Fallen Sie zurück und verteidigen Sie Pointe."
+LANG_ITALIAN        "Ripiega e difendi Pointe."
+LANG_SPANISH        "Repliégate y defiende Pointe."
+LANG_RUSSIAN        "Отступайте и защищайте Пуэнт-дю-Хок."
+LANG_POLISH         "Wycofaj się i broń Pointe."
+LANG_CZECH          "Stáhni se a braň Pointe."
+LANG_ENGLISH        "Fall back and defend the Pointe."
+
+REFERENCE           OBJ_5
+LANG_FRENCH         "Défendez la Pointe du Hoc jusqu'à l'arrivée des renforts."
+LANG_GERMAN         "Verteidigen Sie Pointe, bis Verstärkungen eintreffen."
+LANG_ITALIAN        "Difendi Pointe fino all'arrivo dei rinforzi."
+LANG_SPANISH        "Defiende Pointe hasta que llegue el apoyo."
+LANG_RUSSIAN        "Защищайте Пуэнт-дю-Хок до прибытия подкрепления."
+LANG_POLISH         "Broń Pointe do czasu przybycia posiłków."
+LANG_CZECH          "Ubraň Pointe, dokud nedorazí podpora."
+LANG_ENGLISH        "Defend the Pointe until support arrives."
+
+REFERENCE           OBJ_6
+LANG_FRENCH         "Lâchez une fumée verte pour marquer un emplacement ami."
+LANG_GERMAN         "Setzen Sie grünen Rauch ein, um eine verbündete Position zu markieren."
+LANG_ITALIAN        "Usa il fumogeno verde per segnalare la zona amica."
+LANG_SPANISH        "Marca la posición aliada con humo verde."
+LANG_RUSSIAN        "Дайте сигнал союзникам зеленым дымом."
+LANG_POLISH         "Oznacz sojuszniczą pozycję za pomocą zielonego dymu."
+LANG_CZECH          "Označ zeleným kouřem spojenecké pozice."
+LANG_ENGLISH        "Deploy green smoke to mark friendly location."
+
+REFERENCE           SMOKE_REMINDER
+LANG_FRENCH         "Allez sur le bunker pour lancer un fumigène vert."
+LANG_GERMAN         "Gehen Sie zur Spitze des Bunkers, um den grünen Rauch einzusetzen."
+LANG_ITALIAN        "Raggiungi la cima del bunker e utilizza il fumogeno verde."
+LANG_SPANISH        "Sube a lo alto del búnker para soltar el humo verde."
+LANG_RUSSIAN        "Поднимитесь на крышу бункера и установите зеленую дымовую шашку."
+LANG_POLISH         "Wejdź na dach bunkra i puść zielony dym."
+LANG_CZECH          "Dojdi na vrchol bunkru a označ ho zeleným kouřem."
+LANG_ENGLISH        "Go to the top of the bunker to deploy the green smoke."
+
+REFERENCE           TIMER
+LANG_FRENCH         "Renforts  : "
+LANG_GERMAN         "Verstärkungen: "
+LANG_ITALIAN        "Rinforzi: "
+LANG_SPANISH        "Refuerzos: "
+LANG_RUSSIAN        "Подкрепления: "
+LANG_POLISH         "Posiłki przybędą za:"
+LANG_CZECH          "Posily za: "
+LANG_ENGLISH        "Reinforcements: "
+
+
+ENDMARKER
+
+

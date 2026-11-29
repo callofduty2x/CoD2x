@@ -209,6 +209,18 @@ void strip_text_codes(const char* text, char* out, size_t size) {
     out[len] = '\0';
 }
 
+// Player name for chat and the crosshair: no codes and no control characters. Unlike vanilla I_CleanStr, the bytes
+// 0x80+ are kept - the letters of other languages and emoji (UTF-8), "Příšerný" would turn into "Pern".
+void shared_cleanPlayerName(char* name) {
+    strip_text_codes(name, name, strlen(name) + 1);
+    char* out = name;
+    for (const char* p = name; *p; p++) {
+        if ((uint8_t)*p >= 0x20 && *p != 0x7f)
+            *out++ = *p;
+    }
+    *out = '\0';
+}
+
 // CRC16-CCITT (poly 0x1021, initial value 0xFFFF)
 uint16_t crc16_ccitt(const uint8_t* data, size_t length)
 {

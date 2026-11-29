@@ -236,19 +236,19 @@ static const char* debug_pipe_dvarTypeName(int type) {
 
 /** !state - one line of key=value pairs. */
 static void debug_pipe_cmdState() {
-    char cl_ingame[64], mapname[128], g_cod2x[64], g_competitive[64], loc_language[64], server[64] = "";
+    char ingameValue[64], mapnameValue[128], cod2xValue[64], competitiveValue[64], languageValue[64], server[64] = "";
     if (clientState >= CLIENT_STATE_CONNECTING) {
         snprintf(server, sizeof(server), "%s", NET_AdrToString(clc_serverAddress));
     }
     debug_pipe_replyPrintf("clientState=%d clientStateName=%s cl_ingame=%s server=%s mapname=%s g_cod2x=%s g_competitive=%s demo_isPlaying=%d loc_language=%s\n",
         (int)clientState, get_client_state_name(clientState),
-        debug_pipe_dvarValueByName("cl_ingame", cl_ingame, sizeof(cl_ingame)),
+        debug_pipe_dvarValueByName("cl_ingame", ingameValue, sizeof(ingameValue)),
         server,
-        debug_pipe_dvarValueByName("mapname", mapname, sizeof(mapname)),
-        debug_pipe_dvarValueByName("g_cod2x", g_cod2x, sizeof(g_cod2x)),
-        debug_pipe_dvarValueByName("g_competitive", g_competitive, sizeof(g_competitive)),
+        debug_pipe_dvarValueByName("mapname", mapnameValue, sizeof(mapnameValue)),
+        debug_pipe_dvarValueByName("g_cod2x", cod2xValue, sizeof(cod2xValue)),
+        debug_pipe_dvarValueByName("g_competitive", competitiveValue, sizeof(competitiveValue)),
         demo_isPlaying,
-        debug_pipe_dvarValueByName("loc_language", loc_language, sizeof(loc_language)));
+        debug_pipe_dvarValueByName("loc_language", languageValue, sizeof(languageValue)));
 }
 
 

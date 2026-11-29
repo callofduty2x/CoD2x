@@ -7,6 +7,7 @@
 #include "shared.h"
 #include "rinput.h"
 #include "demo.h"
+#include "charset.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_menu.h"
@@ -270,6 +271,9 @@ void Mouse_Loop()
 
 
 
+// The original window procedure of the game
+#define MainWndProc_Original ((LRESULT (CALLBACK *)(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam))0x00468db0)
+
 // 00468db0
 LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
     bool callOriginal = true;
@@ -404,6 +408,19 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
             break;
         }
 
+        case WM_CHAR: {
+            // CoD2x: the typed character in the code page of the fonts (chat between languages, charset.cpp)
+            char chars[8];
+            int count = charset_convertTypedChar((uint32_t)wParam, chars, sizeof(chars));
+            if (count >= 0) {
+                for (int i = 0; i < count; i++)
+                    MainWndProc_Original(hwnd, uMsg, (uint8_t)chars[i], lParam);
+                return 0;
+            }
+            // CoD2x: End
+            break;
+        }
+
     }
 
     if (!callOriginal) {
@@ -411,7 +428,7 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
     }
 
     // Call the original function
-	LRESULT ret = ((LRESULT (CALLBACK *)(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam))0x00468db0)(hwnd, uMsg, wParam, lParam);
+	LRESULT ret = MainWndProc_Original(hwnd, uMsg, wParam, lParam);
 
     return ret;
 }

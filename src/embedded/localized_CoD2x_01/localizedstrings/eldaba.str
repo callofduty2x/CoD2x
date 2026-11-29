@@ -1,0 +1,79 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_DOCKS1
+LANG_FRENCH         "Eliminez les servants de l'artillerie navale allemande sur les quais. [Il en reste &&1]"
+LANG_GERMAN         "Schalten Sie die Marine-Artillerietrupps der Achsenmächte an den Docks aus [&&1 übrig]."
+LANG_ITALIAN        "Elimina le squadre dell'artiglieria navale dell'Asse. [ancora &&1]"
+LANG_SPANISH        "Elimina las dotaciones de artillería naval del Eje del puerto. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте расчеты немецких береговых орудий в доках. [&&1 осталось]"
+LANG_POLISH         "Zlikwiduj obsługę niemieckiej artylerii nabrzeżnej w dokach. [Zostało: &&1]"
+LANG_CZECH          "Zneškodni německou dělostřeleckou obsluhu na pobřeží. [zbývá &&1]"
+LANG_ENGLISH        "Eliminate the Axis naval artillery crews at the docks. [&&1 remaining]"
+
+REFERENCE           OBJ_DOCKS2
+LANG_FRENCH         "Eliminez les servants de l'artillerie navale allemande sur les quais."
+LANG_GERMAN         "Schalten Sie die Marine-Artillerietrupps der Achsenmächte an den Docks aus."
+LANG_ITALIAN        "Elimina le squadre dell'artiglieria navale dell'Asse."
+LANG_SPANISH        "Elimina las dotaciones de artillería naval del Eje del puerto."
+LANG_RUSSIAN        "Уничтожьте расчеты немецких береговых орудий."
+LANG_POLISH         "Zlikwiduj obsługę niemieckiej artylerii nabrzeżnej w dokach. "
+LANG_CZECH          "Zneškodni německou dělostřeleckou obsluhu na pobřeží."
+LANG_ENGLISH        "Eliminate the Axis naval artillery crews at the docks."
+
+REFERENCE           OBJ_COM
+LANG_FRENCH         "Donnez le signal à la flotte depuis la station radio."
+LANG_GERMAN         "Geben Sie der Flotte vom Funkgerät der Kommunikationsstation ein Zeichen."
+LANG_ITALIAN        "Manda un segnale alla flotta dalla radio della stazione di comunicazione."
+LANG_SPANISH        "Haz señas a la flota desde la radio de la estación de comunicaciones."
+LANG_RUSSIAN        "Дайте сигнал кораблям при помощи радиопередатчика."
+LANG_POLISH         "Połącz się z flotą za pomocą radia."
+LANG_CZECH          "Pošli signál flotile z radiové stanice."
+LANG_ENGLISH        "Signal the fleet from the com station radio."
+
+REFERENCE           OBJ_HQ
+LANG_FRENCH         "Fouillez le Q.G. allemand à la recherche de dépêches imprimées."
+LANG_GERMAN         "Durchsuchen Sie das Achsenmächte-HQ nach Befehlsdokumenten."
+LANG_ITALIAN        "Ispeziona il centro di comando dell'Asse alla ricerca di dispacci stampati."
+LANG_SPANISH        "Registra el CG del Eje en busca de informes impresos."
+LANG_RUSSIAN        "Найдите документы в немецком штабе"
+LANG_POLISH         "Poszukaj raportów w niemieckim sztabie."
+LANG_CZECH          "Prohledej velitelství Osy a najdi dokumenty."
+LANG_ENGLISH        "Search the Axis HQ for printed dispatches."
+
+REFERENCE           OBJ_PRICE
+LANG_FRENCH         "Ralliez les quais pour faire votre rapport au Capitaine Price."
+LANG_GERMAN         "Sammeln Sie sich an den Docks, um abschließende Instruktionen von Cpt. Price zu erhalten."
+LANG_ITALIAN        "Raggiungi il porto per fare rapporto al capitano Price."
+LANG_SPANISH        "Reagrúpate en el puerto para informar al capitán Price."
+LANG_RUSSIAN        "Найдите капитана Прайса на пристани."
+LANG_POLISH         "Dołącz do kapitana Price'a w dokach."
+LANG_CZECH          "Přeskupte se na pobřeží a vyslechněte si hlášení kapitána Price."
+LANG_ENGLISH        "Regroup at the docks to debrief with Cpt. Price."
+
+REFERENCE           OBJ_HINT
+LANG_FRENCH         "L'étoile jaune sur votre boussole indique \nvotre objectif actuel."
+LANG_GERMAN         "Der Standort Ihres momentanen Ziels wird durch\neinen goldenen Stern auf Ihrem Kompass markiert."
+LANG_ITALIAN        "La posizione del tuo obiettivo attuale è\nsegnalata sulla tua bussola da una stella dorata."
+LANG_SPANISH        "La posición de tu objetivo actual aparece \nseñalada en la brújula mediante una estrella amarilla."
+LANG_RUSSIAN        "Ваша текущая цель обозначена \nна компасе желтой звездой."
+LANG_POLISH         "Położenie twojego aktualnego celu jest \nzaznaczone na kompasie złotą gwiazdką."
+LANG_CZECH          "Místo tvých úkolů\nje označeno na kompasu zlatou hvězdou."
+LANG_ENGLISH        "The location of your current objective is \nmarked on your compass by a gold star."
+
+
+ENDMARKER
+
+

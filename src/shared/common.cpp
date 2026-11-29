@@ -302,6 +302,23 @@ void common_printInfo() {
 
 
 
+#if COD2X_LINUX
+// Character of a string sent over the network. Patched at the calls in the MSG_ string functions only - the GSC string
+// functions (setClientDvar, ...) keep the original, also in the Windows build.
+// 080b7edc    int32_t I_CleanChar(char c)
+static int32_t I_CleanChar(char c)
+{
+    // CoD2x: the byte 0x92 stays, it is a byte of UTF-8 characters (see common_patch)
+    //if (c == (char)0x92)
+    //    return '\'';
+    // CoD2x: End
+
+    return c;
+}
+#endif
+
+
+
 /** Called once when hot-reloading is activated. */
 void common_unload() {
     Cmd_RemoveCommand("cmdLine");
@@ -380,6 +397,29 @@ void common_patch()
     // Fix "iwd/sum name mismatch" error (especially for Windows when doing devmap) caused by too many IWD files
     // The problem is in function Info_SetValueForKey_Big, which uses 0x2000 for buffer size, but there is a check for 0x400
     patch_int32(ADDR(0x0044b14b + 1, 0x080b89ed + 1), 0x2000); // original: cmp eax, 0x400
+
+
+
+    // Strings sent over the network keep the byte 0x92. The engine replaces it with an apostrophe (cp1252 ’ -> ') in
+    // MSG_WriteString, MSG_WriteBigString, MSG_ReadString, MSG_ReadBigString, MSG_ReadStringLine and
+    // MSG_WriteReliableCommandToBuffer, but it is a byte of many UTF-8 characters of the chat (В = D0 92, Β = CE 92,
+    // → = E2 86 92, 💀 = F0 9F 92 80). Windows has I_CleanChar inlined, Linux calls it.
+    #if COD2X_WIN32
+        patch_byte(0x0044421a, 0xEB);                   // MSG_WriteString: jne -> jmp over "mov cl, 0x27"
+        patch_byte(0x004442f7, 0xEB);                   // MSG_WriteBigString
+        patch_byte(0x00444999, 0xEB);                   // MSG_WriteReliableCommandToBuffer
+        patch_copy(0x004444a9, (void*)"\x8a\xc8", 2);   // MSG_ReadString: "mov cl, 0x27" -> "mov cl, al"
+        patch_copy(0x0044451b, (void*)"\x8a\xc8", 2);   // MSG_ReadBigString
+        patch_copy(0x00444580, (void*)"\x8a\xc8", 2);   // MSG_ReadStringLine
+    #endif
+    #if COD2X_LINUX
+        patch_call(0x08068216, (unsigned int)I_CleanChar); // MSG_WriteString
+        patch_call(0x080682e8, (unsigned int)I_CleanChar); // MSG_WriteBigString
+        patch_call(0x08068564, (unsigned int)I_CleanChar); // MSG_ReadString
+        patch_call(0x080685dd, (unsigned int)I_CleanChar); // MSG_ReadBigString
+        patch_call(0x0806865f, (unsigned int)I_CleanChar); // MSG_ReadStringLine
+        patch_call(0x08068961, (unsigned int)I_CleanChar); // MSG_WriteReliableCommandToBuffer
+    #endif
 
 
 

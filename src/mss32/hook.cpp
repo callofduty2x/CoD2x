@@ -24,6 +24,10 @@
 #include "radar.h"
 #include "drawing.h"
 #include "text.h"
+#include "charset.h"
+#include "chat.h"
+#include "editfield.h"
+#include "font.h"
 #include "renderer.h"
 #include "filmtweak.h"
 #include "picture.h"
@@ -31,6 +35,7 @@
 #include "ownerdraw_release_notes.h"
 #include "ownerdraw_text_md.h"
 #include "ownerdraw_web_image.h"
+#include "language.h"
 #include "master_server.h"
 #include "error.h"
 #include "downloading.h"
@@ -130,6 +135,8 @@ void hook_Com_Frame()
         ownerdraw_web_image_frame();
         ownerdraw_text_md_frame();
         ownerdraw_release_notes_frame();
+        font_frame();
+        language_frame();
         competitive_frame();
         cgame_frame();
         xray_frame();
@@ -241,6 +248,8 @@ void hook_CL_Init() {
     filmtweak_init();
     picture_init();
     ownerdraw_release_notes_init();
+    language_init();
+    font_init();
     radar_init();
     demo_init();
     vmix_init();
@@ -370,6 +379,11 @@ bool hook_patch() {
     drawing_patch();
     text_patch();
     ownerdraw_patch();
+    charset_patch();
+    chat_patch();
+    editfield_patch();
+    language_patch();   // also language_str and language_assets
+    font_patch();
     radar_patch();
     demo_patch();
     vmix_patch();

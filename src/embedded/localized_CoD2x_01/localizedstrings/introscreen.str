@@ -1,0 +1,1020 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MOSCOW_TITLE
+LANG_FRENCH         ""L'entraînement de l'Armée Rouge""
+LANG_GERMAN         ""Training der Roten Armee""
+LANG_ITALIAN        ""Addestramento nell'Armata Rossa""
+LANG_SPANISH        ""Instrucción del Ejército rojo""
+LANG_RUSSIAN        "'Битва под Москвой'"
+LANG_POLISH         ""Szkolenie Armii Czerwonej""
+LANG_CZECH          ""Trénink Rudé armády""
+LANG_ENGLISH        ""Red Army Training""
+
+REFERENCE           MOSCOW_PLACE
+LANG_FRENCH         "URSS"
+LANG_GERMAN         "U.D.S.S.R."
+LANG_ITALIAN        "Unione Sovietica"
+LANG_SPANISH        "U.R.S.S."
+LANG_RUSSIAN        "СССР"
+LANG_POLISH         "ZSRR"
+LANG_CZECH          "S.S.S.R."
+LANG_ENGLISH        "U.S.S.R."
+
+REFERENCE           MOSCOW_DATE
+LANG_FRENCH         "17 décembre 1941"
+LANG_GERMAN         "17. Dezember 1941"
+LANG_ITALIAN        "17 dicembre 1941"
+LANG_SPANISH        "17 de diciembre de 1941"
+LANG_RUSSIAN        "17 декабря 1941"
+LANG_POLISH         "17 grudnia 1941 r."
+LANG_CZECH          "17. prosince 1941"
+LANG_ENGLISH        "Dec 17, 1941"
+
+REFERENCE           MOSCOW_INFO
+LANG_FRENCH         "30 kilomètres à l'ouest de Moscou"
+LANG_GERMAN         "20 Meilen westlich von Moskau"
+LANG_ITALIAN        "32 chilometri a ovest di Mosca"
+LANG_SPANISH        "32 kilómetros al oeste de Moscú"
+LANG_RUSSIAN        "Около 30 километров к западу от Москвы"
+LANG_POLISH         "32 kilometry na zachód od Moskwy"
+LANG_CZECH          "40 km západně od Moskvy"
+LANG_ENGLISH        "20 miles west of Moscow"
+
+REFERENCE           DECOYTRENCHES_TITLE
+LANG_FRENCH         ""Raid de diversion""
+LANG_GERMAN         ""Die Ablenkung""
+LANG_ITALIAN        ""Il raid di diversione""
+LANG_SPANISH        ""Asalto de distracción""
+LANG_RUSSIAN        "'Диверсионный рейд'"
+LANG_POLISH         ""Atak dywersyjny""
+LANG_CZECH          ""Diverzní akce""
+LANG_ENGLISH        ""The Diversionary Raid""
+
+REFERENCE           DECOYTRENCHES_PLACE
+LANG_FRENCH         "Egypte du nord"
+LANG_GERMAN         "Nordägypten"
+LANG_ITALIAN        "Egitto settentrionale"
+LANG_SPANISH        "Norte de Egipto"
+LANG_RUSSIAN        "Северный Египет"
+LANG_POLISH         "Północny Egipt"
+LANG_CZECH          "Severní Egypt"
+LANG_ENGLISH        "Northern Egypt"
+
+REFERENCE           DECOYTRENCHES_DATE
+LANG_FRENCH         "29 octobre 1942"
+LANG_GERMAN         "29. Oktober 1942"
+LANG_ITALIAN        "29 ottobre 1942"
+LANG_SPANISH        "29 de octubre de 1942"
+LANG_RUSSIAN        "29 октября 1942"
+LANG_POLISH         "29 października 1942 r."
+LANG_CZECH          "29. října 1942"
+LANG_ENGLISH        "October 29, 1942"
+
+REFERENCE           DECOYTRENCHES_INFO
+LANG_FRENCH         "40 kilomètres au sud d'El Alamein"
+LANG_GERMAN         "25 Meilen südlich von El-Alamein"
+LANG_ITALIAN        "40 chilometri a sud di El Alamein"
+LANG_SPANISH        "40 kilómetros al sur de El Alamein"
+LANG_RUSSIAN        "25 миль к югу от Эль-Аламейна"
+LANG_POLISH         "40 kilometrów na południe od El Alamein"
+LANG_CZECH          "50 km jižně od El Alameinu"
+LANG_ENGLISH        "25 miles south of El Alamein"
+
+REFERENCE           DECOYTOWN_TITLE
+LANG_FRENCH         ""Tenir le front""
+LANG_GERMAN         ""Halten der Linie""
+LANG_ITALIAN        ""Difendere la posizione""
+LANG_SPANISH        ""Defender las líneas""
+LANG_RUSSIAN        "'Держать оборону'"
+LANG_POLISH         ""Utrzymać linie""
+LANG_CZECH          ""Udržení linie""
+LANG_ENGLISH        ""Hold the Line""
+
+REFERENCE           DECOYTOWN_PLACE
+LANG_FRENCH         "Egypte du nord"
+LANG_GERMAN         "Nordägypten"
+LANG_ITALIAN        "Egitto settentrionale"
+LANG_SPANISH        "Norte de Egipto"
+LANG_RUSSIAN        "Северный Египет"
+LANG_POLISH         "Północny Egipt"
+LANG_CZECH          "Severní Egypt"
+LANG_ENGLISH        "Northern Egypt"
+
+REFERENCE           DECOYTOWN_DATE
+LANG_FRENCH         "29 octobre 1942"
+LANG_GERMAN         "29. Oktober 1942"
+LANG_ITALIAN        "29 ottobre 1942"
+LANG_SPANISH        "29 de octubre de 1942"
+LANG_RUSSIAN        "29 октября 1942"
+LANG_POLISH         "29 października 1942 r."
+LANG_CZECH          "29. října 1942"
+LANG_ENGLISH        "October 29, 1942"
+
+REFERENCE           DECOYTOWN_INFO
+LANG_FRENCH         "50 kilomètres au sud d'El Alamein"
+LANG_GERMAN         "30 Meilen südlich von El-Alamein"
+LANG_ITALIAN        "48 chilometri a sud di El Alamein"
+LANG_SPANISH        "48 kilómetros al sur de El Alamein"
+LANG_RUSSIAN        "30 миль к югу от Эль-Аламейна"
+LANG_POLISH         "48 kilometrów na południe od El Alamein"
+LANG_CZECH          "60 km jižně od El Alameinu"
+LANG_ENGLISH        "30 miles south of El Alamein"
+
+REFERENCE           ELALAMEIN_TITLE
+LANG_FRENCH         ""Opération Charge Surpuissante""
+LANG_ITALIAN        ""Operazione Supercarica""
+LANG_SPANISH        ""Operación Sobrecarga""
+LANG_RUSSIAN        "'Операция 'Сверхбросок'"
+LANG_POLISH         ""Operacja Superładunek""
+LANG_CZECH          ""Operace Overload""
+LANG_ENGLISH        ""Operation Supercharge""
+
+REFERENCE           ELALAMEIN_PLACE
+LANG_FRENCH         "Egypte du nord"
+LANG_GERMAN         "Nordägypten"
+LANG_ITALIAN        "Egitto settentrionale"
+LANG_SPANISH        "Norte de Egipto"
+LANG_RUSSIAN        "Северный Египет"
+LANG_POLISH         "Północny Egipt"
+LANG_CZECH          "Severní Egypt"
+LANG_ENGLISH        "Northern Egypt"
+
+REFERENCE           ELALAMEIN_DATE
+LANG_FRENCH         "3 novembre 1942"
+LANG_GERMAN         "3. November 1942"
+LANG_ITALIAN        "3 novembre 1942"
+LANG_SPANISH        "3 de noviembre de 1942"
+LANG_RUSSIAN        "3 ноября 1942"
+LANG_POLISH         "3 listopada 1942 r."
+LANG_CZECH          "3. listopadu 1942"
+LANG_ENGLISH        "November 3, 1942"
+
+REFERENCE           ELALAMEIN_INFO
+LANG_FRENCH         "Non loin du front d'El Alamein"
+LANG_GERMAN         "Zur Linie bei El-Alamein"
+LANG_ITALIAN        "Verso El Alamein"
+LANG_SPANISH        "Cerca de la línea de El Alamein"
+LANG_RUSSIAN        "У линии обороны Эль-Аламейна"
+LANG_POLISH         "W pobliżu linii Alamein"
+LANG_CZECH          "Postup k linii u El Alameinu"
+LANG_ENGLISH        "Approaching the Alamein Line"
+
+REFERENCE           ELDABA_TITLE
+LANG_FRENCH         ""La fin du commencement""
+LANG_GERMAN         ""Das Ende des Anfangs""
+LANG_ITALIAN        ""La fine dell'inizio""
+LANG_SPANISH        ""El fin del principio""
+LANG_RUSSIAN        "'Начало конца'"
+LANG_POLISH         ""Koniec początku""
+LANG_CZECH          ""Konec začátku""
+LANG_ENGLISH        ""The End of the Beginning""
+
+REFERENCE           ELDABA_PLACE
+LANG_FRENCH         "El Daba, Egypte"
+LANG_GERMAN         "El Daba, Ägypten"
+LANG_ITALIAN        "El Daba, Egitto"
+LANG_SPANISH        "El Daba, Egipto"
+LANG_RUSSIAN        "Эль-Даба, Египет"
+LANG_POLISH         "Egipt, El Daba"
+LANG_ENGLISH        "El Daba, Egypt"
+
+REFERENCE           ELDABA_DATE
+LANG_FRENCH         "6 novembre 1942"
+LANG_GERMAN         "6. November 1942"
+LANG_ITALIAN        "06 novembre 1942"
+LANG_SPANISH        "6 de noviembre de 1942"
+LANG_RUSSIAN        "6 ноября 1942"
+LANG_POLISH         "6 listopada 1942 r."
+LANG_CZECH          "6. listopadu 1942"
+LANG_ENGLISH        "November 6, 1942"
+
+REFERENCE           ELDABA_INFO
+LANG_FRENCH         "Près de la côte méditerranéenne"
+LANG_GERMAN         "Nahe der Mittelmeerküste"
+LANG_ITALIAN        "Vicino alla costa mediterranea"
+LANG_SPANISH        "Cerca de la costa mediterránea"
+LANG_RUSSIAN        "Вблизи средиземноморского побережья"
+LANG_POLISH         "W pobliżu wybrzeża Morza Śródziemnego"
+LANG_CZECH          "Poblíž středomořského pobřeží"
+LANG_ENGLISH        "Near the Mediterranean coast"
+
+REFERENCE           DEMOLITION_TITLE
+LANG_FRENCH         ""Démolition""
+LANG_GERMAN         ""Demolierung""
+LANG_ITALIAN        ""Demolizione""
+LANG_SPANISH        ""Demolición""
+LANG_RUSSIAN        "'Подрывные работы'"
+LANG_POLISH         ""Wysadzanie""
+LANG_CZECH          ""Demolice""
+LANG_ENGLISH        ""Demolition""
+
+REFERENCE           DEMOLITION_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+LANG_GERMAN         "Stalingrad, U.D.S.S.R."
+LANG_ITALIAN        "Stalingrado, URSS"
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+LANG_RUSSIAN        "Сталинград, СССР"
+LANG_POLISH         "ZSRR, Stalingrad"
+LANG_CZECH          "Stalingrad, S.S.S.R."
+LANG_ENGLISH        "Stalingrad, U.S.S.R."
+
+REFERENCE           DEMOLITION_DATE
+LANG_FRENCH         "2 décembre 1942"
+LANG_GERMAN         "2. Dezember 1942"
+LANG_ITALIAN        "2 dicembre 1942"
+LANG_SPANISH        "2 de diciembre de 1942"
+LANG_RUSSIAN        "2 декабря 1942"
+LANG_POLISH         "2 grudnia 1942 r."
+LANG_CZECH          "2. prosince 1942"
+LANG_ENGLISH        "December 2, 1942"
+
+REFERENCE           DEMOLITION_INFO
+LANG_FRENCH         "Trois pâtés de maisons au nord de la rue Solechnaya"
+LANG_GERMAN         "Drei Blocks nördlich der Solechnaya-Straße"
+LANG_ITALIAN        "Tre edifici a nord di via Solechnaya"
+LANG_SPANISH        "Tres manzanas al norte de la calle Solechnaya"
+LANG_RUSSIAN        "В трех кварталах от ул. Солнечной"
+LANG_POLISH         "Trzy przecznice na północ od stacji Sołecznaja"
+LANG_CZECH          "Tři bloky severně od ulice Solechnaya"
+LANG_ENGLISH        "Three blocks north of Solechnaya St."
+
+REFERENCE           TANKHUNT_INFO
+LANG_FRENCH         "13h00"
+LANG_GERMAN         "13:00 Uhr"
+LANG_ITALIAN        "Ore 13:00"
+LANG_SPANISH        "13:00 horas"
+LANG_RUSSIAN        "13:00"
+LANG_POLISH         "13:00"
+LANG_CZECH          "13:00"
+LANG_ENGLISH        "1300 hrs"
+
+REFERENCE           TANKHUNT_TITLE
+LANG_FRENCH         ""Renouer le fil""
+LANG_GERMAN         ""Telefonkabel-Reparatur""
+LANG_ITALIAN        ""Riparare il cavo""
+LANG_SPANISH        ""Repara el cable""
+LANG_RUSSIAN        "'Восстановление связи'"
+LANG_POLISH         ""Naprawa przewodu""
+LANG_CZECH          ""Oprava vedení""
+LANG_ENGLISH        ""Repairing the Wire""
+
+REFERENCE           TANKHUNT_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+LANG_GERMAN         "Stalingrad, U.D.S.S.R."
+LANG_ITALIAN        "Stalingrado, URSS"
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+LANG_RUSSIAN        "Сталинград, СССР"
+LANG_POLISH         "ZSRR, Stalingrad"
+LANG_CZECH          "Stalingrad, S.S.S.R."
+LANG_ENGLISH        "Stalingrad, U.S.S.R."
+
+REFERENCE           TANKHUNT_DATE
+LANG_FRENCH         "8 décembre 1942"
+LANG_GERMAN         "8. Dezember 1942"
+LANG_ITALIAN        "8 dicembre 1942"
+LANG_SPANISH        "8 de diciembre de 1942"
+LANG_RUSSIAN        "8 декабря 1942"
+LANG_POLISH         "8 grudnia 1942 r."
+LANG_CZECH          "8. prosince 1942"
+LANG_ENGLISH        "December 8, 1942"
+
+REFERENCE           TRAINYARD_TITLE
+LANG_FRENCH         ""Le pipeline""
+LANG_GERMAN         ""Die Pipeline""
+LANG_ITALIAN        ""Il condotto""
+LANG_SPANISH        ""El conducto""
+LANG_RUSSIAN        "'Трубопровод'"
+LANG_POLISH         ""Rurociąg""
+LANG_CZECH          ""Potrubí""
+LANG_ENGLISH        ""The Pipeline""
+
+REFERENCE           TRAINYARD_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+LANG_GERMAN         "Stalingrad, U.D.S.S.R."
+LANG_ITALIAN        "Stalingrado, URSS"
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+LANG_RUSSIAN        "Сталинград, СССР"
+LANG_POLISH         "ZSSR, Stalingrad"
+LANG_CZECH          "Stalingrad, S.S.S.R."
+LANG_ENGLISH        "Stalingrad, U.S.S.R."
+
+REFERENCE           TRAINYARD_DATE
+LANG_FRENCH         "8 décembre 1942"
+LANG_GERMAN         "8. Dezember 1942"
+LANG_ITALIAN        "8 dicembre 1942"
+LANG_SPANISH        "8 de diciembre de 1942"
+LANG_RUSSIAN        "8 декабря 1942"
+LANG_POLISH         "8 grudnia 1942 r."
+LANG_CZECH          "8. prosince 1942"
+LANG_ENGLISH        "December 8, 1942"
+
+REFERENCE           TRAINYARD_INFO
+LANG_FRENCH         "200 mètres à l'est de la Gare ferroviaire N°1"
+LANG_GERMAN         "200 Meter östlich der Bahnstation Nr. 1"
+LANG_ITALIAN        "200 metri a est della stazione n. 1"
+LANG_SPANISH        "200 metros al este de la estación de ferrocarril Nº1"
+LANG_RUSSIAN        "200 метров от вокзала №1"
+LANG_POLISH         "200 metrów na wschód od stacji kolejowej nr 1 "
+LANG_CZECH          "200 metrů východně od železniční stanice č.1"
+LANG_ENGLISH        "200 metres east of Railroad Station No. 1"
+
+REFERENCE           DOWNTOWN_ASSAULT_TITLE
+LANG_FRENCH         ""A l'assaut du centre-ville""
+LANG_GERMAN         ""Angriff auf die Innenstadt""
+LANG_ITALIAN        ""Assalto al centro cittadino""
+LANG_SPANISH        ""Asalto al centro""
+LANG_RUSSIAN        "'Уличные бои'"
+LANG_POLISH         ""Atak o świcie""
+LANG_CZECH          ""Útok na centrum""
+LANG_ENGLISH        ""Downtown Assault""
+
+REFERENCE           DOWNTOWN_ASSAULT_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+LANG_GERMAN         "Stalingrad, U.D.S.S.R."
+LANG_ITALIAN        "Stalingrado, URSS"
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+LANG_RUSSIAN        "Сталинград, СССР"
+LANG_POLISH         "ZSRR, Stalingrad"
+LANG_CZECH          "Stalingrad, S.S.S.R."
+LANG_ENGLISH        "Stalingrad, U.S.S.R."
+
+REFERENCE           DOWNTOWN_ASSAULT_DATE
+LANG_FRENCH         "15 janvier 1943"
+LANG_GERMAN         "15. Januar 1943"
+LANG_ITALIAN        "15 gennaio 1943"
+LANG_SPANISH        "15 de enero de 1943"
+LANG_RUSSIAN        "15 января 1943"
+LANG_POLISH         "15 stycznia 1943 r."
+LANG_CZECH          "15. ledna 1943"
+LANG_ENGLISH        "January 15, 1943"
+
+REFERENCE           DOWNTOWN_ASSAULT_INFO
+LANG_FRENCH         "15h00"
+LANG_GERMAN         "15:00 Uhr"
+LANG_ITALIAN        "Ore 15:00"
+LANG_SPANISH        "15:00 horas"
+LANG_RUSSIAN        "15:00"
+LANG_POLISH         "15:00"
+LANG_CZECH          "15:00"
+LANG_ENGLISH        "1500 hrs"
+
+REFERENCE           CITYHALL_TITLE
+LANG_FRENCH         ""Hôtel de ville""
+LANG_GERMAN         ""Das Rathaus""
+LANG_ITALIAN        ""Il municipio""
+LANG_SPANISH        ""El ayuntamiento""
+LANG_RUSSIAN        "'Горсовет'"
+LANG_POLISH         ""Ratusz""
+LANG_CZECH          ""Radnice""
+LANG_ENGLISH        ""City Hall""
+
+REFERENCE           CITYHALL_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+LANG_GERMAN         "Stalingrad, U.D.S.S.R."
+LANG_ITALIAN        "Stalingrado, URSS"
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+LANG_RUSSIAN        "Сталинград, СССР"
+LANG_POLISH         "ZSRR, Stalingrad"
+LANG_CZECH          "Stalingrad, S.S.S.R."
+LANG_ENGLISH        "Stalingrad, U.S.S.R."
+
+REFERENCE           CITYHALL_DATE
+LANG_FRENCH         "15 janvier 1943"
+LANG_GERMAN         "15. Januar 1943"
+LANG_ITALIAN        "15 gennaio 1943"
+LANG_SPANISH        "15 de enero de 1943"
+LANG_RUSSIAN        "15 января 1943"
+LANG_POLISH         "15 stycznia 1943 r."
+LANG_CZECH          "15. ledna 1943"
+LANG_ENGLISH        "January 15, 1943"
+
+REFERENCE           CITYHALL_INFO
+LANG_FRENCH         "14h20"
+LANG_GERMAN         "14:20 Uhr"
+LANG_ITALIAN        "Ore 14:20"
+LANG_SPANISH        "14:20 horas"
+LANG_RUSSIAN        "14:20"
+LANG_POLISH         "14:20"
+LANG_CZECH          "14:20"
+LANG_ENGLISH        "1420 hrs"
+
+REFERENCE           DOWNTOWN_SNIPER_TITLE
+LANG_FRENCH         ""Camarade tireur d'élite""
+LANG_GERMAN         ""Genosse Scharfschütze""
+LANG_ITALIAN        ""Compagno cecchino""
+LANG_SPANISH        ""Camarada francotirador""
+LANG_RUSSIAN        "'Товарищ снайпер'"
+LANG_POLISH         ""Towarzysz snajper""
+LANG_CZECH          ""Soudruh odstřelovač""
+LANG_ENGLISH        ""Comrade Sniper""
+
+REFERENCE           DOWNTOWN_SNIPER_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+LANG_GERMAN         "Stalingrad, U.D.S.S.R."
+LANG_ITALIAN        "Stalingrado, URSS"
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+LANG_RUSSIAN        "Сталинград, СССР"
+LANG_POLISH         "ZSRR, Stalingrad"
+LANG_CZECH          "Stalingrad, S.S.S.R."
+LANG_ENGLISH        "Stalingrad, U.S.S.R."
+
+REFERENCE           DOWNTOWN_SNIPER_DATE
+LANG_FRENCH         "15 janvier 1943"
+LANG_GERMAN         "15. Januar 1943"
+LANG_ITALIAN        "15 gennaio 1943"
+LANG_SPANISH        "15 de enero de 1943"
+LANG_RUSSIAN        "15 января 1943"
+LANG_POLISH         "15 stycznia 1943 r."
+LANG_CZECH          "15. ledna 1943"
+LANG_ENGLISH        "January 15, 1943"
+
+REFERENCE           DOWNTOWN_SNIPER_INFO
+LANG_FRENCH         "16h30"
+LANG_GERMAN         "16:30 Uhr"
+LANG_ITALIAN        "Ore 16:30"
+LANG_SPANISH        "16:30 horas"
+LANG_RUSSIAN        "16:30"
+LANG_POLISH         "16.30"
+LANG_CZECH          "16:30"
+LANG_ENGLISH        "1630 hrs"
+
+REFERENCE           TOUJANE_RIDE_TITLE
+LANG_FRENCH         ""Inférieur en nombre et en puissance de feu""
+LANG_GERMAN         ""Vollkommen unterlegen""
+LANG_ITALIAN        ""Inferiorità sotto tutti i punti di vista""
+LANG_SPANISH        ""Superados en número y armamento""
+LANG_RUSSIAN        "'В уязвимом положении'"
+LANG_POLISH         ""Przytłoczeni liczebnością i uzbrojeniem""
+LANG_CZECH          ""Početnější a vyzbrojenější""
+LANG_ENGLISH        ""Outnumbered and Outgunned""
+
+REFERENCE           TOUJANE_RIDE_PLACE
+LANG_FRENCH         "Toujane, Tunisie"
+LANG_GERMAN         "Toujane, Tunesien"
+LANG_SPANISH        "Toujane, Túnez"
+LANG_RUSSIAN        "Тужен, Тунис"
+LANG_POLISH         "Tunezja, Toujane"
+LANG_CZECH          "Toujane, Tunis"
+LANG_ENGLISH        "Toujane, Tunisia"
+
+REFERENCE           TOUJANE_RIDE_DATE
+LANG_FRENCH         "10 mars 1943"
+LANG_GERMAN         "10. März 1943"
+LANG_ITALIAN        "10 marzo 1943"
+LANG_SPANISH        "10 de marzo de 1943"
+LANG_RUSSIAN        "10 марта 1943"
+LANG_POLISH         "10 marca 1943 r."
+LANG_CZECH          "10. března 1943"
+LANG_ENGLISH        "March 10, 1943"
+
+REFERENCE           TOUJANE_RIDE_INFO
+LANG_FRENCH         "18h00"
+LANG_GERMAN         "18:00 Uhr"
+LANG_ITALIAN        "Ore 18:00"
+LANG_SPANISH        "18:00 horas"
+LANG_RUSSIAN        "18:00"
+LANG_POLISH         "18:00"
+LANG_CZECH          "18:00"
+LANG_ENGLISH        "1800 hrs"
+
+REFERENCE           TOUJANE_TITLE
+LANG_FRENCH         ""Reprendre le terrain perdu""
+LANG_GERMAN         ""Zurückeroberung""
+LANG_ITALIAN        ""Riguadagnare il terreno perduto""
+LANG_SPANISH        ""Recuperando terreno perdido""
+LANG_RUSSIAN        "'Контрнаступление'"
+LANG_POLISH         ""Odzyskiwanie straconej ziemi""
+LANG_CZECH          ""Znovuobsazení dobyté země""
+LANG_ENGLISH        ""Retaking Lost Ground""
+
+REFERENCE           TOUJANE_PLACE
+LANG_FRENCH         "Toujane, Tunisie"
+LANG_GERMAN         "Toujane, Tunesien"
+LANG_SPANISH        "Toujane, Túnez"
+LANG_RUSSIAN        "Тужен, Тунис"
+LANG_POLISH         "Tunezja, Toujane"
+LANG_CZECH          "Toujane, Tunis"
+LANG_ENGLISH        "Toujane, Tunisia"
+
+REFERENCE           TOUJANE_DATE
+LANG_FRENCH         "11 mars 1943"
+LANG_GERMAN         "11. März 1943"
+LANG_ITALIAN        "11 marzo 1943"
+LANG_SPANISH        "11 de marzo de 1943"
+LANG_RUSSIAN        "11 марта 1943"
+LANG_POLISH         "11 marca 1943 r."
+LANG_CZECH          "11. března 1943"
+LANG_ENGLISH        "March 11, 1943"
+
+REFERENCE           TOUJANE_INFO
+LANG_FRENCH         "11h00"
+LANG_GERMAN         "11:00 Uhr"
+LANG_ITALIAN        "Ore 11:00"
+LANG_SPANISH        "11:00 horas"
+LANG_RUSSIAN        "11:00"
+LANG_POLISH         "11:00"
+LANG_CZECH          "11:00"
+LANG_ENGLISH        "1100 hrs"
+
+REFERENCE           MATMATA_TITLE
+LANG_FRENCH         ""Assaut contre Matmata""
+LANG_GERMAN         ""Angriff auf Matmata""
+LANG_ITALIAN        ""Assalto a Matmata""
+LANG_SPANISH        ""Asalto a Matmata""
+LANG_RUSSIAN        "'Холмы Матмата'"
+LANG_POLISH         ""Atak na Matmate""
+LANG_CZECH          ""Útok na město Matmata""
+LANG_ENGLISH        ""Assault on Matmata""
+
+REFERENCE           MATMATA_PLACE
+LANG_FRENCH         "Matmata, Tunisie"
+LANG_GERMAN         "Matmata, Tunesien"
+LANG_SPANISH        "Matmata, Túnez"
+LANG_RUSSIAN        "Матмата, Тунис"
+LANG_POLISH         "Tunezja, Matmata"
+LANG_CZECH          "Matmata, Tunis"
+LANG_ENGLISH        "Matmata, Tunisia"
+
+REFERENCE           MATMATA_DATE
+LANG_FRENCH         "30 mars 1943"
+LANG_GERMAN         "30. März 1943"
+LANG_ITALIAN        "30 marzo 1943"
+LANG_SPANISH        "30 de marzo de 1943"
+LANG_RUSSIAN        "30 марта 1943"
+LANG_POLISH         "30 marca 1943 r."
+LANG_CZECH          "30. března 1943"
+LANG_ENGLISH        "March 30, 1943"
+
+REFERENCE           LIBYA_TITLE
+LANG_FRENCH         ""La charge des Crusaders""
+LANG_GERMAN         ""Crusader-Angriff""
+LANG_ITALIAN        ""La carica dei crociati""
+LANG_SPANISH        ""Carga de Crusader""
+LANG_RUSSIAN        "'Танковый бросок'"
+LANG_POLISH         ""Szarża Crusaderów""
+LANG_CZECH          ""Útok Crusaderů""
+LANG_ENGLISH        ""Crusader Charge""
+
+REFERENCE           LIBYA_PLACE
+LANG_FRENCH         "Nord-ouest de la Libye"
+LANG_GERMAN         "Nordwest-Libyen"
+LANG_ITALIAN        "Libia nordoccidentale"
+LANG_SPANISH        "Noroeste de Libia"
+LANG_RUSSIAN        "Северо-западная Ливия"
+LANG_POLISH         "Północno-zachodnia Libia"
+LANG_CZECH          "Severozápadní Libye"
+LANG_ENGLISH        "Northwestern Libya"
+
+REFERENCE           LIBYA_DATE
+LANG_FRENCH         "15 janvier 1943"
+LANG_GERMAN         "15. Januar 1943"
+LANG_ITALIAN        "15 gennaio 1943"
+LANG_SPANISH        "15 de enero de 1943"
+LANG_RUSSIAN        "15 января 1943"
+LANG_POLISH         "15 stycznia 1943 r."
+LANG_CZECH          "15. ledna 1943"
+LANG_ENGLISH        "January 15, 1943"
+
+REFERENCE           LIBYA_INFO
+LANG_FRENCH         "260 kilomètres au sud-est de Tripoli"
+LANG_GERMAN         "160 Meilen südöstlich von Tripolis"
+LANG_ITALIAN        "260 chilometri a sudest di Tripoli"
+LANG_SPANISH        "257 kilómetros al sureste de Trípoli"
+LANG_RUSSIAN        "160 миль к юго-востоку от Триполи"
+LANG_POLISH         "257 kilometrów na południowy-wschód od Trypolisu"
+LANG_CZECH          "300 km jihovýchodně od Tripoli"
+LANG_ENGLISH        "160 miles southeast of Tripoli"
+
+REFERENCE           88RIDGE_TITLE
+LANG_FRENCH         ""La Crête des 88""
+LANG_GERMAN         "88er-Kamm"
+LANG_ITALIAN        ""Rilievo 88""
+LANG_SPANISH        ""Cresta 88""
+LANG_RUSSIAN        "'Высота 88'"
+LANG_POLISH         ""Grzbiet 88""
+LANG_CZECH          ""Hřeben 88""
+LANG_ENGLISH        ""88 Ridge""
+
+REFERENCE           88RIDGE_PLACE
+LANG_FRENCH         "Nord-ouest de la Libye"
+LANG_GERMAN         "Nordwest-Libyen"
+LANG_ITALIAN        "Libia nordoccidentale"
+LANG_SPANISH        "Noroeste de Libia"
+LANG_RUSSIAN        "Северо-западная Ливия"
+LANG_POLISH         "Północno-zachodnia Libia"
+LANG_CZECH          "Severozápadní Libye"
+LANG_ENGLISH        "Northwestern Libya"
+
+REFERENCE           88RIDGE_DATE
+LANG_FRENCH         "18 janvier 1943"
+LANG_GERMAN         "18. Januar 1943"
+LANG_ITALIAN        "18 gennaio 1943"
+LANG_SPANISH        "18 de enero de 1943"
+LANG_RUSSIAN        "18 января 1943"
+LANG_POLISH         "19 stycznia 1943 rok"
+LANG_CZECH          "18. ledna 1943"
+LANG_ENGLISH        "January 18, 1943"
+
+REFERENCE           88RIDGE_INFO
+LANG_FRENCH         "100 kilomètres au sud-est de Tripoli"
+LANG_GERMAN         "65 Meilen südöstlich von Tripolis"
+LANG_ITALIAN        "100 chilometri a sudest di Tripoli"
+LANG_SPANISH        "104 kilómetros al sureste de Trípoli"
+LANG_RUSSIAN        "65 миль к юго-востоку от Триполи"
+LANG_POLISH         "105 kilometrów na południowy wschód od Trypolisu"
+LANG_CZECH          "90 km jihovýchodně od Tripoli"
+LANG_ENGLISH        "65 miles southeast of Tripoli"
+
+REFERENCE           DUHOC_ASSAULT_TITLE
+LANG_FRENCH         ""La prise de la Pointe du Hoc""
+LANG_GERMAN         ""Die Schlacht von Pointe du Hoc""
+LANG_ITALIAN        ""La battaglia di Pointe du Hoc""
+LANG_SPANISH        ""La batalla de Pointe du Hoc""
+LANG_RUSSIAN        "'Бой за Пуэнт-дю-Хок'"
+LANG_POLISH         ""Bitwa o Pointe du Hoc""
+LANG_CZECH          ""Bitva u Pointe du Hoc""
+LANG_ENGLISH        ""The Battle of Pointe du Hoc""
+
+REFERENCE           DUHOC_ASSAULT_PLACE
+LANG_FRENCH         "Normandie, France"
+LANG_GERMAN         "Normandie, Frankreich"
+LANG_ITALIAN        "Normandia, Francia"
+LANG_SPANISH        "Normandía, Francia"
+LANG_RUSSIAN        "Нормандия, Франция"
+LANG_POLISH         "Francja, Normandia"
+LANG_CZECH          "Normandie, Francie"
+LANG_ENGLISH        "Normandy, France"
+
+REFERENCE           DUHOC_ASSAULT_DATE
+LANG_FRENCH         "6 juin 1944"
+LANG_GERMAN         "6. Juni 1944"
+LANG_ITALIAN        "6 giugno 1944"
+LANG_SPANISH        "6 de junio de 1944"
+LANG_RUSSIAN        "6 июня 1944"
+LANG_POLISH         "6 czerwca 1944 r."
+LANG_CZECH          "6. června 1944"
+LANG_ENGLISH        "June 6, 1944"
+
+REFERENCE           DUHOC_ASSAULT_INFO
+LANG_FRENCH         "5 kilomètres à l'ouest d'Omaha Beach"
+LANG_GERMAN         "3 Meilen westlich von Omaha Beach"
+LANG_ITALIAN        "5 chilometri a ovest di Omaha Beach"
+LANG_SPANISH        "5 kilómetros al oeste de la playa de Omaha"
+LANG_RUSSIAN        "3 мили к западу от плацдарма 'Омаха-бич'"
+LANG_POLISH         "5 kilometrów na zachód od plaży Omaha"
+LANG_CZECH          "5 km západně od pláže Omaha"
+LANG_ENGLISH        "3 miles west of Omaha Beach"
+
+REFERENCE           DUHOC_DEFEND_TITLE
+LANG_FRENCH         ""Retraite ? Plutôt une progression dans une autre direction""
+LANG_GERMAN         ""Rückzug? Wir rücken in eine andere Richtung vor!""
+LANG_ITALIAN        ""Ritirata? Stiamo avanzando in un'altra direzione""
+LANG_SPANISH        ""¿Retirada? Estamos avanzando en otra dirección""
+LANG_RUSSIAN        "'Отступление? Мы наступаем, но в другом направлении.'"
+LANG_POLISH         ""Odwrót? Po prostu nacieramy w innym kierunku""
+LANG_CZECH          ""Ústup? Postupujeme jiným směrem""
+LANG_ENGLISH        ""Retreat? We're Advancing In Another Direction""
+
+REFERENCE           DUHOC_DEFEND_PLACE
+LANG_FRENCH         "Normandie, France"
+LANG_GERMAN         "Normandie, Frankreich"
+LANG_ITALIAN        "Normandia, Francia"
+LANG_SPANISH        "Normandía, Francia"
+LANG_RUSSIAN        "Нормандия, Франция"
+LANG_POLISH         "Francja, Normandia"
+LANG_CZECH          "Normandie, Francie"
+LANG_ENGLISH        "Normandy, France"
+
+REFERENCE           DUHOC_DEFEND_DATE
+LANG_FRENCH         "7 juin 1944"
+LANG_GERMAN         "7. Juni 1944"
+LANG_ITALIAN        "7 giugno 1944"
+LANG_SPANISH        "7 de junio de 1944"
+LANG_RUSSIAN        "7 июня 1944 года"
+LANG_POLISH         "7 czerwca 1944 r."
+LANG_CZECH          "7. června 1944"
+LANG_ENGLISH        "June 7, 1944"
+
+REFERENCE           SILOTOWN_ASSAULT_TITLE
+LANG_FRENCH         ""Le silo""
+LANG_GERMAN         ""Der Silo""
+LANG_ITALIAN        ""Il silo""
+LANG_SPANISH        ""El silo""
+LANG_RUSSIAN        "'Зернохранилище'"
+LANG_POLISH         ""Silos""
+LANG_CZECH          ""Silo""
+LANG_ENGLISH        ""The Silo""
+
+REFERENCE           SILOTOWN_ASSAULT_PLACE
+LANG_GERMAN         "Beaumont-Hague, Frankreich"
+LANG_ITALIAN        "Beaumont-Hague, Francia"
+LANG_SPANISH        "Beaumont-Hague, Francia"
+LANG_RUSSIAN        "Бомон-Гаага, Франция"
+LANG_POLISH         "Francja, Beaumont-Hague"
+LANG_CZECH          "Beaumont-Hague, Francie"
+LANG_ENGLISH        "Beaumont-Hague, France"
+
+REFERENCE           SILOTOWN_ASSAULT_DATE
+LANG_FRENCH         "14 juillet 1944"
+LANG_GERMAN         "14. Juli 1944"
+LANG_ITALIAN        "14 luglio 1944"
+LANG_SPANISH        "14 de julio de 1944"
+LANG_RUSSIAN        "14 июля 1944 года"
+LANG_POLISH         "14 lipca 1944 r."
+LANG_CZECH          "14. července 1944"
+LANG_ENGLISH        "July 14, 1944"
+
+REFERENCE           BELTOT_TITLE
+LANG_FRENCH         ""Prisonniers de guerre""
+LANG_GERMAN         ""Kriegsgefangene""
+LANG_ITALIAN        ""Prigionieri di guerra""
+LANG_SPANISH        ""Prisioneros de guerra""
+LANG_RUSSIAN        "'Военнопленные'"
+LANG_POLISH         ""Jeńcy wojenni""
+LANG_CZECH          ""Váleční zajatci""
+LANG_ENGLISH        ""Prisoners of War""
+
+REFERENCE           BELTOT_PLACE
+LANG_GERMAN         "Beltot, Frankreich"
+LANG_ITALIAN        "Beltot, Francia"
+LANG_SPANISH        "Beltot, Francia"
+LANG_RUSSIAN        "Бельто, Франция"
+LANG_POLISH         "Francja, Beltot"
+LANG_CZECH          "Beltot, Francie"
+LANG_ENGLISH        "Beltot, France"
+
+REFERENCE           BELTOT_DATE
+LANG_FRENCH         "11 juin 1944"
+LANG_GERMAN         "11. Juni 1944"
+LANG_ITALIAN        "11 giugno 1944"
+LANG_SPANISH        "11 de junio de 1944"
+LANG_RUSSIAN        "11 июня 1944"
+LANG_POLISH         "11 czerwca 1944 r."
+LANG_CZECH          "11. června 1944"
+LANG_ENGLISH        "June 11th, 1944"
+
+REFERENCE           BELTOT_INFO
+LANG_FRENCH         "30 kilomètres à l'est de Caen"
+LANG_GERMAN         "18 Meilen östlich von Caen"
+LANG_ITALIAN        "30 chilometri a est di Caen"
+LANG_SPANISH        "29 kilómetros al este de Caen"
+LANG_RUSSIAN        "18 миль к востоку от Кана"
+LANG_POLISH         "29 kilometrów na wschód od Caen"
+LANG_CZECH          "30 km východně od Caen"
+LANG_ENGLISH        "18 miles east of Caen"
+
+REFERENCE           CROSSROADS_TITLE
+LANG_FRENCH         ""Les carrefours""
+LANG_GERMAN         ""Die Kreuzung""
+LANG_ITALIAN        ""Gli incroci""
+LANG_SPANISH        ""El cruce""
+LANG_RUSSIAN        "'Перекресток'"
+LANG_POLISH         ""Skrzyżowanie""
+LANG_CZECH          ""Křižovatky""
+LANG_ENGLISH        ""The Crossroads""
+
+REFERENCE           CROSSROADS_PLACE
+LANG_GERMAN         "Anctoville, Frankreich"
+LANG_ITALIAN        "Anctoville, Francia"
+LANG_SPANISH        "Anctoville, Francia"
+LANG_RUSSIAN        "Анктовиль, Франция"
+LANG_POLISH         "Francja, Anctoville"
+LANG_CZECH          "Anctoville, Francie"
+LANG_ENGLISH        "Anctoville, France"
+
+REFERENCE           CROSSROADS_DATE
+LANG_FRENCH         "12 juin 1944"
+LANG_GERMAN         "12. Juni 1944"
+LANG_ITALIAN        "12 giugno 1944"
+LANG_SPANISH        "12 de junio de 1944"
+LANG_RUSSIAN        "12 июня 1944"
+LANG_POLISH         "12 czerwca 1944 r."
+LANG_CZECH          "12. června 1944"
+LANG_ENGLISH        "June 12th, 1944"
+
+REFERENCE           CROSSROADS_INFO
+LANG_FRENCH         "27 kilomètres de Caen"
+LANG_GERMAN         "17 Meilen östlich von Caen"
+LANG_ITALIAN        "28 chilometri a est di Caen"
+LANG_SPANISH        "27 kilómetros al este de Caen"
+LANG_RUSSIAN        "17 миль к востоку от Кана"
+LANG_POLISH         "27 kilometrów na wschód od Caen"
+LANG_CZECH          "27 km východně od Caen"
+LANG_ENGLISH        "17 miles east of Caen"
+
+REFERENCE           NEWVILLERS_TITLE
+LANG_FRENCH         ""Le Tigre""
+LANG_GERMAN         ""Der Tiger""
+LANG_ITALIAN        ""Il Tiger""
+LANG_SPANISH        ""El Tiger""
+LANG_RUSSIAN        "'Тигр'"
+LANG_POLISH         ""Tygrys""
+LANG_CZECH          ""Tank Tiger""
+LANG_ENGLISH        ""The Tiger""
+
+REFERENCE           NEWVILLERS_PLACE
+LANG_FRENCH         "St Louet, France"
+LANG_GERMAN         "St. Louet, Frankreich"
+LANG_ITALIAN        "St. Louet, Francia"
+LANG_SPANISH        "St. Louet, Francia"
+LANG_RUSSIAN        "Сен-Луэ, Франция"
+LANG_POLISH         "Francja, St. Louet"
+LANG_CZECH          "St. Louet, Francie"
+LANG_ENGLISH        "St. Louet, France"
+
+REFERENCE           NEWVILLERS_DATE
+LANG_FRENCH         "12 juin 1944"
+LANG_GERMAN         "12. Juni 1944"
+LANG_ITALIAN        "12 giugno 1944"
+LANG_SPANISH        "12 de junio de 1944"
+LANG_RUSSIAN        "12 июня 1944"
+LANG_POLISH         "12 czerwca 1944 r."
+LANG_CZECH          "12. června 1944"
+LANG_ENGLISH        "June 12th, 1944"
+
+REFERENCE           NEWVILLERS_INFO
+LANG_FRENCH         "25 kilomètres à l'est de Caen"
+LANG_GERMAN         "15 Meilen östlich von Caen"
+LANG_ITALIAN        "24 chilometri a est di Caen"
+LANG_SPANISH        "24 kilómetros al este de Caen"
+LANG_RUSSIAN        "15 миль к востоку от Кана"
+LANG_POLISH         "24 kilometry na wschód od Caen"
+LANG_CZECH          "24 km východně od Caen"
+LANG_ENGLISH        "15 miles east of Caen"
+
+REFERENCE           BREAKOUT_TITLE
+LANG_FRENCH         ""La Brigade""
+LANG_GERMAN         "Die Brigade-Anweisung"
+LANG_ITALIAN        ""La scatola della brigata""
+LANG_SPANISH        ""La carga de la brigada""
+LANG_RUSSIAN        "'Коробочка'"
+LANG_POLISH         ""Kwadrat brygady""
+LANG_CZECH          ""Brigáda""
+LANG_ENGLISH        ""The Brigade Box""
+
+REFERENCE           BREAKOUT_PLACE
+LANG_GERMAN         "Amayé-sur-Seulles, Frankreich"
+LANG_ITALIAN        "Amaye sur Seulles, Francia"
+LANG_SPANISH        "Amaye sur Seulles, Francia"
+LANG_RUSSIAN        "Амайе сюр Сойль, Франция"
+LANG_POLISH         "Francja, Amaye sur Seulles"
+LANG_CZECH          "Amaye sur Seulles, Francie"
+LANG_ENGLISH        "Amaye sur Seulles, France"
+
+REFERENCE           BREAKOUT_DATE
+LANG_FRENCH         "14 juin 1944"
+LANG_GERMAN         "14. Juni 1944"
+LANG_ITALIAN        "14 giugno 1944"
+LANG_SPANISH        "14 de junio de 1944"
+LANG_RUSSIAN        "14 июня 1944"
+LANG_POLISH         "14 czerwca 1944 r."
+LANG_CZECH          "14. června 1944"
+LANG_ENGLISH        "June 14th, 1944"
+
+REFERENCE           BERGSTEIN_TITLE
+LANG_FRENCH         ""Vers la colline 400""
+LANG_GERMAN         ""Zum Hügel""
+LANG_ITALIAN        ""Verso la collina 400""
+LANG_SPANISH        ""Cerca de la Colina 400""
+LANG_RUSSIAN        "'У высоты 400'"
+LANG_POLISH         ""W pobliżu wzgórza 400""
+LANG_CZECH          ""Postup ke kótě 400""
+LANG_ENGLISH        ""Approaching Hill 400""
+
+REFERENCE           BERGSTEIN_PLACE
+LANG_FRENCH         "Bergstein, Allemagne"
+LANG_GERMAN         "Bergstein, Deutschland"
+LANG_ITALIAN        "Bergstein, Germania"
+LANG_SPANISH        "Bergstein, Alemania"
+LANG_RUSSIAN        "Бергштайн, Германия"
+LANG_POLISH         "Niemcy, Bergstein"
+LANG_CZECH          "Bergstein, Německo"
+LANG_ENGLISH        "Bergstein, Germany"
+
+REFERENCE           BERGSTEIN_DATE
+LANG_FRENCH         "6 décembre 1944"
+LANG_GERMAN         "6. Dezember 1944"
+LANG_ITALIAN        "6 dicembre 1944"
+LANG_SPANISH        "6 de diciembre de 1944"
+LANG_RUSSIAN        "6 декабря 1944"
+LANG_POLISH         "6 grudnia 1944 r."
+LANG_CZECH          "6. prosince 1944"
+LANG_ENGLISH        "December 6, 1944"
+
+REFERENCE           HILL400_ASSAULT_TITLE
+LANG_FRENCH         ""Les Rangers ouvrent la voie""
+LANG_GERMAN         "Die Ranger übernehmen"
+LANG_ITALIAN        ""Ranger, fate strada""
+LANG_SPANISH        ""Los ranger siempre en cabeza""
+LANG_RUSSIAN        "'Рейнджеры идут первыми'"
+LANG_POLISH         ""Rangersi przodem""
+LANG_CZECH          ""Rangers jdou v čele""
+LANG_ENGLISH        ""Rangers Lead The Way""
+
+REFERENCE           HILL400_ASSAULT_PLACE
+LANG_FRENCH         "Bergstein, Allemagne"
+LANG_GERMAN         "Bergstein, Deutschland"
+LANG_ITALIAN        "Bergstein, Germania"
+LANG_SPANISH        "Bergstein, Alemania"
+LANG_RUSSIAN        "Бергштайн, Германия"
+LANG_POLISH         "Niemcy, Bergstein"
+LANG_CZECH          "Bergstein, Německo"
+LANG_ENGLISH        "Bergstein, Germany"
+
+REFERENCE           HILL400_ASSAULT_DATE
+LANG_FRENCH         "7 décembre 1944"
+LANG_GERMAN         "7. Dezember 1944"
+LANG_ITALIAN        "7 dicembre 1944"
+LANG_SPANISH        "7 de diciembre de 1944"
+LANG_RUSSIAN        "7 декабря 1944"
+LANG_POLISH         "7 grudnia 1944 r."
+LANG_CZECH          "7. prosince 1944"
+LANG_ENGLISH        "December 7, 1944"
+
+REFERENCE           HILL400_ASSAULT_INFO
+LANG_FRENCH         "Au pied de la colline 400"
+LANG_GERMAN         "Am Fuß des Hügels"
+LANG_ITALIAN        "Alla base della collina 400"
+LANG_SPANISH        "Al pie de la Colina 400"
+LANG_RUSSIAN        "У подножия высоты 400"
+LANG_POLISH         "U podnóża wzgórza 400"
+LANG_CZECH          "Základna na kótě 400"
+LANG_ENGLISH        "At the base of Hill 400"
+
+REFERENCE           HILL400_DEFEND_TITLE
+LANG_FRENCH         ""La bataille de la colline 400""
+LANG_GERMAN         ""Die Schlacht um den Hügel""
+LANG_ITALIAN        ""La battaglia per la collina 400""
+LANG_SPANISH        ""La batalla de la Colina 400""
+LANG_RUSSIAN        "'Бой за высоту 400'"
+LANG_POLISH         ""Bitwa o Wzgórze 400""
+LANG_CZECH          ""bitva o kótu 400""
+LANG_ENGLISH        ""The Battle for Hill 400""
+
+REFERENCE           HILL400_DEFEND_PLACE
+LANG_FRENCH         "Bergstein, Allemagne"
+LANG_GERMAN         "Bergstein, Deutschland"
+LANG_ITALIAN        "Bergstein, Germania"
+LANG_SPANISH        "Bergstein, Alemania"
+LANG_RUSSIAN        "Бергштайн, Германия"
+LANG_POLISH         "Niemcy, Bergstein"
+LANG_CZECH          "Bergstein, Německo"
+LANG_ENGLISH        "Bergstein, Germany"
+
+REFERENCE           HILL400_DEFEND_DATE
+LANG_FRENCH         "8 décembre 1944"
+LANG_GERMAN         "8. Dezember 1944"
+LANG_ITALIAN        "8 dicembre 1944"
+LANG_SPANISH        "8 de diciembre de 1944"
+LANG_RUSSIAN        "8 декабря 1944"
+LANG_POLISH         "8 grudnia 1944 r."
+LANG_CZECH          "8. prosince 1944"
+LANG_ENGLISH        "December 8, 1944"
+
+REFERENCE           RHINE_TITLE
+LANG_FRENCH         ""La traversée du Rhin""
+LANG_GERMAN         ""Die Rheinüberquerung""
+LANG_ITALIAN        ""L'attraversamento del Reno""
+LANG_SPANISH        ""Cruzando el Rin""
+LANG_RUSSIAN        "'Переправа через Рейн'"
+LANG_POLISH         ""Przeprawa przez Ren""
+LANG_CZECH          ""Překročení Rýna""
+LANG_ENGLISH        ""Crossing the Rhine""
+
+REFERENCE           RHINE_PLACE
+LANG_FRENCH         "Wallendar, Allemagne"
+LANG_GERMAN         "Vallendar, Deutschland"
+LANG_ITALIAN        "Wallendar, Germania"
+LANG_SPANISH        "Wallendar, Alemania"
+LANG_RUSSIAN        "Валлендар, Германия"
+LANG_POLISH         "Niemcy, Wallendar"
+LANG_CZECH          "Wallendar, Německo"
+LANG_ENGLISH        "Wallendar, Germany"
+
+REFERENCE           RHINE_DATE
+LANG_FRENCH         "24 mars 1945"
+LANG_GERMAN         "24. März 1945"
+LANG_ITALIAN        "24 marzo 1945"
+LANG_SPANISH        "24 de marzo de 1945"
+LANG_RUSSIAN        "24 марта 1945"
+LANG_POLISH         "24 marca 1945 r."
+LANG_CZECH          "24. března 1945"
+LANG_ENGLISH        "March 24, 1945"
+
+
+ENDMARKER
+
+

@@ -1,0 +1,39 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           "Strings used in Matmata go in this file."
+
+REFERENCE           USE_FLAKVEIRLING
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour tirer avec le Flakvierling"
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um das Luftabwehrgeschütz zu benutzen."
+LANG_ITALIAN        "Premi USA [&&1] per usare il cannone antiaereo."
+LANG_SPANISH        "Pulsa USAR [&&1] para usar el Flak Vierling."
+LANG_RUSSIAN        "Чтобы занять место стрелка, нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby użyć działka plot."
+LANG_CZECH          "Protileteckou zbraň použiješ stiskem POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to use the Anti-Aircraft gun."
+
+REFERENCE           APPROACH_AA_GUN
+LANG_FRENCH         "Approchez-vous du canon anti-aérien et appuyez sur UTILISER [[{+activate}]]."
+LANG_GERMAN         "Laufen Sie auf die Luftabwehrkanone zu\nund drücken Sie BENUTZEN [[{+activate}]]."
+LANG_ITALIAN        "Avvicinati al cannone antiaereo e premi USA [[{+activate}]]."
+LANG_SPANISH        "Acércate al antiaéreo y pulsa USAR [{+activate}]."
+LANG_RUSSIAN        "Подойдите к зенитке и нажмите ИСПОЛЬЗОВАТЬ [[{+activate}]]."
+LANG_POLISH         "Podejdź do działka przeciwlotniczego i naciśnij UŻYJ [[{+activate}]]."
+LANG_CZECH          "Dostaň se k protiletecké zbrani a stiskni POUŽÍT [[{+activate}]]."
+LANG_ENGLISH        "Approach the Anti-Aircraft gun and push USE [[{+activate}]]."
+
+
+ENDMARKER
+
+

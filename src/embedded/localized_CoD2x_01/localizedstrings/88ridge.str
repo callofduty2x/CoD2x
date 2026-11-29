@@ -1,0 +1,89 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DESTROY_FLAK88_POSITIONS
+LANG_FRENCH         "Détruisez les canons anti-aériens sur la crête. [Il en reste &&1]"
+LANG_GERMAN         "Zerstören Sie die Flak 88-Stellungen am Kamm [&&1 übrig]."
+LANG_ITALIAN        "Distruggi le postazioni Flak 88 presso la cresta. [ancora &&1]"
+LANG_SPANISH        "Destruye las posiciones de Flak 88 a lo largo de la cresta. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте расчеты зенитных орудий. Осталось: [&&1]."
+LANG_POLISH         "Zniszcz pozycje dział Flak 88 na grzbiecie.  [Zostało: &&1]."
+LANG_CZECH          "Znič pozice Flak88 podél hřebenu [zbývá &&1]."
+LANG_ENGLISH        "Destroy Flak88 positions along the ridge. [&&1 remaining]"
+
+REFERENCE           DESTROY_DEFENDING_PANZER
+LANG_FRENCH         "Détruisez les Panzer II. [Il en reste &&1]"
+LANG_GERMAN         "Zerstören Sie die verteidigenden Panzer II [&&1 übrig]."
+LANG_ITALIAN        "Distruggi i carri Panzer II in difesa. [ancora &&1]"
+LANG_SPANISH        "Destruye los tanques Panzer II defensores. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте танки Panzer II. Осталось: [&&1]."
+LANG_POLISH         "Zniszcz czołgi Panzer II.  [Zostało: &&1]."
+LANG_CZECH          "Znič bránící tanky Panzer II [zbývá &&1]."
+LANG_ENGLISH        "Destroy defending Panzer II tanks. [&&1 remaining]"
+
+REFERENCE           FOLLOW_TANK_SQUAD_TO
+LANG_FRENCH         "Prenez les canons anti-aériens à revers."
+LANG_GERMAN         "Flankieren Sie die Flak-Positionen."
+LANG_ITALIAN        "Aggira le postazioni Flak."
+LANG_SPANISH        "Flanquea las posiciones antiaéreas."
+LANG_RUSSIAN        "Обойдите с фланга батарею зенитных орудий."
+LANG_POLISH         "Zajdź pozycje dział z flanki."
+LANG_CZECH          "Objeď pozice kanónu Flak."
+LANG_ENGLISH        "Flank the Flak Gun positions."
+
+REFERENCE           DESTROY_THE_SUPPLY_PILES
+LANG_FRENCH         "Détruisez les stocks de ravitaillement. [Il en reste &&1]"
+LANG_GERMAN         "Zerstören Sie die Vorräte [&&1 übrig]."
+LANG_ITALIAN        "Distruggi i rifornimenti. [ancora &&1]"
+LANG_SPANISH        "Destruye las reservas de suministros. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте вражеские склады. Осталось: [&&1]."
+LANG_POLISH         "Zniszcz pozostałe zapasy.  [Zostało: &&1]."
+LANG_CZECH          "Znič zásoby munice [zbývá &&1]."
+LANG_ENGLISH        "Destroy the supply piles. [&&1 remaining]"
+
+REFERENCE           DESTROY_FLAK88_POSITIONSDONE
+LANG_FRENCH         "Eliminez les DCA de 88 le long de la crête."
+LANG_GERMAN         "Zerstören Sie die Flak 88-Stellungen entlang des Kamms."
+LANG_ITALIAN        "Distruggi le postazioni Flak 88 presso la cresta."
+LANG_SPANISH        "Destruye las posiciones de Flak 88 a lo largo de la cresta."
+LANG_RUSSIAN        "Уничтожьте расчеты зенитных орудий."
+LANG_POLISH         "Zniszcz pozycje dział Flak 88 na grzbiecie."
+LANG_CZECH          "Znič pozice Flak88 podél hřebenu."
+LANG_ENGLISH        "Destroy Flak88 positions along the ridge."
+
+REFERENCE           DESTROY_DEFENDING_PANZERDONE
+LANG_FRENCH         "Détruisez les Panzer II en défense."
+LANG_GERMAN         "Zerstören Sie die verteidigenden Panzer II."
+LANG_ITALIAN        "Distruggi i carri Panzer II in difesa."
+LANG_SPANISH        "Destruye los tanques Panzer II defensores."
+LANG_RUSSIAN        "Уничтожьте танки Panzer II."
+LANG_POLISH         "Zniszcz czołgi Panzer II.  "
+LANG_CZECH          "Znič bránící tanky Panzer II."
+LANG_ENGLISH        "Destroy defending Panzer II tanks."
+
+REFERENCE           PANZER_TANKS_ARE_HEAVILY
+LANG_FRENCH         "Les Panzer sont lourdement blindés à l'avant. Essayez de les toucher par l'arrière."
+LANG_GERMAN         "Panzer sind vorne besonders gut gepanzert. Treffen Sie sie von der Seite oder von hinten."
+LANG_ITALIAN        "I carri armati Panzer sono fortemente corazzati sul davanti. Prova a colpirli di lato o sul retro."
+LANG_SPANISH        "Los tanques Panzer tienen un blindaje muy grueso por delante, trata de darles por un flanco o por detrás."
+LANG_RUSSIAN        "Немецкие танки очень тяжело бронированы с фронта. Пытайтесь поражать их с фланга или с тыла."
+LANG_POLISH         "Niemieckie czołgi są z przodu mocno opancerzone. Spróbuj trafić je z boku lub z tyłu."
+LANG_CZECH          "Tanky Panzer jsou zepředu silně pancéřovány, pokus se je zasáhnout ze strany nebo zezadu."
+LANG_ENGLISH        "Panzer tanks are heavily armored in the front, try to hit them in the side or rear."
+
+
+ENDMARKER
+
+

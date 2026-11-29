@@ -1,0 +1,39 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           "Strings used in toujane go in this file."
+
+REFERENCE           GETIN_ARMOREDCAR
+LANG_FRENCH         "Maintenez UTILISER [&&1] pour monter dans le véhicule blindé."
+LANG_GERMAN         "Halten Sie BENUTZEN [&&1], um in den Panzerwagen zu steigen"
+LANG_ITALIAN        "Tieni premuto USA [&&1] per salire sul blindato."
+LANG_SPANISH        "Mantén pulsado USAR [&&1] para subir al vehículo blindado."
+LANG_RUSSIAN        "Нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1], чтобы войти в броневик."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby wejść do transportera."
+LANG_CZECH          "Chceš-li nastoupit do obrněného vozidla, stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Hold USE [&&1] to enter the armored car"
+
+REFERENCE           TOGGLE_WEAPONS
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour changer d'arme à bord du véhicule blindé."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um im Panzerwagen die Waffe zu wechseln."
+LANG_ITALIAN        "Premi USA [&&1] per cambiare arma all'interno del blindato."
+LANG_SPANISH        "Pulsa USAR [&&1] para cambiar de arma estando en el vehículo blindado."
+LANG_RUSSIAN        "Чтобы сменить оружие, находясь в броневике, нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1]."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby zmienić broń w pojeździe opancerzonym."
+LANG_CZECH          "Chceš-li přepnout mezi zbraněmi v obrněném vozidle, stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to toggle weapons while in the armored car."
+
+
+ENDMARKER
+
+

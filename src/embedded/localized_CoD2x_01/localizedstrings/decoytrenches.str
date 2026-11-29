@@ -1,0 +1,139 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in decoytrenches go in this file."
+
+REFERENCE           OBJ_RENDEZVOUSBREN
+LANG_FRENCH         "Rejoignez le capitaine Price au point de ralliement."
+LANG_GERMAN         "Treffen Sie Captain Price am Sammelpunkt."
+LANG_ITALIAN        "Incontrati con il capitano Price al punto di ritrovo."
+LANG_SPANISH        "Reúnete con el capitán Price en el punto de encuentro."
+LANG_RUSSIAN        "Доберитесь до сборного пункта и найдите капитана Прайса."
+LANG_POLISH         "Spotkaj się z kapitanem Price'em w punkcie zbiórki."
+LANG_CZECH          "Sejdi se s kapitánem Pricem."
+LANG_ENGLISH        "Rendezvous with Captain Price at the rally point."
+
+REFERENCE           OBJ_RENDEZVOUSDEPOT
+LANG_FRENCH         "Retrouvez le Capitaine Price près du dépôt."
+LANG_GERMAN         "Treffen Sie sich mit Captain Price am Depot."
+LANG_ITALIAN        "Incontrati con il capitano Price presso il deposito."
+LANG_SPANISH        "Reúnete con el capitán Price cerca del depósito."
+LANG_RUSSIAN        "Найдите капитана Прайса у склада."
+LANG_POLISH         "Spotkaj się z kapitanem Price'em w pobliżu składu."
+LANG_CZECH          "Sejdi se s kapitánem Pricem poblíž skladiště."
+LANG_ENGLISH        "Rendezvous with Captain Price near the depot."
+
+REFERENCE           OBJ_FLAK88
+LANG_FRENCH         "Détruisez le canon antiaérien."
+LANG_GERMAN         "Zerstören Sie das Flak-Geschütz."
+LANG_ITALIAN        "Distruggi il cannone antiaereo."
+LANG_SPANISH        "Destruye el cañón antiaéreo."
+LANG_RUSSIAN        "Уничтожьте зенитное орудие."
+LANG_POLISH         "Zniszcz działo plot."
+LANG_CZECH          "Znič protiletadlový kanón."
+LANG_ENGLISH        "Destroy the flak gun."
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_FRENCH         "Neutralisez les positions fortifiées ennemies. [Il en reste &&1]"
+LANG_GERMAN         "Neutralisieren Sie die befestigten Stellungen des Feindes [&&1 übrig]."
+LANG_ITALIAN        "Neutralizza le postazioni nemiche. [ancora &&1]"
+LANG_SPANISH        "Neutraliza los puntos fuertes enemigos. [&&1 restantes]"
+LANG_RUSSIAN        "Подавите вражеские огневые точки. [Осталось: &&1.]"
+LANG_POLISH         "Zlikwiduj punkty oporu. [Zostało: &&1]"
+LANG_CZECH          "Neutralizuj nepřátelská stanoviště. [zbývá &&1]"
+LANG_ENGLISH        "Neutralize the enemy hard points. [&&1 remaining]"
+
+REFERENCE           OBJ_HARDPOINTSDONE
+LANG_FRENCH         "Neutralisez les positions fortifiées ennemies."
+LANG_GERMAN         "Neutralisieren Sie die befestigten Stellungen des Feindes."
+LANG_ITALIAN        "Neutralizza le postazioni nemiche."
+LANG_SPANISH        "Neutraliza los puntos fuertes enemigos."
+LANG_RUSSIAN        "Подавите вражеские огневые точки."
+LANG_POLISH         "Zlikwiduj punkty oporu."
+LANG_CZECH          "Neutralizuj nepřátelská stanoviště."
+LANG_ENGLISH        "Neutralize the enemy hard points."
+
+REFERENCE           OBJ_DOCUMENTS
+LANG_FRENCH         "Fouillez le bunker à la recherche de documents ennemis. [Il en reste &&1]"
+LANG_GERMAN         "Suchen Sie im Bunker nach feindlichen Dokumenten [&&1 übrig]."
+LANG_ITALIAN        "Ispeziona il bunker alla ricerca di documenti del nemico. [ancora &&1]"
+LANG_SPANISH        "Registra el búnker en busca de documentos enemigos. [&&1 restantes]"
+LANG_RUSSIAN        "Найдите в бункере документы противника. [Осталось: &&1.]"
+LANG_POLISH         "Przetrząśnij bunkier w poszukiwaniu dokumentów. [Zostało: &&1]"
+LANG_CZECH          "Najdi v bunkru dokumenty nepřítele. [zbývá &&1]"
+LANG_ENGLISH        "Search the bunker for enemy documents. [&&1 remaining]"
+
+REFERENCE           OBJ_DOCUMENTSDONE
+LANG_FRENCH         "Fouillez le bunker à la recherche de documents ennemis."
+LANG_GERMAN         "Suchen Sie im Bunker nach feindlichen Dokumenten."
+LANG_ITALIAN        "Ispeziona il bunker alla ricerca di documenti del nemico."
+LANG_SPANISH        "Registra el búnker en busca de documentos enemigos."
+LANG_RUSSIAN        "Найдите в бункере документы противника."
+LANG_POLISH         "Przetrząśnij bunkier w poszukiwaniu dokumentów."
+LANG_CZECH          "Najdi v bunkru dokumenty nepřítele."
+LANG_ENGLISH        "Search the bunker for enemy documents."
+
+REFERENCE           OBJ_STOCKPILES
+LANG_FRENCH         "Détruisez les stocks de munitions. [Il en reste &&1]"
+LANG_GERMAN         "Zerstören Sie die Munitionslager [&&1 übrig]."
+LANG_ITALIAN        "Distruggi le munizioni. [ancora &&1]"
+LANG_SPANISH        "Destruye las reservas de munición. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте склады боеприпасов. [Осталось: &&1.]"
+LANG_POLISH         "Zniszcz zapasy amunicji. [Zostało: &&1]"
+LANG_CZECH          "Znič zásoby munice. [zbývá &&1]"
+LANG_ENGLISH        "Destroy the ammo stockpiles. [&&1 remaining]"
+
+REFERENCE           OBJ_STOCKPILESDONE
+LANG_FRENCH         "Détruisez les stocks de munitions. "
+LANG_GERMAN         "Zerstören Sie die Munitionslager."
+LANG_ITALIAN        "Distruggi le munizioni."
+LANG_SPANISH        "Destruye las reservas de munición."
+LANG_RUSSIAN        "Уничтожьте склады боеприпасов."
+LANG_POLISH         "Zniszcz zapasy amunicji."
+LANG_CZECH          "Znič zásoby munice."
+LANG_ENGLISH        "Destroy the ammo stockpiles."
+
+REFERENCE           OBJ_FUELCACHES
+LANG_FRENCH         "Détruisez les barils de carburant. [Il en reste &&1]"
+LANG_GERMAN         "Zerstören Sie die Treibstofffässer [&&1 übrig]."
+LANG_ITALIAN        "Distruggi i serbatoi di carburante. [ancora &&1]"
+LANG_SPANISH        "Destruye los barriles de combustible. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте бочки с топливом. [Осталось: &&1.]"
+LANG_POLISH         "Zniszcz beczki z paliwem. [Zostało: &&1]"
+LANG_CZECH          "Znič barely s palivem. [zbývá &&1]"
+LANG_ENGLISH        "Destroy the fuel barrels. [&&1 remaining]"
+
+REFERENCE           OBJ_FUELCACHESDONE
+LANG_FRENCH         "Détruisez les barils de carburant. "
+LANG_GERMAN         "Zerstören Sie die Treibstofffässer."
+LANG_ITALIAN        "Distruggi i serbatoi di carburante."
+LANG_SPANISH        "Destruye los barriles de combustible."
+LANG_RUSSIAN        "Уничтожьте бочки с топливом."
+LANG_POLISH         "Zniszcz beczki z paliwem. "
+LANG_CZECH          "Znič barely s palivem."
+LANG_ENGLISH        "Destroy the fuel barrels."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_FRENCH         "Plusieurs étoiles dorées sur la boussole indiquent que vous pouvez choisir l'itinéraire que vous suivrez pour atteindre ces objectifs."
+LANG_GERMAN         "Mehrere goldene Sterne auf dem Kompass bedeuten, dass Sie die Ziele in beliebiger Reihenfolge erfüllen können."
+LANG_ITALIAN        "Più stelle dorate sulla bussola indicano che è possibile scegliere percorsi differenti per completare questi obiettivi."
+LANG_SPANISH        "Varias estrellas doradas en la brújula significan que puedes elegir el camino que quieras para cumplir esos objetivos."
+LANG_RUSSIAN        "Если на компасе несколько золотых звезд, порядок выполнения заданий может быть любым."
+LANG_POLISH         "Wiele złotych gwiazdek na kompasie oznacza, że możesz wybrać kolejność realizacji zadań. "
+LANG_CZECH          "Několik zlatých hvězd na kompasu znamená,\nže si můžeš vybrat, který z daných úkolů splníš nejdříve."
+LANG_ENGLISH        "Multiple gold stars on the compass means you can choose your path to complete these objectives."
+
+
+ENDMARKER
+
+

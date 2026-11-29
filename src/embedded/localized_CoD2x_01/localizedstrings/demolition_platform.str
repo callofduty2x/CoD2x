@@ -1,0 +1,39 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           "Strings used in Beltot go in this file."
+
+REFERENCE           OBJ_HINT_USE_EXPLOSIVES
+LANG_FRENCH         "Approchez-vous des repères d'explosif qui scintillent et appuyez sur UTILISER [&&1] pour placer vos charges."
+LANG_GERMAN         "Nähern Sie sich den leuchtenden Zielmarkierungen und drücken Sie BENUTZEN [&&1], um die Ladung zu platzieren."
+LANG_ITALIAN        "Avvicinati al simbolo luminoso dell'esplosivo e premi USA [&&1] per posizionare la carica."
+LANG_SPANISH        "Acércate a los marcadores luminosos de explosivos y pulsa USAR [&&1] para colocar los explosivos."
+LANG_RUSSIAN        "Подойдите к каждому светящемуся маркеру и нажмите ИСПОЛЬЗОВАТЬ [&&1] чтобы заложить заряд."
+LANG_POLISH         "Podejdź do świecących znaczników ładunków wybuchowych i naciśnij UŻYJ [&&1], aby podłożyć ładunki."
+LANG_CZECH          "Abys umístil nálož, přibliž se k blikající značce a stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Approach the glowing explosives markers and press USE [&&1] to plant the explosives."
+
+REFERENCE           HINTSTR_BINOCULAR
+LANG_FRENCH         "Appuyez sur [&&1] pour regarder dans vos jumelles."
+LANG_GERMAN         "Sehen Sie mit [&&1] durch Ihr Fernglas."
+LANG_ITALIAN        "Premi [&&1] per guardare col binocolo."
+LANG_SPANISH        "Pulsa [&&1] para mirar por los prismáticos."
+LANG_RUSSIAN        "Нажмите [&&1] чтобы использовать бинокль."
+LANG_POLISH         "Naciśnij [&&1], aby patrzyć przez lornetkę."
+LANG_CZECH          "Aby ses podíval dalekohledem, stiskni [&&1]."
+LANG_ENGLISH        "Push [&&1] to look through your binoculars."
+
+
+ENDMARKER
+
+

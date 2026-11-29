@@ -1,0 +1,1418 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           INFINITY_WARD
+LANG_ENGLISH        "Infinity Ward"
+
+REFERENCE           ZIED_RIEKE_ADDITIONAL_SCRIPTWRITING
+LANG_RUSSIAN        "Zied Rieke, помощник сценариста"
+LANG_CZECH          "Zied Rieke, dodatečné skripty"
+LANG_ENGLISH        "Zied Rieke, Additional Scriptwriting"
+
+REFERENCE           ZIED_RIEKE
+LANG_ENGLISH        "Zied Rieke"
+
+REFERENCE           ZACH_VOLKER
+LANG_ENGLISH        "Zach Volker"
+
+REFERENCE           WINYAN_JAMES
+LANG_ENGLISH        "Winyan James"
+
+REFERENCE           VOICE_TALENT
+LANG_RUSSIAN        "Роли озвучивали"
+LANG_CZECH          "Hlasy"
+LANG_ENGLISH        "Voice Talent"
+
+REFERENCE           VOICE
+LANG_FRENCH         "Voix"
+LANG_GERMAN         "Sprache"
+LANG_ITALIAN        "Voce"
+LANG_SPANISH        "Voz"
+LANG_RUSSIAN        "Звук"
+LANG_CZECH          "Hlas"
+LANG_ENGLISH        "Voice"
+
+REFERENCE           VISUAL_EFFECTS
+LANG_RUSSIAN        "Художник по эффектам"
+LANG_CZECH          "Vizuální efekty"
+LANG_ENGLISH        "Visual Effects"
+
+REFERENCE           VINCE_ZAMPELLA_CCO
+LANG_RUSSIAN        "Vince Zampella, коммерческий директор"
+LANG_ENGLISH        "Vince Zampella, CCO"
+
+REFERENCE           VINCE_ZAMPELLA
+LANG_ENGLISH        "Vince Zampella"
+
+REFERENCE           VERY_SPECIAL_THANKS
+LANG_RUSSIAN        "Очень особая благодарность"
+LANG_CZECH          "Zvláštní poděkování"
+LANG_ENGLISH        "Very Special Thanks"
+
+REFERENCE           SERVICETHANKS
+LANG_RUSSIAN        "Всем людям в этом мире, кто отдал жизнь, защищая нашу свободу. Мы никогда вас не забудем"
+LANG_CZECH          "Mužům a ženám po celém světě, kteří nasadili své životy za obranu vlastní svobody... nikdy na vás nezapomeneme"
+LANG_ENGLISH        "To the men and women around the world who gave their lives in defense of our freedoms, we will never forget you"
+
+REFERENCE           VELINDA_PELAYO
+LANG_ENGLISH        "Velinda Pelayo"
+
+REFERENCE           VAUGHN_VARTANIAN
+LANG_ENGLISH        "Vaughn Vartanian"
+
+REFERENCE           URSULA_ESCHER
+LANG_ENGLISH        "Ursula Escher"
+
+REFERENCE           TODD_ALDERMAN
+LANG_ENGLISH        "Todd Alderman"
+
+REFERENCE           THOMAS_SCHUMANN
+LANG_ENGLISH        "Thomas Schumann"
+
+REFERENCE           THEERAPOL_SRISUPHAN
+LANG_ENGLISH        "Theerapol Srisuphan"
+
+REFERENCE           THE_ANT_FARM
+LANG_ENGLISH        "The Ant Farm"
+
+REFERENCE           TESTERS
+LANG_RUSSIAN        "Тестеры"
+LANG_CZECH          "Testeři"
+LANG_ENGLISH        "Testers"
+
+REFERENCE           TECHNICAL_ANIMATION
+LANG_RUSSIAN        "Техническая анимация"
+LANG_CZECH          "Technické animace"
+LANG_ENGLISH        "Technical Animation"
+
+REFERENCE           TAEHOON_OH
+LANG_ENGLISH        "Taehoon Oh"
+
+REFERENCE           STEVEN_GIESLER
+LANG_ENGLISH        "Steven Giesler"
+
+REFERENCE           STEVE_FUKUDA_ADDITIONAL_VOICE_DIRECTION
+LANG_RUSSIAN        "Steve Fukuda,  помощник звукоинженера"
+LANG_CZECH          "Steve Fukuda, dodatečné zvuky"
+LANG_ENGLISH        "Steve Fukuda,  Additional Voice Direction"
+
+REFERENCE           STEVE_FUKUDA_ADDITIONAL_SCRIPTWRITING
+LANG_RUSSIAN        "Steve Fukuda, помощник сценариста"
+LANG_CZECH          "Steve Fukuda, dodatečné skripty"
+LANG_ENGLISH        "Steve Fukuda, Additional Scriptwriting"
+
+REFERENCE           STEVE_FUKUDA
+LANG_ENGLISH        "Steve Fukuda"
+
+REFERENCE           SPIRO_PAPASTATHOPOULOS
+LANG_ENGLISH        "Spiro Papastathopoulos"
+
+REFERENCE           SPECIAL_THANKS
+LANG_RUSSIAN        "Особая благодарность"
+LANG_CZECH          "Zvláštní poděkování"
+LANG_ENGLISH        "Special Thanks"
+
+REFERENCE           SOUND_DESIGN
+LANG_RUSSIAN        "Звукооператоры"
+LANG_CZECH          "Zvukový mistr"
+LANG_ENGLISH        "Sound Design"
+
+REFERENCE           PROJECT_LEAD
+LANG_RUSSIAN        "Лидер проекта"
+LANG_CZECH          "Zástupce vedoucího projektu"
+LANG_ENGLISH        "Project Lead"
+
+REFERENCE           SENIOR_DESIGN_LEAD
+LANG_RUSSIAN        "Старший ведущий дизайнер"
+LANG_CZECH          "Vedoucí projektu"
+LANG_ENGLISH        "Senior Design Lead"
+
+REFERENCE           SCRIPT
+LANG_RUSSIAN        "Сценарий"
+LANG_CZECH          "Skript"
+LANG_ENGLISH        "Script"
+
+REFERENCE           SARAH_MICHAEL
+LANG_ENGLISH        "Sarah Michael"
+
+REFERENCE           SAMI_ONUR
+LANG_ENGLISH        "Sami Onur"
+
+REFERENCE           RYAN_MICHAEL
+LANG_ENGLISH        "Ryan Michael"
+
+REFERENCE           RUSTY_SPITZER
+LANG_ENGLISH        "Rusty Spitzer"
+
+REFERENCE           ROSS_MCCALL
+LANG_ENGLISH        "Ross McCall"
+
+REFERENCE           ROGER_ABRAHAMSSON
+LANG_ENGLISH        "Roger Abrahamsson"
+
+REFERENCE           RODNEY_HOULE
+LANG_ENGLISH        "Rodney Houle"
+
+REFERENCE           ROBERT_FIELD
+LANG_ENGLISH        "Robert Field"
+
+REFERENCE           ROBERT_A_GAINES
+LANG_ENGLISH        "Robert A Gaines"
+
+REFERENCE           RICK_GOMEZ
+LANG_ENGLISH        "Rick Gomez"
+
+REFERENCE           RICHARD_SPEIGHT_JR
+LANG_ENGLISH        "Richard Speight Jr"
+
+REFERENCE           RICHARD_SMITH
+LANG_ENGLISH        "Richard Smith"
+
+REFERENCE           RICHARD_KRIEGLER
+LANG_ENGLISH        "Richard Kriegler"
+
+REFERENCE           RICHARD_CHEEK
+LANG_ENGLISH        "Richard Cheek"
+
+REFERENCE           RICHARD_BAKER
+LANG_ENGLISH        "Richard Baker"
+
+REFERENCE           RENE_MORENO
+LANG_ENGLISH        "Rene Moreno"
+
+REFERENCE           RAINE_WOLT
+LANG_ENGLISH        "Raine Wolt"
+
+REFERENCE           PRODUCTION_BABIES
+LANG_RUSSIAN        "Дети"
+LANG_CZECH          "Productions Babies"
+LANG_ENGLISH        "Production Babies"
+
+REFERENCE           PRESTON_GLENN
+LANG_ENGLISH        "Preston Glenn"
+
+REFERENCE           PHIL_PROCTOR
+LANG_ENGLISH        "Phil Proctor"
+
+REFERENCE           PETER_CHEN
+LANG_ENGLISH        "Peter Chen"
+
+REFERENCE           PCB_PRODUCTIONS_RECORDING_FACILITIES
+LANG_RUSSIAN        "PCB Productions, студия звукозаписи "
+LANG_CZECH          "PCB Productions, nahrávací společnost"
+LANG_ENGLISH        "PCB Productions, Recording Facilities"
+
+REFERENCE           PAUL_MESSERLY
+LANG_ENGLISH        "Paul Messerly"
+
+REFERENCE           PATRICK_LISTER
+LANG_ENGLISH        "Patrick Lister"
+
+REFERENCE           OSCAR_LOPEZ
+LANG_ENGLISH        "Oscar Lopez"
+
+REFERENCE           NOLAND_NORTH
+LANG_ENGLISH        "Noland North"
+
+REFERENCE           NATHAN_SILVERS
+LANG_ENGLISH        "Nathan Silvers"
+
+REFERENCE           MUSIC
+LANG_RUSSIAN        "Музыка"
+LANG_CZECH          "Hudba"
+LANG_ENGLISH        "Music"
+
+REFERENCE           MOHAMMAD_BADMOFO_ALAVI
+LANG_ENGLISH        "Mohammad Alavi"
+
+REFERENCE           MODELS
+LANG_RUSSIAN        "Модели"
+LANG_CZECH          "Modely"
+LANG_ENGLISH        "Models"
+
+REFERENCE           MILTON_VALENCIA
+LANG_ENGLISH        "Milton Valencia"
+
+REFERENCE           MIKE_PHILIPS
+LANG_ENGLISH        "Mike Philips"
+
+REFERENCE           MICHAEL_SCHIFFER_SCRIPTWRITING
+LANG_RUSSIAN        "Michael Schiffer, сценарист"
+LANG_CZECH          "Michael Schiffer, skripty"
+LANG_ENGLISH        "Michael Schiffer, Scriptwriting"
+
+REFERENCE           MICHAEL_NICHOLS_SENIOR_RECRUITER
+LANG_RUSSIAN        "Michael Nichols, подбор персонала"
+LANG_CZECH          "Michael Nichols, personální"
+LANG_ENGLISH        "Michael Nichols, Senior Recruiter"
+
+REFERENCE           MICHAEL_GOUGH
+LANG_ENGLISH        "Michael Gough"
+
+REFERENCE           MICHAEL_CUDLITZ
+LANG_ENGLISH        "Michael Cudlitz"
+
+REFERENCE           MICHAEL_BOON
+LANG_ENGLISH        "Michael Boon "
+
+REFERENCE           MICHAEL_ANDERSON
+LANG_ENGLISH        "Michael Anderson"
+
+REFERENCE           MELISSA_BURKART
+LANG_ENGLISH        "Melissa Burkart"
+
+REFERENCE           MAURICIO_BALVANERA_ADDITIONAL_VOICE_EDITING
+LANG_RUSSIAN        "Mauricio Balvanera, дополнительное редактирование"
+LANG_CZECH          "Mauricio Balvanera, dodatečná editace zvuku"
+LANG_ENGLISH        "Mauricio Balvanera, Additional Voice Editing"
+
+REFERENCE           MATT_LINQUIST
+LANG_ENGLISH        "Matt Linquist"
+
+REFERENCE           MARK_IVANIR
+LANG_ENGLISH        "Mark Ivanir"
+
+REFERENCE           MARK_GRIGSBY
+LANG_ENGLISH        "Mark Grigsby"
+
+REFERENCE           MARK_CURRY_MIXING
+LANG_RUSSIAN        "Mark Curry, звукорежиссер"
+LANG_CZECH          "Mark Curry, mixování"
+LANG_ENGLISH        "Mark Curry, Mixing"
+
+REFERENCE           MARC_GANUS
+LANG_ENGLISH        "Mark Ganus"
+
+REFERENCE           MANAGEMENT
+LANG_RUSSIAN        "Менеджмент"
+LANG_CZECH          "Vedení"
+LANG_ENGLISH        "Management"
+
+REFERENCE           MACKEY_MCCANDLISH
+LANG_ENGLISH        "Mackey McCandlish"
+
+REFERENCE           LOUIS_FELIX
+LANG_ENGLISH        "Louis Felix"
+
+REFERENCE           LONG_MOUNTAIN_OUTFITTERS
+LANG_CZECH          "Zbrojíř - Long Mountain Outfitters of Henderson, Nevada"
+LANG_ENGLISH        "Long Mountain Outfitters of Henderson, Nevada"
+
+REFERENCE           LINDA_ROSEMEIER_VOICE_EDITING_INTEGRATION
+LANG_RUSSIAN        "Linda Rosemeier, редактор"
+LANG_CZECH          "Linda Rosemeier, střih zvuků / integrace"
+LANG_ENGLISH        "Linda Rosemeier, Voice Editing / Integration"
+
+REFERENCE           LEVEL_DESIGN
+LANG_RUSSIAN        "Дизайн уровней и скрипты"
+LANG_CZECH          "Design hry a herní skripty"
+LANG_ENGLISH        "Level Design & Game Play Scripting"
+
+REFERENCE           LEN_LOMELL
+LANG_RUSSIAN        "Len "Bud" Lomell и the Army Rangers"
+LANG_CZECH          "Len "Bud" Lomell a Army Rangers"
+LANG_ENGLISH        "Len "Bud" Lomell and the Army Rangers"
+
+REFERENCE           LEI_YANG
+LANG_ENGLISH        "Lei Yang"
+
+REFERENCE           LACEY_BRONSON_EXECUTIVE_ASSISTANT
+LANG_RUSSIAN        "Lacey Bronson, ассистент"
+LANG_CZECH          "Lacey Bronson, asistent výpravy"
+LANG_ENGLISH        "Lacey Bronson, Executive Assistant"
+
+REFERENCE           KEVIN_PAI
+LANG_ENGLISH        "Kevin Pai"
+
+REFERENCE           KEN_TURNER
+LANG_ENGLISH        "Ken Turner"
+
+REFERENCE           KEITH_AREM_VOICE_DIRECTION_DIALOG_ENGINEERING
+LANG_RUSSIAN        "Keith Arem, директор и звукоинженер"
+LANG_CZECH          "Keith Arem, mistr zvuku / návrhy dialogů"
+LANG_ENGLISH        "Keith Arem, Voice Direction / Dialog Engineering"
+
+REFERENCE           KEITH_NED_BELL
+LANG_ENGLISH        "Keith Ned Bell"
+
+REFERENCE           KAI_WULLF
+LANG_ENGLISH        "Kai Wullf"
+
+REFERENCE           JULIAN_STONE
+LANG_ENGLISH        "Julian Stone"
+
+REFERENCE           JOSH_LOKAN
+LANG_ENGLISH        "Josh Lokan"
+
+REFERENCE           JOSH_GOMEZ
+LANG_ENGLISH        "Josh Gomez"
+
+REFERENCE           JON_SHIRING
+LANG_ENGLISH        "Jon Shiring"
+
+REFERENCE           JON_PORTER
+LANG_ENGLISH        "Jon Porter"
+
+REFERENCE           JOHN_SCHWABL
+LANG_ENGLISH        "John Schwabl"
+
+REFERENCE           JOHN_RUBINOW
+LANG_ENGLISH        "John Rubinow"
+
+REFERENCE           JOHN_MARIANO
+LANG_ENGLISH        "John Mariano"
+
+REFERENCE           JOHN_HILLEN
+LANG_ENGLISH        "John Hillen"
+
+REFERENCE           JOHN_DUGAN
+LANG_ENGLISH        "John Dugan"
+
+REFERENCE           JOEL_GOMPERT
+LANG_ENGLISH        "Joel Gompert"
+
+REFERENCE           JOEL_EMSLIE
+LANG_ENGLISH        "Joel Emslie"
+
+REFERENCE           JIWON_SON
+LANG_ENGLISH        "Jiwon Son"
+
+REFERENCE           JIESANG_SONG
+LANG_ENGLISH        "Jiesang Song"
+
+REFERENCE           JEFF_HEATH
+LANG_ENGLISH        "Jeff Heath"
+
+REFERENCE           JD_CULLUM
+LANG_ENGLISH        "JD Cullum"
+
+REFERENCE           JASON_WEST_CTO
+LANG_RUSSIAN        "Jason West, технический директор"
+LANG_ENGLISH        "Jason West, CTO"
+
+REFERENCE           JASON_WEST
+LANG_ENGLISH        "Jason West"
+
+REFERENCE           JASON_BOESCH
+LANG_ENGLISH        "Jason Boesch"
+
+REFERENCE           JAROM_ELLSWORTH
+LANG_ENGLISH        "Jarom Ellsworth"
+
+REFERENCE           JANICE_TURNER_OFFICE_MANAGER
+LANG_RUSSIAN        "Janice Turner, офис-менеджер"
+LANG_CZECH          "Janice Turner, vedoucí administrativy"
+LANG_ENGLISH        "Janice Turner, Office Manager"
+
+REFERENCE           JAMES_PATRICK_STUART
+LANG_ENGLISH        "James Patrick Stuart"
+
+REFERENCE           JAMES_MADIO
+LANG_ENGLISH        "James Madio"
+
+REFERENCE           JAMES_CHUNG
+LANG_ENGLISH        "James Chung"
+
+REFERENCE           JACK_ANGEL
+LANG_ENGLISH        "Jack Angel"
+
+REFERENCE           IW_NATION
+LANG_RUSSIAN        "IW Nation и всем нашим любимым фанатами"
+LANG_CZECH          "IW Nation a všichni naši milovaní fanoušci"
+LANG_ENGLISH        "IW Nation and all our beloved fans"
+
+REFERENCE           HYUN_JIN_CHO
+LANG_ENGLISH        "Hyun Jin Cho"
+
+REFERENCE           HISTORICAL_MILITARY_ADVISORS
+LANG_RUSSIAN        "Исторические и военные консультанты"
+LANG_CZECH          "Historický / Vojenský poradce"
+LANG_ENGLISH        "Historical/Military Advisors"
+
+REFERENCE           HARRY_WALTON
+LANG_ENGLISH        "Harry Walton"
+
+REFERENCE           HARRY_VAN_GORKUM
+LANG_ENGLISH        "Harry Van Gorkum"
+
+REFERENCE           HANS_SCHOEBER
+LANG_ENGLISH        "Hans Schoeber"
+
+REFERENCE           HANK_KEIRSEY
+LANG_ENGLISH        "Hank Keirsey"
+
+REFERENCE           GREG_NELSON
+LANG_ENGLISH        "Greg Nelson"
+
+REFERENCE           GRANT_COLLIER_CEO
+LANG_RUSSIAN        "Grant Collier, исполнительный директор"
+LANG_ENGLISH        "Grant Collier, CEO"
+
+REFERENCE           GRANT_COLLIER
+LANG_ENGLISH        "Grant Collier"
+
+REFERENCE           GRAEME_REVELL_ORIGINAL_SCORE
+LANG_RUSSIAN        "Graeme Revell, композитор"
+LANG_CZECH          "Graeme Revell, originální nápady"
+LANG_ENGLISH        "Graeme Revell, Original Score"
+
+REFERENCE           GEOFF_SMITH
+LANG_ENGLISH        "Geoffrey Smith"
+
+REFERENCE           FRANK_KLESIC
+LANG_ENGLISH        "Frank Klesic"
+
+REFERENCE           FRANK_JOHN_HUGHES
+LANG_ENGLISH        "Frank John Hughes"
+
+REFERENCE           FRANCESCO_GIGLIOTTI
+LANG_ENGLISH        "Francesco Gigliotti"
+
+REFERENCE           FOCUS_GROUP_TEST
+LANG_RUSSIAN        "Фокус-группа"
+LANG_ENGLISH        "Focus Group Test"
+
+REFERENCE           EXECUTIVE_PRODUCER
+LANG_RUSSIAN        "Исполнительный продюсер"
+LANG_CZECH          "Výkonný producent"
+LANG_ENGLISH        "Executive Producer"
+
+REFERENCE           ERIC_RILEY
+LANG_ENGLISH        "Eric Riley"
+
+REFERENCE           ERIC_PIERCE
+LANG_ENGLISH        "Eric Pierce"
+
+REFERENCE           ERIC_JOHNSEN
+LANG_ENGLISH        "Eric Johnsen"
+
+REFERENCE           ENVIRONMENTAL_ART_LEAD
+LANG_RUSSIAN        "Ведущий художник по ландшафтам"
+LANG_CZECH          "Vedení grafiků"
+LANG_ENGLISH        "Environmental Art Lead"
+
+REFERENCE           ENGINEERING_LEADS
+LANG_RUSSIAN        "Ведущие инженеры"
+LANG_CZECH          "Vedení programátorů"
+LANG_ENGLISH        "Engineering Leads"
+
+REFERENCE           ENGINEERING
+LANG_RUSSIAN        "Инженеры"
+LANG_CZECH          "Programování"
+LANG_ENGLISH        "Engineering"
+
+REFERENCE           EMILIO_CUESTA
+LANG_ENGLISH        "Emilio Cuesta"
+
+REFERENCE           ED_HARMER
+LANG_ENGLISH        "Ed Harmer"
+
+REFERENCE           EARL_HAMMON_JR
+LANG_ENGLISH        "Earl Hammon, Jr"
+
+REFERENCE           EARBASH_AUDIO_INC
+LANG_ENGLISH        "Earbash Audio, Inc."
+
+REFERENCE           DIGITAL_SYNAPSE_CASTING_AND_SIGNATORY_SERVICES
+LANG_RUSSIAN        "Digital Synapse, подбор актеров и заключение контрактов"
+LANG_CZECH          "Digital Synapse, obsazení a smluvní služby"
+LANG_ENGLISH        "Digital Synapse, Casting and Signatory Services"
+
+REFERENCE           DIANA_DENCKER
+LANG_ENGLISH        "Diana Dencker"
+
+REFERENCE           DESIGN_LEADS
+LANG_RUSSIAN        "Ведущие дизайнеры"
+LANG_CZECH          "Vedoucí designu"
+LANG_ENGLISH        "Design Leads"
+
+REFERENCE           DEREK_CANADAY
+LANG_ENGLISH        "Derek Canaday"
+
+REFERENCE           DAVID_PERLICH
+LANG_ENGLISH        "David Perlich"
+
+REFERENCE           DAVID_MUTCHLER
+LANG_ENGLISH        "David Mutchler"
+
+REFERENCE           DAVID_COOLEY
+LANG_ENGLISH        "David Cooley"
+
+REFERENCE           DAVID_ADKISSON
+LANG_ENGLISH        "David Adkisson"
+
+REFERENCE           DAN_SMITH
+LANG_ENGLISH        "Dan Smith"
+
+REFERENCE           COURTNAY_TAYLOR
+LANG_ENGLISH        "Courtnay Taylor"
+
+REFERENCE           CONCEPT_ART
+LANG_RUSSIAN        "Эскизы и наброски"
+LANG_CZECH          "Koncept grafiky"
+LANG_ENGLISH        "Concept Art"
+
+REFERENCE           CLIVE_HAWKINS
+LANG_ENGLISH        "Clive Hawkins"
+
+REFERENCE           CIARAN_REILLY
+LANG_ENGLISH        "Ciaran Reilly"
+
+REFERENCE           CHUCK_ONEIL
+LANG_ENGLISH        "Chuck O'Neil"
+
+REFERENCE           CHRIS_WOLFE
+LANG_ENGLISH        "Chris Wolfe"
+
+REFERENCE           CHRIS_HASSELL
+LANG_ENGLISH        "Chris Hassell"
+
+REFERENCE           CHRIS_CHERUBINI
+LANG_ENGLISH        "Chris Cherubini"
+
+REFERENCE           CHANCE_GLASCO
+LANG_ENGLISH        "Chance Glasco"
+
+REFERENCE           CHAD_GRENIER
+LANG_ENGLISH        "Chad Grenier"
+
+REFERENCE           CHAD_BARB
+LANG_ENGLISH        "Chad Barb"
+
+REFERENCE           CENTRAL_CASTING
+LANG_CZECH          "Globální obsazení"
+LANG_ENGLISH        "Central Casting"
+
+REFERENCE           CAMERON_WOODPARK
+LANG_ENGLISH        "Cameron Woodpark"
+
+REFERENCE           BRYAN_PEARSON
+LANG_ENGLISH        "Bryan Pearson"
+
+REFERENCE           BRYAN_KUHN_SYSTEM_ADMINISTRATOR
+LANG_RUSSIAN        "Bryan Kuhn, системный администратор"
+LANG_CZECH          "Bryan Kuhn, systémový administrátor"
+LANG_ENGLISH        "Bryan Kuhn, System Administrator"
+
+REFERENCE           BRYAN_KUHN
+LANG_ENGLISH        "Bryan Kuhn"
+
+REFERENCE           BRIAN_LANGEVIN
+LANG_ENGLISH        "Brian Langevin"
+
+REFERENCE           BRIAN_GILMAN
+LANG_ENGLISH        "Brian Gilman"
+
+REFERENCE           BRENT_MCLEOD
+LANG_ENGLISH        "Brent Mcleod"
+
+REFERENCE           BRAD_ALLEN
+LANG_ENGLISH        "Brad Allen"
+
+REFERENCE           BEN_BASTIAN
+LANG_ENGLISH        "Ben Bastian"
+
+REFERENCE           BABY_TRIPLETS
+LANG_RUSSIAN        "Тройняшки: Angela, Emma, Thaine Lyman и мама Terri"
+LANG_CZECH          "Babies Triplets: Angela, Emma, Thaine Lyman a matka Terri"
+LANG_ENGLISH        "Baby Triplets: Angela, Emma, Thaine Lyman and Mother Terri"
+
+REFERENCE           BABY_KYLE_ZAMPELLA_AND_MOTHER_BRIGITTE
+LANG_RUSSIAN        "Kyle Zampella и мама Brigitte"
+LANG_CZECH          "Babies Kyle Zampella a matka Brigitte"
+LANG_ENGLISH        "Baby Kyle Zampella and Mother Brigitte"
+
+REFERENCE           BABY_ELLA_CHUNG_AND_MOTHER_JULIE
+LANG_RUSSIAN        "Ella Chung и мама Julie"
+LANG_CZECH          "Babies Ella Chung a matka Julie"
+LANG_ENGLISH        "Baby Ella Chung and Mother Julie"
+
+REFERENCE           BABY_DAKOTA_VOLKER_AND_MOTHER_STACI
+LANG_RUSSIAN        "Dakota Volker и мама Staci"
+LANG_CZECH          "Babies Dakota Volker a matka Staci"
+LANG_ENGLISH        "Baby Dakota Volker and Mother Staci"
+
+REFERENCE           BABY_ALEXANDRA_WEST_AND_MOTHER_ADRIANA
+LANG_RUSSIAN        "Alexandra West и мама Adriana"
+LANG_CZECH          "Babies Alexandra West a matka Adriana"
+LANG_ENGLISH        "Baby Alexandra West and Mother Adriana"
+
+REFERENCE           AUDIO_LEAD
+LANG_RUSSIAN        "Ведущий звукорежиссер"
+LANG_CZECH          "Správa zvuku"
+LANG_ENGLISH        "Audio Lead"
+
+REFERENCE           ART_LEAD
+LANG_RUSSIAN        "Ведущий художник"
+LANG_CZECH          "Správa grafiky"
+LANG_ENGLISH        "Art Lead"
+
+REFERENCE           ART_DIRECTOR
+LANG_RUSSIAN        "Художественный директор"
+LANG_CZECH          "Vedoucí grafiky"
+LANG_ENGLISH        "Art Director"
+
+REFERENCE           ART
+LANG_RUSSIAN        "Художники"
+LANG_CZECH          "Grafika"
+LANG_ENGLISH        "Art"
+
+REFERENCE           ANIMATION
+LANG_RUSSIAN        "Анимация"
+LANG_CZECH          "Animace"
+LANG_ENGLISH        "Animation"
+
+REFERENCE           AMERICAN_SOCIETY_OF_MILITARY_HISTORY
+LANG_CZECH          "Americký klub vojenské historie"
+LANG_ENGLISH        "American Society of Military History"
+
+REFERENCE           ALEXANDER_SHARRIGAN
+LANG_ENGLISH        "Alexander Sharrigan"
+
+REFERENCE           ADDITIONAL_ENGINEERING
+LANG_RUSSIAN        "Дополнительные инженерные работы"
+LANG_CZECH          "Dodatečné programování"
+LANG_ENGLISH        "Additional Engineering"
+
+REFERENCE           ADDITIONAL_ART_ANIMATION
+LANG_RUSSIAN        "Дополнительная графика и анимация"
+LANG_CZECH          "Dodatečná grafika / animace"
+LANG_ENGLISH        "Additional Art/Animation"
+
+REFERENCE           ABE_SCHEVERMANN
+LANG_ENGLISH        "Abe Schevermann"
+
+REFERENCE           PRODUCTION
+LANG_RUSSIAN        "Производство"
+LANG_CZECH          "Produkce"
+LANG_ENGLISH        "Production"
+
+REFERENCE           ATVI_KENNETH_KERR
+LANG_ENGLISH        " Kenneth Kerr"
+
+REFERENCE           ATVI_RAM_PITCHUMANI
+LANG_ENGLISH        " Ram Pitchumani"
+
+REFERENCE           ATVI_RICARDO_REYES
+LANG_ENGLISH        " Ricardo Reyes"
+
+REFERENCE           ATVI_SAM_NOURIANI
+LANG_ENGLISH        " Sam Nouriani"
+
+REFERENCE           ATVI_SEAN_OLSON
+LANG_ENGLISH        " Sean Olson"
+
+REFERENCE           ATVI_ADDRESS_AT_THE_US_RANGER_MONUMENT
+LANG_RUSSIAN        "“Обращение у памятника рейнджеру США. В честь 40 годовщины высадки союзных войск в Европе. \nPointe du Hoc, Нормандия, Франция” Речь предоставлена с разрешения президентской библиотеки Рейгана"
+LANG_POLISH         ""Address at the US Ranger Monument - Commemorating the 40th Anniversary of D-Day. \nPointe du Hoc, Normandy, France" Speech courtesy of Regan Presidential Library"
+LANG_CZECH          "“Address at the US Ranger Monument - Commemorating the 40th Anniversary of D-Day. \nPointe du Hoc, Normandy, France” vybrané projevy z knihovny prezidenta Reagana"
+LANG_ENGLISH        "“Address at the US Ranger Monument - Commemorating the 40th Anniversary of D-Day. \nPointe du Hoc, Normandy, France” Speech courtesy of Regan Presidential Library"
+
+REFERENCE           ATVI_ORDER_OF_THE_DAY_SPEECH
+LANG_RUSSIAN        "“Приказ дня” Речь предоставлена с разрешения библиотеки Дуайта Д. Эйзенхауэра"
+LANG_POLISH         ""Order of the Day" Speech courtesy of Courtesy Dwight D. Eisenhower Library"
+LANG_CZECH          "“Order of the Day” vybrané projevy z projevů knihovny Dwighta D. Eisenhowera"
+LANG_ENGLISH        "“Order of the Day” Speech courtesy of Courtesy Dwight D. Eisenhower Library"
+
+REFERENCE           ATVI_AARON_MOSNY
+LANG_ENGLISH        "Aaron Mosny"
+
+REFERENCE           ATVI_ACTIVISION
+LANG_FRENCH         "Standard"
+LANG_ENGLISH        "Activision"
+
+REFERENCE           ATVI_ACTIVISION_SPECIAL_THANKS
+LANG_RUSSIAN        "Activision. Особая благодарность"
+LANG_CZECH          "Activision - poděkování"
+LANG_ENGLISH        "Activision Special Thanks"
+
+REFERENCE           ATVI_ACTIVISION_VERY_SPECIAL_THANKS
+LANG_RUSSIAN        "Activision. Очень особая благодарность"
+LANG_CZECH          "Activision - speciální poděkování"
+LANG_ENGLISH        "Activision Very Special Thanks"
+
+REFERENCE           ATVI_ADAM_HARTSFIELD
+LANG_ENGLISH        "Adam Hartsfield"
+
+REFERENCE           ATVI_ADAM_LUSKIN
+LANG_ENGLISH        "Adam Luskin"
+
+REFERENCE           ATVI_ALBERT_MOORE_JR
+LANG_CZECH          "Albert Moore ml."
+LANG_ENGLISH        "Albert Moore Jr"
+
+REFERENCE           ATVI_ALEX_J_HAN
+LANG_ENGLISH        "Alex J Han"
+
+REFERENCE           ATVI_ANTHONY_FLAMER
+LANG_ENGLISH        "Anthony Flamer"
+
+REFERENCE           ATVI_ASSOCIATE_BRAND_MANAGER
+LANG_RUSSIAN        "Помощники брэнд-менеджера"
+LANG_CZECH          "Vedoucí přidružených značek"
+LANG_ENGLISH        "Associate Brand Managers"
+
+REFERENCE           ATVI_ASSOCIATE_PRODUCERS
+LANG_RUSSIAN        "Помощники продюсера"
+LANG_CZECH          "Vedoucí výroby"
+LANG_ENGLISH        "Associate Producers"
+
+REFERENCE           ATVI_BERSON_LIN
+LANG_ENGLISH        "Berson Lin"
+
+REFERENCE           ATVI_BRAND_MANAGER
+LANG_RUSSIAN        "Брэнд-менеджер"
+LANG_CZECH          "Vedoucí značky"
+LANG_ENGLISH        "Brand Manager"
+
+REFERENCE           ATVI_BRENDAN_BENCHARIT
+LANG_ENGLISH        "Brendan Bencharit"
+
+REFERENCE           ATVI_BRIAN_JENKINS
+LANG_ENGLISH        "Brian Jenkins"
+
+REFERENCE           ATVI_BRIAN_PASS
+LANG_ENGLISH        "Brian Pass"
+
+REFERENCE           ATVI_BRIAN_WARD
+LANG_ENGLISH        "Brian Ward"
+
+REFERENCE           ATVI_BRYAN_JURY
+LANG_ENGLISH        "Bryan Jury"
+
+REFERENCE           ATVI_BRYAN_PAPA
+LANG_ENGLISH        "Bryan Papa"
+
+REFERENCE           ATVI_CALVIN_CAMERON
+LANG_ENGLISH        "Calvin Cameron"
+
+REFERENCE           ATVI_CELESTE_MURILLO
+LANG_ENGLISH        "Celeste Murillo"
+
+REFERENCE           ATVI_CENTRAL_LOCALIZATIONS
+LANG_RUSSIAN        "Группа локализации"
+LANG_CZECH          "Lokalizace"
+LANG_ENGLISH        "Central Localizations"
+
+REFERENCE           ATVI_CENTRAL_LOCALIZATIONS_US
+LANG_RUSSIAN        "Инспектор локализации (США)"
+LANG_CZECH          "Vedoucí lokalizace (US)"
+LANG_ENGLISH        "Central Localizations Supervisor (US)"
+
+REFERENCE           ATVI_CENTRAL_TECHNOLOGY
+LANG_RUSSIAN        "Технологическая группа"
+LANG_CZECH          "Technologie"
+LANG_ENGLISH        "Central Technology"
+
+REFERENCE           ATVI_CHAD_SIEDHOFF
+LANG_ENGLISH        "Chad Siedhoff"
+
+REFERENCE           ATVI_CHAPTER_BRIEFING_HISTORICAL_IMAGES
+LANG_RUSSIAN        "Исторические снимки для инструктажа предоставлены Jeff Hardy и Lauren Ulinat Floor 84 Studio. \nВидеоматериалы предоставлены Military Channel. \nГолос рассказчика записан в Little Big Room с разрешения Marshal Lowman, Brad Gilderman и Aaron Lepley."
+LANG_CZECH          "Historické fotky v úvodech kapitol poskytl Jeff Hardy a Lauren Ulin z Floor 84 Studio. \nStopážové filmy poskytl Military Channel. \nPrůvodce nahrán v Little Big Room courtesy of Marshal Lowman, Brad Gilderman a Aaron Lepley."
+LANG_ENGLISH        "Chapter Briefing Historical Images provided by Jeff Hardy and Lauren Ulin at Floor 84 Studio. \nStock footage movies provided by Military Channel. \nNarrator recorded at Little Big Room courtesy of Marshal Lowman, Brad Gilderman, and Aaron Lepley."
+
+REFERENCE           ATVI_CHRIS_CHENG
+LANG_ENGLISH        "Chris Cheng"
+
+REFERENCE           ATVI_CHRIS_FREIRE
+LANG_ENGLISH        "Chris Freire"
+
+REFERENCE           ATVI_CHRIS_KEIM
+LANG_ENGLISH        "Chris Keim"
+
+REFERENCE           ATVI_CHRIS_NEAL
+LANG_ENGLISH        "Chris Neal"
+
+REFERENCE           ATVI_CHUCK_HUEBNER
+LANG_ENGLISH        "Chuck Huebner"
+
+REFERENCE           ATVI_CLAUDE_CONKRITE
+LANG_ENGLISH        "Claude Conkrite"
+
+REFERENCE           ATVI_COMPATIBILITY_SENIOR_LEAD
+LANG_RUSSIAN        "Старший инженер по совместимости"
+LANG_CZECH          "Vedoucí kompatibility"
+LANG_ENGLISH        "Compatibility Senior Lead"
+
+REFERENCE           ATVI_COMPATIBILITY_TESTERS
+LANG_RUSSIAN        "Тестеры совместимости"
+LANG_CZECH          "Testeři kompatibility"
+LANG_ENGLISH        "Compatibility Testers"
+
+REFERENCE           ATVI_CRG_FLOOR_LEAD
+LANG_RUSSIAN        "Инженер CRG"
+LANG_CZECH          "CRG - vedoucí"
+LANG_ENGLISH        "CRG Floor Lead"
+
+REFERENCE           ATVI_CRG_TESTERS
+LANG_RUSSIAN        "Тестеры CRG"
+LANG_CZECH          "CRG - testeři"
+LANG_ENGLISH        "CRG Testers"
+
+REFERENCE           ATVI_CUSTOMER_SUPPORT_LEAD_EMAIL_SUPPORT
+LANG_RUSSIAN        "Поддержка пользователей по электронной почте"
+LANG_CZECH          "Vedoucí podpory zákazníků, e-mailová podpora"
+LANG_ENGLISH        "Customer Support Lead, E-mail Support"
+
+REFERENCE           ATVI_CUSTOMER_SUPPORT_LEAD_PHONE_SUPPORT
+LANG_RUSSIAN        "Телефонная поддержка пользователей"
+LANG_CZECH          "Vedoucí podpory zákazníků, telefonní podpora"
+LANG_ENGLISH        "Customer Support Lead, Phone Support"
+
+REFERENCE           ATVI_DAN_SAFFRON
+LANG_ENGLISH        "Dan Saffron"
+
+REFERENCE           ATVI_DANNY_TAYLOR
+LANG_ENGLISH        "Danny Taylor"
+
+REFERENCE           ATVI_DATABASE_MANAGER
+LANG_RUSSIAN        "Менеджер базы данных"
+LANG_CZECH          "Správce databáze"
+LANG_ENGLISH        "Database Manager"
+
+REFERENCE           ATVI_DAVID_ROJAS
+LANG_ENGLISH        "David Rojas"
+
+REFERENCE           ATVI_DEAN_LAMANA
+LANG_ENGLISH        "Dean LaMana"
+
+REFERENCE           ATVI_DIRECTOR_CORP_COMMUNICATIONS
+LANG_RUSSIAN        "Директор по внутрикорпоративным связям"
+LANG_CZECH          "Ředitel firemní komunikace"
+LANG_ENGLISH        "Director, Corp. Communications"
+
+REFERENCE           ATVI_DIRECTOR_GLOBAL_BRAND_MANAGEMENT
+LANG_RUSSIAN        "Директор по глобальному брэнд-менеджменту"
+LANG_CZECH          "Ředitel globální správy značky"
+LANG_ENGLISH        "Director, Global Brand Management"
+
+REFERENCE           ATVI_DIRECTOR_TRADE_MARKETING
+LANG_RUSSIAN        "Директор по торговому маркетингу"
+LANG_CZECH          "Ředitel prodeje"
+LANG_ENGLISH        "Director, Trade Marketing"
+
+REFERENCE           ATVI_DOUG_AVERY
+LANG_ENGLISH        "Doug Avery"
+
+REFERENCE           ATVI_DOUG_PEARSON
+LANG_ENGLISH        "Doug Pearson"
+
+REFERENCE           ATVI_DOV_CARSON
+LANG_ENGLISH        "Dov Carson"
+
+REFERENCE           ATVI_DUSTY_WELCH
+LANG_ENGLISH        "Dusty Welch"
+
+REFERENCE           ATVI_EAIN_BANKINS
+LANG_ENGLISH        "Eain Bankins"
+
+REFERENCE           ATVI_EDWARD_CLUNE
+LANG_ENGLISH        "Edward Clune"
+
+REFERENCE           ATVI_EDWARD_HIGHFIELD
+LANG_ENGLISH        "Edward Highfield"
+
+REFERENCE           ATVI_ERIC_CACIOPPO
+LANG_ENGLISH        "Eric Cacioppo"
+
+REFERENCE           ATVI_ERIC_LEE
+LANG_ENGLISH        "Eric Lee"
+
+REFERENCE           ATVI_ERIC_STANZIONE
+LANG_ENGLISH        "Eric Stanzione"
+
+REFERENCE           ATVI_ERIC_T_SEARS
+LANG_ENGLISH        "Eric T Sears"
+
+REFERENCE           ATVI_ERIK_MELEN
+LANG_ENGLISH        "Erik Melen"
+
+REFERENCE           ATVI_EXECUTIVE_PRODUCER
+LANG_RUSSIAN        "Исполнительный продюсер"
+LANG_CZECH          "Výkonný producent"
+LANG_ENGLISH        "Executive Producer"
+
+REFERENCE           ATVI_EXTERNAL_TEST_COORDINATOR
+LANG_RUSSIAN        "Координатор внешнего тестирования"
+LANG_CZECH          "Koordinátor externích testerů"
+LANG_ENGLISH        "External Test Coordinator"
+
+REFERENCE           ATVI_FLOOR_LEAD
+LANG_RUSSIAN        "Ведущий работник студии"
+LANG_CZECH          "Vedoucí"
+LANG_ENGLISH        "Floor Lead"
+
+REFERENCE           ATVI_FRANCIS_JIMENEZ
+LANG_ENGLISH        "Francis Jimenez"
+
+REFERENCE           ATVI_GARY_BOLDUC
+LANG_ENGLISH        "Gary Bolduc"
+
+REFERENCE           ATVI_GIANCARLO_CONTRERAS
+LANG_ENGLISH        "Giancarlo Contreras"
+
+REFERENCE           ATVI_GLENN_IGE
+LANG_ENGLISH        "Glenn Ige"
+
+REFERENCE           ATVI_GLENN_VISTANTE
+LANG_ENGLISH        "Glenn Vistante"
+
+REFERENCE           ATVI_GLOBAL_BRAND_MANAGEMENT
+LANG_RUSSIAN        "Брэнд-менеджмент"
+LANG_ENGLISH        "Global Brand Management"
+
+REFERENCE           ATVI_HEAD_OF_GLOBAL_BRAND_MANAGEMENT
+LANG_RUSSIAN        "Глава глобального брэнд-менеджмента"
+LANG_CZECH          "Vedoucí globální správy značky"
+LANG_ENGLISH        "Head of Global Brand Management"
+
+REFERENCE           ATVI_HEAD_OF_WORLDWIDE_STUDIOS
+LANG_RUSSIAN        "Директор по глобальным студиям"
+LANG_CZECH          "Ředitel Worldwide Studios"
+LANG_ENGLISH        "Head of Worldwide Studios"
+
+REFERENCE           ATVI_IAN_STEVENS
+LANG_ENGLISH        "Ian Stevens"
+
+REFERENCE           ATVI_INFORMATION_TECHNOLOGY
+LANG_RUSSIAN        "Информационные технологии"
+LANG_CZECH          "Informační technologie"
+LANG_ENGLISH        "Information Technology"
+
+REFERENCE           ATVI_INSTALLER_PROGRAMMER
+LANG_RUSSIAN        "Программа установки игры"
+LANG_CZECH          "Programátor instalátoru"
+LANG_ENGLISH        "Installer Programmer"
+
+REFERENCE           ATVI_INTRODUCTION_CINEMATIC
+LANG_RUSSIAN        "Вводные видеоматериалы предоставлены"
+LANG_CZECH          "Poskytnutí úvodního filmu"
+LANG_ENGLISH        "Introduction Cinematic provided by"
+
+REFERENCE           ATVI_IT_TECHNICIAN
+LANG_RUSSIAN        "Технический специалист"
+LANG_CZECH          "Technici IT"
+LANG_ENGLISH        "IT Technician"
+
+REFERENCE           ATVI_JASON_SA
+LANG_ENGLISH        "Jason Sa"
+
+REFERENCE           ATVI_JASON_YU
+LANG_ENGLISH        "Jason Yu"
+
+REFERENCE           ATVI_JEF_SEDIVY
+LANG_ENGLISH        "Jef Sedivy"
+
+REFERENCE           ATVI_JEFFRY_MOXLEY
+LANG_ENGLISH        "Jeffry Moxley"
+
+REFERENCE           ATVI_JEREMY_MONROE
+LANG_ENGLISH        "Jeremy Monroe"
+
+REFERENCE           ATVI_JESSIE_JONES
+LANG_ENGLISH        "Jessie Jones"
+
+REFERENCE           ATVI_JOEL_MCWILLIAMS
+LANG_ENGLISH        "Joel McWilliams"
+
+REFERENCE           ATVI_JOHN_AGUADO
+LANG_ENGLISH        "John Aguado"
+
+REFERENCE           ATVI_JOHN_DESHAZER
+LANG_ENGLISH        "John DeShazer"
+
+REFERENCE           ATVI_JONATHAN_BUTCHER
+LANG_ENGLISH        "Jonathan Butcher"
+
+REFERENCE           ATVI_JONATHAN_MOSES
+LANG_ENGLISH        "Jonathan Moses"
+
+REFERENCE           ATVI_JONATHON_MANIMTIM
+LANG_ENGLISH        "Jonathon Manimtim"
+
+REFERENCE           ATVI_JOSHUA_FEINMAN
+LANG_ENGLISH        "Joshua Feinman"
+
+REFERENCE           ATVI_JUNIOR_PUBLICIST
+LANG_RUSSIAN        "Младший специалист по рекламе"
+LANG_ENGLISH        "Junior Publicist"
+
+REFERENCE           ATVI_JUSTIN_REID
+LANG_ENGLISH        "Justin Reid"
+
+REFERENCE           ATVI_KATHY_VRABECK
+LANG_ENGLISH        "Kathy Vrabeck"
+
+REFERENCE           ATVI_KEKOA_LEECREEL
+LANG_ENGLISH        "Kekoa Lee-Creel"
+
+REFERENCE           ATVI_KEN_MURPHY
+LANG_ENGLISH        "Ken Murphy"
+
+REFERENCE           ATVI_KEN_PRUSH
+LANG_ENGLISH        "Ken Prush"
+
+REFERENCE           ATVI_KIM_SALZER
+LANG_ENGLISH        "Kim Salzer"
+
+REFERENCE           ATVI_KIMBERLY_PARK
+LANG_ENGLISH        "Kimberly Park"
+
+REFERENCE           ATVI_KIRK_MCNESBY
+LANG_ENGLISH        "Kirk McNesby"
+
+REFERENCE           ATVI_LEAD_CODE_RELEASE_GROUP
+LANG_RUSSIAN        "Ведущий менеджер, Code Release Group"
+LANG_CZECH          "Vedení, skupina finálního dokončení"
+LANG_ENGLISH        "Lead, Code Release Group"
+
+REFERENCE           ATVI_LEN_BUD_LOMELL
+LANG_ENGLISH        "Len "Bud" Lomell - Rangers Lead The Way"
+
+REFERENCE           ATVI_LETTY_CADENA
+LANG_ENGLISH        "Letty Cadena"
+
+REFERENCE           ATVI_LOCALIZATION_PROJECT_MANAGER
+LANG_RUSSIAN        "Менеджер проектор"
+LANG_CZECH          "Vedoucí projektu lokalizace"
+LANG_ENGLISH        "Localization Project Manager"
+
+REFERENCE           ATVI_LOCALIZATION_TOOLS
+LANG_RUSSIAN        "Программные средства и поддержка Xloc Inc."
+LANG_CZECH          "Lokalizační nástroje a podpora poskytnuta společností Xloc Inc."
+LANG_ENGLISH        "Localization Tools and Support Provided by Xloc Inc."
+
+REFERENCE           ATVI_LOCALIZATIONS_PROJECT_LEAD
+LANG_RUSSIAN        "Ведущий специалист по локализации"
+LANG_CZECH          "Zástupce vedoucího projektu lokalizace"
+LANG_ENGLISH        "Localizations Project Lead"
+
+REFERENCE           ATVI_LOCALIZATIONS_TESTERS
+LANG_RUSSIAN        "Тестеры локализованных версий"
+LANG_CZECH          "Testeři lokalizace"
+LANG_ENGLISH        "Localizations Testers"
+
+REFERENCE           ATVI_MACLEAN_MARSHALL
+LANG_ENGLISH        "Maclean Marshall"
+
+REFERENCE           ATVI_MARIA_STIPP
+LANG_ENGLISH        "Maria Stipp"
+
+REFERENCE           ATVI_MARILENA_RIXFORD
+LANG_ENGLISH        "Marilena Rixford"
+
+REFERENCE           ATVI_MARK_LAMIA
+LANG_ENGLISH        "Mark Lamia"
+
+REFERENCE           ATVI_MATTHEW_FEWTRELL
+LANG_ENGLISH        "Matthew Fewtrell"
+
+REFERENCE           ATVI_MEGAN_KORNS
+LANG_ENGLISH        "Megan Korns"
+
+REFERENCE           ATVI_MICHAEL_HARRIS
+LANG_ENGLISH        "Michael Harris"
+
+REFERENCE           ATVI_MICHAEL_HILL
+LANG_ENGLISH        "Michael Hill"
+
+REFERENCE           ATVI_MICHAEL_HUTCHINSON
+LANG_ENGLISH        "Michael Hutchinson"
+
+REFERENCE           ATVI_MICHELLE_SCHRODER
+LANG_ENGLISH        "Michelle Schroder"
+
+REFERENCE           ATVI_MIKE_GRIFFITH
+LANG_ENGLISH        "Mike Griffith"
+
+REFERENCE           ATVI_MIKE_MANTARRO
+LANG_ENGLISH        "Mike Mantarro"
+
+REFERENCE           ATVI_MIKE_RESTIFO
+LANG_ENGLISH        "Mike Restifo"
+
+REFERENCE           ATVI_MP_COORDINATOR
+LANG_RUSSIAN        "Координатор съемки"
+LANG_CZECH          "Koordinátor MP"
+LANG_ENGLISH        "MP Coordinator"
+
+REFERENCE           ATVI_NAOMI_PALERMO
+LANG_ENGLISH        "Naomi Palermo"
+
+REFERENCE           ATVI_NATHANIEL_MCCLURE
+LANG_ENGLISH        "Nathaniel McClure"
+
+REFERENCE           ATVI_NEIL_ARMSTRONG
+LANG_ENGLISH        "Neil Armstrong"
+
+REFERENCE           ATVI_NEIL_BARIZO
+LANG_ENGLISH        "Neil Barizo"
+
+REFERENCE           ATVI_NEIL_KHURANA
+LANG_ENGLISH        "Neil Khurana"
+
+REFERENCE           ATVI_NEIL_WOOD_AND_JON_LENAWAY
+LANG_RUSSIAN        "Neil Wood и Jon Lenaway, Step 3 Productions"
+LANG_CZECH          "Neil Wood a Jon Lenaway, Step 3 Productions"
+LANG_ENGLISH        "Neil Wood and Jon Lenaway, Step 3 Productions"
+
+REFERENCE           ATVI_NETWORK_LEAD
+LANG_RUSSIAN        "Ведущий инженер по сетевой игре"
+LANG_CZECH          "Zástupce vedoucího sítě"
+LANG_ENGLISH        "Network Lead"
+
+REFERENCE           ATVI_NETWORK_SENIOR_LEAD
+LANG_RUSSIAN        "Старший инженер по сетевой игре"
+LANG_CZECH          "Vedoucí sítě"
+LANG_ENGLISH        "Network Senior Lead"
+
+REFERENCE           ATVI_NETWORK_TESTERS
+LANG_RUSSIAN        "Тестеры сетевой игры"
+LANG_CZECH          "Síťoví testeři"
+LANG_ENGLISH        "Network Testers"
+
+REFERENCE           ATVI_NICHOLAS_BORUNDA
+LANG_ENGLISH        "Nicholas Borunda"
+
+REFERENCE           ATVI_NIGHT_CREW_MANAGER
+LANG_RUSSIAN        "Менеджер ночной смены"
+LANG_CZECH          "Zástupce vedoucího Night Crew"
+LANG_ENGLISH        "Night Crew Manager"
+
+REFERENCE           ATVI_NIGHT_CREW_SENIOR_LEAD
+LANG_RUSSIAN        "Старший специалист ночной смены"
+LANG_CZECH          "Vedoucí Night Crew"
+LANG_ENGLISH        "Night Crew Senior Lead"
+
+REFERENCE           ATVI_PATRICK_BOWMAN
+LANG_ENGLISH        "Patrick Bowman"
+
+REFERENCE           ATVI_PETER_MURAVEZ
+LANG_ENGLISH        "Peter Muravez"
+
+REFERENCE           ATVI_PRODUCER
+LANG_RUSSIAN        "Продюсер"
+LANG_CZECH          "Producent"
+LANG_ENGLISH        "Producer"
+
+REFERENCE           ATVI_PRODUCTION
+LANG_RUSSIAN        "Производство"
+LANG_CZECH          "Produkce"
+LANG_ENGLISH        "Production"
+
+REFERENCE           ATVI_PRODUCTION_COORDINATORS
+LANG_RUSSIAN        "Координаторы"
+LANG_CZECH          "Koordinátoři produkce"
+LANG_ENGLISH        "Production Coordinators"
+
+REFERENCE           ATVI_PRODUCTION_TESTERS
+LANG_RUSSIAN        "Тестеры"
+LANG_CZECH          "Testeři produkce"
+LANG_ENGLISH        "Production Testers"
+
+REFERENCE           ATVI_PROJECT_LEAD
+LANG_RUSSIAN        "Лидер проекта"
+LANG_CZECH          "Vedení projektu"
+LANG_ENGLISH        "Project Lead"
+
+REFERENCE           ATVI_PUBLIC_RELATIONS
+LANG_RUSSIAN        "Связи с общественностью"
+LANG_CZECH          "Tiskový mluvčí"
+LANG_ENGLISH        "Public Relations"
+
+REFERENCE           ATVI_PUBLICIST
+LANG_RUSSIAN        "Специалист по рекламе"
+LANG_CZECH          "Mluvčí"
+LANG_ENGLISH        "Publicist"
+
+REFERENCE           ATVI_QA_SENIOR_MANAGER
+LANG_RUSSIAN        "Старший менеджер по контролю качества"
+LANG_CZECH          "Vedoucí kvality"
+LANG_ENGLISH        "QA Senior Manager"
+
+REFERENCE           ATVI_QUALITY_ASSURANCECUSTOMER_SUPPORT
+LANG_RUSSIAN        "Контроль качества / поддержка"
+LANG_CZECH          "Zajištění kvality / Zákaznická podpora"
+LANG_ENGLISH        "Quality Assurance/Customer Support"
+
+REFERENCE           ATVI_RANDY_COFFMAN
+LANG_ENGLISH        "Randy Coffman"
+
+REFERENCE           ATVI_RAY_AVILA
+LANG_ENGLISH        "Ray Avila"
+
+REFERENCE           ATVI_RHETT_CHASSEREAU
+LANG_ENGLISH        "Rhett Chassereau"
+
+REFERENCE           ATVI_RICARDO_ROMERO
+LANG_ENGLISH        "Ricardo Romero"
+
+REFERENCE           ATVI_RICHARD_BREST
+LANG_ENGLISH        "Richard Brest"
+
+REFERENCE           ATVI_THE_ANT_FARM
+LANG_ENGLISH        "Rob Troy, Lisa Riznikove, Paige Bharne - The Ant Farm"
+
+REFERENCE           ATVI_ROBIN_KAMINSKY
+LANG_ENGLISH        "Robin Kaminsky"
+
+REFERENCE           ATVI_RON_DOORNICK
+LANG_ENGLISH        "Ron Doornink"
+
+REFERENCE           ATVI_RONALD_RUHL
+LANG_ENGLISH        "Ronald Ruhl"
+
+REFERENCE           ATVI_RYAN_WENER
+LANG_ENGLISH        "Ryan Wener"
+
+REFERENCE           ATVI_SCOTT_KIEFER
+LANG_ENGLISH        "Scott Kiefer"
+
+REFERENCE           ATVI_SEAN_BERRETT
+LANG_ENGLISH        "Sean Berrett"
+
+REFERENCE           ATVI_SENIOR_COMPATIBILITY_TECHNICIAN
+LANG_RUSSIAN        "Старший технический специалист по совместимости"
+LANG_CZECH          "Hlavní technik kompatibility"
+LANG_ENGLISH        "Senior Compatibility Technician"
+
+REFERENCE           ATVI_SENIOR_LOCALIZATION_MANAGER
+LANG_RUSSIAN        "Старший менеджер по локализации"
+LANG_CZECH          "Vedoucí lokalizace"
+LANG_ENGLISH        "Senior Localization Manager, Central Localizations"
+
+REFERENCE           ATVI_SENIOR_MANAGER
+LANG_RUSSIAN        "Старший менеджер"
+LANG_CZECH          "Vedoucí"
+LANG_ENGLISH        "Senior Manager"
+
+REFERENCE           ATVI_SENIOR_MANAGER_CODE_RELEASE_GROUP
+LANG_RUSSIAN        "Старший менеджер, Code Release Group"
+LANG_CZECH          "Vedoucí, skupina finálního kódu"
+LANG_ENGLISH        "Senior Manager, Code Release Group"
+
+REFERENCE           ATVI_SENIOR_PROJECT_LEAD
+LANG_RUSSIAN        "Старший лидер проекта"
+LANG_CZECH          "Vedoucí vedení projektu"
+LANG_ENGLISH        "Senior Project Lead"
+
+REFERENCE           ATVI_SENIOR_PUBLICIST
+LANG_RUSSIAN        "Старший специалист по рекламе"
+LANG_CZECH          "Vedoucí publicistiky"
+LANG_ENGLISH        "Senior Publicist"
+
+REFERENCE           ATVI_SENIOR_VICE_PRESIDENT_NORTH_AMERICAN_SALES
+LANG_RUSSIAN        "Старший вице-президент по продажам в Северной Америке"
+LANG_CZECH          "Vicepresident pro severoamerický prodej"
+LANG_ENGLISH        "Senior Vice President, North American Sales"
+
+REFERENCE           ATVI_SP_COORDINATOR
+LANG_RUSSIAN        "Координатор постановки"
+LANG_CZECH          "Koordinátor SP"
+LANG_ENGLISH        "SP Coordinator"
+
+REFERENCE           ATVI_STEPHANIE_OMALLEY_DEMING
+LANG_ENGLISH        "Stephanie O'Malley Deming"
+
+REFERENCE           ATVI_STEVE_HOLMES
+LANG_ENGLISH        "Steve Holmes"
+
+REFERENCE           ATVI_STEVE_YOUNG
+LANG_ENGLISH        "Steve Young"
+
+REFERENCE           ATVI_TAMSIN_LUCAS
+LANG_ENGLISH        "Tamsin Lucas"
+
+REFERENCE           ATVI_TAYLOR_LIVINGSTON
+LANG_ENGLISH        "Taylor Livingston"
+
+REFERENCE           ATVI_TESTERS
+LANG_RUSSIAN        "Тестеры"
+LANG_CZECH          "Testeři"
+LANG_ENGLISH        "Testers"
+
+REFERENCE           ATVI_THAINE_LYMAN
+LANG_ENGLISH        "Thaine Lyman"
+
+REFERENCE           ATVI_TIM_HENRY
+LANG_ENGLISH        "Tim Henry"
+
+REFERENCE           ATVI_TIM_VANLAW
+LANG_ENGLISH        "Tim Vanlaw"
+
+REFERENCE           ATVI_TRADE_MARKETING_MANAGER
+LANG_RUSSIAN        "Менеджер по торговому маркетингу"
+LANG_CZECH          "Vedoucí prodeje"
+LANG_ENGLISH        "Trade Marketing Manager"
+
+REFERENCE           ATVI_TRAVIS_CUMMINGS
+LANG_ENGLISH        "Travis Cummings"
+
+REFERENCE           ATVI_VICE_PRESIDENT_GLOBAL_BRAND_MANAGEMENT
+LANG_RUSSIAN        "Вице-президент по глобальному брэнд-менеджменту"
+LANG_CZECH          "Vicepresident, vedoucí globální značky"
+LANG_ENGLISH        "Vice President, Global Brand Management"
+
+REFERENCE           ATVI_VICE_PRESIDENT_IT
+LANG_RUSSIAN        "Вице-президент по информационным технологиям"
+LANG_CZECH          "Vicepresident, IT"
+LANG_ENGLISH        "Vice President, IT"
+
+REFERENCE           ATVI_VICE_PRESIDENT_NORTH_AMERICAN_STUDIOS
+LANG_RUSSIAN        "Вице-президент по студиям в Северной Америке"
+LANG_CZECH          "Vicepresident, severoamerické studio"
+LANG_ENGLISH        "Vice President, North American Studios"
+
+REFERENCE           ATVI_VICE_PRESIDENT_STUDIO_PLANNING_AND_OPERATIONS
+LANG_RUSSIAN        "Вице-президент по планированию и работе студий"
+LANG_CZECH          "Vicepresident, plánování a operace studia"
+LANG_ENGLISH        "Vice President, Studio Planning and Operations"
+
+REFERENCE           ATVI_VICTOR_GONZALEZ
+LANG_ENGLISH        "Victor Gonzalez"
+
+REFERENCE           ATVI_WARREN_PATTEN
+LANG_ENGLISH        "Warren Patten"
+
+REFERENCE           ATVI_WILLIAM_KEMPENICH
+LANG_ENGLISH        "William Kempenich"
+
+REFERENCE           ATVI_KAI_HSU
+LANG_ENGLISH        "Kai Hsu"
+
+REFERENCE           ATVI_DON_FOLEY
+LANG_ENGLISH        "Don Foley"
+
+REFERENCE           ATVI_DIEGO_RAYA
+LANG_ENGLISH        "Diego Raya"
+
+REFERENCE           ATVI_JEFF_MITCHELL
+LANG_ENGLISH        "Jeff Mitchell"
+
+REFERENCE           ATVI_FLOOR_LEAD_LOC
+LANG_RUSSIAN        "Специалист студии по локализации"
+LANG_CZECH          "Vedoucí lokalizace"
+LANG_ENGLISH        "Localization Floor Lead"
+
+REFERENCE           NO_COWS
+LANG_RUSSIAN        "В процессе создания игры ни одна корова не пострадала."
+LANG_CZECH          "Při vytváření hry nebyla poraněna ani jedna kráva\n\n"
+LANG_ENGLISH        "No cows were harmed in the making of this game."
+
+
+ENDMARKER
+
+

@@ -6,3 +6,7 @@ compose.yaml  text eol=lf
 # Shell scripts run through bash in CI (Linux host + MSYS2); CRLF would break the
 # shebang/commands with a cryptic '\r' error. Keep them LF even on Windows checkouts.
 *.sh          text eol=lf
+
+# Content of the CoD2x language IWD: stored byte for byte (.str files in UTF-8 with CRLF, fonts, images), so the IWD
+# zipped from the folder is the same on every checkout
+src/embedded/localized_CoD2x_01/** -text

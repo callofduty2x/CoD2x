@@ -1,0 +1,49 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           "Strings used in toujane go in this file."
+
+REFERENCE           PANZERSCHRECK_PICKUP_HINT
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour ramasser le panzerschreck."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um den Panzerschreck aufzunehmen"
+LANG_ITALIAN        "Premi USA [&&1] per prendere il Panzerschreck."
+LANG_SPANISH        "Pulsa USAR [&&1] para coger el Panzerschreck."
+LANG_RUSSIAN        "Чтобы подобрать 'Панцершрек', нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1]."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby podnieść Panzerschrecka."
+LANG_CZECH          "Pro sebrání panzerschrecku stiskni POUŽÍT [&&1]"
+LANG_ENGLISH        "Press USE [&&1] to pick up the Panzerschreck"
+
+REFERENCE           HINT_OBJECTIVES
+LANG_FRENCH         "Appuyez longuement sur [[{+scores}]] pour revoir vos objectifs."
+LANG_GERMAN         "Halten Sie [[{+scores}]] gedrückt, um Ihre Ziele einzusehen."
+LANG_ITALIAN        "Premi senza rilasciare [[{+scores}]] per vedere i tuoi obiettivi."
+LANG_SPANISH        "Mantén pulsado [[{+scores}]] para revisar los objetivos."
+LANG_RUSSIAN        "Чтобы узнать текущее задание, нажмите и удерживайте [[{+scores}]]."
+LANG_POLISH         "Przytrzymaj [[{+scores}]], aby sprawdzić swoje cele."
+LANG_CZECH          "Pro kontrolu svých úkolů drž klávesu [[{+scores}]]."
+LANG_ENGLISH        "Hold [[{+scores}]] to check your objectives."
+
+REFERENCE           HINT_UNBOUND
+LANG_FRENCH         "[&&1] n'est pas une touche assignée."
+LANG_GERMAN         "[&&1] ist keiner Taste zugewiesen."
+LANG_ITALIAN        "[&&1] non è assegnato a nessun comando."
+LANG_SPANISH        "[&&1] no tiene ninguna tecla asignada."
+LANG_RUSSIAN        "[&&1] - клавиша не назначена."
+LANG_POLISH         "[&&1] nie jest przypisany."
+LANG_CZECH          "[&&1] není přiřazená klávesa."
+LANG_ENGLISH        "[&&1] is not bound to a key."
+
+
+ENDMARKER
+
+

@@ -1,0 +1,69 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ASSIST_TANKS_SQUADS_IN
+LANG_FRENCH         "Aidez les blindés britanniques à percer le front à El Alamein."
+LANG_GERMAN         "Helfen Sie den britischen Panzern, die Linie bei El-Alamein zu durchbrechen."
+LANG_ITALIAN        "Aiuta i mezzi corazzati britannici ad aprire una breccia nella linea difensiva di El Alamein."
+LANG_SPANISH        "Ayuda a los blindados británicos a atravesar las líneas de El Alamein."
+LANG_RUSSIAN        "Помогите британским подразделениям прорваться через оборону Эль-Аламейна."
+LANG_POLISH         "Pomóż brytyjskim czołgom w przełamaniu linii pod El Alamein."
+LANG_CZECH          "Asistuj britským obrněncům při prolomení linie u města El Alamein."
+LANG_ENGLISH        "Assist the British armour in breaching the El Alamein line."
+
+REFERENCE           FOLLOW_THE_TANKS_ACROSS
+LANG_FRENCH         "Suivez les chars dans la vallée."
+LANG_GERMAN         "Folgen Sie den Panzern durch das Tal."
+LANG_ITALIAN        "Segui i carri armati attraverso la vallata."
+LANG_SPANISH        "Sigue a los tanques por el valle."
+LANG_RUSSIAN        "Следуйте за танками через долину."
+LANG_POLISH         "Podążaj doliną za czołgami."
+LANG_CZECH          "Následuj tanky údolím."
+LANG_ENGLISH        "Follow the tanks across the valley."
+
+REFERENCE           CLEAR_THE_ENEMY_BARRACKS
+LANG_FRENCH         "Nettoyez la caserne ennemie."
+LANG_GERMAN         "Räumen Sie die feindliche Kaserne."
+LANG_ITALIAN        "Cattura le caserme nemiche."
+LANG_SPANISH        "Limpia los cuarteles enemigos."
+LANG_RUSSIAN        "Уничтожьте противника в казармах."
+LANG_POLISH         "Oczyść nieprzyjacielskie koszary."
+LANG_CZECH          "Vyčisti nepřátelská kasárna."
+LANG_ENGLISH        "Clear the enemy barracks."
+
+REFERENCE           MEET_WITH_CAPTAIN_PRICE
+LANG_FRENCH         "Localisez la radio dans les bâtiments."
+LANG_GERMAN         "Finden und benutzen Sie das Funkgerät im Gebäude."
+LANG_ITALIAN        "Trova la radio all'interno dell'edificio."
+LANG_SPANISH        "Localiza la radio en el interior del edificio."
+LANG_RUSSIAN        "Найдите в здании рацию."
+LANG_POLISH         "Znajdź radio w jednym z budynków."
+LANG_CZECH          "Najdi vysílačku."
+LANG_ENGLISH        "Locate the radio within the building."
+
+REFERENCE           SECURE_THE_VILLAGE_USING
+LANG_FRENCH         "Capturez l'avant-poste radio ennemi."
+LANG_GERMAN         "Nehmen Sie den feindlichen Kommunikationsaußenposten ein."
+LANG_ITALIAN        "Conquista l'avamposto delle comunicazioni nemico."
+LANG_SPANISH        "Toma el puesto de comunicaciones enemigo de avanzada."
+LANG_RUSSIAN        "Захватите вражеский пост связи."
+LANG_POLISH         "Zajmij nieprzyjacielski posterunek łączności."
+LANG_CZECH          "Obsaď nepřátelské komunikační postavení."
+LANG_ENGLISH        "Capture the enemy communications outpost."
+
+
+ENDMARKER
+
+

@@ -1,0 +1,61 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           ""
+
+REFERENCE           UNEXPECTEDDOWNLOADMESSAGE
+LANG_FRENCH         "Message de téléchargement Internet inattendu."
+LANG_GERMAN         "Unerwartete www-Downloadnachricht."
+LANG_ITALIAN        "Messaggio www download inatteso."
+LANG_SPANISH        "Mensaje inesperado de descarga www."
+LANG_HUNGARIAN      "Váratlan www letöltési üzenet."
+LANG_PORTUGUESE     "Mensagem de download www inesperada."
+LANG_CROATIAN       "Neočekivana poruka www preuzimanja."
+LANG_TURKISH        "Beklenmeyen www indirme mesajı."
+LANG_DUTCH          "Onverwacht www-downloadbericht."
+LANG_SLOVENIAN      "Nepričakovano sporočilo prenosa www."
+LANG_DANISH         "Uventet www-downloadbesked."
+LANG_ENGLISH        "Unexpected www download message."
+
+REFERENCE           DOWNLOADDISCONNECTED
+LANG_FRENCH         "Le client s'est déconnecté pour télécharger des fichiers."
+LANG_GERMAN         "Der Client hat das Herunterladen von Dateien abgelehnt."
+LANG_ITALIAN        "Il client ha interrotto il download dei file."
+LANG_SPANISH        "El cliente se ha desconectado."
+LANG_HUNGARIAN      "A kliens lecsatlakozott a fájlok letöltéséhez."
+LANG_PORTUGUESE     "Cliente desconectado para baixar arquivos."
+LANG_CROATIAN       "Klijent je odspojen radi preuzimanja datoteka."
+LANG_TURKISH        "İstemci dosya indirmek için bağlantıyı kesti."
+LANG_DUTCH          "Client verbroken om bestanden te downloaden."
+LANG_SLOVENIAN      "Odjemalec je prekinil povezavo zaradi prenosa datotek."
+LANG_DANISH         "Klienten afbrudt for at downloade filer."
+LANG_ENGLISH        "Client dropped to download files."
+
+REFERENCE           SD_OBJECTIVES
+LANG_FRENCH         "Alliés : détruisez les cibles A ou B en plaçant des explosifs à l'un des deux lieux.\nAxe : protégez les cibles A ou B. Si des explosifs sont placés sur l'une des cibles, désamorcez-les avant qu'ils n'explosent."
+LANG_GERMAN         "Alliierte: Zerstören Sie Ziel A oder B, indem Sie Sprengladungen dort platzieren.\nAchsenmächte: Schützen Sie Ziel A und B vor der Zerstörung. Falls Sprengsätze platziert werden, entschärfen Sie sie vor der Zündung."
+LANG_ITALIAN        "Alleati: distruggi l'obiettivo A o B piazzando esplosivi in una delle due\nposizioni. Asse: proteggi gli obiettivi A e B affinché non vengano\ndistrutti. Se vi sono esplosivi piazzati in una posizione o nell'altra,\n disarmali prima che esplodano.\n"
+LANG_SPANISH        "Aliados: Destruye el objetivo A o B colocando explosivos en cualquier posición.\nEje: Evita que los objetivos A y B sean destruidos. Si se colocan explosivos en cualquier posición, desactívalos antes de que exploten.\n"
+LANG_HUNGARIAN      "Szövetségesek:  Semmisítsétek meg az A vagy a B célpontot robbanóanyag elhelyezésével.\nTengelyhatalmak:  Védjétek meg az A és a B célpontot. Ha valamelyiknél robbanóanyagot helyeznek el, hatástalanítsátok, mielőtt felrobban.\n"
+LANG_PORTUGUESE     "Aliados:  destruam o alvo A ou B plantando explosivos em um dos locais.\nEixo:  protejam os alvos A e B. Se forem plantados explosivos em um dos locais, desarmem-nos antes que explodam.\n"
+LANG_CROATIAN       "Saveznici:  Uništite cilj A ili B postavljanjem eksploziva na jednu od lokacija.\nOsovina:  Zaštitite ciljeve A i B od uništenja. Ako je eksploziv postavljen na jednoj od lokacija, deaktivirajte ga prije eksplozije.\n"
+LANG_TURKISH        "Müttefikler:  A veya B hedefine patlayıcı yerleştirerek hedeflerden birini yok edin.\nMihver:  A ve B hedeflerini yok edilmeye karşı koruyun. Hedeflerden birine patlayıcı yerleştirilirse, patlamadan önce imha edin.\n"
+LANG_DUTCH          "Geallieerden:  Vernietig doel A of B door bij een van beide explosieven te plaatsen.\nAsmogendheden:  Bescherm doel A en B tegen vernietiging. Als er explosieven bij een van beide worden geplaatst, maak ze dan onschadelijk voordat ze ontploffen.\n"
+LANG_SLOVENIAN      "Zavezniki:  uničite cilj A ali B tako, da na eno od lokacij postavite eksploziv.\nSile osi:  zaščitite cilja A in B pred uničenjem. Če je eksploziv postavljen na eni od lokacij, ga onesposobite, preden eksplodira.\n"
+LANG_DANISH         "Allierede:  Ødelæg mål A eller B ved at plantere sprængstof ved et af stederne.\nAksen:  Beskyt mål A og B mod at blive ødelagt. Hvis der planteres sprængstof ved et af stederne, så desarmér det, før det eksploderer.\n"
+LANG_ENGLISH        "Allies:  Destroy target A or B by planting explosives at either location.\nAxis:  Protect target A and B from being destroyed. If explosives are planted at either location, defuse them before they explode.\n"
+
+
+ENDMARKER
+
+

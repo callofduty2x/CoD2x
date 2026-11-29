@@ -1,0 +1,187 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in toujane go in this file."
+
+REFERENCE           ALLIED_TANK_1
+LANG_FRENCH         "Lili la Chance"
+LANG_GERMAN         "Glückliche Lily"
+LANG_RUSSIAN        "Счастливая Лили"
+LANG_POLISH         "Szczęśliwa Lily"
+LANG_CZECH          "Lucky Lily""
+LANG_ENGLISH        "Lucky Lily"
+
+REFERENCE           ALLIED_TANK_2
+LANG_FRENCH         "La revanche de Bazza"
+LANG_GERMAN         "Bazzas Rache"
+LANG_ITALIAN        "Vendetta di Bazza"
+LANG_RUSSIAN        "Месть Баззы"
+LANG_POLISH         "Zemsta Bazza"
+LANG_ENGLISH        "Bazza's Revenge"
+
+REFERENCE           ALLIED_TANK_TYPE
+LANG_RUSSIAN        "Крусейдер II"
+LANG_ENGLISH        "Crusader II"
+
+REFERENCE           ALLIED_TANK_3
+LANG_FRENCH         "Corbeau de la tempête"
+LANG_GERMAN         "Sturmkrähe"
+LANG_ITALIAN        "Stormo di corvi"
+LANG_RUSSIAN        "Черный ворон"
+LANG_POLISH         "Burzowy Kruk"
+LANG_ENGLISH        "Storm Crow"
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_FRENCH         "Localisez le point d'observation ennemi."
+LANG_GERMAN         "Finden Sie den Beobachtungspunkt des Feindes."
+LANG_ITALIAN        "Trova il punto d'osservazione nemico."
+LANG_SPANISH        "Localiza el puesto de observación enemigo."
+LANG_RUSSIAN        "Засеките местонахождение вражеского обзорного пункта."
+LANG_POLISH         "Znajdź niemieckie umocnienia."
+LANG_CZECH          "Najdi nepřátelskou pozorovatelnu."
+LANG_ENGLISH        "Locate the enemy observation point."
+
+REFERENCE           OBJ_OP
+LANG_FRENCH         "Capturez le point d'observation ennemi."
+LANG_GERMAN         "Nehmen Sie den feindlichen Observationspunkt ein."
+LANG_ITALIAN        "Conquista il punto d'osservazione nemico."
+LANG_SPANISH        "Toma el puesto de observación enemigo."
+LANG_RUSSIAN        "Захватите вражеский пункт наблюдения."
+LANG_POLISH         "Zajmij nieprzyjacielski punkt obserwacyjny."
+LANG_CZECH          "Obsaď nepřátelskou pozorovatelnu."
+LANG_ENGLISH        "Capture the enemy observation point."
+
+REFERENCE           OBJ_FLAKCREWS
+LANG_FRENCH         "Eliminez les servants de la DCA de 88. [Il en reste &&1]"
+LANG_GERMAN         "Eliminieren Sie die Flak-88-Teams [&&1 übrig]."
+LANG_ITALIAN        "Elimina le squadre Flak 88. [ancora &&1]"
+LANG_SPANISH        "Elimina las dotaciones de Flak 88 [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте орудийные расчеты. [Осталось: &&1.]"
+LANG_POLISH         "Zlikwiduj załogi działek Flak 88. [Zostało: &&1]"
+LANG_CZECH          "Zneškodni obsluhu kanónu Flak 88 [zbývá &&1]."
+LANG_ENGLISH        "Eliminate the Flak 88 crews. [&&1 Remaining]"
+
+REFERENCE           OBJ_FLAKCREWS_DONE
+LANG_FRENCH         "Eliminez les servants des canons de 88."
+LANG_GERMAN         "Schalten Sie die Flak 88-Teams aus."
+LANG_ITALIAN        "Elimina le squadre Flak 88."
+LANG_SPANISH        "Elimina las dotaciones de Flak 88."
+LANG_RUSSIAN        "Уничтожить бронебойщиков."
+LANG_POLISH         "Zlikwiduj załogi działek Flak 88. "
+LANG_CZECH          "Zneškodni obsluhu kanónu Flak 88."
+LANG_ENGLISH        "Eliminate the Flak 88 crews."
+
+REFERENCE           OBJ_MOSQUE
+LANG_FRENCH         "Capturez la mosquée."
+LANG_GERMAN         "Nehmen Sie die Moschee ein."
+LANG_ITALIAN        "Cattura la moschea."
+LANG_SPANISH        "Toma la mezquita."
+LANG_RUSSIAN        "Захватите мечеть."
+LANG_POLISH         "Zajmij meczet."
+LANG_CZECH          "Obsaď mešitu."
+LANG_ENGLISH        "Capture the Mosque."
+
+REFERENCE           OBJ_REGROUPBALCONY
+LANG_FRENCH         "Rendez-vous sur le balcon de la mosquée."
+LANG_GERMAN         "Sammeln Sie sich auf dem Balkon der Moschee."
+LANG_ITALIAN        "Raggiungi il balcone della moschea."
+LANG_SPANISH        "Reúnete con los demás en el balcón de la mezquita."
+LANG_RUSSIAN        "Присоединитесь к отряду на балконе минарета."
+LANG_POLISH         "Przegrupuj się na balkonie meczetu."
+LANG_CZECH          "Přeskup se na balkóně mešity."
+LANG_ENGLISH        "Regroup on the Mosque balcony."
+
+REFERENCE           OBJ_DEFEND
+LANG_FRENCH         "Défendez la mosquée."
+LANG_GERMAN         "Verteidigen Sie die Moschee."
+LANG_ITALIAN        "Difendi la moschea."
+LANG_SPANISH        "Defiende la mezquita."
+LANG_RUSSIAN        "Защитите мечеть."
+LANG_POLISH         "Broń meczetu."
+LANG_CZECH          "Ubraň mešitu."
+LANG_ENGLISH        "Defend the Mosque."
+
+REFERENCE           OBJ_PANZERSCHRECK
+LANG_FRENCH         "Ramassez une arme antichar de type Panzerschreck."
+LANG_GERMAN         "Nehmen Sie sich eine Panzerfaust."
+LANG_ITALIAN        "Raccogli un'arma anticarro Panzerschreck."
+LANG_SPANISH        "Hazte con un arma antitanque Panzerschreck."
+LANG_RUSSIAN        "Подберите 'Панцершрек'."
+LANG_POLISH         "Weź Panzerschrecka."
+LANG_CZECH          "Seber protitankovou zbraň Panzerschreck."
+LANG_ENGLISH        "Pick up a Panzerschreck anti-tank weapon."
+
+REFERENCE           OBJ_TANKS
+LANG_FRENCH         "Détruisez les chars ennemis. [Il en reste &&1]"
+LANG_GERMAN         "Zerstören Sie die feindlichen Panzer [&&1 übrig]."
+LANG_ITALIAN        "Distruggi i carri nemici. [ancora &&1]"
+LANG_SPANISH        "Destruye los tanques enemigos [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте вражеские танки [Осталось: &&1.]"
+LANG_POLISH         "Zniszcz nieprzyjacielskie czołgi [Zostało: &&1]."
+LANG_CZECH          "Znič nepřátelské tanky [zbývá &&1]."
+LANG_ENGLISH        "Destroy the enemy tanks. [&&1 Remaining]"
+
+REFERENCE           OBJ_TANKS_DONE
+LANG_FRENCH         "Détruisez les chars ennemis."
+LANG_GERMAN         "Zerstören Sie die feindlichen Panzer."
+LANG_ITALIAN        "Distruggi i carri nemici."
+LANG_SPANISH        "Destruye los tanques enemigos."
+LANG_RUSSIAN        "Уничтожьте вражеские танки."
+LANG_POLISH         "Zniszcz nieprzyjacielskie czołgi."
+LANG_CZECH          "Znič nepřátelské tanky."
+LANG_ENGLISH        "Destroy the enemy tanks."
+
+REFERENCE           HINT_USE_PANZERSCHRECK
+LANG_FRENCH         "Trouvez un Panzerschreck"
+LANG_GERMAN         "Finden Sie eine Panzerfaust."
+LANG_ITALIAN        "Trova un'arma anticarro Panzerschreck."
+LANG_SPANISH        "Consigue un arma antitanque Panzerschreck."
+LANG_RUSSIAN        "Найдите противотанковое орудие Панцершрек."
+LANG_POLISH         "Znajdź Panzerschrecka."
+LANG_CZECH          "Najdi protitankovou zbraň Panzerschreck."
+LANG_ENGLISH        "Find a Panzerchreck Anti-Tank weapon."
+
+REFERENCE           HINT_AMMO_PANZERSCHRECK
+LANG_FRENCH         "Ramassez les Panzerschreck pour obtenir plus de munitions."
+LANG_GERMAN         "Nehmen Sie weitere Panzerfäuste für zusätzliche Munition auf."
+LANG_ITALIAN        "Raccogli altri Panzerschreck per recuperare altre munizioni."
+LANG_SPANISH        "Recoge los Panzerschreck cercanos para conseguir más munición."
+LANG_RUSSIAN        "Подберите ближайшие Панцершреки, чтобы добыть боеприпасы."
+LANG_POLISH         "Weź leżące w pobliżu Panzerschrecki, aby zdobyć więcej amunicji."
+LANG_CZECH          "Pro další munici posbírej ostatní panzerschrecky."
+LANG_ENGLISH        "Pick up the nearby panzerschrecks to get more ammo."
+
+REFERENCE           HINT_STAR
+LANG_FRENCH         "L'étoile jaune sur votre boussole indique \nvotre objectif actuel."
+LANG_GERMAN         "Der Standort Ihres momentanen Ziels wird durch\neinen goldenen Stern auf Ihrem Kompass markiert."
+LANG_ITALIAN        "La posizione del tuo obiettivo attuale è\nsegnalata sulla tua bussola da una stella dorata."
+LANG_SPANISH        "La posición de tu objetivo actual aparece \nseñalada en la brújula mediante una estrella amarilla."
+LANG_RUSSIAN        "Ваша текущая цель обозначена \nна компасе желтой звездой."
+LANG_POLISH         "Położenie twojego aktualnego celu jest \nzaznaczone na kompasie złotą gwiazdką."
+LANG_CZECH          "Umístění tvých úkolů je\noznačeno na tvém kompasu zlatou hvězdou."
+LANG_ENGLISH        "The location of your current objective is \nmarked on your compass by a gold star."
+
+REFERENCE           HINT_NONLINEAR
+LANG_FRENCH         "Plusieurs étoiles dorées sur la boussole indiquent que vous pouvez \nchoisir l'itinéraire que vous suivrez pour atteindre ces objectifs."
+LANG_GERMAN         "Mehrere goldene Sterne auf dem Kompass bedeuten,\ndass Sie die Ziele in beliebiger Reihenfolge erfüllen können."
+LANG_ITALIAN        "Più stelle dorate sulla bussola indicano che è possibile\nscegliere percorsi differenti per completare questi obiettivi."
+LANG_SPANISH        "Varias estrellas doradas en la brújula significan que puedes \nelegir el camino que quieras para cumplir esos objetivos."
+LANG_RUSSIAN        "Множество золотых звезд на компасе означает, что ты можешь \nвыбрать собственный путь, чтобы завершить эти задания."
+LANG_POLISH         "Wiele złotych gwiazdek na kompasie oznacza, że \nmożesz wybrać drogę do celu."
+LANG_CZECH          "Několik zlatých hvězd na kompase znamená,\nže si můžeš vybrat, který z daných úkolů splníš nejdříve."
+LANG_ENGLISH        "Multiple gold stars on the compass means you can \nchoose your path to complete these objectives."
+
+
+ENDMARKER
+
+

@@ -1,0 +1,79 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in Tankhunt go in this file."
+
+REFERENCE           CABLE_OBJECTIVE
+LANG_FRENCH         "Réparez la ligne téléphonique entre le Q.G. et l'avant-poste de la rue Solechnaya. [Il en reste &&1]"
+LANG_GERMAN         "Reparieren Sie das Telefonkabel zwischen dem Hauptquartier und dem Außenposten [&&1 übrig]."
+LANG_ITALIAN        "Ripara il cavo del telefono da campo tra il comando e l'avamposto in via Solechnaya. [ancora &&1]"
+LANG_SPANISH        "Repara el cable del teléfono de campaña entre el CG y el puesto de avanzada de la calle Solechnaya. [&&1 restantes]"
+LANG_RUSSIAN        "Восстановите телефонную линию, связывающую штаб с огневой точкой на Солнечной улице. [Осталось: &&1.]"
+LANG_POLISH         "Napraw przewód telefonu polowego między sztabem a posterunkiem na ulicy Sołecznej. [Zostało: &&1]"
+LANG_CZECH          "Oprav polní telefonní vedení mezi velitelstvím a stanovištěm v ulici Solechnaya. [zbývá &&1]"
+LANG_ENGLISH        "Repair the field phone wire between HQ and the Solechnaya Street outpost. [&&1 remaining]"
+
+REFERENCE           FIELD_PHONE_OBJECTIVE
+LANG_FRENCH         "Rétablissez le contact avec le Q.G. du régiment en utilisant le téléphone de campagne."
+LANG_GERMAN         "Benutzen Sie das Feldtelefon, um den Kontakt zum Regiments-Hauptquartier wiederherzustellen."
+LANG_ITALIAN        "Usa il telefono da campo e ristabilisci il contatto con il comando del reggimento."
+LANG_SPANISH        "Usa el teléfono de campaña y restablece el contacto con el CG del regimiento."
+LANG_RUSSIAN        "Установите телефонную связь со штабом полка."
+LANG_POLISH         "Skorzystaj z telefonu polowego i przywróć łączność ze sztabem pułku."
+LANG_CZECH          "Použij polní telefon a ověř spojení s velitelstvím praporu."
+LANG_ENGLISH        "Use the field phone and re-establish contact with regimental HQ."
+
+REFERENCE           GET_STICKY_BOMB_OBJECTIVE
+LANG_FRENCH         "Ramassez les charges adhésives."
+LANG_GERMAN         "Nehmen Sie die Haftbomben auf."
+LANG_ITALIAN        "Raccogli le bombe adesive."
+LANG_SPANISH        "Coge las bombas adhesivas."
+LANG_RUSSIAN        "Подберите магнитные мины."
+LANG_POLISH         "Weź lepkie bomby."
+LANG_CZECH          "Zvedni nálože."
+LANG_ENGLISH        "Pick up the sticky bombs."
+
+REFERENCE           TANK_OBJECTIVE
+LANG_FRENCH         "Chassez et neutralisez les Panzer II avec les charges adhésives. [Il en reste &&1]"
+LANG_GERMAN         "Verfolgen Sie die Panzer II und schalten Sie sie mit Haftbomben aus [&&1 übrig]."
+LANG_ITALIAN        "Insegui e neutralizza con le bombe adesive i carri Panzer II. [ancora &&1]"
+LANG_SPANISH        "Da caza y neutraliza los tanques Panzer II con las bombas adhesivas. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте танки Panzer II с помощью магнитных мин. [Осталось: &&1.]"
+LANG_POLISH         "Znajdź i wyeliminuj czołgi Panzer II za pomocą lepkich bomb. [Zostało: &&1]"
+LANG_CZECH          "Dostihni tanky Panzer II a znehybni je náložemi. [zbývá &&1]"
+LANG_ENGLISH        "Hunt down and disable the Panzer II tanks with the sticky bombs. [&&1 remaining]"
+
+REFERENCE           TANKGRENADESBULLETS
+LANG_FRENCH         "Les chars sont invulnérables aux balles et aux grenades."
+LANG_GERMAN         "Panzer können nicht durch Granaten oder Kugeln beschädigt werden."
+LANG_ITALIAN        "I carri non possono essere danneggiati da proiettili o granate."
+LANG_SPANISH        "No se pueden dañar los tanques con munición convencional o granadas."
+LANG_RUSSIAN        "Обычные гранаты и пули не наносят урона танкам."
+LANG_POLISH         "Czołgów nie można uszkodzić ani granatami, ani pociskami z broni osobistej."
+LANG_CZECH          "Tank nemůže být poškozen granáty nebo kulkami."
+LANG_ENGLISH        "Tanks cannot be harmed by grenades or bullets."
+
+REFERENCE           EXPLOSIVIES_PLANTED
+LANG_FRENCH         "Explosifs placés. Mettez-vous à couvert !"
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+LANG_ITALIAN        "Esplosivo piazzato. Allontanati!"
+LANG_SPANISH        "Explosivos colocados. ¡Atrás!"
+LANG_RUSSIAN        "Взрывчатка заложена. Назад!"
+LANG_POLISH         "Ładunki podłożone. Odsuń się!"
+LANG_CZECH          "Nálože upevněny. Stáhni se!"
+LANG_ENGLISH        "Explosives Planted. Stand Back!"
+
+
+ENDMARKER
+
+
