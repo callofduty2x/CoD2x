@@ -6,8 +6,7 @@
 #include "cod2_client.h"
 #include "cod2_dvars.h"
 #include "cod2_common.h"
-
-extern dvar_t* g_cod2x;
+#include "game.h"
 
 dvar_t* player_offsetEnable;
 dvar_t* player_offsetNeutral;

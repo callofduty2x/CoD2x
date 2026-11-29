@@ -50,13 +50,13 @@
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_shared.h"
+#include "../shared/game.h"
 
 
 dvar_t* cg_gameMessageOffsetX = NULL;
 dvar_t* cg_gameMessageOffsetY = NULL;
 dvar_t* cg_gameMessageScale = NULL;
 extern bool cgame_hideServerIp;
-extern dvar_t* g_cod2x;
 
 // Protocol of the server that introduced the CoD2x codes and name rules (1.4.7.x)
 #define TEXT_PROTOCOL 7

@@ -7,6 +7,7 @@
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/animation.h"
+#include "../shared/game.h"
 
 
 
@@ -18,8 +19,6 @@
 dvar_t* cg_thirdPersonMode;
 dvar_t* cl_hideServerIp;
 bool cgame_hideServerIp = false; // cl_hideServerIp or sv_hideServerIp of the connected server, updated every frame
-
-extern dvar_t* g_cod2x;
 
 int cgame_clientStateLast = -1;
 bool cgame_demoPlayingLast = false;

@@ -9,8 +9,7 @@
 #include "renderer.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_client.h"
-
-extern dvar_t* g_cod2x;
+#include "../shared/game.h"
 
 // Protocol of the server that introduced x-ray and head info (1.4.7.x)
 #define XRAY_PROTOCOL 7
