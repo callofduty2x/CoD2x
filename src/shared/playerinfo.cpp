@@ -1,4 +1,6 @@
 #include "playerinfo.h"
+#include "playercolor.h"
+#include "match.h"
 
 #include "shared.h"
 #include "cod2_entity.h"
@@ -20,6 +22,7 @@ static_assert(offsetof(gentity_t, health) == 0x194, "gentity_t::health");
 static_assert(offsetof(playerState_t, weaponslots) == 0x554, "playerState_t::weaponslots");
 static_assert(offsetof(entityState_t, playerHealth) == 0x88, "entityState_t::playerHealth");
 static_assert(offsetof(entityState_t, playerInfo) == 0xdc, "entityState_t::playerInfo");
+static_assert(offsetof(entityState_t, playerColor) == 0x58, "entityState_t::playerColor");
 
 
 
@@ -47,6 +50,9 @@ void playerinfo_serverFrame() {
         gentity_t* ent = &g_entities[i];
         if (!ent->client || !ent->r.inuse)
             continue;
+
+        // Color in a match (see playercolor.h), also for dead players and spectators (a following spectator shows the followed player)
+        playercolor_pack(&ent->s, ent->s.eType == ET_PLAYER ? match_getPlayerColor(i) : PLAYERCOLOR_NONE);
 
         playerState_t* ps = (playerState_t*)ent->client;
         if (ent->s.eType != ET_PLAYER || gclient_sessionState(ent->client) != SESS_STATE_PLAYING || ent->health <= 0) {

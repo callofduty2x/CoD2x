@@ -10,6 +10,8 @@
 #include "text.h"
 #include "xray.h"
 #include "../shared/cod2_entity.h"
+#include "../shared/game.h"
+#include "../shared/playercolor.h"
 #include "shared.h"
 
 vec4_t colWhite			    = { 1, 1, 1, 1 };
@@ -25,6 +27,68 @@ dvar_t* cg_drawCompass = NULL;
 dvar_t* cg_hudCompassOffsetX = NULL;
 dvar_t* cg_hudCompassOffsetY = NULL;
 dvar_t* cg_debugBullets = NULL;
+
+
+// ======================================================================================================
+// Player colors - in a match every player of a team has its own color, sent in the entity state of the player (see playercolor.h). Used for
+// teammates of a dead or playing player: the name over the head and the arrow on the compass. Spectators (and demo playback) see both teams,
+// they keep the team colors.
+// ======================================================================================================
+
+// Colors of the indexes sent by the server, the most distinct first (a team has usually 5 players), then for substitutes
+static const float drawing_playerColorPalette[][3] = {
+    { 1.00f, 0.20f, 0.20f },    // red
+    { 0.20f, 0.90f, 0.20f },    // green
+    { 0.20f, 0.50f, 1.00f },    // blue
+    { 1.00f, 0.90f, 0.10f },    // yellow
+    { 1.00f, 0.55f, 0.10f },    // orange
+    { 0.75f, 0.40f, 1.00f },    // purple
+    { 1.00f, 0.45f, 0.75f },    // pink
+    { 0.20f, 0.95f, 0.85f },    // cyan
+    { 1.00f, 1.00f, 1.00f },    // white
+    { 0.70f, 0.50f, 0.30f },    // brown
+};
+#define PLAYERCOLOR_PALETTE (int)(sizeof(drawing_playerColorPalette) / sizeof(drawing_playerColorPalette[0]))
+
+static int drawing_playerColorIndex[64];   // color index of every client in this frame, PLAYERCOLOR_NONE = none (team color)
+
+/**
+ * Reads the colors of the players in the snapshot from their entity state, once per frame. Nobody has a color when not in game or on a
+ * server older than PLAYERCOLOR_PROTOCOL (vanilla and older CoD2x servers look like vanilla).
+ */
+static void drawing_playerColorFrame() {
+    bool server = clientState == CLIENT_STATE_ACTIVE && g_cod2x->value.integer >= PLAYERCOLOR_PROTOCOL;
+    for (int i = 0; i < 64; i++) {
+        centity_t* cent = &cg_entities[i];
+        bool valid = server && (cent->currentValid & 1) && cent->currentState.eType == ET_PLAYER;
+        drawing_playerColorIndex[i] = valid ? playercolor_unpack(&cent->currentState) : PLAYERCOLOR_NONE;
+    }
+}
+
+/**
+ * Color of the player if it's a teammate of a dead or playing player and has a color in the match, alpha 1. False otherwise, then the caller
+ * uses its usual color.
+ */
+static bool drawing_playerColorGet(int clientNum, vec4_t color) {
+    if (clientNum < 0 || clientNum >= 64 || drawing_playerColorIndex[clientNum] == PLAYERCOLOR_NONE)
+        return false;
+    if (xray_viewer != XRAY_VIEWER_DEAD && xray_viewer != XRAY_VIEWER_PLAYER)
+        return false;
+    int localTeam = clientInfo[cg.clientNum].team;
+    if (localTeam != TEAM_AXIS && localTeam != TEAM_ALLIES)
+        return false;
+    clientInfo_t* ci = &clientInfo[clientNum];
+    if (ci->infoValid != qtrue || ci->team != localTeam)
+        return false;
+
+    const float* rgb = drawing_playerColorPalette[drawing_playerColorIndex[clientNum] % PLAYERCOLOR_PALETTE];
+    color[0] = rgb[0];
+    color[1] = rgb[1];
+    color[2] = rgb[2];
+    color[3] = 1.0f;
+    return true;
+}
+
 
 
 // ======================================================================================================
@@ -382,13 +446,14 @@ static void Head_Draw() {
             y -= nationHeight + 2;
         }
 
-        // Player name in the team color, without its color codes (player names are colored only on the scoreboard)
+        // Player name in the team color (in a match teammates in their player color), without its color codes (player names are colored only on the scoreboard)
         if (info.element[HEAD_NAME]) {
             if (Head_BeginElement(&info, HEAD_NAME, point, &marked)) {
                 char name[sizeof(ci->name)];
                 strip_text_codes(ci->name, name, sizeof(name));
                 vec4_t teamColor;
-                xray_getTeamColor(ci->team, teamColor);
+                if (!drawing_playerColorGet(cent->currentState.clientNum, teamColor))
+                    xray_getTeamColor(ci->team, teamColor);
                 float width = (float)UI_TextWidth(name, INT_MAX, fontNormal, scale);
                 teamColor[3] *= Head_Fade(&info, HEAD_NAME, x - width / 2, y - lineHeight, x + width / 2, y);
                 UI_DrawText(name, INT_MAX, fontNormal, x - width / 2, y, HORIZONTAL_ALIGN_CENTER, VERTICAL_ALIGN_CENTER, scale, teamColor, TEXT_STYLE_SHADOWED);
@@ -592,8 +657,13 @@ static void CG_EntityEvent_Win32() {
 /** Registers the cvars of the head info. */
 static void Head_RegisterDvars() {
     enum dvarFlags_e flags = (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET);  // not saved to the config
-    static const char* states[HEAD_STATES] = { "Spectator", "Dead", "Alive" };
-    char name[64];
+
+    // The engine keeps the name pointer of a dvar (it does not copy the name), so the names are string literals - a name built in
+    // a local buffer is gone after this function, the dvar can not be found by its name then (set creates another dvar)
+    static const char* nationIconNames[HEAD_STATES] = { "cg_headNationIconSpectator", "cg_headNationIconDead", "cg_headNationIconAlive" };
+    static const char* playerNameNames[HEAD_STATES] = { "cg_headNameSpectator", "cg_headNameDead", "cg_headNameAlive" };
+    static const char* weaponIconNames[HEAD_STATES] = { "cg_headWeaponIconSpectator", "cg_headWeaponIconDead", "cg_headWeaponIconAlive" };
+    static const char* weaponNameNames[HEAD_STATES] = { "cg_headWeaponNameSpectator", "cg_headWeaponNameDead", "cg_headWeaponNameAlive" };
 
     // Elements per state: 0 = off, 1 = only when the player is visible, 2 = also through walls
     static const int nationIcon[HEAD_STATES] = { 0, 1, 1 };     // the game draws it for everybody by default
@@ -601,14 +671,10 @@ static void Head_RegisterDvars() {
     static const int weaponIcon[HEAD_STATES] = { 2, 2, 0 };
     static const int weaponName[HEAD_STATES] = { 0, 0, 0 };
     for (int i = 0; i < HEAD_STATES; i++) {
-        snprintf(name, sizeof(name), "cg_headNationIcon%s", states[i]);
-        cg_headNationIcon[i] = Dvar_RegisterInt(name, nationIcon[i], 0, 2, flags);
-        snprintf(name, sizeof(name), "cg_headName%s", states[i]);
-        cg_headName[i] = Dvar_RegisterInt(name, playerName[i], 0, 2, flags);
-        snprintf(name, sizeof(name), "cg_headWeaponIcon%s", states[i]);
-        cg_headWeaponIcon[i] = Dvar_RegisterInt(name, weaponIcon[i], 0, 2, flags);
-        snprintf(name, sizeof(name), "cg_headWeaponName%s", states[i]);
-        cg_headWeaponName[i] = Dvar_RegisterInt(name, weaponName[i], 0, 2, flags);
+        cg_headNationIcon[i] = Dvar_RegisterInt(nationIconNames[i], nationIcon[i], 0, 2, flags);
+        cg_headName[i] = Dvar_RegisterInt(playerNameNames[i], playerName[i], 0, 2, flags);
+        cg_headWeaponIcon[i] = Dvar_RegisterInt(weaponIconNames[i], weaponIcon[i], 0, 2, flags);
+        cg_headWeaponName[i] = Dvar_RegisterInt(weaponNameNames[i], weaponName[i], 0, 2, flags);
     }
 
     cg_headNameScale =          Dvar_RegisterFloat("cg_headNameScale", 1.0f, 0.3f, 3.0f, flags);
@@ -695,6 +761,28 @@ void CG_DrawCompassFriendlies(compass_hud_data* data, vec4_t* color) {
     ASM_CALL(RETURN_VOID, 0x004dafe0, 2, PUSH(data), PUSH(color));
 }
 
+// 004c2300    void CG_DrawRotatedPicPhysical(float x, float y, float w, float h, float rotation, float* color, void* material)
+static void CG_DrawRotatedPicPhysical(float x, float y, float w, float h, float rotation, float* color, void* material)
+{
+    // CoD2x: Arrow of a teammate in its player color, drawn with a white copy of the arrow (objective_friendly is green).
+    // Hooked only for the friendly arrow in CG_DrawCompassFriendlies (004db83a). The client of the arrow is the loop counter of the caller,
+    // a local next to the color it passes: color = &[esp+0x80] (004db818), client = [esp+0x50] (004db36e). The loop also keeps a pointer
+    // into the compass entries of the clients, [esp+0x58] = 0x151a65c + client * 0x1c - when both locals do not agree, the call did
+    // not come from that loop (the arrow keeps its usual color).
+    int clientNum = *(int*)((char*)color - 0x30);
+    uintptr_t entry = *(uintptr_t*)((char*)color - 0x28);
+    vec4_t playerColor;
+    if (entry == 0x0151a65c + (uintptr_t)clientNum * 0x1c && drawing_playerColorGet(clientNum, playerColor)) {
+        playerColor[3] = color[3];
+        color = playerColor;
+        material = CG_RegisterMaterialNoMip("compass_friendly_w", MATERIAL_TYPE_DEFAULT);
+    }
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x004c2300, 7, PUSH(x), PUSH(y), PUSH(w), PUSH(h), PUSH(rotation), PUSH(color), PUSH(material));
+}
+
 /** Draws the background for the compass. */
 void __cdecl CG_DrawPlayerCompassBack(void* shader, vec4_t* color) {
     compass_hud_data* data; ASM__movr(data, "esi");
@@ -777,6 +865,7 @@ void drawing_end(int num) {
 
 /** Called every frame on frame start. */
 void drawing_frame() {
+    drawing_playerColorFrame();
 }
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
@@ -799,6 +888,7 @@ void drawing_patch() {
     patch_call(0x004c6884, (unsigned int)CG_DrawPlayerCompassBack);
     patch_call(0x004c6898, (unsigned int)CG_DrawPlayerCompassObjectives);
     patch_call(0x004c68e8, (unsigned int)CG_DrawCompassFriendlies);
+    patch_call(0x004db83a, (unsigned int)CG_DrawRotatedPicPhysical);    // 004db83a  call CG_DrawRotatedPicPhysical   (friendly arrow in CG_DrawCompassFriendlies)
     patch_call(0x004cbd36, (unsigned int)CG_DrawCrosshairNames);
     patch_call(0x004cbd6b, (unsigned int)CG_DrawCrosshairNames);
 

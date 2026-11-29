@@ -11,6 +11,7 @@
 #include "cod2_server.h"
 #include "server.h"
 #include "json.h"
+#include "playercolor.h"
 
 dvar_t *match_login; // Cvar to store match login hash
 Match match;
@@ -746,6 +747,33 @@ bool match_beforeMapChangeOrRestart(bool fromScript, bool bComplete, bool shutdo
 }
 
 
+
+/**
+ * Color of the player in a match (see playercolor.h): its position in its match team list, found by the match_login UUID, so teammates have
+ * different colors and every player keeps its color on all maps of the match. PLAYERCOLOR_NONE when no match is running or the player
+ * is not in the match data. Called by the server frame (playerinfo_serverFrame), the clients exist then.
+ */
+int match_getPlayerColor(int clientNum) {
+    if (!match.activated || clientNum < 0 || clientNum >= MAX_CLIENTS)
+        return PLAYERCOLOR_NONE;
+
+    client_t* client = &svs_clients[clientNum];
+    if (client->state < CS_CONNECTED)
+        return PLAYERCOLOR_NONE;
+
+    const char* uuid = Info_ValueForKey(client->userinfo, "match_login");
+    if (!uuid || !uuid[0])
+        return PLAYERCOLOR_NONE;
+
+    MatchTeam* teams[2] = { &match.data.team1, &match.data.team2 };
+    for (int t = 0; t < 2; t++) {
+        for (int j = 0; j < teams[t]->num_players; j++) {
+            if (strcmp(teams[t]->players[j].id, uuid) == 0)
+                return j < PLAYERCOLOR_MAX ? j : PLAYERCOLOR_NONE;
+        }
+    }
+    return PLAYERCOLOR_NONE;
+}
 
 /** Called every frame on frame start. */
 void match_frame() {

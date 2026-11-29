@@ -124,6 +124,7 @@ extern Match match;
 
 bool match_upload_match_data(std::function<void()> onDone = nullptr, std::function<void(const std::string&)> onError = nullptr);
 MatchPlayer* match_find_player_by_uuid(const char* uuid);
+int match_getPlayerColor(int clientNum);
 bool match_redownload();
 void match_cancel(const char* reason);
 void match_finish();
