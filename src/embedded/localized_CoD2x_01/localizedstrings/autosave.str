@@ -1,0 +1,1233 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TRAINING
+LANG_FRENCH         "Entraînement aux explosifs"
+LANG_GERMAN         "Granaten-Training"
+LANG_ITALIAN        "Addestramento con l'esplosivo"
+LANG_SPANISH        "Formación en explosivos"
+LANG_RUSSIAN        "Обращение со взрывчаткой"
+LANG_POLISH         "Szkolenie saperskie"
+LANG_CZECH          "Trénink s náložemi"
+LANG_ENGLISH        "Explosives Training"
+
+REFERENCE           PATHFINDER
+LANG_FRENCH         "Prêt"
+LANG_GERMAN         "Wegsuche"
+LANG_ITALIAN        "Pronti alla partenza"
+LANG_SPANISH        "Listo para ir"
+LANG_RUSSIAN        "В путь"
+LANG_POLISH         "Gotowy"
+LANG_CZECH          "Připraven"
+LANG_ENGLISH        "Ready to Go"
+
+REFERENCE           BURNVILLE
+LANG_FRENCH         "Dans la maison"
+LANG_GERMAN         "Im Haus"
+LANG_ITALIAN        "Nella casa"
+LANG_SPANISH        "En la casa"
+LANG_RUSSIAN        "В доме"
+LANG_POLISH         "W domu"
+LANG_CZECH          "V domě"
+LANG_ENGLISH        "In the House"
+
+REFERENCE           BURNVILLE2
+LANG_FRENCH         "Le Half-track"
+LANG_GERMAN         "Die Halbketten"
+LANG_ITALIAN        "Il semicingolato"
+LANG_SPANISH        "El semioruga"
+LANG_RUSSIAN        "Броневик"
+LANG_POLISH         "Transporter"
+LANG_CZECH          "Lehký obrněnec"
+LANG_ENGLISH        "The Halftrack"
+
+REFERENCE           BURNVILLE3
+LANG_FRENCH         "Traverser les maisons"
+LANG_GERMAN         "Durch die Häuser"
+LANG_ITALIAN        "Attraversare le case"
+LANG_SPANISH        "Atajo entre las casas"
+LANG_RUSSIAN        "Через дома"
+LANG_POLISH         "Przez budynki"
+LANG_CZECH          "Skrz domy"
+LANG_ENGLISH        "Cutting through Houses"
+
+REFERENCE           BURNVILLE4
+LANG_FRENCH         "Eglise"
+LANG_GERMAN         "Kirche"
+LANG_ITALIAN        "Chiesa"
+LANG_SPANISH        "Iglesia"
+LANG_RUSSIAN        "Церковь"
+LANG_POLISH         "Kościół"
+LANG_CZECH          "Kostel"
+LANG_ENGLISH        "Church"
+
+REFERENCE           BURNVILLE5
+LANG_FRENCH         "Attaque anti-aérienne"
+LANG_GERMAN         "Flakangriff"
+LANG_ITALIAN        "Attacco Flak"
+LANG_SPANISH        "Ataque antiaéreo"
+LANG_RUSSIAN        "Зенитки"
+LANG_POLISH         "Atak na stanowiska dział"
+LANG_CZECH          "Útok flaků"
+LANG_ENGLISH        "Flak Attack"
+
+REFERENCE           BURNVILLE6
+LANG_FRENCH         "La course finale"
+LANG_GERMAN         "Der letzte Ansturm"
+LANG_ITALIAN        "La corsa finale"
+LANG_SPANISH        "Ataque final"
+LANG_RUSSIAN        "Последний рывок"
+LANG_POLISH         "Ostatni bieg"
+LANG_CZECH          "Poslední běh"
+LANG_ENGLISH        "The Final Run"
+
+REFERENCE           TRUCKRIDE
+LANG_FRENCH         "Balade en camion"
+LANG_GERMAN         "Fahrt mit dem Laster"
+LANG_ITALIAN        "Percorso in camion"
+LANG_SPANISH        "Trayecto en camión"
+LANG_RUSSIAN        "На грузовике"
+LANG_POLISH         "Jazda ciężarówką"
+LANG_CZECH          "Jízda náklaďákem"
+LANG_ENGLISH        "Truck Ride"
+
+REFERENCE           TRUCKRIDE1
+LANG_FRENCH         "Le pont"
+LANG_GERMAN         "Brücke"
+LANG_ITALIAN        "Ponte"
+LANG_SPANISH        "Puente"
+LANG_RUSSIAN        "Мост"
+LANG_POLISH         "Most"
+LANG_CZECH          "Most"
+LANG_ENGLISH        "Bridge"
+
+REFERENCE           TRUCKRIDE2
+LANG_FRENCH         "Les motos"
+LANG_GERMAN         "Motorräder"
+LANG_ITALIAN        "Motociclette"
+LANG_SPANISH        "Motocicletas"
+LANG_RUSSIAN        "Мотоциклы"
+LANG_POLISH         "Motocykle"
+LANG_CZECH          "Motorky"
+LANG_ENGLISH        "Motorcycles"
+
+REFERENCE           AIRFIELD
+LANG_FRENCH         "Aérodrome"
+LANG_GERMAN         "Flugfeld"
+LANG_ITALIAN        "Aeroporto"
+LANG_SPANISH        "Aeródromo"
+LANG_RUSSIAN        "Аэродром"
+LANG_POLISH         "Lotnisko"
+LANG_CZECH          "Letiště"
+LANG_ENGLISH        "Airfield"
+
+REFERENCE           AIRFIELD1
+LANG_FRENCH         "Diversion"
+LANG_GERMAN         "Ablenkung"
+LANG_ITALIAN        "Diversivo"
+LANG_SPANISH        "Distracción"
+LANG_RUSSIAN        "Отвлечь противника"
+LANG_POLISH         "Dywersja"
+LANG_CZECH          "Rozptýlení"
+LANG_ENGLISH        "Distraction"
+
+REFERENCE           CARRIDE
+LANG_FRENCH         "Au-delà du barrage routier"
+LANG_GERMAN         "Hinter der Straßenblockade"
+LANG_ITALIAN        "Oltre il blocco stradale"
+LANG_SPANISH        "Tras el control de carretera"
+LANG_RUSSIAN        "За заставой"
+LANG_POLISH         "Za blokadą"
+LANG_CZECH          "Za zátarasy"
+LANG_ENGLISH        "Past the Road Block"
+
+REFERENCE           CARRIDE1
+LANG_FRENCH         "A l'entrée de la ville"
+LANG_GERMAN         "Eingang zur Stadt"
+LANG_ITALIAN        "Ingresso in città"
+LANG_SPANISH        "Entrada al pueblo"
+LANG_RUSSIAN        "На подходе к городу"
+LANG_POLISH         "Wejście do miasta"
+LANG_CZECH          "Vstup do města"
+LANG_ENGLISH        "Entering the Town"
+
+REFERENCE           CARRIDE2
+LANG_FRENCH         "Capture de Kubelwagen"
+LANG_GERMAN         "Freier Kübelwagen"
+LANG_ITALIAN        "Liberazione di Kubelwagen"
+LANG_SPANISH        "Kübelwagen libre"
+LANG_RUSSIAN        "Машина захвачена"
+LANG_POLISH         "Wolny Kubelwagen"
+LANG_CZECH          "Krádež kubelwagenu"
+LANG_ENGLISH        "Free Kubelwagen"
+
+REFERENCE           CARRIDE3
+LANG_FRENCH         "Fuite en Kubelwagen au Q.G."
+LANG_GERMAN         "Kübelwagenflucht zum HQ"
+LANG_ITALIAN        "Fuga da Kubelwagen al comando"
+LANG_SPANISH        "Huída en Kübelwagen al CG"
+LANG_RUSSIAN        "Отъезд в штаб"
+LANG_POLISH         "Ucieczka Kubelwagenem do sztabu"
+LANG_CZECH          "Únik s kubelwagenem"
+LANG_ENGLISH        "Kubelwagen Escape to HQ"
+
+REFERENCE           BRECOURT
+LANG_FRENCH         "Flanc droit"
+LANG_GERMAN         "Rechte Flanke"
+LANG_ITALIAN        "Fianco destro"
+LANG_SPANISH        "Flanquear por la derecha"
+LANG_RUSSIAN        "Заход с фланга"
+LANG_POLISH         "Atak od prawej"
+LANG_CZECH          "Pravobok"
+LANG_ENGLISH        "Flank Right"
+
+REFERENCE           BRECOURT1
+LANG_FRENCH         "Dans les tranchées"
+LANG_GERMAN         "In den Gräben"
+LANG_ITALIAN        "Nelle trincee"
+LANG_SPANISH        "En las trincheras"
+LANG_RUSSIAN        "В окопах"
+LANG_POLISH         "W okopach"
+LANG_CZECH          "V zákopech"
+LANG_ENGLISH        "In the Trenches"
+
+REFERENCE           BRECOURT2
+LANG_FRENCH         "Bunkers allemands"
+LANG_GERMAN         "Deutsche Bunker"
+LANG_ITALIAN        "Bunker tedeschi"
+LANG_SPANISH        "Búnkeres alemanes"
+LANG_RUSSIAN        "Немецкие бункеры"
+LANG_POLISH         "Niemieckie bunkry"
+LANG_CZECH          "Německé bunkry"
+LANG_ENGLISH        "German Bunkers"
+
+REFERENCE           BRECOURT3
+LANG_FRENCH         "Explosifs récupérés"
+LANG_GERMAN         "Die Sprengladungen"
+LANG_ITALIAN        "Hai preso gli esplosivi"
+LANG_SPANISH        "Explosivos obtenidos"
+LANG_RUSSIAN        "Есть взрывчатка"
+LANG_POLISH         "Ładunki wybuchowe"
+LANG_CZECH          "Získání náloží"
+LANG_ENGLISH        "Got the Explosives"
+
+REFERENCE           BRECOURT4
+LANG_FRENCH         "Retraite allemande"
+LANG_GERMAN         "Deutscher Rückzug"
+LANG_ITALIAN        "Ritirata dei tedeschi"
+LANG_SPANISH        "Retirada alemana"
+LANG_RUSSIAN        "Немцы отступают"
+LANG_POLISH         "Niemiecki odwrót"
+LANG_CZECH          "Německý ústup"
+LANG_ENGLISH        "German Retreat"
+
+REFERENCE           CHATEAU
+LANG_FRENCH         "Le château"
+LANG_ITALIAN        "Castello"
+LANG_RUSSIAN        "Замок"
+LANG_ENGLISH        "Chateau"
+
+REFERENCE           POWOUTSKIRTS
+LANG_FRENCH         "Vers les faubourgs"
+LANG_GERMAN         "Marschbefehl"
+LANG_ITALIAN        "Uscita"
+LANG_SPANISH        "Salida"
+LANG_RUSSIAN        "Наружу"
+LANG_POLISH         "Do wyjścia"
+LANG_CZECH          "Cesta ven"
+LANG_ENGLISH        "Heading Out"
+
+REFERENCE           PNIGHT
+LANG_FRENCH         "Après l'atterrissage"
+LANG_GERMAN         "Nach der Landung"
+LANG_ITALIAN        "Dopo l'atterraggio"
+LANG_SPANISH        "Tras la llegada"
+LANG_RUSSIAN        "После высадки"
+LANG_POLISH         "Po lądowaniu"
+LANG_CZECH          "Po vylodění"
+LANG_ENGLISH        "After the Landing"
+
+REFERENCE           PNIGHT1
+LANG_FRENCH         "Bunker capturé"
+LANG_GERMAN         "Eingenommener Bunker"
+LANG_ITALIAN        "Bunker conquistato"
+LANG_SPANISH        "Búnker capturado"
+LANG_RUSSIAN        "Укрепление захвачено"
+LANG_POLISH         "Bunkier zdobyty"
+LANG_CZECH          "Obsazen bunkr"
+LANG_ENGLISH        "Bunker Captured"
+
+REFERENCE           PNIGHT2
+LANG_FRENCH         "Nouveaux ordres"
+LANG_GERMAN         "Neue Befehle"
+LANG_ITALIAN        "Nuovi ordini"
+LANG_SPANISH        "Nuevas órdenes"
+LANG_RUSSIAN        "Новые приказы"
+LANG_POLISH         "Nowe rozkazy"
+LANG_CZECH          "Nové rozkazy"
+LANG_ENGLISH        "New Orders"
+
+REFERENCE           PDAY
+LANG_FRENCH         "La défense du pont"
+LANG_GERMAN         "Verteidigung der Brücke"
+LANG_ITALIAN        "Difesa del ponte"
+LANG_SPANISH        "Defensa del puente"
+LANG_RUSSIAN        "Оборона моста"
+LANG_POLISH         "Obrona mostu"
+LANG_CZECH          "Obrana mostu"
+LANG_ENGLISH        "Defending the Bridge"
+
+REFERENCE           PDAY2
+LANG_FRENCH         "Escarmouche sur le pont"
+LANG_GERMAN         "Brückenschlacht"
+LANG_ITALIAN        "Schermaglia al ponte"
+LANG_SPANISH        "Escaramuza en el puente"
+LANG_RUSSIAN        "Бой у моста"
+LANG_POLISH         "Potyczka na moście"
+LANG_CZECH          "Střet na mostě"
+LANG_ENGLISH        "Bridge Skirmish"
+
+REFERENCE           PDAY3
+LANG_FRENCH         "Arrêter les chars"
+LANG_GERMAN         "Stoppen der Panzer"
+LANG_ITALIAN        "Fermare i carri"
+LANG_SPANISH        "Detener a los tanques"
+LANG_RUSSIAN        "Остановить танки"
+LANG_POLISH         "Zatrzymanie czołgów"
+LANG_CZECH          "Zastavení tanků"
+LANG_ENGLISH        "Stopping the Tanks"
+
+REFERENCE           PDAY4
+LANG_FRENCH         "Char détruit"
+LANG_GERMAN         "Zerstörter Panzer"
+LANG_ITALIAN        "Carro distrutto"
+LANG_SPANISH        "Tanque destruido"
+LANG_RUSSIAN        "Танк уничтожен"
+LANG_POLISH         "Czołg zniszczony"
+LANG_CZECH          "Tank zničen"
+LANG_ENGLISH        "Tank Destroyed"
+
+REFERENCE           PDAY5
+LANG_FRENCH         "Char éliminé"
+LANG_GERMAN         "Kampfunfähiger Panzer"
+LANG_ITALIAN        "Carro eliminato"
+LANG_SPANISH        "Tanque eliminado"
+LANG_RUSSIAN        "Танк взорван"
+LANG_POLISH         "Czołg wyeliminowany"
+LANG_CZECH          "Tank zneškodněn"
+LANG_ENGLISH        "Tank Eliminated"
+
+REFERENCE           DAM
+LANG_FRENCH         "Sur le barrage"
+LANG_GERMAN         "Auf dem Damm"
+LANG_ITALIAN        "Sulla diga"
+LANG_SPANISH        "En la presa"
+LANG_RUSSIAN        "Дамба"
+LANG_POLISH         "Na tamie"
+LANG_CZECH          "Na přehradu"
+LANG_ENGLISH        "On the Dam"
+
+REFERENCE           DAM2
+LANG_FRENCH         "A l'entrée du barrage"
+LANG_GERMAN         "Eingang zum Damm"
+LANG_ITALIAN        "Ingresso nella diga"
+LANG_SPANISH        "Entrada a la presa"
+LANG_RUSSIAN        "Вход на дамбу"
+LANG_POLISH         "Wejście na tamę"
+LANG_CZECH          "Vstup do přehrady"
+LANG_ENGLISH        "Entering the Dam"
+
+REFERENCE           DAM3
+LANG_FRENCH         "La salle de contrôle"
+LANG_GERMAN         "Der Kontrollraum"
+LANG_ITALIAN        "La sala comandi"
+LANG_SPANISH        "Sala de control"
+LANG_RUSSIAN        "Зал управления"
+LANG_POLISH         "Sterownia"
+LANG_CZECH          "Řídicí místnost"
+LANG_ENGLISH        "The Control Room"
+
+REFERENCE           DAM4
+LANG_FRENCH         "Sous les turbines"
+LANG_GERMAN         "Unter den Turbinen"
+LANG_ITALIAN        "Sotto le turbine"
+LANG_SPANISH        "Bajo las turbinas"
+LANG_RUSSIAN        "Под турбинами"
+LANG_POLISH         "Pod turbinami"
+LANG_CZECH          "Pod turbínami"
+LANG_ENGLISH        "Below the Turbines"
+
+REFERENCE           DAM5
+LANG_FRENCH         "Au pied du barrage"
+LANG_GERMAN         "Am Fuß des Dammes"
+LANG_ITALIAN        "Alla base della diga"
+LANG_SPANISH        "Al pie de la presa"
+LANG_RUSSIAN        "У подошвы дамбы"
+LANG_POLISH         "U podstawy tamy"
+LANG_CZECH          "V základech přehrady"
+LANG_ENGLISH        "At the Base of the Dam"
+
+REFERENCE           DAM6
+LANG_FRENCH         "Le retour"
+LANG_GERMAN         "Start der Rückkehr"
+LANG_ITALIAN        "Inizio del ritorno"
+LANG_SPANISH        "Inicio del regreso"
+LANG_RUSSIAN        "Возвращение"
+LANG_POLISH         "Rozpoczęcie powrotu"
+LANG_CZECH          "Začátek a návrat"
+LANG_ENGLISH        "Starting the Return"
+
+REFERENCE           DAM7
+LANG_FRENCH         "Le bout du tunnel"
+LANG_GERMAN         "Ende des langen Tunnels"
+LANG_ITALIAN        "Fine del lungo tunnel"
+LANG_SPANISH        "Final del largo túnel"
+LANG_RUSSIAN        "Выход из туннеля"
+LANG_POLISH         "Koniec długiego tunelu"
+LANG_CZECH          "Konec dlouhého tunelu"
+LANG_ENGLISH        "End of the Long Tunnel"
+
+REFERENCE           DAM8
+LANG_FRENCH         "Le second monte-charge"
+LANG_GERMAN         "Der zweite Aufzug"
+LANG_ITALIAN        "Al secondo ascensore"
+LANG_SPANISH        "De vuelta al segundo ascensor"
+LANG_RUSSIAN        "Второй лифт"
+LANG_POLISH         "Obok drugiej windy"
+LANG_CZECH          "Zpět do druhého výtahu"
+LANG_ENGLISH        "Back up the Second Elevator"
+
+REFERENCE           DAM9
+LANG_FRENCH         "Retour à la salle de contrôle"
+LANG_GERMAN         "Rückkehr zum Kontrollraum"
+LANG_ITALIAN        "Ritorna alla sala comandi"
+LANG_SPANISH        "Regreso a la sala de control"
+LANG_RUSSIAN        "Снова в зал управления"
+LANG_POLISH         "Powrót do sterowni"
+LANG_CZECH          "Návrat do řídicí místnosti"
+LANG_ENGLISH        "Return to the Control Room"
+
+REFERENCE           DAM10
+LANG_FRENCH         "Retour sur le barrage"
+LANG_GERMAN         "Zurück zur Spitze des Damms"
+LANG_ITALIAN        "Ritorna sulla sommità della diga"
+LANG_SPANISH        "De vuelta a lo alto de la presa"
+LANG_RUSSIAN        "На гребне дамбы"
+LANG_POLISH         "Powrót na górę tamy"
+LANG_CZECH          "Zpátky na vrchol přehrady"
+LANG_ENGLISH        "Back to the Top of the Dam"
+
+REFERENCE           SHIP
+LANG_FRENCH         "Bienvenue à bord"
+LANG_GERMAN         "Willkommen an Bord"
+LANG_ITALIAN        "Benvenuto a bordo"
+LANG_SPANISH        "Bienvenido a bordo"
+LANG_RUSSIAN        "На борт"
+LANG_POLISH         "Witamy na pokładzie"
+LANG_CZECH          "Vítejte na palubě"
+LANG_ENGLISH        "Welcome Aboard"
+
+REFERENCE           SHIP1
+LANG_FRENCH         "L'armurerie"
+LANG_GERMAN         "Die Waffenkammer"
+LANG_ITALIAN        "L'armeria"
+LANG_SPANISH        "El arsenal"
+LANG_RUSSIAN        "Арсенал"
+LANG_POLISH         "Zbrojownia"
+LANG_CZECH          "Zbrojnice"
+LANG_ENGLISH        "The Armory"
+
+REFERENCE           SHIP2
+LANG_FRENCH         "Quitter le pont inférieur"
+LANG_GERMAN         "Die unteren Decks"
+LANG_ITALIAN        "Abbandonare i moli inferiori"
+LANG_SPANISH        "Tras las cubiertas inferiores"
+LANG_RUSSIAN        "С нижних палуб"
+LANG_POLISH         "Wyjście z dolnego pokładu"
+LANG_CZECH          "Opuštění spodní paluby"
+LANG_ENGLISH        "Leaving Lower Decks"
+
+REFERENCE           SHIP3
+LANG_FRENCH         "Fuite"
+LANG_GERMAN         "Die Flucht"
+LANG_ITALIAN        "Fuga"
+LANG_SPANISH        "Esc"
+LANG_RUSSIAN        "Побег"
+LANG_POLISH         "Ucieczka"
+LANG_CZECH          "Únik"
+LANG_ENGLISH        "Escape"
+
+REFERENCE           STALINGRAD
+LANG_FRENCH         "Sur le bateau"
+LANG_GERMAN         "Docks von Stalingrad"
+LANG_ITALIAN        "Sulla barca"
+LANG_SPANISH        "En el barco"
+LANG_RUSSIAN        "В лодке"
+LANG_POLISH         "Na łodzi"
+LANG_CZECH          "Na lodi"
+LANG_ENGLISH        "On the Boat"
+
+REFERENCE           REDS
+LANG_FRENCH         "Course suicide"
+LANG_GERMAN         "Himmelfahrtskommando"
+LANG_ITALIAN        "Attacco suicida"
+LANG_SPANISH        "Ataque suicida"
+LANG_RUSSIAN        "Смертельная опасность"
+LANG_POLISH         "Samobójczy bieg"
+LANG_CZECH          "Sebevražedný běh"
+LANG_ENGLISH        "Suicide Run"
+
+REFERENCE           REDS1
+LANG_FRENCH         "De pièce en pièce"
+LANG_GERMAN         "Von Raum zu Raum"
+LANG_ITALIAN        "Di stanza in stanza"
+LANG_SPANISH        "Habitación por habitación"
+LANG_RUSSIAN        "Из комнаты в комнату"
+LANG_POLISH         "Od pokoju do pokoju"
+LANG_CZECH          "Místnost po místnosti"
+LANG_ENGLISH        "Room to Room"
+
+REFERENCE           REDS2
+LANG_FRENCH         "Perchoir à tireur embusqué"
+LANG_GERMAN         "Scharfschützennest"
+LANG_ITALIAN        "Postazione da cecchino"
+LANG_SPANISH        "Nido de francotiradores"
+LANG_RUSSIAN        "Снайперское гнездо"
+LANG_POLISH         "Gniazdo snajpera"
+LANG_CZECH          "Odstřelovačský posed"
+LANG_ENGLISH        "Sniper Roost"
+
+REFERENCE           REDS3
+LANG_FRENCH         "Vers la gare"
+LANG_GERMAN         "Zum Bahnhof"
+LANG_ITALIAN        "Alla stazione ferroviaria"
+LANG_SPANISH        "A la estación de tren"
+LANG_RUSSIAN        "На станцию"
+LANG_POLISH         "Na dworzec kolejowy"
+LANG_CZECH          "Na železniční stanici"
+LANG_ENGLISH        "To the Train Station"
+
+REFERENCE           REDS4
+LANG_FRENCH         "Les ruines de Stalingrad"
+LANG_GERMAN         "Die Ruinen von Stalingrad"
+LANG_ITALIAN        "Rovine di Stalingrado"
+LANG_SPANISH        "Ruinas de Stalingrado"
+LANG_RUSSIAN        "Руины Сталинграда"
+LANG_POLISH         "Ruiny Stalingradu"
+LANG_CZECH          "Ruiny Stalingradu"
+LANG_ENGLISH        "Ruins of Stalingrad"
+
+REFERENCE           PAVLOV
+LANG_FRENCH         "Une cible parfaite"
+LANG_GERMAN         "Köder für den Scharfschützen"
+LANG_ITALIAN        "Adescamento cecchino"
+LANG_SPANISH        "Cebo para el francotirador"
+LANG_RUSSIAN        "Вражеский снайпер"
+LANG_POLISH         "Polowanie na snajpera"
+LANG_CZECH          "Odstřelovačská štvanice"
+LANG_ENGLISH        "Sniper Baiting"
+
+REFERENCE           PAVLOV1
+LANG_FRENCH         "Au pied du mur"
+LANG_GERMAN         "An der Mauer"
+LANG_ITALIAN        "Al muro"
+LANG_SPANISH        "En el muro"
+LANG_RUSSIAN        "У стены"
+LANG_POLISH         "Przy murze"
+LANG_CZECH          "Ke zdi"
+LANG_ENGLISH        "At the Wall"
+
+REFERENCE           PAVLOV2
+LANG_FRENCH         "L'assaut de la maison de Pavlov"
+LANG_GERMAN         "Stürmung von Pavlovs Haus"
+LANG_ITALIAN        "Assalto alla casa di Pavlov"
+LANG_SPANISH        "Asalto a la casa de Pavlov"
+LANG_RUSSIAN        "Дом Павлова"
+LANG_POLISH         "Atak na Dom Pawłowa"
+LANG_CZECH          "Dobytí domu v Pavlově"
+LANG_ENGLISH        "Storming Pavlov's House"
+
+REFERENCE           PAVLOV3
+LANG_FRENCH         "Défense finale"
+LANG_GERMAN         "Die letzte Verteidigung"
+LANG_ITALIAN        "Difesa finale"
+LANG_SPANISH        "Defensa final"
+LANG_RUSSIAN        "Силы на исходе"
+LANG_POLISH         "Ostatni bastion"
+LANG_CZECH          "Konečná obrana"
+LANG_ENGLISH        "Final Defense"
+
+REFERENCE           PAVLOV4
+LANG_FRENCH         "Une question de survie"
+LANG_GERMAN         "Am Leben"
+LANG_ITALIAN        "Sopravvivere"
+LANG_SPANISH        "Mantenerse con vida"
+LANG_RUSSIAN        "Остаться в живых"
+LANG_POLISH         "Ocalić życie"
+LANG_CZECH          "Přežití"
+LANG_ENGLISH        "Staying Alive"
+
+REFERENCE           FACTORY
+LANG_FRENCH         "Entrée de l'usine"
+LANG_GERMAN         "Eingang zur Fabrik"
+LANG_ITALIAN        "Ingresso nella fabbrica"
+LANG_SPANISH        "Entrada a la fábrica"
+LANG_RUSSIAN        "Вход на завод"
+LANG_POLISH         "Wejście do fabryki"
+LANG_CZECH          "Vstup do továrny"
+LANG_ENGLISH        "Entering the Factory"
+
+REFERENCE           FACTORY1
+LANG_FRENCH         "Au-dessus des chars"
+LANG_GERMAN         "Über den Panzern"
+LANG_ITALIAN        "Sopra i carri"
+LANG_SPANISH        "Por encima de los tanques"
+LANG_RUSSIAN        "Над танками"
+LANG_POLISH         "Nad czołgami"
+LANG_CZECH          "U tanků"
+LANG_ENGLISH        "Above the Tanks"
+
+REFERENCE           FACTORY2
+LANG_FRENCH         "A l'extérieur de l'usine"
+LANG_GERMAN         "Außerhalb der Fabrik"
+LANG_ITALIAN        "All'esterno della fabbrica"
+LANG_SPANISH        "Exterior de la fábrica"
+LANG_RUSSIAN        "У завода"
+LANG_POLISH         "Przed fabryką"
+LANG_CZECH          "Vnější továrna"
+LANG_ENGLISH        "Outside the Factory"
+
+REFERENCE           RAIL
+LANG_FRENCH         "Non loin des trains"
+LANG_GERMAN         "In der Nähe der Züge"
+LANG_ITALIAN        "Vicino ai treni"
+LANG_SPANISH        "Cerca de los trenes"
+LANG_RUSSIAN        "У поездов"
+LANG_POLISH         "W pobliżu pociągów"
+LANG_CZECH          "Poblíž vlaků"
+LANG_ENGLISH        "Near the Trains"
+
+REFERENCE           RAIL1
+LANG_FRENCH         "Salle radio"
+LANG_GERMAN         "Funkraum"
+LANG_ITALIAN        "Sala radio"
+LANG_SPANISH        "Sala de radio"
+LANG_RUSSIAN        "Радиорубка"
+LANG_POLISH         "Pokój łączności"
+LANG_CZECH          "Rádiová místnost"
+LANG_ENGLISH        "Radio Room"
+
+REFERENCE           TCOUNTRY
+LANG_FRENCH         "Assaut des T34"
+LANG_GERMAN         "T34-Angriff"
+LANG_ITALIAN        "Assalto T34"
+LANG_SPANISH        "Asalto del T34"
+LANG_RUSSIAN        "Наступление Т-34"
+LANG_POLISH         "Atak T-34"
+LANG_CZECH          "Útok T34"
+LANG_ENGLISH        "T34 Assault"
+
+REFERENCE           TCOUNTRY1
+LANG_FRENCH         "Assaut des T34"
+LANG_GERMAN         "T34-Angriff"
+LANG_ITALIAN        "Assalto T34"
+LANG_SPANISH        "Asalto del T34"
+LANG_RUSSIAN        "Наступление Т-34"
+LANG_POLISH         "Atak T-34"
+LANG_CZECH          "Útok T34"
+LANG_ENGLISH        "T34 Assault"
+
+REFERENCE           TCOUNTRY2
+LANG_FRENCH         "Chars détruits"
+LANG_GERMAN         "Zerstörte Panzer"
+LANG_ITALIAN        "Carri distrutti"
+LANG_SPANISH        "Tanques destruidos"
+LANG_RUSSIAN        "Танки уничтожены"
+LANG_POLISH         "Czołgi zniszczone"
+LANG_CZECH          "Zničení tanků"
+LANG_ENGLISH        "Tanks Destroyed"
+
+REFERENCE           TTOWN
+LANG_FRENCH         "Entrée dans la ville"
+LANG_GERMAN         "Eingang zur Stadt"
+LANG_ITALIAN        "Ingresso in città"
+LANG_SPANISH        "Entrada al pueblo"
+LANG_RUSSIAN        "На подходе к городу"
+LANG_POLISH         "Wejście do miasta"
+LANG_CZECH          "Vstup do města"
+LANG_ENGLISH        "Entering the Town"
+
+REFERENCE           TTOWN1
+LANG_FRENCH         "Entrée dans la ville"
+LANG_GERMAN         "Eingang zur Stadt"
+LANG_ITALIAN        "Ingresso in città"
+LANG_SPANISH        "Entrada al pueblo"
+LANG_RUSSIAN        "На подходе к городу"
+LANG_POLISH         "Wejście do miasta"
+LANG_CZECH          "Vstup do města"
+LANG_ENGLISH        "Entering the Town"
+
+REFERENCE           TTOWN2
+LANG_FRENCH         "Au pont autoroutier"
+LANG_GERMAN         "An der Überführung"
+LANG_ITALIAN        "Al cavalcavia"
+LANG_SPANISH        "En el paso elevado"
+LANG_RUSSIAN        "На мосту"
+LANG_POLISH         "Na estakadzie"
+LANG_CZECH          "Nadjezd"
+LANG_ENGLISH        "At the Overpass"
+
+REFERENCE           ROCKET
+LANG_FRENCH         "Premier canon AA détruit"
+LANG_GERMAN         "Erste Flak zerstört"
+LANG_ITALIAN        "Primo cannone AA distrutto"
+LANG_SPANISH        "Primer antiaéreo destruido"
+LANG_RUSSIAN        "Первая зенитка уничтожена"
+LANG_POLISH         "Pierwsze działo plot. zniszczone"
+LANG_CZECH          "První zničená protiletecká zbraň"
+LANG_ENGLISH        "First AA Gun Destroyed"
+
+REFERENCE           ROCKET1
+LANG_FRENCH         "Deuxième canon AA détruit"
+LANG_GERMAN         "Zweite Flak zerstört"
+LANG_ITALIAN        "Secondo cannone AA distrutto"
+LANG_SPANISH        "Segundo antiaéreo destruido"
+LANG_RUSSIAN        "Вторая зенитка уничтожена"
+LANG_POLISH         "Drugie działo plot. zniszczone"
+LANG_CZECH          "Druhá zničená protiletecká zbraň"
+LANG_ENGLISH        "Second AA Gun Destroyed"
+
+REFERENCE           ROCKET2
+LANG_FRENCH         "Convoi détruit"
+LANG_GERMAN         "Konvoi zerstört"
+LANG_ITALIAN        "Convoglio distrutto"
+LANG_SPANISH        "Caravana destruida"
+LANG_RUSSIAN        "Колонна уничтожена"
+LANG_POLISH         "Konwój zniszczony"
+LANG_CZECH          "Zničení konvoje"
+LANG_ENGLISH        "Convoy Destroyed"
+
+REFERENCE           ROCKET3
+LANG_FRENCH         "Roquettes V-2 trouvées"
+LANG_GERMAN         "Raketen gefunden"
+LANG_ITALIAN        "Trovati i razzi V2"
+LANG_SPANISH        "Cohetes V-2 encontrados"
+LANG_RUSSIAN        "Ракеты Фау-2 найдены"
+LANG_POLISH         "Znaleziono rakiety V-2"
+LANG_CZECH          "Nalezení raket V-2"
+LANG_ENGLISH        "V-2 Rockets Found"
+
+REFERENCE           ROCKET4
+LANG_FRENCH         "Roquettes V-2 alimentées"
+LANG_GERMAN         "Raketen betankt"
+LANG_ITALIAN        "Razzi V2 riforniti"
+LANG_SPANISH        "Cohetes V-2 con combustible"
+LANG_RUSSIAN        "Ракеты Фау-2 заправлены"
+LANG_POLISH         "Rakiety V-2 zatankowane"
+LANG_CZECH          "Doplnění paliva u V-2"
+LANG_ENGLISH        "V-2 Rockets Fueled"
+
+REFERENCE           BERLIN
+LANG_FRENCH         "Premier Flak 88 détruit"
+LANG_GERMAN         "Erste Flak 88 zerstört"
+LANG_ITALIAN        "Primo Flak 88 distrutto"
+LANG_SPANISH        "Primer Flak 88 destruido"
+LANG_RUSSIAN        "Первая зенитка уничтожена"
+LANG_POLISH         "Pierwsze działo plot. zniszczone"
+LANG_CZECH          "Zničení prvního Flak88"
+LANG_ENGLISH        "First Flak88 Destroyed"
+
+REFERENCE           BERLIN1
+LANG_FRENCH         "Tenir le front"
+LANG_GERMAN         "Stellung halten"
+LANG_ITALIAN        "Difendi la posizione"
+LANG_SPANISH        "Defiende las líneas"
+LANG_RUSSIAN        "Удержать позицию"
+LANG_POLISH         "Utrzymać linie"
+LANG_CZECH          "Udržení linie"
+LANG_ENGLISH        "Hold The Line"
+
+REFERENCE           BERLIN2
+LANG_FRENCH         "L'assaut du Reichstag"
+LANG_GERMAN         "Sturm auf den Reichstag"
+LANG_ITALIAN        "Assalto al Reichstag"
+LANG_SPANISH        "Asalta el Reichstag"
+LANG_RUSSIAN        "Штурм рейхстага"
+LANG_POLISH         "Szturm na Reichstag"
+LANG_CZECH          "Dobytí Reichstagu"
+LANG_ENGLISH        "Storm The Reichstag"
+
+REFERENCE           BERLIN3
+LANG_FRENCH         "Sur le toit"
+LANG_GERMAN         "Zum Dach"
+LANG_ITALIAN        "Al tetto"
+LANG_SPANISH        "Al tejado"
+LANG_RUSSIAN        "На крышу"
+LANG_POLISH         "Na dach"
+LANG_CZECH          "Na střechu"
+LANG_ENGLISH        "To The Roof"
+
+REFERENCE           GAME
+LANG_FRENCH         "Lancer la sauvegarde automatique"
+LANG_GERMAN         "Automatischer Startspielstand"
+LANG_ITALIAN        "Avvio salvataggio automatico"
+LANG_SPANISH        "Iniciar autoguardado de partida"
+LANG_RUSSIAN        "Начало игры"
+LANG_POLISH         "Zacznij autozapisywanie gry"
+LANG_CZECH          "Začátek automatického ukládání hry"
+LANG_ENGLISH        "Begin Game Autosave"
+
+REFERENCE           NOGAME
+LANG_FRENCH         "Aucun nom spécifié"
+LANG_GERMAN         "Kein Name angegeben"
+LANG_ITALIAN        "Nessun nome specificato"
+LANG_SPANISH        "No se ha especificado nombre"
+LANG_RUSSIAN        "Без имени"
+LANG_POLISH         "Nie podano nazwy"
+LANG_CZECH          "Není specifikován název"
+LANG_ENGLISH        "No Name Specified"
+
+REFERENCE           LEVELSTART
+LANG_FRENCH         "Lancer"
+LANG_ITALIAN        "Avvia"
+LANG_SPANISH        "Inicio"
+LANG_RUSSIAN        "Начало эпизода"
+LANG_CZECH          "Spustit"
+LANG_ENGLISH        "Start"
+
+REFERENCE           BRECOURT5
+LANG_FRENCH         "3 canons anti-aériens détruits"
+LANG_GERMAN         "3 Flaks zerstört"
+LANG_ITALIAN        "3 Flak distrutti"
+LANG_SPANISH        "3 Flak destruidos"
+LANG_RUSSIAN        "Три зенитки уничтожено"
+LANG_POLISH         "Trzy działa plot. zniszczone"
+LANG_CZECH          "Zničení 3 flaků"
+LANG_ENGLISH        "3 Flaks Detroyed"
+
+REFERENCE           BRECOURT6
+LANG_FRENCH         "L'approche du manoir"
+LANG_GERMAN         "Zum Chateau"
+LANG_ITALIAN        "Avvicinamento al maniero"
+LANG_SPANISH        "Aproximación a la mansión"
+LANG_RUSSIAN        "На подходе к поместью"
+LANG_POLISH         "W pobliżu dworku"
+LANG_CZECH          "Poblíž panství"
+LANG_ENGLISH        "Approaching the Manor"
+
+REFERENCE           TRAININGWEAP
+LANG_FRENCH         "Entraînement aux armes"
+LANG_GERMAN         "Waffentraining"
+LANG_ITALIAN        "Addestramento con le armi"
+LANG_SPANISH        "Formación en armas"
+LANG_RUSSIAN        "Стрелковая подготовка"
+LANG_POLISH         "Szkolenie z bronią"
+LANG_CZECH          "Trénink se zbraněmi"
+LANG_ENGLISH        "Weapons Training"
+
+REFERENCE           AUTOSAVE
+LANG_FRENCH         "Auto-sauvegarde"
+LANG_GERMAN         "Auto-Spielstand"
+LANG_ITALIAN        "salvataggio automatico"
+LANG_SPANISH        "autoguardado"
+LANG_RUSSIAN        "Автосохранение"
+LANG_POLISH         "autozapis"
+LANG_CZECH          "Automatické uložení"
+LANG_ENGLISH        "autosave"
+
+REFERENCE           BRECOURT7
+LANG_FRENCH         "Seconds documents récupérés"
+LANG_GERMAN         "Zweite Dokumente aufgenommen"
+LANG_ITALIAN        "Secondo documento recuperato"
+LANG_SPANISH        "Segundos documentos adquiridos"
+LANG_RUSSIAN        "Найден второй пакет документов"
+LANG_POLISH         "Drugi plik dokumentów zdobyty"
+LANG_CZECH          "Druhé dokumenty nalezeny"
+LANG_ENGLISH        "Second Documents Captured"
+
+REFERENCE           BRECOURT8
+LANG_FRENCH         "La dernière mitrailleuse"
+LANG_GERMAN         "Das letzte Geschütz"
+LANG_ITALIAN        "L'ultimo cannone"
+LANG_SPANISH        "El último cañón"
+LANG_RUSSIAN        "Последнее орудие"
+LANG_POLISH         "Ostatnie działo"
+LANG_CZECH          "Poslední zbraň"
+LANG_ENGLISH        "The Last Gun"
+
+REFERENCE           BURNVILLE1
+LANG_FRENCH         "Neutraliser les MG42"
+LANG_GERMAN         "Gegen die MG42"
+LANG_ITALIAN        "Eliminazione degli MG42"
+LANG_SPANISH        "Barriendo a los MG42"
+LANG_RUSSIAN        "Пулеметные точки"
+LANG_POLISH         "Wymiatanie MG42"
+LANG_CZECH          "Čištění MG42"
+LANG_ENGLISH        "Sweeping the MG42s"
+
+REFERENCE           DAWNVILLE
+LANG_FRENCH         "A la recherche d'un abri"
+LANG_GERMAN         "Ein ruhiges Plätzchen"
+LANG_ITALIAN        "Ricerca di un rifugio sicuro"
+LANG_SPANISH        "Encontrar un refugio seguro"
+LANG_RUSSIAN        "Поиск укрытия"
+LANG_POLISH         "Poszukiwanie schronienia"
+LANG_CZECH          "Hledání útočiště"
+LANG_ENGLISH        "Finding a Safe Haven"
+
+REFERENCE           DAWNVILLE1
+LANG_FRENCH         "A la suite de Foley"
+LANG_GERMAN         "Foley folgen"
+LANG_ITALIAN        "Seguendo Foley"
+LANG_SPANISH        "Siguiendo a Foley"
+LANG_RUSSIAN        "За капитаном Фоули"
+LANG_POLISH         "Za Foleyem"
+LANG_CZECH          "Foley"
+LANG_ENGLISH        "Following Foley"
+
+REFERENCE           DAWNVILLE2
+LANG_FRENCH         "Capture de panzerfaust"
+LANG_GERMAN         "Die Panzerfaust"
+LANG_ITALIAN        "Panzerfaust recuperati"
+LANG_SPANISH        "Consiguiendo un Panzerfaust"
+LANG_RUSSIAN        "Фаустпатроны найдены"
+LANG_POLISH         "Zdobycie pancerfausta"
+LANG_CZECH          "Získání panzerfaustu"
+LANG_ENGLISH        "Acquiring Panzerfaust"
+
+REFERENCE           DAWNVILLE3
+LANG_FRENCH         "La défense de l'église"
+LANG_GERMAN         "Verteidigung der Kirche"
+LANG_ITALIAN        "Difesa della chiesa"
+LANG_SPANISH        "Defensa de la iglesia"
+LANG_RUSSIAN        "Оборона церкви"
+LANG_POLISH         "Obrona kościoła"
+LANG_CZECH          "Obrana kostela"
+LANG_ENGLISH        "Defending the Church"
+
+REFERENCE           DAWNVILLE4
+LANG_FRENCH         "Le côté nord"
+LANG_GERMAN         "Auf dem nördlichen Zugang"
+LANG_ITALIAN        "Alla via d'accesso settentrionale"
+LANG_SPANISH        "Sobre el acceso del norte"
+LANG_RUSSIAN        "Северный подступ"
+LANG_POLISH         "Północne podejście"
+LANG_CZECH          "Na severní straně"
+LANG_ENGLISH        "On to the Northern Approach"
+
+REFERENCE           DAWNVILLE5
+LANG_FRENCH         "La défense du côté nord"
+LANG_GERMAN         "Verteidigung des nördlichen Zugangs"
+LANG_ITALIAN        "Difesa della via d'accesso"
+LANG_SPANISH        "Defensa del acceso del norte"
+LANG_RUSSIAN        "Защита северного подступа"
+LANG_POLISH         "Obrona północnego podejścia"
+LANG_CZECH          "Obrana severní strany"
+LANG_ENGLISH        "Defending the Northern Approach"
+
+REFERENCE           DAWNVILLE6
+LANG_FRENCH         "Repousser l'ennemi"
+LANG_GERMAN         "Drängt sie zurück"
+LANG_ITALIAN        "Respingere il nemico"
+LANG_SPANISH        "Forzando la retirada"
+LANG_RUSSIAN        "Отпор"
+LANG_POLISH         "Spychanie nieprzyjaciela"
+LANG_CZECH          "Zatlačení nepřítele"
+LANG_ENGLISH        "Pushing them Back"
+
+REFERENCE           DAWNVILLE7
+LANG_FRENCH         "Sus aux mortiers"
+LANG_GERMAN         "Zu den Mörserteams"
+LANG_ITALIAN        "Verso le squadre mortai"
+LANG_SPANISH        "Sobre las dotaciones de morteros"
+LANG_RUSSIAN        "К минометам"
+LANG_POLISH         "Atak na moździerze"
+LANG_CZECH          "U minometných postavení"
+LANG_ENGLISH        "On to the Mortar Teams"
+
+REFERENCE           DAWNVILLE8
+LANG_FRENCH         "Dans les tranchées"
+LANG_GERMAN         "In den Gräben"
+LANG_ITALIAN        "Nelle trincee"
+LANG_SPANISH        "En las trincheras"
+LANG_RUSSIAN        "В окопах"
+LANG_POLISH         "W okopach"
+LANG_CZECH          "V zákopech"
+LANG_ENGLISH        "In the Trenches"
+
+REFERENCE           POWCAMP
+LANG_FRENCH         "Entrée du camp"
+LANG_GERMAN         "Das Lager"
+LANG_ITALIAN        "Ingresso nel campo"
+LANG_SPANISH        "Entrada al campamento"
+LANG_RUSSIAN        "Возле лагеря"
+LANG_POLISH         "Wejście do obozu"
+LANG_CZECH          "Vstup do tábora"
+LANG_ENGLISH        "Entering Camp"
+
+REFERENCE           POWCAMP1
+LANG_FRENCH         "Non loin de la tour"
+LANG_GERMAN         "Auf dem Weg zum Turm"
+LANG_ITALIAN        "Avvicinamento alla torre"
+LANG_SPANISH        "Aproximación a la torre"
+LANG_RUSSIAN        "У вышки"
+LANG_POLISH         "W pobliżu wieży"
+LANG_CZECH          "U věže"
+LANG_ENGLISH        "Approaching Tower"
+
+REFERENCE           POWCAMP2
+LANG_FRENCH         "Entrée de la zone commune"
+LANG_GERMAN         "Der allgemeine Bereich"
+LANG_ITALIAN        "Ingresso nell'area comune"
+LANG_SPANISH        "Entrada a zona común"
+LANG_RUSSIAN        "Во дворе"
+LANG_POLISH         "Wejście na teren wspólny"
+LANG_CZECH          "Vstup do oblasti"
+LANG_ENGLISH        "Entering Common Area"
+
+REFERENCE           POWCAMP3
+LANG_FRENCH         "Entrée dans la cuisine"
+LANG_GERMAN         "Betreten der Küche"
+LANG_ITALIAN        "Ingresso nella cucina"
+LANG_SPANISH        "Entrada a la cocina"
+LANG_RUSSIAN        "На кухне"
+LANG_POLISH         "Wejście do kuchni"
+LANG_CZECH          "Vstup do kuchyně"
+LANG_ENGLISH        "Entering Kitchen"
+
+REFERENCE           POWCAMP4
+LANG_FRENCH         "Escorte d'Ingram"
+LANG_GERMAN         "Ingrams Eskorte"
+LANG_ITALIAN        "Scortando Ingram"
+LANG_SPANISH        "Escolta de Ingram"
+LANG_RUSSIAN        "Сопровождение Инграма"
+LANG_POLISH         "Eskortowanie Ingrama"
+LANG_CZECH          "Ingram"
+LANG_ENGLISH        "Escorting Ingram"
+
+REFERENCE           POWCAMP5
+LANG_FRENCH         "Sortie de la cuisine"
+LANG_GERMAN         "Verlassen der Küche"
+LANG_ITALIAN        "Uscita dalla cucina"
+LANG_SPANISH        "Salida de la cocina"
+LANG_RUSSIAN        "Выход из кухни"
+LANG_POLISH         "Wyjście z kuchni"
+LANG_CZECH          "Únik z kuchyně"
+LANG_ENGLISH        "Exiting Kitchen"
+
+REFERENCE           POWCAMP6
+LANG_FRENCH         "Retour à la tour"
+LANG_GERMAN         "Rückkehr zum Turm"
+LANG_ITALIAN        "Ritorno alla torre"
+LANG_SPANISH        "Regreso a la torre"
+LANG_RUSSIAN        "Назад к вышке"
+LANG_POLISH         "Powrót do wieży"
+LANG_CZECH          "Návrat na věž"
+LANG_ENGLISH        "Returning to Tower"
+
+REFERENCE           POWCAMP7
+LANG_FRENCH         "Retour au camion"
+LANG_GERMAN         "Rückkehr zum Laster"
+LANG_ITALIAN        "Ritorno al camion"
+LANG_SPANISH        "Regreso al camión"
+LANG_RUSSIAN        "К грузовику"
+LANG_POLISH         "Powrót do ciężarówki"
+LANG_CZECH          "Návrat na náklaďák"
+LANG_ENGLISH        "Returning to Truck"
+
+REFERENCE           SEWER
+LANG_FRENCH         "Entrée du hall"
+LANG_GERMAN         "Eingangshalle"
+LANG_ITALIAN        "Ingresso nella hall"
+LANG_SPANISH        "Entrada al vestíbulo"
+LANG_RUSSIAN        "Вход в зал"
+LANG_POLISH         "Wejście do holu"
+LANG_CZECH          "Vstup"
+LANG_ENGLISH        "Entering Hall"
+
+REFERENCE           SEWER1
+LANG_FRENCH         "Près des tireurs d'élite"
+LANG_GERMAN         "Hinter den Scharfschützen"
+LANG_ITALIAN        "Oltre i cecchini"
+LANG_SPANISH        "Tras los francotiradores"
+LANG_RUSSIAN        "Мимо снайперов"
+LANG_POLISH         "Za snajperami"
+LANG_CZECH          "To byli odstřelovači"
+LANG_ENGLISH        "Past Snipers"
+
+REFERENCE           SEWER2
+LANG_FRENCH         "Entrée au niveau inférieur"
+LANG_GERMAN         "Die untere Ebene"
+LANG_ITALIAN        "Ingresso nel livello inferiore"
+LANG_SPANISH        "Entrada al nivel inferior"
+LANG_RUSSIAN        "На нижний уровень"
+LANG_POLISH         "Wejście na niższy poziom"
+LANG_CZECH          "Vstup do spodní části"
+LANG_ENGLISH        "Entering Lower Level"
+
+REFERENCE           SEWER3
+LANG_FRENCH         "Approche des positions renforcées"
+LANG_GERMAN         "Eine befestigte Stellung"
+LANG_ITALIAN        "Avvicinamento al blocco"
+LANG_SPANISH        "Aproximación al punto fuerte"
+LANG_RUSSIAN        "У командного пункта"
+LANG_POLISH         "W pobliżu barykady"
+LANG_CZECH          "U postavení"
+LANG_ENGLISH        "Approaching Hardpoint"
+
+REFERENCE           SEWER4
+LANG_FRENCH         "Après le bombardement"
+LANG_GERMAN         "Hinter den Bomben"
+LANG_ITALIAN        "Sezione post-bombardamento"
+LANG_SPANISH        "Tras zona bombardeada"
+LANG_RUSSIAN        "В развалинах"
+LANG_POLISH         "Za zbombardowaną sekcją"
+LANG_CZECH          "Po bombardování"
+LANG_ENGLISH        "After Bombed Section"
+
+REFERENCE           SEWER5
+LANG_FRENCH         "Bataille finale"
+LANG_GERMAN         "Die letzte Schlacht"
+LANG_ITALIAN        "Fine battaglia"
+LANG_SPANISH        "Batalla final"
+LANG_RUSSIAN        "Конец битвы"
+LANG_POLISH         "Koniec bitwy"
+LANG_CZECH          "Konec bitvy"
+LANG_ENGLISH        "End Battle"
+
+REFERENCE           TRAINSTATION
+LANG_FRENCH         "Près de la passerelle"
+LANG_GERMAN         "Auf dem Weg zum Steg"
+LANG_ITALIAN        "Avvicinamento alle passerelle"
+LANG_SPANISH        "Aproximación a las pasarelas"
+LANG_RUSSIAN        "У мостиков"
+LANG_POLISH         "W poblizu chodników"
+LANG_CZECH          "U mola"
+LANG_ENGLISH        "Approaching Catwalks"
+
+REFERENCE           TRAINSTATION1
+LANG_FRENCH         "Les escaliers"
+LANG_GERMAN         "Treppen"
+LANG_ITALIAN        "Tromba delle scale"
+LANG_SPANISH        "Hueco de la escalera"
+LANG_RUSSIAN        "Лестница"
+LANG_POLISH         "Klatka schodowa"
+LANG_CZECH          "Schodišťová šachta"
+LANG_ENGLISH        "Stairwell"
+
+REFERENCE           TRAINSTATION2
+LANG_FRENCH         "Entrée dans le bâtiment"
+LANG_GERMAN         "Gebäudeeingang"
+LANG_ITALIAN        "Ingresso nell'edificio"
+LANG_SPANISH        "Entrada al edificio"
+LANG_RUSSIAN        "Вход в здание"
+LANG_POLISH         "Wejście do budynku"
+LANG_CZECH          "U budovy"
+LANG_ENGLISH        "Entering Building"
+
+REFERENCE           TRAINSTATION3
+LANG_FRENCH         "Hors des tranchées"
+LANG_GERMAN         "Aus den Gräben"
+LANG_ITALIAN        "Uscita dalle trincee"
+LANG_SPANISH        "Salida de las trincheras"
+LANG_RUSSIAN        "Из окопов"
+LANG_POLISH         "Wyjście z okopów"
+LANG_CZECH          "Únik ze zákopů"
+LANG_ENGLISH        "Exitting Trenches"
+
+REFERENCE           HURTGEN
+LANG_FRENCH         "Regroupement des Alliés"
+LANG_GERMAN         "Formieren mit den Alliierten"
+LANG_ITALIAN        "Ritorno dagli alleati"
+LANG_SPANISH        "Reagruparse con los Aliados"
+LANG_RUSSIAN        "Союзники"
+LANG_POLISH         "Przegrupuj się z aliantami"
+LANG_CZECH          "Přeskupení u Spojenců"
+LANG_ENGLISH        "Regroup With Allies"
+
+REFERENCE           HURTGEN1
+LANG_FRENCH         "Récupération des documents"
+LANG_GERMAN         "Dokumentenbergung"
+LANG_ITALIAN        "Recupero documenti"
+LANG_SPANISH        "Recuperación de documentos"
+LANG_RUSSIAN        "Поиск документов"
+LANG_POLISH         "Zdobycie dokumentów"
+LANG_CZECH          "Získání dokumentů"
+LANG_ENGLISH        "Retrieving Documents"
+
+REFERENCE           HURTGEN2
+LANG_FRENCH         "Documents obtenus"
+LANG_GERMAN         "Dokumente geborgen"
+LANG_ITALIAN        "Documenti ottenuti"
+LANG_SPANISH        "Documentos recuperados"
+LANG_RUSSIAN        "Документы найдены"
+LANG_POLISH         "Dokumenty zdobyte"
+LANG_CZECH          "Dokumenty získány"
+LANG_ENGLISH        "Documents Acquired"
+
+REFERENCE           STALINGRAD1
+LANG_FRENCH         "Les quais de Stalingrad"
+LANG_GERMAN         "Stalingrad-Docks"
+LANG_ITALIAN        "Moli di Stalingrado"
+LANG_SPANISH        "Muelles de Stalingrado"
+LANG_RUSSIAN        "Пристань"
+LANG_POLISH         "Doki Stalingradu"
+LANG_CZECH          "Stalingradské doky"
+LANG_ENGLISH        "Stalingrad Docks"
+
+REFERENCE           STALINGRAD2
+LANG_FRENCH         "Au coeur de la bataille"
+LANG_GERMAN         "Auf in den Kampf"
+LANG_ITALIAN        "In battaglia"
+LANG_SPANISH        "A la batalla"
+LANG_RUSSIAN        "В бой"
+LANG_POLISH         "Do bitwy"
+LANG_CZECH          "V bitvě"
+LANG_ENGLISH        "Into Battle"
+
+REFERENCE           STALINGRAD3
+LANG_FRENCH         "A la suite du tireur d'élite"
+LANG_GERMAN         "Der Scharfschütze"
+LANG_ITALIAN        "Il cecchino"
+LANG_SPANISH        "El francotirador guía"
+LANG_RUSSIAN        "Снайпер идет первым"
+LANG_POLISH         "Snajper prowadzi"
+LANG_CZECH          "Odstřelovači vedou"
+LANG_ENGLISH        "The Sniper Leads"
+
+REFERENCE           PATHFINDER1
+LANG_FRENCH         "Appel à la cavalerie"
+LANG_GERMAN         "Ruft die Kavallerie"
+LANG_ITALIAN        "Chiamare la cavalleria"
+LANG_SPANISH        "Llamada a la caballería"
+LANG_RUSSIAN        "Вызов подкрепления"
+LANG_POLISH         "Wzywanie kawalerii"
+LANG_CZECH          "Volání po kavalerii"
+LANG_ENGLISH        "Calling in the Cavalry"
+
+REFERENCE           PATHFINDER2
+LANG_FRENCH         "A travers les lignes ennemies"
+LANG_GERMAN         "Durch die feindlichen Linien"
+LANG_ITALIAN        "Sfondare l'opposizione"
+LANG_SPANISH        "Abriéndose paso entre el enemigo"
+LANG_RUSSIAN        "Прорыв"
+LANG_POLISH         "Pokonywanie oporu"
+LANG_CZECH          "Skrz nepřátelství"
+LANG_ENGLISH        "Cutting Through the Opposition"
+
+
+ENDMARKER
+
+

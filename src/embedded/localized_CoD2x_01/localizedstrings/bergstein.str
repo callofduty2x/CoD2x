@@ -1,0 +1,89 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_HOUSES
+LANG_FRENCH         "Eliminez les Allemands retranchés dans les maisons."
+LANG_GERMAN         "Schalten Sie den feindlichen Widerstand in den Häusern aus."
+LANG_ITALIAN        "Elimina la resistenza nemica nelle case."
+LANG_SPANISH        "Elimina la resistencia enemiga en las casas."
+LANG_RUSSIAN        "Подавите вражеское сопротивление в зданиях."
+LANG_POLISH         "Zdław opór nieprzyjaciela w budynkach."
+LANG_CZECH          "Zneškodni nepřátelský odpor v domech."
+LANG_ENGLISH        "Eliminate enemy resistance in the houses."
+
+REFERENCE           OBJ_ASSEMBLE
+LANG_FRENCH         "Retrouvez le Sergent Randall sur la route."
+LANG_GERMAN         "Stoßen Sie zu Sergeant Randall auf der Straße."
+LANG_ITALIAN        "Unisciti al sergente Randall sulla strada."
+LANG_SPANISH        "Reúnete con el sargento Randall en la carretera."
+LANG_RUSSIAN        "Найдите сержанта Рэндалла на дороге."
+LANG_POLISH         "Spotkaj się na drodze z sierżantem Randallem."
+LANG_CZECH          "Sejdi se se seržantem Randallem na cestě."
+LANG_ENGLISH        "Assemble with Sergeant Randall on the road."
+
+REFERENCE           OBJ_EASTHP
+LANG_FRENCH         "Emparez-vous de la position fortifiée allemande à l'est."
+LANG_GERMAN         "Nehmen Sie die deutsche Stellung im Osten ein."
+LANG_ITALIAN        "Conquista la postazione tedesca a est."
+LANG_SPANISH        "Toma el punto fuerte alemán del este."
+LANG_RUSSIAN        "Захватите опорный пункт немцев на востоке."
+LANG_POLISH         "Zajmij niemieckie umocnienia na wschodzie."
+LANG_CZECH          "Napadni německé postavení na východě."
+LANG_ENGLISH        "Take over the German hard point to the east."
+
+REFERENCE           OBJ_MORTAR
+LANG_FRENCH         "Eliminez les servants du mortier ennemi."
+LANG_GERMAN         "Schalten Sie das feindlichen Mörserteam aus."
+LANG_ITALIAN        "Elimina la squadra del mortaio nemica."
+LANG_SPANISH        "Elimina la dotación de mortero enemiga."
+LANG_RUSSIAN        "Уничтожьте вражеский минометный расчет."
+LANG_POLISH         "Zlikwiduj załogę moździerza."
+LANG_CZECH          "Zneškodni nepřátelské minometné postavení."
+LANG_ENGLISH        "Eliminate the enemy mortar crew."
+
+REFERENCE           OBJ_LASTHOUSE
+LANG_FRENCH         "Eliminez toute résistance dans cette maison."
+LANG_GERMAN         "Beseitigen Sie den feindlichen Widerstand im Haus."
+LANG_ITALIAN        "Libera la casa dalla resistenza nemica."
+LANG_SPANISH        "Elimina toda resistencia enemiga en la casa."
+LANG_RUSSIAN        "Уничтожьте противника в жилых домах."
+LANG_POLISH         "Oczyść dom z nieprzyjaciół."
+LANG_CZECH          "Vyčisti dům s nepřátelskými silami."
+LANG_ENGLISH        "Clear the house of enemy resistance."
+
+REFERENCE           OBJ_PANZERW
+LANG_FRENCH         "Neutralisez le Panzerwerfer."
+LANG_GERMAN         "Zerstören Sie den Panzerwerfer."
+LANG_ITALIAN        "Distruggi il Panzerwerfer."
+LANG_SPANISH        "Destruye el Panzerwerfer."
+LANG_RUSSIAN        "Уничтожьте самоходный миномет."
+LANG_POLISH         "Zniszcz Panzerwerfera."
+LANG_CZECH          "Znič panzerwerfer."
+LANG_ENGLISH        "Destroy the Panzerwerfer."
+
+REFERENCE           OBJ_CHURCH
+LANG_FRENCH         "Emparez-vous de l'église."
+LANG_GERMAN         "Übernehmen Sie die Kirche."
+LANG_ITALIAN        "Conquista la chiesa."
+LANG_SPANISH        "Toma la iglesia."
+LANG_RUSSIAN        "Захватите церковь."
+LANG_POLISH         "Zajmij kościół."
+LANG_CZECH          "Obsaď kostel."
+LANG_ENGLISH        "Take over the church."
+
+
+ENDMARKER
+
+

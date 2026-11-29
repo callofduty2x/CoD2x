@@ -1,0 +1,59 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in toujane go in this file."
+
+REFERENCE           OBJ_DEFEND
+LANG_FRENCH         "Retardez la progression allemande pendant que la brigade se retire de Toujane. [Terminé à &&1 %]"
+LANG_GERMAN         "Halten Sie die deutsche Offensive auf, während die Brigade sich aus Toujane zurückzieht [&&1% abgeschlossen]."
+LANG_ITALIAN        "Ritarda l'offensiva tedesca mentre la brigata si ritira da Toujane. [&&1% completato]"
+LANG_SPANISH        "Retrasa la ofensiva alemana mientras la brigada se retira de Toujane. [&&1% terminado]"
+LANG_RUSSIAN        "Задержите немецкое наступление, пока силы Союзников покидают Тужен. [Ход отбытия: &&1%.]"
+LANG_POLISH         "Spowolnij niemiecką ofensywę, w czasie gdy brygada będzie wycofywać się z Toujane. [Wykonano: &&1%]"
+LANG_CZECH          "Zdrž německou ofenzívu, než brigáda opustí Toujane. [dokončeno &&1%]."
+LANG_ENGLISH        "Delay the German offensive while the brigade pulls out of Toujane. [&&1% complete]"
+
+REFERENCE           OBJ_DEFEND_DONE
+LANG_FRENCH         "Retardez l'offensive allemande pendant que la brigade se retire de Toujane."
+LANG_GERMAN         "Halten Sie die deutsche Offensive auf, während sich die Brigade aus Toujane zurückzieht."
+LANG_ITALIAN        "Ritarda l'offensiva tedesca mentre la brigata si ritira da Toujane."
+LANG_SPANISH        "Retrasa la ofensiva alemana mientras la brigada se retira de Toujane."
+LANG_RUSSIAN        "Задержите немецкое наступление, пока силы Союзников покидают Тужен."
+LANG_POLISH         "Spowolnij niemiecką ofensywę, w czasie gdy brygada będzie wycofywać się z Toujane. "
+LANG_CZECH          "Zdrž německou ofenzívu, než brigáda opustí Toujane."
+LANG_ENGLISH        "Delay the German offensive while the brigade pulls out of Toujane."
+
+REFERENCE           OBJ_ARMOREDCAR
+LANG_FRENCH         "Frayez-vous un chemin jusqu'au véhicule blindé et mettez-vous à la place du mitrailleur."
+LANG_GERMAN         "Kämpfen Sie sich zum Panzerwagen vor und nehmen Sie die Schützenposition ein."
+LANG_ITALIAN        "Apriti un varco fino al blindato e occupa il posto dell'artigliere."
+LANG_SPANISH        "Dirígete al vehículo blindado y ocupa el puesto de artillero."
+LANG_RUSSIAN        "Пробейтесь к броневику и займите место пулеметчика."
+LANG_POLISH         "Przebij się do transportera i zajmij stanowisko strzelca."
+LANG_CZECH          "Prostřílej si cestu k obrněnému vozidlu a sedni si na místo střelce."
+LANG_ENGLISH        "Fight your way to the armored car and take the gunner's seat."
+
+REFERENCE           OBJ_ESCAPE
+LANG_FRENCH         "Quittez Toujane."
+LANG_GERMAN         "Entkommen Sie aus Toujane."
+LANG_ITALIAN        "Fuggi da Toujane."
+LANG_SPANISH        "Escapa de Toujane."
+LANG_RUSSIAN        "Покиньте Тужен."
+LANG_POLISH         "Uciekaj z Toujane."
+LANG_CZECH          "Unikni z Toujane."
+LANG_ENGLISH        "Escape from Toujane."
+
+
+ENDMARKER
+
+

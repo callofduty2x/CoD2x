@@ -42,11 +42,14 @@
 #include <math.h>
 #include <string.h>
 
+#include "shared.h"
+#include "charset.h"
+#include "chat.h"
+#include "drawing.h"
+#include "font.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_shared.h"
-#include "drawing.h"
-#include "shared.h"
 
 
 dvar_t* cg_gameMessageOffsetX = NULL;
@@ -112,9 +115,6 @@ struct killIconWeaponDef_t {
 #define cg_chatRingReadIndex           (*((int32_t*)0x014eb298))
 #define cg_chatBackgroundShader        (*((void**)0x014eb2a8))
 #define CHAT_MESSAGE_SIZE              271
-
-#define loc_language                   (*((dvar_t**)0x011972ec))
-#define loc_isMultiByteLanguage        (*((int32_t*)0x011972f8))
 
 // Renderer functions, copied by the engine into the table gfx_funcs (0x0068a1e8) after the renderer is loaded
 typedef void  (__cdecl *R_AddCmdDrawStretchPic_t)(float x, float y, float w, float h, float s0, float t0, float s1, float t1, const float* color, void* material);
@@ -388,10 +388,10 @@ enum textFont_e {
 //
 // The fonts are bitmaps of a fixed pixel height (small 12, normal 16, big 24, extraBig 32, bold 30,
 // console 16). For regular text the engine picks small / normal / big / extraBig by the screen size of
-// the text and the cvars ui_smallFont, ui_bigFont, ui_extraBigFont (UI_GetFontHandle), and
-// R_NormalizedTextScale scales any of them to the same height. CoD2x text does not follow these cvars:
-// regular text is always drawn from extraBigFont, so it looks the same for every player (and matches the
-// 30 px boldFont). A font the caller picked on purpose (console, bold) is kept.
+// the text (UI_GetFontHandle, always extraBig in CoD2x - text_fontRegisterSizeDvar), and
+// R_NormalizedTextScale scales any of them to the same height. A fixed small / normal / big font of a caller
+// is drawn from extraBigFont too (matches the 30 px boldFont). A font the caller picked on purpose (console,
+// bold) is kept.
 static fontHandle_t* text_fontGet(int font, fontHandle_t* baseFont, float* scale)
 {
     *scale = 1.0f;
@@ -414,6 +414,20 @@ static fontHandle_t* text_fontGet(int font, fontHandle_t* baseFont, float* scale
 
     *scale = (float)baseHeight / (float)height;
     return resolved;
+}
+
+// Registers ui_smallFont, ui_bigFont and ui_extraBigFont (called by UI_RegisterDvars instead of Dvar_RegisterFloat).
+// The engine picks the font of a text by its height in screen pixels compared with these cvars (UI_GetFontHandle,
+// inlined in ~25 places): small 12 px, normal 16, big 24 or extraBig 32, and scales it to the height. Small texts so
+// got the low resolution fonts (blurry, and the accented letters of some languages unreadable). All three are 0 and
+// read-only: every text that is not drawn with a fixed font (big, small, console) uses extraBigFont - the font
+// type 4 (normal / bold) uses boldFont. A value from the config of the player is overwritten.
+// 00438100    struct dvar_s* Dvar_RegisterFloat(char* dvarName, float def, float min, float max, enum dvarFlags_e flags)
+static dvar_t* text_fontRegisterSizeDvar(const char* name, float value, float min, float max, enum dvarFlags_e flags)
+{
+    dvar_t* dvar = Dvar_RegisterFloat(name, 0.0f, min, max, DVAR_ROM);
+    Dvar_SetFloat(dvar, 0.0f);
+    return dvar;
 }
 
 // Current color, rainbow, font and background while a text is drawn
@@ -811,9 +825,103 @@ static const uint16_t* text_hideIpAddressesInCells(const uint16_t* text, int tex
 }
 
 
+// ======================================================================================================
+// Unicode texts ("^U" + UTF-8)
+// ======================================================================================================
+
+// A text "^U" + UTF-8 is drawn with the unified font (fonts/unicode, the letters of every language) in every language
+// and code page - the native names of the languages of the language button of the main menu ("čeština", "Русский").
+// The fonts of the texts have only the letters of their code page, so CoD2x draws its glyphs itself. Without the
+// unified font the text is drawn by the engine without the prefix (only ASCII is right).
+#define TEXT_UNICODE_PREFIX "^U"
+#define TEXT_UNICODE_PREFIX_LEN 2
+
+static bool text_isUnicode(const char* text)
+{
+    return strncmp(text, TEXT_UNICODE_PREFIX, TEXT_UNICODE_PREFIX_LEN) == 0;
+}
+
+// Glyph of a letter of the unified font, NULL if it does not have it
+static const fontGlyph_t* text_getUnicodeGlyph(const font_t* font, uint32_t letter)
+{
+    if (letter >= 32 && letter <= 127 && letter - 32 < (uint32_t)font->glyphCount && font->glyphs[letter - 32].letter == letter)
+        return &font->glyphs[letter - 32];
+    int low = font->glyphCount < FONT_ASCII_GLYPHS ? font->glyphCount : FONT_ASCII_GLYPHS, high = font->glyphCount - 1;
+    while (low <= high && font->glyphs[low].letter <= 127)
+        low++; // the ASCII glyphs, then the sorted ones
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        if (font->glyphs[mid].letter == letter)
+            return &font->glyphs[mid];
+        if (font->glyphs[mid].letter < letter)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    return NULL;
+}
+
+// Width of a unicode text (without the prefix) in pixels of font
+static int text_unicodeWidth(const char* text, int maxChars, fontHandle_t* font)
+{
+    const font_t* unicode = font_getUnicode();
+    int height = gfx_funcs_R_TextHeight(font);
+    if (!unicode || unicode->pixelHeight <= 0 || height <= 0)
+        return text_gfx.R_TextWidth(text, maxChars, font);
+
+    float width = 0;
+    for (int n = 0; *text && (maxChars <= 0 || n < maxChars); n++) {
+        const fontGlyph_t* glyph = text_getUnicodeGlyph(unicode, charset_readUnicodeFontLetter(&text));
+        if (glyph)
+            width += glyph->dx;
+    }
+    return (int)(width * height / unicode->pixelHeight + 0.5f);
+}
+
+// Draws a unicode text (without the prefix) as high as font, at the baseline y (like R_DrawText)
+static void text_drawUnicode(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style)
+{
+    const font_t* unicode = font_getUnicode();
+    int height = gfx_funcs_R_TextHeight(font);
+    if (!unicode || unicode->pixelHeight <= 0 || height <= 0) {
+        text_gfx.R_DrawText(text, maxChars, font, x, y, xScale, yScale, color, style);
+        return;
+    }
+    float scale = (float)height / (float)unicode->pixelHeight;
+    xScale *= scale;
+    yScale *= scale;
+
+    // Shadow like the shadowed texts (ITEM_TEXTSTYLE_SHADOWED): black, a little to the right and down
+    float shadowColor[4] = { 0.0f, 0.0f, 0.0f, color[3] };
+    float shadow = (style == 3) ? fmaxf(1.0f, unicode->pixelHeight * yScale / 16.0f) : 0.0f;
+
+    for (int pass = (shadow > 0) ? 0 : 1; pass < 2; pass++) {
+        const char* p = text;
+        float pen = x;
+        for (int n = 0; *p && (maxChars <= 0 || n < maxChars); n++) {
+            const fontGlyph_t* glyph = text_getUnicodeGlyph(unicode, charset_readUnicodeFontLetter(&p));
+            if (!glyph)
+                continue;
+            if (glyph->pixelWidth && glyph->pixelHeight) {
+                float offset = (pass == 0) ? shadow : 0.0f;
+                gfx_funcs_R_AddCmdDrawStretchPic(pen + glyph->x0 * xScale + offset, y + glyph->y0 * yScale + offset,
+                    glyph->pixelWidth * xScale, glyph->pixelHeight * yScale, glyph->s0, glyph->t0, glyph->s1, glyph->t1,
+                    (pass == 0) ? shadowColor : color, unicode->material);
+            }
+            pen += glyph->dx * xScale;
+        }
+    }
+}
+
+
 // 1000bf80 (gfx)    int32_t R_TextWidth(char* text, int32_t maxChars, void* font)
 static int R_TextWidth(const char* text, int maxChars, fontHandle_t* font)
 {
+    // CoD2x: "^U" + UTF-8 in the unified font
+    if (text_isUnicode(text))
+        return text_unicodeWidth(text + TEXT_UNICODE_PREFIX_LEN, maxChars, font);
+    // CoD2x: End
+
     // CoD2x: vanilla double colors "^^11" count like "^1", text with CoD2x codes is measured by CoD2x,
     // IP addresses are hidden with cl_hideServerIp
     char resolved[1024];
@@ -832,6 +940,13 @@ static int R_TextWidth(const char* text, int maxChars, fontHandle_t* font)
 // 1000c030 (gfx)    char* R_DrawText(char* text, int32_t maxChars, void* font, float x, float y, float xScale, float yScale, float* color, int32_t style)
 static void R_DrawText(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style)
 {
+    // CoD2x: "^U" + UTF-8 in the unified font
+    if (text_isUnicode(text)) {
+        text_drawUnicode(text + TEXT_UNICODE_PREFIX_LEN, maxChars, font, x, y, xScale, yScale, color, style);
+        return;
+    }
+    // CoD2x: End
+
     // CoD2x: vanilla double colors "^^11" draw like "^1", text with CoD2x codes is drawn by CoD2x,
     // IP addresses are hidden with cl_hideServerIp
     char resolved[1024];
@@ -1242,6 +1357,20 @@ uint32_t CL_ConsolePrint_AddLine(const char* txt, int32_t channel, int32_t durat
                 Con_Linefeed(channel, duration);
                 lineBroken = true;
             }
+
+            // CoD2x prototype: UTF-8 texts - the bytes of a character stay on one line
+            int32_t charLen = charset_isUtf8() ? charset_getUtf8Length(p) : 1;
+            if (charLen > 1) {
+                if ((int32_t)cl_consoleBufferPos + charLen > messageWidth) {
+                    Con_Linefeed(channel, duration);
+                    lineBroken = true;
+                }
+                int32_t frame = cl_consoleFrameCounter % cl_consoleTotalBuffers;
+                for (int32_t i = 0; i < charLen - 1; i++)
+                    cl_consoleBufferBase[frame * cl_consoleBufferSize + cl_consoleBufferPos++] = (uint16_t)(((color & 0xff) << 8) | (uint8_t)*p++);
+                ch = (unsigned char)*p;
+            }
+            // CoD2x: End
 
             p++;
 
@@ -1772,7 +1901,17 @@ void CG_AddToTeamChat(const char* str)
             lastSpaceCodes = codes;
             // CoD2x: End
         }
-        *p++ = *str++;
+        // CoD2x prototype: UTF-8 texts - the bytes of a character stay on one line and count as one character
+        //*p++ = *str++;
+        int32_t charLen = charset_isUtf8() ? charset_getUtf8Length(str) : 1;
+        if (charLen > 1 && messageEnd - p <= 4 + charLen - 1) { // the line is full of 4 byte characters (emoji): wrap
+            len = 90;
+            continue;
+        }
+        memcpy(p, str, charLen);
+        p += charLen;
+        str += charLen;
+        // CoD2x: End
         len++;
     }
 
@@ -1890,6 +2029,11 @@ char* SEH_LocalizeTextMessage(const char* pszInputBuffer, const char* pszMessage
     // Call the original function
     char* ret;
     ASM_CALL(RETURN(ret), 0x004ab700, 3, PUSH(pszInputBuffer), PUSH(pszMessageType), PUSH(errType));
+
+    // CoD2x: UTF-8 of the chat messages in the code page of the fonts
+    ret = (char*)chat_convertMessage(ret);
+    // CoD2x: End
+
     return ret;
 }
 
@@ -1907,9 +2051,12 @@ char* SEH_LocalizeTextMessage(const char* pszInputBuffer, const char* pszMessage
 // Vanilla I_CleanStr removes single "^1" codes, but a double "^^11" turns into "^1" and colors the name.
 void CG_DrawCrosshairNames_I_CleanStr(char* name)
 {
-    // CoD2x: all codes are removed, also the double ones and the CoD2x codes
-    if (text_cod2xCodes)
-        strip_text_codes(name, name, strlen(name) + 1);
+    // CoD2x: all codes are removed, also the double ones and the CoD2x codes; the letters of other languages
+    // and emoji are kept (vanilla removes every byte 0x80+)
+    if (text_cod2xCodes) {
+        shared_cleanPlayerName(name);
+        return;
+    }
     // CoD2x: End
 
     // Call the original function
@@ -2036,6 +2183,11 @@ void text_init() {
 
 /** Called before the entry point is called. Used to patch the memory. */
 void text_patch() {
+
+    // Font of a text always the highest resolution one (extraBigFont), not picked by the ui_*Font cvars
+    patch_call(0x00531a32, (unsigned int)text_fontRegisterSizeDvar); // UI_RegisterDvars - ui_smallFont
+    patch_call(0x00531a52, (unsigned int)text_fontRegisterSizeDvar); // UI_RegisterDvars - ui_bigFont
+    patch_call(0x00531a72, (unsigned int)text_fontRegisterSizeDvar); // UI_RegisterDvars - ui_extraBigFont
     // Console, game messages and subtitles
     patch_call(0x004020b3, (unsigned int)CL_ConsolePrint_AddLine_Win32);
     patch_call(0x00405007, (unsigned int)CL_ConsolePrint_AddLine_Win32); // CL_ConsolePrint

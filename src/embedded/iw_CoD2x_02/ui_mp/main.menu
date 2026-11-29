@@ -1,3 +1,6 @@
+// CoD2x: iw_CoD2x_01/ui_mp/main.menu with the version button, the announcements, the language button (bottom left) and
+// its list language_select - this IWD is loaded after iw_CoD2x_01, its file is used. UTF-8: the native names of the
+// languages ("^U" texts).
 #include "ui/menudef.h"
 
 #define MAIN_RECT_X			385
@@ -507,6 +510,35 @@
 		}
 
 
+		// CoD2x: language button - the code of the text language (ui_textLanguageCode), opens the list language_select
+		itemDef
+		{
+			name		language_button
+			type		ITEM_TYPE_BUTTON
+			dvar		"ui_textLanguageCode"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 458 24 16 MAIN_RECT_HORZALIGN MAIN_RECT_VERTALIGN
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close mods_menu;
+				close options_multi;
+				open language_select;
+			}
+		}
+		// CoD2x: End
 		itemDef
 		{
 			// CoD2x: the version of the background menu (ui_version_show) as a button, it opens the dialog with
@@ -833,4 +865,674 @@
 
 	}
 
+
+	// CoD2x: language list of the language button of the main menu - a click sets the text language (loc_textLanguage)
+	// and restarts the video, ESC or a click outside of the list closes it
+	menuDef
+	{
+		name			language_select
+		visible			0
+		fullscreen		0
+		rect			10 198 190 256
+		focusColor		GLOBAL_FOCUSED_COLOR
+		style			WINDOW_STYLE_FILLED
+		popup
+		onESC { close language_select; }
+
+		// A click outside of the list closes it
+		itemDef
+		{
+			name		outside
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			rect		-10 -198 640 480
+			visible		1
+			action
+			{
+				close language_select;
+			}
+		}
+		itemDef
+		{
+			name		window
+			style		WINDOW_STYLE_FILLED
+			border		1
+			bordercolor	.6 .6 .6 .6
+			backcolor	0 0 0 .95
+			rect		0 0 190 256
+			visible		1
+			decoration
+		}
+		itemDef
+		{
+			name		code_english
+			text		"EN"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 8 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_english
+			text		"^UEnglish"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 8 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage english; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_french
+			text		"FR"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 24 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_french
+			text		"^Ufrançais"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 24 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage french; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_german
+			text		"DE"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 40 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_german
+			text		"^UDeutsch"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 40 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage german; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_italian
+			text		"IT"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 56 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_italian
+			text		"^Uitaliano"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 56 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage italian; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_spanish
+			text		"ES"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 72 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_spanish
+			text		"^Uespañol"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 72 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage spanish; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_russian
+			text		"RU"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 88 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_russian
+			text		"^Uрусский"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 88 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage russian; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_polish
+			text		"PL"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 104 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_polish
+			text		"^Upolski"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 104 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage polish; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_czech
+			text		"CZ"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 120 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_czech
+			text		"^Učeština"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 120 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage czech; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_hungarian
+			text		"HU"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 136 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_hungarian
+			text		"^Umagyar"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 136 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage hungarian; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_portuguese
+			text		"PT"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 152 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_portuguese
+			text		"^Uportuguês"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 152 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage portuguese; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_croatian
+			text		"HR"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 168 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_croatian
+			text		"^Uhrvatski"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 168 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage croatian; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_turkish
+			text		"TR"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 184 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_turkish
+			text		"^UTürkçe"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 184 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage turkish; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_dutch
+			text		"NL"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 200 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_dutch
+			text		"^UNederlands"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 200 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage dutch; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_slovenian
+			text		"SL"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 216 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_slovenian
+			text		"^Uslovenščina"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 216 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage slovenian; vid_restart";
+			}
+		}
+		itemDef
+		{
+			name		code_danish
+			text		"DA"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 232 26 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	.6 .6 .6 1
+			visible		1
+			textfont	UI_FONT_NORMAL
+			decoration
+		}
+		itemDef
+		{
+			name		language_danish
+			text		"^Udansk"
+			type		ITEM_TYPE_BUTTON
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		36 232 146 16
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	13
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				close language_select;
+				exec "loc_textLanguage danish; vid_restart";
+			}
+		}
+	}
+	// CoD2x: End
 }

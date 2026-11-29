@@ -1,0 +1,39 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MINEDIED
+LANG_FRENCH         "Vous avez marché sur une mine et vous êtes mort.\nAttention aux panneaux rouges et blancs signalant les champs de mines !"
+LANG_GERMAN         "Sie sind auf eine Mine getreten und gestorben.\nAchten Sie auf die rot-weißen Minenfeld-Schilder!"
+LANG_ITALIAN        "Hai calpestato una mina e sei morto.\nFai attenzione ai segnali bianchi e rossi dei campi minati!"
+LANG_SPANISH        "Te has metido en un campo de minas y has muerto.\n¡Fíjate en las señales rojas y blancas de los campos de minas!"
+LANG_RUSSIAN        "Вы ступили на минное поле и подорвались.\nОбращайте внимание на красно-белые обозначения минных полей!"
+LANG_POLISH         "Wszedłeś na pole minowe i zginąłeś.\nUważaj na czerwone i białe znaczniki min!"
+LANG_CZECH          "Vstoupil jsi do minového pole a zemřel.\nDávej si pozor na červenobílé označení těchto míst!"
+LANG_ENGLISH        "You stepped into a Minefield and died.\nWatch out for the Red and White Minefield Signs!"
+
+REFERENCE           MINEDIED_TANK
+LANG_FRENCH         "Vous avez roulé sur une mine et vous êtes mort.\nAttention aux panneaux rouges et blancs signalant les champs de mines !"
+LANG_GERMAN         "Sie sind über eine Mine gefahren und gestorben.\nAchten Sie auf die rot-weißen Minenfeld-Schilder!"
+LANG_ITALIAN        "Hai guidato su un campo minato e sei morto.\nFai attenzione ai segnali bianchi e rossi dei campi minati!"
+LANG_SPANISH        "Te has metido en un campo de minas y has muerto.\n¡Fíjate en las señales rojas y blancas de los campos de minas!"
+LANG_RUSSIAN        "Вы въехали на минное поле и подорвались.\nОбращайте внимание на красно-белые обозначения минных полей!"
+LANG_POLISH         "Wjechałeś na pole minowe i zginąłeś.\nUważaj na czerwone i białe znaczniki min!"
+LANG_CZECH          "Vjel jsi do minového pole a zemřel.\nDávej si pozor na červenobílé označení těchto míst!"
+LANG_ENGLISH        "You drove into a Minefield and died.\nWatch out for the Red and White Minefield Signs!"
+
+
+ENDMARKER
+
+

@@ -1,0 +1,99 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in downtown_sniper go in this file."
+
+REFERENCE           OBJ_SECURE
+LANG_FRENCH         "Prenez le contrôle de l'aile ouest de l'hôtel de ville."
+LANG_GERMAN         "Sichern Sie den Westflügel des Rathauses."
+LANG_ITALIAN        "Ripulisci l'ala ovest del municipio."
+LANG_SPANISH        "Asegura el ala oeste del ayuntamiento."
+LANG_RUSSIAN        "Уничтожьте противника в западном крыле Горсовета."
+LANG_POLISH         "Zabezpiecz zachodnie skrzydło ratusza."
+LANG_CZECH          "Zajisti západní křídlo radnice."
+LANG_ENGLISH        "Secure the west wing of the city hall."
+
+REFERENCE           OBJ_PICKUP
+LANG_FRENCH         "Récupérez le fusil à lunette."
+LANG_GERMAN         "Nehmen Sie das Scharfschützengewehr auf."
+LANG_ITALIAN        "Raccogli il fucile di precisione."
+LANG_SPANISH        "Coge el rifle de precisión."
+LANG_RUSSIAN        "Подберите снайперскую винтовку."
+LANG_POLISH         "Weź karabin snajperski."
+LANG_CZECH          "Seber odstřelovačskou pušku."
+LANG_ENGLISH        "Pick up the sniper rifle."
+
+REFERENCE           OBJ_KILL
+LANG_FRENCH         "Tuez le tireur embusqué ennemi."
+LANG_GERMAN         "Schalten Sie den feindlichen Scharfschützen aus."
+LANG_ITALIAN        "Uccidi il cecchino nemico."
+LANG_SPANISH        "Mata al francotirador enemigo."
+LANG_RUSSIAN        "Уничтожьте вражеского снайпера."
+LANG_POLISH         "Zabij nieprzyjacielskiego snajpera."
+LANG_CZECH          "Zabij nepřátelského odstřelovače."
+LANG_ENGLISH        "Kill the enemy sniper."
+
+REFERENCE           OBJ_REPULSE
+LANG_FRENCH         "Repoussez les vagues d'assaut ennemies. [Il en reste &&1]"
+LANG_GERMAN         "Wehren Sie die Angriffswellen des Feindes ab [&&1 übrig]."
+LANG_ITALIAN        "Respingi gli attacchi nemici. [ancora &&1]"
+LANG_SPANISH        "Repele las oleadas de ataque enemigas. [&&1 restantes]"
+LANG_RUSSIAN        "Отразите атаки врага. [Осталось: &&1.]"
+LANG_POLISH         "Odeprzyj fale niemieckich ataków. [Zozostało: &&1]"
+LANG_CZECH          "Odraz vlny nepřátelských útoků. [zbývá &&1]"
+LANG_ENGLISH        "Repulse the enemy attack waves. [&&1 remaining]"
+
+REFERENCE           OBJ_REPULSEDONE
+LANG_FRENCH         "Repoussez les vagues d'assaut ennemies."
+LANG_GERMAN         "Wehren Sie die Angriffswellen des Feindes ab."
+LANG_ITALIAN        "Respingi gli attacchi nemici."
+LANG_SPANISH        "Repele las oleadas de ataque enemigas."
+LANG_RUSSIAN        "Отразите атаки врага."
+LANG_POLISH         "Odeprzyj fale niemieckich ataków."
+LANG_CZECH          "Odraz vlny nepřátelských útoků."
+LANG_ENGLISH        "Repulse the enemy attack waves."
+
+REFERENCE           OBJ_PANZER
+LANG_FRENCH         "Procurez-vous un Panzerschreck."
+LANG_GERMAN         "Finden Sie eine Panzerfaust."
+LANG_ITALIAN        "Trova un lanciarazzi Panzerschreck."
+LANG_SPANISH        "Consigue un lanzacohetes Panzerschreck."
+LANG_RUSSIAN        "Найдите 'Панцершрек'."
+LANG_POLISH         "Znajdź wyrzutnię Panzerschreck."
+LANG_CZECH          "Najdi ruční odpalovač raket Panzerschreck."
+LANG_ENGLISH        "Find a Panzerschreck rocket launcher."
+
+REFERENCE           OBJ_HALFTRACK
+LANG_FRENCH         "Détruisez le half-track avec le Panzerschreck."
+LANG_GERMAN         "Zerstören Sie das Halbkettenfahrzeug mit der Panzerfaust."
+LANG_ITALIAN        "Distruggi il semicingolato con il lanciarazzi Panzerschreck."
+LANG_SPANISH        "Destruye el semioruga con el lanzacohetes Panzerschreck."
+LANG_RUSSIAN        "Уничтожьте броневик с помощью 'Панцершрека'."
+LANG_POLISH         "Zniszcz transporter używając wyrzutni Panzerschreck."
+LANG_CZECH          "Znič obrněné vozidlo panzerschreckem."
+LANG_ENGLISH        "Destroy the Halftrack with the Panzerschreck rocket launcher."
+
+REFERENCE           OBJ_RESISTANCE
+LANG_FRENCH         "Eliminez les derniers îlots de résistance ennemis."
+LANG_GERMAN         "Eliminieren Sie jeglichen feindlichen Widerstand."
+LANG_ITALIAN        "Elimina la resistenza nemica superstite."
+LANG_SPANISH        "Elimina toda resistencia enemiga restante."
+LANG_RUSSIAN        "Подавите сопротивление врага."
+LANG_POLISH         "Zlikwiduj resztki oporu wroga."
+LANG_CZECH          "Zneškodni zbývající nepřátelský odpor."
+LANG_ENGLISH        "Eliminate any remaining enemy resistance."
+
+
+ENDMARKER
+
+

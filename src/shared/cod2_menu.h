@@ -75,6 +75,14 @@ struct itemDef_t {
     char field_2e4[0xc];
 };                                  // 0x2f0
 
+// Edit field of an item (the typeData of an edit field item, Item_GetEditFieldDef)
+struct editFieldDef_t {
+    char field_0[0x10];
+    int32_t maxChars;               // 0x10 "maxChars", 0 = no limit
+    char field_14[0x8];
+    int32_t paintOffset;            // 0x1c the first byte drawn
+};                                  // the end is not known
+
 // Dvar conditions of an item (itemDef_t::dvarFlags), checked with Item_EnableShowViaCvar
 #define CVAR_ENABLE                 0x1     // "enableDvar"
 #define CVAR_DISABLE                0x2     // "disableDvar"
@@ -108,6 +116,8 @@ static_assert(offsetof(itemDef_t, dvarFlags) == 0x2d0, "itemDef_t::dvarFlags");
 static_assert(offsetof(itemDef_t, cursorPos) == 0x2dc, "itemDef_t::cursorPos");
 static_assert(offsetof(itemDef_t, typeData) == 0x2e0, "itemDef_t::typeData");
 static_assert(sizeof(itemDef_t) == 0x2f0, "itemDef_t");
+static_assert(offsetof(editFieldDef_t, maxChars) == 0x10, "editFieldDef_t::maxChars");
+static_assert(offsetof(editFieldDef_t, paintOffset) == 0x1c, "editFieldDef_t::paintOffset");
 static_assert(offsetof(menuDef_t, itemCount) == 0x218, "menuDef_t::itemCount");
 static_assert(offsetof(menuDef_t, focusColor) == 0x25c, "menuDef_t::focusColor");
 static_assert(offsetof(menuDef_t, items) == 0x27c, "menuDef_t::items");
@@ -148,6 +158,9 @@ static_assert(offsetof(displayContextDef_t, openMenuCount) == 0x270, "displayCon
 // Keys of the menus
 // ======================================================================================================
 
+#define K_LEFTARROW                 156
+#define K_RIGHTARROW                157
+#define K_DEL                       162
 #define K_PGDN                      163
 #define K_PGUP                      164
 #define K_HOME                      165
@@ -155,11 +168,25 @@ static_assert(offsetof(displayContextDef_t, openMenuCount) == 0x270, "displayCon
 #define K_MOUSE1                    200
 #define K_MWHEELDOWN                205
 #define K_MWHEELUP                  206
+#define K_KP_LEFTARROW              185
+#define K_KP_RIGHTARROW             187
+#define K_KP_DEL                    193
+#define K_CHAR_FLAG                 0x400   // a character event of the menus (CL_CharEvent: UI_KeyEvent(ch | K_CHAR_FLAG))
 
 
 // ======================================================================================================
 // Functions
 // ======================================================================================================
+
+/**
+ * Returns the editFieldDef of an edit field item (its typeData), NULL for the other item types.
+ */
+// 00547080    int32_t CheckIfValid_ITEM_TYPE_XXX(struct itemDef_t* item @ ecx)
+inline editFieldDef_t* Item_GetEditFieldDef(itemDef_t* item) {
+    editFieldDef_t* editDef;
+    ASM_CALL(RETURN(editDef), 0x00547080, 0, ECX(item));
+    return editDef;
+}
 
 /**
  * Returns the menu that gets the keys: the last opened menu of the display context that is visible and has the focus

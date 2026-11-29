@@ -1,0 +1,159 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in duhoc go in this file."
+
+REFERENCE           INTROSCREEN_LINE1
+LANG_FRENCH         "Non loin de la Pointe du Hoc"
+LANG_GERMAN         "Auf dem Weg nach Pointe du Hoc"
+LANG_ITALIAN        "Avvicinamento a Pointe du Hoc"
+LANG_SPANISH        "Cerca de Pointe du Hoc"
+LANG_RUSSIAN        "На подступах к Пуэнт-дю-Хок"
+LANG_POLISH         "W pobliżu Pointe du Hoc"
+LANG_CZECH          "Přibliž se k Pointe du Hoc"
+LANG_ENGLISH        "Approaching Pointe du Hoc"
+
+REFERENCE           INTROSCREEN_LINE2
+LANG_FRENCH         "5 kilomètres à l'ouest d'Omaha Beach"
+LANG_GERMAN         "3 Meilen westlich von Omaha Beach"
+LANG_ITALIAN        "5 chilometri a ovest di Omaha Beach"
+LANG_SPANISH        "5 kilómetros al oeste de la playa de Omaha"
+LANG_RUSSIAN        "3 мили к западу от плацдарма 'Омаха-бич'"
+LANG_POLISH         "5 kilometrów na zachód od plaży Omaha."
+LANG_CZECH          "5 km západně od pláže Omaha"
+LANG_ENGLISH        "3 miles west of Omaha Beach"
+
+REFERENCE           INTROSCREEN_LINE3
+LANG_FRENCH         "6 juin 1944"
+LANG_GERMAN         "6. Juni 1944"
+LANG_ITALIAN        "6 giugno 1944"
+LANG_SPANISH        "6 de junio de 1944"
+LANG_RUSSIAN        "6 июня 1944"
+LANG_POLISH         "6 czerwca 1944 r."
+LANG_CZECH          "6. června 1944"
+LANG_ENGLISH        "June 6, 1944"
+
+REFERENCE           INTROSCREEN_LINE4
+LANG_FRENCH         "07h00"
+LANG_GERMAN         "07:00 Uhr"
+LANG_ITALIAN        "Ore 07:00"
+LANG_SPANISH        "07:00 horas"
+LANG_RUSSIAN        "07:00"
+LANG_POLISH         "7:00"
+LANG_CZECH          "07:00"
+LANG_ENGLISH        "0700 hrs"
+
+REFERENCE           MOVEUPROPE
+LANG_FRENCH         "Avancez pour grimper à la corde."
+LANG_GERMAN         "Laufen Sie vorwärts, um das Seil rauf zu klettern."
+LANG_ITALIAN        "Muoviti in avanti per arrampicarti sulla corda."
+LANG_SPANISH        "Avanza para subir por la cuerda."
+LANG_RUSSIAN        "Чтобы подняться по веревке, нажмите клавишу движения вперед."
+LANG_POLISH         "Idź do przodu, aby wspiąć się po linie."
+LANG_CZECH          "Chceš-li vyšplhat po laně, pohybuj se dopředu."
+LANG_ENGLISH        "Move forward to climb up the rope."
+
+REFERENCE           OBJ_DESTROYGUNS
+LANG_FRENCH         "Détruisez les canons d'artillerie de 155mm."
+LANG_GERMAN         "Zerstören Sie die 155-mm-Küsten-Artilleriegeschütze."
+LANG_ITALIAN        "Distruggi i cannoni costieri da 155mm."
+LANG_SPANISH        "Destruye las piezas de artillería costera de 155 mm."
+LANG_RUSSIAN        "Уничтожьте береговые орудия."
+LANG_POLISH         "Zniszcz działa kalibru 155 mm."
+LANG_CZECH          "Znič pobřežní 155mm dělostřelecké kanóny."
+LANG_ENGLISH        "Destroy the 155mm coastal artillery guns."
+
+REFERENCE           OBJ_LOCATEDESTROYGUNS
+LANG_FRENCH         "Localisez et détruisez les canons d'artillerie de 155mm."
+LANG_GERMAN         "Finden und zerstören Sie die 155-mm-Artilleriegeschütze."
+LANG_ITALIAN        "Trova e distruggi i cannoni da 155mm."
+LANG_SPANISH        "Encuentra y destruye las piezas de artillería de 155 mm."
+LANG_RUSSIAN        "Найдите и уничтожьте артиллерийские орудия."
+LANG_POLISH         "Znajdź i zniszcz działa 155 mm."
+LANG_CZECH          "Najdi a znič 155mm dělostřelecké kanóny."
+LANG_ENGLISH        "Locate and destroy the 155mm artillery guns."
+
+REFERENCE           OBJ_FINDWEAPON
+LANG_FRENCH         "Trouvez une arme."
+LANG_GERMAN         "Suchen Sie sich eine Waffe."
+LANG_ITALIAN        "Trova un'arma."
+LANG_SPANISH        "Consigue un arma."
+LANG_RUSSIAN        "Найдите оружие."
+LANG_POLISH         "Znajdź broń."
+LANG_CZECH          "Najdi zbraň."
+LANG_ENGLISH        "Find a weapon."
+
+REFERENCE           OBJ_REGROUPCLIFF
+LANG_FRENCH         "Rejoignez le sergent Randall."
+LANG_GERMAN         "Treffen Sie sich mit Sgt. Randall."
+LANG_ITALIAN        "Raggiungi il sergente Randall."
+LANG_SPANISH        "Reúnete con el sargento Randall."
+LANG_RUSSIAN        "Встретьтесь с сержантом Рэндаллом."
+LANG_POLISH         "Dołącz do sierżanta Randalla."
+LANG_CZECH          "Přeskup se u seržanta Randalla."
+LANG_ENGLISH        "Regroup with Sgt. Randall."
+
+REFERENCE           OBJ_DESTROYGUNS_COUNT
+LANG_FRENCH         "Détruisez les canons d'artillerie de 155mm. [Il en reste &&1]"
+LANG_GERMAN         "Zerstören Sie die 155-mm-Küsten-Artilleriegeschütze [&&1 übrig]."
+LANG_ITALIAN        "Distruggi i cannoni costieri da 155mm. [ancora &&1]"
+LANG_SPANISH        "Destruye las piezas de artillería costera de 155 mm. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте береговые орудия. [Осталось: &&1.]"
+LANG_POLISH         "Zniszcz działa kalibru 155 mm. [Zostało: &&1]."
+LANG_CZECH          "Znič pobřežní 155mm dělostřelecké kanóny. [zbývá &&1]."
+LANG_ENGLISH        "Destroy the 155mm coastal artillery guns. [&&1 Remaining]"
+
+REFERENCE           OBJ_RALLYPOINT
+LANG_FRENCH         "Retrouvez votre section au barrage routier."
+LANG_GERMAN         "Treffen Sie sich an der Straßensperre mit Ihrem Trupp."
+LANG_ITALIAN        "Raggruppati con la tua squadra al posto di blocco."
+LANG_SPANISH        "Reúnete con tu pelotón en el control de carretera."
+LANG_RUSSIAN        "Найдите свой отряд у заставы."
+LANG_POLISH         "Spotkaj się przy barykadzie ze swoją drużyną."
+LANG_CZECH          "Přeskup se se svým oddílem u zátarasů."
+LANG_ENGLISH        "Regroup with your squad at the roadblock."
+
+REFERENCE           OBJ_BUNKERS
+LANG_FRENCH         "Sécurisez les bunkers de la Pointe du Hoc. [Il en reste &&1]"
+LANG_GERMAN         "Sichern Sie die restlichen Bunker bei Pointe Du Hoc [&&1 übrig]."
+LANG_ITALIAN        "Conquista i bunker su Pointe Du Hoc. [ancora &&1]"
+LANG_SPANISH        "Asegura los búnkeres de Pointe Du Hoc. [&&1 restantes]"
+LANG_RUSSIAN        "Зачистите бункеры в Пуэнт-Дю-Хок [Осталось &&1]."
+LANG_POLISH         "Zajmij bunkry w Pointe Du Hoc. [Zostało: &&1]."
+LANG_CZECH          "Zajisti bunkry na Pointe Du Hoc. [zbývá &&1]"
+LANG_ENGLISH        "Secure the bunkers on Pointe Du Hoc. [&&1 Remaining]"
+
+REFERENCE           OBJ_ENEMIES
+LANG_FRENCH         "Sécurisez la Pointe du Hoc."
+LANG_GERMAN         "Sichern Sie Pointe du Hoc."
+LANG_ITALIAN        "Cattura Pointe Du Hoc"
+LANG_SPANISH        "Asegura Pointe du Hoc."
+LANG_RUSSIAN        "Защитите Пуэнт-Дю-Хок"
+LANG_POLISH         "Zajmij Pointe du Hoc"
+LANG_CZECH          "Zajisti Pointe Du Hoc"
+LANG_ENGLISH        "Secure Pointe Du Hoc."
+
+REFERENCE           OBJ_FINALSPEACH
+LANG_FRENCH         "Retrouvez le sergent Randall au point de ralliement."
+LANG_GERMAN         "Treffen Sie Sgt. Randall am Sammelpunkt."
+LANG_ITALIAN        "Raggiungi il sergente Randall al punto di ritrovo."
+LANG_SPANISH        "Reúnete con el sargento Randall en el punto de encuentro."
+LANG_RUSSIAN        "Доберитесь до сборного пункта и найдите сержанта Рэндалла."
+LANG_POLISH         "Spotkaj się z sierżantem Randallem w punkcie zbiórki."
+LANG_CZECH          "Přeskup se u seržanta Randalla na shromaždišti."
+LANG_ENGLISH        "Regroup with Sgt. Randall at the rally point."
+
+
+ENDMARKER
+
+

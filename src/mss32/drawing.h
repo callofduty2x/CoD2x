@@ -1,6 +1,8 @@
 #ifndef DRAWING_H
 #define DRAWING_H
 
+#include <stdint.h>
+
 #include "../shared/assembly.h"
 #include "../shared/cod2_definitions.h"
 #include "hook.h"
@@ -8,6 +10,37 @@
 
 typedef void* materialHandle_t;
 typedef void* fontHandle_t;
+
+// Glyph of a font of the renderer (24 bytes, the font file without the header)
+struct fontGlyph_t {
+    uint16_t letter;
+    int8_t x0;          // from the pen to the left of the image
+    int8_t y0;          // from the baseline to the top of the image (negative = above)
+    uint8_t dx;         // advance
+    uint8_t pixelWidth;
+    uint8_t pixelHeight;
+    uint8_t pad;
+    float s0, t0, s1, t1;
+};
+static_assert(sizeof(fontGlyph_t) == 24, "fontGlyph_t");
+
+// Font of the renderer (R_RegisterFont: the font file, its offsets made pointers, the material registered)
+struct font_t { // Font_s, the data of a fontHandle_t
+    const char* fontName;
+    int32_t pixelHeight;
+    int32_t glyphCount;
+    void* material;
+    fontGlyph_t* glyphs;    // 32 - 127 by index (letter - 32), then 1 - 31 and 128.. sorted
+};
+#define FONT_ASCII_GLYPHS 96 // the glyphs 32 - 127 at their index
+
+// Loads "fonts/..." file and its material, or returns the font registered with that name before ("$font", ... are the
+// fonts of the main menu, see R_DuplicateFont). A missing file is a fatal error, at most 16 fonts (the game uses 15 with
+// the duplicates and the dev fonts). Renderer function, copied by the engine into the table gfx_funcs (0x0068a1e8) after
+// the renderer is loaded.
+// 1000bd00 (gfx)    Font_s* R_RegisterFont(char* name, int32_t imageTrack)
+typedef fontHandle_t* (__cdecl *R_RegisterFont_t)(const char* name, int imageTrack);
+#define gfx_funcs_R_RegisterFont        (*((R_RegisterFont_t*)0x0068a2e0))
 
 extern vec4_t colWhite;
 extern vec4_t colBlack;
@@ -25,7 +58,7 @@ extern vec4_t colYellow;
 
 #define shaderWhite             *((materialHandle_t**)0x00966bfc)
 #define shaderConsole           *((materialHandle_t**)0x00966c00)
-#define shaderFontByLanguage    *((materialHandle_t**)0x00966c04)
+#define cls_consoleFont         *((fontHandle_t**)0x00966c04) // console font of the language, CL_InitRenderer
 #define shaderCursor            *((materialHandle_t**)0x00d5290c)
 
 #define shaderObjective                 *((materialHandle_t**)0x014eb4e8)   // yellow star icon
@@ -118,7 +151,8 @@ inline int UI_TextHeight(fontHandle_t* font, float scale) {
  * Returns the font for a UI font type (textfont of menu and HUD elements)
  * Fixed fonts: 2 = big, 3 = small, 5 = console. For the other types the font is picked by the scale
  * (converted to real screen pixels) compared with ui_smallFont / ui_bigFont / ui_extraBigFont:
- * small, normal, big or extra big (type 4: small, normal or normal bold)
+ * small, normal, big or extra big (type 4: small, normal or normal bold).
+ * CoD2x makes the cvars 0 (text.cpp text_fontRegisterSizeDvar): always extra big (type 4: normal bold).
  */
 // 00532410    void* UI_GetFontHandle(int32_t fontEnum @ eax, float scale)
 inline fontHandle_t* UI_GetFontHandle(int fontEnum, float scale) {

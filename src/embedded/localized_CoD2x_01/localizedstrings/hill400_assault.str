@@ -1,0 +1,79 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           BREACH_CLEAR_BUNKERS
+LANG_FRENCH         "Infiltrez et nettoyez les bunkers de la Colline 400. [Il en reste &&1]"
+LANG_GERMAN         "Stoßen Sie in die Bunker auf dem Hügel vor und sichern Sie sie [&&1 übrig]."
+LANG_ITALIAN        "Fai breccia e libera i bunker sulla Collina 400. [ancora &&1]"
+LANG_SPANISH        "Penetra en los búnkeres de la Colina 400 y despéjalos. [&&1 restantes]"
+LANG_RUSSIAN        "Штурмуйте огневые точки противника на высоте 400. [Осталось: &&1.]"
+LANG_POLISH         "Wejdź i oczyść bunkry na wzgórzu 400. [Zozostało: &&1]"
+LANG_CZECH          "Dobyj bunkry na kótě 400. [zbývá &&1]"
+LANG_ENGLISH        "Breach and clear the bunkers on Hill 400. [&&1 remaining]"
+
+REFERENCE           ELIMINATE_THE_ENEMY_MORTAR
+LANG_FRENCH         "Eliminez les équipes de mortiers au sommet de la colline. [Il en reste &&1]"
+LANG_GERMAN         "Schalten Sie die Mörserteams oben auf dem Hügel aus [&&1 übrig]."
+LANG_ITALIAN        "Elimina le squadre mortai sulla cima della collina. [ancora &&1]"
+LANG_SPANISH        "Elimina los morteros de la cima de la colina. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте минометные расчеты на холме. [Осталось: &&1.]"
+LANG_POLISH         "Zlikwiduj obsługę moździerzy na wzgórzu. [Zostało: &&1]"
+LANG_CZECH          "Zneškodni obsluhu minometů na vrcholu kopce. [zbývá &&1]"
+LANG_ENGLISH        "Eliminate the mortar crews atop the hill. [&&1 remaining]"
+
+REFERENCE           ELIMINATE_PANZERWERFER
+LANG_FRENCH         "Eliminez les véhicules blindés panzerwerfer. [Il en reste &&1]"
+LANG_GERMAN         "Schalten Sie die Panzerwerfer aus [&&1 übrig]."
+LANG_ITALIAN        "Elimina i Panzerwerfer. [ancora &&1]"
+LANG_SPANISH        "Elimina los vehículos blindados Panzerwerfer. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте самоходные минометы. [Осталось: &&1.]"
+LANG_POLISH         "Zniszcz samobieżne wyrzutnie Panzerwerfer. [Zostało: &&1]"
+LANG_CZECH          "Zneškodni obrněná vozidla Panzerwerfer. [zbývá &&1]"
+LANG_ENGLISH        "Eliminate the Panzerwerfer armored vehicles. [&&1 remaining]"
+
+REFERENCE           SECURE_HILL
+LANG_FRENCH         "Assurez-vous le contrôle du sommet de la Colline 400."
+LANG_GERMAN         "Sichern Sie die Spitze des Hügels."
+LANG_ITALIAN        "Conquista la cima della collina 400."
+LANG_SPANISH        "Asegura la cima de la Colina 400."
+LANG_RUSSIAN        "Уничтожьте противника на высоте 400."
+LANG_POLISH         "Zdobądź szczyt wzgórza 400."
+LANG_CZECH          "Zajisti vrchol kóty 400."
+LANG_ENGLISH        "Secure the top of Hill400."
+
+REFERENCE           EXPLOSIVES_PLANTED
+LANG_FRENCH         "Explosifs placés. Mettez-vous à couvert !"
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+LANG_ITALIAN        "Esplosivo piazzato. Allontanati!"
+LANG_SPANISH        "Explosivos colocados. ¡Atrás!"
+LANG_RUSSIAN        "Взрывчатка заложена. Назад!"
+LANG_POLISH         "Ładunki podłożone. Odsuń się!"
+LANG_CZECH          "Nálože umístěny. Stáhni se!"
+LANG_ENGLISH        "Explosives Planted. Stand Back!"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_FRENCH         "Aucun tir ami ne sera toléré !"
+LANG_GERMAN         "Teambeschuss ist nicht gestattet!"
+LANG_ITALIAN        "Il fuoco amico non sarà tollerato!"
+LANG_SPANISH        "¡No se permitirá el fuego amigo!"
+LANG_RUSSIAN        "Не стреляйте в своих!"
+LANG_POLISH         "Ogień przyjacielski nie będzie tolerowany!"
+LANG_CZECH          "Střelba do vlastních vojáků není tolerována!"
+LANG_ENGLISH        "Friendly fire will not be tolerated!"
+
+
+ENDMARKER
+
+

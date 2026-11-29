@@ -1,0 +1,129 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           HOLD_HILL_400_UNTIL_RELIEVED
+LANG_FRENCH         "Tenez la colline 400 jusqu'à l'arrivée de la relève."
+LANG_GERMAN         "Halten Sie den Hügel, bis Sie von Verbündeten abgelöst werden."
+LANG_ITALIAN        "Difendi la collina 400 fino all'arrivo delle forze nemiche."
+LANG_SPANISH        "Defiende la Colina 400 hasta que te releven las fuerzas aliadas."
+LANG_RUSSIAN        "Удержите за собой высоту 400 до прибытия подкрепления."
+LANG_POLISH         "Utrzymaj wzgórze 400 do przybycia posiłków."
+LANG_CZECH          "Udrž kótu 400, dokud nedorazí spojenecké síly."
+LANG_ENGLISH        "Hold Hill 400 until relieved by friendly forces."
+
+REFERENCE           SNIPE_THE_ENEMY_MORTAR
+LANG_FRENCH         "Utilisez le fusil de précision pour abattre les servants de mortiers dans le secteur."
+LANG_GERMAN         "Erledigen Sie mit dem Scharfschützengewehr die Mörserteams im Randbereich."
+LANG_ITALIAN        "Elimina a distanza le squadre mortai nemiche lungo il perimetro."
+LANG_SPANISH        "Elimina los morteros enemigos del perímetro."
+LANG_RUSSIAN        "Расстреляйте минометные расчеты на периметре."
+LANG_POLISH         "Zdejmij obsługę możdzierzy na wzgórzu."
+LANG_CZECH          "Zneškodni veškerou obsluhu nepřátelských minometů v oblasti."
+LANG_ENGLISH        "Snipe the enemy mortar teams on the perimeter."
+
+REFERENCE           TAKE_SHELTER_FROM_THE
+LANG_FRENCH         "Abritez-vous pendant le barrage d'artillerie."
+LANG_GERMAN         "Gehen Sie vor dem feindlichen Artilleriebeschuss in Deckung."
+LANG_ITALIAN        "Riparati dal fuoco di sbarramento."
+LANG_SPANISH        "Ponte a cubierto de la descarga de artillería."
+LANG_RUSSIAN        "Найдите укрытие от артиллерийского огня."
+LANG_POLISH         "Ukryj się przed ostrzałem artylerii."
+LANG_CZECH          "Skryj se před dělostřeleckou palbou."
+LANG_ENGLISH        "Take shelter from the artillery barrage."
+
+REFERENCE           STOP_THE_GERMANS_FROM
+LANG_FRENCH         "Empêchez les Allemands de prendre d'assaut le bunker-hôpital."
+LANG_GERMAN         "Verhindern Sie, dass die Deutschen die Bunker-Hilfsstation durchbrechen und stürmen."
+LANG_ITALIAN        "Impedisci ai Tedeschi di assalire e invadere la postazione di supporto bunker."
+LANG_SPANISH        "Impide que penetren los alemanes y ataquen el puesto de auxilio del búnker."
+LANG_RUSSIAN        "Не дайте немцам захватить медпункт."
+LANG_POLISH         "Powstrzymaj Niemców przed wejściem i zdobyciem punktu pomocy w bunkrze."
+LANG_CZECH          "Zabraň Němcům dobýt polní ošetřovnu v bunkru."
+LANG_ENGLISH        "Stop the Germans from breaching and storming the bunker aid station."
+
+REFERENCE           CLEAR_OUT_ANY_REMAINING
+LANG_FRENCH         "Eliminez les derniers foyers de résistance sur la colline."
+LANG_GERMAN         "Werden Sie jeden verbleibenden Widerstand auf dem Hügel los."
+LANG_ITALIAN        "Ripulisci la collina da ogni resistenza nemica."
+LANG_SPANISH        "Acaba con toda la resistencia restante de la colina."
+LANG_RUSSIAN        "Уничтожьте остатки сил противника на холме."
+LANG_POLISH         "Zduś cały opór na wzgórzu."
+LANG_CZECH          "Zneškodni zbývající odpor na kopci."
+LANG_ENGLISH        "Clear out any remaining opposition on the hill."
+
+REFERENCE           HEAD_BACK_DOWN_THE_HILL
+LANG_FRENCH         "Redescendez de la colline et présentez-vous au rapport au Q.G. de Bergstein."
+LANG_GERMAN         "Gehen Sie den Hügel wieder runter und melden Sie sich im Hauptquartier in Bergstein."
+LANG_ITALIAN        "Ripiega giù per la collina per fare rapporto al centro di comando a Bergstein."
+LANG_SPANISH        "Dirígete colina abajo para presentarte en el cuartel general de Bergstein."
+LANG_RUSSIAN        "Двигайтесь к штабу."
+LANG_POLISH         "Zejdź ze wzgórza i zamelduj się w sztabie w Bergstein."
+LANG_CZECH          "Sejdi z kopce a podej hlášení na velitelství v Bergsteinu."
+LANG_ENGLISH        "Head back down the hill to report in at the HQ in Bergstein."
+
+REFERENCE           REINFORCEMENTS
+LANG_FRENCH         "Renforts : "
+LANG_GERMAN         "Verstärkungen: "
+LANG_ITALIAN        "Rinforzi: "
+LANG_SPANISH        "Refuerzos: "
+LANG_RUSSIAN        "Подкрепления: "
+LANG_POLISH         "Posiłki:"
+LANG_CZECH          "Posily za: "
+LANG_ENGLISH        "Reinforcements: "
+
+REFERENCE           WOUNDED_IN_ACTION
+LANG_FRENCH         "Blessé au combat"
+LANG_GERMAN         "Im Einsatz verletzt"
+LANG_ITALIAN        "Ferito in azione"
+LANG_SPANISH        "Herido en acción"
+LANG_RUSSIAN        "Ранен в бою"
+LANG_POLISH         "Ranny w akcji."
+LANG_CZECH          "Zraněn v boji"
+LANG_ENGLISH        "Wounded In Action"
+
+REFERENCE           THE_GERMANS_TOOK_THE
+LANG_FRENCH         "Les Allemands ont pris le bunker et ont capturé la Colline 400."
+LANG_GERMAN         "Die Deutschen haben den Bunker übernommen und den Hügel zurückerobert."
+LANG_ITALIAN        "I Tedeschi hanno conquistato il bunker e ricatturato la collina 400."
+LANG_SPANISH        "Los alemanes han tomado el búnker y recuperado la Colina 400."
+LANG_RUSSIAN        "Немцы взяли бункер и захватили высоту 400."
+LANG_POLISH         "Niemcy zajęli bunkier i odzyskali wzgórze 400."
+LANG_CZECH          "Němci dobyli bunkr a obsadili celou kótu 400."
+LANG_ENGLISH        "The Germans took the bunker and recaptured Hill 400."
+
+REFERENCE           HINT_WATCH_FOR_SMOKE
+LANG_FRENCH         "Conseil : cherchez les volutes de fumée dans\nle ciel pour localiser les mortiers."
+LANG_GERMAN         "Tipp: Achten Sie auf Rauchspuren am Himmel,\num die Lage der feindlichen Mörserteams auszumachen."
+LANG_ITALIAN        "Consiglio: segui le scie di fumo per\ntrovare le squadre mortai."
+LANG_SPANISH        "Consejo: fíjate en los rastros de humo\npara localizar los morteros."
+LANG_RUSSIAN        "Подсказка: дымные следы в небе могут помочь вам\nопределить местоположение минометов."
+LANG_POLISH         "Podpowiedź: Ślady dymu na niebie\npomogą ci zlokalizować stanowiska moździerzy."
+LANG_CZECH          "Abys mohl lokalizovat minometné\ntýmy, všímej si kouřových stop na obloze."
+LANG_ENGLISH        "Hint: Watch for smoke trails against \nthe sky to locate the mortar teams."
+
+REFERENCE           HINT_MOVE_ALONG_THE_BARBED
+LANG_FRENCH         "Conseil : longez les barbelés jusqu'à ce que\nvous puissiez viser les servants."
+LANG_GERMAN         "Tipp: Laufen Sie am Stacheldraht entlang, bis Sie\neine freie Schussbahn auf ein Mörserteam haben."
+LANG_ITALIAN        "Consiglio: spostati lungo il filo spinato fin quando non hai\nuna visuale senza ostacoli su una squadra mortai."
+LANG_SPANISH        "Consejo: muévete por el alambre de espino\nhasta tener un blanco claro."
+LANG_RUSSIAN        "Подсказка: пробирайтесь через проволочные заграждения до тех пор,\nпока не сможете безошибочно поразить минометный расчет."
+LANG_POLISH         "Podpowiedź: Idź wzdłuż drutu kolczastego,\ndopóki nie będziesz miał czystej pozycji do ostrzału obsługi moździerza."
+LANG_CZECH          "Pohybuj se podél ostnatého drátu,\ndokud nebudeš mít čistý výhled na minometný tým."
+LANG_ENGLISH        "Hint: Move along the barbed wire until you\nhave a clear shot on a mortar team."
+
+
+ENDMARKER
+
+

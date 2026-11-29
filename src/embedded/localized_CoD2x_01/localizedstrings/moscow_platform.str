@@ -1,0 +1,459 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_TO_FIRE
+LANG_FRENCH         "Appuyez sur [[{+attack}]] pour tirer."
+LANG_GERMAN         "Drücken Sie [[{+attack}]] zum Feuern."
+LANG_ITALIAN        "Premi [[{+attack}]] per sparare."
+LANG_SPANISH        "Pulsa [[{+attack}]] para disparar."
+LANG_RUSSIAN        "Чтобы выстрелить, нажмите [[{+attack}]]."
+LANG_POLISH         "Naciśnij [[{+attack}]], aby strzelić."
+LANG_CZECH          "Pro střelbu stiskni [[{+attack}]]"
+LANG_ENGLISH        "Press [[{+attack}]] to fire."
+
+REFERENCE           HOLD_TO_ADS
+LANG_FRENCH         "Maintenez [[{+speed}]] pour regarder dans le viseur."
+LANG_GERMAN         "Halten Sie [[{+speed}]] gedrückt, um\ndurch die Zielvorrichtung zu blicken."
+LANG_ITALIAN        "Premi senza rilasciare [[{+speed}]] per prendere la mira."
+LANG_SPANISH        "Mantén pulsado [[{+speed}]] para apuntar con la mira."
+LANG_RUSSIAN        "Чтобы прильнуть к прицелу, удерживайте [[{+speed}]]."
+LANG_POLISH         "Przytrzymaj [[{+speed}]], aby celować przez przyrządy."
+LANG_CZECH          "Pro zamíření drž klávesu [[{+speed}]]"
+LANG_ENGLISH        "Hold [[{+speed}]] to aim down your sight."
+
+REFERENCE           PUSH_TO_MELEE_NORM
+LANG_FRENCH         "Appuyez sur [[{+melee}]] pour frapper le mannequin avec la crosse de votre arme."
+LANG_GERMAN         "Drücken Sie [[{+melee}]], um die Puppe\nmit dem Kolben der Waffe zu schlagen."
+LANG_ITALIAN        "Premi [[{+melee}]] per colpire il manichino col calcio dell'arma."
+LANG_SPANISH        "Pulsa [[{+melee}]] para golpear el maniquí con la culata del arma."
+LANG_RUSSIAN        "Нажмите [[{+melee}]] чтобы ударить манекен прикладом\nили рукоятью вашего оружия."
+LANG_POLISH         "Naciśnij [[{+melee}]], aby zaatakować manekina wręcz."
+LANG_CZECH          "Abys udeřil figurínu pažbou, stiskni [[{+melee}]]"
+LANG_ENGLISH        "Press [[{+melee}]] to strike the mannequin with the butt of your weapon."
+
+REFERENCE           SWITCH_WEAPONS
+LANG_FRENCH         "Appuyez sur [[{weapnext}]] pour changer d'arme."
+LANG_GERMAN         "Drücken Sie [[{weapnext}]], um die Waffe zu wechseln."
+LANG_ITALIAN        "Premi [[{weapnext}]] per passare all'arma."
+LANG_SPANISH        "Pulsa [[{weapnext}]] para cambiar de arma."
+LANG_RUSSIAN        "Чтобы сменить оружие, нажмите [[{weapnext}]]."
+LANG_POLISH         "Naciśnij [[{weapnext}]], aby zmienić broń."
+LANG_CZECH          "Pro přepnutí na další zbraň stiskni [[{weapnext}]]"
+LANG_ENGLISH        "Press [[{weapnext}]] to switch weapons."
+
+REFERENCE           THROW_GRENADE
+LANG_FRENCH         "Appuyez sur [[{+smoke}]] pour lancer une grenade fumigène."
+LANG_GERMAN         "Drücken Sie [[{+smoke}]], um eine Rauchgranate zu werfen."
+LANG_ITALIAN        "Premi [[{+smoke}]] per lanciare una granata fumogena."
+LANG_SPANISH        "Pulsa [[{+smoke}]] para lanzar una granada de humo."
+LANG_RUSSIAN        "Нажмите [[{+smoke}]] чтобы бросить дымовую гранату."
+LANG_POLISH         "Naciśnij [[{+smoke}]], aby rzucić granat dymny."
+LANG_CZECH          "Pro hod dýmovnice stiskni [[{+smoke}]]"
+LANG_ENGLISH        "Press [[{+smoke}]] to throw a smoke grenade."
+
+REFERENCE           SWITCH_GRENADES
+LANG_FRENCH         "Appuyez sur [[{cycleoffhand}]] pour changer de grenade."
+LANG_GERMAN         "Drücken Sie [[{cycleoffhand}]], um die Granate zu wechseln."
+LANG_ITALIAN        "Premi [[{cycleoffhand}]] per passare alle granate."
+LANG_SPANISH        "Pulsa [[{cycleoffhand}]] para cambiar de granadas."
+LANG_RUSSIAN        "Чтобы выбрать гранату другого типа, нажмите [[{cycleoffhand}]]."
+LANG_POLISH         "Naciśnij [[{cycleoffhand}]], aby zmienić granat."
+LANG_CZECH          "Pro přepnutí mezi typy granátů stiskni [[{cycleoffhand}]]"
+LANG_ENGLISH        "Press [[{cycleoffhand}]] to switch grenades."
+
+REFERENCE           PUSH_TWICE_TO_CRAWL
+LANG_FRENCH         "Appuyez deux fois sur [[{lowerstance}]] pour ramper."
+LANG_GERMAN         "Drücken Sie zweimal [[{lowerstance}]], um zu kriechen."
+LANG_ITALIAN        "Premi due volte [[{lowerstance}]] per strisciare."
+LANG_SPANISH        "Pulsa [[{lowerstance}]] dos veces para arrastrarte."
+LANG_RUSSIAN        "Чтобы лечь на землю, дважды нажмите [[{lowerstance}]]."
+LANG_POLISH         "Naciśnij dwukrotnie [[{lowerstance}]], aby się czołgać."
+LANG_CZECH          "Pro plížení stiskni dvakrát [[{lowerstance}]]"
+LANG_ENGLISH        "Press [[{lowerstance}]] twice to crawl."
+
+REFERENCE           PUSH_TWICE_TO_STAND
+LANG_FRENCH         "Appuyez deux fois sur [[{raisestance}]] pour vous relever."
+LANG_GERMAN         "Drücken Sie zweimal [[{raisestance}]], um wieder aufzustehen."
+LANG_ITALIAN        "Premi due volte [[{raisestance}]] per rialzarti."
+LANG_SPANISH        "Pulsa [[{raisestance}]] dos veces para levantarte."
+LANG_RUSSIAN        "Чтобы подняться с земли, дважды нажмите [[{raisestance}]]."
+LANG_POLISH         "Naciśnij dwukrotnie [[{raisestance}]], aby wstać."
+LANG_CZECH          "Pro postavení stiskni dvakrát [[{raisestance}]]"
+LANG_ENGLISH        "Press [[{raisestance}]] twice to stand back up."
+
+REFERENCE           USE_TO_LOOK_AROUND
+LANG_FRENCH         "Utilisez la [SOURIS] pour tourner et regarder alentour."
+LANG_GERMAN         "[MAUS] benutzen, um sich umzudrehen und umzuschauen."
+LANG_ITALIAN        "Usa [MOUSE] per girare e guardarti attorno."
+LANG_SPANISH        "Usa el [RATÓN] para girar y mirar a tu alrededor."
+LANG_RUSSIAN        "Для обзора перемещайте [MOUSE]."
+LANG_POLISH         "Użyj [Myszy], by się obracać i skręcać."
+LANG_CZECH          "Pro pohled po okolí použij [MYŠ]"
+LANG_ENGLISH        "Use the [MOUSE] to turn and look around."
+
+REFERENCE           USE_TO_MOVE
+LANG_FRENCH         "Utilisez [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]] ensemble pour vous déplacer."
+LANG_GERMAN         "Benutzen Sie [[{+forward}], [{+moveleft}],\n[{+back}], [{+moveright}]], um sich zu bewegen."
+LANG_ITALIAN        "Usa [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]] insieme per spostarti."
+LANG_SPANISH        "Usa [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]] a la vez para moverte alrededor."
+LANG_RUSSIAN        "Используйте [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]] вместе, чтобы перемещаться."
+LANG_POLISH         "Użyj [[{+forward}], [{+moveleft}], [{+back}], [{movieright}]], aby poruszać się."
+LANG_CZECH          "Pro pohyb po okolí použij společně [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]]"
+LANG_ENGLISH        "Use [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]] together to move around."
+
+REFERENCE           PRESS_TO_MANTLE_GOSTAND
+LANG_FRENCH         "Approchez-vous du muret et appuyez sur [[{+gostand}]] pour passer par-dessus."
+LANG_GERMAN         "Laufen Sie zur Mauer und drücken Sie [[{+gostand}]],\num drüber zu klettern."
+LANG_ITALIAN        "Avvicinati al muretto e premi [[{+gostand}]] per scavalcarlo."
+LANG_SPANISH        "Toca el muro bajo y pulsa [[{+gostand}]] para trepar por él."
+LANG_RUSSIAN        "Чтобы перелезть через невысокую стену,\nподойдите вплотную к ней и нажмите [[{+gostand}]]."
+LANG_POLISH         "Dotknij dolnej części muru i naciśnij [[{+gostand}]], aby wspiąć się na niego."
+LANG_CZECH          "Chceš-li přelézt nízkou zeď, přibliž se k ní a stiskni [[{+gostand}]]"
+LANG_ENGLISH        "Touch the low wall and press [[{+gostand}]] to climb over it."
+
+REFERENCE           TOGGLE_ADS
+LANG_FRENCH         "Appuyez sur [[{toggleads}]] pour viser. Appuyez de nouveau pour arrêter."
+LANG_GERMAN         "Mit [[{toggleads}]] benutzen Sie die Zielvorrichtung.\nTaste erneut drücken zum Deaktivieren."
+LANG_ITALIAN        "Premi [[{toggleads}]] per prendere la mira. Premilo nuovamente per annullare."
+LANG_SPANISH        "Pulsa [[{toggleads}]] para apuntar con la mira. Bájala pulsando de nuevo."
+LANG_RUSSIAN        "Чтобы прильнуть к прицелу или вернуться к\nобычному режиму прицеливания,\n нажмите [[{toggleads}]]."
+LANG_POLISH         "Naciśnij [[{toggleads}]], aby celować przez przyrządy. Naciśnij ponownie, aby przestać."
+LANG_CZECH          "Pro zamíření stiskni [[{toggleads}]]. Normální pohled obnovíš dalším stiskem."
+LANG_ENGLISH        "Press [[{toggleads}]] to aim down the sight. To stop, press it again."
+
+REFERENCE           GO_CROUCH
+LANG_FRENCH         "Appuyez sur [[{gocrouch}]] pour vous accroupir."
+LANG_GERMAN         "Drücken Sie [[{gocrouch}]], um sich zu ducken."
+LANG_ITALIAN        "Premi [[{gocrouch}]] per accovacciarti."
+LANG_SPANISH        "Pulsa [[{gocrouch}]] para agacharte."
+LANG_RUSSIAN        "Чтобы присесть, нажмите [[{gocrouch}]]."
+LANG_POLISH         "Naciśnij [[{gocrouch}]], aby kucnąć."
+LANG_CZECH          "Pro přikrčení stiskni [[{gocrouch}]]"
+LANG_ENGLISH        "Press [[{gocrouch}]] to crouch."
+
+REFERENCE           TOGGLE_CROUCH
+LANG_FRENCH         "Appuyez sur [[{togglecrouch}]] pour vous accroupir."
+LANG_GERMAN         "Drücken Sie [[{togglecrouch}]], um das Ducken ein- und auszuschalten."
+LANG_ITALIAN        "Premi [[{togglecrouch}]] per accovacciarti o alzarti."
+LANG_SPANISH        "Pulsa [[{togglecrouch}]] para activar agacharse."
+LANG_RUSSIAN        "Чтобы присесть, нажмите [[{togglecrouch}]]."
+LANG_POLISH         "Naciśnij [[{togglecrouch}]], aby kucnąć."
+LANG_CZECH          "Pro přepínání mezi přikrčením stiskni [[{togglecrouch}]]"
+LANG_ENGLISH        "Press [[{togglecrouch}]] to toggle crouching."
+
+REFERENCE           HOLD_CROUCH
+LANG_FRENCH         "Maintenez [[{+movedown}]] pour vous accroupir."
+LANG_GERMAN         "Halten Sie [[{+movedown}]] gedrückt, um sich zu ducken."
+LANG_ITALIAN        "Premi senza rilasciare [[{+movedown}]] per accovacciarti."
+LANG_SPANISH        "Mantén pulsado [[{+movedown}]] para agacharte."
+LANG_RUSSIAN        "Чтобы присесть, удерживайте [[{+movedown}]]."
+LANG_POLISH         "Przytrzymaj [[{+movedown}]], aby kucnąć."
+LANG_CZECH          "Pro přikrčení podrž [[{+movedown}]]"
+LANG_ENGLISH        "Hold [[{+movedown}]] to crouch."
+
+REFERENCE           GO_PRONE
+LANG_FRENCH         "Appuyez sur [[{goprone}]] pour ramper."
+LANG_GERMAN         "Drücken Sie [[{goprone}]], um zu kriechen."
+LANG_ITALIAN        "Premi [[{goprone}]] per strisciare."
+LANG_SPANISH        "Pulsa [[{goprone}]] para arrastrarte."
+LANG_RUSSIAN        "Чтобы лечь на землю, нажмите [[{goprone}]]."
+LANG_POLISH         "Naciśnij [[{goprone}]], aby się czołgać."
+LANG_CZECH          "Pro lehnutí stiskni [[{goprone}]]"
+LANG_ENGLISH        "Press [[{goprone}]] to crawl."
+
+REFERENCE           TOGGLE_PRONE
+LANG_FRENCH         "Appuyez sur [[{toggleprone}]] pour ramper."
+LANG_GERMAN         "Drücken Sie [[{toggleprone}]], um das Kriechen ein- und auszuschalten."
+LANG_ITALIAN        "Premi [[{toggleprone}]] per strisciare o alzarti."
+LANG_SPANISH        "Pulsa [[{toggleprone}]] para activar arrastrarse."
+LANG_RUSSIAN        "Чтобы лечь на землю, нажмите [[{toggleprone}]]."
+LANG_POLISH         "Naciśnij [[{+toggleprone}]], aby się czołgać."
+LANG_CZECH          "Pro přepínání mezi lehnutím stiskni [[{toggleprone}]]"
+LANG_ENGLISH        "Press [[{toggleprone}]] to toggle crawling."
+
+REFERENCE           HOLD_PRONE
+LANG_FRENCH         "Maintenez [[{+prone}]] pour ramper."
+LANG_GERMAN         "Halten Sie [[{+prone}]] gedrückt, um zu kriechen."
+LANG_ITALIAN        "Premi senza rilasciare [[{+prone}]] per strisciare."
+LANG_SPANISH        "Mantén pulsado [[{+prone}]] para arrastrarte."
+LANG_RUSSIAN        "Чтобы лечь на землю, удерживайте [[{+prone}]]."
+LANG_POLISH         "Przytrzymaj [[{+prone}]], aby się czołgać."
+LANG_CZECH          "Pro zalehnutí stiskni [[{+prone}]]"
+LANG_ENGLISH        "Hold [[{+prone}]] to crawl."
+
+REFERENCE           GO_STAND
+LANG_FRENCH         "Appuyez sur [[{+gostand}]] pour vous relever."
+LANG_GERMAN         "Drücken Sie [[{+gostand}]], um wieder aufzustehen."
+LANG_ITALIAN        "Premi [[{+gostand}]] per rialzarti."
+LANG_SPANISH        "Pulsa [[{+gostand}]] para levantarte."
+LANG_RUSSIAN        "Чтобы встать, нажмите [[{+gostand}]]."
+LANG_POLISH         "Naciśnij [[{+gostand}]], aby wstać."
+LANG_CZECH          "Pro postavení stiskni [[{+gostand}]]"
+LANG_ENGLISH        "Press [[{+gostand}]] to stand back up."
+
+REFERENCE           TOGGLE_STAND
+LANG_FRENCH         "Appuyez de nouveau sur [[{togglecrouch}]] pour vous relever."
+LANG_GERMAN         "Drücken Sie erneut [[{togglecrouch}]], um wieder aufzustehen."
+LANG_ITALIAN        "Premi nuovamente [[{togglecrouch}]] per rialzarti."
+LANG_SPANISH        "Pulsa [[{togglecrouch}]] de nuevo para volver a ponerte de pie."
+LANG_RUSSIAN        "Чтобы встать в полный рост, еще раз нажмите [[{togglecrouch}]]."
+LANG_POLISH         "Naciśnij ponownie [[{togglecrouch}]], aby wstać."
+LANG_CZECH          "Pro postavení stiskni opět [[{togglecrouch}]]"
+LANG_ENGLISH        "Press [[{togglecrouch}]] again to toggle back to standing."
+
+REFERENCE           HOLD_STAND
+LANG_FRENCH         "Relâchez [[{+movedown}]] pour vous relever."
+LANG_GERMAN         "Lassen Sie [[{+movedown}]] los, um wieder aufzustehen."
+LANG_ITALIAN        "Rilascia [[{+movedown}]] per rialzarti."
+LANG_SPANISH        "Suelta [[{+movedown}]] para levantarte."
+LANG_RUSSIAN        "Чтобы встать, отпустите [[{+movedown}]]."
+LANG_POLISH         "Puść [[{+movedown}]], aby wstać."
+LANG_CZECH          "Pro postavení pusť klávesu [[{+movedown}]]"
+LANG_ENGLISH        "Let go of [[{+movedown}]] to stand back up."
+
+REFERENCE           SWAP_WEAPON
+LANG_FRENCH         "Appuyez sur [[{+activate}]] au-dessus d'une arme pour l'échanger avec celle que vous tenez."
+LANG_GERMAN         "Drücken Sie [[{+activate}]] bei einer Waffe,\num sie gegen die derzeit gewählte auszutauschen."
+LANG_ITALIAN        "Premi [[{+activate}]] vicino a un'arma per scambiarla con quella selezionata."
+LANG_SPANISH        "Mantén pulsado [[{+activate}]] junto a un arma para cambiarla por la que tienes."
+LANG_RUSSIAN        "Встаньте над оружием и нажмите [[{+activate}]], чтобы взять его вместо текущего."
+LANG_POLISH         "Przytrzymaj [[{+activate}]] nad bronią, aby zamienić ją z aktualnie trzymaną."
+LANG_CZECH          "Chceš-li vyměnit zbraň za jinou, stiskni [[{+activate}]]"
+LANG_ENGLISH        "Press [[{+activate}]] over a weapon to swap it with your current one."
+
+REFERENCE           USE_TO_RELOAD
+LANG_FRENCH         "Appuyez sur [[{+reload}]] pour recharger votre arme."
+LANG_GERMAN         "Drücken Sie [[{+reload}]], um Ihre Waffe nachzuladen."
+LANG_ITALIAN        "Premi [[{+reload}]]per ricaricare l'arma."
+LANG_SPANISH        "Pulsa [[{+reload}]] para recargar el arma."
+LANG_RUSSIAN        "Чтобы перезарядить оружие, нажмите [[{+reload}]]."
+LANG_POLISH         "Naciśnij [[{+reload}]], aby przeładować broń."
+LANG_CZECH          "Pro přebití zbraně stiskni [[{+reload}]]"
+LANG_ENGLISH        "Press [[{+reload}]] to reload your weapon."
+
+REFERENCE           GRAB_WEAPON
+LANG_FRENCH         "Appuyez sur [[{+activate}]] lorsque vous êtes sur une arme pour la ramasser."
+LANG_GERMAN         "Drücken Sie [[{+activate}]] bei einer Waffe, um sie aufzunehmen."
+LANG_ITALIAN        "Premi [[{+activate}]] vicino a un'arma per prenderla."
+LANG_SPANISH        "Pulsa [[{+activate}]] junto a un arma para recogerla."
+LANG_RUSSIAN        "Чтобы подобрать оружие, встаньте рядом с ним и нажмите [[{+activate}]]."
+LANG_POLISH         "Naciśnij [[{+activate}]], nad bronią, aby ją podnieść."
+LANG_CZECH          "Pro zvednutí zbraně stiskni [[{+activate}]]"
+LANG_ENGLISH        "Press [[{+activate}]] over a weapon to pick it up."
+
+REFERENCE           OBJECTIVES
+LANG_FRENCH         "Appuyez longuement sur [[{+scores}]] pour revoir vos objectifs."
+LANG_GERMAN         "Halten Sie [[{+scores}]] gedrückt, um Ihre Ziele einzusehen."
+LANG_ITALIAN        "Premi senza rilasciare [[{+scores}]] per vedere i tuoi obiettivi."
+LANG_SPANISH        "Mantén pulsado [[{+scores}]] para revisar los objetivos."
+LANG_RUSSIAN        "Чтобы узнать текущее задание, нажмите и удерживайте [[{+scores}]]."
+LANG_POLISH         "Przytrzymaj [[{+scores}]], aby sprawdzić swoje cele."
+LANG_CZECH          "Pro zobrazení současných úkolů stiskni [[{+scores}]]"
+LANG_ENGLISH        "Hold [[{+scores}]] to check your objectives."
+
+REFERENCE           EXPLOSIVES
+LANG_FRENCH         "Approchez de l'indicateur qui brille et \nappuyez sur [[{+activate}]] pour placer les explosifs."
+LANG_GERMAN         "Nähern Sie sich dem Fahrzeug von vorn und drücken Sie\n[[{+activate}]], um Sprengsätze zu platzieren."
+LANG_ITALIAN        "Avvicinati al simbolo luminoso dell'esplosivo\ne premi [[{+activate}]] per posizionare la carica."
+LANG_SPANISH        "Acércate al marcador luminoso de explosivos \ny pulsa [[{+activate}]] para colocar los explosivos."
+LANG_RUSSIAN        "Чтобы заложить взрывчатку, подойдите к мигающей отметке \nи нажмите [[{+activate}]]."
+LANG_POLISH         "Podejdź do śwecącego znacznika\ni naciśnij [[{+activate}]], aby podłożyć ładunek wybuchowy."
+LANG_CZECH          "Chceš-li umístit nálož, přibliž se k blikajícímu\nmístu a stiskni [[{+activate}]]"
+LANG_ENGLISH        "Approach the glowing explosives marker \nand Press [[{+activate}]] to plant the explosives."
+
+REFERENCE           RELOAD_HINT
+LANG_FRENCH         "Appuyez sur [[{+reload}]] pour afficher\nvos munitions et grenades restantes."
+LANG_GERMAN         "Wenn Sie [[{+reload}]] drücken, erscheint\nauch Ihr Munitions- und Granatenzähler."
+LANG_ITALIAN        "Premendo [[{+reload}]] richiamerai anche\nil conteggio di munizioni e granate."
+LANG_SPANISH        "Pulsando [[{+reload}]] también se\nmuestra tu total de munición y granadas."
+LANG_RUSSIAN        "Когда вы нажимаете [[{+reload}]], \nна экране отображается боезапас."
+LANG_POLISH         "Naciśnięcie [[{+reload}]] pokazuje\ni chowa licznik amunicji i granatów."
+LANG_CZECH          "Stisknutím [[{+reload}]] se ti zobrazí počet munice a granátů."
+LANG_ENGLISH        "Pressing [[{+reload}]] also pops\nup your ammo and grenade count."
+
+REFERENCE           UNBOUND
+LANG_FRENCH         "[&&1] n'est pas une touche assignée."
+LANG_GERMAN         "[&&1] ist keiner Taste zugewiesen."
+LANG_ITALIAN        "[&&1] non è assegnato a nessun comando."
+LANG_SPANISH        "[&&1] no tiene ninguna tecla asignada."
+LANG_RUSSIAN        "[&&1] - клавиша не назначена."
+LANG_POLISH         "[&&1] nie jest przypisany."
+LANG_CZECH          "Klávese [&&1] není přiřazena žádná funkce."
+LANG_ENGLISH        "[&&1] is not bound to a key."
+
+REFERENCE           UNBOUND_MOVE
+LANG_FRENCH         "L'une des touches de mouvement n'est pas assignée."
+LANG_GERMAN         "Eine der Bewegungstasten ist nicht zugewiesen."
+LANG_ITALIAN        "Uno dei movimenti non è assegnato a nessun comando."
+LANG_SPANISH        "Una de las teclas de movimiento no está asignada."
+LANG_RUSSIAN        "Не для всех команд передвижения назначены клавиши."
+LANG_POLISH         "Jeden z klawiszy ruchu nie został zdefiniowany."
+LANG_CZECH          "Jedna z kláves pro pohyb není přiřazena."
+LANG_ENGLISH        "One of the movement keys is unbound."
+
+REFERENCE           PUSH_TO_MELEE_BREATH
+LANG_FRENCH         "Appuyez sur [[{+melee_breath}]] pour frapper le mannequin avec votre arme."
+LANG_GERMAN         "Drücken Sie [[{+melee_breath}]], um die Puppe\nmit dem Kolben der Waffe zu schlagen."
+LANG_ITALIAN        "Premi [[{+melee_breath}]] per colpire il manichino col calcio dell'arma."
+LANG_SPANISH        "Pulsa [[{+melee_breath}]] para golpear el maniquí con la culata del arma."
+LANG_RUSSIAN        "Нажмите [[{+melee_breath}]] чтобы ударить манекен прикладом\nили рукоятью вашего оружия."
+LANG_POLISH         "Naciśnij [[{+melee_breath}]], aby zaatakować manekina wręcz."
+LANG_CZECH          "Abys udeřil figurínu pažbou, stiskni [[{+melee_breath}]]"
+LANG_ENGLISH        "Press [[{+melee_breath}]] to strike the mannequin with the butt of your weapon."
+
+REFERENCE           PRESS_TO_MANTLE_MOVEUP
+LANG_FRENCH         "Approchez-vous du muret et appuyez sur [[{+moveup}]] pour passer par-dessus."
+LANG_GERMAN         "Laufen Sie zur Mauer und drücken Sie [[{+moveup}]],\num drüber zu klettern."
+LANG_ITALIAN        "Avvicinati al muretto e premi [[{+moveup}]] per scavalcarlo."
+LANG_SPANISH        "Toca el muro bajo y pulsa [[{+moveup}]] para trepar por él."
+LANG_RUSSIAN        "Чтобы перелезть через невысокую стену,\nподойдите вплотную к ней и нажмите [[{+moveup}]]."
+LANG_POLISH         "Dotknij dolnej części muru i naciśnij [[{+moveup}]], aby wspiąć się na niego."
+LANG_CZECH          "Chceš-li přelézt zeď, stiskni [[{+moveup}]]"
+LANG_ENGLISH        "Touch the low wall and press [[{+moveup}]] to climb over it."
+
+REFERENCE           PRESS_TO_MANTLE_RAISE
+LANG_FRENCH         "Approchez-vous du muret et appuyez sur [[{raisestance}]] pour passer par-dessus."
+LANG_GERMAN         "Laufen Sie zur Mauer und drücken Sie [[{raisestance}]],\num drüber zu klettern."
+LANG_ITALIAN        "Avvicinati al muretto e premi [[{raisestance}]] per scavalcarlo."
+LANG_SPANISH        "Pégate al muro bajo y pulsa [[{raisestance}]] para trepar por él."
+LANG_RUSSIAN        "Чтобы перелезть через невысокую стену,\nподойдите вплотную к ней и нажмите [[{raisestance}]]."
+LANG_POLISH         "Dotknij dolnej części muru i naciśnij [[{raisestance}]], aby wspiąć się na niego."
+LANG_CZECH          "Chceš-li přelézt zeď, přibliž se k ní a stiskni [[{raisestance}]]"
+LANG_ENGLISH        "Touch the low wall and press [[{raisestance}]] to climb over it."
+
+REFERENCE           GO_CROUCH_LOWER
+LANG_FRENCH         "Appuyez sur [[{lowerstance}]] pour vous accroupir."
+LANG_GERMAN         "Drücken Sie [[{lowerstance}]] zum Ducken."
+LANG_ITALIAN        "Premi [[{lowerstance}]] per accovacciarti."
+LANG_SPANISH        "Pulsa [[{lowerstance}]] para agacharte."
+LANG_RUSSIAN        "Чтобы присесть, нажмите [[{lowerstance}]]."
+LANG_POLISH         "Naciśnij [[{lowerstance}]], aby kucnąć."
+LANG_CZECH          "Pro přikrčení stiskni [[{lowerstance}]]"
+LANG_ENGLISH        "Press [[{lowerstance}]] to crouch."
+
+REFERENCE           GO_STAND_RAISE
+LANG_FRENCH         "Appuyez sur [[{raisestance}]] pour vous relever."
+LANG_GERMAN         "Drücken Sie [[{raisestance}]], um wieder aufzustehen."
+LANG_ITALIAN        "Premi [[{raisestance}]] per rialzarti."
+LANG_SPANISH        "Pulsa [[{raisestance}]] para levantarte."
+LANG_RUSSIAN        "Чтобы встать, нажмите [[{raisestance}]]."
+LANG_POLISH         "Naciśnij [[{raisestance}]], aby wstać."
+LANG_CZECH          "Pro postavení stiskni [[{raisestance}]]"
+LANG_ENGLISH        "Press [[{raisestance}]] to stand back up."
+
+REFERENCE           GO_STAND_MOVEUP
+LANG_FRENCH         "Appuyez sur [[{+moveup}]] pour vous relever."
+LANG_GERMAN         "Drücken Sie [[{+moveup}]], um wieder aufzustehen."
+LANG_ITALIAN        "Premi [[{+moveup}]] per rialzarti."
+LANG_SPANISH        "Pulsa [[{+moveup}]] para levantarte."
+LANG_RUSSIAN        "Чтобы встать, нажмите [[{+moveup}]]."
+LANG_POLISH         "Naciśnij [[{+moveup}]], aby wstać."
+LANG_CZECH          "Pro postavení stiskni [[{+moveup}]]"
+LANG_ENGLISH        "Press [[{+moveup}]] to stand back up."
+
+REFERENCE           HOLD_STAND_PRONE
+LANG_FRENCH         "Relâchez [[{+prone}]] pour vous relever."
+LANG_GERMAN         "Lassen Sie [[{+prone}]] los, um wieder aufzustehen."
+LANG_ITALIAN        "Rilascia [[{+prone}]] per rialzarti."
+LANG_SPANISH        "Suelta [[{+prone}]] para levantarte."
+LANG_RUSSIAN        "Чтобы встать, отпустите [[{+prone}]]."
+LANG_POLISH         "Puść [[{+prone}]], aby wstać."
+LANG_CZECH          "Pro postavení pusť klávesu [[{+prone}]]"
+LANG_ENGLISH        "Let go of [[{+prone}]] to stand back up."
+
+REFERENCE           TOGGLE_STAND_PRONE
+LANG_FRENCH         "Appuyez de nouveau sur [[{toggleprone}]] pour vous relever."
+LANG_GERMAN         "Drücken Sie erneut [[{toggleprone}]], um wieder aufzustehen."
+LANG_ITALIAN        "Premi nuovamente [[{toggleprone}]] per rialzarti."
+LANG_SPANISH        "Pulsa [[{toggleprone}]] de nuevo para volver a ponerte de pie."
+LANG_RUSSIAN        "Чтобы встать в полный рост, еще раз нажмите [[{toggleprone}]]."
+LANG_POLISH         "Naciśnij ponownie [[{toggleprone}]], aby wstać."
+LANG_CZECH          "Pro postavení stiskni znovu [[{toggleprone}]]"
+LANG_ENGLISH        "Press [[{toggleprone}]] again to toggle back to standing."
+
+REFERENCE           PUSH_TWICE_TO_STAND_MOVEUP
+LANG_FRENCH         "Appuyez deux fois sur [[{+moveup}]] pour vous relever."
+LANG_GERMAN         "Drücken Sie zweimal [[{+moveup}]], um wieder aufzustehen."
+LANG_ITALIAN        "Premi due volte [[{+moveup}]] per rialzarti."
+LANG_SPANISH        "Pulsa [[{+moveup}]] dos veces para levantarte."
+LANG_RUSSIAN        "Чтобы подняться с земли, дважды нажмите [[{+moveup}]]."
+LANG_POLISH         "Naciśnij dwukrotnie [[{+moveup}]], aby wstać."
+LANG_CZECH          "Pro postavení stiskni dvakrát [[{+moveup}]]"
+LANG_ENGLISH        "Press [[{+moveup}]] twice to stand back up."
+
+REFERENCE           THROW_POTATO
+LANG_FRENCH         "Appuyez sur [[{+frag}]] pour lancer une patate \ndans les zones indiquées par des flèches."
+LANG_GERMAN         "Mit [[{+frag}]] werfen Sie eine Granate zu\nden markierten Gebieten."
+LANG_ITALIAN        "Premi [[{+frag}]] per lanciare una patata\nnell'area segnata dalle frecce."
+LANG_SPANISH        "Pulsa [[{+frag}]] para lanzar una patata \na las zonas señaladas por las flechas."
+LANG_RUSSIAN        "Нажмите [[{+frag}]] чтобы бросить картофелину\nв область, отмеченную стрелками."
+LANG_POLISH         "Naciśnij [[{+frag}]], aby rzucić ziemniakiem \nw miejsca wskazane strzałkami."
+LANG_CZECH          "Abys hodil bramboru na cíl\noznačený šipkami, stiskni [[{+frag}]]"
+LANG_ENGLISH        "Press [[{+frag}]] to throw a potato \ninto the areas marked by the arrows."
+
+REFERENCE           MELEE_APPROACH
+LANG_FRENCH         "Approchez-vous du mannequin en surbrillance."
+LANG_GERMAN         "Laufen Sie auf die leuchtende Puppe zu."
+LANG_ITALIAN        "Avvicinati al manichino luminoso."
+LANG_SPANISH        "Acércate al maniquí brillante."
+LANG_RUSSIAN        "Подойдите к светящемуся манекену."
+LANG_POLISH         "Podejdź do podświetlonego manekina."
+LANG_CZECH          "Přibliž se k označené figuríně."
+LANG_ENGLISH        "Approach the glowing mannequin."
+
+REFERENCE           MOVE_FORWARD
+LANG_FRENCH         "Utilisez [[{+forward}]] pour avancer."
+LANG_GERMAN         "Drücken Sie [[{+forward}]], um vorwärts zu laufen."
+LANG_ITALIAN        "Usa [[{+forward}]] per avanzare."
+LANG_SPANISH        "Usa [[{+forward}]] para dar un paso adelante."
+LANG_RUSSIAN        "Используйте [[{+forward}]] чтобы сделать шаг вперед."
+LANG_POLISH         "Użyj [[{+forward}]], aby zrobić krok w przód."
+LANG_CZECH          "Pro krok dopředu stiskni [[{+forward}]]"
+LANG_ENGLISH        "Use [[{+forward}]] to step forward."
+
+REFERENCE           MOVE_BACKWARD
+LANG_FRENCH         "Utilisez [[{+back}]] pour reculer."
+LANG_GERMAN         "Drücken Sie [[{+back}]], um rückwärts zu laufen."
+LANG_ITALIAN        "Usa [[{+back}]] per indietreggiare."
+LANG_SPANISH        "Usa [[{+back}]] para dar un paso atrás."
+LANG_RUSSIAN        "Используйте [[{+back}]] чтобы сделать шаг назад."
+LANG_POLISH         "Użyj [[{+back}]], aby zrobić krok w tył."
+LANG_CZECH          "Pro krok dozadu stiskni [[{+back}]]"
+LANG_ENGLISH        "Use [[{+back}]] to step backward."
+
+REFERENCE           MOVE_RIGHT
+LANG_FRENCH         "Utilisez [[{+moveright}]] pour aller à droite."
+LANG_GERMAN         "Drücken Sie [[{+moveright}]], um nach rechts zu laufen."
+LANG_ITALIAN        "Usa [[{+moveright}]] per fare un passo a destra."
+LANG_SPANISH        "Usa [[{+moveright}]] para dar un paso a la derecha."
+LANG_RUSSIAN        "Используйте [[{+moveright}]] чтобы сделать шаг вправо."
+LANG_POLISH         "Użyj [[{+moveright}]], aby zrobić krok w prawo."
+LANG_CZECH          "Pro krok doprava stiskni [[{+moveright}]]"
+LANG_ENGLISH        "Use [[{+moveright}]] to step to the right."
+
+REFERENCE           MOVE_LEFT
+LANG_FRENCH         "Utilisez [[{+moveleft}]] pour aller à gauche."
+LANG_GERMAN         "Drücken Sie [[{+moveleft}]], um nach links zu laufen."
+LANG_ITALIAN        "Usa [[{+moveleft}]] per fare un passo a sinistra."
+LANG_SPANISH        "Usa [[{+moveleft}]] para dar un paso a la izquierda."
+LANG_RUSSIAN        "Используйте [[{+moveleft}]] чтобы сделать шаг влево."
+LANG_POLISH         "Użyj [[{+moveleft}]], aby zrobić krok w lewo."
+LANG_CZECH          "Pro krok doleva stiskni [[{+moveleft}]]"
+LANG_ENGLISH        "Use [[{+moveleft}]] to step to the left."
+
+
+ENDMARKER
+
+

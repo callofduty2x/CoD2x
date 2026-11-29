@@ -1,0 +1,78 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           "Strings used in Rhine go in this file."
+
+REFERENCE           BUFFALO_EXIT
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour lâchez la mitrailleuse de calibre 30."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um vom MG zurückzutreten."
+LANG_ITALIAN        "Premi USA [&&1] per rilasciare la calibro .30."
+LANG_SPANISH        "Pulsa USAR [&&1] para soltar la ametralladora calibre 30."
+LANG_RUSSIAN        "Нажмите ИСПОЛЬЗОВАТЬ [&&1] чтобы снять пулемет."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby odłożyć karabin 0.30."
+LANG_CZECH          "Pro opuštění kulometu kalibru .30 stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to release the .30 cal machine gun."
+
+REFERENCE           EXPLOSIVIES_PLANTED
+LANG_FRENCH         "Explosifs placés ! A couvert !"
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+LANG_ITALIAN        "Esplosivo piazzato. Allontanati!"
+LANG_SPANISH        "Explosivos colocados. ¡Atrás!"
+LANG_RUSSIAN        "Взрывчатка заложена. Назад!"
+LANG_POLISH         "Ładunki podłożone. Odsuń się!"
+LANG_CZECH          "Výbušniny umístěny. Stáhni se!"
+LANG_ENGLISH        "Explosives Planted. Stand Back!"
+
+REFERENCE           OBJECTIVE_SECURE
+LANG_FRENCH         "Assurez-vous du contrôle de Wallendar."
+LANG_GERMAN         "Sichern Sie die Stadt Vallendar."
+LANG_ITALIAN        "Conquista la città di Wallendar."
+LANG_SPANISH        "Asegura el pueblo de Wallendar."
+LANG_RUSSIAN        "Захватите город Валлендар."
+LANG_POLISH         "Zajmij miasto Wallendar."
+LANG_CZECH          "Zajisti město Wallendar."
+LANG_ENGLISH        "Secure the town of Wallendar."
+
+REFERENCE           OBJECTIVE_ELIMINATE
+LANG_FRENCH         "Eliminez les servants d'artillerie. [Il en reste &&1]"
+LANG_GERMAN         "Eliminieren Sie die Artilleriemannschaften [&&1 übrig]."
+LANG_ITALIAN        "Elimina le squadre di artiglieria. [ancora &&1]"
+LANG_SPANISH        "Acaba con las dotaciones de artillería. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте артиллерийские расчеты. [Осталось: &&1.]"
+LANG_POLISH         "Wyeliminuj załogę artylerii. [Zostało: &&1]"
+LANG_CZECH          "Zneškodni dělostřeleckou obsluhu. [zbývá &&1]"
+LANG_ENGLISH        "Eliminate the artillery crews. [&&1 remaining]"
+
+REFERENCE           OBJECTIVE_TANKS
+LANG_FRENCH         "Chassez et détruisez les chars Tigre. [Il en reste &&1]"
+LANG_GERMAN         "Verfolgen und zerstören Sie die Tiger-Panzer [&&1 übrig]."
+LANG_ITALIAN        "Insegui e distruggi i carri Tiger. [ancora &&1]"
+LANG_SPANISH        "Busca y destruye los tanques Tiger. [&&1 restantes]"
+LANG_RUSSIAN        "Найдите и уничтожьте танки 'Тигр'. [Осталось: &&1.]"
+LANG_POLISH         "Znajdź i zniszcz tygrysy. [Zostało: &&1]"
+LANG_CZECH          "Znič tanky Tiger. [zbývá &&1]"
+LANG_ENGLISH        "Hunt down and destroy the Tiger tanks. [&&1 remaining]"
+
+REFERENCE           OBJECTIVE_ASSEMBLE
+LANG_FRENCH         "Rejoignez le point de ralliement."
+LANG_GERMAN         "Treffen Sie sich am Sammelpunkt."
+LANG_ITALIAN        "Raggiungi il punto di raduno."
+LANG_SPANISH        "Reúnete con el resto en el punto de encuentro."
+LANG_RUSSIAN        "Подойдите к точке сбора."
+LANG_POLISH         "Dojdź do punktu zbiórki."
+LANG_CZECH          "Sejděte se na shromaždišti."
+LANG_ENGLISH        "Assemble at the rally point."
+
+ENDMARKER
+
+

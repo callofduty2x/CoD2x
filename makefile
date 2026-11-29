@@ -256,9 +256,11 @@ ZIP_EXEC = 7za.exe
 
 # IWD number, increase for each new IWD created
 IWD_NUM ?= 01
+# IWD series: iw_CoD2x_ (client assets) or localized_CoD2x_ (the language IWD: make zip_iwd IWD_PREFIX=localized_CoD2x_ IWD_NUM=01)
+IWD_PREFIX ?= iw_CoD2x_
 
-IWD_DIR = src/embedded/iw_CoD2x_$(IWD_NUM)
-IWD_FILE = iw_CoD2x_$(IWD_NUM).iwd
+IWD_DIR = src/embedded/$(IWD_PREFIX)$(IWD_NUM)
+IWD_FILE = $(IWD_PREFIX)$(IWD_NUM).iwd
 
 zip_iwd:
 	@echo Zipping files from $(IWD_DIR) into $(IWD_FILE) ...

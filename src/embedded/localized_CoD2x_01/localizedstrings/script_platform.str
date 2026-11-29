@@ -1,0 +1,569 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "c:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           "All game messages made by script should go in this file."
+
+REFERENCE           HINT_OBJECTIVEKEY
+LANG_FRENCH         "Appuyez sur [&&1] pour consulter vos objectifs."
+LANG_GERMAN         "Drücken Sie [&&1], um Ihre Ziele einzusehen."
+LANG_ITALIAN        "Premi [&&1] per vedere i tuoi obiettivi."
+LANG_SPANISH        "Pulsa [&&1] para revisar tus objetivos."
+LANG_RUSSIAN        "Чтобы посмотреть задание, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby zobaczyć cele."
+LANG_CZECH          "Pro zobrazení úkolů stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to see your objectives."
+
+REFERENCE           HINT_PRONEKEY
+LANG_FRENCH         "Appuyez sur [&&1] pour vous allonger."
+LANG_GERMAN         "Drücken Sie [&&1], um sich hinzulegen."
+LANG_ITALIAN        "Premi [&&1] per sdraiarti."
+LANG_SPANISH        "Pulsa [&&1] para echarte cuerpo a tierra."
+LANG_RUSSIAN        "Чтобы лечь на землю, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby się położyć"
+LANG_CZECH          "Pro lehnutí stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to go prone"
+
+REFERENCE           HINT_DOUBLETAPPRONEKEY
+LANG_FRENCH         "Appuyez deux fois brièvement sur [&&1] pour vous allonger."
+LANG_GERMAN         "Drücken Sie [&&1] zweimal kurz, um sich hinzulegen."
+LANG_ITALIAN        "Premi due volte [&&1] per sdraiarti."
+LANG_SPANISH        "Pulsa dos veces [&&1] para echar cuerpo a tierra."
+LANG_RUSSIAN        "Чтобы лечь на землю, дважды нажмите [&&1]."
+LANG_POLISH         "Naciśnij dwa razy [&&1], aby się położyć."
+LANG_CZECH          "Pro lehnutí stiskni dvakrát [&&1]."
+LANG_ENGLISH        "Double tap [&&1] to go prone"
+
+REFERENCE           HINT_HOLDDOWNPRONEKEY
+LANG_FRENCH         "Maintenez [&&1] pour vous allonger."
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um sich hinzulegen."
+LANG_ITALIAN        "Premi senza rilasciare [&&1] per sdraiarti."
+LANG_SPANISH        "Mantén pulsado [&&1] para echar cuerpo a tierra."
+LANG_RUSSIAN        "Чтобы лечь на землю, удерживайте [&&1]."
+LANG_POLISH         "Przytrzymaj [&&1], aby się położyć"
+LANG_CZECH          "Pro lehnutí drž [&&1]."
+LANG_ENGLISH        "Hold down [&&1] to go prone"
+
+REFERENCE           HINT_ADSKEY
+LANG_FRENCH         "Appuyez sur [&&1] pour regarder dans le viseur."
+LANG_GERMAN         "Drücken Sie [&&1], um durch die Zielvorrichtung zu blicken."
+LANG_ITALIAN        "Premi [&&1] per prendere la mira."
+LANG_SPANISH        "Pulsa [&&1] para apuntar con la mira."
+LANG_RUSSIAN        "Чтобы прильнуть к прицелу, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby celować przez przyrządy."
+LANG_CZECH          "Pro zamíření stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to aim down the sight"
+
+REFERENCE           HINT_HOLDDOWNADSKEY
+LANG_FRENCH         "Maintenez [&&1] pour regarder dans le viseur."
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um durch die Zielvorrichtung zu blicken."
+LANG_ITALIAN        "Premi senza rilasciare [&&1] per prendere la mira."
+LANG_SPANISH        "Mantén pulsado [&&1] para apuntar con la mira."
+LANG_RUSSIAN        "Чтобы прильнуть к прицелу, удерживайте [&&1]."
+LANG_POLISH         "Przytrzymaj [&&1], aby celować przez przyrządy"
+LANG_CZECH          "Pro zamíření drž [&&1]."
+LANG_ENGLISH        "Hold down [&&1] to aim down the sight"
+
+REFERENCE           HINT_STANDFROMPRONEKEY
+LANG_FRENCH         "Appuyez sur [&&1] pour vous relever lorsque vous êtes allongé."
+LANG_GERMAN         "Drücken Sie [&&1], um nach dem Hinlegen wieder aufzustehen."
+LANG_ITALIAN        "Premi [&&1] per alzarti dalla posizione sdraiata."
+LANG_SPANISH        "Pulsa [&&1] para ponerte en pie."
+LANG_RUSSIAN        "Чтобы встать, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wstać z leżenia."
+LANG_CZECH          "Pro postavení stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to stand up from prone"
+
+REFERENCE           HINT_DOUBLETAPSTANDKEY
+LANG_FRENCH         "Appuyez deux fois brièvement sur [&&1] pour vous relever lorsque vous êtes allongé."
+LANG_GERMAN         "Drücken Sie [&&1] zweimal kurz, um nach dem Hinlegen wieder aufzustehen."
+LANG_ITALIAN        "Premi due volte [&&1] per alzarti dalla posizione sdraiata."
+LANG_SPANISH        "Pulsa dos veces [&&1] para ponerte en pie."
+LANG_RUSSIAN        "Чтобы встать, дважды нажмите [&&1]."
+LANG_POLISH         "Naciśnij dwa razy [&&1], aby wstać"
+LANG_CZECH          "Pro postavení stiskni dvakrát [&&1]."
+LANG_ENGLISH        "Double tap [&&1] to stand from prone"
+
+REFERENCE           HINT_SWITCHTOGRENADE
+LANG_FRENCH         "Appuyez sur [&&1] pour prendre des grenades."
+LANG_GERMAN         "Drücken Sie [&&1], um zu Granaten zu wechseln."
+LANG_ITALIAN        "Premi [&&1] per passare alle granate."
+LANG_SPANISH        "Pulsa [&&1] para cambiar a granadas."
+LANG_RUSSIAN        "Чтобы выбрать гранаты, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wyciągnąć granaty."
+LANG_CZECH          "Pro přehození na jiný typ granátů stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to switch to grenades"
+
+REFERENCE           HINT_MELEEATTACK
+LANG_FRENCH         "Appuyez sur [&&1] pour faire une attaque de mêlée."
+LANG_GERMAN         "Drücken Sie [&&1] für einen Kolbenschlag."
+LANG_ITALIAN        "Premi [&&1] per ingaggiare un attacco corpo a corpo."
+LANG_SPANISH        "Pulsa [&&1] para realizar un ataque cuerpo a cuerpo."
+LANG_RUSSIAN        "Чтобы ударить прикладом, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wykonać atak wręcz"
+LANG_CZECH          "Pro alternativní útok pažbou zbraně stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to do a melee attack"
+
+REFERENCE           HINT_PLANTEXPLOSIVES
+LANG_FRENCH         "Regardez les points d'explosifs et appuyez sur [&&1] pour les placer."
+LANG_GERMAN         "Sehen Sie den Zielpunkt an und drücken Sie [&&1], um einen Sprengsatz anzubringen."
+LANG_ITALIAN        "Avvicinati alla posizione in cui piazzare l'esplosivo e premi [&&1]."
+LANG_SPANISH        "Mira al sitio en el que colocar los explosivos y pulsa [&&1] para colocarlos."
+LANG_RUSSIAN        "Чтобы заложить взрывчатку, нацельтесь на место заложения и нажмите [&&1]."
+LANG_POLISH         "Spójrz na miejsce na ładunki i naciśnij [&&1], aby podłożyć materiał wybuchowy."
+LANG_CZECH          "Chceš-li umístit nálož, podívej se na místo, kam ji chceš umístit, a stiskni [&&1]."
+LANG_ENGLISH        "Look at the explosives spot and press [&&1] to plant the explosives."
+
+REFERENCE           HINT_LEANOUTWINDOW
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour vous pencher par la fenêtre."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um sich aus dem Fenster zu lehnen."
+LANG_ITALIAN        "Premi USA [&&1] per sporgerti dal finestrino."
+LANG_SPANISH        "Pulsa USAR [&&1] para asomarte por la ventana."
+LANG_RUSSIAN        "Чтобы выглянуть из окна, нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby wychylić się z okna"
+LANG_CZECH          "Chceš-li se vyklonit z okna, stiskni klávesu POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to lean out of the window"
+
+REFERENCE           HINT_FIRSTOBJECTIVE
+LANG_FRENCH         "Consultez votre premier objectif et appuyez sur UTILISER [&&1] pour récupérer"
+LANG_GERMAN         "Sehen Sie sich Ihr erstes Ziel an und drücken Sie BENUTZEN [&&1], um es aufzunehmen."
+LANG_ITALIAN        "Avvicinati al tuo primo obiettivo e premi USA [&&1] per recuperarlo."
+LANG_SPANISH        "Mira tu primer objetivo y pulsa USAR [&&1] para recuperar."
+LANG_RUSSIAN        "Ознакомьтесь с первым заданием и нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1], чтобы забрать предмет."
+LANG_POLISH         "Spójrz na swój pierwszy cel i naciśnij UŻYJ [&&1], aby go wziąć"
+LANG_CZECH          "Chceš-li znovu plnit první úkol, stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Look at your first objective and press USE [&&1] to retrieve"
+
+REFERENCE           HINT_STRAFELEFT
+LANG_FRENCH         "Appuyez sur Se déplacer à gauche [&&1] pour aller vers la gauche."
+LANG_GERMAN         "Drücken Sie NACH LINKS [&&1], um nach links zu gehen."
+LANG_ITALIAN        "Premi il tasto di spostamento a sinistra [&&1] per spostarti a sinistra."
+LANG_SPANISH        "Pulsa tu tecla de moverte a la izquierda [&&1] para moverte a la izquierda."
+LANG_RUSSIAN        "Чтобы шагать влево, нажимайте [&&1]."
+LANG_POLISH         "Naciśnij klawisz ruchu w lewo [&&1], aby iść w lewo."
+LANG_CZECH          "Pro pohyb doleva stiskni nadefinovanou klávesu pro pohyb doleva [&&1]."
+LANG_ENGLISH        "Press your Move Left key [&&1] to move left."
+
+REFERENCE           HINT_STRAFERIGHT
+LANG_FRENCH         "Appuyez sur Se déplacer à droite [&&1] pour aller vers la droite."
+LANG_GERMAN         "Drücken Sie NACH RECHTS [&&1], um nach rechts zu gehen."
+LANG_ITALIAN        "Premi il tasto di spostamento a destra [&&1] per spostarti a destra."
+LANG_SPANISH        "Pulsa tu tecla de moverte a la derecha [&&1] para moverte a la derecha."
+LANG_RUSSIAN        "Чтобы шагать вправо, нажимайте [&&1]."
+LANG_POLISH         "Naciśnij klawisz ruchu w prawo [&&1], aby iść w prawo."
+LANG_CZECH          "Pro pohyb doprava stiskni nadefinovanou klávesu pro pohyb doprava [&&1]."
+LANG_ENGLISH        "Press your Move Right key [&&1] to move right."
+
+REFERENCE           HINT_MOVEFORWARD
+LANG_FRENCH         "Appuyez sur Avancer [&&1] pour avancer."
+LANG_GERMAN         "Drücken Sie VORWÄRTS [&&1], um vorwärts zu gehen."
+LANG_ITALIAN        "Premi il tasto di spostamento in avanti [&&1] per spostarti in avanti."
+LANG_SPANISH        "Pulsa tu tecla de avanzar [&&1] para avanzar."
+LANG_RUSSIAN        "Для движения вперед нажмите [&&1]."
+LANG_POLISH         "Naciśnij klawisz ruchu do przodu [&&1], aby iść do przodu."
+LANG_CZECH          "Pro pohyb dopředu stiskni nadefinovanou klávesu pro pohyb dopředu [&&1]."
+LANG_ENGLISH        "Press your Move Forward key [&&1] to move forward."
+
+REFERENCE           HINT_MOVEBACKWARD
+LANG_FRENCH         "Appuyez Reculer [&&1] pour reculer."
+LANG_GERMAN         "Drücken Sie RÜCKWÄRTS [&&1], um rückwärts zu gehen."
+LANG_ITALIAN        "Premi il tasto di spostamento all'indietro [&&1] per spostarti all'indietro."
+LANG_SPANISH        "Pulsa tu tecla de retroceder [&&1] para retroceder."
+LANG_RUSSIAN        "Для движения назад нажмите [&&1]."
+LANG_POLISH         "Naciśnij klawisz ruchu do tyłu [&&1], aby iść do tyłu."
+LANG_CZECH          "Pro pohyb dozadu stiskni nadefinovanou klávesu pro pohyb dozadu [&&1]."
+LANG_ENGLISH        "Press your Move Back key [&&1] to move backwards."
+
+REFERENCE           HINT_CHECKCURRENTOBJECTIVE
+LANG_FRENCH         "Appuyez sur [&&1] pour consulter l'objectif actuel."
+LANG_GERMAN         "Drücken Sie [&&1], um Ihr aktuelles Missionsziel zu überprüfen."
+LANG_ITALIAN        "Premi [&&1] per controllare il tuo obiettivo attuale."
+LANG_SPANISH        "Pulsa [&&1] para revisar tu objetivo actual."
+LANG_RUSSIAN        "Чтобы узнать текущее задание, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby zobaczyć aktualny cel."
+LANG_CZECH          "Chceš-li zobrazit úkoly mise, stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to check your current objective."
+
+REFERENCE           HINT_SWITCHTOSECONDWEAPON
+LANG_FRENCH         "Vous possédez maintenant deux armes. Appuyez sur [&&1] pour prendre la seconde."
+LANG_GERMAN         "Sie haben jetzt zwei Waffen. Drücken Sie [&&1], um zur zweiten Waffe zu wechseln."
+LANG_ITALIAN        "Ora hai due armi. Premi [&&1] per passare all'arma secondaria."
+LANG_SPANISH        "Ahora tienes dos armas. Pulsa [&&1] para cambiar a tu arma secundaria."
+LANG_RUSSIAN        "Теперь у вас две единицы оружия. Чтобы выбрать второе оружие, нажмите [&&1]."
+LANG_POLISH         "Teraz masz dwa rodzaje broni. Naciśnij [&&1], aby wyjąć drugą broń."
+LANG_CZECH          "Nyní máš dvě zbraně. Chceš-li přepnout na druhou zbraň, stiskni [&&1]."
+LANG_ENGLISH        "You now have two weapons. Press [&&1] to switch to your second weapon."
+
+REFERENCE           HINT_TRAINING_SWITCHTOGRENADE
+LANG_FRENCH         "Appuyez sur [&&1] pour prendre les grenades."
+LANG_GERMAN         "Drücken Sie [&&1], um zu den Granaten zu wechseln."
+LANG_ITALIAN        "Premi [&&1] per passare alle granate."
+LANG_SPANISH        "Pulsa [&&1] para cambiar a tus granadas."
+LANG_RUSSIAN        "Чтобы выбрать гранаты, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wyciągnąć granaty."
+LANG_CZECH          "Pro přepnutí na granáty stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to switch to your grenades."
+
+REFERENCE           HINT_USECINDERBLOCKWALL
+LANG_FRENCH         "Approchez-vous du mur de parpaing et appuyez sur UTILISER [&&1] pour placer les explosifs."
+LANG_GERMAN         "Nähern Sie sich der Ziegelmauer und drücken Sie BENUTZEN [&&1], um einen Sprengsatz zu legen."
+LANG_ITALIAN        "Avvicinati al frammento di muro e premi il tasto USA [&&1] per piazzare l'esplosivo."
+LANG_SPANISH        "Acércate al muro de bloques de hormigón y pulsa la tecla USAR [&&1] para colocar los explosivos."
+LANG_RUSSIAN        "Подойдите к стене из бетонных блоков и нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1], чтобы заложить взрывчатку."
+LANG_POLISH         "Podejdź do ściany i naciśnij klawisz UŻYJ [&&1], aby podłożyć ładunki wybuchowe."
+LANG_CZECH          "Pro umístění nálože se přibliž ke zdi z bloků a stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Approach the cinder block wall and press your USE key [&&1] to plant the explosives."
+
+REFERENCE           HINT_CROUCHKEY
+LANG_FRENCH         "Appuyez sur [&&1] pour vous accroupir."
+LANG_GERMAN         "Drücken Sie [&&1], um sich zu ducken."
+LANG_ITALIAN        "Premi [&&1] per accovacciarti."
+LANG_SPANISH        "Pulsa [&&1] para agacharte."
+LANG_RUSSIAN        "Чтобы присесть, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby kucnąć."
+LANG_CZECH          "Pro přikrčení stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to crouch."
+
+REFERENCE           HINT_CROUCHTOGGLEFROM
+LANG_FRENCH         "Appuyez une seconde fois sur [&&1] pour vous relever lorsque vous êtes accroupi."
+LANG_GERMAN         "Drücken Sie [&&1], um sich nach dem Ducken wieder aufzurichten."
+LANG_ITALIAN        "Premi [&&1] un'altra volta per alzarti dalla posizione accovacciata."
+LANG_SPANISH        "Vuelve a pulsar [&&1] para levantarte."
+LANG_RUSSIAN        "Чтобы встать, еще раз нажмите [&&1]."
+LANG_POLISH         "Naciśnij ponownie [&&1], aby wstać."
+LANG_CZECH          "Pro postavení se stiskni znovu [&&1]."
+LANG_ENGLISH        "Press [&&1] a second time to stand up from crouch."
+
+REFERENCE           HINT_HOLDDOWNCROUCHKEY
+LANG_FRENCH         "Maintenez [&&1] pour vous accroupir."
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um sich zu ducken."
+LANG_ITALIAN        "Premi senza rilasciare [&&1] per accovacciarti."
+LANG_SPANISH        "Mantén pulsado [&&1] para agacharte."
+LANG_RUSSIAN        "Чтобы присесть, удерживайте [&&1]."
+LANG_POLISH         "Przytrzymaj [&&1], aby kucnąć."
+LANG_CZECH          "Pro přikrčení drž [&&1]."
+LANG_ENGLISH        "Hold down [&&1] to crouch."
+
+REFERENCE           HINT_RAISEFROMPRONETOCROUCH
+LANG_FRENCH         "Appuyez sur [&&1] pour passer vous accroupir lorsque vous êtes allongé."
+LANG_GERMAN         "Mit [&&1] wechseln Sie zwischen dem Ducken und Hinlegen."
+LANG_ITALIAN        "Premi [&&1] per passare dalla posizione accovacciata a quella sdraiata a terra."
+LANG_SPANISH        "Pulsa [&&1] para cambiar entre agachado y cuerpo a tierra."
+LANG_RUSSIAN        "Чтобы из положения 'присев' перейти в положение 'лежа', нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby przejść z kucania do leżenia."
+LANG_CZECH          "Pro přepnutí mezi přikrčením a zalehnutím stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to switch from crouch from prone."
+
+REFERENCE           HINT_STANDKEY
+LANG_FRENCH         "Appuyez sur [&&1] pour vous relever."
+LANG_GERMAN         "Drücken Sie [&&1], um aufzustehen."
+LANG_ITALIAN        "Premi [&&1] per alzarti."
+LANG_SPANISH        "Pulsa [&&1] para levantarte."
+LANG_RUSSIAN        "Чтобы встать, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wstać."
+LANG_CZECH          "Pro postavení stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to stand up."
+
+REFERENCE           HINT_STANDLETGOCROUCHKEY
+LANG_FRENCH         "Relâchez [&&1] pour ne plus être accroupi."
+LANG_GERMAN         "Lassen Sie [&&1] los, um sich nicht mehr zu ducken."
+LANG_ITALIAN        "Rilascia [&&1] per non stare più accovacciato."
+LANG_SPANISH        "Suelta [&&1] para dejar de agacharte."
+LANG_RUSSIAN        "Чтобы встать, отпустите [&&1]."
+LANG_POLISH         "Puść [&&1], aby wstać."
+LANG_CZECH          "Pro ukončení přikrčení pusť klávesu [&&1]."
+LANG_ENGLISH        "Let go of [&&1] to stop crouching."
+
+REFERENCE           HINT_STANDLETGOSECONDKEY
+LANG_FRENCH         "Si vous vous allongez en faisant cela, appuyez deux fois brièvement sur [&&1]."
+LANG_GERMAN         "Wenn Sie sich dadurch hinlegen, drücken Sie zweimal [&&1] kurz."
+LANG_ITALIAN        "Se questo ti fa sdraiare a terra, premi due volte [&&1]."
+LANG_SPANISH        "Si así echas cuerpo a tierra, pulsa dos veces [&&1]."
+LANG_RUSSIAN        "Если ваш персонаж ляжет на землю, дважды нажмите [&&1]."
+LANG_POLISH         "Jeśli się położysz, naciśnij dwa razy [&&1]."
+LANG_CZECH          "Pokud se ti stane, že si rovnou lehneš, stiskni dvakrát [&&1]."
+LANG_ENGLISH        "If this makes you go prone, double tap [&&1]."
+
+REFERENCE           HINT_STANDFROMCROUCHKEY
+LANG_FRENCH         "Appuyez deux fois brièvement sur [&&1] pour vous relever lorsque vous êtes accroupi."
+LANG_GERMAN         "Drücken Sie zweimal [&&1] kurz, um nach dem Ducken wieder aufzustehen."
+LANG_ITALIAN        "Premi due volte [&&1] per alzarti dalla posizione accovacciata."
+LANG_SPANISH        "Pulsa dos veces [&&1] para levantarte."
+LANG_RUSSIAN        "Чтобы встать, дважды нажмите [&&1]."
+LANG_POLISH         "Naciśnij dwa razy [&&1], aby wstać z kucania"
+LANG_CZECH          "Pro postavení stiskni dvakrát [&&1]."
+LANG_ENGLISH        "Double tap [&&1] to stand up from crouch."
+
+REFERENCE           HINT_RAISEFROMCROUCHTOSTAND
+LANG_FRENCH         "Appuyez une fois brièvement sur [&&1] pour vous relever lorsque vous êtes accroupi."
+LANG_GERMAN         "Drücken Sie [&&1] einmal kurz, um nach dem Ducken wieder aufzustehen."
+LANG_ITALIAN        "Premi una volta [&&1] per alzarti dalla posizione accovacciata."
+LANG_SPANISH        "Pulsa [&&1] para levantarte."
+LANG_RUSSIAN        "Чтобы встать, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wstać z kucania."
+LANG_CZECH          "Pro postavení stiskni [&&1]."
+LANG_ENGLISH        "Single tap [&&1] to stand from crouch."
+
+REFERENCE           HINT_STANDLETGOPRONEKEY
+LANG_FRENCH         "Relâchez [&&1] pour ne plus être allongé."
+LANG_GERMAN         "Lassen Sie [&&1] los, um nach dem Hinlegen wieder aufzustehen."
+LANG_ITALIAN        "Rilascia [&&1] per non stare più sdraiato a terra."
+LANG_SPANISH        "Suelta [&&1] para dejar de estar cuerpo a tierra."
+LANG_RUSSIAN        "Чтобы встать, отпустите [&&1]."
+LANG_POLISH         "Puść [&&1], aby wstać z leżenia."
+LANG_CZECH          "Pro postavení pusť klávesu [&&1]."
+LANG_ENGLISH        "Let go of [&&1] to come out of prone."
+
+REFERENCE           HINT_ADSSTOP
+LANG_FRENCH         "Appuyez une seconde fois sur [&&1] pour ne plus regarder dans le viseur."
+LANG_GERMAN         "Drücken Sie ein zweites Mal [&&1], um nicht mehr durch die Zielvorrichtung zu blicken."
+LANG_ITALIAN        "Premi [&&1] un'altra volta per smettere di usare il mirino."
+LANG_SPANISH        "Vuelve a pulsar [&&1] para dejar de apuntar con la mira."
+LANG_RUSSIAN        "Чтобы вернуться к обычному режиму прицеливания,\n еще раз нажмите [&&1]."
+LANG_POLISH         "Naciśnij ponownie [&&1], aby przestać celować przez przyrządy."
+LANG_CZECH          "Pro ukončení zaměřování stiskni ještě jednou [&&1]."
+LANG_ENGLISH        "Press [&&1] a second time to stop aiming down the sight."
+
+REFERENCE           HINT_FIRSTWEAPONKEY
+LANG_FRENCH         "Appuyez sur [&&1] pour prendre votre arme principale."
+LANG_GERMAN         "Drücken Sie [&&1], um zur ersten Waffe zu wechseln."
+LANG_ITALIAN        "Premi [&&1] per passare alla tua prima arma."
+LANG_SPANISH        "Pulsa [&&1] para cambiar a tu primera arma."
+LANG_RUSSIAN        "Чтобы выбрать первое оружие, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wyciągnąć pierwszą broń."
+LANG_CZECH          "Chceš-li přepnout na první zbraň, stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to switch to your first weapon."
+
+REFERENCE           HINT_SECONDWEAPONKEY
+LANG_FRENCH         "Appuyez sur [&&1] pour prendre votre arme secondaire."
+LANG_GERMAN         "Drücken Sie [&&1], um zur zweiten Waffe zu wechseln."
+LANG_ITALIAN        "Premi [&&1] per passare alla tua arma secondaria."
+LANG_SPANISH        "Pulsa [&&1] para cambiar a tu arma secundaria."
+LANG_RUSSIAN        "Чтобы выбрать второе оружие, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wyciągnąć drugą broń."
+LANG_CZECH          "Chceš-li přepnout na druhou zbraň, stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to switch to your second weapon."
+
+REFERENCE           HINT_SWAPWEAPONSKEY
+LANG_FRENCH         "MAINTENEZ UTILISER [&&1] pour passer de l'arme que vous tenez à celle que vous regardez."
+LANG_GERMAN         "Halten Sie BENUTZEN [&&1] gedrückt, um die aktuelle Waffe gegen die zu tauschen, die Sie ansehen."
+LANG_ITALIAN        "Premi senza rilasciare USA [&&1] per scambiare la tua arma attuale con quella che stai guardando."
+LANG_SPANISH        "Mantén pulsado USAR [&&1] para cambiar tu arma actual por otra a la que estés mirando."
+LANG_RUSSIAN        "Чтобы сменить текущее оружие на то, которое лежит перед вами, удерживайте клавишу ИСПОЛЬЗОВАНИЯ [&&1]."
+LANG_POLISH         "PRZYTRZYMAJ UŻYJ [&&1], aby zamienić trzymaną broń na tę, na którą patrzysz."
+LANG_CZECH          "Pro výměnu zbraně za zbraň, na kterou se díváš, drž POUŽÍT [&&1]."
+LANG_ENGLISH        "HOLD USE [&&1] to swap your current weapon for another that you are looking at."
+
+REFERENCE           HINT_PICKUPWEAPONKEY
+LANG_FRENCH         "Pour ramasser une arme, regardez-la et appuyez sur UTILISER [&&1]."
+LANG_GERMAN         "Wenn Sie eine Waffe aufnehmen möchten, sehen Sie sie an und drücken Sie BENUTZEN [&&1]."
+LANG_ITALIAN        "Per prendere un'arma, guardala e premi USA [&&1]."
+LANG_SPANISH        "Para recoger un arma, mírala y pulsa USAR [&&1]."
+LANG_RUSSIAN        "Чтобы подобрать оружие, встаньте рядом и нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+LANG_POLISH         "Aby podnieść broń, spójrz na nią i naciśnij UŻYJ [&&1]."
+LANG_CZECH          "Chceš-li zvednout zbraň, na kterou se díváš, stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "To pickup a weapon, look at it and press USE [&&1]."
+
+REFERENCE           HINT_JUMPSTANDKEY
+LANG_FRENCH         "Lorsque vous êtes debout, appuyez sur [&&1] pour sauter."
+LANG_GERMAN         "Drücken Sie im Stehen [&&1], um zu springen."
+LANG_ITALIAN        "Quando sei in piedi, premi [&&1] per saltare."
+LANG_SPANISH        "Estando de pie, pulsa [&&1] para saltar."
+LANG_RUSSIAN        "Когда вы стоите в полный рост, можно подпрыгнуть, нажав [&&1]."
+LANG_POLISH         "Stojąć naciśnij [&&1], aby podskoczyć."
+LANG_CZECH          "Chceš-li skočit, stiskni [&&1]."
+LANG_ENGLISH        "While standing, press [&&1] to jump."
+
+REFERENCE           HINT_LEANLEFTKEY
+LANG_FRENCH         "Maintenez [&&1] pour vous pencher à gauche."
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um sich nach links zu lehnen."
+LANG_ITALIAN        "Premi senza rilasciare [&&1] per piegarti a sinistra."
+LANG_SPANISH        "Mantén pulsado [&&1] para inclinarte a la izquierda."
+LANG_RUSSIAN        "Чтобы выглянуть влево, удерживайте [&&1]."
+LANG_POLISH         "Przytrzymaj [&&1], aby pochylić się w lewo."
+LANG_CZECH          "Pro naklonění doleva podrž [&&1]."
+LANG_ENGLISH        "Hold down [&&1] to lean to the left."
+
+REFERENCE           HINT_LEANRIGHTKEY
+LANG_FRENCH         "Maintenez [&&1] pour vous pencher à droite."
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um sich nach rechts zu lehnen."
+LANG_ITALIAN        "Premi senza rilasciare [&&1] per piegarti a destra."
+LANG_SPANISH        "Mantén pulsado [&&1] para inclinarte a la derecha."
+LANG_RUSSIAN        "Чтобы выглянуть вправо, удерживайте [&&1]."
+LANG_POLISH         "Przytrzymaj [&&1], aby pochylić się w prawo."
+LANG_CZECH          "Pro naklonění doprava podrž [&&1]."
+LANG_ENGLISH        "Hold down [&&1] to lean to the right."
+
+REFERENCE           HINTSTR_PICKUPGRENADES
+LANG_FRENCH         "Appuyez sur [&&1] pour ramasser les grenades."
+LANG_GERMAN         "Drücken Sie [&&1], um die Granaten aufzunehmen."
+LANG_ITALIAN        "Premi [&&1] per prendere le granate."
+LANG_SPANISH        "Pulsa [&&1] para recoger las granadas."
+LANG_RUSSIAN        "Чтобы подобрать гранаты, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wziąć granaty."
+LANG_CZECH          "Chceš-li zvednout granát, stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to pick up the grenades."
+
+REFERENCE           HINTSTR_PLANTEXPLOSIVES
+LANG_FRENCH         "Appuyez sur [&&1] pour placer les explosifs."
+LANG_GERMAN         "Drücken Sie [&&1], um einen Sprengsatz anzubringen."
+LANG_ITALIAN        "Premi [&&1] per piazzare gli esplosivi."
+LANG_SPANISH        "Pulsa [&&1] para colocar los explosivos."
+LANG_RUSSIAN        "Чтобы заложить взрывчатку, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby podłożyć ładunki."
+LANG_CZECH          "Chceš-li umístit nálož, stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to plant the explosives."
+
+REFERENCE           HINTSTR_DOCUMENTS
+LANG_FRENCH         "Appuyez sur [&&1] pour ramasser les documents."
+LANG_GERMAN         "Drücken Sie [&&1], um die Dokumente aufzunehmen."
+LANG_ITALIAN        "Premi [&&1] per prendere i documenti."
+LANG_SPANISH        "Pulsa [&&1] para recoger los documentos."
+LANG_RUSSIAN        "Чтобы подобрать документы, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wziąć dokumenty."
+LANG_CZECH          "Chceš-li sebrat dokumenty, stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to pick up the documents."
+
+REFERENCE           HINTSTR_PICKUPEXPLOSIVES
+LANG_FRENCH         "Appuyez sur [&&1] pour ramasser les explosifs."
+LANG_GERMAN         "Drücken Sie [&&1], um einen Sprengsatz aufzunehmen."
+LANG_ITALIAN        "Premi [&&1] per prendere gli esplosivi."
+LANG_SPANISH        "Pulsa [&&1] para recoger los explosivos."
+LANG_RUSSIAN        "Чтобы подобрать взрывчатку, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wziąć ładunki."
+LANG_CZECH          "Chceš-li zvednout nálož, stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to pick up the explosives."
+
+REFERENCE           HINTSTR_PICKUPPATROLLOGS
+LANG_FRENCH         "Appuyez sur [&&1] pour ramasser le compte-rendu de patrouille."
+LANG_GERMAN         "Drücken Sie [&&1], um das Patrouillen-Logbuch aufzunehmen."
+LANG_ITALIAN        "Premi [&&1] per prendere il registro di pattuglia."
+LANG_SPANISH        "Pulsa [&&1] para recoger el cuaderno de bitácora de la patrullera."
+LANG_RUSSIAN        "Чтобы подобрать патрульный журнал, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wziąć dziennik patrolu."
+LANG_CZECH          "Chceš-li zvednout hlášení hlídky, stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to pick up the patrol log."
+
+REFERENCE           HINTSTR_USEELEVATOR
+LANG_FRENCH         "Appuyez sur [&&1] pour activer le monte-charge."
+LANG_GERMAN         "Drücken Sie [&&1], um den Aufzug zu aktivieren."
+LANG_ITALIAN        "Premi [&&1] per azionare l'ascensore."
+LANG_SPANISH        "Pulsa [&&1] para activar el ascensor."
+LANG_RUSSIAN        "Чтобы вызвать лифт, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby uruchomić windę."
+LANG_CZECH          "Pro aktivování výtahu [&&1]."
+LANG_ENGLISH        "Press [&&1] to activate the elevator."
+
+REFERENCE           HINT_RELOAD
+LANG_FRENCH         "Appuyez sur [&&1] pour recharger à tout moment."
+LANG_GERMAN         "Drücken Sie [&&1] zum Nachladen."
+LANG_ITALIAN        "Premi [&&1] per ricaricare l'arma."
+LANG_SPANISH        "Pulsa [&&1] para recargar en cualquier momento."
+LANG_RUSSIAN        "Чтобы перезарядить оружие, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby przeładować w dowolnym momencie."
+LANG_CZECH          "Pro přebití zbraně stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to reload at any time."
+
+REFERENCE           HINTSTR_BINOCULAR
+LANG_FRENCH         "Regardez dans vos jumelles en appuyant sur [&&1]."
+LANG_GERMAN         "Sehen Sie durch Ihr Fernglas, indem Sie [&&1] drücken."
+LANG_ITALIAN        "Guarda col binocolo premendo [&&1]."
+LANG_SPANISH        "Mira por los prismáticos pulsando [&&1]."
+LANG_RUSSIAN        "Чтобы посмотреть в бинокль, нажмите [&&1]."
+LANG_POLISH         "Spójrz przez lornetkę naciskając [&&1]"
+LANG_CZECH          "Chceš-li se podívat dalekohledem, stiskni [&&1]."
+LANG_ENGLISH        "Look through your binoculars by pressing [&&1]."
+
+REFERENCE           HINTSTR_TAKEEXPLOSIVES
+LANG_FRENCH         "Appuyez sur [&&1] pour prendre les explosifs."
+LANG_GERMAN         "Drücken Sie [&&1], um die Sprengladungen zu nehmen."
+LANG_ITALIAN        "Premi [&&1] per prendere gli esplosivi."
+LANG_SPANISH        "Pulsa [&&1] para coger los explosivos."
+LANG_RUSSIAN        "Чтобы взять взрывчатку, нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby wziąć ładunki."
+LANG_CZECH          "Chceš-li zvednout nálož, stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to take the explosives."
+
+REFERENCE           HINT_SIGHTARTILLERY
+LANG_FRENCH         "Appuyez sur [[{+binoculars}]] pour regarder dans vos jumelles et guider les tirs d'artillerie."
+LANG_GERMAN         "Drücken Sie [[{+binoculars}]], um durch das Fernglas zu schauen und die Artillerie zu befehligen."
+LANG_ITALIAN        "Premi [[{+binoculars}]] per guardare col binocolo e dirigere l'artiglieria."
+LANG_SPANISH        "Pulsa [[{+binoculars}]] para mirar por los prismáticos y dirigir la artillería."
+LANG_RUSSIAN        "Нажмите [[{+binoculars}]] чтобы смотреть в бинокль и корректировать огонь артиллерии."
+LANG_POLISH         "Naciśnij [[{+binoculars}]], aby spojrzeć przez lornetkę i naprowadzić artylerię."
+LANG_CZECH          "Aby ses podíval dalekohledem a označil cíl pro dělostřelectvo, stiskni [[{+binoculars}]]."
+LANG_ENGLISH        "Press [[{+binoculars}]] to look through your binoculars and direct artillery."
+
+REFERENCE           HINT_SIGHTARTILLERY_BREATH
+LANG_FRENCH         "Appuyez sur [[{+breath_binoculars}]] pour regarder dans vos jumelles et guider les tirs d'artillerie."
+LANG_GERMAN         "Drücken Sie [[{+breath_binoculars}]], um durch das Fernglas zu schauen und die Artillerie zu befehligen."
+LANG_ITALIAN        "Premi [[{+breath_binoculars}]] per guardare col binocolo e dirigere l'artiglieria."
+LANG_SPANISH        "Pulsa [[{+breath_binoculars}]] para mirar por los prismáticos y dirigir la artillería."
+LANG_RUSSIAN        "Нажмите [[{+breath_binoculars}]] чтобы смотреть в бинокль и корректировать огонь артиллерии."
+LANG_POLISH         "Naciśnij [[{+breath_binoculars}]], aby spojrzeć przez lornetkę i kierować artylerią."
+LANG_CZECH          "Aby ses podíval dalekohledem a označil cíl pro dělostřelectvo, stiskni [[{+breath_binoculars}]]."
+LANG_ENGLISH        "Press [[{+breath_binoculars}]] to look through your binoculars and direct artillery."
+
+REFERENCE           HINT_USEARTILLERY
+LANG_FRENCH         "Appuyez sur [[{+activate}]] pour appeler l'artillerie."
+LANG_GERMAN         "Drücken Sie [[{+activate}]], um Artillerie anzufordern."
+LANG_ITALIAN        "Premi [[{+activate}]] per richiedere il fuoco d'artiglieria."
+LANG_SPANISH        "Pulsa [[{+activate}]] para solicitar artillería."
+LANG_RUSSIAN        "Нажмите [[{+activate}]] чтобы вызвать огонь артиллерии."
+LANG_POLISH         "Naciśnij [[{+activate}]], aby wezwać artylerię."
+LANG_CZECH          "Pro žádost o dělostřeleckou palbu stiskni [[{+activate}]]."
+LANG_ENGLISH        "Press [[{+activate}]] to call in Artillery."
+
+REFERENCE           PIANO
+LANG_FRENCH         "Appuyez sur [&&1]"
+LANG_GERMAN         "Drücken Sie [&&1]"
+LANG_ITALIAN        "Premi [&&1]"
+LANG_SPANISH        "Pulsa [&&1]"
+LANG_RUSSIAN        "Нажмите [&&1]"
+LANG_POLISH         "Naciśnij [&&1]"
+LANG_CZECH          "Stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1]"
+
+REFERENCE           HINT_PICKUP_PANZERSCHRECK
+LANG_FRENCH         "Appuyez sur [&&1] pour ramasser le Panzerschreck."
+LANG_GERMAN         "Drücken Sie [&&1] zum Aufnehmen der Panzerfaust."
+LANG_ITALIAN        "Premi [&&1] per prendere il Panzerschreck."
+LANG_SPANISH        "Pulsa [&&1] para coger el Panzerschreck."
+LANG_RUSSIAN        "Чтобы подобрать 'Панцершрек', нажмите [&&1]."
+LANG_POLISH         "Naciśnij [&&1], aby podnieść Panzerschrecka."
+LANG_CZECH          "Pro zvednutí panzerschrecku stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to pickup the Panzerschreck."
+
+REFERENCE           HINT_USERADIO
+LANG_FRENCH         "Appuyez sur [&&1] pour utiliser la radio."
+LANG_GERMAN         "Drücken Sie [&&1], um das Funkgerät zu benutzen."
+LANG_ITALIAN        "Premi [&&1] per usare la radio."
+LANG_SPANISH        "Pulsa [&&1] para usar la radio."
+LANG_RUSSIAN        "Нажмите [&&1] чтобы использовать рацию."
+LANG_POLISH         "Naciśnij [&&1], aby użyć radia."
+LANG_CZECH          "Pro použití vysílačky stiskni [&&1]."
+LANG_ENGLISH        "Press [&&1] to use the radio."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_FRENCH         "Cliquez sur TIRER pour passer."
+LANG_GERMAN         "Feuern zum Überspringen."
+LANG_ITALIAN        "Premi FUOCO per continuare."
+LANG_SPANISH        "Haz clic en DISPARAR para omitir"
+LANG_RUSSIAN        "Нажмите ОГОНЬ, чтобы пропустить."
+LANG_POLISH         "Naciśnij STRZAŁ, aby pominąć."
+LANG_CZECH          "Pro přerušení klikni."
+LANG_ENGLISH        "Click FIRE to Skip."
+
+
+ENDMARKER
+
+

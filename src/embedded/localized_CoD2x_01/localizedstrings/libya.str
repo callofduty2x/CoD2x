@@ -1,0 +1,59 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOW_TANK_FORMATION
+LANG_FRENCH         "Suivez la ligne de blindés au delà de la crête."
+LANG_GERMAN         "Folgen Sie der Panzerformation über den Kamm."
+LANG_ITALIAN        "Segui la formazione di carri oltre la cresta."
+LANG_SPANISH        "Sigue a la formación de tanques por la cresta."
+LANG_RUSSIAN        "Следуйте за другими танками."
+LANG_POLISH         "Podążaj za formacją czołgów wzdłuż grzbietu."
+LANG_CZECH          "Drž se tankové formace jedoucí přes hřeben."
+LANG_ENGLISH        "Follow tank formation over ridge."
+
+REFERENCE           DEFEAT_INCOMING_ENEMY
+LANG_FRENCH         "Abattez les blindés ennemis qui approchent."
+LANG_GERMAN         "Besiegen Sie die anrückenden feindlichen Panzer."
+LANG_ITALIAN        "Sconfiggi i carri armati in arrivo."
+LANG_SPANISH        "Derrota a los tanques enemigos que se aproximan."
+LANG_RUSSIAN        "Уничтожьте наступающие танки противника."
+LANG_POLISH         "Zniszcz zbliżające się czołgi wroga."
+LANG_CZECH          "Zastav přijíždějící nepřátelské tanky."
+LANG_ENGLISH        "Defeat incoming enemy tanks."
+
+REFERENCE           REGROUP_WITH_FRIENDLY
+LANG_FRENCH         "Rejoignez les blindés alliés à l'est."
+LANG_GERMAN         "Treffen Sie sich mit den verbündeten Panzern im Osten."
+LANG_ITALIAN        "Raggruppati con i carri alleati a est."
+LANG_SPANISH        "Reúnete con los tanques aliados que hay al este."
+LANG_RUSSIAN        "Доберитесь до танков союзников на востоке."
+LANG_POLISH         "Spotkaj się na wschodzie z sojuszniczymi czołgami."
+LANG_CZECH          "Přeskup se se spojeneckými tanky na východě."
+LANG_ENGLISH        "Regroup with Friendly tanks to the east."
+
+REFERENCE           THE_MACHINE_GUN_ON_YOUR
+LANG_FRENCH         "La mitrailleuse de votre blindé fait feu automatiquement sur les troupes en face de vous."
+LANG_GERMAN         "Das Maschinengewehr auf Ihrem Panzer feuert automatisch auf Truppen, die sich vor ihm befinden."
+LANG_ITALIAN        "La mitragliatrice del tuo carro spara automaticamente alle truppe che si trovano davanti a esso."
+LANG_SPANISH        "La ametralladora de tu tanque disparará automáticamente a las tropas que tenga delante."
+LANG_RUSSIAN        "Ваш пулеметчик будет вести огонь самостоятельно."
+LANG_POLISH         "Karabin maszynowy twojego czołgu będzie automatycznie strzelał do nieprzyjaciół na wprost ciebie."
+LANG_CZECH          "Kulomet na tvém tanku bude automaticky střílet na vojáky nacházející se před tankem."
+LANG_ENGLISH        "The Machine Gun on your tank will automatically fire at troops in front of your tank."
+
+
+ENDMARKER
+
+

@@ -8,7 +8,6 @@
 #include "main.h"
 #include "../shared/version.h"
 
-static const char* REGISTRY_COD2_PATH = "SOFTWARE\\Activision\\Call of Duty 2";
 
 // Flag to indicate if the version has changed
 bool registry_version_changed = false;

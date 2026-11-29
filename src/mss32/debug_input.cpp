@@ -41,6 +41,7 @@
 #include "window.h"
 #include "xray.h"
 #include "debug_pipe.h"
+#include "charset.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_math.h"
@@ -554,23 +555,33 @@ static void debug_input_cmdType() {
         debug_input_error("no text field has the input - open the chat (chatmodepublic / chatmodeteam), the console or a menu first");
         return;
     }
-    // One event per character - the system event queue holds 256 events (Sys_QueEvent drops the oldest when full)
-    int length = Cmd_Argc() - 2;
+    // The arguments joined with spaces. The text is UTF-8 (the pipe); every character goes through the conversion of the
+    // typed characters like the keyboard (charset.cpp: UTF-8, else the code page of the texts)
+    char text[DEBUG_INPUT_MAX_TYPE * 4 + 1] = "";
     for (int i = 1; i < Cmd_Argc(); i++) {
-        length += (int)strlen(Cmd_Argv(i));
+        if (i > 1) strncat(text, " ", sizeof(text) - strlen(text) - 1);
+        strncat(text, Cmd_Argv(i), sizeof(text) - strlen(text) - 1);
     }
+    char bytes[DEBUG_INPUT_MAX_TYPE + 8];
+    int length = 0;
+    for (const uint8_t* p = (const uint8_t*)text; *p && length <= DEBUG_INPUT_MAX_TYPE; ) {
+        uint32_t c = *p;
+        int seqLen = c >= 0x80 ? charset_readUtf8(p, &c) : 1;
+        if (!seqLen) { // not UTF-8
+            c = '?';
+            seqLen = 1;
+        }
+        p += seqLen;
+        int n = charset_convertTypedUnicode(c, bytes + length, (int)sizeof(bytes) - length);
+        length += n > 0 ? n : 0;
+    }
+    // One event per byte - the system event queue holds 256 events (Sys_QueEvent drops the oldest when full)
     if (length > DEBUG_INPUT_MAX_TYPE) {
-        debug_input_error("text too long: %d characters, at most %d per type command", length, DEBUG_INPUT_MAX_TYPE);
+        debug_input_error("text too long, at most %d bytes per type command", DEBUG_INPUT_MAX_TYPE);
         return;
     }
-    // The arguments joined with spaces
-    for (int i = 1; i < Cmd_Argc(); i++) {
-        if (i > 1) {
-            Sys_QueEvent(0, SE_CHAR, ' ', 0, 0, NULL);
-        }
-        for (const char* c = Cmd_Argv(i); *c; c++) {
-            Sys_QueEvent(0, SE_CHAR, (unsigned char)*c, 0, 0, NULL);
-        }
+    for (int i = 0; i < length; i++) {
+        Sys_QueEvent(0, SE_CHAR, (unsigned char)bytes[i], 0, 0, NULL);
     }
 }
 

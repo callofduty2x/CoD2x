@@ -369,12 +369,12 @@ void SV_UserinfoChanged_Win32() {
 void I_CleanStr(char* name)
 {
     // CoD2x: player names are colored only on the scoreboard - all codes are removed, also the double
-    // ones and the extended colors and styles, so the name shows in the team color for every player
-    strip_text_codes(name, name, strlen(name) + 1);
-    // CoD2x: End
-
+    // ones and the extended colors and styles, so the name shows in the team color for every player.
+    // The letters of other languages and emoji are kept (vanilla removes every byte 0x80+).
+    shared_cleanPlayerName(name);
     // Call the original function
-    ASM_CALL(RETURN_VOID, ADDR(0x0044a8d0, 0x080b7e54), WL(0, 1), WL(EAX, PUSH)(name));
+    //ASM_CALL(RETURN_VOID, ADDR(0x0044a8d0, 0x080b7e54), WL(0, 1), WL(EAX, PUSH)(name));
+    // CoD2x: End
 }
 
 // 0044a8d0    void I_CleanStr(char* string @ eax)
