@@ -9,6 +9,7 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 | `test_killfeed` | the killfeed: extended GSC `obituary` with icons, `cg_gameMessage*` cvars |
 | `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
 | `test_language` | translations per player (`.str` with all languages), GSC `getLanguage()`, font sets `cl_fontStyle` |
+| `test_playercolors` | player colors of a match: teammates' names over the head and compass arrows in their match color (automated) |
 
 ## Run
 
@@ -184,3 +185,26 @@ czech, polish, russian in one file), plain strings chosen on the server with `ge
   a language without them falls back to the language of the install.
 - The texts of the languages and the CoD4 fonts are in the CoD2x language IWD (`main/localized_CoD2x_01.iwd`). Run it with
   `+set loc_textLanguage czech`, `french`, `russian`, `hungarian`, ... In the game `F5` = `cl_fontStyle cod4`, `F6` = fonts of the game, `F7` = `cl_fontStyle arial`.
+
+## test_playercolors
+
+Gametype `test_playercolors`, run automatically by the debug game's control pipe (`tools/game_pipe.py`):
+
+```
+python tests/test_playercolors.py           exit 0 = passed, 1 = a check failed, 2 = the game crashed
+python tests/test_playercolors.py --keep    the game stays open at the end
+```
+
+The runner starts the local match server (`tools/match_server`, match `5v5`), the game creates
+the match (`match create`) and logs you in as the first player of team 1. Six allies bots (five logged in, one not) and
+three axis bots get their `match_login` with the debug GSC method `test_playerSetUserinfo`. The bots stand on the allies' search and
+destroy spawnpoints (`mp_sd_spawn_attacker`), each with another weapon, and face the camera spot: a place in front of them,
+found with traces, from which all of them are in the view. Names and weapon icons are on over the head
+(`cg_headWeaponIconAlive 2` in the cfg). Scenes (`scr_test_scene`): `alive` (you at the camera spot), `dead` (you follow a
+teammate standing at the camera spot), `spectator` (free look from the camera spot), then the second map of the match and
+`nomatch` after `match cancel`.
+
+For each scene the gametype writes the expected color of every player (`EXPECT <scene> <map> <name> <color> <login>`) and
+the runner compares it with what the client received (the `color` column of the pipe command `players`), checks that every
+login keeps its color on the second map, and saves a screenshot with `debug_screenshot` (the back buffer - works with the
+window in the background). Screenshots and logs: `bin/windows/mods/test/playercolors_results/`.
