@@ -38,6 +38,7 @@
 #include "filmtweak.h"
 #include "picture.h"
 #include "ownerdraw.h"
+#include "menu_dvar.h"
 #include "ownerdraw_release_notes.h"
 #include "ownerdraw_text_md.h"
 #include "ownerdraw_web_image.h"
@@ -400,6 +401,7 @@ bool hook_patch() {
     drawing_patch();
     text_patch();
     ownerdraw_patch();
+    menu_dvar_patch();
     charset_patch();
     chat_patch();
     editfield_patch();
