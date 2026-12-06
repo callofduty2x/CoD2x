@@ -17,6 +17,11 @@
 
 #define com_playerProfile (*(dvar_t **)(0x00c23f1c))
 
+// Field of view dvars of cgame (CG_GetViewFov)
+#define cg_fov                        (*((dvar_t**)0x0166bb78)) // horizontal fov at 4:3 when not zoomed
+#define cg_fovScale                   (*((dvar_t**)0x0166ba88)) // multiplier of every fov
+#define cg_fovMin                     (*((dvar_t**)0x014b5bb8)) // the scaled fov is never lower
+
 // Weapon definitions, index 1 .. bg_numWeapons (0 = no weapon). BG_GetWeaponDef is inlined in the Windows build.
 #define bg_weaponDefs                 (*((weaponDef_t* (*)[0x80])0x01728200))
 #define bg_numWeapons                 (*((int*)0x019a1c74))
@@ -185,7 +190,11 @@ typedef struct
 
 	playerState_t predictedPlayerState;
 
-	byte padding5[772];
+	byte padding5[552];
+
+	int bPositionToADS; // the weapon is moving to ADS (1) / back to the hip (0), CoD4 name (cg.playerEntity.bPositionToADS)
+
+	byte padding6[216];
 
 	refdef_t refdef;
 	vec3_t refdefViewAngles;
@@ -207,6 +216,7 @@ typedef struct
 static_assert((sizeof(cg_t) == 0xf49a0));
 static_assert(offsetof(cg_t, zoomTransition) == 0x0110);
 static_assert(offsetof(cg_t, predictedPlayerState) == 0x025bc4);
+static_assert(offsetof(cg_t, bPositionToADS) == 0x028494);
 static_assert(offsetof(cg_t, refdef) == 0x028570);
 static_assert(offsetof(cg_t, kick_angles) == 0x02c098);
 static_assert(offsetof(cg_t, compassWeaponFireEndTime) == 0x02c5d8);
@@ -380,6 +390,12 @@ inline void CG_TraceCapsule(trace_t* result, const vec3_t start, const vec3_t mi
 // 004c9700    void CG_ScanForCrosshairEntity()
 inline void CG_ScanForCrosshairEntity() {
     ASM_CALL(RETURN_VOID, 0x004c9700, 0);
+}
+
+// Index of the binoculars weapon: the first weapon (1 .. bg_iNumWeapons) with weaponDef weaponType 3, 0 if there is none.
+// 004f1d30    uint32_t BG_GetBinocularWeaponIndex()
+inline uint32_t BG_GetBinocularWeaponIndex() {
+    ASM_CALL_RETURN(uint32_t, 0x004f1d30, 0);
 }
 
 // Model (DObj) of the client entity, NULL if it has none. Inlined in the Windows build:
