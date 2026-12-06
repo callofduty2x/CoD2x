@@ -26,9 +26,13 @@
 #define PMF_BACKWARDS_RUN 		0x80
 #define PMF_SLIDING 			0x200
 #define PMF_MELEE 				0x2000
+#define PMF_BINOCULARS 			0x20000		// looking through the binoculars
 #define PMF_JUMPING 			0x80000
 #define PMF_SPECTATING 			0x1000000
 #define PMF_DISABLEWEAPON 		0x4000000
+
+// pm_type
+#define PM_INTERMISSION 		5
 
 // Player Z offset in 1st person in different stances
 #define PLAYER_STAND_HEIGHT 60
