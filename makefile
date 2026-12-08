@@ -46,6 +46,13 @@ print-version:
 	@echo $(VERSION)
 
 
+# The Windows recipes are cmd commands (del, move, >nul, \ in paths). Run from Git Bash, make would use its sh:
+# the build would go to "buildwin-Debug" and ">nul" would create a file "nul" in the repo.
+ifeq ($(OS),Windows_NT)
+SHELL := cmd.exe
+endif
+
+
 # ========================================================================================================
 # Directories and Files
 # ========================================================================================================
@@ -60,7 +67,7 @@ endif
 CMAKE = cmake
 
 # Windows settings
-WIN_BUILD_DIR = build\win-$(BUILD_TYPE)
+WIN_BUILD_DIR = build/win-$(BUILD_TYPE)
 WIN_GAME_DIR  = bin\windows
 WIN_GENERATOR = "Ninja"
 WIN_TARGET    = mss32
