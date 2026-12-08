@@ -10,6 +10,8 @@
 
 #define MAX_CHALLENGES 1024
 #define MAX_CLIENTS 64
+#define PACKET_BACKUP 32 // number of old snapshots kept per client (client_t::frames)
+#define PACKET_MASK (PACKET_BACKUP - 1)
 
 #define svs_authorizeAddress 					(*((netaddr_s*)(ADDR(0x00d52770, 0x084400f0))))
 #define svs_challenges 							(*((challenge_t (*)[MAX_CHALLENGES])(ADDR(0x00d3575c, 0x084230dc))))
@@ -100,7 +102,7 @@ typedef struct client_s
     int nextSnapshotTime;
     int rateDelayed;
     int timeoutCount;
-    clientSnapshot_t frames[0x20];
+    clientSnapshot_t frames[PACKET_BACKUP];
     int ping;
     int rate;
     int snapshotMsec;
