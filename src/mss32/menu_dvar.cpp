@@ -11,6 +11,9 @@
  *   "cg_hudChatPosition[1]"     one number of a cvar with 2 - 4 numbers, counted from 0
  *   "cg_chatTime/1000"          the value of the cvar divided by the number (milliseconds shown as seconds)
  *   "cg_chatTime"               an integer, bool or enum cvar: works like a float one
+ *   "1-r_lodScale"              the number minus the value of the cvar: a slider in the other direction (r_lodScale 1 =
+ *                               the models of the game, 0 = the best ones: the slider shows 0 - 1, more detail to the right)
+ * The forms can be combined: "1-name[index]/divisor" is (1 - the number) / divisor.
  *
  * The engine functions the slider and the value field read and set their cvar with are replaced at their call sites
  * (menu_dvar_patch). An item that reads the cvar itself gets the number as a float cvar that is not registered
@@ -32,6 +35,8 @@ struct menuDvarNumber_t {
     dvar_t* dvar;       // the cvar, NULL when it does not exist or does not have the number
     int index;          // which number of a cvar with more numbers, -1 = the cvar is one number
     float divisor;      // the item works with the value of the cvar divided by this
+    bool reversed;      // the item works with offset minus the value of the cvar (before the divisor)
+    float offset;
 };
 
 // The float cvar given to the item instead of the real one (valid until the next item asks) and the number it stands for
@@ -55,8 +60,8 @@ static int menu_dvar_getNumberCount(const dvar_t* dvar)
 }
 
 /**
- * Reads the cvar name of a menu item ("name", "name[index]", "name/divisor", "name[index]/divisor").
- * Returns true when the item is handled by CoD2x: the name has an index or a divisor, or the cvar is an integer, bool or
+ * Reads the cvar name of a menu item ("name", "name[index]", "name/divisor", "name[index]/divisor", "offset-name...").
+ * Returns true when the item is handled by CoD2x: the name has an offset, an index or a divisor, or the cvar is an integer, bool or
  * enum. A float or text cvar with a plain name, and a plain name without a cvar, is left to the game (false).
  */
 static bool menu_dvar_parseName(const char* name, menuDvarNumber_t* number)
@@ -64,12 +69,25 @@ static bool menu_dvar_parseName(const char* name, menuDvarNumber_t* number)
     number->dvar = NULL;
     number->index = -1;
     number->divisor = 1.0f;
+    number->reversed = false;
+    number->offset = 0.0f;
     if (!name)
         return false;
 
+    // "<offset>-name": a cvar name does not start with a digit
+    if ((name[0] >= '0' && name[0] <= '9') || name[0] == '.') {
+        char* end;
+        float offset = strtof(name, &end);
+        if (*end == '-' && end[1]) {
+            number->reversed = true;
+            number->offset = offset;
+            name = end + 1;
+        }
+    }
+
     // Plain name
     size_t nameLength = strcspn(name, "[/");
-    if (!name[nameLength]) {
+    if (!name[nameLength] && !number->reversed) {
         dvar_t* dvar = Dvar_GetDvarByName(name);
         if (!dvar || (dvar->type != DVAR_TYPE_INT && dvar->type != DVAR_TYPE_BOOL && dvar->type != DVAR_TYPE_ENUM))
             return false;
@@ -121,6 +139,8 @@ static float menu_dvar_getValue(const menuDvarNumber_t* number)
         case DVAR_TYPE_ENUM:    value = (float)dvar->value.integer; break;
         default:                value = dvar->value.vec4[number->index]; break; // the numbers of vec2, vec3 and vec4
     }
+    if (number->reversed)
+        value = number->offset - value;
     return value / number->divisor;
 }
 
@@ -131,6 +151,8 @@ static void menu_dvar_setValue(const menuDvarNumber_t* number, const char* strin
     if (!dvar)
         return;
     float value = (float)atof(string) * number->divisor;
+    if (number->reversed)
+        value = number->offset - value;
 
     char text[128];
     switch (dvar->type) {
