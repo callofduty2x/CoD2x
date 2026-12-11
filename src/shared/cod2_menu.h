@@ -134,7 +134,7 @@ struct displayContextDef_t {
     int32_t cursorx;                // 0xc   cursor in units of the 640x480 screen
     int32_t cursory;                // 0x10
     char field_14[0x18];
-    menuDef_t* menus[128];          // 0x2c  all loaded menus
+    menuDef_t* menus[128];          // 0x2c  all loaded menus - CoD2x keeps them in its own longer list, menus[0] is its address (menu_list.cpp)
     int32_t menuCount;              // 0x22c Q3 Menu_Count()
     menuDef_t* menuStack[16];       // 0x230 open menus, the last one is on top
     int32_t openMenuCount;          // 0x270
@@ -147,8 +147,17 @@ static_assert(offsetof(displayContextDef_t, menuCount) == 0x22c, "displayContext
 static_assert(offsetof(displayContextDef_t, menuStack) == 0x230, "displayContextDef_t::menuStack");
 static_assert(offsetof(displayContextDef_t, openMenuCount) == 0x270, "displayContextDef_t::openMenuCount");
 
-// Display context of the UI menus (the HUD menus have their own)
+// Display context of the UI menus
 #define ui_displayContext           (*((displayContextDef_t**)0x005dcb10))
+// Display context of the HUD menus of cgame (cgDC in Quake 3)
+#define cg_displayContext           ((displayContextDef_t*)0x014b5940)
+
+// Menus of a menu file (a list of menus like ui_mp/menus.txt) loaded by UI_LoadMenus, added to a display context by
+// UI_AddMenuList. Named after CoD4 (MenuList, which also has the name).
+struct menuList_t {
+    int32_t menuCount;
+    menuDef_t** menus;
+};
 
 // Scale of the cursor (units of the 640x480 screen) to real screen pixels, x and y - the item hit test (0053a460) multiplies the cursor by it
 #define scrPlace_scaleVirtualToFull     ((float*)0x00c94c10)

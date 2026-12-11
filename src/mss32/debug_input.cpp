@@ -43,6 +43,7 @@
 #include "xray.h"
 #include "debug_pipe.h"
 #include "charset.h"
+#include "menu_list.h"
 #include "../shared/playercolor.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_client.h"
@@ -632,7 +633,7 @@ static void debug_input_cmdMenus() {
     displayContextDef_t* dc = ui_displayContext;   // static in the exe, never NULL
     if (Cmd_Argc() >= 2 && Q_stricmp(Cmd_Argv(1), "all") == 0) {
         for (int i = 0; i < dc->menuCount; i++) {
-            const char* name = dc->menus[i]->window.name;
+            const char* name = menu_list_getMenu(dc, i)->window.name;
             Com_Printf("%s\n", name ? name : "(no name)");
         }
         return;
