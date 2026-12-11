@@ -2198,6 +2198,15 @@ void text_setLiteral(bool literal)
     text_literal = literal;
 }
 
+/** cg_hudChatPosition: the left bottom of the chat in units of the 640x480 screen. */
+void text_getChatPosition(float* x, float* y)
+{
+    dvar_t* dvar = Dvar_GetDvarByName("cg_hudChatPosition");
+    bool valid = dvar && dvar->type == DVAR_TYPE_VEC2 && dvar->value.vec2;
+    *x = valid ? dvar->value.vec2[0] : 5.0f;
+    *y = valid ? dvar->value.vec2[1] : 150.0f;
+}
+
 /** Called every frame on frame start, and after the client is initialized. */
 void text_frame() {
     text_hookRenderer();

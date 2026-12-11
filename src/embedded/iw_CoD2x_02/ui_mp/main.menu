@@ -1,5 +1,5 @@
-// CoD2x: iw_CoD2x_01/ui_mp/main.menu with the version button, the announcements, the language button (bottom left) and
-// its list language_select - this IWD is loaded after iw_CoD2x_01, its file is used. UTF-8: the native names of the
+// CoD2x: iw_CoD2x_01/ui_mp/main.menu with the announcements, the bottom bar cod2x_footer (the language button bottom left
+// and the version button bottom right, also under the settings) and the list of the language button language_select - this IWD is loaded after iw_CoD2x_01, its file is used. UTF-8: the native names of the
 // languages ("^U" texts).
 #include "ui/menudef.h"
 
@@ -47,9 +47,11 @@
 		onOpen
 		{ 
 			close bg;
+			close cod2x_footer;
 			close main_text;
 
 			open bg;
+			open cod2x_footer;	// CoD2x: before main_text, which gets the focus (ESC)
 			open main_text;
 			
 			uiScript addPlayerProfiles;
@@ -59,6 +61,7 @@
 		onClose
 		{
 			close bg;
+			close cod2x_footer;
 			close main_text;
 		}
 		onESC 
@@ -80,7 +83,7 @@
 //			setitemcolor fadebox backcolor 0 0 0 1; 
 			setdvar ui_background "background_american_w";
 			setdvar ui_logo_show "1";
-			setdvar ui_version_show "0"; // CoD2x: the version is a button of this menu
+			setdvar ui_version_show "1"; // CoD2x: the version and language buttons of cod2x_footer are shown
 			setdvar ui_separator_show "1";
 			setdvar ui_background_gradient_show "0";
 			setdvar ui_cod2x_show "1";
@@ -344,7 +347,7 @@
 		itemDef 
 		{
 			name		options
-			text		"@MENU_MULTIPLAYER_OPTIONS"
+			text		"@COD2X_GAME_SETTINGS" // CoD2x: Multiplayer Options of the game, with more sections
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY	
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
@@ -370,7 +373,12 @@
 				
 				close mods_menu;
 				setdvar ui_cod2x_show "0";
+				// CoD2x: Game Settings has sections on the right side like Options (ui_mp/options_multi.menu): the buttons of
+				// this menu are closed first (closing them closes options_multi), then its first section is opened
+				close main_text;
 				open options_multi;
+				open options_multi_general;
+				// CoD2x: End
 			} 
 		}		
 		itemDef 
@@ -510,61 +518,6 @@
 		}
 
 
-		// CoD2x: language button - the code of the text language (ui_textLanguageCode), opens the list language_select
-		itemDef
-		{
-			name		language_button
-			type		ITEM_TYPE_BUTTON
-			dvar		"ui_textLanguageCode"
-			style		WINDOW_STYLE_EMPTY
-			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 458 24 16 MAIN_RECT_HORZALIGN MAIN_RECT_VERTALIGN
-			textalign	0
-			textscale	.25
-			textalignx	0
-			textaligny	13
-			forecolor	MAIN_FORECOLOR
-			visible		1
-			textfont	UI_FONT_NORMAL
-			mouseEnter
-			{
-				play "mouse_over";
-			}
-			action
-			{
-				play "mouse_click";
-				close mods_menu;
-				close options_multi;
-				open language_select;
-			}
-		}
-		// CoD2x: End
-		itemDef
-		{
-			// CoD2x: the version of the background menu (ui_version_show) as a button, it opens the dialog with
-			// the release notes of the versions (ui_mp/auto_update.menu)
-			name		cod2x_version
-			type		ITEM_TYPE_BUTTON
-			dvar		"shortversion"
-			style		WINDOW_STYLE_EMPTY
-			rect		-110 -24 100 16 HORIZONTAL_ALIGN_RIGHT VERTICAL_ALIGN_BOTTOM
-			textalign	ITEM_ALIGN_RIGHT
-			textalignx	100
-			textaligny	14
-			textscale	.23
-			forecolor	1 1 1 1
-			visible		1
-			mouseEnter
-			{
-				play "mouse_over";
-			}
-			action
-			{
-				play "mouse_click";
-				open cod2x_versions;
-			}
-		}
-
 		itemDef
 		{
 			// CoD2x: announcements and events of CoD2x from the master server (ownerdraw_announcements.cpp). Two parts with a dark
@@ -694,6 +647,76 @@
 */
 }
 
+
+
+	// CoD2x: bottom bar of the main menu and of the menus opened from it (Options, Game Settings, Create Server, ...): opened
+	// and closed with the background (bg) by the menu main, so it stays open under them. The buttons are shown where the
+	// vanilla background showed the version (ui_version_show: set by the main menu, Options, Game Settings and Create Server,
+	// cleared by Join Game, which has its buttons there) - ui_mp/background.menu does not draw its version anymore.
+	menuDef
+	{
+		name			cod2x_footer
+		fullScreen		0
+		rect			0 0 640 480 HORIZONTAL_ALIGN_FULLSCREEN VERTICAL_ALIGN_FULLSCREEN	// the whole wide screen: a click outside of the
+						// focused menu goes to the open menu whose rect and item are under the cursor (the buttons are at the edges)
+		focusColor		GLOBAL_FOCUSED_COLOR
+
+		// Language button - the code of the text language (ui_textLanguageCode), opens the list language_select; at the left
+		// edge of the screen also on a wide screen
+		itemDef
+		{
+			name		language_button
+			type		ITEM_TYPE_BUTTON
+			dvar		"ui_textLanguageCode"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 -24 24 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_BOTTOM
+			textalign	0
+			textscale	.25
+			textalignx	0
+			textaligny	14
+			forecolor	MAIN_FORECOLOR
+			visible		1
+			textfont	UI_FONT_NORMAL
+			dvarTest	"ui_version_show"
+			showDvar	{ "1" }
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				open language_select;
+			}
+		}
+		// Version button - opens the dialog with the release notes of the versions (ui_mp/auto_update.menu)
+		itemDef
+		{
+			name		cod2x_version
+			type		ITEM_TYPE_BUTTON
+			dvar		"shortversion"
+			style		WINDOW_STYLE_EMPTY
+			rect		-110 -24 100 16 HORIZONTAL_ALIGN_RIGHT VERTICAL_ALIGN_BOTTOM
+			textalign	ITEM_ALIGN_RIGHT
+			textalignx	100
+			textaligny	14
+			textscale	.23
+			forecolor	1 1 1 1
+			visible		1
+			dvarTest	"ui_version_show"
+			showDvar	{ "1" }
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+				open cod2x_versions;
+			}
+		}
+	}
 
 
 	menuDef 
@@ -867,7 +890,8 @@
 
 
 	// CoD2x: language list of the language button of the main menu - a click sets the text language (loc_textLanguage)
-	// and restarts the video, ESC or a click outside of the list closes it
+	// and restarts the video, ESC or a click outside of the list closes it. Its items are aligned to the left edge of the
+	// screen like the button (a wide screen has the list there too)
 	menuDef
 	{
 		name			language_select
@@ -885,7 +909,7 @@
 			name		outside
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
-			rect		-10 -198 640 480
+			rect		-10 -198 640 480 HORIZONTAL_ALIGN_FULLSCREEN VERTICAL_ALIGN_FULLSCREEN // the whole screen
 			visible		1
 			action
 			{
@@ -899,7 +923,7 @@
 			border		1
 			bordercolor	.6 .6 .6 .6
 			backcolor	0 0 0 .95
-			rect		0 0 190 256
+			rect		0 0 190 256 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			visible		1
 			decoration
 		}
@@ -909,7 +933,7 @@
 			text		"EN"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 8 26 16
+			rect		10 8 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -926,7 +950,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 8 146 16
+			rect		36 8 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -951,7 +975,7 @@
 			text		"FR"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 24 26 16
+			rect		10 24 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -968,7 +992,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 24 146 16
+			rect		36 24 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -993,7 +1017,7 @@
 			text		"DE"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 40 26 16
+			rect		10 40 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1010,7 +1034,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 40 146 16
+			rect		36 40 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1035,7 +1059,7 @@
 			text		"IT"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 56 26 16
+			rect		10 56 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1052,7 +1076,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 56 146 16
+			rect		36 56 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1077,7 +1101,7 @@
 			text		"ES"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 72 26 16
+			rect		10 72 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1094,7 +1118,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 72 146 16
+			rect		36 72 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1119,7 +1143,7 @@
 			text		"RU"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 88 26 16
+			rect		10 88 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1136,7 +1160,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 88 146 16
+			rect		36 88 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1161,7 +1185,7 @@
 			text		"PL"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 104 26 16
+			rect		10 104 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1178,7 +1202,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 104 146 16
+			rect		36 104 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1203,7 +1227,7 @@
 			text		"CZ"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 120 26 16
+			rect		10 120 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1220,7 +1244,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 120 146 16
+			rect		36 120 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1245,7 +1269,7 @@
 			text		"HU"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 136 26 16
+			rect		10 136 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1262,7 +1286,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 136 146 16
+			rect		36 136 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1287,7 +1311,7 @@
 			text		"PT"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 152 26 16
+			rect		10 152 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1304,7 +1328,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 152 146 16
+			rect		36 152 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1329,7 +1353,7 @@
 			text		"HR"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 168 26 16
+			rect		10 168 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1346,7 +1370,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 168 146 16
+			rect		36 168 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1371,7 +1395,7 @@
 			text		"TR"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 184 26 16
+			rect		10 184 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1388,7 +1412,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 184 146 16
+			rect		36 184 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1413,7 +1437,7 @@
 			text		"NL"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 200 26 16
+			rect		10 200 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1430,7 +1454,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 200 146 16
+			rect		36 200 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1455,7 +1479,7 @@
 			text		"SL"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 216 26 16
+			rect		10 216 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1472,7 +1496,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 216 146 16
+			rect		36 216 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1497,7 +1521,7 @@
 			text		"DA"
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		10 232 26 16
+			rect		10 232 26 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0
@@ -1514,7 +1538,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		36 232 146 16
+			rect		36 232 146 16 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_DEFAULT
 			textalign	0
 			textscale	.25
 			textalignx	0

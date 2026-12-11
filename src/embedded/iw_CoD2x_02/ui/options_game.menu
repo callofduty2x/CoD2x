@@ -559,6 +559,53 @@ menuDef
 	}
 	// CoD2x: End
 
+	// CoD2x: sharing of the language files with the master server, to add more languages (cl_shareLanguageFiles)
+	itemDef
+	{
+		name language
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_SHARE_LANGUAGE_FILES"
+		dvartest "ui_multiplayer"
+		showDvar { "1" }
+		rect 0 105 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name language
+		group grpSystem
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "cl_shareLanguageFiles"
+		dvartest "ui_multiplayer"
+		showDvar { "1" }
+		rect 0 105 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: End
+
 /////////////////////////////////////////
 
 	itemDef 

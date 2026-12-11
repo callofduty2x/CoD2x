@@ -1,0 +1,3439 @@
+#include "ui/menudef.h"
+{
+// CoD2x: Game Settings (Multiplayer Options of the game) with sections, like Options (ui_mp/options.menu): the buttons of the
+// sections on the right side, their pages on the left:
+//   General (options_multi_general)              downloading, server IP, HUD, CPU affinity, config saving, colors of the teams (teamcolor.cpp),
+//                                                the color of the bomb (DX7)
+//   Player Name (options_multi_name)             the name and the text codes it can have (text.cpp)
+//   Multiplayer Binds (options_multi_binds)      keys of the chat, the votes and the weapon menu
+//   HUD (options_hud)                            FPS, lagometer, compass, game messages, chat, cursor hints, crosshair color
+//   Filmtweaks (options_colors)                  color adjustment of the 3D scene (r_filmTweak*)
+//   Console (options_console)                    colors of the console
+// The menu has the vanilla name. The button of ui_mp/main.menu closes the buttons of the main menu (main_text) before it
+// opens this menu and its first section - closing main_text closes options_multi, so it can not be done here. Mods replace
+// ui_mp/options.menu for their own buttons, this file they do not.
+// The preview is under the sections, Back at the bottom. ui_hudPreview picks the preview: 1 = HUD and colors (ownerdraw_hud_preview.cpp), 2 = console
+// (ownerdraw_console_preview.cpp).
+menuDef
+{
+	name options_multi
+	fullScreen 0
+	rect 0 0 640 480
+	focusColor GLOBAL_FOCUSED_COLOR
+	soundloop ""
+	onOpen
+	{
+		setdvar ui_hudPreview "0";
+		setdvar ui_version_show "1";	// the version and language buttons of cod2x_footer (ui_mp/main.menu)
+	}
+	onClose
+	{
+		close options_multi_general;
+		close options_multi_name;
+		close options_multi_binds;
+		close options_hud;
+		close options_colors;
+		close options_console;
+		open main_text;
+	}
+	onESC
+	{
+		close options_multi;
+	}
+	itemDef
+	{
+		name resume
+		text "@COD2X_GAME_SETTINGS"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle 3
+		rect 385 130 240 13
+		textalign 0
+		textscale .35
+		textalignx 0
+		textaligny 12
+		forecolor .9 .9 .9 1
+		visible 1
+		textfont UI_FONT_NORMAL
+		decoration
+	}
+	itemDef
+	{
+		name resume
+		text "@COD2X_GENERAL"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle 3
+		rect 400 145 240 13
+		textalign 0
+		textscale .3
+		textalignx 0
+		textaligny 12
+		forecolor .9 .9 .9 1
+		visible 1
+		textfont UI_FONT_NORMAL
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; close options_multi_name; close options_multi_binds; close options_hud; close options_colors; close options_console; open options_multi_general; }
+	}
+	itemDef
+	{
+		name resume
+		text "@MENU_PLAYER_NAME"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle 3
+		rect 400 160 240 13
+		textalign 0
+		textscale .3
+		textalignx 0
+		textaligny 12
+		forecolor .9 .9 .9 1
+		visible 1
+		textfont UI_FONT_NORMAL
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; close options_multi_general; close options_multi_binds; close options_hud; close options_colors; close options_console; open options_multi_name; }
+	}
+	itemDef
+	{
+		name resume
+		text "@COD2X_MULTIPLAYER_BINDS"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle 3
+		rect 400 175 240 13
+		textalign 0
+		textscale .3
+		textalignx 0
+		textaligny 12
+		forecolor .9 .9 .9 1
+		visible 1
+		textfont UI_FONT_NORMAL
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; close options_multi_general; close options_multi_name; close options_hud; close options_colors; close options_console; open options_multi_binds; }
+	}
+	itemDef
+	{
+		name resume
+		text "HUD"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle 3
+		rect 400 190 240 13
+		textalign 0
+		textscale .3
+		textalignx 0
+		textaligny 12
+		forecolor .9 .9 .9 1
+		visible 1
+		textfont UI_FONT_NORMAL
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; close options_multi_general; close options_multi_name; close options_multi_binds; close options_colors; close options_console; open options_hud; }
+	}
+	itemDef
+	{
+		name resume
+		text "Filmtweaks"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle 3
+		rect 400 205 240 13
+		textalign 0
+		textscale .3
+		textalignx 0
+		textaligny 12
+		forecolor .9 .9 .9 1
+		visible 1
+		textfont UI_FONT_NORMAL
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; close options_multi_general; close options_multi_name; close options_multi_binds; close options_hud; close options_console; open options_colors; }
+	}
+	itemDef
+	{
+		name resume
+		text "@COD2X_CONSOLE"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle 3
+		rect 400 220 240 13
+		textalign 0
+		textscale .3
+		textalignx 0
+		textaligny 12
+		forecolor .9 .9 .9 1
+		visible 1
+		textfont UI_FONT_NORMAL
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; close options_multi_general; close options_multi_name; close options_multi_binds; close options_hud; close options_colors; open options_console; }
+	}
+	// Previews, shown with the pages that set ui_hudPreview
+	itemDef
+	{
+		name hud_preview
+		ownerdraw 404 // UI_OWNERDRAW_COD2X_HUD_PREVIEW
+		rect 386 238 192 144
+		dvartest "ui_hudPreview"
+		showDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name console_preview
+		ownerdraw 405 // UI_OWNERDRAW_COD2X_CONSOLE_PREVIEW
+		rect 386 238 192 144
+		dvartest "ui_hudPreview"
+		showDvar { "2" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name resume
+		text "@MENU_BACK"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle 3
+		rect 385 392 240 13
+		textalign 0
+		textscale .35
+		textalignx 0
+		textaligny 12
+		forecolor .9 .9 .9 1
+		visible 1
+		textfont UI_FONT_NORMAL
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; close options_multi; }
+	}
+}
+
+// Multiplayer Binds, a section of options_multi: the keys of the vanilla page
+menuDef
+{
+	name options_multi_binds
+	fullScreen 0
+	rect OPTIONS_WINDOW_POS OPTIONS_WINDOW_SIZE
+	focusColor GLOBAL_FOCUSED_COLOR
+	disablecolor .5 .5 .5 1
+	soundloop ""
+	onOpen
+	{
+		uiScript loadControls;
+		setdvar ui_background_gradient_show "1";
+	}
+	onESC
+	{
+		close options_multi;
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		origin HEADER_ORIGIN
+		forecolor 1 1 1 1
+		text "@COD2X_MULTIPLAYER_BINDS"
+		textfont UI_FONT_NORMAL
+		textscale HEADER_SIZE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_VOICE_CHAT_BUTTON"
+		rect 0 0 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_VOTE_YES"
+		rect 0 15 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_VOTE_NO"
+		rect 0 30 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_CHAT"
+		rect 0 45 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_TEAM_CHAT"
+		rect 0 60 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_QUICK_CHAT"
+		rect 0 75 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_WEAPON_MENU"
+		rect 0 90 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BIND
+		text " "
+		dvar "+talk"
+		rect 0 0 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; show keyBindStatus }
+		mouseExit { hide keyBindStatus }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BIND
+		text " "
+		dvar "vote yes"
+		rect 0 15 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; show keyBindStatus }
+		mouseExit { hide keyBindStatus }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BIND
+		text " "
+		dvar "vote no"
+		rect 0 30 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; show keyBindStatus }
+		mouseExit { hide keyBindStatus }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BIND
+		text " "
+		dvar "chatmodepublic"
+		rect 0 45 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; show keyBindStatus }
+		mouseExit { hide keyBindStatus }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BIND
+		text " "
+		dvar "chatmodeteam"
+		rect 0 60 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; show keyBindStatus }
+		mouseExit { hide keyBindStatus }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BIND
+		text " "
+		dvar "mp_QuickMessage"
+		rect 0 75 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; show keyBindStatus }
+		mouseExit { hide keyBindStatus }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BIND
+		text " "
+		dvar "openscriptmenu ingame changeweapon"
+		rect 0 90 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; show keyBindStatus }
+		mouseExit { hide keyBindStatus }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name keyBindStatus
+		rect 0 350 360 15
+		ownerdraw UI_KEYBINDSTATUS
+		text " "
+		style WINDOW_STYLE_FILLED
+		backcolor 0 0 0 0
+		forecolor .9 .9 .9 1
+		textscale .20
+		textalignx 168
+		textalign 1
+		textaligny 12
+		visible 0
+		decoration
+	}
+}
+
+// Player Name, a section of options_multi: the name (kept in ui_name while the page is open) and the text codes of CoD2x
+menuDef
+{
+	name options_multi_name
+	fullScreen 0
+	rect OPTIONS_WINDOW_POS OPTIONS_WINDOW_SIZE
+	focusColor GLOBAL_FOCUSED_COLOR
+	disablecolor .5 .5 .5 1
+	soundloop ""
+	onOpen
+	{
+		exec "setfromdvar ui_name name"
+		setdvar ui_background_gradient_show "1";
+	}
+	onClose
+	{
+		exec "setfromdvar name ui_name"
+	}
+	onESC
+	{
+		close options_multi;
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		origin HEADER_ORIGIN
+		forecolor 1 1 1 1
+		text "@MENU_PLAYER_NAME"
+		textfont UI_FONT_NORMAL
+		textscale HEADER_SIZE
+		visible 1
+		decoration
+	}
+	// A transparent black box behind the name and the codes
+	itemDef
+	{
+		rect -6 -3 316 173
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_FILLED
+		backcolor 0 0 0 .6
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name player_name
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_PLAYER_NAME"
+		rect 0 0 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// The box of the edit field, its text starts at the column of the codes
+	itemDef
+	{
+		rect 96 -1 202 15
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_FILLED
+		backcolor 0 0 0 .45
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name player_name
+		group grpControls
+		type ITEM_TYPE_EDITFIELD
+		text " "
+		dvar "ui_name"
+		rect 0 0 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 92 // the value is drawn 8 units after the label " ", at 100 like the codes
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		maxChars 31
+		maxpaintchars 31
+		mouseEnter { play "mouse_over"; }
+	}
+	// The name as the scoreboard shows it
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_PREVIEW"
+		rect 0 15 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		dvar "ui_name"
+		rect 0 15 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 100
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// Text codes of a name. The examples show a code as a text by a code without an effect between its characters:
+	// "^$-1" is "^1" ("$-" ends the rainbow), "$@-1" is "$1" ("@-" is the default font).
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_NAME_COLORS"
+		rect 0 45 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text " ^0^$-0 ^1^$-1 ^2^$-2 ^3^$-3 ^4^$-4 ^5^$-5 ^6^$-6 ^7^$-7 ^8^$-8 ^9^$-9^7"
+		rect 0 45 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 100
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_NAME_COLORS_DARK"
+		rect 0 60 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text " $0$@-0 $1$@-1 $2$@-2 $3$@-3 $4$@-4 $5$@-5 $6$@-6 $7$@-7 $8$@-8 $9$@-9^7"
+		rect 0 60 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 100
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_NAME_COLORS_LIGHT"
+		rect 0 75 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text " #0#@-0 #1#@-1 #2#@-2 #3#@-3 #4#@-4 #5#@-5 #6#@-6 #7#@-7 #8#@-8 #9#@-9^7"
+		rect 0 75 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 100
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_NAME_COLORS_DEEP"
+		rect 0 90 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text " @0@$-0 @1@$-1 @2@$-2 @3@$-3 @4@$-4 @5@$-5 @6@$-6 @7@$-7 @8@$-8 @9@$-9^7"
+		rect 0 90 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 100
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_NAME_RAINBOW"
+		rect 0 105 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text " $@-*   $*Player 1$-   $@--"
+		rect 0 105 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 100
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_NAME_BOLD"
+		rect 0 120 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text " @$-+   @+Player 1@-   @$--"
+		rect 0 120 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 100
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_NAME_MONO"
+		rect 0 135 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text " @$-=   @=Player 1@-   @$--"
+		rect 0 135 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 100
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_NAME_BACKGROUND"
+		rect 0 150 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text " #@-_   @4#_Player 1#-^7   #@--"
+		rect 0 150 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx 100
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text "@COD2X_NAME_HINT"
+		rect 0 180 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		text "@COD2X_NAME_HINT_END"
+		rect 0 195 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+}
+
+// General, a section of options_multi: rows of the vanilla page, Hide Server IP (cl_hideServerIp, for streaming) in place of
+// the PunkBuster row, and the colors of the teams
+menuDef
+{
+	name options_multi_general
+	fullScreen 0
+	rect OPTIONS_WINDOW_POS OPTIONS_WINDOW_SIZE
+	focusColor GLOBAL_FOCUSED_COLOR
+	disablecolor .5 .5 .5 1
+	soundloop ""
+	onOpen
+	{
+		setdvar ui_background_gradient_show "1";
+	}
+	onESC
+	{
+		close options_multi;
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		origin HEADER_ORIGIN
+		forecolor 1 1 1 1
+		text "@COD2X_GENERAL"
+		textfont UI_FONT_NORMAL
+		textscale HEADER_SIZE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_ALLOW_DOWNLOAD"
+		rect 0 0 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "cl_allowdownload"
+		rect 0 0 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_HIDE_SERVER_IP"
+		rect 0 15 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "cl_hideServerIp"
+		rect 0 15 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@MENU_DRAW_HUD"
+		rect 0 30 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "hud_enable"
+		rect 0 30 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// The saving of changed cvars to config_mp.cfg (iwd.cpp). The processors and the priority of the game are in Graphics - Performance.
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_SAVE_CONFIG"
+		rect 0 45 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "com_writeConfig"
+		rect 0 45 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// Colors of the teams (the text colors ^8 and ^9, names and icons in the color of a team, teamcolor.cpp): the original
+	// colors of the server (g_TeamColor_*) or the own ones (cg_teamColorCustom 1: cg_teamColorAllies, cg_teamColorAxis,
+	// their rows are disabled without it)
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_TEAM_COLORS"
+		rect 0 60 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_teamColorCustom"
+		dvarFloatList { "@COD2X_TEAM_COLORS_ORIGINAL" 0 "@COD2X_TEAM_COLORS_OWN" 1 }
+		rect 0 60 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_TEAM_COLOR_ALLIES"
+		rect 0 75 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "cg_teamColorCustom"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name cg_teamColorAllies_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker; forecolor is shown while the dvar is empty
+		dvar "cg_teamColorAllies"
+		rect 180 76 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 0.5 0.5 1 1
+		dvartest "cg_teamColorCustom"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_TEAM_COLOR_AXIS"
+		rect 0 90 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "cg_teamColorCustom"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name cg_teamColorAxis_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker; forecolor is shown while the dvar is empty
+		dvar "cg_teamColorAxis"
+		rect 180 91 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 1 0.5 0.5 1
+		dvartest "cg_teamColorCustom"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	// Color of the bomb and the other objectives (r_objectiveColorDx7Min / Max, archived by CoD2x): their glow pulses between
+	// the dark and the bright color. Only the DirectX 7 renderer reads them - DirectX 9 has the colors in its shader
+	// (materials/shaders/objective_base.hlsl), so the row is disabled without DX7
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_BOMB_COLOR"
+		rect 0 105 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_rendererInUse"
+		enableDvar { "dx7" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name r_objectiveColorDx7Min_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker
+		dvar "r_objectiveColorDx7Min"
+		rect 180 106 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 1 1 1 1
+		dvartest "r_rendererInUse"
+		enableDvar { "dx7" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name r_objectiveColorDx7Max_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker
+		dvar "r_objectiveColorDx7Max"
+		rect 235 106 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 1 1 1 1
+		dvartest "r_rendererInUse"
+		enableDvar { "dx7" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name teamcolors_reset
+		text "@MENU_RESET"
+		type ITEM_TYPE_BUTTON
+		textscale .35
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		group grpsystem
+		rect 110 265 100 20
+		origin OPTIONS_ITEM_ORIGIN
+		textalign 1
+		textalignx 50
+		textaligny 14
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		visible 1
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		action { play "mouse_click"; setdvar ui_resetCommands "reset cg_teamColorCustom; reset cg_teamColorAllies; reset cg_teamColorAxis; reset r_objectiveColorDx7Min; reset r_objectiveColorDx7Max"; open cod2x_reset_confirm; }
+		mouseEnter { setitemcolor teamcolors_reset backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor teamcolors_reset backcolor UI_BUTTON_BACK_COLOR }
+	}
+	itemDef
+	{
+		name cdkeybt
+		text "@MENU_ENTER_KEY_CODE"
+		type ITEM_TYPE_BUTTON
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 135 330 150 20
+		textalign ITEM_ALIGN_CENTER
+		textscale .3
+		textalignx 75
+		textaligny 14
+		forecolor UI_BUTTON_TEXT_COLOR
+		bordercolor UI_BUTTON_BORDER_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		visible 1
+		textfont UI_FONT_NORMAL
+		mouseEnter { play "mouse_over"; setitemcolor cdkeybt backcolor UI_BUTTON_BACK_COLOR_HOVER }
+		mouseExit { setitemcolor cdkeybt backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; open cdkey_menu; }
+	}
+}
+
+// CoD2x: HUD, a section of options_multi - settings of the FPS counter (cg_drawFPS, cg_drawFPSScale, cg_drawFPSPositionX / Y),
+// the lagometer, the compass (cg_hudCompassSize, cg_hudCompassOffsetX / Y), the game messages (iprintln and the killfeed:
+// cg_gameMessageScale, cg_gameMessageOffsetX / Y, con_gamemessagetime) and the chat (the two numbers of
+// cg_hudChatPosition as "cg_hudChatPosition[0]" / "[1]", cg_chatTime in seconds as "cg_chatTime/1000" - menu_dvar.cpp), offsets and positions in 640x480 units; applied at once
+// and saved. The preview is an item of options_multi.
+menuDef
+{
+	name options_hud
+	fullScreen 0
+	rect OPTIONS_WINDOW_POS OPTIONS_WINDOW_SIZE
+	disablecolor .5 .5 .5 1
+	focusColor GLOBAL_FOCUSED_COLOR
+	soundloop ""
+	onOpen
+	{
+		setdvar ui_background_gradient_show "1";
+		setdvar ui_hudPreview "1";
+	}
+	onClose
+	{
+		setdvar ui_hudPreview "0";
+	}
+	onESC
+	{
+		close options_multi;
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		origin HEADER_ORIGIN
+		forecolor 1 1 1 1
+		text "HUD"
+		textfont UI_FONT_NORMAL
+		textscale HEADER_SIZE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_SHOW_FPS"
+		rect 0 0 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_drawFPS"
+		// an enum of cgame (Off, Simple, Verbose, Time and Number, NumberMin of CoD2x - fps.cpp), a text out of a match: set by its names
+		dvarStrList { "@MENU_NO", "Off", "@COD2X_FPS_DETAILED", "Simple", "@COD2X_FPS_NUMBER", "Number", "@COD2X_FPS_NUMBER_MIN", "NumberMin" }
+		rect 0 0 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_FPS_SIZE"
+		rect 0 15 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_drawFPSScale" 1 0.25 4
+		rect 0 13 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_drawFPSScale_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_drawFPSScale" 1 0.25 4
+		rect 280 15 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_FPS_POSITION_X"
+		rect 0 30 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_drawFPSPositionX" 640 0 640
+		rect 0 28 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_drawFPSPositionX_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_drawFPSPositionX" 640 0 640
+		rect 280 30 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_FPS_POSITION_Y"
+		rect 0 45 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_drawFPSPositionY" 0 0 480
+		rect 0 43 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_drawFPSPositionY_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_drawFPSPositionY" 0 0 480
+		rect 280 45 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_SHOW_LAGOMETER"
+		rect 0 60 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "cg_drawLagometer"
+		rect 0 60 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the cause of a lag under the lagometer (cg_drawLagometerInfo, lagometer.cpp), disabled without the lagometer. The
+	// engine paints the value of a disabled control in its normal color: a gray copy that can not be clicked is shown instead.
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_LAGOMETER_DETAILS"
+		rect 0 75 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "cg_drawLagometer"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "cg_drawLagometerInfo"
+		rect 0 75 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "cg_drawLagometer"
+		showDvar { "1" }
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "cg_drawLagometerInfo"
+		rect 0 75 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor .5 .5 .5 1
+		dvartest "cg_drawLagometer"
+		hideDvar { "1" }
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_COMPASS_SIZE"
+		rect 0 90 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_hudCompassSize" 1 0.5 2
+		rect 0 88 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_hudCompassSize_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_hudCompassSize" 1 0.5 2
+		rect 280 90 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_COMPASS_OFFSET_X"
+		rect 0 105 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_hudCompassOffsetX" 0 -50 500
+		rect 0 103 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_hudCompassOffsetX_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_hudCompassOffsetX" 0 -50 500
+		rect 280 105 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_COMPASS_OFFSET_Y"
+		rect 0 120 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_hudCompassOffsetY" 0 -350 50
+		rect 0 118 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_hudCompassOffsetY_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_hudCompassOffsetY" 0 -350 50
+		rect 280 120 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_GAME_MESSAGE_SIZE"
+		rect 0 135 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_gameMessageScale" 1 0.5 3
+		rect 0 133 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_gameMessageScale_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_gameMessageScale" 1 0.5 3
+		rect 280 135 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_GAME_MESSAGE_OFFSET_X"
+		rect 0 150 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_gameMessageOffsetX" 0 0 400
+		rect 0 148 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_gameMessageOffsetX_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_gameMessageOffsetX" 0 0 400
+		rect 280 150 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_GAME_MESSAGE_OFFSET_Y"
+		rect 0 165 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_gameMessageOffsetY" 0 -240 240
+		rect 0 163 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_gameMessageOffsetY_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_gameMessageOffsetY" 0 -240 240
+		rect 280 165 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_GAME_MESSAGE_TIME"
+		rect 0 180 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "con_gamemessagetime" 5 1 15
+		rect 0 178 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name con_gamemessagetime_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "con_gamemessagetime" 5 1 15
+		rect 280 180 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CHAT_POSITION_X"
+		rect 0 195 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_hudChatPosition[0]" 5 0 400
+		rect 0 193 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_hudChatPositionX_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_hudChatPosition[0]" 5 0 400
+		rect 280 195 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CHAT_POSITION_Y"
+		rect 0 210 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_hudChatPosition[1]" 150 20 480
+		rect 0 208 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_hudChatPositionY_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_hudChatPosition[1]" 150 20 480
+		rect 280 210 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CHAT_TIME"
+		rect 0 225 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud
+		group grpControls
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "cg_chatTime/1000" 12 1 30
+		rect 0 223 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name cg_chatTime_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "cg_chatTime/1000" 12 1 30
+		rect 280 225 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	// Reset: the compass, the game messages and the chat (the cvars of cgame are texts out of a match, set to their defaults)
+	// The icon of "Press F to ..." (cg_cursorHints, CG_DrawCursorhint): 0 none, 1 size pulse, 2 one way size pulse,
+	// 3 alpha pulse, 4 static. A string list: out of a match the cvar is a text, in a match a number of cgame. The preview shows the icon with
+	// the animation (ownerdraw_hud_preview.cpp)
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CURSOR_HINTS"
+		rect 0 240 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_cursorHints"
+		dvarStrList { "@MENU_NO", "0", "@COD2X_CURSOR_HINTS_PULSE", "1", "@COD2X_CURSOR_HINTS_PULSE_ONE_WAY", "2", "@COD2X_CURSOR_HINTS_FADE", "3", "@COD2X_CURSOR_HINTS_STATIC", "4" }
+		rect 0 240 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// Color of the crosshair of the weapons instead of white (cg_crosshairColor, crosshair.cpp), the preview shows it
+	itemDef
+	{
+		name misc
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CROSSHAIR_COLOR"
+		rect 0 255 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name cg_crosshairColor_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker; forecolor is shown while the dvar is empty
+		dvar "cg_crosshairColor"
+		rect 180 256 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name hud_reset
+		text "@MENU_RESET"
+		type ITEM_TYPE_BUTTON
+		textscale .35
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		group grpsystem
+		rect 110 275 100 20
+		origin OPTIONS_ITEM_ORIGIN
+		textalign 1
+		textalignx 50
+		textaligny 14
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		visible 1
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		action { play "mouse_click"; setdvar ui_resetCommands "reset cg_drawFPSScale; reset cg_drawFPSPositionX; reset cg_drawFPSPositionY; reset cg_drawCompass; reset cg_hudCompassOffsetX; reset cg_hudCompassOffsetY; seta cg_hudCompassSize 1; reset cg_gameMessageScale; reset cg_gameMessageOffsetX; reset cg_gameMessageOffsetY; reset con_gamemessagetime; seta cg_hudChatPosition 5 150; seta cg_chatTime 12000; reset cg_cursorHints; reset cg_crosshairColor"; open cod2x_reset_confirm; }
+		mouseEnter { setitemcolor hud_reset backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor hud_reset backcolor UI_BUTTON_BACK_COLOR }
+	}
+}
+// CoD2x: End
+
+// CoD2x: Filmtweaks, a section of options_multi - color adjustment of the 3D scene (r_filmTweak*), applied at once and
+// saved. The preview (an item of options_multi) shows a picture of a map with the settings.
+menuDef
+{
+	name options_colors
+	fullScreen 0
+	rect OPTIONS_WINDOW_POS OPTIONS_WINDOW_SIZE
+	focusColor GLOBAL_FOCUSED_COLOR
+	disablecolor .5 .5 .5 1
+	soundloop ""
+	onOpen
+	{
+		setdvar ui_background_gradient_show "1";
+		setdvar ui_hudPreview "1";
+	}
+	onClose
+	{
+		setdvar ui_hudPreview "0";
+	}
+	onESC
+	{
+		close options_multi;
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		origin HEADER_ORIGIN
+		forecolor 1 1 1 1
+		text "Filmtweaks"
+		textfont UI_FONT_NORMAL
+		textscale HEADER_SIZE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_ENABLED"
+		rect 0 0 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "r_filmTweakEnable"
+		rect 0 0 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CONTRAST"
+		rect 0 15 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "r_filmTweakContrast" 1 0 2
+		rect 0 13 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name r_filmTweakContrast_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "r_filmTweakContrast" 1 0 2
+		rect 280 15 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@MENU_BRIGHTNESS"
+		rect 0 30 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "r_filmTweakBrightness" 0 -1 1
+		rect 0 28 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name r_filmTweakBrightness_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "r_filmTweakBrightness" 0 -1 1
+		rect 280 30 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_GAMMA"
+		rect 0 45 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "r_filmTweakGamma" 1 0.5 2
+		rect 0 43 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name r_filmTweakGamma_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "r_filmTweakGamma" 1 0.5 2
+		rect 280 45 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_SATURATION"
+		rect 0 60 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "r_filmTweakSaturation" 1 0 2
+		rect 0 58 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name r_filmTweakSaturation_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "r_filmTweakSaturation" 1 0 2
+		rect 280 60 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_SKY_SATURATION"
+		rect 0 75 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "r_filmTweakSkySaturation" 1 0 2
+		rect 0 73 OPTIONS_BIND_SIZE // CoD2x: 2 up, the slider is drawn lower than the texts of the rows
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_BIND_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// CoD2x: the value of the slider, like the mouse sensitivity has
+	itemDef
+	{
+		name r_filmTweakSkySaturation_textdisplay
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "r_filmTweakSkySaturation" 1 0 2
+		rect 280 75 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	// CoD2x: the color and the tints (r_filmTweakColor, r_filmTweakDarkTint, r_filmTweakLightTint: 3 numbers 0 - 2,
+	// 1 = no change) - a color box, a click opens the color picker (its brightness goes up to 2, ownerdraw_color_picker.cpp)
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_FILMTWEAK_COLOR"
+		rect 0 90 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name r_filmTweakColor_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker
+		dvar "r_filmTweakColor"
+		rect 180 91 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 1 1 1 1
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_DARK_TINT"
+		rect 0 105 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name r_filmTweakDarkTint_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker
+		dvar "r_filmTweakDarkTint"
+		rect 180 106 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 1 1 1 1
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name graphics
+		group grpSystem
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_LIGHT_TINT"
+		rect 0 120 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name r_filmTweakLightTint_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker
+		dvar "r_filmTweakLightTint"
+		rect 180 121 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 1 1 1 1
+		dvartest "r_filmTweakEnable"
+		enableDvar { "1" }
+		visible 1
+		decoration
+	}
+	// CoD2x: End
+	// Reset: all the cvars of the page
+	itemDef
+	{
+		name colors_reset
+		text "@MENU_RESET"
+		type ITEM_TYPE_BUTTON
+		textscale .35
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		group grpsystem
+		rect 110 265 100 20
+		origin OPTIONS_ITEM_ORIGIN
+		textalign 1
+		textalignx 50
+		textaligny 14
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		visible 1
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		action { play "mouse_click"; setdvar ui_resetCommands "reset r_filmTweakEnable; reset r_filmTweakContrast; reset r_filmTweakBrightness; reset r_filmTweakGamma; reset r_filmTweakSaturation; reset r_filmTweakSkySaturation; reset r_filmTweakColor; reset r_filmTweakDarkTint; reset r_filmTweakLightTint"; open cod2x_reset_confirm; }
+		mouseEnter { setitemcolor colors_reset backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor colors_reset backcolor UI_BUTTON_BACK_COLOR }
+	}
+}
+// CoD2x: End
+
+// CoD2x: Console, a section of options_multi - the colors of the console (cvars of the game, 4 numbers 0 .. 1 with the
+// opacity), applied at once and saved. The preview is an item of options_multi.
+menuDef
+{
+	name options_console
+	fullScreen 0
+	rect OPTIONS_WINDOW_POS OPTIONS_WINDOW_SIZE
+	focusColor GLOBAL_FOCUSED_COLOR
+	disablecolor .5 .5 .5 1
+	soundloop ""
+	onOpen
+	{
+		setdvar ui_hudPreview "2";
+		setdvar ui_background_gradient_show "1";
+	}
+	onClose
+	{
+		setdvar ui_hudPreview "0";
+	}
+	onESC
+	{
+		close options_multi;
+	}
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		origin HEADER_ORIGIN
+		forecolor 1 1 1 1
+		text "@COD2X_CONSOLE"
+		textfont UI_FONT_NORMAL
+		textscale HEADER_SIZE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name console
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CONSOLE_INPUT_BOX"
+		rect 0 0 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name con_inputBoxColor_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker; forecolor is shown while the dvar is empty
+		dvar "con_inputBoxColor"
+		rect 180 1 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 0.25 0.25 0.2 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name console
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CONSOLE_HINT_BOX"
+		rect 0 15 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name con_inputHintBoxColor_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker; forecolor is shown while the dvar is empty
+		dvar "con_inputHintBoxColor"
+		rect 180 16 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 0.4 0.4 0.35 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name console
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CONSOLE_OUTPUT_WINDOW"
+		rect 0 30 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name con_outputWindowColor_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker; forecolor is shown while the dvar is empty
+		dvar "con_outputWindowColor"
+		rect 180 31 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 0.35 0.35 0.3 0.75
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name console
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CONSOLE_SCROLL_BAR"
+		rect 0 45 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name con_outputBarColor_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker; forecolor is shown while the dvar is empty
+		dvar "con_outputBarColor"
+		rect 180 46 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 1 1 0.95 0.6
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name console
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_CONSOLE_SCROLL_SLIDER"
+		rect 0 60 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign OPTIONS_ITEM_ALIGN
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name con_outputSliderColor_color
+		ownerdraw 503 // UI_OWNERDRAW_COD2X_COLOR_BOX: the color of the dvar, a click opens the color picker; forecolor is shown while the dvar is empty
+		dvar "con_outputSliderColor"
+		rect 180 61 50 11
+		origin OPTIONS_ITEM_ORIGIN
+		forecolor 0.15 0.15 0.1 0.6
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name console_reset
+		text "@MENU_RESET"
+		type ITEM_TYPE_BUTTON
+		textscale .35
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		group grpsystem
+		rect 110 265 100 20
+		origin OPTIONS_ITEM_ORIGIN
+		textalign 1
+		textalignx 50
+		textaligny 14
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		visible 1
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		action { play "mouse_click"; setdvar ui_resetCommands "reset con_inputBoxColor; reset con_inputHintBoxColor; reset con_outputWindowColor; reset con_outputBarColor; reset con_outputSliderColor"; open cod2x_reset_confirm; }
+		mouseEnter { setitemcolor console_reset backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor console_reset backcolor UI_BUTTON_BACK_COLOR }
+	}
+}
+// CoD2x: End
+
+// CoD2x: Color picker, a popup opened by a color box (ownerdraw 503) for its cvar (ownerdraw_color_picker.cpp). The cvar is
+// set at once while picking; OK keeps it, Cancel and ESC set the value it had when the popup was opened.
+menuDef
+{
+	name cod2x_color_picker
+	fullscreen 0
+	rect 170 128 300 224
+	focusColor GLOBAL_FOCUSED_COLOR
+	style 1
+	border 1
+	popup
+	onESC
+	{
+		exec "colorpicker_cancel";
+		close cod2x_color_picker;
+	}
+	// Window
+	itemDef
+	{
+		rect 0 0 300 224
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .5 .5 .5 .5
+		forecolor 1 1 1 1
+		backcolor 0 0 0 .9
+		visible 1
+		decoration
+	}
+	// Title bar
+	itemDef
+	{
+		rect 2 2 296 22
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .1 .1 .1 .2
+		forecolor 1 1 1 1
+		backcolor 1 1 .3 .3
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@COD2X_PICK_COLOR"
+		style 0
+		textscale .3
+		textstyle 3
+		rect 150 19 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	// The picker: square, hue, opacity (a color with alpha) and the color with the value of the cvar (textscale of the value)
+	itemDef
+	{
+		ownerdraw 504 // UI_OWNERDRAW_COD2X_COLOR_PICKER
+		rect 14 34 272 150
+		textscale .25
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name colorpicker_ok
+		text "@MENU_OK"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 70 194 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor colorpicker_ok backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor colorpicker_ok backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; close cod2x_color_picker; }
+	}
+	itemDef
+	{
+		name colorpicker_cancel
+		text "@MENU_CANCEL"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 160 194 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor colorpicker_cancel backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor colorpicker_cancel backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; exec "colorpicker_cancel"; close cod2x_color_picker; }
+	}
+}
+// CoD2x: End
+
+// CoD2x: Reset of a page asks first: the Reset button sets ui_resetCommands (the reset commands of its page) and opens this
+// popup, Yes runs them (vstr ui_resetCommands).
+menuDef
+{
+	name cod2x_reset_confirm
+	fullscreen 0
+	rect 195 185 250 110
+	focusColor GLOBAL_FOCUSED_COLOR
+	style 1
+	border 1
+	popup
+	onESC
+	{
+		close cod2x_reset_confirm;
+	}
+	// Window
+	itemDef
+	{
+		rect 0 0 250 110
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .5 .5 .5 .5
+		forecolor 1 1 1 1
+		backcolor 0 0 0 .9
+		visible 1
+		decoration
+	}
+	// Title bar
+	itemDef
+	{
+		rect 2 2 246 22
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .1 .1 .1 .2
+		forecolor 1 1 1 1
+		backcolor 1 1 .3 .3
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@MENU_RESET"
+		style 0
+		textscale .3
+		textstyle 3
+		rect 125 19 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@COD2X_RESET_CONFIRM"
+		style 0
+		textscale .25
+		textstyle 3
+		rect 125 52 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name resetconfirm_yes
+		text "@MENU_YES"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 40 78 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor resetconfirm_yes backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor resetconfirm_yes backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; exec "vstr ui_resetCommands"; close cod2x_reset_confirm; }
+	}
+	itemDef
+	{
+		name resetconfirm_no
+		text "@MENU_NO"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 140 78 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor resetconfirm_no backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor resetconfirm_no backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; close cod2x_reset_confirm; }
+	}
+}
+// CoD2x: End
+
+}//

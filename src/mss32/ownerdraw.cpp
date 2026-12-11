@@ -6,6 +6,8 @@
  *   ownerdraw 401   Announcements and events of CoD2x in the main menu       ownerdraw_announcements.cpp
  *   ownerdraw 402   Changes of the available update of CoD2x                 ownerdraw_release_notes.cpp
  *   ownerdraw 403   Release notes of the CoD2x versions                      ownerdraw_release_notes.cpp
+ *   ownerdraw 404   Preview of the HUD settings in the options menu          ownerdraw_hud_preview.cpp
+ *   ownerdraw 405   Preview of the console colors in the options menu        ownerdraw_console_preview.cpp
  *
  * 501 ..: universal items, also for the menus of mods (they take their content from the dvar of the item)
  *   ownerdraw 501   Markdown text, scrolled, with links                      ownerdraw_text_md.cpp
@@ -24,6 +26,8 @@
 #include "editfield.h"
 #include "ownerdraw_announcements.h"
 #include "ownerdraw_color_picker.h"
+#include "ownerdraw_console_preview.h"
+#include "ownerdraw_hud_preview.h"
 #include "ownerdraw_release_notes.h"
 #include "ownerdraw_text_md.h"
 #include "ownerdraw_web_image.h"
@@ -47,6 +51,8 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
         case UI_OWNERDRAW_COD2X_ANNOUNCEMENTS:  ownerdraw_announcements_draw(draw); return;
         case UI_OWNERDRAW_COD2X_UPDATE_CHANGES: ownerdraw_release_notes_drawChanges(draw); return;
         case UI_OWNERDRAW_COD2X_VERSIONS:       ownerdraw_release_notes_drawVersions(draw); return;
+        case UI_OWNERDRAW_COD2X_HUD_PREVIEW:    ownerdraw_hud_preview_draw(draw); return;
+        case UI_OWNERDRAW_COD2X_CONSOLE_PREVIEW: ownerdraw_console_preview_draw(draw); return;
         case UI_OWNERDRAW_COD2X_TEXT_MD:        ownerdraw_text_md_itemDraw(draw); return;
         case UI_OWNERDRAW_COD2X_WEB_IMAGE:      ownerdraw_web_image_draw(draw); return;
         case UI_OWNERDRAW_COD2X_COLOR_BOX:      ownerdraw_color_picker_drawBox(draw); return;
