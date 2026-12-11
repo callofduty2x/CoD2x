@@ -6,6 +6,7 @@
 #include "../shared/cod2_dvars.h"
 #include "demo.h"
 #include "error.h"
+#include "lagometer.h"
 #include "radar.h"
 #include "text.h"
 #include "xray.h"
@@ -847,6 +848,7 @@ void drawing_end(int num) {
     //UI_DrawText("CoD2x Mod", INT_MAX, fontNormal, 10.0f, 50.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, 1.0f, colWhite, TEXT_STYLE_NORMAL);
 
     demo_drawing();
+    lagometer_record_draw();    // bar of the recording (command "lagometer"), in the game and in the menus, over the HUD
 
     uint32_t addr = *(uint32_t*)0x0068a2b8;
     ASM_CALL(RETURN_VOID, addr, 1, PUSH(num));

@@ -24,6 +24,9 @@
 #include "updater.h"
 #include "hwid.h"
 #include "radar.h"
+#include "lagometer.h"
+#include "system_load.h"
+#include "system_trace.h"
 #include "drawing.h"
 #include "text.h"
 #include "charset.h"
@@ -121,7 +124,10 @@ void hook_Com_Frame()
             renderer_unload();      // first of the renderer modules - waits for the render thread and removes the hooks
             xray_unload();
             filmtweak_unload();
+            lagometer_unload();
             frame_limiter_unload();
+            system_load_unload();   // after the modules that use them: stops their threads
+            system_trace_unload();
 
             hotreload_loadDLL();
             hook_insideComFrame = false;
@@ -143,6 +149,7 @@ void hook_Com_Frame()
         competitive_frame();
         cgame_frame();
         xray_frame();
+        lagometer_frame();
         debug_input_frame();    // debug builds only
         debug_screenshot_frame();   // debug builds only
     }
@@ -260,6 +267,8 @@ void hook_CL_Init() {
     demo_init();
     vmix_init();
     xray_init();
+    lagometer_init();
+    system_trace_init();    // stops a kernel trace left by a game that crashed while recording the lagometer
     debug_input_init(); // debug builds only: test input commands (aim, move, key, type, click)
     debug_screenshot_init(); // debug builds only: debug_screenshot command (back buffer into a BMP)
 
@@ -393,6 +402,7 @@ bool hook_patch() {
     language_patch();   // also language_str and language_assets
     font_patch();
     radar_patch();
+    lagometer_patch();
     demo_patch();
     vmix_patch();
     xray_patch();
