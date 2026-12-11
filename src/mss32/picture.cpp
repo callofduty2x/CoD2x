@@ -141,6 +141,25 @@ picture_t* picture_loadBmp(const uint8_t* data, size_t size)
 }
 
 /**
+ * Makes a picture of pixels made by the code: B, G, R, A, 4 bytes per pixel, the top row first. Drawn with its alpha
+ * channel. Returns NULL for a wrong size. The picture is freed with picture_free.
+ */
+picture_t* picture_loadPixels(const uint8_t* bgra, int width, int height)
+{
+    if (!bgra || width <= 0 || height <= 0 || width > PICTURE_MAX_SIZE || height > PICTURE_MAX_SIZE)
+        return NULL;
+
+    pictureData_t* picture = new pictureData_t();
+    picture->width = width;
+    picture->height = height;
+    picture->pixels.assign(bgra, bgra + (size_t)width * height * 4);
+
+    std::lock_guard<std::mutex> lock(picture_lock);
+    picture_all.push_back(picture);
+    return picture;
+}
+
+/**
  * Frees the picture. The render commands added in this frame can still draw it, so the memory and the
  * texture are freed at the start of the next frame (picture_frame).
  */

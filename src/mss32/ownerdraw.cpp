@@ -10,6 +10,8 @@
  * 501 ..: universal items, also for the menus of mods (they take their content from the dvar of the item)
  *   ownerdraw 501   Markdown text, scrolled, with links                      ownerdraw_text_md.cpp
  *   ownerdraw 502   Picture from the web                                     ownerdraw_web_image.cpp
+ *   ownerdraw 503   Color box of a cvar, opens the color picker              ownerdraw_color_picker.cpp
+ *   ownerdraw 504   Color picker (of the popup menu cod2x_color_picker)      ownerdraw_color_picker.cpp
  *
  * The menu item gives the position, size, padding of the text (textalignx / textaligny), text scale, color and
  * visibility.
@@ -21,6 +23,7 @@
 #include "drawing.h"
 #include "editfield.h"
 #include "ownerdraw_announcements.h"
+#include "ownerdraw_color_picker.h"
 #include "ownerdraw_release_notes.h"
 #include "ownerdraw_text_md.h"
 #include "ownerdraw_web_image.h"
@@ -46,6 +49,8 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
         case UI_OWNERDRAW_COD2X_VERSIONS:       ownerdraw_release_notes_drawVersions(draw); return;
         case UI_OWNERDRAW_COD2X_TEXT_MD:        ownerdraw_text_md_itemDraw(draw); return;
         case UI_OWNERDRAW_COD2X_WEB_IMAGE:      ownerdraw_web_image_draw(draw); return;
+        case UI_OWNERDRAW_COD2X_COLOR_BOX:      ownerdraw_color_picker_drawBox(draw); return;
+        case UI_OWNERDRAW_COD2X_COLOR_PICKER:   ownerdraw_color_picker_drawPicker(draw); return;
     }
     // CoD2x: End
 
@@ -81,11 +86,12 @@ void Item_Text_Paint_Win32(void* dc)
 // Quake 3, the functions are not named in the Windows build.
 void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
 {
-    // CoD2x: Mouse and scroll keys over the CoD2x texts (links, scrolling). The game gives the mouse wheel only to
-    // a list box. Every module gets the key (a released mouse button lets go of a held scrollbar).
+    // CoD2x: Mouse and scroll keys over the CoD2x texts (links, scrolling) and the color pickers. The game gives the mouse
+    // wheel only to a list box. Every module gets the key (a released mouse button lets go of a held scrollbar).
     bool used = ownerdraw_announcements_handleKey(menu, key, down);
     used |= ownerdraw_text_md_itemHandleKey(menu, key, down);
     used |= ownerdraw_release_notes_handleKey(menu, key, down);
+    used |= ownerdraw_color_picker_handleKey(menu, key, down);
     if (used)
         return NULL;
     // CoD2x: End

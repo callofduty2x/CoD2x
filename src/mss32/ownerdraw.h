@@ -13,6 +13,8 @@
 // 501 ..: universal items, also for the menus of mods
 #define UI_OWNERDRAW_COD2X_TEXT_MD          501
 #define UI_OWNERDRAW_COD2X_WEB_IMAGE        502
+#define UI_OWNERDRAW_COD2X_COLOR_BOX        503
+#define UI_OWNERDRAW_COD2X_COLOR_PICKER     504
 
 // Where and how a menu item is drawn: the arguments of UI_OwnerDraw
 struct ownerDraw_t {

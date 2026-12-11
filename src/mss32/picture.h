@@ -11,6 +11,7 @@ struct picture_t {
 };
 
 picture_t* picture_loadBmp(const uint8_t* data, size_t size);
+picture_t* picture_loadPixels(const uint8_t* bgra, int width, int height);
 void picture_free(picture_t* picture);
 void picture_draw(picture_t* picture, float x, float y, float w, float h, int horzAlign, int vertAlign);
 
