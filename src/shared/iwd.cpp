@@ -388,8 +388,10 @@ qboolean FS_iwIwd(char *iwd, const char *base)
 
     // CoD2x: the CoD2x IWD files (iw_CoD2x_NN, any number and test version) are files of the game for the client and
     // the server: they are not downloaded from a server and do not make the server modded
+    // (local buffers, not va(): fewer va() calls that could overwrite a caller's va() text)
+    char filename[MAX_QPATH];
     {
-        const char *filename = va("%s/" IWD_COD2X_PREFIX, base); // check if it starts with this
+        snprintf(filename, sizeof(filename), "%s/" IWD_COD2X_PREFIX, base); // check if it starts with this
         if ( !I_strnicmp(iwd, filename, strlen(filename)) )
             return qtrue;
     }
@@ -397,7 +399,7 @@ qboolean FS_iwIwd(char *iwd, const char *base)
     // Localized IWDs: client only content, on every server
     for ( i = 0; i < NUM_LOCALIZED_COD2X_IWDS; ++i )
     {
-        const char *filename = va("%s/" IWD_LOCALIZED_COD2X_PREFIX "%02d", base, i + 1); // check if it starts with this
+        snprintf(filename, sizeof(filename), "%s/" IWD_LOCALIZED_COD2X_PREFIX "%02d", base, i + 1); // check if it starts with this
         if ( !I_strnicmp(iwd, filename, strlen(filename)) )
             return qtrue;
     }
@@ -789,8 +791,15 @@ int CL_Disconnect_CMD_disconnect() {
 void FS_BuildOSPath_Internal(const char* base, const char* game, char* qpath, char* ospath, int32_t thread, int read_write) {
     //Com_Printf("FS_BuildOSPath_Internal: R/W=%c, base='%s', game='%s', qpath='%s'\n", read_write ? 'W' : 'R', base, game, qpath);
 
-    bool isConfig = com_playerProfile && stricmp(qpath, va("players/%s/config_mp.cfg", com_playerProfile->value.string)) == 0;
-    
+    // Not va(): this runs for every path of a file search, enough calls to wrap the va() ring buffer, so a caller's
+    // earlier va() text would be overwritten (cmd_map printed "Can't find map players/default/config_mp.cfg")
+    char configPath[MAX_QPATH];
+    bool isConfig = false;
+    if (com_playerProfile) {
+        snprintf(configPath, sizeof(configPath), "players/%s/config_mp.cfg", com_playerProfile->value.string);
+        isConfig = stricmp(qpath, configPath) == 0;
+    }
+
     // Always use "main" folder for config_mp.cfg
     if (isConfig) {
         //Com_Printf("FS_BuildOSPath_Internal: Changed game from '%s' to 'main'\n", game);
