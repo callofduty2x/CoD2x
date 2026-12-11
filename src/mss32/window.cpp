@@ -17,7 +17,6 @@
 #define vid_xpos                    (*((dvar_t**)0x00d77158))
 #define vid_ypos                    (*((dvar_t**)0x00d77150))
 #define r_fullscreen                (*((dvar_t**)0x00d77128))
-#define r_autopriority              (*((dvar_t**)0x00d77130))
 #define in_mouse                    (*((dvar_t**)0x00d52a4c))
 #define cl_bypassMouseInput         (*((dvar_t**)0x006067d0))   // 1 = control ingame mouse movement even if menu is opened
 
@@ -41,9 +40,6 @@
 #define menu_cursorY                (ui_displayContext->cursory)
 #define menu_loaded                 (ui_displayContext->menuCount > 0)  // menus are loaded (Q3 UI_MouseEvent: Menu_Count() > 0)
 
-#define win_hwnd                    (*((HWND*)0x00d7713c))
-#define win_isActivated             (*((int*)0x00d77144))
-#define win_isMinimized             (*((int*)0x00d77148))
 #define win_wheelRool               (*((UINT*)0x00d7712c))
 
 dvar_t* m_debug;
@@ -421,6 +417,14 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
             break;
         }
 
+        // The original sets the idle priority when the window loses the focus and the normal one when it gets it back (r_autopriority).
+        // CoD2x: r_autopriority is removed, the priority is only set by com_priority (affinity.cpp).
+        case WM_SETFOCUS:
+        case WM_KILLFOCUS: {
+            callOriginal = false;
+            break;
+        }
+
     }
 
     if (!callOriginal) {
@@ -695,7 +699,6 @@ void window_init() {
     vid_xpos = Dvar_RegisterInt("vid_xpos", 3, -100000, 100000, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     vid_ypos = Dvar_RegisterInt("vid_ypos", 22, -100000, 100000, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     r_fullscreen = Dvar_RegisterBool("r_fullscreen", true, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_LATCH | DVAR_CHANGEABLE_RESET));
-    r_autopriority = Dvar_RegisterBool("r_autopriority", false, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     
     m_enable = Dvar_RegisterBool("m_enable", true, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
     m_debug = Dvar_RegisterBool("m_debug", false, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));

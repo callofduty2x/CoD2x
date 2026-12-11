@@ -64,6 +64,11 @@ struct field_t {
 // replaces the one at the cursor. Non-zero = overstrike.
 #define key_overstrikeMode            (**((int32_t**)0x005cdd28))
 
+// Window of the game (Windows)
+#define win_hwnd                      (*((HWND*)0x00d7713c))
+#define win_isActivated               (*((int*)0x00d77144)) // the window is in front and not minimized (WM_ACTIVATE)
+#define win_isMinimized               (*((int*)0x00d77148))
+
 // Clock and FPS limiter of Com_Frame (Windows)
 #define com_maxfps                    (*((dvar_t**)0x00c28b10)) // int, 0 = no limit
 #define com_frameTime                 (*((int*)0x00c28b14)) // Sys_Milliseconds of the frame, from Com_EventLoop
