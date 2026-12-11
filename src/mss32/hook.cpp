@@ -12,6 +12,7 @@
 #include "affinity.h"
 #include "timer.h"
 #include "frame_limiter.h"
+#include "fpstune.h"
 #include "hotreload.h"
 #include "exception.h"
 #include "freeze.h"
@@ -125,6 +126,7 @@ void hook_Com_Frame()
             xray_unload();
             filmtweak_unload();
             lagometer_unload();
+            fpstune_unload();
             frame_limiter_unload();
             system_load_unload();   // after the modules that use them: stops their threads
             system_trace_unload();
@@ -150,6 +152,7 @@ void hook_Com_Frame()
         cgame_frame();
         xray_frame();
         lagometer_frame();
+        fpstune_frame();
         debug_input_frame();    // debug builds only
         debug_screenshot_frame();   // debug builds only
     }
@@ -269,6 +272,7 @@ void hook_CL_Init() {
     xray_init();
     lagometer_init();
     system_trace_init();    // stops a kernel trace left by a game that crashed while recording the lagometer
+    fpstune_init();
     debug_input_init(); // debug builds only: test input commands (aim, move, key, type, click)
     debug_screenshot_init(); // debug builds only: debug_screenshot command (back buffer into a BMP)
 

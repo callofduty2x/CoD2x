@@ -323,6 +323,16 @@ static_assert((sizeof(gentity_t) == 560));
 
 
 
+// Throws a grenade: spawns the missile of the grenade weapon at start with the velocity dir (units per second), owned by
+// self (damage, kill message). It explodes time ms later - a smoke grenade only after it lies on the ground. A player
+// who held the grenade before the throw has the rest of his fuse time used instead. Returns the missile.
+// 005220e0    struct gentity_s* fire_grenade(struct gentity_s* self @ ecx, float* start, float* dir @ eax, int32_t grenadeWPID, int32_t time)
+inline gentity_t* fire_grenade(gentity_t* self, const float* start, const float* dir, int grenadeWPID, int time) {
+    gentity_t* ret;
+    ASM_CALL(RETURN(ret), ADDR(0x005220e0, 0x0810e68e), WL(3, 5), WL(ECX, PUSH)(self), PUSH(start), WL(EAX, PUSH)(dir), PUSH(grenadeWPID), PUSH(time));
+    return ret;
+}
+
 // Spawns a temporary entity at origin (snapped to integers) that only carries the event to clients and is freed after it.
 // Returns the entity so the caller can fill the event parameters (eventParm, surfType, ...).
 // 0050ff70    struct gentity_s* G_TempEntity(float const* origin, int32_t event)
