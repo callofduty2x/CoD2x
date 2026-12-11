@@ -20,6 +20,7 @@
 #include "charset.h"
 
 #include <windows.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "shared.h"
@@ -44,10 +45,19 @@ bool charset_isUtf8()
     return charset_isUtf8CodePage(language_getTextCodePage());
 }
 
-// Code page of WM_CHAR: the ANSI code page of the language of the keyboard layout
+// Code page of WM_CHAR: the ANSI code page of the language of the keyboard layout. The layout is its KLID ("00000405" =
+// Czech, "00010405" Czech QWERTY), not the input language: the input language English (United States) with the Czech
+// keyboard (HKL 0x04050409) types "č" as 0xE8 of cp1250, not of the cp1252 of English. The input language is used when
+// the KLID can not be read.
 static UINT charset_getKeyboardCodePage()
 {
-    LCID lcid = MAKELCID(LOWORD((UINT_PTR)GetKeyboardLayout(0)), SORT_DEFAULT);
+    char layoutName[KL_NAMELENGTH];
+    LANGID language = 0;
+    if (GetKeyboardLayoutNameA(layoutName))
+        language = LOWORD(strtoul(layoutName, NULL, 16));
+    if (!language)
+        language = LOWORD((UINT_PTR)GetKeyboardLayout(0));
+    LCID lcid = MAKELCID(language, SORT_DEFAULT);
     UINT codePage = 0;
     if (!GetLocaleInfoA(lcid, LOCALE_IDEFAULTANSICODEPAGE | LOCALE_RETURN_NUMBER, (LPSTR)&codePage, sizeof(codePage)) || codePage == 0)
         return GetACP();

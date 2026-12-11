@@ -213,6 +213,7 @@ It focuses on fixing bugs and adding new features to the game.
 - Missing zPAM iwds are downloaded directly from `https://cod2x.me/zpam`, even if the server has `sv_wwwDownload` disabled. If the file is not there, the client asks the server for it as usual. Requires `cl_allowDownload 1` and `cl_wwwDownload 1`.
 - Smarter IWD handling and configs: always use `main/config_mp.cfg`; improved filtering to prevent sum/name mismatch; for demos only IWDs used at record-time are loaded; for listen servers only the latest zPAM files are loaded; assets in `movie` are included for demo playback; automatic extraction of `iw_CoD2x_01.iwd`.
 - Menu files: a slider (`ITEM_TYPE_SLIDER`) and its value (`ITEM_TYPE_DECIMALFIELD`) work also with one number of a cvar with more numbers (`dvarfloat "cg_hudChatPosition[1]" 150 20 480`), with a divided value (`dvarfloat "cg_chatTime/1000" 12 1 30`, milliseconds as seconds) and with integer cvars (a slider of an integer cvar crashed the game)
+- Typed letters of a keyboard layout of another language than the input language (Czech keyboard with the input language English: "č" was typed as "è") are read in the code page of the keyboard layout
 - Cvar to disable saving changes to config via cvar `com_writeConfig`
 - Allow scanning 32 LAN servers instead of 4
 
