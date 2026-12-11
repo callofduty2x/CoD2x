@@ -42,6 +42,14 @@ struct font_t { // Font_s, the data of a fontHandle_t
 typedef fontHandle_t* (__cdecl *R_RegisterFont_t)(const char* name, int imageTrack);
 #define gfx_funcs_R_RegisterFont        (*((R_RegisterFont_t*)0x0068a2e0))
 
+// Text functions of the renderer in gfx_funcs, in real screen pixels (text.cpp puts the ones of CoD2x there)
+typedef int   (__cdecl *R_TextWidth_t)(const char* text, int maxChars, fontHandle_t* font);
+typedef int   (__cdecl *R_TextHeight_t)(fontHandle_t* font);
+typedef void  (__cdecl *R_DrawText_t)(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style);
+#define gfx_funcs_R_TextWidth           (*((R_TextWidth_t*)0x0068a314))
+#define gfx_funcs_R_TextHeight          (*((R_TextHeight_t*)0x0068a318))
+#define gfx_funcs_R_DrawText            (*((R_DrawText_t*)0x0068a31c))
+
 extern vec4_t colWhite;
 extern vec4_t colBlack;
 extern vec4_t colRed;

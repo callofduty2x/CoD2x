@@ -132,6 +132,31 @@ static fontHandle_t** font_getRegistered(int* count)
     return (fontHandle_t**)(gfx + (0x101ce848 - 0x10000000));
 }
 
+// Image track of the last registered font, for the fonts registered later by CoD2x (font_getDevFont)
+static int font_imageTrack = -1;
+
+/**
+ * The font of the FPS counter and other development texts of cgame ("fonts/bigDevFont"). cgame registers it in a match;
+ * out of a match (the preview of the HUD settings) it is registered here when the renderer has room - cgame gets the
+ * same font then, the number of fonts in a match does not change. NULL when it can not be registered.
+ */
+fontHandle_t* font_getDevFont()
+{
+    static const char* path = "fonts/bigDevFont";
+    int count = 0;
+    fontHandle_t** fonts = font_getRegistered(&count);
+    if (!fonts || count < 0 || count > FONT_RENDERER_MAX)
+        return NULL;
+    for (int i = 0; i < count; i++) {
+        const font_t* font = (const font_t*)fonts[i];
+        if (font && font->fontName && stricmp(font->fontName, path) == 0)
+            return fonts[i];
+    }
+    if (count >= FONT_RENDERER_MAX || font_imageTrack < 0 || !font_fileExists(path))
+        return NULL;
+    return gfx_funcs_R_RegisterFont(path, font_imageTrack);
+}
+
 // Registers the unified font with the fonts of the main menu (they are registered again after vid_restart; a font
 // registered before returns the same handle). The renderer has 16 fonts, the game uses 15 - not registered when the
 // renderer has no room (the "^U" texts are then drawn by the engine).
@@ -200,6 +225,8 @@ static fontHandle_t* RegisterFontHack_Win32(const char* defaultPath, int imageTr
 // 1000bd00 (gfx)    Font_s* R_RegisterFont(char* name, int32_t imageTrack)
 static fontHandle_t* R_RegisterFont(const char* name, int imageTrack)
 {
+    font_imageTrack = imageTrack;
+
     // CoD2x: the console font of the language of the texts like the menus (font_getPath; CL_InitRenderer does not have
     // czech and the text languages); a missing one: the font of CL_InitRenderer
     char path[256];

@@ -20,6 +20,9 @@ bool font_hasStyle(int style, const char* folder);
 // fonts draw them) or if the CoD2x language IWD does not have it. Registered with the fonts of the main menu.
 const font_t* font_getUnicode();
 
+// The font of the FPS counter of the game ("fonts/bigDevFont"), registered when cgame did not do it yet; NULL without it
+fontHandle_t* font_getDevFont();
+
 void font_frame();
 void font_init();
 void font_patch();

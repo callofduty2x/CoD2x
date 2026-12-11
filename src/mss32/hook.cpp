@@ -43,6 +43,7 @@
 #include "teamcolor.h"
 #include "ownerdraw_color_picker.h"
 #include "ownerdraw_release_notes.h"
+#include "fps.h"
 #include "ownerdraw_text_md.h"
 #include "ownerdraw_web_image.h"
 #include "language.h"
@@ -271,6 +272,7 @@ void hook_CL_Init() {
     filmtweak_init();
     picture_init();
     ownerdraw_release_notes_init();
+    fps_init();
     language_init();
     font_init();
     radar_init();
@@ -414,6 +416,7 @@ bool hook_patch() {
     menu_list_patch();
     teamcolor_patch();
     crosshair_patch();
+    fps_patch();
     charset_patch();
     chat_patch();
     editfield_patch();

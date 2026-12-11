@@ -112,18 +112,13 @@ static bool text_literal = false;
 // Renderer functions, copied by the engine into the table gfx_funcs (0x0068a1e8) after the renderer is loaded
 typedef void  (__cdecl *R_AddCmdDrawStretchPic_t)(float x, float y, float w, float h, float s0, float t0, float s1, float t1, const float* color, void* material);
 typedef float (__cdecl *R_NormalizedTextScale_t)(fontHandle_t* font, float scale);
-typedef int   (__cdecl *R_TextWidth_t)(const char* text, int maxChars, fontHandle_t* font);
-typedef int   (__cdecl *R_TextHeight_t)(fontHandle_t* font);
-typedef void  (__cdecl *R_DrawText_t)(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style);
 typedef int   (__cdecl *R_ConsoleTextWidth_t)(const uint16_t* text, int textLen, fontHandle_t* font);
 typedef void  (__cdecl *R_DrawConsoleText_t)(const uint16_t* text, int textLen, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style);
 typedef void  (__cdecl *R_AddCmdDrawTextWithCursor_t)(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style, int cursorPos, char cursor);
 
 #define gfx_funcs_R_AddCmdDrawStretchPic     (*((R_AddCmdDrawStretchPic_t*)0x0068a294))
 #define gfx_funcs_R_NormalizedTextScale      (*((R_NormalizedTextScale_t*)0x0068a310))
-#define gfx_funcs_R_TextWidth                (*((R_TextWidth_t*)0x0068a314))
-#define gfx_funcs_R_TextHeight               (*((R_TextHeight_t*)0x0068a318))
-#define gfx_funcs_R_DrawText                 (*((R_DrawText_t*)0x0068a31c))
+// R_TextWidth, R_TextHeight, R_DrawText: drawing.h
 #define gfx_funcs_R_ConsoleTextWidth         (*((R_ConsoleTextWidth_t*)0x0068a324))
 #define gfx_funcs_R_DrawConsoleText          (*((R_DrawConsoleText_t*)0x0068a328))
 #define gfx_funcs_R_AddCmdDrawTextWithCursor (*((R_AddCmdDrawTextWithCursor_t*)0x0068a32c))
