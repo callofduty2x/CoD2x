@@ -51,6 +51,8 @@
 
 #define DEBUG_INPUT_HOLDS               16
 #define DEBUG_INPUT_MAX_TYPE            200     // characters per type command, the system event queue has 256 events
+#define DEBUG_INPUT_REPEAT_DELAY        500     // ms a held key waits before its first repeat, like the keyboard of Windows
+#define DEBUG_INPUT_REPEAT_INTERVAL     33      // ms between the repeats of a held key
 
 // A held button command ("+attack", released with "-attack") or key (command empty)
 struct debugInputHold_t {
@@ -58,6 +60,7 @@ struct debugInputHold_t {
     char command[32];
     int key;
     DWORD releaseTime;          // GetTickCount
+    DWORD repeatTime;           // a held key: next repeat (another down event, like the keyboard sends)
 };
 static debugInputHold_t debug_input_holds[DEBUG_INPUT_HOLDS];
 
@@ -307,6 +310,7 @@ static void debug_input_hold(const char* command, int key, int ms) {
     snprintf(slot->command, sizeof(slot->command), "%s", command ? command : "");
     slot->key = key;
     slot->releaseTime = release;
+    slot->repeatTime = GetTickCount() + DEBUG_INPUT_REPEAT_DELAY;
     debug_input_holdSet(slot, true);
     if (!command && ms <= 0) {
         debug_input_holdSet(slot, false);
@@ -742,6 +746,10 @@ void debug_input_frame() {
         if (h.active && (int)(now - h.releaseTime) >= 0) {
             h.active = false;
             debug_input_holdSet(&h, false);
+        } else if (h.active && !h.command[0] && (int)(now - h.repeatTime) >= 0) {
+            // A held key repeats like on the keyboard: another down event
+            h.repeatTime = now + DEBUG_INPUT_REPEAT_INTERVAL;
+            debug_input_holdSet(&h, true);
         }
     }
 
