@@ -1,0 +1,15 @@
+// Russian translation of CoD2 duhoc_platform.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USEROPE
+LANG_RUSSIAN        "Чтобы подняться по веревке, нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+
+REFERENCE           MOVEUPROPE_PC
+LANG_RUSSIAN        "Чтобы подняться по веревке, нажмите клавишу движения вперед ([&&1])."
+
+REFERENCE           USETHERMITE
+LANG_RUSSIAN        "Чтобы установить гранату с термитом, нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+
+ENDMARKER

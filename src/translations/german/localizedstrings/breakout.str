@@ -1,0 +1,33 @@
+// German translation of CoD2 breakout.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ASSEMBLE_CPT_PRC
+LANG_GERMAN         "Treffen Sie sich mit Cpt. Price an einem sichereren Ort."
+
+REFERENCE           ELIMINATE_THE_ENEMY_MORTAR
+LANG_GERMAN         "Schalten Sie die deutschen Mörserteams aus [&&1 übrig]."
+
+REFERENCE           CAPTURE_FIELDHQ
+LANG_GERMAN         "Nehmen Sie das deutsche Feld-HQ ein."
+
+REFERENCE           REGROUP_CPT_PRC_END
+LANG_GERMAN         "Treffen Sie sich wieder mit Captain Price."
+
+REFERENCE           HOLD_HQ
+LANG_GERMAN         "Halten Sie das deutsche HQ, bis Sie abgelöst werden."
+
+REFERENCE           ELIMINATE_TIGER_TANK
+LANG_GERMAN         "Schalten Sie den Tiger-Panzer aus."
+
+REFERENCE           REGROUP_CPT_PRC
+LANG_GERMAN         "Treffen Sie sich mit Cpt. Price in der Küche."
+
+REFERENCE           REINFORCEMENTS
+LANG_GERMAN         "Verstärkungen: "
+
+REFERENCE           EXPLOSIVES_PLANTED
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+
+ENDMARKER

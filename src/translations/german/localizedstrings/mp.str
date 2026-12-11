@@ -1,0 +1,780 @@
+// German translation of CoD2 mp.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           KILLCAM
+LANG_GERMAN         "ABSCHUSSKAMERA"
+
+REFERENCE           ROUNDCAM
+LANG_GERMAN         "RUNDENKAMERA"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_GERMAN         "Start der neuen Runde ..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_GERMAN         "Mit Angriff überspringen"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_GERMAN         "Mit Benutzen überspringen"
+
+REFERENCE           AMERICAN_FORCES
+LANG_GERMAN         "Amerikanische Einheiten"
+
+REFERENCE           BRITISH_FORCES
+LANG_GERMAN         "Britische Einheiten"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_GERMAN         "Russische Einheiten"
+
+REFERENCE           GERMAN_FORCES
+LANG_GERMAN         "Deutsche Einheiten"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_GERMAN         "M1A1 Karabiner ist eine eingeschränkte Waffe."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_GERMAN         "M1 Garand ist eine eingeschränkte Waffe."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_GERMAN         "Thompson ist eine eingeschränkte Waffe."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_GERMAN         "BAR ist eine eingeschränkte Waffe."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_GERMAN         "Springfield ist eine eingeschränkte Waffe."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_GERMAN         "Lee-Enfield ist eine eingeschränkte Waffe."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_GERMAN         "Sten ist eine eingeschränkte Waffe."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_GERMAN         "Bren LMG ist eine eingeschränkte Waffe."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_GERMAN         "Springfield ist eine eingeschränkte Waffe."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_GERMAN         "Mosin-Nagant ist eine eingeschränkte Waffe."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_GERMAN         "PPSh ist eine eingeschränkte Waffe."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_GERMAN         "Zielfernrohr-Mosin-Nagant ist eine eingeschränkte Waffe."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_GERMAN         "Kar98k ist eine eingeschränkte Waffe."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_GERMAN         "MP40 ist eine eingeschränkte Waffe."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_GERMAN         "MP44 ist eine eingeschränkte Waffe."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_GERMAN         "Zielfernrohr-Kar98k ist eine eingeschränkte Waffe."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_GERMAN         "Panzerfaust ist eine eingeschränkte Waffe."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_GERMAN         "Panzerschreck ist eine eingeschränkte Waffe."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_GERMAN         "M9 Bazooka ist eine eingeschränkte Waffe."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_GERMAN         "Browning Kal .30 ist eine eingeschränkte Waffe."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_GERMAN         "M1897 Trench Gun ist eine eingeschränkte Waffe."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_GERMAN         "M3 Grease Gun ist eine eingeschränkte Waffe."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_GERMAN         "DP ist eine eingeschränkte Waffe."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_GERMAN         "Unbekannte Waffe gewählt."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_GERMAN         "Drücken Sie Angriff zum Wiedereinstieg"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_GERMAN         "Drücken Sie Benutzen zum Wiedereinstieg"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_GERMAN         "Drücken Sie [[{+activate}]]\nzum Wiedereinstieg"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_GERMAN         "Drücken Sie [[{+activate}]] zum Überspringen"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_GERMAN         "Drücken Sie [[{+usereload}]]\nzum Wiedereinstieg"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_GERMAN         "Drücken Sie [[{+usereload}]] zum Überspringen"
+
+REFERENCE           CONNECTED
+LANG_GERMAN         "&&1 hat sich angeschlossen"
+
+REFERENCE           DISCONNECTED
+LANG_GERMAN         "&&1 hat sich abgemeldet"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_GERMAN         "Punktelimit erreicht."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_GERMAN         "Rundenlimit erreicht."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_GERMAN         "Zeitlimit erreicht."
+
+REFERENCE           ALLIES_WIN
+LANG_GERMAN         "Die Alliierten gewinnen!"
+
+REFERENCE           AXIS_WIN
+LANG_GERMAN         "Die Achsenmächte gewinnen!"
+
+REFERENCE           WINS
+LANG_GERMAN         "&&1 gewinnt!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_GERMAN         "Das Spiel endet unentschieden!"
+
+REFERENCE           JOINED_ALLIES
+LANG_GERMAN         "&&1 hat sich den Alliierten angeschlossen"
+
+REFERENCE           JOINED_AXIS
+LANG_GERMAN         "&&1 hat sich den Achsenmächten angeschlossen"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_GERMAN         "Teambeschuss ist nicht gestattet!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_GERMAN         "Sie steigen mit der Waffe &&1 als Alliierter wieder ein"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_GERMAN         "Sie steigen mit der Waffe &&1 als Alliierter wieder ein"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_GERMAN         "Sie steigen mit der Waffe &&1 als Mitglied der Achsenmächte wieder ein"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_GERMAN         "Sie steigen mit der Waffe &&1 als Mitglied der Achsenmächte wieder ein"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_GERMAN         "Sie steigen mit der Waffe &&1 wieder ein"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_GERMAN         "Sie steigen mit der Waffe &&1 wieder ein"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_GERMAN         "Beim nächsten Alliierten-Wiedereinstieg haben Sie die Waffe &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_GERMAN         "Beim nächsten Alliierten-Wiedereinstieg haben Sie die Waffe &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_GERMAN         "Beim nächsten Achsenmächte-Wiedereinstieg haben Sie die Waffe &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_GERMAN         "Beim nächsten Achsenmächte-Wiedereinstieg haben Sie die Waffe &&1"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_GERMAN         "Die Teams werden nächste Runde ausgeglichen."
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_GERMAN         "Die Teams werden in &&1 Sekunden ausgeglichen."
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_GERMAN         "Auto-Teamausgleich"
+
+REFERENCE           VOTE_CALLED
+LANG_GERMAN         "Abstimmung verlangt:  "
+
+REFERENCE           VOTE_YES
+LANG_GERMAN         "(F1) Ja:  "
+
+REFERENCE           VOTE_NO
+LANG_GERMAN         "(F2)  Nein:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_GERMAN         "Kartenneustart"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_GERMAN         "Nächste Karte"
+
+REFERENCE           CALLEDAVOTE
+LANG_GERMAN         "&&1 hat eine Abstimmung verlangt."
+
+REFERENCE           VOTECAST
+LANG_GERMAN         "Abstimmung läuft."
+
+REFERENCE           VOTEPASSED
+LANG_GERMAN         "Abstimmung akzeptiert."
+
+REFERENCE           VOTEFAILED
+LANG_GERMAN         "Abstimmung gescheitert."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_GERMAN         "Zuschauer können keine Abstimmung verlangen."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_GERMAN         "Zuschauer können nicht abstimmen."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_GERMAN         "Keine Abstimmung im Gange."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_GERMAN         "Es läuft bereits eine Abstimmung."
+
+REFERENCE           MAXVOTESCALLED
+LANG_GERMAN         "Sie haben das Abstimmungsmaximum erreicht."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_GERMAN         "Ungültiger Spieltyp."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_GERMAN         "Ungültige Abstimmung."
+
+REFERENCE           VOTECOMMANDS
+LANG_GERMAN         "Abstimmungsbefehle: map_restart, map_rotate, map <mapname>, g_gametype <typename>, typemap <typename> <mapname>, kick <player>, clientkick <clientnum>, tempBanUser <player>, tempBanClient <clientNum>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_GERMAN         "Karte wechseln: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_GERMAN         "Spieltyp: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_GERMAN         "Rauswurf: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_GERMAN         "Spieler temporär bannen: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_GERMAN         "Der Server verfügt nicht über diese Karte."
+
+REFERENCE           UNKNOWN
+LANG_GERMAN         "Unbekannt"
+
+REFERENCE           FIRSTSQUAD
+LANG_GERMAN         "1. Trupp"
+
+REFERENCE           SECONDSQUAD
+LANG_GERMAN         "2. Trupp"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_GERMAN         "Die Höhepunkte"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_GERMAN         "Pistolen-Abschuss"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_GERMAN         "Nahkampf-Ausschalten"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_GERMAN         "Fernschuss"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_GERMAN         "Nieder!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_GERMAN         "Volltreffer"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_GERMAN         "Letzter Treffer"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_GERMAN         "Mehrfachtreffer"
+
+REFERENCE           BEACON
+LANG_GERMAN         "Funksender"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_GERMAN         "Beschaffen Sie den Funksender (gelber Stern) und bringen Sie ihn zum Landhaus (blaues Quadrat)."
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_GERMAN         "Verteidigen Sie den Funksender (gelber Stern) vor den Achsenmächten. Halten Sie ihn vom Landhaus fern (blaues Quadrat)."
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_GERMAN         "Achsenmächte: Beschaffen Sie den Funksender (gelber Stern) und bringen Sie ihn zum Landhaus (blaues Quadrat).\nAlliierte: Verteidigen Sie den Funksender (gelber Stern) vor den Achsenmächten. Halten Sie ihn vom Landhaus fern (blaues Quadrat)."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_GERMAN         "Sie wechselten zum Teamausgleich zu den Deutschen."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_GERMAN         "Sie wechselten zum Teamausgleich zu den Briten."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_GERMAN         "Sie wechselten zum Teamausgleich zu den Russen."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_GERMAN         "Sie wechselten zum Teamausgleich zu den Amerikanern."
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_GERMAN         "Ein Anschluss bei den Deutschen führt zu einer nicht ausgewogenen Spielerzahl. Wählen Sie die &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_GERMAN         "Ein Anschluss bei den Russen führt zu einer nicht ausgewogenen Spielerzahl. Wählen Sie 'Deutsche'."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_GERMAN         "Ein Anschluss bei den Briten führt zu einer nicht ausgewogenen Spielerzahl. Wählen Sie 'Deutsche'."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_GERMAN         "Ein Anschluss bei den Amerikanern führt zu einer nicht ausgewogenen Spielerzahl. Wählen Sie 'Deutsche'."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_GERMAN         "Ein Anschluss bei den Deutschen führt zu einer nicht ausgewogenen Spielerzahl."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_GERMAN         "Ein Anschluss an die &&1 führt zu einer nicht ausgewogenen Spielerzahl. Wählen Sie 'Deutsche'."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_GERMAN         "Ein Anschluss an die &&1 führt zu einer nicht ausgewogenen Spielerzahl."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_GERMAN         "Beschaffen Sie die Artilleriekarte (gelber Stern) und bringen Sie sie zum hölzernen Farmtor (blaues Quadrat)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_GERMAN         "Verteidigen Sie die Artilleriekarte (gelber Stern). Verhindern Sie, dass die Alliierten sie zum hölzernen Farmtor bringen (blaues Quadrat)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_GERMAN         "Alliierte: Beschaffen Sie die Artilleriekarte (gelber Stern) und bringen Sie sie zum hölzernen Farmtor (blaues Quadrat).\nAchsenmächte: Verteidigen Sie die Artilleriekarte (gelber Stern). Verhindern Sie, dass die Alliierten sie zum hölzernen Farmtor bringen (blaues Quadrat)."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_GERMAN         "Stehlen Sie die Artilleriekarte der Deutschen.\nBringen Sie sie zum hölzernen Farmtor.\nDie Artilleriekarte ist der gelbe Stern auf dem Kompass.\nDas hölzerne Farmtor ist das blaue Quadrat."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_GERMAN         "Verteidigen Sie die Artilleriekarte vor den Alliierten.\nDie Alliierten dürfen Sie nicht zum hölzernen Farmtor bringen.\nDie Artilleriekarte ist der gelbe Stern auf dem Kompass.\nDas hölzerne Farmtor ist das blaue Quadrat."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_GERMAN         "Schalten Sie die anderen Spieler aus."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_GERMAN         "Schalten Sie alle Spieler der Achsenmächte aus."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_GERMAN         "Schalten Sie alle Spieler der Alliierten aus."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_GERMAN         "Alliierte: Schalten Sie alle Spieler der Achsenmächte aus.\nAchsenmächte: Schalten Sie alle Spieler der Alliierten aus."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_GERMAN         "Die Achsenmächte haben das alliierte HQ geschlossen."
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_GERMAN         "Die Alliierten haben das Achsenmächte-HQ geschlossen."
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_GERMAN         "Die Alliierten haben ihr HQ eingerichtet"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_GERMAN         "Die Achsenmächte haben ihr HQ eingerichtet"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_GERMAN         "Punkten Sie, indem Sie die feindliche Flagge stehlen und mit dieser Ihre eigene berühren. Das Team, das die Flagge zuerst &&1-mal einnimmt, gewinnt."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_GERMAN         "Punkten Sie, indem Sie die feindliche Flagge stehlen und mit dieser Ihre eigene berühren. "
+
+REFERENCE           OBJ_TEXT
+LANG_GERMAN         "Sie punkten durch das Einnehmen und Verteidigen neutraler HQs für 2 Minuten oder durch Zerstören des feindlichen HQs. Das erste Team mit &&1 Punkten gewinnt."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_GERMAN         "Sie punkten durch das Einnehmen und Verteidigen neutraler HQs für 2 Minuten oder durch Zerstören des feindlichen HQs. "
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_GERMAN         "Sie punkten durch das Ausschalten anderer Spieler. Der erste Spieler mit &&1 Punkten gewinnt."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_GERMAN         "Sie punkten durch das Ausschalten anderer Spieler."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_GERMAN         "Sie punkten durch das Ausschalten feindlicher Spieler. Das erste Team mit &&1 Punkten gewinnt."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_GERMAN         "Sie punkten durch das Ausschalten feindlicher Spieler."
+
+REFERENCE           REINFORCEMENTS
+LANG_GERMAN         "Verstärkungen steigen in &&1 Sekunden ein"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_GERMAN         "Verstärkungen: &&1"
+
+REFERENCE           INSTANT
+LANG_GERMAN         "sofort"
+
+REFERENCE           SCORED_ALLIES
+LANG_GERMAN         "Die Alliierten haben &&1 Punkte erlangt!"
+
+REFERENCE           SCORED_AXIS
+LANG_GERMAN         "Die Achsenmächte haben &&1 Punkte erlangt!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_GERMAN         "HQ wird eingerichtet ..."
+
+REFERENCE           DESTROYING_HQ
+LANG_GERMAN         "HQ wird zerstört..."
+
+REFERENCE           LOSING_HQ
+LANG_GERMAN         "HQ geht verloren ..."
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_GERMAN         "Die Seite &&1 hat das Funkgerät für das Maximum von &&2 Minuten und &&3 Sekunden gehalten!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_GERMAN         "Die Seite &&1 hat das Hauptquartier erfolgreich verteidigt!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_GERMAN         "Die Seite &&1 hat das Funkgerät für das Maximum von &&2 Sekunden gehalten!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_GERMAN         "Die Alliierten haben das Funkgerät für das Maximum von &&1 Minuten gehalten!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_GERMAN         "Die Achsenmächte haben das Funkgerät für das Maximum von &&1 Minuten gehalten!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_GERMAN         "Wiedereinstieg in "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_GERMAN         "Sie bleiben tot, bis Ihr Hauptquartier neutralisiert wurde."
+
+REFERENCE           MATCHSTARTING
+LANG_GERMAN         "Match beginnt"
+
+REFERENCE           MATCHRESUMING
+LANG_GERMAN         "Match wird fortgesetzt"
+
+REFERENCE           ROUNDDRAW
+LANG_GERMAN         "Ein klares Patt"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_GERMAN         "Alliierte Mission erfüllt"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_GERMAN         "Achsenmächte-Mission erfüllt"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_GERMAN         "Die Alliierten wurden ausgeschaltet"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_GERMAN         "Die Achsenmächte wurden ausgeschaltet"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_GERMAN         "Die Zeit ist abgelaufen"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_GERMAN         "Sprengladung platziert"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_GERMAN         "Sprengladung entschärft"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_GERMAN         "Zerstören Sie Ziel A oder B, indem Sie Sprengladungen dort platzieren. Das erste Team mit &&1 Punkten gewinnt."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_GERMAN         "Zerstören Sie Ziel A oder B, indem Sie Sprengladungen dort platzieren."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_GERMAN         "Schützen Sie Ziel A und B vor der Zerstörung. Falls Sprengsätze platziert werden, entschärfen Sie sie vor der Zündung. Das erste Team mit &&1 Punkten gewinnt."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_GERMAN         "Schützen Sie Ziel A und B vor der Zerstörung. Falls Sprengsätze platziert werden, entschärfen Sie sie vor der Zündung."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_GERMAN         "Alliierte: Zerstören Sie Ziel A oder B, indem Sie Sprengladungen dort platzieren.\n\nAchsenmächte: Schützen Sie Ziel A und B vor der Zerstörung. Falls Sprengsätze platziert werden, entschärfen Sie sie vor der Zündung."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_GERMAN         "Alliierte: Schützen Sie Ziel A und B vor der Zerstörung. Falls Sprengsätze platziert werden, entschärfen Sie sie vor der Zündung.\n\nAchsenmächte: Zerstören Sie Ziel A oder B, indem Sie Sprengladungen dort platzieren."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_GERMAN         "Die Alliierten haben das Ziel gehalten."
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_GERMAN         "Die Achsenmächte haben das Ziel gehalten."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_GERMAN         "Die Alliierten haben das Ziel eingenommen."
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_GERMAN         "Die Achsenmächte haben das Ziel eingenommen."
+
+REFERENCE           ALLIESWINMATCH
+LANG_GERMAN         "Die Alliierten haben das Match gewonnen!"
+
+REFERENCE           AXISWINMATCH
+LANG_GERMAN         "Die Achsenmächte haben das Match gewonnen!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_GERMAN         "Ziel wird eingenommen ..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_GERMAN         "Der Feind nimmt das Ziel ein!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_GERMAN         "Greifen Sie das von den Achsenmächten besetzte Ziel an!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_GERMAN         "Verteidigen Sie das Ziel gegen den Angriff der Achsenmächte!"
+
+REFERENCE           AXIS_ATTACK
+LANG_GERMAN         "Greifen Sie das von den Alliierten besetzte Ziel an!"
+
+REFERENCE           AXIS_DEFEND
+LANG_GERMAN         "Verteidigen Sie das Ziel gegen den Angriff der Alliierten!"
+
+REFERENCE           WAITING_MATCH
+LANG_GERMAN         "Warten auf Match-Anfang"
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_GERMAN         "Sie sind der Zugführer der Alliierten!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_GERMAN         "Sie sind der Zugführer der Achsenmächte!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_GERMAN         "%s ist der Zugführer Ihres Teams."
+
+REFERENCE           LEFT_PLAYS
+LANG_GERMAN         "Linke Spielzüge"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_GERMAN         "Mittlere Spielzüge"
+
+REFERENCE           RIGHT_PLAYS
+LANG_GERMAN         "Rechte Spielzüge"
+
+REFERENCE           ALL_PLAYS
+LANG_GERMAN         "Alle Spielzüge"
+
+REFERENCE           PREV_PLAY
+LANG_GERMAN         "Vorherigen Spielzug"
+
+REFERENCE           NEXT_PLAY
+LANG_GERMAN         "Nächsten Spielzug"
+
+REFERENCE           THIS_PLAY
+LANG_GERMAN         "Diesen Spielzug wählen"
+
+REFERENCE           EDIT_PLAY
+LANG_GERMAN         "Spielzug bearbeiten"
+
+REFERENCE           NEW_PLAY
+LANG_GERMAN         "Neuen Spielzug"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_GERMAN         "Neuer linker Spielzug"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_GERMAN         "Neuer mittlerer Spielzug"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_GERMAN         "Neuer rechter Spielzug"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_GERMAN         "Neuen Spielzug verwerfen"
+
+REFERENCE           NEXT_SQUAD
+LANG_GERMAN         "Nächster Trupp"
+
+REFERENCE           PREV_SQUAD
+LANG_GERMAN         "Vorheriger Trupp"
+
+REFERENCE           ADD_SQUAD
+LANG_GERMAN         "Trupp hinzufügen"
+
+REFERENCE           DELETE_SQUAD
+LANG_GERMAN         "Trupp löschen"
+
+REFERENCE           DELETE_YES
+LANG_GERMAN         "Löschen bestätigen"
+
+REFERENCE           DELETE_NO
+LANG_GERMAN         "Löschen verwerfen"
+
+REFERENCE           SAVE_PLAY
+LANG_GERMAN         "Spiel speichern"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_GERMAN         "Wegpunkte platzieren"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_GERMAN         "1. Marsch-Wegpunkt setzen"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_GERMAN         "2. Sammel-Wegpunkt setzen"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_GERMAN         "2. Verteidigen-Wegpunkt setzen"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_GERMAN         "3. Letzten Wegpunkt löschen"
+
+REFERENCE           4_PREV_SQUAD
+LANG_GERMAN         "4. Vorheriger Trupp"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_GERMAN         "5. Nächster Trupp"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_GERMAN         "6. Spielzugänderungen verwerfen"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_GERMAN         "7. Spielzugänderungen speichern"
+
+REFERENCE           RETURN_EDITOR
+LANG_GERMAN         "Zurück zur Missionsliste"
+
+REFERENCE           PLAY_TYPE
+LANG_GERMAN         "Spielzugtyp wählen"
+
+REFERENCE           ATTACK_PLAY
+LANG_GERMAN         "Angriffsspielzug"
+
+REFERENCE           DEFEND_PLAY
+LANG_GERMAN         "Verteidigungsspielzug"
+
+REFERENCE           TEAM_TYPE
+LANG_GERMAN         "Teamtyp wählen"
+
+REFERENCE           UPTEAM
+LANG_GERMAN         "Alliierte"
+
+REFERENCE           DOWNTEAM
+LANG_GERMAN         "Achsenmächte"
+
+REFERENCE           CHOOSE_OBJ
+LANG_GERMAN         "Ziel wählen"
+
+REFERENCE           PREV_OBJ
+LANG_GERMAN         "Vorheriges Ziel"
+
+REFERENCE           NEXT_OBJ
+LANG_GERMAN         "Nächstes Ziel"
+
+REFERENCE           THIS_OBJ
+LANG_GERMAN         "Dieses Ziel"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_GERMAN         "Keine Verteidigungsspielzüge gefunden"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_GERMAN         "Keine Angriffsspielzüge gefunden"
+
+REFERENCE           LEFT_SQUAD
+LANG_GERMAN         "Linke Flanke"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_GERMAN         "Frontalangriff"
+
+REFERENCE           RIGHT_SQUAD
+LANG_GERMAN         "Rechte Flanke"
+
+REFERENCE           ONE_SQUAD
+LANG_GERMAN         "Ein Trupp"
+
+REFERENCE           TWO_SQUADS
+LANG_GERMAN         "Zwei Trupps"
+
+REFERENCE           THREE_SQUADS
+LANG_GERMAN         "Drei Trupps"
+
+REFERENCE           LEFT_MIDDLE
+LANG_GERMAN         "Links, Mitte"
+
+REFERENCE           PINCER
+LANG_GERMAN         "Zange"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_GERMAN         "Rechts Mitte"
+
+REFERENCE           RALLY_REACHED
+LANG_GERMAN         "Sammelpunkt erreicht"
+
+REFERENCE           DEFEND_AREA
+LANG_GERMAN         "Verteidigen Sie das Gebiet"
+
+REFERENCE           BACK
+LANG_GERMAN         "Zurück"
+
+REFERENCE           CLOSE
+LANG_GERMAN         "Schließen"
+
+REFERENCE           WAITING_RESUME
+LANG_GERMAN         "Warten auf Spieler, um das Match fortzusetzen"
+
+REFERENCE           CANT_SWITCH
+LANG_GERMAN         "Teamwechsel ist erst beim Rundenstart möglich"
+
+REFERENCE           JOINED_AUTO
+LANG_GERMAN         "%s wird beim Missionsbeginn ein Trupp zugewiesen"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_GERMAN         "In der nächsten Runde treten Sie Trupp Eins bei"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_GERMAN         "In der nächsten Runde treten Sie Trupp Zwei bei"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_GERMAN         "In der nächsten Runde treten Sie automatisch einem Trupp bei"
+
+REFERENCE           JOINED_ONE
+LANG_GERMAN         "%s ist Trupp Eins beigetreten"
+
+REFERENCE           JOINED_TWO
+LANG_GERMAN         "%s ist Trupp Zwei beigetreten"
+
+REFERENCE           RANK_REQUIRED
+LANG_GERMAN         "Diese Waffe erfordert den Rang %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_GERMAN         "Stumm an/aus"
+
+REFERENCE           MUTED
+LANG_GERMAN         "Stumm geschaltet"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_GERMAN         "Errichten und verteidigen Sie Ihr Hauptquartier."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_GERMAN         "Nehmen Sie die feindliche Flagge ein."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_GERMAN         "Zerstören Sie das Ziel."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_GERMAN         "Verteidigen Sie das Ziel."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_GERMAN         "Schalten Sie alle Feinde aus."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_GERMAN         "Schalten Sie den Feind aus."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_GERMAN         "Die feindliche Flagge wurde eingenommen!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_GERMAN         "Ihre Flagge wurde eingenommen!"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_GERMAN         "Ihre Flagge wurde zurückgebracht!"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_GERMAN         "Ihre Flagge wurde erobert!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_GERMAN         "Die feindliche Flagge wurde erobert!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_GERMAN         "Funkgeräte erscheinen in &&1 Sekunden."
+
+ENDMARKER

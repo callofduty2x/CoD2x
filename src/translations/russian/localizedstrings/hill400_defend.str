@@ -1,0 +1,39 @@
+// Russian translation of CoD2 hill400_defend.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           HOLD_HILL_400_UNTIL_RELIEVED
+LANG_RUSSIAN        "Удержите за собой высоту 400 до прибытия подкрепления."
+
+REFERENCE           SNIPE_THE_ENEMY_MORTAR
+LANG_RUSSIAN        "Расстреляйте минометные расчеты на периметре."
+
+REFERENCE           TAKE_SHELTER_FROM_THE
+LANG_RUSSIAN        "Найдите укрытие от артиллерийского огня."
+
+REFERENCE           STOP_THE_GERMANS_FROM
+LANG_RUSSIAN        "Не дайте немцам захватить медпункт."
+
+REFERENCE           CLEAR_OUT_ANY_REMAINING
+LANG_RUSSIAN        "Уничтожьте остатки сил противника на холме."
+
+REFERENCE           HEAD_BACK_DOWN_THE_HILL
+LANG_RUSSIAN        "Двигайтесь к штабу."
+
+REFERENCE           REINFORCEMENTS
+LANG_RUSSIAN        "Подкрепления: "
+
+REFERENCE           WOUNDED_IN_ACTION
+LANG_RUSSIAN        "Ранен в бою"
+
+REFERENCE           THE_GERMANS_TOOK_THE
+LANG_RUSSIAN        "Немцы взяли бункер и захватили высоту 400."
+
+REFERENCE           HINT_WATCH_FOR_SMOKE
+LANG_RUSSIAN        "Подсказка: дымные следы в небе могут помочь вам\nопределить местоположение минометов."
+
+REFERENCE           HINT_MOVE_ALONG_THE_BARBED
+LANG_RUSSIAN        "Подсказка: пробирайтесь через проволочные заграждения до тех пор,\nпока не сможете безошибочно поразить минометный расчет."
+
+ENDMARKER

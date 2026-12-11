@@ -1,5 +1,5 @@
 """
-Checks the translation of the game's .str files to a CoD2x text language (src/translations/<language> of the repository).
+Checks the translation of the game's .str files to a language (src/translations/<language> of the repository).
 
 For every .str file of the translation (UTF-8, REFERENCE + LANG_<LANGUAGE> lines) against the English text of the same
 file (a merged .str file of the CoD2x language IWD, or the game's):
@@ -27,8 +27,8 @@ from strfile import language_strings
 
 RE_TOKENS = re.compile(r"&&\d|\^\d|%[-+0-9.]*[sdif]|\[\{[^}]*\}\]|\\n|\\\"|@[A-Z][A-Z0-9_]+")
 
-# Code page of the fonts of the CoD2x text languages
-CODE_PAGES = {language.name: language.code_page for language in LANGUAGES if language.text}
+# Code page of the fonts of the languages
+CODE_PAGES = {language.name: language.code_page for language in LANGUAGES}
 
 
 def parse(path, keyword):

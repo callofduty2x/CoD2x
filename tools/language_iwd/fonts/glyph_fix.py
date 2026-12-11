@@ -10,14 +10,14 @@ the font image (below the glyphs of the fonts); the font files point to them.
                        with ğ Ğ (breve), ı (dotless i), İ (dotted I), ş Ş (cedilla) - the western fonts have ð Ð ý Ý þ Þ
   --language cod4      the CoD4 fonts (cp1252), in place: ‘ ’ “ ” … – ™ œ (the CoD4 fonts have no 0x80 - 0x9F)
   --language russian   the russian fonts (cp1251), in place: № (the fonts have a superscript 1)
-A character the font has no glyph for gets a new one. check_fonts.py checks the result for all languages and styles.
+A character the font has no glyph for gets a new one. check_fonts.py checks the unified fonts made of the result.
 
-Works on the output folder of the CoD2x language IWD (language/build_language_iwd.py), after language_fonts.py and
-cod4_fonts.py.
+Works on the folder of the font sets the unified fonts are made of (language/build_language_iwd.py), after
+language_fonts.py and cod4_fonts.py.
 
 Usage:
-  python fonts/glyph_fix.py --language czech|cod4|russian --out <the IWD folder>
-  python fonts/glyph_fix.py --language turkish --cod2-main <CoD2>/main --out <the IWD folder>
+  python fonts/glyph_fix.py --language czech|cod4|russian --out <the folder of the font sets>
+  python fonts/glyph_fix.py --language turkish --cod2-main <CoD2>/main --out <the folder of the font sets>
 """
 
 import argparse
@@ -254,7 +254,7 @@ def main():
     parser = argparse.ArgumentParser(description="Adds letters for the CoD2x text languages to fonts.")
     parser.add_argument("--language", required=True, choices=sorted(FIXES))
     parser.add_argument("--cod2-main", default=os.path.join(REPO, "bin", "windows", "main"), help="main folder of CoD2")
-    parser.add_argument("--out", required=True, help="the IWD folder")
+    parser.add_argument("--out", required=True, help="the folder of the font sets")
     args = parser.parse_args()
     code_page, fixes = FIXES[args.language]
 

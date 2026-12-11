@@ -181,7 +181,7 @@ REFERENCE           QUALITY_RECOMMENDED
 LANG_CROATIAN       "Kvaliteta:  Preporučeno"
 
 REFERENCE           VIDEO_MODE
-LANG_CROATIAN       "Video način"
+LANG_CROATIAN       "Rezolucija"
 
 REFERENCE           COLOR_DEPTH
 LANG_CROATIAN       "Dubina boja"
@@ -292,7 +292,7 @@ REFERENCE           PRONE
 LANG_CROATIAN       "Lezi"
 
 REFERENCE           JUMP_STANCE_UP
-LANG_CROATIAN       "Skok/podigni stav"
+LANG_CROATIAN       "Skoči/podigni stav"
 
 REFERENCE           STANCE_DOWN
 LANG_CROATIAN       "Spusti stav"
@@ -913,7 +913,7 @@ REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
 LANG_CROATIAN       "Dodati odabrani server u omiljene?"
 
 REFERENCE           REFLECT
-LANG_CROATIAN       "Odraz"
+LANG_CROATIAN       "Reflektirano"
 
 REFERENCE           SHARED
 LANG_CROATIAN       "Dijeljeno"
@@ -1120,7 +1120,7 @@ REFERENCE           UNLOCK
 LANG_CROATIAN       "Otključaj"
 
 REFERENCE           RESET
-LANG_CROATIAN       "Vrati"
+LANG_CROATIAN       "Vrati zadano"
 
 REFERENCE           LOAD_MISSION
 LANG_CROATIAN       "Učitati misiju?"

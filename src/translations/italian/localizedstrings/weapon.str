@@ -1,0 +1,114 @@
+// Italian translation of CoD2 weapon.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           30CAL
+LANG_ITALIAN        "Calibro .30"
+
+REFERENCE           SUPPORTGUNNER
+LANG_ITALIAN        "Mitragliere di supporto"
+
+REFERENCE           RIFLEMAN
+LANG_ITALIAN        "Fuciliere"
+
+REFERENCE           M1A1CARBINE
+LANG_ITALIAN        "Carabina M1A1"
+
+REFERENCE           M1GARAND
+LANG_ITALIAN        "Garand M1"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_ITALIAN        "Mosin-Nagant con ottica"
+
+REFERENCE           SNIPER
+LANG_ITALIAN        "Cecchino"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_ITALIAN        "Mitragliere con fucile mitragliatore"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_ITALIAN        "Munizioni per Mosin Nagant"
+
+REFERENCE           ARMYENGINEER
+LANG_ITALIAN        "Geniere"
+
+REFERENCE           FASTAUTO
+LANG_ITALIAN        "Automatico veloce"
+
+REFERENCE           SLOWAUTO
+LANG_ITALIAN        "Automatico lento"
+
+REFERENCE           FULLAUTO
+LANG_ITALIAN        "Automatico"
+
+REFERENCE           SEMIAUTO
+LANG_ITALIAN        "Semiautomatico"
+
+REFERENCE           M2FRAGGRENADE
+LANG_ITALIAN        "Granata a frammentazione M2"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_ITALIAN        "Granata a frammentazione MK1"
+
+REFERENCE           RUSSIANGRENADE
+LANG_ITALIAN        "Granata tedesca RGD-33"
+
+REFERENCE           SCOPEDKAR98K
+LANG_ITALIAN        "Kar98k con ottica"
+
+REFERENCE           HOLDPIN
+LANG_ITALIAN        "Mirino"
+
+REFERENCE           COOKOFF
+LANG_ITALIAN        "Ritardo granata"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_ITALIAN        "Dottore"
+
+REFERENCE           FRAGGRENADE
+LANG_ITALIAN        "Framm."
+
+REFERENCE           SMOKEGRENADE
+LANG_ITALIAN        "Fumo"
+
+REFERENCE           SHOTGUN
+LANG_ITALIAN        "M1897 da trincea"
+
+REFERENCE           BINOCULARS
+LANG_ITALIAN        "Binocolo"
+
+REFERENCE           GREASEGUN
+LANG_ITALIAN        "Greasegun"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_ITALIAN        "Lee-Enfield con ottica"
+
+REFERENCE           SCOPEDG43
+LANG_ITALIAN        "Gewehr 43 con ottica"
+
+REFERENCE           DEFAULTWEAPON
+LANG_ITALIAN        "Arma predefinita"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_ITALIAN        "Granata fumogena AN-M8"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_ITALIAN        "Granata fumogena No.77 WP"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_ITALIAN        "Granata fumogena RGD-1"
+
+REFERENCE           POTATO
+LANG_ITALIAN        "Patata"
+
+REFERENCE           NO_AMMO
+LANG_ITALIAN        "Munizioni finite"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_ITALIAN        "Granate a frammentazione terminate"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_ITALIAN        "Granate fumogene terminate"
+
+ENDMARKER

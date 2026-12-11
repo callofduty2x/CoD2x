@@ -1,0 +1,12 @@
+// Czech translation of CoD2 demolition_platform.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_HINT_USE_EXPLOSIVES
+LANG_CZECH          "Abys umístil nálož, přibliž se k blikající značce a stiskni POUŽÍT [&&1]."
+
+REFERENCE           HINTSTR_BINOCULAR
+LANG_CZECH          "Aby ses podíval dalekohledem, stiskni [&&1]."
+
+ENDMARKER

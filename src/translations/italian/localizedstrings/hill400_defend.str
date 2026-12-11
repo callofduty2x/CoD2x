@@ -1,0 +1,39 @@
+// Italian translation of CoD2 hill400_defend.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           HOLD_HILL_400_UNTIL_RELIEVED
+LANG_ITALIAN        "Difendi la collina 400 fino all'arrivo delle forze nemiche."
+
+REFERENCE           SNIPE_THE_ENEMY_MORTAR
+LANG_ITALIAN        "Elimina a distanza le squadre mortai nemiche lungo il perimetro."
+
+REFERENCE           TAKE_SHELTER_FROM_THE
+LANG_ITALIAN        "Riparati dal fuoco di sbarramento."
+
+REFERENCE           STOP_THE_GERMANS_FROM
+LANG_ITALIAN        "Impedisci ai Tedeschi di assalire e invadere la postazione di supporto bunker."
+
+REFERENCE           CLEAR_OUT_ANY_REMAINING
+LANG_ITALIAN        "Ripulisci la collina da ogni resistenza nemica."
+
+REFERENCE           HEAD_BACK_DOWN_THE_HILL
+LANG_ITALIAN        "Ripiega giù per la collina per fare rapporto al centro di comando a Bergstein."
+
+REFERENCE           REINFORCEMENTS
+LANG_ITALIAN        "Rinforzi: "
+
+REFERENCE           WOUNDED_IN_ACTION
+LANG_ITALIAN        "Ferito in azione"
+
+REFERENCE           THE_GERMANS_TOOK_THE
+LANG_ITALIAN        "I Tedeschi hanno conquistato il bunker e ricatturato la collina 400."
+
+REFERENCE           HINT_WATCH_FOR_SMOKE
+LANG_ITALIAN        "Consiglio: segui le scie di fumo per\ntrovare le squadre mortai."
+
+REFERENCE           HINT_MOVE_ALONG_THE_BARBED
+LANG_ITALIAN        "Consiglio: spostati lungo il filo spinato fin quando non hai\nuna visuale senza ostacoli su una squadra mortai."
+
+ENDMARKER

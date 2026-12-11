@@ -220,7 +220,7 @@ REFERENCE           APPLY
 LANG_HUNGARIAN      "Alkalmaz"
 
 REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
-LANG_HUNGARIAN      "A beállítások érvénybe léptek"
+LANG_HUNGARIAN      "A beállítások visszaálltak"
 
 REFERENCE           OPTIONS_CONTROLS
 LANG_HUNGARIAN      "Beállítások - Irányítás"
@@ -241,7 +241,7 @@ REFERENCE           FREE_LOOK
 LANG_HUNGARIAN      "Szabad nézelődés"
 
 REFERENCE           INVERT_MOUSE
-LANG_HUNGARIAN      "Egér megfordítása"
+LANG_HUNGARIAN      "Fordított egér"
 
 REFERENCE           SMOOTH_MOUSE
 LANG_HUNGARIAN      "Egérsimítás"
@@ -628,10 +628,10 @@ REFERENCE           STANDJUMP
 LANG_HUNGARIAN      "Állás/Ugrás"
 
 REFERENCE           GO_TO_CROUCH
-LANG_HUNGARIAN      "Guggolás"
+LANG_HUNGARIAN      "Guggolásba váltás"
 
 REFERENCE           GO_TO_PRONE
-LANG_HUNGARIAN      "Hasalás"
+LANG_HUNGARIAN      "Hasalásba váltás"
 
 REFERENCE           LOAD_SELECTED_GAME
 LANG_HUNGARIAN      "Betöltöd a kijelölt játékot?"
@@ -1024,7 +1024,7 @@ REFERENCE           MELEE_BREATH
 LANG_HUNGARIAN      "Közelharc/Lélegzet visszatartása"
 
 REFERENCE           VOICECHAT
-LANG_HUNGARIAN      "Hangalapú csevegés"
+LANG_HUNGARIAN      "Hangcsevegés"
 
 REFERENCE           VOICECHAT_RECORD_LEVEL
 LANG_HUNGARIAN      "Felvételi szint"
@@ -1042,7 +1042,7 @@ REFERENCE           VOICE
 LANG_HUNGARIAN      "Hang"
 
 REFERENCE           VOICE_CHAT_BUTTON
-LANG_HUNGARIAN      "Hangalapú csevegés"
+LANG_HUNGARIAN      "Hangcsevegés"
 
 REFERENCE           VOICE_CHAT_ENABLE
 LANG_HUNGARIAN      "Hangcsevegés:"
@@ -1156,10 +1156,10 @@ REFERENCE           TEXTURE_RESOLUTION
 LANG_HUNGARIAN      "Textúrafelbontás"
 
 REFERENCE           NORMAL_MAP_RESOLUTION
-LANG_HUNGARIAN      "Normal map felbontás"
+LANG_HUNGARIAN      "Normal map felbontása"
 
 REFERENCE           SPECULAR_MAP_RESOLUTION
-LANG_HUNGARIAN      "Specular map felbontás"
+LANG_HUNGARIAN      "Specular map felbontása"
 
 REFERENCE           VERY_LOW
 LANG_HUNGARIAN      "Nagyon alacsony"
@@ -1558,7 +1558,7 @@ REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
 LANG_HUNGARIAN      "túl alacsonyak a hangcsevegéshez."
 
 REFERENCE           VOICE_CHAT
-LANG_HUNGARIAN      "Hangalapú csevegés"
+LANG_HUNGARIAN      "Hangcsevegés"
 
 REFERENCE           CHANGE_WEAPON
 LANG_HUNGARIAN      "Fegyverváltás"
@@ -2071,10 +2071,10 @@ REFERENCE           SPECIAL_FEATURES
 LANG_HUNGARIAN      "Extrák"
 
 REFERENCE           MELEE_STEADY
-LANG_HUNGARIAN      "Közelharc/Mesterlövészpuska stabilizálása"
+LANG_HUNGARIAN      "Közelharc/Céltávcső stabilizálása"
 
 REFERENCE           STEADY_SNIPER_RIFLE
-LANG_HUNGARIAN      "Mesterlövészpuska stabilizálása"
+LANG_HUNGARIAN      "Céltávcső stabilizálása"
 
 REFERENCE           GAME_OPTIONS
 LANG_HUNGARIAN      "Játékbeállítások"
@@ -2173,7 +2173,7 @@ REFERENCE           JUMP
 LANG_HUNGARIAN      "Ugrás"
 
 REFERENCE           RENDERING_METHOD_PREFERENCE
-LANG_HUNGARIAN      "Megjelenítési mód"
+LANG_HUNGARIAN      "Renderelési mód"
 
 REFERENCE           GRAPHICS_WARNING
 LANG_HUNGARIAN      "Az 'Optimális beállítások' használata ajánlott.  A beállítások kézi módosítása gyenge teljesítményt okozhat."

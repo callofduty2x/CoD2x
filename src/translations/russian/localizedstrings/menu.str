@@ -1,0 +1,2256 @@
+// Russian translation of CoD2 menu.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_RUSSIAN        "Использовать несколько видеокарт"
+
+REFERENCE           YES
+LANG_RUSSIAN        "Да"
+
+REFERENCE           MULTIPLAYER
+LANG_RUSSIAN        "Сетевая игра"
+
+REFERENCE           QUIT
+LANG_RUSSIAN        "Выход"
+
+REFERENCE           OPTIONS
+LANG_RUSSIAN        "Настройка"
+
+REFERENCE           SAVELOADGAME
+LANG_RUSSIAN        "Сохранение/загрузка игры"
+
+REFERENCE           LOADGAME
+LANG_RUSSIAN        "Загрузка игры"
+
+REFERENCE           NEWGAME
+LANG_RUSSIAN        "Новая игра"
+
+REFERENCE           TRAINING
+LANG_RUSSIAN        "Обучение"
+
+REFERENCE           RESUMEGAME
+LANG_RUSSIAN        "Продолжить игру"
+
+REFERENCE           BACKTOGAME
+LANG_RUSSIAN        "Продолжение игры"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_RUSSIAN        "Вы все еще в игре"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_RUSSIAN        "Продолжить?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_RUSSIAN        "Уровень вашего мастерства"
+
+REFERENCE           GREENHORN
+LANG_RUSSIAN        "Новобранец"
+
+REFERENCE           REGULAR
+LANG_RUSSIAN        "Молодой"
+
+REFERENCE           HARDENED
+LANG_RUSSIAN        "Опытный"
+
+REFERENCE           VETERAN
+LANG_RUSSIAN        "Ветеран"
+
+REFERENCE           BACK
+LANG_RUSSIAN        "Назад"
+
+REFERENCE           STARTTRAINING
+LANG_RUSSIAN        "Начать обучение?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_RUSSIAN        "Перейти к сетевой игре?"
+
+REFERENCE           NO
+LANG_RUSSIAN        "Нет"
+
+REFERENCE           SAVEGAMELIST
+LANG_RUSSIAN        "Сохраненные игры"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_RUSSIAN        "Файлы автосохранения"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_RUSSIAN        "Файлы сохранения вручную"
+
+REFERENCE           NAME
+LANG_RUSSIAN        "Имя"
+
+REFERENCE           DATE
+LANG_RUSSIAN        "Дата"
+
+REFERENCE           SAVEAS
+LANG_RUSSIAN        "Сохранить как:"
+
+REFERENCE           DELETE
+LANG_RUSSIAN        "Удалить"
+
+REFERENCE           LOAD
+LANG_RUSSIAN        "Загрузить"
+
+REFERENCE           SAVE
+LANG_RUSSIAN        "Сохранить"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_RUSSIAN        "Удалить запись?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_RUSSIAN        "Перезаписать файл?"
+
+REFERENCE           OK
+LANG_RUSSIAN        "ОК"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_RUSSIAN        "Укажите имя файла!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_RUSSIAN        "Вы действительно хотите выйти?"
+
+REFERENCE           CONTROLS
+LANG_RUSSIAN        "Управление"
+
+REFERENCE           LOOK
+LANG_RUSSIAN        "Обзор"
+
+REFERENCE           MOVE
+LANG_RUSSIAN        "Передвижение"
+
+REFERENCE           SHOOT
+LANG_RUSSIAN        "Стрельба"
+
+REFERENCE           SAVE_INTERACT
+LANG_RUSSIAN        "Сохранение/взаимодействие"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_RUSSIAN        "Стандартное управление"
+
+REFERENCE           SYSTEM
+LANG_RUSSIAN        "Система"
+
+REFERENCE           GRAPHICS
+LANG_RUSSIAN        "Графика"
+
+REFERENCE           SOUND
+LANG_RUSSIAN        "Звук"
+
+REFERENCE           PERFORMANCE
+LANG_RUSSIAN        "Быстродействие"
+
+REFERENCE           DRIVERINFO
+LANG_RUSSIAN        "Сведения о драйвере"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_RUSSIAN        "Опт. системные параметры"
+
+REFERENCE           CREDITS
+LANG_RUSSIAN        "Авторы"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_RUSSIAN        "Восст. исходные значения"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_RUSSIAN        "Для всех параметров будут установлены"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_RUSSIAN        "стандартные значения."
+
+REFERENCE           ARE_YOU_SURE
+LANG_RUSSIAN        "Вы уверены?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_RUSSIAN        "Параметры управления -"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_RUSSIAN        "стандартные значения."
+
+REFERENCE           CLOSE
+LANG_RUSSIAN        "Закрыть"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_RUSSIAN        "Настройка системы"
+
+REFERENCE           SET_RECOMMENDED
+LANG_RUSSIAN        "Установить рекомендуемые"
+
+REFERENCE           QUALITY
+LANG_RUSSIAN        "Качество"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_RUSSIAN        "Качество:  рекомендуемое"
+
+REFERENCE           VIDEO_MODE
+LANG_RUSSIAN        "Видеорежим"
+
+REFERENCE           COLOR_DEPTH
+LANG_RUSSIAN        "Глубина цвета"
+
+REFERENCE           FULLSCREEN
+LANG_RUSSIAN        "Во весь экран"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_RUSSIAN        "Детализация"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_RUSSIAN        "Текстуры персонажей"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_RUSSIAN        "Общие текстуры"
+
+REFERENCE           TEXTURE_FILTER
+LANG_RUSSIAN        "Фильтрация текстур"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_RUSSIAN        "Качество текстур"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_RUSSIAN        "Туман Nvidia"
+
+REFERENCE           BRIGHTNESS
+LANG_RUSSIAN        "Яркость"
+
+REFERENCE           LANGUAGE
+LANG_RUSSIAN        "Язык"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_RUSSIAN        "Сменить язык"
+
+REFERENCE           APPLY
+LANG_RUSSIAN        "Применить"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_RUSSIAN        "Параметры -"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_RUSSIAN        "Настройка управления"
+
+REFERENCE           LOOK_UP
+LANG_RUSSIAN        "Поднять голову"
+
+REFERENCE           LOOK_DOWN
+LANG_RUSSIAN        "Опустить голову"
+
+REFERENCE           MOUSE_LOOK
+LANG_RUSSIAN        "Обзор мышью"
+
+REFERENCE           CENTER_VIEW
+LANG_RUSSIAN        "Взгляд по центру"
+
+REFERENCE           FREE_LOOK
+LANG_RUSSIAN        "Свободный обзор"
+
+REFERENCE           INVERT_MOUSE
+LANG_RUSSIAN        "Инверсия осей мыши"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_RUSSIAN        "Плавное перемещение мыши"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_RUSSIAN        "Чувствительность мыши"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_RUSSIAN        "Задания/счет"
+
+REFERENCE           USE
+LANG_RUSSIAN        "Использование"
+
+REFERENCE           QUICK_SAVE
+LANG_RUSSIAN        "Быстрое сохранение"
+
+REFERENCE           QUICK_LOAD
+LANG_RUSSIAN        "Быстрая загрузка"
+
+REFERENCE           SCREENSHOT
+LANG_RUSSIAN        "Снимок экрана"
+
+REFERENCE           FORWARD
+LANG_RUSSIAN        "Вперед"
+
+REFERENCE           BACKPEDAL
+LANG_RUSSIAN        "Движение назад"
+
+REFERENCE           MOVE_LEFT
+LANG_RUSSIAN        "Шаг влево"
+
+REFERENCE           MOVE_RIGHT
+LANG_RUSSIAN        "Шаг вправо"
+
+REFERENCE           LEAN_LEFT
+LANG_RUSSIAN        "Выглянуть влево"
+
+REFERENCE           LEAN_RIGHT
+LANG_RUSSIAN        "Выглянуть вправо"
+
+REFERENCE           STAND
+LANG_RUSSIAN        "Встать"
+
+REFERENCE           CROUCH
+LANG_RUSSIAN        "Присесть"
+
+REFERENCE           PRONE
+LANG_RUSSIAN        "Лечь"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_RUSSIAN        "Подпрыгнуть/подняться"
+
+REFERENCE           STANCE_DOWN
+LANG_RUSSIAN        "Опуститься"
+
+REFERENCE           STANCE_UP
+LANG_RUSSIAN        "Подняться"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_RUSSIAN        "На корточки (вкл./откл.)"
+
+REFERENCE           TOGGLE_PRONE
+LANG_RUSSIAN        "Лечь (вкл./откл.)"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_RUSSIAN        "Присесть (фикс.)"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_RUSSIAN        "Лечь (фикс.)"
+
+REFERENCE           TURN_LEFT
+LANG_RUSSIAN        "Поворот влево"
+
+REFERENCE           TURN_RIGHT
+LANG_RUSSIAN        "Поворот вправо"
+
+REFERENCE           STRAFE
+LANG_RUSSIAN        "Движение боком"
+
+REFERENCE           WALL_MARKS
+LANG_RUSSIAN        "Следы от пуль"
+
+REFERENCE           EJECTING_BRASS
+LANG_RUSSIAN        "Выброс гильз"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_RUSSIAN        "Динамическое освещение"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_RUSSIAN        "Небо низкого качества"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_RUSSIAN        "Синхронизация кадров"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_RUSSIAN        "Тип тумана Nvidia"
+
+REFERENCE           ATTACK
+LANG_RUSSIAN        "Атаковать"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_RUSSIAN        "Прильнуть к прицелу"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_RUSSIAN        "Режим 'прильнув к прицелу'"
+
+REFERENCE           MELEE_ATTACK
+LANG_RUSSIAN        "Удар"
+
+REFERENCE           RELOAD_WEAPON
+LANG_RUSSIAN        "Перезарядка"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_RUSSIAN        "Авт. стрельба (вкл./откл.)"
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_RUSSIAN        "Выбрать первое оружие"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_RUSSIAN        "Выбрать второе оружие"
+
+REFERENCE           SELECT_PISTOL
+LANG_RUSSIAN        "Выбрать пистолет"
+
+REFERENCE           SELECT_GRENADE
+LANG_RUSSIAN        "Выбрать гранату"
+
+REFERENCE           NEXT_WEAPON
+LANG_RUSSIAN        "Следующее оружие"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_RUSSIAN        "Предыдущее оружие"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_RUSSIAN        "Последнее использованное оружие"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_RUSSIAN        "Громкость эффектов"
+
+REFERENCE           MUSIC_VOLUME
+LANG_RUSSIAN        "Громкость музыки"
+
+REFERENCE           SOUND_QUALITY
+LANG_RUSSIAN        "Качество звука"
+
+REFERENCE           SOUND_PROVIDER
+LANG_RUSSIAN        "Источник звука"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_RUSSIAN        "Применить изменения"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_RUSSIAN        "значения и продолжить"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_RUSSIAN        "в главное меню?"
+
+REFERENCE           NOTICE
+LANG_RUSSIAN        "Внимание"
+
+REFERENCE           ERROR
+LANG_RUSSIAN        "Ошибка"
+
+REFERENCE           EXIT
+LANG_RUSSIAN        "Выход"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_RUSSIAN        "Изменить"
+
+REFERENCE           RESTART_LEVEL
+LANG_RUSSIAN        "Начать сначала"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_RUSSIAN        "Загрузить последнюю запись"
+
+REFERENCE           MAIN_MENU
+LANG_RUSSIAN        "Главное меню"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_RUSSIAN        "Щелкните мышью, чтобы приступить к заданию"
+
+REFERENCE           NEXT_LEVEL
+LANG_RUSSIAN        "Следующий уровень"
+
+REFERENCE           THIS_WILL_SET
+LANG_RUSSIAN        "Установить"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_RUSSIAN        "видеопараметры на рекомендуемые"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_RUSSIAN        "и вернуться в главное меню."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_RUSSIAN        "Игра по Интернету"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_RUSSIAN        "Игра по сети"
+
+REFERENCE           DISCONNECT
+LANG_RUSSIAN        "Отключиться"
+
+REFERENCE           START_NEW_SERVER
+LANG_RUSSIAN        "Новый сервер"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_RUSSIAN        "Параметры сетевой игры"
+
+REFERENCE           MODS
+LANG_RUSSIAN        "Модификации"
+
+REFERENCE           MODSWITHCOLON
+LANG_RUSSIAN        "Мод.:"
+
+REFERENCE           SINGLE_PLAYER
+LANG_RUSSIAN        "Одиночная игра"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_RUSSIAN        "Щелкните мышью, чтобы проверить наличие обновления"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_RUSSIAN        "Перейти к одиночной игре?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_RUSSIAN        "Загрузить файл автоматического обновления?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_RUSSIAN        "Установленная версия:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_RUSSIAN        "Доступная версия:"
+
+REFERENCE           CDKEY
+LANG_RUSSIAN        "КЛЮЧ ДИСКА"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_RUSSIAN        "Введите ключ диска."
+
+REFERENCE           KEY
+LANG_RUSSIAN        "Ключ:"
+
+REFERENCE           CANCEL
+LANG_RUSSIAN        "Отмена"
+
+REFERENCE           VERIFY
+LANG_RUSSIAN        "Проверить"
+
+REFERENCE           NEW_FAVORITE
+LANG_RUSSIAN        "Нов. избранное"
+
+REFERENCE           NAME1
+LANG_RUSSIAN        "Имя: "
+
+REFERENCE           IP_ADDRESS
+LANG_RUSSIAN        "IP-адрес: "
+
+REFERENCE           FILTER_SERVERS
+LANG_RUSSIAN        "Фильтрация списка серверов"
+
+REFERENCE           VIEW_EMPTY
+LANG_RUSSIAN        "Пустые:"
+
+REFERENCE           VIEW_FULL
+LANG_RUSSIAN        "Полные:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_RUSSIAN        "Стрельба по своим:  "
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_RUSSIAN        "Макс. число жизней:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_RUSSIAN        " Турнир:"
+
+REFERENCE           TYPE
+LANG_RUSSIAN        "Тип:"
+
+REFERENCE           SERVER
+LANG_RUSSIAN        "Имя сервера"
+
+REFERENCE           MAP_NAME
+LANG_RUSSIAN        "Название карты"
+
+REFERENCE           NUMPLAYERS
+LANG_RUSSIAN        "# игроков"
+
+REFERENCE           PING
+LANG_RUSSIAN        "Пинг"
+
+REFERENCE           GET_NEW_LIST
+LANG_RUSSIAN        "Обновить список"
+
+REFERENCE           REFRESH_LIST
+LANG_RUSSIAN        "Обновить список"
+
+REFERENCE           PASSWORD
+LANG_RUSSIAN        "Пароль"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_RUSSIAN        "В избранное"
+
+REFERENCE           DEL_FAVORITE
+LANG_RUSSIAN        "Удалить из избранного"
+
+REFERENCE           SERVER_INFO
+LANG_RUSSIAN        "О сервере"
+
+REFERENCE           FIND_FRIEND
+LANG_RUSSIAN        "Поиск знакомого"
+
+REFERENCE           ACCEPT
+LANG_RUSSIAN        "Принять"
+
+REFERENCE           CONNECTION_TYPE
+LANG_RUSSIAN        "Тип соединения:"
+
+REFERENCE           LAUNCH
+LANG_RUSSIAN        "Запуск"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_RUSSIAN        "Выберите название модификации"
+
+REFERENCE           JOIN_SERVER
+LANG_RUSSIAN        "Подключиться"
+
+REFERENCE           CREATE_SERVER
+LANG_RUSSIAN        "Создание сервера"
+
+REFERENCE           ENTER
+LANG_RUSSIAN        "Введите ключ диска"
+
+REFERENCE           SHOW_SCORES
+LANG_RUSSIAN        "Счет:"
+
+REFERENCE           CHAT
+LANG_RUSSIAN        "Общение"
+
+REFERENCE           TEAM_CHAT
+LANG_RUSSIAN        "Общение команды"
+
+REFERENCE           QUICK_CHAT
+LANG_RUSSIAN        "Быстрый обмен сообщениями"
+
+REFERENCE           SHOW_COMPASS
+LANG_RUSSIAN        "Компас:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_RUSSIAN        "Перекрывающиеся команды:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_RUSSIAN        "Время общения:"
+
+REFERENCE           NET_DATA_RATE
+LANG_RUSSIAN        "Скорость передачи:"
+
+REFERENCE           PLAYER_NAME
+LANG_RUSSIAN        "Имя игрока"
+
+REFERENCE           REFRESH
+LANG_RUSSIAN        "Обновить"
+
+REFERENCE           CONTINUE
+LANG_RUSSIAN        "Продолжение"
+
+REFERENCE           HIGHQUALITY
+LANG_RUSSIAN        "Высокое качество"
+
+REFERENCE           NORMAL
+LANG_RUSSIAN        "Нормальное"
+
+REFERENCE           FAST
+LANG_RUSSIAN        "Быстр."
+
+REFERENCE           FASTEST
+LANG_RUSSIAN        "Оч. быстр."
+
+REFERENCE           CUSTOM
+LANG_RUSSIAN        "Свои правила"
+
+REFERENCE           INTERACT
+LANG_RUSSIAN        "Взаимодействие"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_RUSSIAN        "Стандартное управление"
+
+REFERENCE           STANDJUMP
+LANG_RUSSIAN        "Встать/подпрыгнуть"
+
+REFERENCE           GO_TO_CROUCH
+LANG_RUSSIAN        "Присесть"
+
+REFERENCE           GO_TO_PRONE
+LANG_RUSSIAN        "Лечь"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_RUSSIAN        "Загрузить выбранную игру?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_RUSSIAN        "Удалить сервер из списка избранных?"
+
+REFERENCE           VOTE_YES
+LANG_RUSSIAN        "Голосовать за"
+
+REFERENCE           VOTE_NO
+LANG_RUSSIAN        "Голосовать против"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_RUSSIAN        "Изменить скорострельность"
+
+REFERENCE           DRAW_HUD
+LANG_RUSSIAN        "Отображать интерфейс"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_RUSSIAN        "Отображать метку прицела"
+
+REFERENCE           QUICK_REFRESH
+LANG_RUSSIAN        "Быстрое обновление"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_RUSSIAN        "Качество динамического освещения"
+
+REFERENCE           SHOW_BLOOD
+LANG_RUSSIAN        "Отображение крови"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_RUSSIAN        "Изменить звуковые параметры"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_RUSSIAN        "языковых настроек"
+
+REFERENCE           640480
+LANG_RUSSIAN        "640х480"
+
+REFERENCE           800600
+LANG_RUSSIAN        "800х600"
+
+REFERENCE           1024768
+LANG_RUSSIAN        "1024х768"
+
+REFERENCE           1152864
+LANG_RUSSIAN        "1152х864"
+
+REFERENCE           12801024
+LANG_RUSSIAN        "1280х1024"
+
+REFERENCE           16001200
+LANG_RUSSIAN        "1600х1200"
+
+REFERENCE           20481536
+LANG_RUSSIAN        "2048х1536"
+
+REFERENCE           LOW
+LANG_RUSSIAN        "Низк."
+
+REFERENCE           HIGH
+LANG_RUSSIAN        "Выс."
+
+REFERENCE           EXTRA
+LANG_RUSSIAN        "Очень выс."
+
+REFERENCE           BILINEAR
+LANG_RUSSIAN        "Билинейная"
+
+REFERENCE           TRILINEAR
+LANG_RUSSIAN        "Трилинейная"
+
+REFERENCE           ANISOTROPIC
+LANG_RUSSIAN        "Анизотропная"
+
+REFERENCE           DEFAULT
+LANG_RUSSIAN        "Стандарт"
+
+REFERENCE           16BIT
+LANG_RUSSIAN        "16 бит"
+
+REFERENCE           32BIT
+LANG_RUSSIAN        "32 бита"
+
+REFERENCE           ENGLISH
+LANG_RUSSIAN        "Английский"
+
+REFERENCE           FRENCH
+LANG_RUSSIAN        "Французский"
+
+REFERENCE           GERMAN
+LANG_RUSSIAN        "Немецкий"
+
+REFERENCE           ITALIAN
+LANG_RUSSIAN        "Итальянский"
+
+REFERENCE           SPANISH
+LANG_RUSSIAN        "Испанский"
+
+REFERENCE           BRITISH
+LANG_RUSSIAN        "Британцы"
+
+REFERENCE           RUSSIAN
+LANG_RUSSIAN        "Русский"
+
+REFERENCE           KOREAN
+LANG_RUSSIAN        "Корейский"
+
+REFERENCE           TAIWANESE
+LANG_RUSSIAN        "Тайваньский"
+
+REFERENCE           JAPANESE
+LANG_RUSSIAN        "Японский"
+
+REFERENCE           CHINESE
+LANG_RUSSIAN        "Китайский"
+
+REFERENCE           THAI
+LANG_RUSSIAN        "Тайский"
+
+REFERENCE           ON
+LANG_RUSSIAN        "Вкл."
+
+REFERENCE           OFF
+LANG_RUSSIAN        "Откл."
+
+REFERENCE           EVERYTHING
+LANG_RUSSIAN        "Полн."
+
+REFERENCE           MODELS_ONLY
+LANG_RUSSIAN        "Без текстур"
+
+REFERENCE           NONE
+LANG_RUSSIAN        "Нет"
+
+REFERENCE           NICEST
+LANG_RUSSIAN        "Лучшее"
+
+REFERENCE           NV_RADIAL
+LANG_RUSSIAN        "NV радиально"
+
+REFERENCE           NV_PLANE
+LANG_RUSSIAN        "NV планово"
+
+REFERENCE           11KHZ__
+LANG_RUSSIAN        "11 кГц (низкое качество, минимум выч. ресурсов)"
+
+REFERENCE           22KHZ__
+LANG_RUSSIAN        "22 кГц (среднее качество, средние ресурсы)"
+
+REFERENCE           44KHZ__
+LANG_RUSSIAN        "44 кГц (высокое качество, максимум выч. ресурсов)"
+
+REFERENCE           CREATIVE_LABS_EAX_3
+LANG_RUSSIAN        "Creative Labs EAX 3"
+
+REFERENCE           CREATIVE_LABS_EAX_2
+LANG_RUSSIAN        "Creative Labs EAX 2"
+
+REFERENCE           CREATIVE_LABS_EAX
+LANG_RUSSIAN        "Creative Labs EAX"
+
+REFERENCE           MILES_FAST_2D_POSITIONAL_AUDIO
+LANG_RUSSIAN        "Система Miles Fast 2D"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_RUSSIAN        "Правила игры"
+
+REFERENCE           SERVER_SETTINGS
+LANG_RUSSIAN        "Параметры сервера"
+
+REFERENCE           GAME_TYPE
+LANG_RUSSIAN        "Тип игры:  "
+
+REFERENCE           SERVER_NAME
+LANG_RUSSIAN        "Имя сервера:  "
+
+REFERENCE           DEDICATED
+LANG_RUSSIAN        "Выделенный сервер:  "
+
+REFERENCE           PURE
+LANG_RUSSIAN        "Подлинность:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_RUSSIAN        "Макс. игроков:  "
+
+REFERENCE           MINIMUM_PING
+LANG_RUSSIAN        "Мин. задержка:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_RUSSIAN        "Макс. задержка:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_RUSSIAN        "Макс. скорость:  "
+
+REFERENCE           PASSWORD1
+LANG_RUSSIAN        "Пароль:  "
+
+REFERENCE           BOTH
+LANG_RUSSIAN        "Оба"
+
+REFERENCE           288K
+LANG_RUSSIAN        "28,8 кбит/с или хуже"
+
+REFERENCE           336K
+LANG_RUSSIAN        "33,6 кбит/с"
+
+REFERENCE           56K
+LANG_RUSSIAN        "56 кбит/с"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_RUSSIAN        "LAN/Кабель/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_RUSSIAN        "Макс. счет (игроки):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_RUSSIAN        "Макс. счет (команды):  "
+
+REFERENCE           TIME_LIMIT
+LANG_RUSSIAN        "Время игры (мин.):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_RUSSIAN        "Авт. возрождение:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_RUSSIAN        "Индикаторы союзников:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_RUSSIAN        "Индикатор игрока с флагом:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_RUSSIAN        "Допустимое опоздание (сек):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_RUSSIAN        "Время раунда (мин.):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_RUSSIAN        "Число раундов (макс.):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_RUSSIAN        "Перейти к одиночной игре?"
+
+REFERENCE           TO_THE_GAME
+LANG_RUSSIAN        "в игру."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_RUSSIAN        "Число трупов"
+
+REFERENCE           TINY
+LANG_RUSSIAN        "Мин."
+
+REFERENCE           SMALL
+LANG_RUSSIAN        "Мал."
+
+REFERENCE           MEDIUM
+LANG_RUSSIAN        "Среднее"
+
+REFERENCE           LARGE
+LANG_RUSSIAN        "Бол."
+
+REFERENCE           INSANE
+LANG_RUSSIAN        "Огромная"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_RUSSIAN        "Изменения вступят в силу"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_RUSSIAN        "после перезапуска сервера"
+
+REFERENCE           IS_STARTED
+LANG_RUSSIAN        "стартовал."
+
+REFERENCE           JOIN
+LANG_RUSSIAN        "Войти"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_RUSSIAN        "Ваши текущие достижения будут утрачены."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_RUSSIAN        "Демонстрационная игра"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_RUSSIAN        "Включить консоль"
+
+REFERENCE           SUBTITLES
+LANG_RUSSIAN        "Субтитры"
+
+REFERENCE           LOD
+LANG_RUSSIAN        "Детализация:  "
+
+REFERENCE           AGGRESSIVE
+LANG_RUSSIAN        "Агрессивный"
+
+REFERENCE           JOIN_A_GAME
+LANG_RUSSIAN        "Войти в игру"
+
+REFERENCE           RESUMEGAME_Q
+LANG_RUSSIAN        "Продолжить игру?"
+
+REFERENCE           CONNECTION
+LANG_RUSSIAN        "Соединение"
+
+REFERENCE           TYPE1
+LANG_RUSSIAN        "Тип"
+
+REFERENCE           RESET_TO
+LANG_RUSSIAN        "Сброс"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_RUSSIAN        "оптимальные значения."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_RUSSIAN        "Начать эпизод сначала?"
+
+REFERENCE           START
+LANG_RUSSIAN        "Начать"
+
+REFERENCE           LAN
+LANG_RUSSIAN        "Локальная сеть"
+
+REFERENCE           INTERNET
+LANG_RUSSIAN        "Интернет"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_RUSSIAN        "Детализация:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_RUSSIAN        "Добавить выбранный сервер в число избранных?"
+
+REFERENCE           REFLECT
+LANG_RUSSIAN        "Рикошеты"
+
+REFERENCE           SHARED
+LANG_RUSSIAN        "Разделение"
+
+REFERENCE           KILLCAM
+LANG_RUSSIAN        "Показ гибели:  "
+
+REFERENCE           ALLOW_VOTING
+LANG_RUSSIAN        "Голосования:  "
+
+REFERENCE           AUTO_UPDATE
+LANG_RUSSIAN        "Автообновление"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_RUSSIAN        "Снайперские винтовки:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_RUSSIAN        "Фаустпатроны:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_RUSSIAN        "Винтовки FG42:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_RUSSIAN        "С паролем:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_RUSSIAN        "Без пароля:"
+
+REFERENCE           VIEW_PURE
+LANG_RUSSIAN        "Только подлинные:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_RUSSIAN        "Стрельба по своим:"
+
+REFERENCE           VIEW_KILLCAM
+LANG_RUSSIAN        "Показ гибели:"
+
+REFERENCE           ALL
+LANG_RUSSIAN        "Все"
+
+REFERENCE           MASTER_VOLUME
+LANG_RUSSIAN        "Общая громкость"
+
+REFERENCE           MODEL_DETAIL
+LANG_RUSSIAN        "Детализация моделей"
+
+REFERENCE           MINIMUM
+LANG_RUSSIAN        "Мин."
+
+REFERENCE           UNLIMITED
+LANG_RUSSIAN        "Неогр."
+
+REFERENCE           MAXIMUM
+LANG_RUSSIAN        "Макс."
+
+REFERENCE           POLISH
+LANG_RUSSIAN        "Польский"
+
+REFERENCE           SAFE
+LANG_RUSSIAN        "Безопасный"
+
+REFERENCE           SAFE_MODE
+LANG_RUSSIAN        "Безопасный режим"
+
+REFERENCE           DEDICATEDONLY
+LANG_RUSSIAN        "Только выделенные:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_RUSSIAN        "Автораспределение команд: "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_RUSSIAN        "Зрители-противники: "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_RUSSIAN        "Св. режим для зрителей: "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_RUSSIAN        "Разрешить загрузку"
+
+REFERENCE           PRESS_START
+LANG_RUSSIAN        "Нажмите Start"
+
+REFERENCE           PLAYTOUJANE
+LANG_RUSSIAN        "Тужен"
+
+REFERENCE           SPLIT_SCREEN
+LANG_RUSSIAN        "Режим разделения экрана"
+
+REFERENCE           START_GAME
+LANG_RUSSIAN        "Начать игру"
+
+REFERENCE           JOIN_GAME
+LANG_RUSSIAN        "Войти в игру"
+
+REFERENCE           CYCLE_ITEMS
+LANG_RUSSIAN        "Прокрутка предметов:  "
+
+REFERENCE           USE_ITEM
+LANG_RUSSIAN        "Использование предмета:  "
+
+REFERENCE           HOLD_BREATH
+LANG_RUSSIAN        "Задержать дыхание"
+
+REFERENCE           MELEE_BREATH
+LANG_RUSSIAN        "Удар/задержать дыхание"
+
+REFERENCE           VOICECHAT
+LANG_RUSSIAN        "Голосовое общение"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_RUSSIAN        "Уровень записи"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_RUSSIAN        "Регулировка громкости"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_RUSSIAN        "Индикатор громкости"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_RUSSIAN        "Параметры сетевой игры"
+
+REFERENCE           VOICE
+LANG_RUSSIAN        "Голос"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_RUSSIAN        "Голосовое общение"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_RUSSIAN        "Голосовое общение:"
+
+REFERENCE           CAMPAIGN
+LANG_RUSSIAN        "Кампания"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_RUSSIAN        "Чувствительность при обзоре"
+
+REFERENCE           VERY_HIGH
+LANG_RUSSIAN        "Очень высок."
+
+REFERENCE           LOOK_INVERSION
+LANG_RUSSIAN        "Инверсия вертикальной оси"
+
+REFERENCE           ENABLED
+LANG_RUSSIAN        "Вкл."
+
+REFERENCE           ENABLED_DEFAULT
+LANG_RUSSIAN        "Вкл. (по умолчанию)"
+
+REFERENCE           DISABLED
+LANG_RUSSIAN        "Откл."
+
+REFERENCE           DISABLED_DEFAULT
+LANG_RUSSIAN        "Откл. (по умолчанию)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_RUSSIAN        "Вибрация контроллера"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_RUSSIAN        "Джойстик"
+
+REFERENCE           CLASSIC
+LANG_RUSSIAN        "Классическая"
+
+REFERENCE           LEFTY
+LANG_RUSSIAN        "Левша"
+
+REFERENCE           FINEST_HOUR
+LANG_RUSSIAN        "Лучший час"
+
+REFERENCE           DIVER
+LANG_RUSSIAN        "Водитель"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_RUSSIAN        "Команды управления"
+
+REFERENCE           SOUTHPAW
+LANG_RUSSIAN        "Левша"
+
+REFERENCE           LEGACY
+LANG_RUSSIAN        "Наследие"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_RUSSIAN        "Южное наследие"
+
+REFERENCE           SYSTEM_LINK
+LANG_RUSSIAN        "Связь с системой"
+
+REFERENCE           JOIN_GAME1
+LANG_RUSSIAN        "Войти в игру"
+
+REFERENCE           CREATE_GAME
+LANG_RUSSIAN        "Создание игры"
+
+REFERENCE           SOVIETS
+LANG_RUSSIAN        "СССР"
+
+REFERENCE           AMERICANS
+LANG_RUSSIAN        "Американцы"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_RUSSIAN        "Выберите следующее задание"
+
+REFERENCE           COMPLETED
+LANG_RUSSIAN        "Пройдена"
+
+REFERENCE           LOCKED
+LANG_RUSSIAN        "Закрыто"
+
+REFERENCE           UNLOCK
+LANG_RUSSIAN        "Открыть"
+
+REFERENCE           RESET
+LANG_RUSSIAN        "Сброс"
+
+REFERENCE           LOAD_MISSION
+LANG_RUSSIAN        "Загрузить игру?"
+
+REFERENCE           STATUS
+LANG_RUSSIAN        "Статус:"
+
+REFERENCE           NOT_STARTED
+LANG_RUSSIAN        "Не началась"
+
+REFERENCE           IN_PROGRESS
+LANG_RUSSIAN        "В процессе"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_RUSSIAN        "Пройдена (новобранец)"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_RUSSIAN        "Пройдена (молодой)"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_RUSSIAN        "Пройдена (опытный)"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_RUSSIAN        "Пройдена (ветеран)"
+
+REFERENCE           ASPECT_RATIO
+LANG_RUSSIAN        "Формат экрана"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_RUSSIAN        "Размеры текстур"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_RUSSIAN        "Разм. карт нормалей"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_RUSSIAN        "Размер карт отражения"
+
+REFERENCE           VERY_LOW
+LANG_RUSSIAN        "Очень низкое"
+
+REFERENCE           AUTO
+LANG_RUSSIAN        "Авто"
+
+REFERENCE           STANDARD
+LANG_RUSSIAN        "Стандарт"
+
+REFERENCE           WIDE_16_9
+LANG_RUSSIAN        "Широкий экран - 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_RUSSIAN        "Широкий экран - 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_RUSSIAN        "Невозможно найти меню!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_RUSSIAN        "Подняться/подпрыгнуть"
+
+REFERENCE           USE_RELOAD
+LANG_RUSSIAN        "Использование/перезарядка"
+
+REFERENCE           SWITCH_WEAPON
+LANG_RUSSIAN        "Сменить оружие"
+
+REFERENCE           THROW_GRENADE
+LANG_RUSSIAN        "Бросить гранату"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_RUSSIAN        "Изменить тип гранат"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_RUSSIAN        "Режим 'прильнув к прицелу'"
+
+REFERENCE           FIRE_WEAPON
+LANG_RUSSIAN        "Стрельба"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_RUSSIAN        "Задания/меню"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_RUSSIAN        "Изменить сложность"
+
+REFERENCE           RIGHT
+LANG_RUSSIAN        "Вправо"
+
+REFERENCE           MOVE_FORWARD
+LANG_RUSSIAN        "Вперед"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_RUSSIAN        "Поворот влево/вправо"
+
+REFERENCE           MOVE_BACK
+LANG_RUSSIAN        "Назад"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_RUSSIAN        "Движение влево/вправо"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_RUSSIAN        "ждем еще игроков"
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_RUSSIAN        "Матч начинается в:"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_RUSSIAN        "Быстрый старт: обычная игра"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_RUSSIAN        "Игра в режиме быстрого старта. Результаты не повлияют на ваш рейтинг."
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_RUSSIAN        "Быстрый старт: рейтинговая игра"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_RUSSIAN        "Игра в режиме быстрого старта. Результаты повлияют на ваш рейтинг."
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_RUSSIAN        "Свои правила (обычные игры):"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_RUSSIAN        "Игра по своим правилам. Результаты не повлияют на ваш рейтинг."
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_RUSSIAN        "Свои правила (рейтинговые игры):"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_RUSSIAN        "Игра по своим правилам. Результаты повлияют на ваш рейтинг."
+
+REFERENCE           TIME_LIMIT1
+LANG_RUSSIAN        "Время игры"
+
+REFERENCE           2_MINUTES
+LANG_RUSSIAN        "2 минуты"
+
+REFERENCE           3_MINUTES
+LANG_RUSSIAN        "3 минуты"
+
+REFERENCE           4_MINUTES
+LANG_RUSSIAN        "4 минуты"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_RUSSIAN        "4 минуты (стандарт)"
+
+REFERENCE           5_MINUTES
+LANG_RUSSIAN        "5 минут"
+
+REFERENCE           10_MINUTES
+LANG_RUSSIAN        "10 минут"
+
+REFERENCE           15_MINUTES
+LANG_RUSSIAN        "15 минут"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_RUSSIAN        "15 минут (стандарт)"
+
+REFERENCE           30_MINUTES
+LANG_RUSSIAN        "30 минут"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_RUSSIAN        "30 минут (стандарт)"
+
+REFERENCE           45_MINUTES
+LANG_RUSSIAN        "45 минут"
+
+REFERENCE           1_HOUR
+LANG_RUSSIAN        "1 час"
+
+REFERENCE           SCORE_LIMIT
+LANG_RUSSIAN        "Макс. счет"
+
+REFERENCE           5_POINTS
+LANG_RUSSIAN        "5 очков"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_RUSSIAN        "5 очков (стандарт)"
+
+REFERENCE           10_POINTS
+LANG_RUSSIAN        "10 очков"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_RUSSIAN        "10 очков (стандарт)"
+
+REFERENCE           15_POINTS
+LANG_RUSSIAN        "15 очков"
+
+REFERENCE           20_POINTS
+LANG_RUSSIAN        "20 очков"
+
+REFERENCE           25_POINTS
+LANG_RUSSIAN        "25 очков"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_RUSSIAN        "25 очков (стандарт)"
+
+REFERENCE           30_POINTS
+LANG_RUSSIAN        "30 очков"
+
+REFERENCE           50_POINTS
+LANG_RUSSIAN        "50 очков"
+
+REFERENCE           100_POINTS
+LANG_RUSSIAN        "100 очков"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_RUSSIAN        "100 очков (стандарт)"
+
+REFERENCE           200_POINTS
+LANG_RUSSIAN        "200 очков"
+
+REFERENCE           300_POINTS
+LANG_RUSSIAN        "300 очков"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_RUSSIAN        "300 очков (стандарт)"
+
+REFERENCE           400_POINTS
+LANG_RUSSIAN        "400 очков"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_RUSSIAN        "400 очков (стандарт)"
+
+REFERENCE           450_POINTS
+LANG_RUSSIAN        "450 очков"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_RUSSIAN        "450 очков (стандарт)"
+
+REFERENCE           600_POINTS
+LANG_RUSSIAN        "600 очков"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_RUSSIAN        "600 очков (стандарт)"
+
+REFERENCE           800_POINTS
+LANG_RUSSIAN        "800 очков"
+
+REFERENCE           1000_POINTS
+LANG_RUSSIAN        "1000 очков"
+
+REFERENCE           SIGN_IN
+LANG_RUSSIAN        "Подключиться"
+
+REFERENCE           QUICK_OPTIONS
+LANG_RUSSIAN        "Быстрая настройка"
+
+REFERENCE           5_ROUNDS
+LANG_RUSSIAN        "5 раундов"
+
+REFERENCE           10_ROUNDS
+LANG_RUSSIAN        "10 раундов"
+
+REFERENCE           15_ROUNDS
+LANG_RUSSIAN        "15 раундов"
+
+REFERENCE           20_ROUNDS
+LANG_RUSSIAN        "20 раундов"
+
+REFERENCE           ROUND_LENGTH1
+LANG_RUSSIAN        "Время раунда"
+
+REFERENCE           ROUND_LIMIT1
+LANG_RUSSIAN        "Число раундов"
+
+REFERENCE           PLAYERS
+LANG_RUSSIAN        "Игроки"
+
+REFERENCE           MODIFIERS
+LANG_RUSSIAN        "Изменения"
+
+REFERENCE           MAPS
+LANG_RUSSIAN        "Карты"
+
+REFERENCE           RANDOM
+LANG_RUSSIAN        "Случайно"
+
+REFERENCE           BELTOT_FRANCE
+LANG_RUSSIAN        "Бельто, Франция"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_RUSSIAN        "Брекур, Франция"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_RUSSIAN        "Бургундия, Франция"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_RUSSIAN        "Карентан, Франция"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_RUSSIAN        "Кан, Франция"
+
+REFERENCE           CAEN_FRANCE
+LANG_RUSSIAN        "Кан, Франция"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_RUSSIAN        "Эглиз Сент-Мер, Франция"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_RUSSIAN        "Матмата, Тунис"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_RUSSIAN        "Тужен, Тунис"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_RUSSIAN        "Эль-Аламейн, Египет"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_RUSSIAN        "Ленинград, Россия"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_RUSSIAN        "Москва, Россия"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_RUSSIAN        "Сталинград, Россия"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_RUSSIAN        "Виллер-Бокаж, Франция"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_RUSSIAN        "Бельто, Франция"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_RUSSIAN        "Брекур, Франция"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_RUSSIAN        "Бургундия, Франция"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_RUSSIAN        "Карентан, Франция"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_RUSSIAN        "Кан, Франция"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_RUSSIAN        "Кан, Франция"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_RUSSIAN        "Эглиз Сент-Мер, Франция"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_RUSSIAN        "Матмата, Тунис"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_RUSSIAN        "Тужен, Тунис"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_RUSSIAN        "Эль-Аламейн, Египет"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_RUSSIAN        "Ленинград, Россия"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_RUSSIAN        "Москва, Россия"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_RUSSIAN        "Сталинград, Россия"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_RUSSIAN        "Виллер-Бокаж, Франция"
+
+REFERENCE           GAME_TYPES
+LANG_RUSSIAN        "Типы игры"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_RUSSIAN        "Тип игры будет выбран случайно."
+
+REFERENCE           DEATHMATCH
+LANG_RUSSIAN        "Перестрелка"
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_RUSSIAN        "Вы один. Уничтожьте всех."
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_RUSSIAN        "Командный бой"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_RUSSIAN        "Страны Оси против Союзников. Уничтожьте команду противника!"
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_RUSSIAN        "Захват флага"
+
+REFERENCE           CTF_DESC
+LANG_RUSSIAN        "Захватите вражеский флаг, не потеряв при этом свой. Флаг противника считается захваченным, если вы коснулись им своего флага."
+
+REFERENCE           HEADQUARTERS
+LANG_RUSSIAN        "Штаб"
+
+REFERENCE           HQ_DESC
+LANG_RUSSIAN        "Команды ставят радиостанции и защищают их, за что получают очки. Если противник установит рацию, вы должны постараться уничтожить ее."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_RUSSIAN        "Поиск и уничтожение"
+
+REFERENCE           SD_DESC
+LANG_RUSSIAN        "Цель Союзников - уничтожать объекты сил Оси с помощью взрывчатки. Бойцы Оси должны обезвредить заложенные бомбы."
+
+REFERENCE           CUSTOM_MATCH
+LANG_RUSSIAN        "Свои правила"
+
+REFERENCE           START_GAME_LOBBY
+LANG_RUSSIAN        "Конференция игры"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_RUSSIAN        "Изменить тип игры"
+
+REFERENCE           GAME_SETUP
+LANG_RUSSIAN        "Параметры игры"
+
+REFERENCE           LOCATION
+LANG_RUSSIAN        "Место:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_RUSSIAN        "Применить новые значения параметров?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_RUSSIAN        "Изменения вступят в силу при следующем запуске"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_RUSSIAN        "игра началась."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_RUSSIAN        "Голосовое общение недоступно -"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_RUSSIAN        "сетевые параметры"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_RUSSIAN        "недостаточны для голосового общения."
+
+REFERENCE           VOICE_CHAT
+LANG_RUSSIAN        "Голосовое общение"
+
+REFERENCE           CHANGE_WEAPON
+LANG_RUSSIAN        "Изменить оружие"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_RUSSIAN        "Изменить языковые параметры?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_RUSSIAN        "Зимняя война"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_RUSSIAN        "Подмосковье, СССР, 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_RUSSIAN        "Обучение красноармейцев"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_RUSSIAN        "Пройдите советский 'Курс молодого бойца'."
+
+REFERENCE           MISSION_01_02
+LANG_RUSSIAN        "Подрывные работы"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_RUSSIAN        "Отразите атаку противника и уничтожьте вражескую опорную точку."
+
+REFERENCE           MISSION_02
+LANG_RUSSIAN        "Битва за Эль-Аламейн"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_RUSSIAN        "Северный Египет, 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_RUSSIAN        "Диверсионный рейд"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_RUSSIAN        "Пройдите окопами и атакуйте вражеский склад."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_RUSSIAN        "Держать оборону"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_RUSSIAN        "Защитите деревню к югу от Эль-Аламейна."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_RUSSIAN        "Операция 'Сверхбросок'"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_RUSSIAN        "Помогите танковому отряду прорвать линию обороны у Эль-Аламейна."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_RUSSIAN        "Начало конца"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_RUSSIAN        "Захватите город Эль-Даба на побережье."
+
+REFERENCE           MISSION_03_TITLE
+LANG_RUSSIAN        "'Ни шагу назад!'"
+
+REFERENCE           MISSION_03_LOCATION
+LANG_RUSSIAN        "Сталинград, 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_RUSSIAN        "Восстановление связи"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_RUSSIAN        "Отремонтируйте телефонный кабель и уничтожьте вражеские танки магнитными минами."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_RUSSIAN        "Вокзал №1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_RUSSIAN        "Захватите депо, проникнув внутрь через трубопровод."
+
+REFERENCE           MISSION_04_TITLE
+LANG_RUSSIAN        "Сталинградская крепость"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_RUSSIAN        "Сталинград, 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_RUSSIAN        "Уличные бои"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_RUSSIAN        "Захватите жилые дома, а затем поддержите атаку на вражеский склад."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_RUSSIAN        "Сталинградский Горсовет"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_RUSSIAN        "Пробейтесь к зданию Горсовета."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_RUSSIAN        "Товарищ снайпер"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_RUSSIAN        "Защитите здание Горсовета со снайперской винтовкой в руках."
+
+REFERENCE           MISSION_05_TITLE
+LANG_RUSSIAN        "Танковые отряды"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_RUSSIAN        "Северо-восточная Ливия, 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_RUSSIAN        "Танковый бросок!"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_RUSSIAN        "Атакуйте танки корпуса 'Африка' в Ливийской пустыне."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_RUSSIAN        "'Высота 88'"
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_RUSSIAN        "Зайдите с фланга и уничтожьте противотанковые орудия."
+
+REFERENCE           MISSION_06_TITLE
+LANG_RUSSIAN        "Разгром Роммеля"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_RUSSIAN        "Центральный Тунис, 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_RUSSIAN        "На броневике"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_RUSSIAN        "Уезжайте из Тужена на угнанном броневике."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_RUSSIAN        "Взятие Тужена"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_RUSSIAN        "Вытесните корпус 'Африка' из Тужена."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_RUSSIAN        "Холмы Матмата"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_RUSSIAN        "Обеспечьте безопасность проезда в Тунис через холмы Матмата. Сбивайте вражеские самолеты с помощью зенитного орудия."
+
+REFERENCE           MISSION_07_TITLE
+LANG_RUSSIAN        "День 'Д'"
+
+REFERENCE           MISSION_07_LOCATION
+LANG_RUSSIAN        "Нормандия, Франция, 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_RUSSIAN        "Битва за Пуэнт-дю-Хок"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_RUSSIAN        "Уничтожьте береговые орудия и захватите бункеры противника."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_RUSSIAN        "Оборона Пуэнт-дю-Хок"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_RUSSIAN        "Отразите массированную контратаку на Пуэнт-дю-Хок."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_RUSSIAN        "Зернохранилище"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_RUSSIAN        "Захватите деревню, а затем уничтожьте вражеские минометные расчеты, стреляя с зернохранилища из снайперской винтовки."
+
+REFERENCE           MISSION_08_TITLE
+LANG_RUSSIAN        "Битва за Кан"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_RUSSIAN        "Нормандия, Франция, 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_RUSSIAN        "Военнопленные"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_RUSSIAN        "Разведайте обстановку в Бельто. Затем захватите грузовик, чтобы вывезти раненых американцев."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_RUSSIAN        "Перекресток"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_RUSSIAN        "Возьмите под контроль перекресток у въезда в Анктовиль, а затем выведите из строя немецкую радиостанцию."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_RUSSIAN        "'Тигр'"
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_RUSSIAN        "Захватите ратушу, церковь, почту и немецкий полевой штаб в Сен-Луэ. "
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_RUSSIAN        "'Коробочка'"
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_RUSSIAN        "Захватите немецкий полевой штаб, затем отразите вражеские контратаки."
+
+REFERENCE           MISSION_09_TITLE
+LANG_RUSSIAN        "Высота 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_RUSSIAN        "Хуртгенский лес, Германия, 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_TITLE
+LANG_RUSSIAN        "Бергштайн"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_RUSSIAN        "Уничтожьте противника в жилых домах у подножия высоты 400."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_RUSSIAN        "'Рейнджеры идут первыми'"
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_RUSSIAN        "Доберитесь до вершины и подавите сопротивление немцев."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_RUSSIAN        "Бой за высоту 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_RUSSIAN        "Отражайте вражеские контратаки на высоте 400 до прибытия подкрепления."
+
+REFERENCE           MISSION_10_TITLE
+LANG_RUSSIAN        "Переправа через Рейн"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_RUSSIAN        "Валлендар, Германия, 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_RUSSIAN        "Переправа"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_RUSSIAN        "Захватите немецкий город Валлендар и возьмите под контроль переправу через Рейн."
+
+REFERENCE           SELECT_LEVEL
+LANG_RUSSIAN        "Выберите уровень"
+
+REFERENCE           BINOCULARS
+LANG_RUSSIAN        "Бинокль"
+
+REFERENCE           VETERAN_DESC
+LANG_RUSSIAN        "Невероятная сложность."
+
+REFERENCE           SKILLED
+LANG_RUSSIAN        "Ветеран"
+
+REFERENCE           REGULAR_DESC
+LANG_RUSSIAN        "Вы без труда сокрушите"
+
+REFERENCE           SKILLED_DESC
+LANG_RUSSIAN        "Вам придется использовать"
+
+REFERENCE           HARDENED_DESC
+LANG_RUSSIAN        "Суровая проверка ваших боевых качеств."
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_RUSSIAN        "Автонаводка в режиме 'прильнув к прицелу'"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_RUSSIAN        "Сложность: новобранец"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_RUSSIAN        "Сложность: молодой"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_RUSSIAN        "Сложность: опытный"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_RUSSIAN        "Сложность: ветеран"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_RUSSIAN        "Пройдена (ветеран)"
+
+REFERENCE           REGULAR_DESC_2
+LANG_RUSSIAN        "немецкую военную машину."
+
+REFERENCE           SKILLED_DESC_2
+LANG_RUSSIAN        "ваши навыки бойца."
+
+REFERENCE           HARDENED_DESC_2
+LANG_RUSSIAN        "до предела."
+
+REFERENCE           REGULAR_DESC_3
+LANG_RUSSIAN        "Для начинающих"
+
+REFERENCE           REGULAR_DESC_4
+LANG_RUSSIAN        "игроков."
+
+REFERENCE           MISSION_SELECT
+LANG_RUSSIAN        "Выбор задания"
+
+REFERENCE           USA_NAME
+LANG_RUSSIAN        "Капрал Билл Тейлор"
+
+REFERENCE           BRIT_NAME
+LANG_RUSSIAN        "Сержант Джон Дэвис"
+
+REFERENCE           BRIT_NAME_2
+LANG_RUSSIAN        "Капитан Дэвид Уэлш, 'Лис-3'"
+
+REFERENCE           USSR_NAME
+LANG_RUSSIAN        "Рядовой Василий Иванович Козлов"
+
+REFERENCE           WEAPON_MENU
+LANG_RUSSIAN        "Выбор оружия"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_RUSSIAN        "Кол-во ист. дин. освещения"
+
+REFERENCE           RED
+LANG_RUSSIAN        "Красный"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_RUSSIAN        "Отображать метку прицела"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_RUSSIAN        "Цвет метки прицела"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_RUSSIAN        "Режим DirectX 7 принудительно"
+
+REFERENCE           AUTOMATIC
+LANG_RUSSIAN        "Автоматически"
+
+REFERENCE           MANUAL
+LANG_RUSSIAN        "Вручную"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_RUSSIAN        "Меню заданий"
+
+REFERENCE           NEXT_MISSION
+LANG_RUSSIAN        "Следующее задание"
+
+REFERENCE           CONTINUE_MISSION
+LANG_RUSSIAN        "Продолжение игры"
+
+REFERENCE           PROFILE_WARNING
+LANG_RUSSIAN        "Вы не выбрали учетную запись.\nЕсли запись не выбрана,\nсохранить игру невозможно.\nПродолжить?"
+
+REFERENCE           QUIT_WARNING
+LANG_RUSSIAN        "Вы действительно хотите выйти?"
+
+REFERENCE           WARNING
+LANG_RUSSIAN        "Внимание"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_RUSSIAN        "Макс. флагов:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_RUSSIAN        "Перезапустить?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_RUSSIAN        "Если вы начнете игру сначала, "
+
+REFERENCE           RESTART_TEXT_2
+LANG_RUSSIAN        "ваши достижения"
+
+REFERENCE           RESTART_TEXT_3
+LANG_RUSSIAN        "не будут сохранены."
+
+REFERENCE           CONTINUE_SAVING
+LANG_RUSSIAN        "Сохранить?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_RUSSIAN        "Если сохранить игру сейчас, все ваши "
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_RUSSIAN        "достижения, начиная с последней"
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_RUSSIAN        "контрольной точки, будут утрачены. "
+
+REFERENCE           CROSSHAIR
+LANG_RUSSIAN        "Метка прицела"
+
+REFERENCE           SCORE_LIMIT1
+LANG_RUSSIAN        "Макс. счет:"
+
+REFERENCE           TIME_LIMIT2
+LANG_RUSSIAN        "Время игры:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_RUSSIAN        "Число раундов:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_RUSSIAN        "Время раунда:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_RUSSIAN        "Урон от рикошетов"
+
+REFERENCE           SHARED_DAMAGE
+LANG_RUSSIAN        "Разделение урона"
+
+REFERENCE           SERVER_INFORMATION
+LANG_RUSSIAN        "Сведения о сервере"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_RUSSIAN        "Выберите устройство сохранения"
+
+REFERENCE           SAVE_ERROR
+LANG_RUSSIAN        "Не удается сохранить игру на устройство записи по умолчанию."
+
+REFERENCE           EXTRA_LOW
+LANG_RUSSIAN        "Оч. низк."
+
+REFERENCE           RETRY_SAVE
+LANG_RUSSIAN        "Попробовать сохраниться еще раз"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_RUSSIAN        "Выйти без сохранения"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_RUSSIAN        "Продолжить игру без сохранения."
+
+REFERENCE           FIND_GAME
+LANG_RUSSIAN        "Поиск игры"
+
+REFERENCE           SCOREBOARD
+LANG_RUSSIAN        "Таблица рез-тов"
+
+REFERENCE           EASY
+LANG_RUSSIAN        "Новобранец"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_RUSSIAN        "Сложность: новобранец"
+
+REFERENCE           COMPLETED_EASY
+LANG_RUSSIAN        "Завершено: новобранец"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_RUSSIAN        "Читы открыты"
+
+REFERENCE           HOST_NAME
+LANG_RUSSIAN        "Имя сервера"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_RUSSIAN        "Для начала игры нужно еще &&1 игрока(ов)"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_RUSSIAN        "Нужен еще один игрок для начала игры"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_RUSSIAN        "Матч начинается"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_RUSSIAN        "Войти в гостиную"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_RUSSIAN        "Сгл. границ дыма"
+
+REFERENCE           WORLD_ONLY
+LANG_RUSSIAN        "Частичн."
+
+REFERENCE           R_CIRCLE
+LANG_RUSSIAN        "R"
+
+REFERENCE           PLAYER_SELECT
+LANG_RUSSIAN        "По выбору игрока"
+
+REFERENCE           NEW
+LANG_RUSSIAN        "Нов."
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_RUSSIAN        "Имя нового игрока"
+
+REFERENCE           DELETE_PROFILE
+LANG_RUSSIAN        "Удалить выбранную учетную запись?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_RUSSIAN        "Учетная запись с таким именем уже существует"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_RUSSIAN        "Нет места для новой учетной записи.\n\nСначала удалите одну из старых."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_RUSSIAN        "Не удалось создать учетную запись.\n\nУбедитесь, что диск не переполнен\nи у вас есть соответствующие права записи.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_RUSSIAN        "Не удалось удалить учетную запись.\n\nФайлы могут быть защищены от записи/удаления,\nили у вас может не хватать прав пользователя.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_RUSSIAN        "Бросить дымовую гранату"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_RUSSIAN        "Бросить осколочную гранату"
+
+REFERENCE           LOADING_DOTS
+LANG_RUSSIAN        "Загрузка..."
+
+REFERENCE           CONNECTION_COLON
+LANG_RUSSIAN        "Связь: "
+
+REFERENCE           RANKING
+LANG_RUSSIAN        "Ранг:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_RUSSIAN        "Покинув игру сейчас, вы признаетесь проигравшим "
+
+REFERENCE           CONTINUE_QUIT
+LANG_RUSSIAN        "Выйти из игры?"
+
+REFERENCE           RETURN
+LANG_RUSSIAN        "Вернуться в игру"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_RUSSIAN        "Найти игру с рангом"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_RUSSIAN        "Найти обычную игру"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_RUSSIAN        "Find an unranked game which you can invite friends to."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_RUSSIAN        "Find a ranked game for competive play. Friends can not be invited to ranked games."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_RUSSIAN        "Выбор типа игры."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_RUSSIAN        "Особые возможности"
+
+REFERENCE           MELEE_STEADY
+LANG_RUSSIAN        "Удар/задержать дыхание"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_RUSSIAN        "Задержать дыхание"
+
+REFERENCE           GAME_OPTIONS
+LANG_RUSSIAN        "Настройки игры"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_RUSSIAN        "Создать учетную запись"
+
+REFERENCE           ANTIALIASING
+LANG_RUSSIAN        "Сглаживание"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_RUSSIAN        "Оптимизировать для SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_RUSSIAN        "Щелкните мышью, чтобы продолжить"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_RUSSIAN        "Чтобы играть в Call of Duty 2, вам надо создать учетную запись."
+
+REFERENCE           SELECT_PROFILE
+LANG_RUSSIAN        "Выбрать запись"
+
+REFERENCE           KEY_CODE
+LANG_RUSSIAN        "Ключ диска"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_RUSSIAN        "Введите ключ диска"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_RUSSIAN        "Введите ключ диска."
+
+REFERENCE           11KHZ
+LANG_RUSSIAN        "11 кГц (низкое качество)"
+
+REFERENCE           22KHZ
+LANG_RUSSIAN        "22 кГц (среднее качество)"
+
+REFERENCE           44KHZ
+LANG_RUSSIAN        "44 кГц (высокое качество)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_RUSSIAN        "Находясь в игре, невозможно сменить учетную запись."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_RUSSIAN        "Выйти из игры?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_RUSSIAN        "Невозможно изменить настройки пока вы мертвы"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_RUSSIAN        "Загрузка уровня уничтожит начатый вами, но не завершенный уровень."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_RUSSIAN        "В меню выбора заданий теперь доступна британская кампания"
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_RUSSIAN        "В меню выбора заданий теперь доступна американская кампания"
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_RUSSIAN        "Вы завершили британскую кампанию."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_RUSSIAN        "Вы завершили русскую кампанию."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_RUSSIAN        "Вы завершили русскую кампанию. Теперь в меню выбора заданий будет доступна американская кампания"
+
+REFERENCE           CONGRATULATIONS
+LANG_RUSSIAN        "Поздравляем"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_RUSSIAN        "Найти обычные матчи"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_RUSSIAN        "Найти матчи с рангом"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_RUSSIAN        "Невозможно изменить настройки"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_RUSSIAN        "пока сервер запущен"
+
+REFERENCE           SHADOWS
+LANG_RUSSIAN        "Тени"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_RUSSIAN        "Частота обновления экрана"
+
+REFERENCE           EXTRAS
+LANG_RUSSIAN        "Дополнения"
+
+REFERENCE           CROUCH_PRONE
+LANG_RUSSIAN        "Сесть/лечь"
+
+REFERENCE           JUMP
+LANG_RUSSIAN        "Прыжок"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_RUSSIAN        "Метод рендеринга"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_RUSSIAN        "Мы рекомендуем использовать оптимальный набор настроек. Ручная настройка игры может привести к снижению производительности."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_RUSSIAN        "Смена уровня сложности перезапустит текущий уровень."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_RUSSIAN        "Выберите тип игры"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_RUSSIAN        "Выберите тип матча"
+
+REFERENCE           SPECTATOR_MODE
+LANG_RUSSIAN        "Режим наблюдателя"
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_RUSSIAN        "Настройки текстур"
+
+ENDMARKER

@@ -1,0 +1,39 @@
+// Polish translation of CoD2 hill400_defend.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           HOLD_HILL_400_UNTIL_RELIEVED
+LANG_POLISH         "Utrzymaj wzgórze 400 do przybycia posiłków."
+
+REFERENCE           SNIPE_THE_ENEMY_MORTAR
+LANG_POLISH         "Zdejmij obsługę możdzierzy na wzgórzu."
+
+REFERENCE           TAKE_SHELTER_FROM_THE
+LANG_POLISH         "Ukryj się przed ostrzałem artylerii."
+
+REFERENCE           STOP_THE_GERMANS_FROM
+LANG_POLISH         "Powstrzymaj Niemców przed wejściem i zdobyciem punktu pomocy w bunkrze."
+
+REFERENCE           CLEAR_OUT_ANY_REMAINING
+LANG_POLISH         "Zduś cały opór na wzgórzu."
+
+REFERENCE           HEAD_BACK_DOWN_THE_HILL
+LANG_POLISH         "Zejdź ze wzgórza i zamelduj się w sztabie w Bergstein."
+
+REFERENCE           REINFORCEMENTS
+LANG_POLISH         "Posiłki:"
+
+REFERENCE           WOUNDED_IN_ACTION
+LANG_POLISH         "Ranny w akcji."
+
+REFERENCE           THE_GERMANS_TOOK_THE
+LANG_POLISH         "Niemcy zajęli bunkier i odzyskali wzgórze 400."
+
+REFERENCE           HINT_WATCH_FOR_SMOKE
+LANG_POLISH         "Podpowiedź: Ślady dymu na niebie\npomogą ci zlokalizować stanowiska moździerzy."
+
+REFERENCE           HINT_MOVE_ALONG_THE_BARBED
+LANG_POLISH         "Podpowiedź: Idź wzdłuż drutu kolczastego,\ndopóki nie będziesz miał czystej pozycji do ostrzału obsługi moździerza."
+
+ENDMARKER

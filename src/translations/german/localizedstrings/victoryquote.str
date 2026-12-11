@@ -1,0 +1,123 @@
+// German translation of CoD2 victoryquote.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           WHEN_YOU_HAVE_TO_KILL
+LANG_GERMAN         ""Wenn man einen Menschen schon töten muss, dann kann man es auch höflich tun." - Winston Churchill"
+
+REFERENCE           BATTLES_ARE_WON_BY_SLAUGHTER
+LANG_GERMAN         ""Schlachten werden durch Gewalt und Taktik gewonnen. Je größer der General, desto mehr Taktik und desto weniger Gewalt wird er einsetzen." - Winston Churchill"
+
+REFERENCE           HISTORY_WILL_BE_KIND
+LANG_GERMAN         ""Die Geschichte wird freundlich mit mir umgehen, denn ich habe vor, sie zu schreiben." - Winston Churchill"
+
+REFERENCE           NOTHING_IN_LIFE_IS_SO
+LANG_GERMAN         ""Nichts im Leben ist so erheiternd, als ohne Ergebnis beschossen zu werden." - Winston Churchill"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_GERMAN         ""Der Erfolg ist nicht endgültig, der Fehler nicht fatal: Es ist der Mut zum Weitermachen, auf den es ankommt." - Winston Churchill"
+
+REFERENCE           WE_SHALL_DEFEND_OUR_ISLAND
+LANG_GERMAN         ""Wir müssen unsere Insel verteidigen, egal zu welchem Preis, wir müssen an den Stränden und Landezonen kämpfen, wir müssen in den Feldern und auf den Straßen kämpfen, und wir müssen auf den Hügeln kämpfen; wir werden uns nicht ergeben." - Winston Churchill"
+
+REFERENCE           WHEN_YOU_GET_TO_THE_END
+LANG_GERMAN         ""Wenn du das Ende des Seils erreichst, mach einen Knoten rein und bleib dran." - Franklin D. Roosevelt"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_GERMAN         ""Die wahren und lang währenden Siege sind die des Friedens, nicht des Krieges." - Ralph Waldo Emerson"
+
+REFERENCE           A_HERO_IS_NO_BRAVER_THAN
+LANG_GERMAN         ""Der Held ist einer, der fünf Minuten länger tapfer ist als der gewöhnliche Mann." - Ralph Waldo Emerson"
+
+REFERENCE           OUR_GREATEST_GLORY_IS
+LANG_GERMAN         ""Unser größter Ruhm ist nicht, niemals zu fallen, sondern jedes Mal wieder aufzustehen." - Ralph Waldo Emerson"
+
+REFERENCE           THE_CHARACTERISTIC_OF
+LANG_GERMAN         ""Das Charakteristikum des wahren Heldentums ist die Beständigkeit. Alle Menschen besitzen Grundzüge von Edelmut. Doch wenn du dich entschlossen hast, Großes zu vollbringen, bleib dir treu und versuch nicht, dich mit der Welt abzufinden. Der Held kann nicht der Normalbürger sein, und auch der Normalbürger nicht der Held." - Ralph Waldo Emerson"
+
+REFERENCE           IF_THE_OPPOSITION_DISARMS
+LANG_GERMAN         ""Ich weiß zwar nicht, wie der dritte Weltkrieg geführt wird. Im vierten wird jedoch wieder mit der Keule gekämpft." - Albert Einstein"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_GERMAN         ""Das Ziel des Krieges ist es, nicht für das eigene Land zu sterben, sondern den Gegner für seines sterben zu lassen." - General George S. Patton"
+
+REFERENCE           BETTER_TO_FIGHT_FOR_SOMETHING
+LANG_GERMAN         ""Besser, für etwas zu kämpfen, als für nichts zu leben." - General George S. Patton"
+
+REFERENCE           COURAGE_IS_FEAR_HOLDING
+LANG_GERMAN         ""Tapferkeit ist Furcht, die nur eine Minute länger zurückgehalten wird." - General George S. Patton"
+
+REFERENCE           IF_A_MAN_DOES_HIS_BEST
+LANG_GERMAN         ""Was kann ein Mann mehr tun, als sein Bestes geben?" - General George S. Patton"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_GERMAN         ""Es ist töricht und falsch, die Gestorbenen zu betrauern. Wir sollten lieber Gott danken, dass diese Menschen leben durften." - General George S. Patton"
+
+REFERENCE           EVERY_MANS_LIFE_ENDS
+LANG_GERMAN         ""Jeder Mensch muss am Ende sterben. Es sind nur die Details, wie er gelebt hat und wie er gestorben ist, durch die er sich von anderen unterscheidet." - Ernest Hemingway"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_GERMAN         ""Alle Kriege sind Bürgerkriege, denn alle Menschen sind Brüder." - Francois Fenelon"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_GERMAN         ""Ich war nie für den Krieg, außer als Mittel zum Frieden." - Ulysses S. Grant"
+
+REFERENCE           WE_HAPPY_FEW_WE_BAND
+LANG_GERMAN         ""Uns wenige, uns beglücktes Häuflein Brüder: Denn welcher heut sein Blut mit mir vergießt, der wird mein Bruder." - William Shakespeare, Heinrich V"
+
+REFERENCE           COWARDS_DIE_MANY_TIMES
+LANG_GERMAN         ""Der Feigling stirbt tausend Tode, der Held aber nur einen." - William Shakespeare, Julius Caesar"
+
+REFERENCE           NEVER_INTERRUPT_YOUR
+LANG_GERMAN         ""Unterbrich niemals deinen Feind, während er einen Fehler begeht." - Napoleon Bonaparte"
+
+REFERENCE           THERE_ARE_ONLY_TWO_FORCES
+LANG_GERMAN         ""Es gibt nur zwei Kräfte in der Welt, das Schwert und den Geist. Am Ende wird immer das Schwert vom Geiste besiegt." - Napoleon Bonaparte"
+
+REFERENCE           THERE_WILL_ONE_DAY_SPRING
+LANG_GERMAN         ""Eines Tages wird die Wissenschaft eine Maschine oder Kraft erfinden, die derart schrecklich und beängstigend ist, dass selbst der Mensch, der Kämpfer, der Folter und Tod nicht scheut, um andere zu foltern und zu töten, sich für immer vom Krieg abwenden wird." - Thomas A. Edison"
+
+REFERENCE           THERE_ARE_NO_ATHEISTS
+LANG_GERMAN         ""'Es gibt keine Atheisten in Schützenlöchern' ist kein Argument gegen den Atheismus, es ist ein Argument gegen Schützenlöcher." - James Morrow"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_GERMAN         ""Wenn wir dem Krieg kein Ende bereiten, wird er uns eines bereiten." - H. G. Wells"
+
+REFERENCE           LIVE_AS_BRAVE_MEN_AND
+LANG_GERMAN         ""Lebe als tapferer Mensch; und wenn sich das Schicksal gegen dich wendet, begegne ihm mit einem tapferen Herzen." - Cicero"
+
+REFERENCE           COURAGE_AND_PERSEVERANCE
+LANG_GERMAN         ""Tapferkeit und Beharrlichkeit haben einen magischen Talisman, vor dem Schwierigkeiten verschwinden und Hindernisse sich in Luft auflösen." - John Quincy Adams"
+
+REFERENCE           COURAGE_IS_BEING_SCARED
+LANG_GERMAN         ""Tapferkeit bedeutet, sich schrecklich zu fürchten - und trotzdem aufzusatteln." - John Wayne"
+
+REFERENCE           ABOVE_ALL_THINGS_NEVER
+LANG_GERMAN         ""Hab vor allen Dingen niemals Angst. Der Feind, der dich zum Rückzug zwingen will, hat genau in diesem Moment Angst vor dir." - Andre Maurois"
+
+REFERENCE           I_HAVE_NEVER_MADE_BUT
+LANG_GERMAN         ""Ich habe bislang nur ein einziges kurzes Gebet zum Herrn gesprochen: 'Oh Herr, bitte mach alle meine Feinde lächerlich.' Und Gott erhörte mich." - Voltaire"
+
+REFERENCE           SAFEGUARDING_THE_RIGHTS
+LANG_GERMAN         ""Das Schützen der Rechte anderer ist die ehrenvollste und schönste Art zu sterben." - Kahlil Gibran, "The Voice of the Poet""
+
+REFERENCE           HE_CONQUERS_WHO_ENDURES
+LANG_GERMAN         ""Der, der ausharrt, wird erobern." - Persius"
+
+REFERENCE           IT_IS_BETTER_TO_DIE_ON
+LANG_GERMAN         ""Es ist besser, auf den Füßen zu sterben, als auf den Knien zu leben!" - Emiliano Zapata"
+
+REFERENCE           YOU_KNOW_THE_REAL_MEANING
+LANG_GERMAN         ""Mann lernt die wahre Bedeutung des Friedens erst dann kennen, wenn man den Krieg erlebt hat." - Kosovar"
+
+REFERENCE           THOSE_WHO_HAVE_LONG_ENJOYED
+LANG_GERMAN         ""Diejenigen, die lange genug die Privilegien genossen haben, die wir kennen, vergessen schnell, dass viele Männer sterben mussten, um sie zu bekommen." - Franklin D. Roosevelt"
+
+REFERENCE           IN_WAR_THERE_IS_NO_SUBSTITUTE
+LANG_GERMAN         ""Im Krieg gibt es keinen Ersatz für den Sieg." - General Douglas MacArthur"
+
+REFERENCE           WAR_IS_A_SERIES_OF_CATASTROPHES
+LANG_GERMAN         ""Der Krieg ist eine Reihe von Katastrophen, die zu einem Sieg führen." - Georges Clemenceau"
+
+ENDMARKER

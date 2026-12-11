@@ -1,0 +1,18 @@
+// Spanish translation of CoD2 libya.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOW_TANK_FORMATION
+LANG_SPANISH        "Sigue a la formación de tanques por la cresta."
+
+REFERENCE           DEFEAT_INCOMING_ENEMY
+LANG_SPANISH        "Derrota a los tanques enemigos que se aproximan."
+
+REFERENCE           REGROUP_WITH_FRIENDLY
+LANG_SPANISH        "Reúnete con los tanques aliados que hay al este."
+
+REFERENCE           THE_MACHINE_GUN_ON_YOUR
+LANG_SPANISH        "La ametralladora de tu tanque disparará automáticamente a las tropas que tenga delante."
+
+ENDMARKER

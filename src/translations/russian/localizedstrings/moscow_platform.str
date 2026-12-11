@@ -1,0 +1,138 @@
+// Russian translation of CoD2 moscow_platform.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_TO_FIRE
+LANG_RUSSIAN        "Чтобы выстрелить, нажмите [[{+attack}]]."
+
+REFERENCE           HOLD_TO_ADS
+LANG_RUSSIAN        "Чтобы прильнуть к прицелу, удерживайте [[{+speed}]]."
+
+REFERENCE           PUSH_TO_MELEE_NORM
+LANG_RUSSIAN        "Нажмите [[{+melee}]] чтобы ударить манекен прикладом\nили рукоятью вашего оружия."
+
+REFERENCE           SWITCH_WEAPONS
+LANG_RUSSIAN        "Чтобы сменить оружие, нажмите [[{weapnext}]]."
+
+REFERENCE           THROW_GRENADE
+LANG_RUSSIAN        "Нажмите [[{+smoke}]] чтобы бросить дымовую гранату."
+
+REFERENCE           SWITCH_GRENADES
+LANG_RUSSIAN        "Чтобы выбрать гранату другого типа, нажмите [[{cycleoffhand}]]."
+
+REFERENCE           PUSH_TWICE_TO_CRAWL
+LANG_RUSSIAN        "Чтобы лечь на землю, дважды нажмите [[{lowerstance}]]."
+
+REFERENCE           PUSH_TWICE_TO_STAND
+LANG_RUSSIAN        "Чтобы подняться с земли, дважды нажмите [[{raisestance}]]."
+
+REFERENCE           USE_TO_LOOK_AROUND
+LANG_RUSSIAN        "Для обзора перемещайте [MOUSE]."
+
+REFERENCE           USE_TO_MOVE
+LANG_RUSSIAN        "Используйте [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]] вместе, чтобы перемещаться."
+
+REFERENCE           PRESS_TO_MANTLE_GOSTAND
+LANG_RUSSIAN        "Чтобы перелезть через невысокую стену,\nподойдите вплотную к ней и нажмите [[{+gostand}]]."
+
+REFERENCE           TOGGLE_ADS
+LANG_RUSSIAN        "Чтобы прильнуть к прицелу или вернуться к\nобычному режиму прицеливания,\n нажмите [[{toggleads}]]."
+
+REFERENCE           GO_CROUCH
+LANG_RUSSIAN        "Чтобы присесть, нажмите [[{gocrouch}]]."
+
+REFERENCE           TOGGLE_CROUCH
+LANG_RUSSIAN        "Чтобы присесть, нажмите [[{togglecrouch}]]."
+
+REFERENCE           HOLD_CROUCH
+LANG_RUSSIAN        "Чтобы присесть, удерживайте [[{+movedown}]]."
+
+REFERENCE           GO_PRONE
+LANG_RUSSIAN        "Чтобы лечь на землю, нажмите [[{goprone}]]."
+
+REFERENCE           TOGGLE_PRONE
+LANG_RUSSIAN        "Чтобы лечь на землю, нажмите [[{toggleprone}]]."
+
+REFERENCE           HOLD_PRONE
+LANG_RUSSIAN        "Чтобы лечь на землю, удерживайте [[{+prone}]]."
+
+REFERENCE           GO_STAND
+LANG_RUSSIAN        "Чтобы встать, нажмите [[{+gostand}]]."
+
+REFERENCE           TOGGLE_STAND
+LANG_RUSSIAN        "Чтобы встать в полный рост, еще раз нажмите [[{togglecrouch}]]."
+
+REFERENCE           HOLD_STAND
+LANG_RUSSIAN        "Чтобы встать, отпустите [[{+movedown}]]."
+
+REFERENCE           SWAP_WEAPON
+LANG_RUSSIAN        "Встаньте над оружием и нажмите [[{+activate}]], чтобы взять его вместо текущего."
+
+REFERENCE           USE_TO_RELOAD
+LANG_RUSSIAN        "Чтобы перезарядить оружие, нажмите [[{+reload}]]."
+
+REFERENCE           GRAB_WEAPON
+LANG_RUSSIAN        "Чтобы подобрать оружие, встаньте рядом с ним и нажмите [[{+activate}]]."
+
+REFERENCE           OBJECTIVES
+LANG_RUSSIAN        "Чтобы узнать текущее задание, нажмите и удерживайте [[{+scores}]]."
+
+REFERENCE           EXPLOSIVES
+LANG_RUSSIAN        "Чтобы заложить взрывчатку, подойдите к мигающей отметке \nи нажмите [[{+activate}]]."
+
+REFERENCE           RELOAD_HINT
+LANG_RUSSIAN        "Когда вы нажимаете [[{+reload}]], \nна экране отображается боезапас."
+
+REFERENCE           UNBOUND
+LANG_RUSSIAN        "[&&1] - клавиша не назначена."
+
+REFERENCE           UNBOUND_MOVE
+LANG_RUSSIAN        "Не для всех команд передвижения назначены клавиши."
+
+REFERENCE           PUSH_TO_MELEE_BREATH
+LANG_RUSSIAN        "Нажмите [[{+melee_breath}]] чтобы ударить манекен прикладом\nили рукоятью вашего оружия."
+
+REFERENCE           PRESS_TO_MANTLE_MOVEUP
+LANG_RUSSIAN        "Чтобы перелезть через невысокую стену,\nподойдите вплотную к ней и нажмите [[{+moveup}]]."
+
+REFERENCE           PRESS_TO_MANTLE_RAISE
+LANG_RUSSIAN        "Чтобы перелезть через невысокую стену,\nподойдите вплотную к ней и нажмите [[{raisestance}]]."
+
+REFERENCE           GO_CROUCH_LOWER
+LANG_RUSSIAN        "Чтобы присесть, нажмите [[{lowerstance}]]."
+
+REFERENCE           GO_STAND_RAISE
+LANG_RUSSIAN        "Чтобы встать, нажмите [[{raisestance}]]."
+
+REFERENCE           GO_STAND_MOVEUP
+LANG_RUSSIAN        "Чтобы встать, нажмите [[{+moveup}]]."
+
+REFERENCE           HOLD_STAND_PRONE
+LANG_RUSSIAN        "Чтобы встать, отпустите [[{+prone}]]."
+
+REFERENCE           TOGGLE_STAND_PRONE
+LANG_RUSSIAN        "Чтобы встать в полный рост, еще раз нажмите [[{toggleprone}]]."
+
+REFERENCE           PUSH_TWICE_TO_STAND_MOVEUP
+LANG_RUSSIAN        "Чтобы подняться с земли, дважды нажмите [[{+moveup}]]."
+
+REFERENCE           THROW_POTATO
+LANG_RUSSIAN        "Нажмите [[{+frag}]] чтобы бросить картофелину\nв область, отмеченную стрелками."
+
+REFERENCE           MELEE_APPROACH
+LANG_RUSSIAN        "Подойдите к светящемуся манекену."
+
+REFERENCE           MOVE_FORWARD
+LANG_RUSSIAN        "Используйте [[{+forward}]] чтобы сделать шаг вперед."
+
+REFERENCE           MOVE_BACKWARD
+LANG_RUSSIAN        "Используйте [[{+back}]] чтобы сделать шаг назад."
+
+REFERENCE           MOVE_RIGHT
+LANG_RUSSIAN        "Используйте [[{+moveright}]] чтобы сделать шаг вправо."
+
+REFERENCE           MOVE_LEFT
+LANG_RUSSIAN        "Используйте [[{+moveleft}]] чтобы сделать шаг влево."
+
+ENDMARKER

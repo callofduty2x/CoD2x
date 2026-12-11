@@ -1,0 +1,30 @@
+// Russian translation of CoD2 downtown_sniper.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_SECURE
+LANG_RUSSIAN        "Уничтожьте противника в западном крыле Горсовета."
+
+REFERENCE           OBJ_PICKUP
+LANG_RUSSIAN        "Подберите снайперскую винтовку."
+
+REFERENCE           OBJ_KILL
+LANG_RUSSIAN        "Уничтожьте вражеского снайпера."
+
+REFERENCE           OBJ_REPULSE
+LANG_RUSSIAN        "Отразите атаки врага. [Осталось: &&1.]"
+
+REFERENCE           OBJ_REPULSEDONE
+LANG_RUSSIAN        "Отразите атаки врага."
+
+REFERENCE           OBJ_PANZER
+LANG_RUSSIAN        "Найдите 'Панцершрек'."
+
+REFERENCE           OBJ_HALFTRACK
+LANG_RUSSIAN        "Уничтожьте броневик с помощью 'Панцершрека'."
+
+REFERENCE           OBJ_RESISTANCE
+LANG_RUSSIAN        "Подавите сопротивление врага."
+
+ENDMARKER

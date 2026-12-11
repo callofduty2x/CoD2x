@@ -154,13 +154,13 @@ REFERENCE           THIS_IS_A_SNIPER_RIFLE
 LANG_DANISH         "Dette er en snigskytteriffel med et 4x kikkertsigte. Den bruges bedst liggende. Som repetergevær har den en lav skudhastighed og lades én patron ad gangen."
 
 REFERENCE           THE_LEEENFIELD_RIFLE
-LANG_DANISH         "Lee-Enfield er et repetergevær, kraftigt og effektivt på lang afstand. Det rummer op til ti patroner, ladet med to laderammer á 5 patroner."
+LANG_DANISH         "Lee-Enfield er et repetergevær, kraftigt og effektivt på lang afstand. Det rummer op til ti patroner, ladet med to laderammer à 5 patroner."
 
 REFERENCE           THE_STEN_MARK_2_IS_A
 LANG_DANISH         "Sten Mark 2 er en 9mm maskinpistol, der er effektiv til at rydde rum og skyttegrave. Dens lave vægt og kompakte form giver fremragende mobilitet."
 
 REFERENCE           THE_BREN_IS_AN_EXCELLENT
-LANG_DANISH         "Bren er et fremragende maskingevær som støttevåben for gruppen. Dens størrelse begrænser mobiliteten, men giver præcis automatisk ild, når der skydes liggende."
+LANG_DANISH         "Bren er et fremragende maskingevær som støttevåben for gruppen. Dets store størrelse begrænser mobiliteten, men giver præcis automatisk ild, når der skydes liggende."
 
 REFERENCE           THE_MOSINNAGANT_IS_A
 LANG_DANISH         "Mosin-Nagant er et repetergevær, der kan levere meget præcis og kraftig ild på lang afstand. Den lave skudhastighed er dog en ulempe i nærkamp."
@@ -259,7 +259,7 @@ REFERENCE           2_CHANGE_TEAM
 LANG_DANISH         "2. Skift hold"
 
 REFERENCE           3_MUTE_PLAYERS
-LANG_DANISH         "3. Slå lyd fra spillere"
+LANG_DANISH         "3. Gør spillere tavse"
 
 REFERENCE           4_CALL_VOTE
 LANG_DANISH         "4. Start afstemning"
@@ -322,7 +322,7 @@ REFERENCE           2_NO
 LANG_DANISH         "2. Nej"
 
 REFERENCE           MUTE_PLAYERS
-LANG_DANISH         "Slå lyd fra spillere"
+LANG_DANISH         "Gør spillere tavse"
 
 REFERENCE           ENABLE_VOICE_CHAT
 LANG_DANISH         "Aktivér stemmechat"

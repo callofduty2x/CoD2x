@@ -1,0 +1,339 @@
+// German translation of CoD2 mpui.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_GERMAN         "Team-Deathmatch"
+
+REFERENCE           HEADQUARTERS
+LANG_GERMAN         "Hauptquartier"
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_GERMAN         "Suchen und Zerstören"
+
+REFERENCE           SQUADWARFARE
+LANG_GERMAN         "Truppschlacht"
+
+REFERENCE           MAIN_MENU
+LANG_GERMAN         "Hauptmenü"
+
+REFERENCE           WEAPON
+LANG_GERMAN         "Waffe"
+
+REFERENCE           VIEW_MAP
+LANG_GERMAN         "Karte ansehen"
+
+REFERENCE           CALL_VOTE
+LANG_GERMAN         "Abstimmung"
+
+REFERENCE           AUTOASSIGN
+LANG_GERMAN         "Auto-Zuweisen"
+
+REFERENCE           AMERICAN
+LANG_GERMAN         "Amerikaner"
+
+REFERENCE           BRITISH
+LANG_GERMAN         "Briten"
+
+REFERENCE           RUSSIAN
+LANG_GERMAN         "Russen"
+
+REFERENCE           GERMAN
+LANG_GERMAN         "Deutsche"
+
+REFERENCE           SPECTATE
+LANG_GERMAN         "Zuschauen"
+
+REFERENCE           M1A1_CARBINE
+LANG_GERMAN         "M1A1 Karabiner"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_GERMAN         "Zielfernrohr-Lee-Enfield"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_GERMAN         "Zielfernrohr-Mosin-Nagant"
+
+REFERENCE           SCOPED_KAR98K
+LANG_GERMAN         "Zielf.-Kar98k"
+
+REFERENCE           1_AMERICAN
+LANG_GERMAN         "1. Amerikaner"
+
+REFERENCE           2_AMERICAN
+LANG_GERMAN         "2. Amerikaner"
+
+REFERENCE           1_BRITISH
+LANG_GERMAN         "1. Briten"
+
+REFERENCE           2_BRITISH
+LANG_GERMAN         "2. Briten"
+
+REFERENCE           1_RUSSIAN
+LANG_GERMAN         "1. Russen"
+
+REFERENCE           2_RUSSIAN
+LANG_GERMAN         "2. Russen"
+
+REFERENCE           2_GERMAN
+LANG_GERMAN         "2. Deutsche"
+
+REFERENCE           3_GERMAN
+LANG_GERMAN         "3. Deutsche"
+
+REFERENCE           1_AUTOASSIGN
+LANG_GERMAN         "1. Auto-Zuweisen"
+
+REFERENCE           2_AUTOASSIGN
+LANG_GERMAN         "2. Auto-Zuweisen"
+
+REFERENCE           3_AUTOASSIGN
+LANG_GERMAN         "3. Auto-Zuweisen"
+
+REFERENCE           2_SPECTATE
+LANG_GERMAN         "2. Zuschauen"
+
+REFERENCE           4_SPECTATE
+LANG_GERMAN         "4. Zuschauen"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_GERMAN         "1. M1A1 Karabiner"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_GERMAN         "2. M1A1 Karabiner"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_GERMAN         "3. M1A1 Karabiner"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_GERMAN         "5. M1A1 Karabiner"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_GERMAN         "4. Zielfernrohr-Lee-Enfield"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_GERMAN         "3. Zielf.-Mosin-Nagant"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_GERMAN         "4. Zielf.-Mosin-Nagant"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_GERMAN         "7. Zielfernrohr-Mosin-Nagant"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_GERMAN         "4. Zielf.-Kar98k"
+
+REFERENCE           CHANGE_MAP
+LANG_GERMAN         "Karte wechseln"
+
+REFERENCE           3_CHANGE_MAP
+LANG_GERMAN         "3. Karte wechseln"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_GERMAN         "Spieltyp/Karte wechseln"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_GERMAN         "4. Spieltyp/Karte wechseln"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_GERMAN         "Spieltyp ändern"
+
+REFERENCE           KICK_PLAYER
+LANG_GERMAN         "Spieler rauswerfen"
+
+REFERENCE           5_KICK_PLAYER
+LANG_GERMAN         "5. Spieler rauswerfen"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_GERMAN         "Präzision:\nSchaden:\nMobilität:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_GERMAN         "Der M1A1 Karabiner ist ein leichtes und präzises Halbautomatik-Gewehr. Er hat nicht die Durchschlagskraft von größeren Gewehren, doch durch die kompakte Größe gestattet er eine gute Mobilität."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_GERMAN         "Das M1 Garand ist ein feuerkräftiges Halbautomatik-Gewehr. Der Nachteil der Waffe ist, dass das Magazin nicht gewechselt werden kann, wenn es erst halb leer ist."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_GERMAN         "Die Thompson ist mit ihren .45-Patronen äußerst gefährlich auf kurze Distanz. Auf größere Entfernungen ist sie sehr unpräzise, doch macht sie dies mit einer hohen Feuerrate wett."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_GERMAN         "Das Browning-Automatikgewehr ist eine Unterstützungswaffe, mit dem der Schütze ein präzises Sperrfeuer auf feindliche Stellungen legen kann. Am effektivsten ist es im liegenden Einsatz."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_GERMAN         "Ein Scharfschützengewehr mit 4x-Zielfernrohr, am besten im Liegen einzusetzen. Durch seinen Kammerverschluss hat es eine langsame Feuerrate und wird Patrone für Patrone nachgeladen."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_GERMAN         "Das Lee-Enfield-Mehrladegewehr ist besonders auf große Reichweite effektiv. Es fasst bis zu zehn Patronen und wird mit zwei Ladestreifen zu je fünf Schuss geladen."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_GERMAN         "Die Sten Mark 2 ist eine 9mm-Maschinenpistole für das Sichern von Räumen und Schützengräben. Durch ihr leichtes Gewicht gestattet sie eine ausgezeichnete Mobilität."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_GERMAN         "Die Bren ist ein ausgezeichnetes Maschinengewehr für die Unterstützung eines Trupps. Ihre Größe schränkt die Mobilität stark ein, doch kann man mit ihr aus liegender Position präzise feuern."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_GERMAN         "Das Mosin-Nagant-Mehrladegewehr ist auf große Reichweite äußerst präzise und durchschlagkräftig. Seine niedrige Feuerrate ist im Nahkampf jedoch ein Problem."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_GERMAN         "Die PPSh41-Maschinenpistole fasst 71 Patronen sowjetischer Munition und besitzt eine hohe Feuerrate. Sie ist ineffektiv auf große Distanz und feuert nicht sehr wirkungsvolle Patronen."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_GERMAN         "Das Zielfernrohr-Mosin-Nagant ist die Scharfschützen-Variante des Mosin-Nagant mit einem 4x-Zielfernrohr."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_GERMAN         "Das Kar98k ist das deutsche Standard-Infanteriegewehr. Es ist präzise und tödlich auf große Reichweite, doch besitzt es durch seinen Kammerverschluss nur eine geringe Feuerrate."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_GERMAN         "Die MP40-Maschinenpistole ist zum Sichern von Räumen geeignet. Sie besitzt nur einen leichten Rückstoß, selbst wenn man eine längere Zeit vollautomatisch feuert."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_GERMAN         "Das MP44 ist ein Sturmgewehr, das eine besondere 'kurze' Gewehrpatrone verschießt. Auf kurze Entfernung kann es als Maschinenpistole eingesetzt werden, auf größere Distanz als Gewehr."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_GERMAN         "Diese Kar98k-Variante benutzt ein ZF-41-Zielfernrohr. Durch die starke Vergrößerung ist das Zielbild im Liegen am ruhigsten. Wegen der Lage des Zielfernrohrs muss Patrone für Patrone nachgeladen werden."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_GERMAN         "Das Springfield M1903 ist ein Präzisionsgewehr mit 4x-Zielfernrohr. Durch den Kammerverschluss besitzt es nur eine geringe Feuerrate und fasst eine Patrone. Die Waffe sollte im Liegen benutzt werden."
+
+REFERENCE           TEMPORARY_BAN
+LANG_GERMAN         "Temporär bannen"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_GERMAN         "Spieler temporär bannen"
+
+REFERENCE           NEXT_MAP
+LANG_GERMAN         "Nächste Karte"
+
+REFERENCE           2_NEXT_MAP
+LANG_GERMAN         "2. Nächste Karte"
+
+REFERENCE           NEWREF
+LANG_GERMAN         "Zufall"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_GERMAN         "Spieltyp/Karte wechseln"
+
+REFERENCE           ON
+LANG_GERMAN         "Ein"
+
+REFERENCE           OFF
+LANG_GERMAN         "Aus"
+
+REFERENCE           REFLECT
+LANG_GERMAN         "Reflektieren"
+
+REFERENCE           ENABLE_VOTING
+LANG_GERMAN         "Abstimmung zulassen"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_GERMAN         "Wiederanschluss-Limit"
+
+REFERENCE           RESTART_MAP
+LANG_GERMAN         "Karte neu starten"
+
+REFERENCE           1_RESTART_MAP
+LANG_GERMAN         "1. Karte neu starten"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_GERMAN         "Waffen als Amerikaner"
+
+REFERENCE           GERMAN_WEAPON
+LANG_GERMAN         "Waffen als Deutscher"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_GERMAN         "Waffen als Russe"
+
+REFERENCE           BRITISH_WEAPON
+LANG_GERMAN         "Waffen als Brite"
+
+REFERENCE           PLAYERSUSING
+LANG_GERMAN         "Spieler benutzen:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_GERMAN         "Klicken zum Fortsetzen"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_GERMAN         "(A) drücken zum Fortsetzen"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_GERMAN         "Sie müssen PunkBuster auf dem Client-Rechner aktivieren, um sich auf einen PunkBuster-Server anzumelden.\nPunkBuster aktivieren und anmelden?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_GERMAN         "Sie müssen PunkBuster auf dem Client-Rechner aktivieren, bevor Sie einen nicht dedizierten Server starten.\nPunkBuster aktivieren und starten?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_GERMAN         "1. Waffe wechseln"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_GERMAN         "2. Team wechseln"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_GERMAN         "3. Spieler stumm schalten"
+
+REFERENCE           4_CALL_VOTE
+LANG_GERMAN         "4. Abstimmung verlangen"
+
+REFERENCE           5_LEAVE_GAME
+LANG_GERMAN         "5. Spiel verlassen"
+
+REFERENCE           CHANGE_WEAPON
+LANG_GERMAN         "Waffe ändern"
+
+REFERENCE           CHANGE_TEAM
+LANG_GERMAN         "Team wechseln"
+
+REFERENCE           LEAVE_GAME
+LANG_GERMAN         "Spiel verlassen"
+
+REFERENCE           LEAVE_GAME1
+LANG_GERMAN         "Spiel verlassen?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_GERMAN         "Stick-Belegung:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_GERMAN         "Controller-Belegung:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_GERMAN         "Sichtempfindlichkeit:"
+
+REFERENCE           LOOK_INVERSION
+LANG_GERMAN         "Sichtumkehrung:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_GERMAN         "Controller-Vibration:"
+
+REFERENCE           END_GAME
+LANG_GERMAN         "Spiel beenden"
+
+REFERENCE           END_GAME1
+LANG_GERMAN         "Spiel beenden?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_GERMAN         "Russische Waffen"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_GERMAN         "Deutsche Waffen"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_GERMAN         "Britische Waffen"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_GERMAN         "Amerikanische Waffen"
+
+REFERENCE           1_YES
+LANG_GERMAN         "1. Ja"
+
+REFERENCE           2_NO
+LANG_GERMAN         "2. Nein"
+
+REFERENCE           MUTE_PLAYERS
+LANG_GERMAN         "Spieler stumm schalten"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_GERMAN         "Sprach-Chat einsch."
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_GERMAN         "Sprach-Chat aussch."
+
+ENDMARKER

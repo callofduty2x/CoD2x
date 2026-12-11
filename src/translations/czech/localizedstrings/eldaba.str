@@ -1,0 +1,24 @@
+// Czech translation of CoD2 eldaba.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_DOCKS1
+LANG_CZECH          "Zneškodni německou dělostřeleckou obsluhu na pobřeží. [zbývá &&1]"
+
+REFERENCE           OBJ_DOCKS2
+LANG_CZECH          "Zneškodni německou dělostřeleckou obsluhu na pobřeží."
+
+REFERENCE           OBJ_COM
+LANG_CZECH          "Pošli signál flotile z radiové stanice."
+
+REFERENCE           OBJ_HQ
+LANG_CZECH          "Prohledej velitelství Osy a najdi dokumenty."
+
+REFERENCE           OBJ_PRICE
+LANG_CZECH          "Přeskupte se na pobřeží a vyslechněte si hlášení kapitána Price."
+
+REFERENCE           OBJ_HINT
+LANG_CZECH          "Místo tvých úkolů\nje označeno na kompasu zlatou hvězdou."
+
+ENDMARKER

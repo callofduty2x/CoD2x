@@ -76,7 +76,7 @@ REFERENCE           SHOWAUTOSAVES
 LANG_TURKISH        "Otomatik Kayıtları Göster"
 
 REFERENCE           SHOWMANUALSAVES
-LANG_TURKISH        "Elle Kayıtları Göster"
+LANG_TURKISH        "Manuel Kayıtları Göster"
 
 REFERENCE           NAME
 LANG_TURKISH        "İsim"
@@ -154,10 +154,10 @@ REFERENCE           RESET_TO_DEFAULTS
 LANG_TURKISH        "Varsayılana Sıfırla"
 
 REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
-LANG_TURKISH        "Tüm ayarlar varsayılan"
+LANG_TURKISH        "Tüm ayarlar"
 
 REFERENCE           TO_THEIR_DEFAULT_VALUE
-LANG_TURKISH        "değerlerine döndürülecek."
+LANG_TURKISH        "varsayılan değerlerine döndürülecek."
 
 REFERENCE           ARE_YOU_SURE
 LANG_TURKISH        "Emin misin?"
@@ -184,7 +184,7 @@ REFERENCE           QUALITY_RECOMMENDED
 LANG_TURKISH        "Kalite:  Önerilen"
 
 REFERENCE           VIDEO_MODE
-LANG_TURKISH        "Görüntü Modu"
+LANG_TURKISH        "Çözünürlük"
 
 REFERENCE           COLOR_DEPTH
 LANG_TURKISH        "Renk Derinliği"
@@ -271,7 +271,7 @@ REFERENCE           FORWARD
 LANG_TURKISH        "İleri"
 
 REFERENCE           BACKPEDAL
-LANG_TURKISH        "Geri"
+LANG_TURKISH        "Geri Git"
 
 REFERENCE           MOVE_LEFT
 LANG_TURKISH        "Sola Git"
@@ -295,13 +295,13 @@ REFERENCE           PRONE
 LANG_TURKISH        "Yere Yat"
 
 REFERENCE           JUMP_STANCE_UP
-LANG_TURKISH        "Zıpla/Duruş Yukarı"
+LANG_TURKISH        "Zıpla/Duruşu Yükselt"
 
 REFERENCE           STANCE_DOWN
-LANG_TURKISH        "Duruş Aşağı"
+LANG_TURKISH        "Duruşu Alçalt"
 
 REFERENCE           STANCE_UP
-LANG_TURKISH        "Duruş Yukarı"
+LANG_TURKISH        "Duruşu Yükselt"
 
 REFERENCE           TOGGLE_CROUCH
 LANG_TURKISH        "Çömelme Aç/Kapa"
@@ -475,7 +475,7 @@ REFERENCE           VERSION_INSTALLED
 LANG_TURKISH        "Yüklü Sürüm:"
 
 REFERENCE           VERSION_AVAILABLE
-LANG_TURKISH        "Mevcut Sürüm:"
+LANG_TURKISH        "Güncel Sürüm:"
 
 REFERENCE           CDKEY
 LANG_TURKISH        "CD ANAHTARI"
@@ -508,7 +508,7 @@ REFERENCE           VIEW_EMPTY
 LANG_TURKISH        "Boşları Göster:"
 
 REFERENCE           VIEW_FULL
-LANG_TURKISH        "Dolu Göster:"
+LANG_TURKISH        "Doluları Göster:"
 
 REFERENCE           FRIENDLY_FIRE
 LANG_TURKISH        "Dost Ateşi:  "
@@ -769,7 +769,7 @@ REFERENCE           SERVER_NAME
 LANG_TURKISH        "Sunucu Adı:  "
 
 REFERENCE           DEDICATED
-LANG_TURKISH        "Ayrılmış:  "
+LANG_TURKISH        "Adanmış:  "
 
 REFERENCE           PURE
 LANG_TURKISH        "Saf:  "
@@ -889,7 +889,7 @@ REFERENCE           RESET_TO
 LANG_TURKISH        "Sıfırla:"
 
 REFERENCE           TO_ITS_OPTIMAL_VALUE
-LANG_TURKISH        "en uygun değerine."
+LANG_TURKISH        "en uygun değerlerine ayarlanacak."
 
 REFERENCE           RESTART_LEVEL_Q
 LANG_TURKISH        "Bölüm yeniden başlatılsın mı?"
@@ -973,7 +973,7 @@ REFERENCE           SAFE_MODE
 LANG_TURKISH        "Güvenli Mod"
 
 REFERENCE           DEDICATEDONLY
-LANG_TURKISH        "Yalnızca Ayrılmış:"
+LANG_TURKISH        "Yalnızca Adanmış:"
 
 REFERENCE           AUTOBALANCE_TEAMS
 LANG_TURKISH        "Otomatik Takım Dengesi:  "
@@ -1138,13 +1138,13 @@ REFERENCE           COMPLETED_GREENHORN
 LANG_TURKISH        "Acemi Tamamlandı"
 
 REFERENCE           COMPLETED_REGULAR
-LANG_TURKISH        "Asker Tamamlandı"
+LANG_TURKISH        "Tamamlandı (Asker)"
 
 REFERENCE           COMPLETED_HARDENED
-LANG_TURKISH        "Tecrübeli Tamamlandı"
+LANG_TURKISH        "Tamamlandı (Tecrübeli)"
 
 REFERENCE           COMPLETED_VETERAN
-LANG_TURKISH        "Kıdemli Tamamlandı"
+LANG_TURKISH        "Tamamlandı (Kıdemli)"
 
 REFERENCE           ASPECT_RATIO
 LANG_TURKISH        "En Boy Oranı"
@@ -1153,7 +1153,7 @@ REFERENCE           TEXTURE_RESOLUTION
 LANG_TURKISH        "Doku Çözünürlüğü"
 
 REFERENCE           NORMAL_MAP_RESOLUTION
-LANG_TURKISH        "Normal Harita Çözünürlüğü"
+LANG_TURKISH        "Normal Map Çözünürlüğü"
 
 REFERENCE           SPECULAR_MAP_RESOLUTION
 LANG_TURKISH        "Yansıma Haritası Çözünürlüğü"
@@ -2026,7 +2026,7 @@ REFERENCE           THROW_SMOKE_GRENADE
 LANG_TURKISH        "Sis Bombası At"
 
 REFERENCE           THROW_FRAG_GRENADE
-LANG_TURKISH        "Parçalı El Bombası At"
+LANG_TURKISH        "El Bombası At"
 
 REFERENCE           LOADING_DOTS
 LANG_TURKISH        "Yükleniyor..."
@@ -2065,7 +2065,7 @@ REFERENCE           SPECIAL_FEATURES
 LANG_TURKISH        "Özel İçerikler"
 
 REFERENCE           MELEE_STEADY
-LANG_TURKISH        "Yakın Dövüş/Keskin Nişancı Tüfeğini Sabitle"
+LANG_TURKISH        "Yakın Dövüş/Nefes Tut"
 
 REFERENCE           STEADY_SNIPER_RIFLE
 LANG_TURKISH        "Keskin Nişancı Tüfeğini Sabitle"

@@ -211,7 +211,7 @@ REFERENCE           APPLY
 LANG_DUTCH          "Toepassen"
 
 REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
-LANG_DUTCH          "Je instellingen zijn nu ingesteld"
+LANG_DUTCH          "Je instellingen zijn nu teruggezet"
 
 REFERENCE           OPTIONS_CONTROLS
 LANG_DUTCH          "Opties - Besturing"
@@ -394,7 +394,7 @@ REFERENCE           ERROR
 LANG_DUTCH          "Fout"
 
 REFERENCE           EXIT
-LANG_DUTCH          "Afsluiten"
+LANG_DUTCH          "Sluiten"
 
 REFERENCE           THIS_WILL_APPLY_VIDEO
 LANG_DUTCH          "Dit past de beeld-"
@@ -862,7 +862,7 @@ REFERENCE           RESET_TO
 LANG_DUTCH          "Terugzetten naar"
 
 REFERENCE           TO_ITS_OPTIMAL_VALUE
-LANG_DUTCH          "de optimale waarde."
+LANG_DUTCH          "naar de optimale waarde."
 
 REFERENCE           RESTART_LEVEL_Q
 LANG_DUTCH          "Level herstarten?"
@@ -1984,10 +1984,10 @@ REFERENCE           SPECIAL_FEATURES
 LANG_DUTCH          "Extra's"
 
 REFERENCE           MELEE_STEADY
-LANG_DUTCH          "Melee/sluipschuttersgeweer stil"
+LANG_DUTCH          "Melee/vizier stabiliseren"
 
 REFERENCE           STEADY_SNIPER_RIFLE
-LANG_DUTCH          "Sluipschuttersgeweer stil houden"
+LANG_DUTCH          "Vizier stabiliseren"
 
 REFERENCE           GAME_OPTIONS
 LANG_DUTCH          "Spelopties"

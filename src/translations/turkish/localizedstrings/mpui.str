@@ -184,7 +184,7 @@ REFERENCE           THE_BREN_IS_AN_EXCELLENT
 LANG_TURKISH        "Bren, tim destek rolünde mükemmel bir makineli tüfektir. Büyük boyutu hareketi kısıtlar, ancak yere yatarak ateş edildiğinde isabetli otomatik atış yapabilir."
 
 REFERENCE           THE_MOSINNAGANT_IS_A
-LANG_TURKISH        "Mosin-Nagant, uzun menzilde çok isabetli ve güçlü atış yapabilen sürgülü bir tüfektir. Ancak düşük atış hızı yakın dövüşte dezavantajdır."
+LANG_TURKISH        "Mosin-Nagant, uzun menzilde çok isabetli ve güçlü atış yapabilen sürgülü bir tüfektir. Ancak düşük atış hızı yakın mesafe çatışmalarında dezavantajdır."
 
 REFERENCE           THE_PPSH41_SUBMACHINE
 LANG_TURKISH        "PPSh41 hafif makineli tüfeği 71 adet Sovyet tabanca mermisi alır ve atış hızı çok yüksektir. Uzun menzilde etkisizdir ve görece zayıf mermi atar."
@@ -271,7 +271,7 @@ REFERENCE           ENABLEPUNKBUSTERTOCONNECT
 LANG_TURKISH        "PunkBuster etkin bir sunucuya bağlanmak için istemcide PunkBuster'ı etkinleştirmelisin.\nPunkBuster etkinleştirilip bağlanılsın mı?"
 
 REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
-LANG_TURKISH        "Ayrılmış olmayan bir sunucu başlatmadan önce istemcide PunkBuster'ı etkinleştirmelisin.\nPunkBuster etkinleştirilip başlatılsın mı?"
+LANG_TURKISH        "Adanmış olmayan bir sunucu başlatmadan önce istemcide PunkBuster'ı etkinleştirmelisin.\nPunkBuster etkinleştirilip başlatılsın mı?"
 
 REFERENCE           1_CHANGE_WEAPON
 LANG_TURKISH        "1. Silah Değiştir"

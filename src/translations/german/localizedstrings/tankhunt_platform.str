@@ -1,0 +1,18 @@
+// German translation of CoD2 tankhunt_platform.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           PLANT_STICKY_BOMB
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um die Haftbombe zu platzieren."
+
+REFERENCE           REPAIR_CABLE
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um das Kabel zu reparieren."
+
+REFERENCE           USE_FIELD_PHONE
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um das Feldtelefon zu benutzen."
+
+REFERENCE           PICK_UP_STICKY_BOMBS
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um die Haftbomben aufzunehmen."
+
+ENDMARKER

@@ -1,0 +1,24 @@
+// Czech translation of CoD2 matmata.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SCOUT_OBJECTIVE
+LANG_CZECH          "Prozkoumej cestu z Matmaty do Tunisu."
+
+REFERENCE           CLEAR_OBJECTIVE
+LANG_CZECH          "Vyčisti cestu z Matmaty do Tunisu."
+
+REFERENCE           AAGUN_OBJECTIVE
+LANG_CZECH          "Ve staré pevnosti ukořisti nepřátelskou protileteckou zbraň."
+
+REFERENCE           FLAK_OBJECTIVE
+LANG_CZECH          "Použij Flak Vierling a sestřel nepřátelskou vzdušnou podporu."
+
+REFERENCE           FAILED_TO_MAN_ANTIAIRCRAFTGUN
+LANG_CZECH          "Nedokázal jsi sestřelit nepřátelská letadla!"
+
+REFERENCE           NOT_EFFECTIVE_AGAINST_INFANTRY
+LANG_CZECH          "Tato zbraň není účinná proti pěchotě."
+
+ENDMARKER

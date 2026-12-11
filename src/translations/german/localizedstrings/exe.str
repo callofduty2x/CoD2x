@@ -1,0 +1,429 @@
+// German translation of CoD2 exe.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_GERMAN         "Server ist voll."
+
+REFERENCE           KEYWAIT
+LANG_GERMAN         "Warten auf neue Taste. ESC zum Abbrechen, RÜCKTASTE zum Löschen."
+
+REFERENCE           KEYCHANGE
+LANG_GERMAN         "EINGABETASTE oder KLICKEN zum Ändern."
+
+REFERENCE           YES
+LANG_GERMAN         "Ja"
+
+REFERENCE           NO
+LANG_GERMAN         "Nein"
+
+REFERENCE           ALL
+LANG_GERMAN         "Alle"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_GERMAN         "Warten auf Antwort vom Masterserver"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_GERMAN         "Datenabfrage von &&1 Servern (ESC zum Abbrechen)"
+
+REFERENCE           REFRESHTIME
+LANG_GERMAN         "Aktualisierungszeit: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_GERMAN         "Code scheint gültig zu sein."
+
+REFERENCE           CDKEYINVALID
+LANG_GERMAN         "Code scheint ungültig zu sein."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_GERMAN         "Der letzte Spielstand scheint gelöscht worden zu sein. Laden Sie einen anderen Spielstand über das Lademenü oder starten Sie ein neues Spiel."
+
+REFERENCE           FAVORITELISTFULL
+LANG_GERMAN         "Favoritenliste ist voll."
+
+REFERENCE           FAVORITEADDED
+LANG_GERMAN         "Server-Favorit hinzugefügt"
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_GERMAN         "Update-Download: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_GERMAN         "Verbinden mit &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_GERMAN         "Warten auf Verbindung ... &&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_GERMAN         "Warten auf Herausforderung ... &&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_GERMAN         "Warten auf Spielstatus ..."
+
+REFERENCE           SAYTEAM
+LANG_GERMAN         "Team-Chat"
+
+REFERENCE           SAY
+LANG_GERMAN         "Chat"
+
+REFERENCE           GAMESAVED
+LANG_GERMAN         "Spiel gespeichert"
+
+REFERENCE           PLAYERKICKED
+LANG_GERMAN         "Spieler rausgeworfen."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_GERMAN         "Der Host kann nicht rausgeworfen werden."
+
+REFERENCE           SERVERKILLED
+LANG_GERMAN         "Server ausgeschaltet."
+
+REFERENCE           SERVERQUIT
+LANG_GERMAN         "Server hat das Spiel beendet"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_GERMAN         "Client (selber Server) musste sich bei sich selber abmelden."
+
+REFERENCE           ENDOFGAME
+LANG_GERMAN         "Spielende"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_GERMAN         "Server hat keine CD."
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_GERMAN         "Serverneustart aufgrund langer Laufzeit."
+
+REFERENCE           SERVERRESTARTMISC
+LANG_GERMAN         "Serverneustart aufgrund von Laufzeit: &&1."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_GERMAN         "Ungültiger Download vom Update-Server"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_GERMAN         "Konnte &&1 nicht herunterladen, da automatische Downloads auf dem Client deaktiviert wurden.\n\nSie müssen sich diese Datei von anderer Stelle besorgen, bevor Sie sich mit diesem Server verbinden können, oder aktivieren Sie automatische Downloads."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_GERMAN         "Spiel-IWD-Datei &&1 konnte nicht heruntergeladen werden."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_GERMAN         "Konnte &&1 nicht herunterladen, da automatische Downloads vom Server deaktiviert wurden.\n\nSie müssen sich diese Datei von anderer Stelle besorgen, bevor Sie sich mit diesem unmodifizierten Server verbinden können."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_GERMAN         "Konnte &&1 nicht herunterladen, da automatische Downloads vom Server deaktiviert wurden.\n\nDeaktivieren Sie den automatischen Download, wenn Sie die Datei haben, dann können Sie sich vielleicht anschließen."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_GERMAN         "Datei &&1 für den automatischen Download nicht auf dem Server gefunden."
+
+REFERENCE           DISCONNECTED
+LANG_GERMAN         "Spielsitzung nicht länger verfügbar"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_GERMAN         "Modifizierter Client entdeckt. Ungültige .IWD-Datei!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_GERMAN         "Keine verlässlichen Befehle."
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_GERMAN         "(Un)modifizierte Dateien können nicht überprüft werden!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_GERMAN         "Server-Befehlsüberlauf"
+
+REFERENCE           TIMEDOUT
+LANG_GERMAN         "Zeitüberschreitung"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_GERMAN         "Server-Nachrichtenüberlauf"
+
+REFERENCE           LOCAL
+LANG_GERMAN         "Lokal"
+
+REFERENCE           FAVORITES
+LANG_GERMAN         "Favoriten"
+
+REFERENCE           NETSOURCE
+LANG_GERMAN         "Quelle:     &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_GERMAN         "(keine Spielstände)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_GERMAN         "Warten auf Code-Autorisierung"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_GERMAN         "Serververbindung getrennt - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_GERMAN         "Serververbindung getrennt"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_GERMAN         "Miles Sound System konnte nicht initialisiert werden.\nDer Einzelspieler-Modus funktioniert nicht richtig ohne Sound.\nBitte überprüfen Sie, dass Sie die aktuellen Treiber und DirectX installiert haben."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_GERMAN         "&&1 konnte nicht geladen werden."
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_GERMAN         "Achten Sie darauf, dass Call of Duty vom richtigen Verzeichnis aus gestartet wurde."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_GERMAN         "Speichermangel."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_GERMAN         "Es konnten nicht &&1 MB reserviert werden."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_GERMAN         "OpenGL konnte nicht geladen werden. Überprüfen Sie, dass Sie die neuesten Treiber vom Hersteller Ihrer Grafikkarte aus dem Internet geladen haben."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_GERMAN         "Windows-Klasse konnte nicht registriert werden. Dies ist ein Microsoft Windows-Fehler. Sie müssen das System neu starten."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_GERMAN         "Fenster konnte nicht erstellt werden. Dies ist ein Microsoft Windows-Fehler. Sie müssen das System neu starten."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_GERMAN         "Sie sollten die aktuellen Treiber Ihrer Grafikkarte installieren und zuvor alte Treiber deinstallieren. Wenn Sie bereits die neuesten Treiber verwenden, deinstallieren Sie sie zunächst vollständig und installieren Sie sie dann erneut. Dies sollte die meisten Probleme beheben. Falls das Spiel immer noch nicht funktioniert, besitzt Ihre Grafikkarte vielleicht nicht alle erforderlichen Funktionen. Weitere Hinweise dazu finden Sie in der Readme-Datei, unter anderem eine Liste der unterstützten Grafikkarten."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_GERMAN         "Ihre Grafikkarte scheint mindestens eines der Grafikfeatures von Call of Duty nicht zu unterstützen."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_GERMAN         "OpenGL 1.3-Multitextur gefunden, konnte aber nicht initialisiert werden."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_GERMAN         "OpenGL 1.3-Multitextur gefunden, aber Multitexturen nicht erlaubt."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_GERMAN         "GL_ARB-Multitextur gefunden, konnte aber nicht initialisiert werden."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_GERMAN         "GL_ARB-Multitextur gefunden, aber Multitexturen nicht erlaubt."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_GERMAN         "Ihre Version von Microsoft Windows funktioniert nicht mit Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_GERMAN         "Aktualisierung konnte nicht durchgeführt werden"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_GERMAN         "Fehler beim Lesen der Journaldatei"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_GERMAN         "Fehler beim Schreiben der Journaldatei"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_GERMAN         "&&1 nicht gefunden."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_GERMAN         "Konfiguration nicht möglich:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_GERMAN         "hunkusage.dat-Datei beschädigt."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_GERMAN         "Kann &&1 nicht erstellen."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_GERMAN         "Kann nicht in &&1 schreiben."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_GERMAN         "Kann hunkusage.dat nicht schreiben, ist die Festplatte voll?"
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_GERMAN         "Client-Befehlsüberlauf"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_GERMAN         "Ein verlässlicher Befehl lief aus dem Ruder."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_GERMAN         "Angeforderten Befehl nicht erhalten."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_GERMAN         "Code ungültig.\nBitte geben Sie den Code in den Mehrspieler-Optionen unter 'Code eingeben' ein und versuchen Sie es dann noch einmal."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_GERMAN         "Karte &&1 hat die falsche Versionsnummer."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_GERMAN         "sollte sein:"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_GERMAN         "Ungültiges Spielverzeichnis"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_GERMAN         "Spieldaten (&&1) scheinen modifiziert zu sein."
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_GERMAN         "Kann Prozess nicht starten: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_GERMAN         "Kann url nicht öffnen: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_GERMAN         "Fataler Serverabsturz:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_GERMAN         "Code wird verwendet. Versuchen Sie es später noch einmal."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_GERMAN         "Server ist kein Demo-Server."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_GERMAN         "Server hat eine andere Version:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_GERMAN         "Keine oder fehlerhafte Herausforderung für Adresse."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_GERMAN         "Server gestattet nur hohe Ping-Werte."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_GERMAN         "Server gestattet nur geringe Ping-Werte."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_GERMAN         "Serververbindung unterbrochen"
+
+REFERENCE           MONTH_ABV_MARCH
+LANG_GERMAN         "Mär"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_GERMAN         "Mai"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_GERMAN         "Okt"
+
+REFERENCE           MONTH_ABV_DECEMBER
+LANG_GERMAN         "Dez"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_GERMAN         "COD2-Mehrspieler"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_GERMAN         "Servername"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_GERMAN         "IP-Adresse"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_GERMAN         "Spielname"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_GERMAN         "Spieltyp"
+
+REFERENCE           SV_INFO_MAP
+LANG_GERMAN         "Karte"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_GERMAN         "Protokollversion"
+
+REFERENCE           SV_INFO_NUM
+LANG_GERMAN         "Num"
+
+REFERENCE           SV_INFO_SCORE
+LANG_GERMAN         "Punkte"
+
+REFERENCE           SV_INFO_PING
+LANG_GERMAN         "Ping"
+
+REFERENCE           SV_INFO_NAME
+LANG_GERMAN         "Name"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_GERMAN         "Max. Ping"
+
+REFERENCE           SV_INFO_MINPING
+LANG_GERMAN         "Min. Ping"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_GERMAN         "Max. Rate"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_GERMAN         "Überlaufschutz"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_GERMAN         "Anonymität zulassen"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_GERMAN         "Max. Clients"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_GERMAN         "Teambeschuss"
+
+REFERENCE           SV_INFO_KILLCAM
+LANG_GERMAN         "Abschusskamera"
+
+REFERENCE           BYTES
+LANG_GERMAN         "Bytes"
+
+REFERENCE           HOURS
+LANG_GERMAN         "Std."
+
+REFERENCE           MINUTES
+LANG_GERMAN         "Min"
+
+REFERENCE           SECONDS
+LANG_GERMAN         "Sek"
+
+REFERENCE           DOWNLOADING
+LANG_GERMAN         "Download:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_GERMAN         "Geschätzte Restdauer:"
+
+REFERENCE           TRANS_RATE
+LANG_GERMAN         "Übertragungsrate:"
+
+REFERENCE           ESTIMATING
+LANG_GERMAN         "Schätzung"
+
+REFERENCE           OF
+LANG_GERMAN         "von"
+
+REFERENCE           COPIED
+LANG_GERMAN         "kopiert"
+
+REFERENCE           BADSERVERADDRESS
+LANG_GERMAN         "Fehlerhafte Serveradresse."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_GERMAN         "Fehlerhafter Code"
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_GERMAN         "Zeitüberschreitung bei Serververbindung."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_GERMAN         "Passwortschutz"
+
+REFERENCE           FAVORITEINLIST
+LANG_GERMAN         "Dieser Server ist bereits ein Favorit."
+
+REFERENCE           SV_INFO_PURE
+LANG_GERMAN         "Unmod. Server"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_GERMAN         "Servername ist leer."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_GERMAN         "Serveradresse ist leer."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_GERMAN         "Verzögerungsschutz"
+
+REFERENCE           SV_INFO_VOICE
+LANG_GERMAN         "Sprache"
+
+REFERENCE           TRANSMITERROR
+LANG_GERMAN         "Verbindungsunterbrechung durch Übertragungsfehler"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_GERMAN         "Kontrollpunkt erreicht"
+
+REFERENCE           HOSTUNREACH
+LANG_GERMAN         "Der Host antwortet nicht."
+
+REFERENCE           MATCHENDED
+LANG_GERMAN         "Das Spiel ist beendet."
+
+REFERENCE           LOSTCONNECTION
+LANG_GERMAN         "Netzwerkverbindung verloren"
+
+ENDMARKER

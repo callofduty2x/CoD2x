@@ -178,7 +178,7 @@ REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
 LANG_CROATIAN       "M1 Garand je snažna i precizna poluautomatska puška. Glavni nedostatak je što se en-bloc okvir ne može brzo napuniti dok je djelomično prazan."
 
 REFERENCE           THE_THOMPSON_IS_DEADLY
-LANG_CROATIAN       "Thompson je smrtonosan na bliskoj udaljenosti i ispaljuje snažno .45 ACP streljivo. Na većim udaljenostima je poznato neprecizan, ali to nadoknađuje velikom brzinom paljbe."
+LANG_CROATIAN       "Thompson je smrtonosan na bliskoj udaljenosti i ispaljuje snažne metke .45 ACP. Na većim udaljenostima je izrazito neprecizan, ali to nadoknađuje velikom brzinom paljbe."
 
 REFERENCE           THE_BROWNING_AUTOMATIC
 LANG_CROATIAN       "Browning automatska puška je oružje za potporu odreda, za preciznu zaštitnu vatru po neprijateljskim položajima. Najučinkovitija je u ležećem položaju."
@@ -199,7 +199,7 @@ REFERENCE           THE_MOSINNAGANT_IS_A
 LANG_CROATIAN       "Mosin-Nagant je repetirka sposobna za vrlo preciznu i snažnu paljbu na velike udaljenosti. Ipak, spora paljba je nedostatak u bliskoj borbi."
 
 REFERENCE           THE_PPSH41_SUBMACHINE
-LANG_CROATIAN       "Strojnica PPSh41 prima 71 metak sovjetskog pištoljskog streljiva i ima vrlo veliku brzinu paljbe. Neučinkovita je na velikoj udaljenosti i ispaljuje razmjerno slabije metke."
+LANG_CROATIAN       "Strojnica PPSh41 prima 71 metak sovjetske pištoljske municije i ima vrlo veliku brzinu paljbe. Neučinkovita je na velikoj udaljenosti i ispaljuje razmjerno slabije metke."
 
 REFERENCE           THE_SCOPED_MOSINNAGANT
 LANG_CROATIAN       "Mosin-Nagant s optikom je snajperska inačica puške Mosin-Nagant, s optikom povećanja 4x."

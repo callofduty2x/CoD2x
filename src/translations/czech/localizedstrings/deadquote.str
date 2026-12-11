@@ -1,0 +1,177 @@
+// Czech translation of CoD2 deadquote.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NEVER_IN_THE_FIELD_OF
+LANG_CZECH          ""Ještě nikdy na poli lidského konfliktu nedlužilo tolik lidí tak mnoho tolika málo lidem." - Winston Churchill"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_CZECH          ""Úspěch není finální, selhání je fatální: je to odvaha pokračovat, která se počítá." - Winston Churchill"
+
+REFERENCE           IN_WAR_THERE_IS_NO_PRIZE
+LANG_CZECH          ""Ve válce neexistuje cena pro poraženého." - Generál Omar Bradley"
+
+REFERENCE           THERE_NEVER_WAS_A_GOOD_WAR
+LANG_CZECH          ""Nikdy tu nebyla dobrá válka nebo špatný mír." - Benjamin Franklin"
+
+REFERENCE           IT_IS_FATAL_TO_ENTER
+LANG_CZECH          ""Bylo by osudné vstupovat do války bez vůle zvítězit." - Generál Douglas MacArthur"
+
+REFERENCE           IN_WAR_YOU_WIN_OR_LOSE
+LANG_CZECH          ""Válku vyhrajete, nebo prohrajete. Přežijete, nebo zemřete... a to se pozná na očích." - Generál Douglas MacArthur"
+
+REFERENCE           UNTUTORED_COURAGE_IS
+LANG_CZECH          ""Nenaučená odvaha je nepoužitelná tváří v tvář vycvičeným kulkám." - Generál George S. Patton"
+
+REFERENCE           MAY_GOD_HAVE_MERCY_UPON
+LANG_CZECH          ""Nechť se bůh smiluje nad mými nepřáteli, protože já ne." - Generál George S. Patton"
+
+REFERENCE           SO_LONG_AS_THERE_ARE
+LANG_CZECH          ""Dokud zde budou lidé, budou tu i války." - Albert Einstein"
+
+REFERENCE           IN_MODERN_WAR_YOU_WILL
+LANG_CZECH          ""V moderní válce... pojdeš jako pes bez dobrého důvodu." - Ernest Hemingway"
+
+REFERENCE           THEREFORE_WHOEVER_WISHES
+LANG_CZECH          ""Proto kdokoliv si přeje mír, nechť se připraví na válku." - Vegetius"
+
+REFERENCE           THE_REAL_WAR_WILL_NEVER
+LANG_CZECH          ""Ta pravá válka se nikdy nedostane do knih." - Walt Whitman"
+
+REFERENCE           THERES_NO_HONORABLE_WAY
+LANG_CZECH          ""Na válce není nic dobrého. Kromě jejího konce." - Abraham Lincoln"
+
+REFERENCE           THE_DEATH_OF_ONE_MAN
+LANG_CZECH          ""Smrt jedince je tragédie. Smrt miliónů je statistika." - Josef Stalin"
+
+REFERENCE           DEATH_SOLVES_ALL_PROBLEMS
+LANG_CZECH          ""Smrt vyřeší všechny problémy - žádní muži, žádné problémy." - Josef Stalin"
+
+REFERENCE           IN_THE_SOVIET_ARMY_IT
+LANG_CZECH          ""V sovětské armádě vyžaduje více odvahy ustoupit než postoupit." - Josef Stalin"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_CZECH          ""Cílem války není zemřít za svojí zem, ale přinutit ty druhé bastardy, aby padli za tu svoji." - Generál George S. Patton"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_CZECH          ""Je pošetilé a špatné truchlit nad muži, kteří zemřeli. Raději bychom měli děkovat Bohu, že tolik mužů přežilo." - Generál George S. Patton"
+
+REFERENCE           NEVER_THINK_THAT_WAR
+LANG_CZECH          ""Nikdy jsem ani nepomyslel na to, že válka - bez ohledu na to, zda je nezbytná nebo ospravedlnitelná - není zločin." - Ernest Hemingway"
+
+REFERENCE           WAR_IS_FEAR_CLOAKED_IN
+LANG_CZECH          ""Válka je strach zahalený v odvaze." - Generál William C. Westmoreland"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_CZECH          ""Všechny války jsou občanské, neboť všichni muži jsou si bratry." - Francois Fenelon"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_CZECH          ""Nikdy jsem neobhajoval válku, leda jako prostředek k míru." - Ulysses S. Grant"
+
+REFERENCE           OLDER_MEN_DECLARE_WAR
+LANG_CZECH          ""Starší muži vyhlašují válku. Ale jsou to ti mladí, co bojují a umírají." - Herbert Hoover"
+
+REFERENCE           ONLY_THE_DEAD_HAVE_SEEN
+LANG_CZECH          ""Jen mrtví spatřili konec války." - Platon"
+
+REFERENCE           WAR_DOES_NOT_DETERMINE
+LANG_CZECH          ""Válka nerozhoduje, kdo má pravdu, ale kdo přežije." - Bertrand Russell"
+
+REFERENCE           DEATH_IS_NOTHING_BUT
+LANG_CZECH          ""Smrt je nic, ale žít poražen a potupen je jako umírat každý den." - Napoleon Bonaparte"
+
+REFERENCE           PATRIOTS_ALWAYS_TALK
+LANG_CZECH          ""Patrioti neustále mluví o umírání za svoji zem, ale nikdy o zabíjení pro svoji zem." - Bertrand Russell"
+
+REFERENCE           ALL_THAT_IS_NECESSARY
+LANG_CZECH          ""Vše, co je nezbytné pro zlo, aby uspělo, je dobré pro lidi, co nedělají nic." - Edmund Burke, britský státník a filozof"
+
+REFERENCE           IT_IS_WELL_THAT_WAR_IS
+LANG_CZECH          ""Je dobře, že válka je tak strašná, jinak bychom se do ní zamilovali." - Robert E. Lee"
+
+REFERENCE           A_SOLDIER_WILL_FIGHT
+LANG_CZECH          ""Voják bojuje dlouze a těžce... za kousek barevného cáru." - Napoleon Bonaparte"
+
+REFERENCE           HE_WHO_FEARS_BEING_CONQUERED
+LANG_CZECH          ""Ten, co se obává, že bude přemožen, je s jistotou poražen." - Napoleon Bonaparte"
+
+REFERENCE           YOU_MUST_NOT_FIGHT_TOO
+LANG_CZECH          ""Nesmíš bojovat příliš často se svým nepřítelem, nebo ho naučíš celé své umění války." - Napoleon Bonaparte"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_CZECH          ""Reálná a trvalá vítězství jsou ta mírová, ne ta válečná." - Ralph Waldo Emerson"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_CZECH          ""Pokud neukončíme válku, válka ukončí nás." - H. G. Wells"
+
+REFERENCE           FROM_MY_ROTTING_BODY
+LANG_CZECH          ""Z mého hnijícího těla budou růst květiny a já budu v nich, a to je věčnost." - Edvard Munch"
+
+REFERENCE           HE_WHO_DID_WELL_IN_WAR
+LANG_CZECH          ""Ten, komu se dařilo ve válce, má stejný nárok na to, aby se mu začalo dařit i v míru." - Robert Browning"
+
+REFERENCE           MORE_THAN_AN_END_TO_WAR
+LANG_CZECH          ""Víc než konec války chceme konec začátků všech válek." - Franklin D. Roosevelt"
+
+REFERENCE           THERE_IS_NOTHING_SO_LIKELY
+LANG_CZECH          ""Není nic lepšího než budovat mír, stejně jako být dobře připraven na setkání s nepřítelem." - George Washington"
+
+REFERENCE           NEVER_YIELD_TO_FORCE
+LANG_CZECH          ""Nikdy se nepodvolujte síle; nikdy se nepodvolujte zřejmé ohromující síle nepřítele." - Winston Churchill"
+
+REFERENCE           WAR_IS_DELIGHTFUL_TO
+LANG_CZECH          ""Válka je úchvatná pro ty, co s ní nemají zkušenost." - Erasmus"
+
+REFERENCE           WAR_IS_AS_MUCH_A_PUNISHMENT
+LANG_CZECH          ""Válka je velkým utrpením jak pro katany, tak pro trpící." - Thomas Jefferson"
+
+REFERENCE           WAR_WOULD_END_IF_THE
+LANG_CZECH          ""Válka by skončila, kdyby se mrtví mohli vrátit." - Stanley Baldwin"
+
+REFERENCE           YOU_CANT_SAY_CIV
+LANG_CZECH          ""Nemůžete říct, že civilizace není pokroková - v každé válce vás zabijí novým způsobem." - Will Rogers"
+
+REFERENCE           IN_PEACE_THE_SONS_BURY
+LANG_CZECH          ""V míru synové pochovávají své otce, ve válce otcové pochovávají své syny." - Croesus"
+
+REFERENCE           WE_MAKE_WAR_THAT_WE_MAY
+LANG_CZECH          ""Válčíme, abychom mohli žít v míru." - Aristoteles"
+
+REFERENCE           THE_QUICKEST_WAY_OF_ENDING
+LANG_CZECH          ""Nejrychlejším způsobem, jak ukončit válku, je prohrát ji." - George Orwell"
+
+REFERENCE           THE_ONLY_WINNER_IN_THE
+LANG_CZECH          ""Jediný vítěz ve válce roku 1812 byl Čajkovskij." - Solomon Short"
+
+REFERENCE           IF_YOU_ARE_GOING_THROUGH
+LANG_CZECH          ""Hodláte-li projít peklem, pak se nezastavujte." - Winston Churchill"
+
+REFERENCE           IN_PEACE_AS_A_WISE_MAN
+LANG_CZECH          ""V době míru by se měl každý moudrý člověk vhodně připravovat na válku." - Horacius"
+
+REFERENCE           WAR_IS_CRUEL_AND_YOU
+LANG_CZECH          ""Válka je krutá a vy ji nemůžete zjemnit." - William Tecumseh Sherman"
+
+REFERENCE           IN_WAR_THERE_ARE_NO_UNWOUNDED
+LANG_CZECH          ""Ve válce, nejsou žádní nezranění vojáci." - Jose Narosky"
+
+REFERENCE           THE_ESSENCE_OF_WAR_IS
+LANG_CZECH          ""Esencí války je násilí. Umírněnost ve válce je hloupost." - John Arbuthnot Fisher"
+
+REFERENCE           SOLDIERS_USUALLY_WIN
+LANG_CZECH          ""Vojáci obvykle vyhrávají bitvy a generálové za ně získávají ocenění." - Napoleon Bonaparte"
+
+REFERENCE           I_DONT_KNOW_WHETHER_WAR
+LANG_CZECH          ""Nevím, zda válka je mezihrou období míru, nebo mír je mezihrou během války." - Georges Clemenceau"
+
+REFERENCE           NO_ONE_CAN_GUARANTEE
+LANG_CZECH          ""Nikdo nemůže garantovat úspěch ve válce, ale jen že si ji zaslouží." - Winston Churchill"
+
+REFERENCE           THE_MILITARY_DONT_START
+LANG_CZECH          ""Armáda nezačíná válku, to politici ji začínají." - Generál William Westmoreland"
+
+REFERENCE           IF_YOU_KNOW_THE_ENEMY
+LANG_CZECH          ""Pokud znáš nepřítele a znáš i sám sebe, nemusíš se obávat výsledku stovky bitev." - Sun-Tzu"
+
+ENDMARKER

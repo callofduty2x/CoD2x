@@ -1,5 +1,5 @@
 """
-Merges the .str files (localizedstrings/*.str) of the localized CoD2 versions into one set of files with all languages.
+Merges the translations of the .str files (localizedstrings/*.str) of the game into one set of files with all languages.
 
 The game loads the .str files of the current language only (the localized IWDs of other languages are hidden), and
 vanilla CoD2 would load the last LANG_ line of a reference for everybody. CoD2x keeps the LANG_ line of the language
@@ -12,33 +12,25 @@ Base: the English files of CoD2 1.3 (every reference of the game). For each refe
 before the LANG_ENGLISH line - a vanilla client would load the last line, english. Translations that are "#same" or
 the same as the english text are left out (the english line is used for them anyway).
 
-Sources: --source <language>=<folder or IWD>[:<keyword>]   (more sources of one language: the later one wins)
-  language  name of the game language (french, german, czech, ...), the keyword of the written line LANG_<LANGUAGE>
-  folder    folder with the localized IWDs of that version (localized_*.iwd, in alphabetical order), one IWD, or a
-            folder with loose .str files; a later IWD replaces the translations it has, reference by reference
-  keyword   the LANG_ keyword the translation has in the source files, default the language. Some versions are
-            the english version with the text replaced - e.g. the czech one has the czech text in LANG_ENGLISH lines.
-The text of a source is read in the code page of its language (cp1252 western, cp1250 czech / polish, ...).
+Sources: --source <language>=<folder>   (more sources of one language: the later one wins, reference by reference)
+  language  name of the language (french, german, czech, hungarian, ...), the keyword of its lines LANG_<LANGUAGE>
+  folder    folder with the UTF-8 .str files of the translation (directly in it or in localizedstrings/):
+            <repo>/src/translations/<language>
 
 Usage:
   python language/merge_str.py --english bin/windows/main --out out
-      --source "french=D:/Call of Duty 2 MS/main/french"
-      --source "czech=D:/Call of Duty 2 - 1.0/main:english"
+      --source french=src/translations/french --source czech=src/translations/czech
 """
 
 import argparse
 import os
-import re
 import sys
 import zipfile
 
-from languages import LANGUAGES, NAMES
+from languages import NAMES
 from strfile import parse, scan
 
 REPO = os.environ.get("COD2X_REPO", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")))  # the CoD2x repository (bin/windows/main, src/embedded, tools/7zip)
-
-# Code page of the sources of a language: the one of its fonts, UTF-8 for the CoD2x text languages
-CODE_PAGES = {language.name: "utf-8" if language.text else language.code_page for language in LANGUAGES}
 
 
 def read_str_iwds(path):
@@ -90,10 +82,10 @@ def lang_line(language, value):
 
 def main():
     root = REPO
-    parser = argparse.ArgumentParser(description="Merges the .str files of the localized CoD2 versions.")
+    parser = argparse.ArgumentParser(description="Merges the translations of the .str files of the game.")
     parser.add_argument("--english", default=os.path.join(root, "bin", "windows", "main"),
                         help="folder with the localized_english IWDs of CoD2 1.3 (the base)")
-    parser.add_argument("--source", action="append", default=[], help="<language>=<folder>[:<keyword>]")
+    parser.add_argument("--source", action="append", default=[], help="<language>=<folder with UTF-8 .str files>")
     parser.add_argument("--out", required=True, help="output folder (the root of an IWD)")
     args = parser.parse_args()
 
@@ -102,22 +94,17 @@ def main():
     # Translations: {language: {file: {reference: value}}}
     translations = {}
     for source in args.source:
-        language, _, rest = source.partition("=")
+        language, _, folder = source.partition("=")
         language = language.strip().lower()
-        if language not in CODE_PAGES or language == "english":
+        if language not in NAMES or language == "english":
             sys.exit("Unknown language '%s' (one of %s)" % (language, ", ".join(NAMES[1:])))
-        folder, keyword = rest, language
-        m = re.match(r"^(.*):([a-z]+)$", rest)
-        if m and not re.match(r"^[a-zA-Z]$", m.group(1)):  # not the drive letter "D:"
-            folder, keyword = m.group(1), m.group(2)
-        keyword = keyword.upper()
+        keyword = language.upper()
 
-        # Per reference: a later IWD (or --source) replaces only the translations it has - patches often have
-        # some files with the english text only
+        # Per reference: a later --source replaces only the translations it has
         files = translations.setdefault(language, {})
         for iwd in read_str_iwds(folder):
             for name, data in iwd.items():
-                strings = parse(data.decode(CODE_PAGES[language]))
+                strings = parse(data.decode("utf-8-sig"))
                 refs = files.setdefault(name, {})
                 for ref, langs in strings.items():
                     if keyword in langs:

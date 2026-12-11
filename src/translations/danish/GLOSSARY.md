@@ -43,7 +43,7 @@ Check with `python language/check_translation.py --translation <repo>/src/transl
 | Submachine gun / Machine gun / Pistol / Shotgun | Maskinpistol / Maskingevær / Pistol / Haglgevær |
 | Grenade / Smoke grenade | Granat / Røggranat |
 | Reload / Melee / Aim down the sight | Genlad / Nærkamp / Sigt |
-| Stand / Crouch / Prone / Lean | Stå / Huk / Ligge ned / Læn |
+| Stand / Crouch / Prone / Lean | Stå / Duk (på hug, not "på huk" - Norwegian / Swedish) / Ligge ned / Læn |
 | Health / Ammo | Liv / Ammunition |
 | Options / Controls / Graphics / Sound | Indstillinger / Styring / Grafik / Lyd |
 | Join Game / Start New Server | Deltag i spil / Start ny server |

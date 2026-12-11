@@ -1,0 +1,171 @@
+// Russian translation of CoD2 script_platform.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           HINT_OBJECTIVEKEY
+LANG_RUSSIAN        "Чтобы посмотреть задание, нажмите [&&1]."
+
+REFERENCE           HINT_PRONEKEY
+LANG_RUSSIAN        "Чтобы лечь на землю, нажмите [&&1]."
+
+REFERENCE           HINT_DOUBLETAPPRONEKEY
+LANG_RUSSIAN        "Чтобы лечь на землю, дважды нажмите [&&1]."
+
+REFERENCE           HINT_HOLDDOWNPRONEKEY
+LANG_RUSSIAN        "Чтобы лечь на землю, удерживайте [&&1]."
+
+REFERENCE           HINT_ADSKEY
+LANG_RUSSIAN        "Чтобы прильнуть к прицелу, нажмите [&&1]."
+
+REFERENCE           HINT_HOLDDOWNADSKEY
+LANG_RUSSIAN        "Чтобы прильнуть к прицелу, удерживайте [&&1]."
+
+REFERENCE           HINT_STANDFROMPRONEKEY
+LANG_RUSSIAN        "Чтобы встать, нажмите [&&1]."
+
+REFERENCE           HINT_DOUBLETAPSTANDKEY
+LANG_RUSSIAN        "Чтобы встать, дважды нажмите [&&1]."
+
+REFERENCE           HINT_SWITCHTOGRENADE
+LANG_RUSSIAN        "Чтобы выбрать гранаты, нажмите [&&1]."
+
+REFERENCE           HINT_MELEEATTACK
+LANG_RUSSIAN        "Чтобы ударить прикладом, нажмите [&&1]."
+
+REFERENCE           HINT_PLANTEXPLOSIVES
+LANG_RUSSIAN        "Чтобы заложить взрывчатку, нацельтесь на место заложения и нажмите [&&1]."
+
+REFERENCE           HINT_LEANOUTWINDOW
+LANG_RUSSIAN        "Чтобы выглянуть из окна, нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+
+REFERENCE           HINT_FIRSTOBJECTIVE
+LANG_RUSSIAN        "Ознакомьтесь с первым заданием и нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1], чтобы забрать предмет."
+
+REFERENCE           HINT_STRAFELEFT
+LANG_RUSSIAN        "Чтобы шагать влево, нажимайте [&&1]."
+
+REFERENCE           HINT_STRAFERIGHT
+LANG_RUSSIAN        "Чтобы шагать вправо, нажимайте [&&1]."
+
+REFERENCE           HINT_MOVEFORWARD
+LANG_RUSSIAN        "Для движения вперед нажмите [&&1]."
+
+REFERENCE           HINT_MOVEBACKWARD
+LANG_RUSSIAN        "Для движения назад нажмите [&&1]."
+
+REFERENCE           HINT_CHECKCURRENTOBJECTIVE
+LANG_RUSSIAN        "Чтобы узнать текущее задание, нажмите [&&1]."
+
+REFERENCE           HINT_SWITCHTOSECONDWEAPON
+LANG_RUSSIAN        "Теперь у вас две единицы оружия. Чтобы выбрать второе оружие, нажмите [&&1]."
+
+REFERENCE           HINT_TRAINING_SWITCHTOGRENADE
+LANG_RUSSIAN        "Чтобы выбрать гранаты, нажмите [&&1]."
+
+REFERENCE           HINT_USECINDERBLOCKWALL
+LANG_RUSSIAN        "Подойдите к стене из бетонных блоков и нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1], чтобы заложить взрывчатку."
+
+REFERENCE           HINT_CROUCHKEY
+LANG_RUSSIAN        "Чтобы присесть, нажмите [&&1]."
+
+REFERENCE           HINT_CROUCHTOGGLEFROM
+LANG_RUSSIAN        "Чтобы встать, еще раз нажмите [&&1]."
+
+REFERENCE           HINT_HOLDDOWNCROUCHKEY
+LANG_RUSSIAN        "Чтобы присесть, удерживайте [&&1]."
+
+REFERENCE           HINT_RAISEFROMPRONETOCROUCH
+LANG_RUSSIAN        "Чтобы из положения 'присев' перейти в положение 'лежа', нажмите [&&1]."
+
+REFERENCE           HINT_STANDKEY
+LANG_RUSSIAN        "Чтобы встать, нажмите [&&1]."
+
+REFERENCE           HINT_STANDLETGOCROUCHKEY
+LANG_RUSSIAN        "Чтобы встать, отпустите [&&1]."
+
+REFERENCE           HINT_STANDLETGOSECONDKEY
+LANG_RUSSIAN        "Если ваш персонаж ляжет на землю, дважды нажмите [&&1]."
+
+REFERENCE           HINT_STANDFROMCROUCHKEY
+LANG_RUSSIAN        "Чтобы встать, дважды нажмите [&&1]."
+
+REFERENCE           HINT_RAISEFROMCROUCHTOSTAND
+LANG_RUSSIAN        "Чтобы встать, нажмите [&&1]."
+
+REFERENCE           HINT_STANDLETGOPRONEKEY
+LANG_RUSSIAN        "Чтобы встать, отпустите [&&1]."
+
+REFERENCE           HINT_ADSSTOP
+LANG_RUSSIAN        "Чтобы вернуться к обычному режиму прицеливания,\n еще раз нажмите [&&1]."
+
+REFERENCE           HINT_FIRSTWEAPONKEY
+LANG_RUSSIAN        "Чтобы выбрать первое оружие, нажмите [&&1]."
+
+REFERENCE           HINT_SECONDWEAPONKEY
+LANG_RUSSIAN        "Чтобы выбрать второе оружие, нажмите [&&1]."
+
+REFERENCE           HINT_SWAPWEAPONSKEY
+LANG_RUSSIAN        "Чтобы сменить текущее оружие на то, которое лежит перед вами, удерживайте клавишу ИСПОЛЬЗОВАНИЯ [&&1]."
+
+REFERENCE           HINT_PICKUPWEAPONKEY
+LANG_RUSSIAN        "Чтобы подобрать оружие, встаньте рядом и нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+
+REFERENCE           HINT_JUMPSTANDKEY
+LANG_RUSSIAN        "Когда вы стоите в полный рост, можно подпрыгнуть, нажав [&&1]."
+
+REFERENCE           HINT_LEANLEFTKEY
+LANG_RUSSIAN        "Чтобы выглянуть влево, удерживайте [&&1]."
+
+REFERENCE           HINT_LEANRIGHTKEY
+LANG_RUSSIAN        "Чтобы выглянуть вправо, удерживайте [&&1]."
+
+REFERENCE           HINTSTR_PICKUPGRENADES
+LANG_RUSSIAN        "Чтобы подобрать гранаты, нажмите [&&1]."
+
+REFERENCE           HINTSTR_PLANTEXPLOSIVES
+LANG_RUSSIAN        "Чтобы заложить взрывчатку, нажмите [&&1]."
+
+REFERENCE           HINTSTR_DOCUMENTS
+LANG_RUSSIAN        "Чтобы подобрать документы, нажмите [&&1]."
+
+REFERENCE           HINTSTR_PICKUPEXPLOSIVES
+LANG_RUSSIAN        "Чтобы подобрать взрывчатку, нажмите [&&1]."
+
+REFERENCE           HINTSTR_PICKUPPATROLLOGS
+LANG_RUSSIAN        "Чтобы подобрать патрульный журнал, нажмите [&&1]."
+
+REFERENCE           HINTSTR_USEELEVATOR
+LANG_RUSSIAN        "Чтобы вызвать лифт, нажмите [&&1]."
+
+REFERENCE           HINT_RELOAD
+LANG_RUSSIAN        "Чтобы перезарядить оружие, нажмите [&&1]."
+
+REFERENCE           HINTSTR_BINOCULAR
+LANG_RUSSIAN        "Чтобы посмотреть в бинокль, нажмите [&&1]."
+
+REFERENCE           HINTSTR_TAKEEXPLOSIVES
+LANG_RUSSIAN        "Чтобы взять взрывчатку, нажмите [&&1]."
+
+REFERENCE           HINT_SIGHTARTILLERY
+LANG_RUSSIAN        "Нажмите [[{+binoculars}]] чтобы смотреть в бинокль и корректировать огонь артиллерии."
+
+REFERENCE           HINT_SIGHTARTILLERY_BREATH
+LANG_RUSSIAN        "Нажмите [[{+breath_binoculars}]] чтобы смотреть в бинокль и корректировать огонь артиллерии."
+
+REFERENCE           HINT_USEARTILLERY
+LANG_RUSSIAN        "Нажмите [[{+activate}]] чтобы вызвать огонь артиллерии."
+
+REFERENCE           PIANO
+LANG_RUSSIAN        "Нажмите [&&1]"
+
+REFERENCE           HINT_PICKUP_PANZERSCHRECK
+LANG_RUSSIAN        "Чтобы подобрать 'Панцершрек', нажмите [&&1]."
+
+REFERENCE           HINT_USERADIO
+LANG_RUSSIAN        "Нажмите [&&1] чтобы использовать рацию."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_RUSSIAN        "Нажмите ОГОНЬ, чтобы пропустить."
+
+ENDMARKER

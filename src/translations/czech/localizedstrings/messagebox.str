@@ -1,0 +1,42 @@
+// Czech translation of CoD2 messagebox.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LOW_DESKTOP_COLOR_DEPTH
+LANG_CZECH          "Sniž barevnou hloubku"
+
+REFERENCE           IT_IS_HIGHLY_UNLIKELY
+LANG_CZECH          "Je nepravděpodobné, že zobrazení by mohlo být inicializováno v současné barevné hloubce Plochy. Chceš-li to přesto vyzkoušet, klikni na OK. Pokud ne, klikni na Storno."
+
+REFERENCE           LOW_MEMORY
+LANG_CZECH          "Nedostatek paměti"
+
+REFERENCE           IT_LOOKS_LIKE_YOU_ARE
+LANG_CZECH          "Zdá se, že nemáš dostatek virtuální paměti. To může způsobit, že hra poběží pomalu nebo se vůbec vůbec nespustí. Před spuštěním hry Call of Duty 2 doporučujeme ukončit ostatní programy. Přeješ si přesto spustit Call of Duty 2?"
+
+REFERENCE           RECOMMENDED_SETTINGS
+LANG_CZECH          "Doporučené nastavení aktualizováno"
+
+REFERENCE           THE_RECOMMENDED_SETTINGS
+LANG_CZECH          "Doporučené nastavení bylo aktualizováno od tvého posledního spuštění Call of Duty. Přeješ si, aby si hra sama nakonfigurovala vhodné nastavení? Pro většinu uživatelů je tento postup doporučen. Bude změněno nastavení hry, nikoliv nastavení ovládání."
+
+REFERENCE           HARDWARE_CHANGE_DETECTED
+LANG_CZECH          "Detekována změna hardwaru"
+
+REFERENCE           YOUR_COMPUTER_APPEARS
+LANG_CZECH          "Zdá se, že jsi od posledního spuštění Call of Duty změnil hardware. Přeješ si, aby se hra sama optimálně překonfigurovala na nový hardware? Pro většinu uživatelů je tento postup doporučen. Bude změněno nastavení hry, nikoliv nastavení ovládání."
+
+REFERENCE           FILE_WRITE_ERROR
+LANG_CZECH          "Chyba při zápisu souboru"
+
+REFERENCE           CALL_OF_DUTY_COULDNT
+LANG_CZECH          "Call of Duty 2 nemůže zapsat soubor. Pevný disk je pravděpodobně plný."
+
+REFERENCE           IMPROPER_QUIT_DETECTED
+LANG_CZECH          "Detekováno nesprávné ukončení"
+
+REFERENCE           IT_APPEARS_THAT_CALL
+LANG_CZECH          "Zdá se, že hra Call of Duty se posledně správně neukončila. Přeješ si spustit hru v bezpečném režimu? Pro většinu uživatelů je tento postup doporučen. Bude změněno nastavení hry, nikoliv nastavení ovládání."
+
+ENDMARKER

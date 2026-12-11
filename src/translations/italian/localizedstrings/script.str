@@ -1,0 +1,72 @@
+// Italian translation of CoD2 script.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_ITALIAN        "Sei un traditore della patria!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_ITALIAN        "Il fuoco amico non sarà tollerato!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_ITALIAN        "Il fuoco amico non sarà tollerato!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_ITALIAN        "Hai sparato a un compagno!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_ITALIAN        "La stella sulla tua bussola indica il tuo prossimo obiettivo."
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_ITALIAN        "Distruggi i carri antiaerei Flakpanzer. [ancora &&1]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_ITALIAN        "Fai rapporto al capitano Foley presso l'incrocio."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_ITALIAN        "Questa porta non si può aprire. Non sarà mai necessario cercare di aprire le porte chiuse."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_ITALIAN        "ESPLOSIVO PIAZZATO. ALLONTANATI!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_ITALIAN        "Per prendere munizioni da un'altra arma, avvicinati a essa oppure guardala e premi USA [&&1]."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_ITALIAN        "Mentre sei piegato ti muovi più lentamente."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_ITALIAN        "Non puoi trasportare altre granate."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_ITALIAN        "Hai preso alcune granate tedesche."
+
+REFERENCE           GLOWING_MARKER
+LANG_ITALIAN        "Cerca il segnale luminoso sul veicolo antiaereo tedesco."
+
+REFERENCE           CLEARBUILDING
+LANG_ITALIAN        "Sgombera l'edificio utilizzando la mitragliatrice."
+
+REFERENCE           TAKELEFTFLANK
+LANG_ITALIAN        "Prendi il fianco sinistro."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_ITALIAN        "Premi FUOCO per continuare."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_ITALIAN        "Usa il Panzerfaust dietro al bunker per distruggere i carri armati."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_ITALIAN        "Sei troppo lontano dalla radio per richiedere il fuoco d'artiglieria."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_ITALIAN        "Elimina le squadre Flak 88."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_ITALIAN        "Elimina le squadre Flak 88. [ancora &&1]"
+
+REFERENCE           GRENADE_DEATH
+LANG_ITALIAN        "Sei stato ucciso da una granata.\nTieni sempre d'occhio l'indicatore di granata in arrivo."
+
+ENDMARKER

@@ -1,0 +1,801 @@
+// Spanish translation of CoD2 mp.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           KILLCAM
+LANG_SPANISH        "CÁMARA DE MUERTE"
+
+REFERENCE           ROUNDCAM
+LANG_SPANISH        "CÁMARA PANORÁMICA"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_SPANISH        "Iniciando nueva vuelta..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_SPANISH        "Pulsa Ataque para saltar"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_SPANISH        "Pulsa Usar para saltar"
+
+REFERENCE           AMERICAN_FORCES
+LANG_SPANISH        "Fuerzas americanas"
+
+REFERENCE           BRITISH_FORCES
+LANG_SPANISH        "Fuerzas británicas"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_SPANISH        "Fuerzas rusas"
+
+REFERENCE           GERMAN_FORCES
+LANG_SPANISH        "Fuerzas alemanas"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_SPANISH        "La carabina M1A1 es un arma restringida."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_SPANISH        "El Garand M1es un arma restringida."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_SPANISH        "El Thompson es un arma restringida."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_SPANISH        "El Browning automático es un arma restringida."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_SPANISH        "El Springfield es un arma restringida."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_SPANISH        "El Lee-Enfield es un arma restringida."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_SPANISH        "El Sten es un arma restringida."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_SPANISH        "La ametralladora ligera Bren es un arma restringida."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_SPANISH        "El Springfield es un arma restringida."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_SPANISH        "El Mosin-Nagant es un arma restringida."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_SPANISH        "El PPSh es un arma restringida."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_SPANISH        "El Mosin-Nagant con mira telescópica es un arma restringida."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_SPANISH        "El Kar98k es un arma restringida."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_SPANISH        "El MP40 es un arma restringida."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_SPANISH        "El MP44 es un arma restringida."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_SPANISH        "El Kar98k con mira telescópica es un arma restringida."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_SPANISH        "El Panzerfaust es un arma restringida."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_SPANISH        "El Panzerschreck es un arma restringida."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_SPANISH        "El bazuka M9 es un arma restringida."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_SPANISH        "El Browning calibre 30 es un arma restringida."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_SPANISH        "El M1897 es un arma restringida."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_SPANISH        "El M3 es un arma restringida."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_SPANISH        "DP es un arma restringida."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_SPANISH        "Elegida arma desconocida."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_SPANISH        "Pulsa Ataque para reaparecer"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_SPANISH        "Pulsa Usar para reaparecer"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_SPANISH        "Pulsa [[{+activate}]] para reaparecer."
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_SPANISH        "Pulsa [[{+activate}]] para omitir."
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_SPANISH        "Pulsa [[{+usereload}]] para reaparecer."
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_SPANISH        "Pulsa [[{+usereload}]] para omitir."
+
+REFERENCE           CONNECTED
+LANG_SPANISH        "&&1 se ha conectado."
+
+REFERENCE           DISCONNECTED
+LANG_SPANISH        "&&1 se ha desconectado."
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_SPANISH        "Límite de puntuación alcanzado."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_SPANISH        "Límite de vuelta alcanzado."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_SPANISH        "Alcanzado límite de tiempo."
+
+REFERENCE           ALLIES_WIN
+LANG_SPANISH        "¡Han ganado los Aliados!"
+
+REFERENCE           AXIS_WIN
+LANG_SPANISH        "¡Ha ganado el Eje!"
+
+REFERENCE           WINS
+LANG_SPANISH        "¡Ha ganado &&1!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_SPANISH        "¡La partida está empatada!"
+
+REFERENCE           JOINED_ALLIES
+LANG_SPANISH        "&&1 se ha unido a los Aliados."
+
+REFERENCE           JOINED_AXIS
+LANG_SPANISH        "&&1 se ha unido al Eje."
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_SPANISH        "¡No se permitirá el fuego amigo!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_SPANISH        "Jugarás como Aliado con &&1 en la siguiente vuelta."
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_SPANISH        "Jugarás como Aliado con &&1 en la siguiente vuelta."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_SPANISH        "Jugarás como Eje con &&1 en la siguiente vuelta."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_SPANISH        "Jugarás como Eje con &&1 en la siguiente vuelta."
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_SPANISH        "Reaparecerás con &&1."
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_SPANISH        "Reaparecerás con &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_SPANISH        "En el próximo reinicio Aliado tendrás &&1."
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_SPANISH        "En el próximo reinicio Aliado tendrás &&1."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_SPANISH        "En el próximo reinicio del Eje tendrás &&1."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_SPANISH        "En el próximo reinicio del Eje tendrás &&1."
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_SPANISH        "Los equipos se igualarán automáticamente en la siguiente vuelta."
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_SPANISH        "Los equipos se igualarán automáticamente en &&1 segundos."
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_SPANISH        "Igualando automáticamente equipos"
+
+REFERENCE           VOTE_CALLED
+LANG_SPANISH        "Votación solicitada:  "
+
+REFERENCE           VOTE_YES
+LANG_SPANISH        "(F1) Sí:  "
+
+REFERENCE           VOTE_NO
+LANG_SPANISH        "(F2) No:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_SPANISH        "Reinicio de mapa"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_SPANISH        "Mapa siguiente"
+
+REFERENCE           CALLEDAVOTE
+LANG_SPANISH        "&&1 ha solicitado una votación."
+
+REFERENCE           VOTECAST
+LANG_SPANISH        "Voto emitido."
+
+REFERENCE           VOTEPASSED
+LANG_SPANISH        "Votación pasada."
+
+REFERENCE           VOTEFAILED
+LANG_SPANISH        "Votación fallida."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_SPANISH        "Los espectadores no pueden solicitar una votación."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_SPANISH        "Los espectadores no pueden votar."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_SPANISH        "No hay ninguna votación en marcha."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_SPANISH        "Ya hay una votación en marcha."
+
+REFERENCE           MAXVOTESCALLED
+LANG_SPANISH        "Ya has solicitado el número máximo de votaciones."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_SPANISH        "Tipo de partida no válida."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_SPANISH        "Línea de votación no válida."
+
+REFERENCE           VOTECOMMANDS
+LANG_SPANISH        "Comandos de votación: map_restart, map_rotate, map <nombre del mapa>, g_gametype <nombre del tipo>, typemap <nombre del tipo> <nombre del mapa>, kick <jugador>, clientkick <número de cliente>, tempBanUser <jugador>, tempBanClient <número de cliente>."
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_SPANISH        "Cambiar mapa: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_SPANISH        "Tipo de partida: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_SPANISH        "Expulsar jugador: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_SPANISH        "Expulsar temporalmente a jugador: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_SPANISH        "El servidor no cuenta con ese mapa."
+
+REFERENCE           PRIVATE
+LANG_SPANISH        "Soldado"
+
+REFERENCE           CORPORAL
+LANG_SPANISH        "Cabo"
+
+REFERENCE           SERGEANT
+LANG_SPANISH        "Sargento"
+
+REFERENCE           LIEUTENANT
+LANG_SPANISH        "Teniente"
+
+REFERENCE           CAPTAIN
+LANG_SPANISH        "Capitán"
+
+REFERENCE           MAJOR
+LANG_SPANISH        "Comandante"
+
+REFERENCE           COLONEL
+LANG_SPANISH        "Coronel"
+
+REFERENCE           UNKNOWN
+LANG_SPANISH        "Desconocido"
+
+REFERENCE           FIRSTSQUAD
+LANG_SPANISH        "1er Pelotón"
+
+REFERENCE           SECONDSQUAD
+LANG_SPANISH        "2º pelotón"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_SPANISH        "Mejores momentos"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_SPANISH        "Muerte con pistola"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_SPANISH        "Muerte cuerpo a cuerpo"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_SPANISH        "Disparo a distancia"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_SPANISH        "¡Aplastado!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_SPANISH        "Tiro a la cabeza"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_SPANISH        "Muerte final"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_SPANISH        "Muerte múltiple"
+
+REFERENCE           BEACON
+LANG_SPANISH        "Baliza"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_SPANISH        "Toma la baliza (estrella amarilla) y llévala a la casa solariega (recuadro azul)."
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_SPANISH        "Defiende la baliza (estrella amarilla) del Eje. Mantenla alejada de la casa solariega (recuadro azul)."
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_SPANISH        "Eje: toma la baliza (estrella amarilla) y llévala a la casa solariega (recuadro azul).\nAliados: defiende la baliza (estrella amarilla) del Eje. Mantenedla alejada de la casa solariega (recuadro azul)."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_SPANISH        "Has sido traspasado al alemán para equilibrar los equipos."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_SPANISH        "Has sido traspasado al británico para equilibrar los equipos."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_SPANISH        "Has sido traspasado al ruso para equilibrar los equipos."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_SPANISH        "Has sido traspasado al americano para equilibrar los equipos."
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_SPANISH        "Unirse a los alemanes supondría un número descompensado de jugadores en ese equipo. Prueba a unirte al &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_SPANISH        "Unirse a los rusos supondría un número descompensado de jugadores en ese equipo. Prueba a unirte al alemán."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_SPANISH        "Unirse a los británicos supondría un número descompensado de jugadores en ese equipo. Prueba a unirte al alemán."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_SPANISH        "Unirse a los americanos supondría un número descompensado de jugadores en ese equipo. Prueba a unirte al alemán."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_SPANISH        "Unirse a los alemanes supondría un número descompensado de jugadores en ese equipo."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_SPANISH        "Unirse a &&1 supondría un número descompensado de jugadores en ese equipo. Prueba a unirte al alemán."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_SPANISH        "Unirse a &&1 supondría un número descompensado de jugadores en ese equipo."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_SPANISH        "Hazte con el mapa de artillería (estrella amarilla) y llévalo a la entrada de madera de la granja (recuadro azul)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_SPANISH        "Defiende el mapa de artillería (estrella amarilla). Evita que los Aliados se lo lleven a la entrada de madera de la granja (recuadro azul)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_SPANISH        "Aliados: hazte con el mapa de artillería (estrella amarilla) y llévalo a la entrada de madera de la granja (recuadro azul).\nEje: defiende el mapa de artillería (estrella amarilla) y evita que los Aliados se lo lleven a la entrada de madera de la granja (recuadro azul)."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_SPANISH        "Arrebata a los alemanes el mapa de artillería.\nLlévalo a la entrada de madera de la granja.\nEl mapa de artillería es la estrella amarilla de la brújula.\nLa entrada de madera de la granja es el recuadro azul de la brújula."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_SPANISH        "Defiende el mapa de artillería de los Aliados.\nNo permitas que los Aliados lo lleven a la entrada de madera de la granja.\nEl mapa de artillería es la estrella amarilla de la brújula.\nLa entrada de madera de la granja es el recuadro azul de la brújula."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_SPANISH        "Mata a los demás jugadores."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_SPANISH        "Mata a los jugadores del Eje."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_SPANISH        "Mata a los jugadores Aliados."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_SPANISH        "Aliados: matar a los jugadores del Eje.\nEje: matar a los jugadores Aliados."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_SPANISH        "El Eje ha inhabilitado el cuartel general Aliado."
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_SPANISH        "Los Aliados han inhabilitado el cuartel general del Eje."
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_SPANISH        "Los Aliados han establecido su cuartel general."
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_SPANISH        "El Eje ha establecido su cuartel general."
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_SPANISH        "Gana puntos robando la bandera enemiga y llevándola a tu bandera en tu base. Gana el primer equipo con &&1 capturas."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_SPANISH        "Gana puntos robando la bandera enemiga y llevándola a tu bandera en tu base."
+
+REFERENCE           OBJ_TEXT
+LANG_SPANISH        "Obtén puntos tomando y defendiendo CG neutrales durante 2 minutos o destruyendo los CG enemigos. Gana el primer equipo en llegar a &&1 puntos."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_SPANISH        "Obtén puntos tomando y defendiendo CG neutrales durante 2 minutos o destruyendo los CG enemigos."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_SPANISH        "Obtén puntos eliminando a los demás jugadores. Gana el primer jugador en llegar a &&1 puntos."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_SPANISH        "Gana puntos eliminando a los otros jugadores."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_SPANISH        "Obtén puntos eliminando a los jugadores enemigos. Gana el primer equipo en llegar a &&1 puntos."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_SPANISH        "Gana puntos eliminando a los jugadores enemigos."
+
+REFERENCE           REINFORCEMENTS
+LANG_SPANISH        "Los refuerzos aparecerán en &&1 segundos"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_SPANISH        "Refuerzos: &&1"
+
+REFERENCE           INSTANT
+LANG_SPANISH        "instantáneo"
+
+REFERENCE           SCORED_ALLIES
+LANG_SPANISH        "¡Los Aliados han conseguido &&1 puntos!"
+
+REFERENCE           SCORED_AXIS
+LANG_SPANISH        "¡El Eje ha conseguido &&1 puntos!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_SPANISH        "Estableciendo cuartel general."
+
+REFERENCE           DESTROYING_HQ
+LANG_SPANISH        "Destruyendo cuartel general."
+
+REFERENCE           LOSING_HQ
+LANG_SPANISH        "¡Perdiendo cuartel general!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_SPANISH        "¡&&1 ha logrado defender la radio el tiempo máximo de &&2 minutos &&3 segundos!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_SPANISH        "¡&&1 ha logrado defender el CG!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_SPANISH        "¡&&1 ha logrado defender la radio el tiempo máximo de &&2 segundos!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_SPANISH        "¡Los Aliados han logrado defender la radio el tiempo máximo de &&1 minutos!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_SPANISH        "¡El Eje ha logrado defender la radio el tiempo máximo de &&1 minutos!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_SPANISH        "Reaparición en "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_SPANISH        "Muerto hasta que neutralicen tu CG"
+
+REFERENCE           MATCHSTARTING
+LANG_SPANISH        "Iniciando partida"
+
+REFERENCE           MATCHRESUMING
+LANG_SPANISH        "Continuando partida"
+
+REFERENCE           ROUNDDRAW
+LANG_SPANISH        "Vuelta empatada"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_SPANISH        "Misión aliada cumplida"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_SPANISH        "Misión del Eje cumplida"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_SPANISH        "Los Aliados han sido eliminados"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_SPANISH        "El Eje ha sido eliminado"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_SPANISH        "Se ha agotado el tiempo."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_SPANISH        "Explosivos colocados"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_SPANISH        "Explosivos desactivados"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_SPANISH        "Destruye el objetivo A o el B colocando explosivos en cualquiera de los dos lugares. Gana el primer equipo en llegar a &&1 puntos."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_SPANISH        "Destruye el objetivo A o el B colocando explosivos en cualquiera de los dos lugares."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_SPANISH        "Impide que destruyan los objetivos A y B. Si colocan explosivos en cualquiera de los dos lugares, desactívalos antes de que exploten. Gana el primer equipo en llegar a &&1 puntos."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_SPANISH        "Impide que destruyan los objetivos A y B. Si colocan explosivos en cualquiera de los dos lugares, desactívalos antes de que exploten."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_SPANISH        "Aliados: destruye el objetivo A o el B colocando explosivos en cualquiera de los dos lugares.\n\nEje: impide que destruyan los objetivos A y B. Si colocan explosivos en cualquiera de los dos lugares, desactívalos antes de que exploten."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_SPANISH        "Aliados: impide que destruyan los objetivos A y B. Si colocan explosivos en cualquiera de los dos lugares, desactívalos antes de que exploten.\n\nEje: destruye el objetivo A o el B colocando explosivos en cualquiera de los dos lugares."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_SPANISH        "Los Aliados han logrado defender el objetivo"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_SPANISH        "El Eje ha logrado defender el objetivo."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_SPANISH        "Los Aliados han logrado tomar el objetivo"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_SPANISH        "El Eje ha logrado tomar el objetivo."
+
+REFERENCE           ALLIESWINMATCH
+LANG_SPANISH        "¡Los Aliados han ganado la partida!"
+
+REFERENCE           AXISWINMATCH
+LANG_SPANISH        "¡El Eje ha ganado la partida!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_SPANISH        "Tomando objetivo..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_SPANISH        "¡El enemigo está tomando el objetivo!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_SPANISH        "¡Ataca el objetivo en poder del Eje!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_SPANISH        "¡Defiende el objetivo del ataque del Eje!"
+
+REFERENCE           AXIS_ATTACK
+LANG_SPANISH        "¡Ataca el objetivo en poder de los Aliados!"
+
+REFERENCE           AXIS_DEFEND
+LANG_SPANISH        "¡Defiende el objetivo del ataque Aliado!"
+
+REFERENCE           WAITING_MATCH
+LANG_SPANISH        "Esperando comienzo de partida."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_SPANISH        "¡Eres el jefe de sección Aliado!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_SPANISH        "¡Eres el jefe de sección del Eje!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_SPANISH        "%s es el jefe de sección de tu equipo."
+
+REFERENCE           LEFT_PLAYS
+LANG_SPANISH        "Juego izquierda"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_SPANISH        "Juego centro"
+
+REFERENCE           RIGHT_PLAYS
+LANG_SPANISH        "Juego derecha"
+
+REFERENCE           ALL_PLAYS
+LANG_SPANISH        "Todos los juegos"
+
+REFERENCE           PREV_PLAY
+LANG_SPANISH        "Juego anterior"
+
+REFERENCE           NEXT_PLAY
+LANG_SPANISH        "Juego siguiente"
+
+REFERENCE           THIS_PLAY
+LANG_SPANISH        "Elegir este juego"
+
+REFERENCE           EDIT_PLAY
+LANG_SPANISH        "Editar juego"
+
+REFERENCE           NEW_PLAY
+LANG_SPANISH        "Nuevo juego"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_SPANISH        "Nuevo juego izquierdo"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_SPANISH        "Nuevo juego central"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_SPANISH        "Nuevo juego derecho"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_SPANISH        "Cancelar nuevo juego"
+
+REFERENCE           NEXT_SQUAD
+LANG_SPANISH        "Pelotón siguiente"
+
+REFERENCE           PREV_SQUAD
+LANG_SPANISH        "Pelotón anterior"
+
+REFERENCE           ADD_SQUAD
+LANG_SPANISH        "Agregar pelotón"
+
+REFERENCE           DELETE_SQUAD
+LANG_SPANISH        "Eliminar pelotón"
+
+REFERENCE           DELETE_YES
+LANG_SPANISH        "Confirmar eliminación"
+
+REFERENCE           DELETE_NO
+LANG_SPANISH        "Cancelar eliminar"
+
+REFERENCE           SAVE_PLAY
+LANG_SPANISH        "Guardar juego"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_SPANISH        "Colocar puntos de destino"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_SPANISH        "1. Colocar punto de destino de movimiento"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_SPANISH        "2. Colocar punto de destino de encuentro"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_SPANISH        "2. Colocar punto de destino de defensa"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_SPANISH        "3. Eliminar último punto de destino"
+
+REFERENCE           4_PREV_SQUAD
+LANG_SPANISH        "4. Pelotón anterior"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_SPANISH        "5. Pelotón siguiente"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_SPANISH        "6. Desechar cambios de juego"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_SPANISH        "7. Guardar cambios de juego"
+
+REFERENCE           RETURN_EDITOR
+LANG_SPANISH        "Volver a lista de misiones"
+
+REFERENCE           PLAY_TYPE
+LANG_SPANISH        "Elige el tipo de juego"
+
+REFERENCE           ATTACK_PLAY
+LANG_SPANISH        "Juego de ataque"
+
+REFERENCE           DEFEND_PLAY
+LANG_SPANISH        "Juego defensivo"
+
+REFERENCE           TEAM_TYPE
+LANG_SPANISH        "Escoge un tipo de equipo"
+
+REFERENCE           UPTEAM
+LANG_SPANISH        "Aliados"
+
+REFERENCE           DOWNTEAM
+LANG_SPANISH        "Eje"
+
+REFERENCE           CHOOSE_OBJ
+LANG_SPANISH        "Elegir objetivo"
+
+REFERENCE           PREV_OBJ
+LANG_SPANISH        "Objetivo anterior"
+
+REFERENCE           NEXT_OBJ
+LANG_SPANISH        "Objetivo siguiente"
+
+REFERENCE           THIS_OBJ
+LANG_SPANISH        "Este objetivo"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_SPANISH        "No se han encontrado juegos defensivos."
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_SPANISH        "No se han encontrado juegos ofensivos."
+
+REFERENCE           LEFT_SQUAD
+LANG_SPANISH        "Flanco izquierdo"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_SPANISH        "Ataque frontal"
+
+REFERENCE           RIGHT_SQUAD
+LANG_SPANISH        "Flanco derecho"
+
+REFERENCE           ONE_SQUAD
+LANG_SPANISH        "Un pelotón"
+
+REFERENCE           TWO_SQUADS
+LANG_SPANISH        "Dos pelotones"
+
+REFERENCE           THREE_SQUADS
+LANG_SPANISH        "Tres pelotones"
+
+REFERENCE           LEFT_MIDDLE
+LANG_SPANISH        "Centro izquierda"
+
+REFERENCE           PINCER
+LANG_SPANISH        "Tenaza"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_SPANISH        "Centro derecha"
+
+REFERENCE           RALLY_REACHED
+LANG_SPANISH        "Punto de encuentro alcanzado"
+
+REFERENCE           DEFEND_AREA
+LANG_SPANISH        "Defiende esta zona"
+
+REFERENCE           BACK
+LANG_SPANISH        "Atrás"
+
+REFERENCE           CLOSE
+LANG_SPANISH        "Cerrar"
+
+REFERENCE           WAITING_RESUME
+LANG_SPANISH        "Esperando a que los jugadores continúen la partida."
+
+REFERENCE           CANT_SWITCH
+LANG_SPANISH        "No se puede cambiar de equipo hasta el inicio de vuelta"
+
+REFERENCE           JOINED_AUTO
+LANG_SPANISH        "A %s se le asignará un pelotón al inicio de la misión."
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_SPANISH        "Te unirás al 1º pelotón en la siguiente vuelta."
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_SPANISH        "Te unirás al 2º pelotón en la siguiente vuelta."
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_SPANISH        "Se te asignará automáticamente un pelotón en la siguiente vuelta."
+
+REFERENCE           JOINED_ONE
+LANG_SPANISH        "%s se ha unido al pelotón uno."
+
+REFERENCE           JOINED_TWO
+LANG_SPANISH        "%s se ha unido al pelotón dos."
+
+REFERENCE           RANK_REQUIRED
+LANG_SPANISH        "Esa arma requiere un rango de %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_SPANISH        "Activar Silencio"
+
+REFERENCE           MUTED
+LANG_SPANISH        "Silenciada"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_SPANISH        "Establece y defiende tu cuartel general."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_SPANISH        "Captura la bandera enemiga."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_SPANISH        "Destruye el objetivo."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_SPANISH        "Defiende el objetivo."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_SPANISH        "Elimina a los enemigos."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_SPANISH        "Elimina al enemigo."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_SPANISH        "¡Bandera capturada!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_SPANISH        "Tu bandera ha sido capturada."
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_SPANISH        "Tu bandera ha sido devuelta."
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_SPANISH        "¡Tu bandera ha sido tomada!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_SPANISH        "¡Bandera tomada!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_SPANISH        "Los radios aparecerán en &&1 segundos."
+
+ENDMARKER

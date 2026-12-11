@@ -1,0 +1,30 @@
+// Spanish translation of CoD2 downtown_sniper.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_SECURE
+LANG_SPANISH        "Asegura el ala oeste del ayuntamiento."
+
+REFERENCE           OBJ_PICKUP
+LANG_SPANISH        "Coge el rifle de precisión."
+
+REFERENCE           OBJ_KILL
+LANG_SPANISH        "Mata al francotirador enemigo."
+
+REFERENCE           OBJ_REPULSE
+LANG_SPANISH        "Repele las oleadas de ataque enemigas. [&&1 restantes]"
+
+REFERENCE           OBJ_REPULSEDONE
+LANG_SPANISH        "Repele las oleadas de ataque enemigas."
+
+REFERENCE           OBJ_PANZER
+LANG_SPANISH        "Consigue un lanzacohetes Panzerschreck."
+
+REFERENCE           OBJ_HALFTRACK
+LANG_SPANISH        "Destruye el semioruga con el lanzacohetes Panzerschreck."
+
+REFERENCE           OBJ_RESISTANCE
+LANG_SPANISH        "Elimina toda resistencia enemiga restante."
+
+ENDMARKER

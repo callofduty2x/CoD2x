@@ -7,11 +7,11 @@
  * registered in CL_InitRenderer the same way (without czech, a vanilla bug).
  *
  * What CoD2x changes:
- *   - the fonts of the language of the texts (language.cpp): the unified fonts "fonts/unicode" for the UTF-8 texts
- *     (charset.cpp), the fonts of the language for the asian languages and thai.
- *   - cl_fontStyle (enum): "original" = the fonts of the game, "cod4" = CoD4 fonts, "arial" = Arial, the files
- *     fonts/<style>/<folder>/<font> of the CoD2x language IWD. A missing font falls back to the font of the game. The
- *     change is applied by vid_restart (done automatically).
+ *   - the fonts of the language of the texts (language.cpp): the unified fonts of the CoD2x language IWD for the UTF-8
+ *     texts (charset.cpp, every language but the asian ones and thai), the game's fonts of the language for the others.
+ *   - cl_fontStyle (enum), the unified fonts fonts/<style>/<font>: "original" = the look of the fonts of the game,
+ *     "cod4" = CoD4 fonts, "arial" = Arial. A missing font falls back to the original style, then to the font of the
+ *     game. The change is applied by vid_restart (done automatically).
  */
 
 #include "font.h"
@@ -68,58 +68,55 @@ void font_setStyleFromMenu(int style)
     font_setStyleApplied();
 }
 
-// Path of a font of a font style for a fonts folder (language_getTextFontFolder): the western languages (NULL) share
-// fonts/<style>/<font>, a language with own fonts has fonts/<style>/<folder>/<font>
-static void font_buildStylePath(int style, const char* folder, const char* fontName, char* path, size_t size)
+// Path of a unified font of a font style: fonts/<style>/<font> of the CoD2x language IWD
+static void font_buildStylePath(int style, const char* fontName, char* path, size_t size)
 {
-    if (folder)
-        snprintf(path, size, "fonts/%s/%s/%s", font_styleNames[style], folder, fontName);
-    else
-        snprintf(path, size, "fonts/%s/%s", font_styleNames[style], fontName);
+    snprintf(path, size, "fonts/%s/%s", font_styleNames[style], fontName);
 }
 
-/** True if the font style has the fonts of a fonts folder (the original style always) */
+/** True if the font style has the fonts for a fonts folder (language_getTextFontFolder): the unified fonts of the style
+ *  for the UTF-8 texts (NULL), only the original style for the game's fonts of a language */
 bool font_hasStyle(int style, const char* folder)
 {
     if (style == FONT_STYLE_ORIGINAL)
         return true;
+    if (folder)
+        return false;
     char path[256];
-    font_buildStylePath(style, folder, "normalFont", path, sizeof(path));
+    font_buildStylePath(style, "normalFont", path, sizeof(path));
     return font_fileExists(path);
 }
 
-// Path of a font of the font style cl_fontStyle into path, if the style has the font for the language of the texts.
-static bool font_getStylePath(const char* fontName, char* path, size_t size)
-{
-    if (font_getStyle() == FONT_STYLE_ORIGINAL)
-        return false;
-
-    font_buildStylePath(font_getStyle(), language_getTextFontFolder(), fontName, path, size);
-    if (font_fileExists(path))
-        return true;
-
-    Com_Printf("^3Font style '%s' has no font %s, the font of the game is used\n", font_styleNames[font_getStyle()], path);
-    return false;
-}
-
-// Path of a font for the texts: the font style cl_fontStyle if it has the font, else the fonts of the language of the texts
-// ("fonts/<folder>/<font>", the text language, else loc_language; "fonts/unicode/<font>" for the UTF-8 texts), else
-// defaultPath (the western fonts of the game)
+// Path of a font for the texts:
+//   - the game's fonts of the language of the texts ("fonts/<folder>/<font>": the asian languages and thai - the text
+//     language, else loc_language)
+//   - the UTF-8 texts: the unified font of the font style cl_fontStyle ("fonts/<style>/<font>"), else the one of the
+//     original style
+//   - else defaultPath (the western fonts of the game - the CoD2x language IWD is missing)
 static void font_getPath(const char* fontName, const char* defaultPath, char* path, size_t size)
 {
-    if (font_getStylePath(fontName, path, size))
-        return;
     const char* folder = language_getTextFontFolder();
-    if (folder)
+    if (folder) {
         snprintf(path, size, "fonts/%s/%s", folder, fontName);
-    else
-        snprintf(path, size, "%s", defaultPath);
+        return;
+    }
+
+    font_buildStylePath(font_getStyle(), fontName, path, size);
+    if (font_fileExists(path))
+        return;
+    if (font_getStyle() != FONT_STYLE_ORIGINAL) {
+        Com_Printf("^3Font style '%s' has no font %s, the original style is used\n", font_styleNames[font_getStyle()], path);
+        font_buildStylePath(FONT_STYLE_ORIGINAL, fontName, path, size);
+        if (font_fileExists(path))
+            return;
+    }
+    snprintf(path, size, "%s", defaultPath);
 }
 
 // The unified font with the letters of every language - the native names of the languages of the language button of
 // the main menu ("^U" texts, text.cpp) for the asian languages and thai. Not needed with the UTF-8 texts, their fonts
 // draw them.
-#define FONT_UNICODE_PATH "fonts/unicode/extraBigFont"
+#define FONT_UNICODE_PATH "fonts/original/extraBigFont"
 static font_t* font_unicode = NULL;
 
 // Fonts registered in the renderer (R_RegisterFont): max 16, one more is a fatal error
@@ -171,8 +168,9 @@ static fontHandle_t* RegisterFontHack(const char* fontName, const char* defaultP
 {
     char path[256];
 
-    // CoD2x: the font style, else the fonts of the language of the texts - the text language, else loc_language (the
-    // folders of the original switch, language_games); the unified font for the texts in every language
+    // CoD2x: the fonts of the language of the texts (font_getPath): the unified fonts of the font style for the UTF-8
+    // texts, the game's fonts of the language for the others (the folders of the original switch, language_games); the
+    // unified font for the "^U" texts in every language
     font_setStyleApplied();
     font_registerUnicode(imageTrack);
     font_getPath(fontName, defaultPath, path, sizeof(path));
@@ -202,8 +200,8 @@ static fontHandle_t* RegisterFontHack_Win32(const char* defaultPath, int imageTr
 // 1000bd00 (gfx)    Font_s* R_RegisterFont(char* name, int32_t imageTrack)
 static fontHandle_t* R_RegisterFont(const char* name, int imageTrack)
 {
-    // CoD2x: the font style, else the console font of the language of the texts like the menus (CL_InitRenderer does not
-    // have czech and the text languages); a missing one: the font of CL_InitRenderer
+    // CoD2x: the console font of the language of the texts like the menus (font_getPath; CL_InitRenderer does not have
+    // czech and the text languages); a missing one: the font of CL_InitRenderer
     char path[256];
     font_getPath("consoleFont", "fonts/consoleFont", path, sizeof(path));
     if (strcmp(path, name) != 0 && font_fileExists(path))

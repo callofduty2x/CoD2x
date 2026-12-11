@@ -1,0 +1,27 @@
+// Spanish translation of CoD2 88ridge.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DESTROY_FLAK88_POSITIONS
+LANG_SPANISH        "Destruye las posiciones de Flak 88 a lo largo de la cresta. [&&1 restantes]"
+
+REFERENCE           DESTROY_DEFENDING_PANZER
+LANG_SPANISH        "Destruye los tanques Panzer II defensores. [&&1 restantes]"
+
+REFERENCE           FOLLOW_TANK_SQUAD_TO
+LANG_SPANISH        "Flanquea las posiciones antiaéreas."
+
+REFERENCE           DESTROY_THE_SUPPLY_PILES
+LANG_SPANISH        "Destruye las reservas de suministros. [&&1 restantes]"
+
+REFERENCE           DESTROY_FLAK88_POSITIONSDONE
+LANG_SPANISH        "Destruye las posiciones de Flak 88 a lo largo de la cresta."
+
+REFERENCE           DESTROY_DEFENDING_PANZERDONE
+LANG_SPANISH        "Destruye los tanques Panzer II defensores."
+
+REFERENCE           PANZER_TANKS_ARE_HEAVILY
+LANG_SPANISH        "Los tanques Panzer tienen un blindaje muy grueso por delante, trata de darles por un flanco o por detrás."
+
+ENDMARKER

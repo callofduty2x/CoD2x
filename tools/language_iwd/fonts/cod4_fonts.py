@@ -5,29 +5,29 @@ CoD4 and CoD2 use the same font file format (fontfile.py). The CoD4 font image i
 version (6 -> 5) and the usage flags.
 
 Input:
-  CoD4 mod tools   raw/english/fonts/{smallFont,normalFont,bigFont,extraBigFont,boldFont,consoleFont}
-  CoD4 game        main/localized_english_iw00.iwd  images/gamefonts_pc.iwi
+  --src (tools/language_iwd/sources/cod4)
+                   fonts/{smallFont,normalFont,bigFont,extraBigFont,boldFont,consoleFont}
+                                             raw/english/fonts of the CoD4 mod tools
+                   images/gamefonts_pc.iwi   main/localized_english_iw00.iwd of CoD4
   CoD2 game        main/iw_13.iwd  materials/fonts/gamefonts  (template of the material)
 
-Output (the files go into the CoD2x language IWD, language/build_language_iwd.py):
+Output (the set the unified fonts of the style "cod4" are made of, unicode_fonts.py; language/build_language_iwd.py):
   fonts/cod4/<font>
   materials/fonts/gamefonts_cod4
   images/gamefonts_cod4.iwi
 
 The CoD4 fonts have the ASCII and Latin-1 characters (0x20 - 0x7e, 0xa1 - 0xff), not the cp1252 characters
-0x80 - 0x9f (euro, S/Z with caron, oe, quotes, ...), these are drawn as the replacement glyph. The set has no
-fonts for languages with own fonts (russian, polish, czech, asian), these keep the game fonts.
+0x80 - 0x9f (euro, S/Z with caron, oe, quotes, ...).
 
 Usage:
-  python fonts/cod4_fonts.py --out out
-  python fonts/cod4_fonts.py --cod4-raw "D:/CoD4 Modtools/raw" --cod4-main "D:/CoD4/main" --cod2-main bin/windows/main --out out
+  python fonts/cod4_fonts.py --out out [--src <folder>] [--cod2-main bin/windows/main]
 """
 
 import argparse
 import os
 import sys
 
-from fontfile import FONTS, is_iwi, read_from_iwds, rename_font, rename_material, write
+from fontfile import FONTS, is_iwi, read_from_iwds, rename_font, rename_material, write  # read_from_iwds: the CoD2 material
 
 REPO = os.environ.get("COD2X_REPO", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")))  # the CoD2x repository (bin/windows/main, src/embedded, tools/7zip)
 
@@ -49,8 +49,8 @@ def convert_image(data):
 def main():
     root = REPO
     parser = argparse.ArgumentParser(description="Converts the CoD4 fonts into the CoD2 font set 'cod4'.")
-    parser.add_argument("--cod4-raw", default="D:/Call of Duty 4 - Modern Warfare - Modtools/raw", help="raw folder of the CoD4 mod tools")
-    parser.add_argument("--cod4-main", default="D:/Call of Duty 4 - Modern Warfare/main", help="main folder of CoD4")
+    parser.add_argument("--src", default=os.path.join(root, "tools", "language_iwd", "sources", "cod4"),
+                        help="folder with the CoD4 files fonts/<font> and images/gamefonts_pc.iwi")
     parser.add_argument("--cod2-main", default=os.path.join(root, "bin", "windows", "main"), help="main folder of CoD2")
     parser.add_argument("--out", required=True, help="output folder (the root of an IWD)")
     args = parser.parse_args()
@@ -59,14 +59,14 @@ def main():
 
     for name in FONTS:
         path = "fonts/%s/%s" % (SET_NAME, name)
-        with open(os.path.join(args.cod4_raw, "english", "fonts", name), "rb") as f:
+        with open(os.path.join(args.src, "fonts", name), "rb") as f:
             write(args.out, path, rename_font(f.read(), path, MATERIAL))
 
     template = read_from_iwds(args.cod2_main, "materials/fonts/gamefonts")
     write(args.out, "materials/" + MATERIAL, rename_material(template, {"fonts/gamefonts": MATERIAL, "gamefonts": IMAGE}))
 
-    image = read_from_iwds(args.cod4_main, "images/gamefonts_pc.iwi")
-    write(args.out, "images/%s.iwi" % IMAGE, convert_image(image))
+    with open(os.path.join(args.src, "images", "gamefonts_pc.iwi"), "rb") as f:
+        write(args.out, "images/%s.iwi" % IMAGE, convert_image(f.read()))
 
 
 if __name__ == "__main__":

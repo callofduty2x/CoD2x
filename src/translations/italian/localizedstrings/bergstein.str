@@ -1,0 +1,27 @@
+// Italian translation of CoD2 bergstein.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_HOUSES
+LANG_ITALIAN        "Elimina la resistenza nemica nelle case."
+
+REFERENCE           OBJ_ASSEMBLE
+LANG_ITALIAN        "Unisciti al sergente Randall sulla strada."
+
+REFERENCE           OBJ_EASTHP
+LANG_ITALIAN        "Conquista la postazione tedesca a est."
+
+REFERENCE           OBJ_MORTAR
+LANG_ITALIAN        "Elimina la squadra del mortaio nemica."
+
+REFERENCE           OBJ_LASTHOUSE
+LANG_ITALIAN        "Libera la casa dalla resistenza nemica."
+
+REFERENCE           OBJ_PANZERW
+LANG_ITALIAN        "Distruggi il Panzerwerfer."
+
+REFERENCE           OBJ_CHURCH
+LANG_ITALIAN        "Conquista la chiesa."
+
+ENDMARKER

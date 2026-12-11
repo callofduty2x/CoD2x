@@ -30,7 +30,7 @@ int charset_convertTypedChar(uint32_t ch, char* out, int size);
 // (0 = nothing is typed), -1 if it does not fit into size
 int charset_convertTypedUnicode(uint32_t c, char* out, int size);
 
-// Reads one UTF-8 character and moves text behind it. Returns its letter in the unified fonts (fonts/unicode): ASCII as
+// Reads one UTF-8 character and moves text behind it. Returns its letter in the unified fonts (font.cpp): ASCII as
 // it is, a 2 byte character the letter of its 2 bytes, a longer one an extra letter or a similar one
 uint32_t charset_readUnicodeFontLetter(const char** text);
 

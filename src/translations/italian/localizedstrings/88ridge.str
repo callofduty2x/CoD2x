@@ -1,0 +1,27 @@
+// Italian translation of CoD2 88ridge.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DESTROY_FLAK88_POSITIONS
+LANG_ITALIAN        "Distruggi le postazioni Flak 88 presso la cresta. [ancora &&1]"
+
+REFERENCE           DESTROY_DEFENDING_PANZER
+LANG_ITALIAN        "Distruggi i carri Panzer II in difesa. [ancora &&1]"
+
+REFERENCE           FOLLOW_TANK_SQUAD_TO
+LANG_ITALIAN        "Aggira le postazioni Flak."
+
+REFERENCE           DESTROY_THE_SUPPLY_PILES
+LANG_ITALIAN        "Distruggi i rifornimenti. [ancora &&1]"
+
+REFERENCE           DESTROY_FLAK88_POSITIONSDONE
+LANG_ITALIAN        "Distruggi le postazioni Flak 88 presso la cresta."
+
+REFERENCE           DESTROY_DEFENDING_PANZERDONE
+LANG_ITALIAN        "Distruggi i carri Panzer II in difesa."
+
+REFERENCE           PANZER_TANKS_ARE_HEAVILY
+LANG_ITALIAN        "I carri armati Panzer sono fortemente corazzati sul davanti. Prova a colpirli di lato o sul retro."
+
+ENDMARKER

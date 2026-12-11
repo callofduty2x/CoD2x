@@ -1,0 +1,12 @@
+// German translation of CoD2 minefields.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MINEDIED
+LANG_GERMAN         "Sie sind auf eine Mine getreten und gestorben.\nAchten Sie auf die rot-weißen Minenfeld-Schilder!"
+
+REFERENCE           MINEDIED_TANK
+LANG_GERMAN         "Sie sind über eine Mine gefahren und gestorben.\nAchten Sie auf die rot-weißen Minenfeld-Schilder!"
+
+ENDMARKER

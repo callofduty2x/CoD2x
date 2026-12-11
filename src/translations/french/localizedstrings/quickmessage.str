@@ -1,0 +1,210 @@
+// French translation of CoD2 quickmessage.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_FRENCH         "Message rapide"
+
+REFERENCE           1_COMMANDS
+LANG_FRENCH         "1. Ordres"
+
+REFERENCE           2_STATEMENTS
+LANG_FRENCH         "2. Affirmations"
+
+REFERENCE           3_RESPONSES
+LANG_FRENCH         "3. Réponses"
+
+REFERENCE           ESC_EXIT
+LANG_FRENCH         "Echap. Quitter"
+
+REFERENCE           1_FOLLOW_ME
+LANG_FRENCH         "1. Suivez-moi !"
+
+REFERENCE           2_MOVE_IN
+LANG_FRENCH         "2. Avancez !"
+
+REFERENCE           3_FALL_BACK
+LANG_FRENCH         "3. On se replie !"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_FRENCH         "4. Tir de suppression !"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_FRENCH         "5. Attaquez sur la gauche !"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_FRENCH         "6. Attaquez sur la droite !"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_FRENCH         "7. Tenez cette position !"
+
+REFERENCE           8_REGROUP
+LANG_FRENCH         "8. On se regroupe !"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_FRENCH         "5. Section, attaquez le flanc gauche !"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_FRENCH         "6. Section, attaquez le flanc droit !"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_FRENCH         "7. Section, tenez la position !"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_FRENCH         "8. Section, regroupez-vous !"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_FRENCH         "1. Ennemi repéré !"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_FRENCH         "2. Ennemi à terre !"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_FRENCH         "3. En position."
+
+REFERENCE           4_AREA_SECURE
+LANG_FRENCH         "4. Secteur sécurisé !"
+
+REFERENCE           5_GRENADE
+LANG_FRENCH         "5. Grenade !"
+
+REFERENCE           6_SNIPER
+LANG_FRENCH         "6. Tireur embusqué !"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_FRENCH         "7. On a besoin de renforts !"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_FRENCH         "8. Arrêtez de tirer !"
+
+REFERENCE           1_YES_SIR
+LANG_FRENCH         "1. A vos ordres !"
+
+REFERENCE           2_NO_SIR
+LANG_FRENCH         "2. Non !"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_FRENCH         "3. Je suis en route !"
+
+REFERENCE           3_ON_MY_WAY
+LANG_FRENCH         "3. J'arrive !"
+
+REFERENCE           4_SORRY
+LANG_FRENCH         "4. Désolé."
+
+REFERENCE           5_GREAT_SHOT
+LANG_FRENCH         "5. Dans le mille !"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_FRENCH         "6. Ca a pris du temps !"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_FRENCH         "7. Ca va pas, non ?"
+
+REFERENCE           FOLLOW_ME
+LANG_FRENCH         "Suivez-moi !"
+
+REFERENCE           MOVE_IN
+LANG_FRENCH         "Avancez !"
+
+REFERENCE           FALL_BACK
+LANG_FRENCH         "Repliez-vous !"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_FRENCH         "Tir de suppression !"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_FRENCH         "Attaquez sur la droite !"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_FRENCH         "Attaquez sur la gauche !"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_FRENCH         "Tenez cette position !"
+
+REFERENCE           REGROUP
+LANG_FRENCH         "On se regroupe !"
+
+REFERENCE           STICK_TOGETHER
+LANG_FRENCH         "Restez ensemble !"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_FRENCH         "Section, attaquez le flanc droit !"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_FRENCH         "Section, attaquez le flanc gauche !"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_FRENCH         "Section, tenez la position !"
+
+REFERENCE           SQUAD_REGROUP
+LANG_FRENCH         "Section, regroupez-vous !"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_FRENCH         "Section, restez ensemble !"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_FRENCH         "Ennemi repéré !"
+
+REFERENCE           ENEMY_DOWN
+LANG_FRENCH         "Ennemi à terre !"
+
+REFERENCE           IM_IN_POSITION
+LANG_FRENCH         "En position."
+
+REFERENCE           AREA_SECURE
+LANG_FRENCH         "Secteur sécurisé !"
+
+REFERENCE           GRENADE
+LANG_FRENCH         "Grenade !"
+
+REFERENCE           ENEMY_GRENADE
+LANG_FRENCH         "Une grenade ennemie !"
+
+REFERENCE           SNIPER
+LANG_FRENCH         "Tireur embusqué !"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_FRENCH         "On a besoin de renforts !"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_FRENCH         "Arrêtez de tirer ! "
+
+REFERENCE           YES_SIR
+LANG_FRENCH         "A vos ordres !"
+
+REFERENCE           NO_SIR
+LANG_FRENCH         "Non !"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_FRENCH         "Je suis en route !"
+
+REFERENCE           ON_MY_WAY
+LANG_FRENCH         "J'arrive !"
+
+REFERENCE           SORRY
+LANG_FRENCH         "Désolé."
+
+REFERENCE           GREAT_SHOT
+LANG_FRENCH         "Dans le mille !"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_FRENCH         "Vous en avez mis du temps !"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_FRENCH         "Ca a pris du temps !"
+
+REFERENCE           YOURE_CRAZY
+LANG_FRENCH         "Vous êtes fou !"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_FRENCH         "Ca va pas la tête ?"
+
+REFERENCE           YOURE_NUTS
+LANG_FRENCH         "Vous êtes cinglés !"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_FRENCH         "Ca va pas, non ?"
+
+ENDMARKER

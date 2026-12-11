@@ -1,0 +1,267 @@
+// Polish translation of CoD2 game.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_POLISH         "Nowe cele."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_POLISH         "Cel osiągnięty."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_POLISH         "Cel nie osiągnięty."
+
+REFERENCE           MISSIONFAILED
+LANG_POLISH         "Misja nie powiodła się"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_POLISH         "Musisz mieć w ręku granaty, aby wziąć inny rodzaj granatów."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_POLISH         "Musisz mieć w ręku pistolet, aby wziąć inny pistolet."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_POLISH         "Musisz mieć w ręku broń podstawową, żeby wziąć inną broń podstawową."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_POLISH         "Musisz mieć w ręku granaty dymne, aby wziąć inny rodzaj granatów dymnych."
+
+REFERENCE           PICKUP_AMMO
+LANG_POLISH         "Zebrałeś amunicję do: &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_POLISH         "Nie możesz nieść więcej amunicji do &&1."
+
+REFERENCE           PICKUP_HEALTH
+LANG_POLISH         "Zebrałeś &&1 zdrowia."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_POLISH         "P. trudności: Nowicjusz"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_POLISH         "P. trudności: Normalny"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_POLISH         "P. trudności: Zaprawiony w boju"
+
+REFERENCE           DIFFICULTY_FU
+LANG_POLISH         "P. trudności: Weteran"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_POLISH         "P. trudności: Nieznany"
+
+REFERENCE           HEALTH
+LANG_POLISH         "Zdrowie"
+
+REFERENCE           LEVELTIME
+LANG_POLISH         "Czas poziomu"
+
+REFERENCE           BADCLIENTSLOT
+LANG_POLISH         "Zły slot klienta:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_POLISH         "Klient &&1 jest nieaktywny"
+
+REFERENCE           USERNOTONSERVER
+LANG_POLISH         "Użytkownika &&1 nie ma na serwerze."
+
+REFERENCE           CALLEDAVOTE
+LANG_POLISH         "&&1 ogłosił głosowanie."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_POLISH         "Klienta nie ma na serwerze."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_POLISH         "Złożono na ciebie skargę. (&&1 do wyrzucenia)"
+
+REFERENCE           WARNING
+LANG_POLISH         "UWAGA  "
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_POLISH         "wyrzucony za zbyt wiele skarg."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_POLISH         "Brak głosowania."
+
+REFERENCE           VOTEALREADYCAST
+LANG_POLISH         "Oddałeś już głos."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_POLISH         "Widz nie może głosować."
+
+REFERENCE           VOTECAST
+LANG_POLISH         "Oddano głos."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_POLISH         "Na tym serwerze nie da się głosować."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_POLISH         "Głosowanie trwa."
+
+REFERENCE           MAXVOTESCALLED
+LANG_POLISH         "Wezwałeś maksymalną liczbę głosów."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_POLISH         "Widz nie może ogłosić głosowania."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_POLISH         "Zła ścieżka głosowania."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_POLISH         "Komendy głosowania to: "
+
+REFERENCE           INVALIDGAMETYPE
+LANG_POLISH         "Zły typ gry."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_POLISH         "nie ustawiono kolejnej mapy."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_POLISH         "Na tym serwerze nie wolno używać cheatów."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_POLISH         "Musisz żyć, aby wydać ten rozkaz."
+
+REFERENCE           USAGE
+LANG_POLISH         "używanie"
+
+REFERENCE           CHANGEDTO
+LANG_POLISH         "zmieniono na"
+
+REFERENCE           SERVER
+LANG_POLISH         "Serwer"
+
+REFERENCE           VOICECHATIGNORED
+LANG_POLISH         "Zignorowano czat głosowy"
+
+REFERENCE           SPAMPROTECT
+LANG_POLISH         "Ochrona przed spamem"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_POLISH         "Utrzymaj pozycję."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_POLISH         "Utrzymaj tę pozycję."
+
+REFERENCE           GC_COMEHERE
+LANG_POLISH         "Chodź tutaj."
+
+REFERENCE           GC_COVERME
+LANG_POLISH         "Osłaniaj mnie."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_POLISH         "Strzeż miejsca."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_POLISH         "Znajdź i zniszcz."
+
+REFERENCE           GC_REPORT
+LANG_POLISH         "Melduj."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_POLISH         "Nieznana komenda &&1"
+
+REFERENCE           GODMODE_ON
+LANG_POLISH         "tryb boga WŁ."
+
+REFERENCE           GODMODE_OFF
+LANG_POLISH         "tryb boga WYŁ."
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_POLISH         "tryb półboga WŁ."
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_POLISH         "tryb półboga WYŁ."
+
+REFERENCE           NOTARGETON
+LANG_POLISH         "brak celu WŁ."
+
+REFERENCE           NOTARGETOFF
+LANG_POLISH         "brak celu WYŁ."
+
+REFERENCE           NOCLIPON
+LANG_POLISH         "brak magazynka WŁ."
+
+REFERENCE           NOCLIPOFF
+LANG_POLISH         "brak magazynka WYŁ."
+
+REFERENCE           UFOON
+LANG_POLISH         "tryb ufo WŁ."
+
+REFERENCE           UFOOFF
+LANG_POLISH         "tryb ufo WYŁ."
+
+REFERENCE           VOTEFAILED
+LANG_POLISH         "Głosowanie nie powiodło się."
+
+REFERENCE           VOTEPASSED
+LANG_POLISH         "Głosowanie przeszło."
+
+REFERENCE           ALLIES
+LANG_POLISH         "Alianci"
+
+REFERENCE           AXIS
+LANG_POLISH         "Siły Osi"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_POLISH         "Zebrałeś: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_POLISH         "Typ gry:"
+
+REFERENCE           VOTE_MAPRESTART
+LANG_POLISH         "Ponowne uruchomienie mapy"
+
+REFERENCE           VOTE_MAP
+LANG_POLISH         "Mapa:"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_POLISH         "Następna mapa"
+
+REFERENCE           VOTE_KICK
+LANG_POLISH         "Wyrzuć gracza: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_POLISH         "Zapis gry jest stary lub uszkodzony."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_POLISH         "Głosowanie nie zmieni typu gry ani mapy"
+
+REFERENCE           SPECTATOR
+LANG_POLISH         "Widz"
+
+REFERENCE           DEAD
+LANG_POLISH         "Martwy"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_POLISH         "Brak miejsca na dysku.\n\nZwolnij co najmniej 5 MB na dysku z grą."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_POLISH         "Uwaga: Zaraz zostaniesz wyrzucony za nieaktywność."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_POLISH         "Wyrzucony z serwera za nieaktywność."
+
+REFERENCE           INVALIDPASSWORD
+LANG_POLISH         "Złe hasło."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_POLISH         "Nie udało się znaleźć urządzenia zapisującego. Upewnij się, że masz dobry profil użytkownika (Konto Xbox live. Użyj narzędzi w Xenon Launcher)."
+
+REFERENCE           GET_TO_COVER
+LANG_POLISH         "Jesteś ranny. Kryj się!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_POLISH         "Zapis gry w Call of Duty 2"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_POLISH         "Nie można czytać z karty pamięci. Sprawdź, czy karta jest poprawnie podłączona."
+
+REFERENCE           STAND_BLOCKED
+LANG_POLISH         "Nie można tutaj wstać."
+
+REFERENCE           CROUCH_BLOCKED
+LANG_POLISH         "Nie można kucać."
+
+ENDMARKER

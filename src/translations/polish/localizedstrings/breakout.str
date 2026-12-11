@@ -1,0 +1,33 @@
+// Polish translation of CoD2 breakout.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ASSEMBLE_CPT_PRC
+LANG_POLISH         "Spotkaj się z kapitanem Price'em w bezpieczniejszym miejscu."
+
+REFERENCE           ELIMINATE_THE_ENEMY_MORTAR
+LANG_POLISH         "Zlikwiduj obsługę niemieckich moździerzy. [Zostało: &&1]"
+
+REFERENCE           CAPTURE_FIELDHQ
+LANG_POLISH         "Zajmij niemiecki sztab polowy."
+
+REFERENCE           REGROUP_CPT_PRC_END
+LANG_POLISH         "Przegrupuj się z kapitanem Price'em."
+
+REFERENCE           HOLD_HQ
+LANG_POLISH         "Utrzymaj niemiecki sztab do przybycia posiłków."
+
+REFERENCE           ELIMINATE_TIGER_TANK
+LANG_POLISH         "Zniszcz tygrysa."
+
+REFERENCE           REGROUP_CPT_PRC
+LANG_POLISH         "Przegrupuj się z kapitanem Price'em."
+
+REFERENCE           REINFORCEMENTS
+LANG_POLISH         "Posiłki:"
+
+REFERENCE           EXPLOSIVES_PLANTED
+LANG_POLISH         "Ładunki podłożone. Odsuń się!"
+
+ENDMARKER

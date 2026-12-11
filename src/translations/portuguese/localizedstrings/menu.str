@@ -58,7 +58,7 @@ REFERENCE           STARTTRAINING
 LANG_PORTUGUESE     "Iniciar treinamento?"
 
 REFERENCE           SWITCHTOMULTIPLAYER
-LANG_PORTUGUESE     "Mudar para o multiplayer?"
+LANG_PORTUGUESE     "Mudar para o multijogador?"
 
 REFERENCE           NO
 LANG_PORTUGUESE     "Não"
@@ -214,7 +214,7 @@ REFERENCE           APPLY
 LANG_PORTUGUESE     "Aplicar"
 
 REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
-LANG_PORTUGUESE     "Suas configurações foram definidas"
+LANG_PORTUGUESE     "Suas configurações voltaram"
 
 REFERENCE           OPTIONS_CONTROLS
 LANG_PORTUGUESE     "Opções - Controles"
@@ -1123,7 +1123,7 @@ REFERENCE           COMPLETED_GREENHORN
 LANG_PORTUGUESE     "Concluída no Novato"
 
 REFERENCE           COMPLETED_REGULAR
-LANG_PORTUGUESE     "Concluída no Regular"
+LANG_PORTUGUESE     "Concluída no Normal"
 
 REFERENCE           COMPLETED_HARDENED
 LANG_PORTUGUESE     "Concluída no Experiente"
@@ -2192,5 +2192,11 @@ LANG_PORTUGUESE     "A experiência de jogo pode mudar durante o jogo online."
 
 REFERENCE           TEXTURE_SETTINGS
 LANG_PORTUGUESE     "Configurações de textura"
+
+REFERENCE           MULTIPLAYER
+LANG_PORTUGUESE     "Multijogador"
+
+REFERENCE           REGULAR
+LANG_PORTUGUESE     "Normal"
 
 ENDMARKER

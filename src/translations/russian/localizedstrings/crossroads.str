@@ -1,0 +1,36 @@
+// Russian translation of CoD2 crossroads.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_SECURE_CROSSROADS
+LANG_RUSSIAN        "Обеспечьте безопасный проезд колонны через перекресток."
+
+REFERENCE           OBJ_DESTORY_TIGER
+LANG_RUSSIAN        "Найдите Панцершрек и уничтожьте Тигр."
+
+REFERENCE           OBJ_REGROUP
+LANG_RUSSIAN        "Найдите капитана Прайса."
+
+REFERENCE           OBJ_FARMHOUSE
+LANG_RUSSIAN        "Осмотрите дом в деревне."
+
+REFERENCE           OBJ_BARN
+LANG_RUSSIAN        "Осмотрите сарай."
+
+REFERENCE           OBJ_RADIO
+LANG_RUSSIAN        "Уничтожьте радиопередатчик."
+
+REFERENCE           OBJ_REPULSE
+LANG_RUSSIAN        "Отразите вражеские атаки. [Осталось: &&1.]"
+
+REFERENCE           OBJ_CONVOY
+LANG_RUSSIAN        "Сопроводите колонну в безопасное место."
+
+REFERENCE           OBJ_REPULSE6
+LANG_RUSSIAN        "Отразите вражеские атаки. [Осталось: 6.]"
+
+REFERENCE           OBJ_REPULSE_2
+LANG_RUSSIAN        "Отразите атаки врага."
+
+ENDMARKER

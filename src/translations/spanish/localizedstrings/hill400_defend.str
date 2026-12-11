@@ -1,0 +1,39 @@
+// Spanish translation of CoD2 hill400_defend.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           HOLD_HILL_400_UNTIL_RELIEVED
+LANG_SPANISH        "Defiende la Colina 400 hasta que te releven las fuerzas aliadas."
+
+REFERENCE           SNIPE_THE_ENEMY_MORTAR
+LANG_SPANISH        "Elimina los morteros enemigos del perímetro."
+
+REFERENCE           TAKE_SHELTER_FROM_THE
+LANG_SPANISH        "Ponte a cubierto de la descarga de artillería."
+
+REFERENCE           STOP_THE_GERMANS_FROM
+LANG_SPANISH        "Impide que penetren los alemanes y ataquen el puesto de auxilio del búnker."
+
+REFERENCE           CLEAR_OUT_ANY_REMAINING
+LANG_SPANISH        "Acaba con toda la resistencia restante de la colina."
+
+REFERENCE           HEAD_BACK_DOWN_THE_HILL
+LANG_SPANISH        "Dirígete colina abajo para presentarte en el cuartel general de Bergstein."
+
+REFERENCE           REINFORCEMENTS
+LANG_SPANISH        "Refuerzos: "
+
+REFERENCE           WOUNDED_IN_ACTION
+LANG_SPANISH        "Herido en acción"
+
+REFERENCE           THE_GERMANS_TOOK_THE
+LANG_SPANISH        "Los alemanes han tomado el búnker y recuperado la Colina 400."
+
+REFERENCE           HINT_WATCH_FOR_SMOKE
+LANG_SPANISH        "Consejo: fíjate en los rastros de humo\npara localizar los morteros."
+
+REFERENCE           HINT_MOVE_ALONG_THE_BARBED
+LANG_SPANISH        "Consejo: muévete por el alambre de espino\nhasta tener un blanco claro."
+
+ENDMARKER

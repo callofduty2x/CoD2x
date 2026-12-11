@@ -20,10 +20,10 @@ A character has one image in the atlas, also if two letters point to it (é is t
 The atlas is RGBA: white letters (drawn in the color of the text) and the colored emoji.
 
 Styles (the line heights and baselines are the ones of the fonts of the style; the first source with a good glyph wins):
-  original  the western fonts of the game (fonts/<font>, cp1252), then the language fonts of the CoD2x language IWD
+  original  the western fonts of the game (fonts/<font>, cp1252), then the language fonts of --fonts
             (fonts/czech, polish, turkish, russian - without the characters they draw wrong, LANGUAGE_FONTS), then
             composed, then Arial
-  cod4      fonts/cod4/<font> of the CoD2x language IWD (cp1252, with the glyph_fix.py letters), composed, Arial
+  cod4      fonts/cod4/<font> of --fonts (cp1252, with the glyph_fix.py letters), composed, Arial
   arial     Arial (Arial Bold for boldFont)
 Composed letters (Composer): the base letter of the style with an accent taken from another letter of the style
 (ŕ = r + the acute of é, ţ = t + the cedilla of ç, ų = u + the ogonek of ą), or one made of the style's glyphs (a caron
@@ -32,14 +32,14 @@ rendered at the size that matches the capital letters of the style's font. Glyph
 height than the style's font are scaled to it.
 
 Output (into the CoD2x language IWD, language/build_language_iwd.py, after the other font scripts - it reads their
-output):
-  original  fonts/unicode/<font>,       materials/fonts/gamefonts_unicode,       images/gamefonts_unicode.iwi
-  cod4      fonts/cod4/unicode/<font>,  materials/fonts/gamefonts_cod4_unicode,  images/gamefonts_cod4_unicode.iwi
-  arial     fonts/arial/unicode/<font>, materials/fonts/gamefonts_arial_unicode, images/gamefonts_arial_unicode.iwi
+output, the font sets of the folder --fonts, which are not a part of the IWD):
+  original  fonts/original/<font>,  materials/fonts/gamefonts_original,  images/gamefonts_original.iwi
+  cod4      fonts/cod4/<font>,      materials/fonts/gamefonts_cod4,      images/gamefonts_cod4.iwi
+  arial     fonts/arial/<font>,     materials/fonts/gamefonts_arial,     images/gamefonts_arial.iwi
 
 Usage:
-  python fonts/unicode_fonts.py --out <the IWD folder> [--style all|original|cod4|arial] [--cod2-main <CoD2>/main]
-                                [--fonts <folder with the language and cod4 fonts, default --out>] [--preview <folder>]
+  python fonts/unicode_fonts.py --fonts <folder with the language and cod4 font sets> --out <the IWD folder>
+                                [--style all|original|cod4|arial] [--cod2-main <CoD2>/main] [--preview <folder>]
                                 [--verbose]
 """
 
@@ -61,9 +61,9 @@ REPO = os.environ.get("COD2X_REPO", os.path.abspath(os.path.join(os.path.dirname
 
 # style -> (font folder, material, image)
 STYLES = {
-    "original": ("unicode", "fonts/gamefonts_unicode", "gamefonts_unicode"),
-    "cod4": ("cod4/unicode", "fonts/gamefonts_cod4_unicode", "gamefonts_cod4_unicode"),
-    "arial": ("arial/unicode", "fonts/gamefonts_arial_unicode", "gamefonts_arial_unicode"),
+    "original": ("original", "fonts/gamefonts_original", "gamefonts_original"),
+    "cod4": ("cod4", "fonts/gamefonts_cod4", "gamefonts_cod4"),
+    "arial": ("arial", "fonts/gamefonts_arial", "gamefonts_arial"),
 }
 
 # Unicode ranges of the 2 byte UTF-8 letters
@@ -154,7 +154,7 @@ def letters():
 # ------------------------------------------------------------------------------------------------------------------
 
 class FontFiles:
-    """Fonts, materials and images of the IWDs of the game, or of a folder (the CoD2x language IWD build)"""
+    """Fonts, materials and images of the IWDs of the game, or of a folder (the font sets of --fonts)"""
     def __init__(self, main=None, folder=None):
         self.main, self.folder = main, folder
         self.atlases = {}
@@ -661,15 +661,15 @@ def main():
     parser.add_argument("--symbol", default="C:/Windows/Fonts/seguisym.ttf")
     parser.add_argument("--emoji", default="C:/Windows/Fonts/seguiemj.ttf")
     parser.add_argument("--cod2-main", default=os.path.join(REPO, "bin", "windows", "main"), help="main folder of CoD2")
-    parser.add_argument("--fonts", help="folder with fonts/<language>, fonts/cod4 and their materials and images (the "
-                        "CoD2x language IWD build), default --out")
+    parser.add_argument("--fonts", required=True, help="folder with the font sets fonts/<language>, fonts/cod4 and their "
+                        "materials and images (language/build_language_iwd.py)")
     parser.add_argument("--out", required=True, help="output folder (the root of an IWD)")
     parser.add_argument("--preview", help="also save the atlases as PNG into this folder")
     parser.add_argument("--verbose", action="store_true", help="list the characters of every source")
     args = parser.parse_args()
 
     game = FontFiles(main=args.cod2_main)
-    built = FontFiles(folder=args.fonts or args.out)
+    built = FontFiles(folder=args.fonts)
     template = read_from_iwds(args.cod2_main, "materials/fonts/gamefonts")
     entries_of = letters()
     chars = sorted({ch for _, ch in entries_of if ch is not None})

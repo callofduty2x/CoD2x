@@ -1,0 +1,2202 @@
+// Polish translation of CoD2 menu.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_POLISH         "Korzystanie z wielu kart graficznych"
+
+REFERENCE           YES
+LANG_POLISH         "Tak"
+
+REFERENCE           MULTIPLAYER
+LANG_POLISH         "Gra wieloosobowa"
+
+REFERENCE           QUIT
+LANG_POLISH         "Wyjście"
+
+REFERENCE           OPTIONS
+LANG_POLISH         "Opcje  "
+
+REFERENCE           SAVELOADGAME
+LANG_POLISH         "Zapisz/Wczytaj grę"
+
+REFERENCE           LOADGAME
+LANG_POLISH         "Wczytaj grę"
+
+REFERENCE           NEWGAME
+LANG_POLISH         "Nowa gra"
+
+REFERENCE           TRAINING
+LANG_POLISH         "Szkolenie"
+
+REFERENCE           RESUMEGAME
+LANG_POLISH         "Wróć do gry"
+
+REFERENCE           BACKTOGAME
+LANG_POLISH         "Powrót do gry"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_POLISH         "Aktualnie jesteś w grze"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_POLISH         "Chcesz kontynuować?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_POLISH         "Wybierz poziom swoich umiejętności"
+
+REFERENCE           GREENHORN
+LANG_POLISH         "Nowicjusz"
+
+REFERENCE           REGULAR
+LANG_POLISH         "Normalny"
+
+REFERENCE           HARDENED
+LANG_POLISH         "Zaprawiony w boju"
+
+REFERENCE           VETERAN
+LANG_POLISH         "Weteran"
+
+REFERENCE           BACK
+LANG_POLISH         "Powrót"
+
+REFERENCE           STARTTRAINING
+LANG_POLISH         "Rozpocząć szkolenie?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_POLISH         "Przejść do trybu wieloosobowego?"
+
+REFERENCE           NO
+LANG_POLISH         "Nie"
+
+REFERENCE           SAVEGAMELIST
+LANG_POLISH         "Lista zapisanych gier"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_POLISH         "Pokaż autozapisy"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_POLISH         "Pokaż zapisy ręczne"
+
+REFERENCE           NAME
+LANG_POLISH         "Nazwa"
+
+REFERENCE           DATE
+LANG_POLISH         "Data"
+
+REFERENCE           SAVEAS
+LANG_POLISH         "Zapisz jako:"
+
+REFERENCE           DELETE
+LANG_POLISH         "Usuń  "
+
+REFERENCE           LOAD
+LANG_POLISH         "Wczytaj"
+
+REFERENCE           SAVE
+LANG_POLISH         "Zapisz"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_POLISH         "Skasować wybrany zapis?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_POLISH         "Nadpisać istniejący plik?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_POLISH         "Musisz podać nazwę pliku!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_POLISH         "Na pewno chcesz wyjść?"
+
+REFERENCE           CONTROLS
+LANG_POLISH         "Klawisze"
+
+REFERENCE           LOOK
+LANG_POLISH         "Rozglądanie się"
+
+REFERENCE           MOVE
+LANG_POLISH         "Ruch"
+
+REFERENCE           SHOOT
+LANG_POLISH         "Strzelanie"
+
+REFERENCE           SAVE_INTERACT
+LANG_POLISH         "Zapisz/interakcja"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_POLISH         "Klawisze domyślne"
+
+REFERENCE           GRAPHICS
+LANG_POLISH         "Grafika"
+
+REFERENCE           SOUND
+LANG_POLISH         "Dźwięk"
+
+REFERENCE           PERFORMANCE
+LANG_POLISH         "Wydajność"
+
+REFERENCE           DRIVERINFO
+LANG_POLISH         "Informacje o sterownikach"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_POLISH         "Optymalne ustawienia systemu"
+
+REFERENCE           CREDITS
+LANG_POLISH         "Twórcy"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_POLISH         "Przestaw na domyślne"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_POLISH         "Wszystkie ustawienia zostaną przywrócone"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_POLISH         "do wartości domyślnych."
+
+REFERENCE           ARE_YOU_SURE
+LANG_POLISH         "Na pewno?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_POLISH         "Przywrócono sterowanie"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_POLISH         "do oryginalnych wartości domyślnych."
+
+REFERENCE           CLOSE
+LANG_POLISH         "Zamknij"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_POLISH         "Opcje - System"
+
+REFERENCE           SET_RECOMMENDED
+LANG_POLISH         "Ustaw zalecane"
+
+REFERENCE           QUALITY
+LANG_POLISH         "Jakość"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_POLISH         "Jakość: Zalecana"
+
+REFERENCE           VIDEO_MODE
+LANG_POLISH         "Tryb grafiki"
+
+REFERENCE           COLOR_DEPTH
+LANG_POLISH         "Głębia kolorów"
+
+REFERENCE           FULLSCREEN
+LANG_POLISH         "Pełny ekran"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_POLISH         "Szczegóły geometryczne"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_POLISH         "Tekstury postaci"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_POLISH         "Ogólne tekstury"
+
+REFERENCE           TEXTURE_FILTER
+LANG_POLISH         "Filtr tekstur"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_POLISH         "Jakość tekstur"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_POLISH         "Mgła NVidia"
+
+REFERENCE           BRIGHTNESS
+LANG_POLISH         "Jasność"
+
+REFERENCE           LANGUAGE
+LANG_POLISH         "Język"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_POLISH         "Zastosuj zmianę języka"
+
+REFERENCE           APPLY
+LANG_POLISH         "Zastosuj"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_POLISH         "Przywrócono ustawienia"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_POLISH         "Opcje - Sterowanie"
+
+REFERENCE           LOOK_UP
+LANG_POLISH         "Spojrzenie w górę"
+
+REFERENCE           LOOK_DOWN
+LANG_POLISH         "Spojrzenie w dół"
+
+REFERENCE           MOUSE_LOOK
+LANG_POLISH         "Rozglądanie się myszką"
+
+REFERENCE           CENTER_VIEW
+LANG_POLISH         "Wyśrodkowanie widoku"
+
+REFERENCE           FREE_LOOK
+LANG_POLISH         "Swobodne rozglądanie"
+
+REFERENCE           INVERT_MOUSE
+LANG_POLISH         "Odwrócona mysz"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_POLISH         "Płynna mysz"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_POLISH         "Czułość myszy"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_POLISH         "Pokaż cele/wyniki"
+
+REFERENCE           USE
+LANG_POLISH         "Użyj"
+
+REFERENCE           QUICK_SAVE
+LANG_POLISH         "Szybki zapis"
+
+REFERENCE           QUICK_LOAD
+LANG_POLISH         "Szybkie wczytanie"
+
+REFERENCE           SCREENSHOT
+LANG_POLISH         "Zrzut ekranu"
+
+REFERENCE           FORWARD
+LANG_POLISH         "Do przodu"
+
+REFERENCE           BACKPEDAL
+LANG_POLISH         "Do tyłu"
+
+REFERENCE           MOVE_LEFT
+LANG_POLISH         "W lewo"
+
+REFERENCE           MOVE_RIGHT
+LANG_POLISH         "W prawo"
+
+REFERENCE           LEAN_LEFT
+LANG_POLISH         "Wychylenie w lewo"
+
+REFERENCE           LEAN_RIGHT
+LANG_POLISH         "Wychylenie w prawo"
+
+REFERENCE           STAND
+LANG_POLISH         "Wstań"
+
+REFERENCE           CROUCH
+LANG_POLISH         "Kucnij"
+
+REFERENCE           PRONE
+LANG_POLISH         "Padnij"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_POLISH         "Skok/Podniesienie się"
+
+REFERENCE           STANCE_DOWN
+LANG_POLISH         "Postawa w dół"
+
+REFERENCE           STANCE_UP
+LANG_POLISH         "Postawa w górę"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_POLISH         "Przełącz kucanie"
+
+REFERENCE           TOGGLE_PRONE
+LANG_POLISH         "Przełącz leżenie"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_POLISH         "Przytrzymaj kucanie"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_POLISH         "Przytrzymaj czołganie"
+
+REFERENCE           TURN_LEFT
+LANG_POLISH         "Obrót w lewo "
+
+REFERENCE           TURN_RIGHT
+LANG_POLISH         "Obrót w prawo"
+
+REFERENCE           STRAFE
+LANG_POLISH         "Ruch boczny"
+
+REFERENCE           WALL_MARKS
+LANG_POLISH         "Ślady na ścianach"
+
+REFERENCE           EJECTING_BRASS
+LANG_POLISH         "Wyrzucanie łusek"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_POLISH         "Dynamiczne światła"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_POLISH         "Słaba jakość nieba"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_POLISH         "Synchronizuj każdą klatkę"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_POLISH         "Typ mgły NVidia"
+
+REFERENCE           ATTACK
+LANG_POLISH         "Atak"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_POLISH         "Stałe celowanie przez przyrządy"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_POLISH         "Celowanie przez przyrządy"
+
+REFERENCE           MELEE_ATTACK
+LANG_POLISH         "Atak wręcz"
+
+REFERENCE           RELOAD_WEAPON
+LANG_POLISH         "Przeładowanie broni"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_POLISH         "Włącz ogień półautomatyczny"
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_POLISH         "Wybierz pierwszą broń"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_POLISH         "Wybierz drugą broń"
+
+REFERENCE           SELECT_PISTOL
+LANG_POLISH         "Wybierz pistolet"
+
+REFERENCE           SELECT_GRENADE
+LANG_POLISH         "Wybierz granat"
+
+REFERENCE           NEXT_WEAPON
+LANG_POLISH         "Następna broń"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_POLISH         "Poprzednia broń"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_POLISH         "Ostatnia używana broń"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_POLISH         "Głośność efektów"
+
+REFERENCE           MUSIC_VOLUME
+LANG_POLISH         "Głośność muzyki"
+
+REFERENCE           SOUND_QUALITY
+LANG_POLISH         "Jakość dźwięku"
+
+REFERENCE           SOUND_PROVIDER
+LANG_POLISH         "Karta dźwiękowa"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_POLISH         "To uruchomi dźwięk"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_POLISH         "ustawienia i wróć."
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_POLISH         "do menu głównego."
+
+REFERENCE           NOTICE
+LANG_POLISH         "Powiadomienie"
+
+REFERENCE           ERROR
+LANG_POLISH         "Błąd"
+
+REFERENCE           EXIT
+LANG_POLISH         "Wyjście"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_POLISH         "To uruchomi grafikę"
+
+REFERENCE           RESTART_LEVEL
+LANG_POLISH         "Rozpocznij poziom od nowa"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_POLISH         "Wczytaj ostatni zapis"
+
+REFERENCE           MAIN_MENU
+LANG_POLISH         "Menu główne"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_POLISH         "Kliknij, aby rozpocząć misję"
+
+REFERENCE           NEXT_LEVEL
+LANG_POLISH         "Następny poziom"
+
+REFERENCE           THIS_WILL_SET
+LANG_POLISH         "To ustawi"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_POLISH         "zalecane ustawienia grafiki"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_POLISH         "i wróć do menu głównego."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_POLISH         "Dołącz do gry w internecie"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_POLISH         "Dołącz do gry w LAN"
+
+REFERENCE           DISCONNECT
+LANG_POLISH         "Rozłącz"
+
+REFERENCE           START_NEW_SERVER
+LANG_POLISH         "Uruchom nowy serwer"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_POLISH         "Opcje gry wieloosobowej"
+
+REFERENCE           MODS
+LANG_POLISH         "Mody"
+
+REFERENCE           MODSWITHCOLON
+LANG_POLISH         "Mody:"
+
+REFERENCE           SINGLE_PLAYER
+LANG_POLISH         "Jeden gracz"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_POLISH         "Kliknij, aby dokonać autouaktualnienia"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_POLISH         "Przejść do trybu jednego gracza?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_POLISH         "Pobrać patch automatycznego uaktualnienia?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_POLISH         "Wersja zainstalowana:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_POLISH         "Dostępna wersja:"
+
+REFERENCE           CDKEY
+LANG_POLISH         "KLUCZ CD"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_POLISH         "W poniższe pole wpisz swój klucz szyfrujący."
+
+REFERENCE           KEY
+LANG_POLISH         "Klucz:"
+
+REFERENCE           CANCEL
+LANG_POLISH         "Anuluj"
+
+REFERENCE           VERIFY
+LANG_POLISH         "Weryfikuj"
+
+REFERENCE           NEW_FAVORITE
+LANG_POLISH         "Nowy ulubiony"
+
+REFERENCE           NAME1
+LANG_POLISH         "Nazwa:"
+
+REFERENCE           IP_ADDRESS
+LANG_POLISH         "Adres IP:"
+
+REFERENCE           FILTER_SERVERS
+LANG_POLISH         "Filtrowanie serwerów"
+
+REFERENCE           VIEW_EMPTY
+LANG_POLISH         "Pokaż puste:"
+
+REFERENCE           VIEW_FULL
+LANG_POLISH         "Pokaż pełne:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_POLISH         "Ogień przyjacielski:"
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_POLISH         "Pokaż ilość żyć:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_POLISH         "Pokaż turniej:"
+
+REFERENCE           TYPE
+LANG_POLISH         "Typ:"
+
+REFERENCE           SERVER
+LANG_POLISH         "Nazwa serwera"
+
+REFERENCE           MAP_NAME
+LANG_POLISH         "Nazwa mapy"
+
+REFERENCE           NUMPLAYERS
+LANG_POLISH         "#Graczy"
+
+REFERENCE           GET_NEW_LIST
+LANG_POLISH         "Pobierz nową listę"
+
+REFERENCE           REFRESH_LIST
+LANG_POLISH         "Odśwież listę"
+
+REFERENCE           PASSWORD
+LANG_POLISH         "Hasło"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_POLISH         "Dodaj do ulubionych"
+
+REFERENCE           DEL_FAVORITE
+LANG_POLISH         "Usuń ulubiony"
+
+REFERENCE           SERVER_INFO
+LANG_POLISH         "Informacje o serwerze"
+
+REFERENCE           FIND_FRIEND
+LANG_POLISH         "Znajdź przyjaciela"
+
+REFERENCE           ACCEPT
+LANG_POLISH         "Akceptuj"
+
+REFERENCE           CONNECTION_TYPE
+LANG_POLISH         "Rodzaj połączenia:"
+
+REFERENCE           LAUNCH
+LANG_POLISH         "Uruchom"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_POLISH         "Wybierz nazwę MOD-u, który chcesz uruchomić"
+
+REFERENCE           JOIN_SERVER
+LANG_POLISH         "Dołącz do serwera"
+
+REFERENCE           CREATE_SERVER
+LANG_POLISH         "Stwórz serwer"
+
+REFERENCE           ENTER
+LANG_POLISH         "Wpisz klucz CD"
+
+REFERENCE           SHOW_SCORES
+LANG_POLISH         "Pokaż wyniki:"
+
+REFERENCE           CHAT
+LANG_POLISH         "Czat"
+
+REFERENCE           TEAM_CHAT
+LANG_POLISH         "Czat drużynowy"
+
+REFERENCE           QUICK_CHAT
+LANG_POLISH         "Szybki czat"
+
+REFERENCE           SHOW_COMPASS
+LANG_POLISH         "Pokaż kompas:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_POLISH         "Pokrycie drużyn:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_POLISH         "Czas ikony czatu:"
+
+REFERENCE           NET_DATA_RATE
+LANG_POLISH         "Częstotliwość danych sieciowych:"
+
+REFERENCE           PLAYER_NAME
+LANG_POLISH         "Imię gracza"
+
+REFERENCE           REFRESH
+LANG_POLISH         "Odśwież"
+
+REFERENCE           CONTINUE
+LANG_POLISH         "Dalej"
+
+REFERENCE           HIGHQUALITY
+LANG_POLISH         "Wysoka jakość"
+
+REFERENCE           NORMAL
+LANG_POLISH         "Normalna"
+
+REFERENCE           FAST
+LANG_POLISH         "Szybko"
+
+REFERENCE           FASTEST
+LANG_POLISH         "Najszybciej"
+
+REFERENCE           CUSTOM
+LANG_POLISH         "Gotowy"
+
+REFERENCE           INTERACT
+LANG_POLISH         "Interakcja"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_POLISH         "Ustaw sterowanie domyślne"
+
+REFERENCE           STANDJUMP
+LANG_POLISH         "Wstań/Skocz"
+
+REFERENCE           GO_TO_CROUCH
+LANG_POLISH         "Kucnij"
+
+REFERENCE           GO_TO_PRONE
+LANG_POLISH         "Padnij"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_POLISH         "Wczytać wybraną grę?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_POLISH         "Usunąć ulubiony z listy?"
+
+REFERENCE           VOTE_YES
+LANG_POLISH         "Głosuj 'Tak'"
+
+REFERENCE           VOTE_NO
+LANG_POLISH         "Głosuj 'Nie'"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_POLISH         "Zmiana trybu ognia"
+
+REFERENCE           DRAW_HUD
+LANG_POLISH         "Wyświetlaj HUD"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_POLISH         "Narysuj celownik"
+
+REFERENCE           QUICK_REFRESH
+LANG_POLISH         "Szybkie odświeżenie"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_POLISH         "Jakość dynamicznych świateł otoczenia"
+
+REFERENCE           SHOW_BLOOD
+LANG_POLISH         "Pokaż krew"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_POLISH         "To uruchomi "
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_POLISH         "zmiana języka i powrót"
+
+REFERENCE           LOW
+LANG_POLISH         "Niska"
+
+REFERENCE           HIGH
+LANG_POLISH         "Wysoka"
+
+REFERENCE           EXTRA
+LANG_POLISH         "Ekstra"
+
+REFERENCE           BILINEAR
+LANG_POLISH         "Bilinearny"
+
+REFERENCE           TRILINEAR
+LANG_POLISH         "Trilinearny"
+
+REFERENCE           ANISOTROPIC
+LANG_POLISH         "Anizotropiczny"
+
+REFERENCE           DEFAULT
+LANG_POLISH         "Domyślne  "
+
+REFERENCE           16BIT
+LANG_POLISH         "16 bitów"
+
+REFERENCE           32BIT
+LANG_POLISH         "32 bity"
+
+REFERENCE           ENGLISH
+LANG_POLISH         "Angielski"
+
+REFERENCE           FRENCH
+LANG_POLISH         "Francuski"
+
+REFERENCE           GERMAN
+LANG_POLISH         "Niemiecki"
+
+REFERENCE           ITALIAN
+LANG_POLISH         "Włoski"
+
+REFERENCE           SPANISH
+LANG_POLISH         "Hiszpański"
+
+REFERENCE           BRITISH
+LANG_POLISH         "Brytyjski"
+
+REFERENCE           RUSSIAN
+LANG_POLISH         "Rosyjski"
+
+REFERENCE           KOREAN
+LANG_POLISH         "Koreański"
+
+REFERENCE           TAIWANESE
+LANG_POLISH         "Tajwański"
+
+REFERENCE           JAPANESE
+LANG_POLISH         "Japoński"
+
+REFERENCE           CHINESE
+LANG_POLISH         "Chiński"
+
+REFERENCE           THAI
+LANG_POLISH         "Tajski"
+
+REFERENCE           ON
+LANG_POLISH         "Wł."
+
+REFERENCE           OFF
+LANG_POLISH         "Wył."
+
+REFERENCE           EVERYTHING
+LANG_POLISH         "Wszystko"
+
+REFERENCE           MODELS_ONLY
+LANG_POLISH         "Tylko modele"
+
+REFERENCE           NONE
+LANG_POLISH         "Brak"
+
+REFERENCE           NICEST
+LANG_POLISH         "Najładniejsza"
+
+REFERENCE           NV_RADIAL
+LANG_POLISH         "Promieniowe NV"
+
+REFERENCE           NV_PLANE
+LANG_POLISH         "Samolot NV"
+
+REFERENCE           11KHZ__
+LANG_POLISH         "11 kHz (niska jakość, mniej pamięci)"
+
+REFERENCE           22KHZ__
+LANG_POLISH         "22 kHz (normalna jakość, średnia pamięć)"
+
+REFERENCE           44KHZ__
+LANG_POLISH         "44 kHz (duża jakość, najwięcej pamięci)"
+
+REFERENCE           MILES_FAST_2D_POSITIONAL_AUDIO
+LANG_POLISH         "Pozycyjny dźwięk Miles Fast 2D"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_POLISH         "Ustawienia typu gry"
+
+REFERENCE           SERVER_SETTINGS
+LANG_POLISH         "Ustawienia serwera"
+
+REFERENCE           GAME_TYPE
+LANG_POLISH         "Typ gry:"
+
+REFERENCE           SERVER_NAME
+LANG_POLISH         "Nazwa serwera:"
+
+REFERENCE           DEDICATED
+LANG_POLISH         "Dedykowany:"
+
+REFERENCE           PURE
+LANG_POLISH         "Czysty:"
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_POLISH         "Maks. liczba graczy:"
+
+REFERENCE           MINIMUM_PING
+LANG_POLISH         "Minimalny ping:"
+
+REFERENCE           MAXIMUM_PING
+LANG_POLISH         "Maks. ping:"
+
+REFERENCE           MAXIMUM_RATE
+LANG_POLISH         "Maks. przepustowość:"
+
+REFERENCE           PASSWORD1
+LANG_POLISH         "Hasło:"
+
+REFERENCE           BOTH
+LANG_POLISH         "Oba"
+
+REFERENCE           336K
+LANG_POLISH         "33.6 k"
+
+REFERENCE           56K
+LANG_POLISH         "56 k"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_POLISH         "LAN/Kabel/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_POLISH         "Limit wyniku (punkty gracza):"
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_POLISH         "Limit wyniku (punkty drużyny):"
+
+REFERENCE           TIME_LIMIT
+LANG_POLISH         "Limit czasu (w minutach):"
+
+REFERENCE           FORCE_RESPAWNING
+LANG_POLISH         "Wymuś odradzanie:"
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_POLISH         "Znaczniki przyjaciół:"
+
+REFERENCE           CARRIER_INDICATOR
+LANG_POLISH         "Wskaźnik noszenia:"
+
+REFERENCE           GRACE_PERIOD
+LANG_POLISH         "Czas na dołączenie (w sekundach):"
+
+REFERENCE           ROUND_LENGTH
+LANG_POLISH         "Długość rundy (w minutach):"
+
+REFERENCE           ROUND_LIMIT
+LANG_POLISH         "Limit rund (liczba rund):"
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_POLISH         "Przejść do trybu gracza pojedynczego?"
+
+REFERENCE           TO_THE_GAME
+LANG_POLISH         "do gry."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_POLISH         "Liczba ciał:"
+
+REFERENCE           TINY
+LANG_POLISH         "Minimalna"
+
+REFERENCE           SMALL
+LANG_POLISH         "Mała"
+
+REFERENCE           MEDIUM
+LANG_POLISH         "Średnia"
+
+REFERENCE           LARGE
+LANG_POLISH         "Duża"
+
+REFERENCE           INSANE
+LANG_POLISH         "Ogromna"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_POLISH         "Ustawienia będą zastosowane"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_POLISH         "następny serwer"
+
+REFERENCE           IS_STARTED
+LANG_POLISH         "rozpoczęte."
+
+REFERENCE           JOIN
+LANG_POLISH         "Dołącz"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_POLISH         "Cały dotychczasowy postęp zostanie utracony."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_POLISH         "Zagraj poziom demonstracyjny"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_POLISH         "Włącz konsolę"
+
+REFERENCE           SUBTITLES
+LANG_POLISH         "Napisy"
+
+REFERENCE           LOD
+LANG_POLISH         "LOD:"
+
+REFERENCE           AGGRESSIVE
+LANG_POLISH         "Agresywny"
+
+REFERENCE           JOIN_A_GAME
+LANG_POLISH         "Dołącz do gry"
+
+REFERENCE           RESUMEGAME_Q
+LANG_POLISH         "Wrócić do gry?"
+
+REFERENCE           CONNECTION
+LANG_POLISH         "Połączenie"
+
+REFERENCE           TYPE1
+LANG_POLISH         "Typ"
+
+REFERENCE           RESET_TO
+LANG_POLISH         "Przestaw na "
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_POLISH         "do wartości optymalnych."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_POLISH         "Rozpocząć poziom od nowa?"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_POLISH         "Poziom szczegółów:"
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_POLISH         "Dodać wybrany serwer do ulubionych?"
+
+REFERENCE           REFLECT
+LANG_POLISH         "Odbicie"
+
+REFERENCE           SHARED
+LANG_POLISH         "Wspólne"
+
+REFERENCE           KILLCAM
+LANG_POLISH         "Kamera pośmiertna:"
+
+REFERENCE           ALLOW_VOTING
+LANG_POLISH         "Zezwól na głosowanie:"
+
+REFERENCE           AUTO_UPDATE
+LANG_POLISH         "Automatyczne uaktualnianie"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_POLISH         "Zezwól na karabiny snajperskie:"
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_POLISH         "Zezwól na pancerfausty:"
+
+REFERENCE           ALLOW_FG42S
+LANG_POLISH         "Dopuść FG42:"
+
+REFERENCE           VIEW_PASSWORD
+LANG_POLISH         "Z hasłem:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_POLISH         "Bez hasła:"
+
+REFERENCE           VIEW_PURE
+LANG_POLISH         "Tylko czyste serwery:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_POLISH         "Ogień przyjacielski:"
+
+REFERENCE           VIEW_KILLCAM
+LANG_POLISH         "Kamera pośmiertna:"
+
+REFERENCE           ALL
+LANG_POLISH         "Wszystkie"
+
+REFERENCE           MASTER_VOLUME
+LANG_POLISH         "Głośność główna"
+
+REFERENCE           MODEL_DETAIL
+LANG_POLISH         "Szczegóły modeli"
+
+REFERENCE           MINIMUM
+LANG_POLISH         "Minimalny"
+
+REFERENCE           UNLIMITED
+LANG_POLISH         "Nieograniczony"
+
+REFERENCE           MAXIMUM
+LANG_POLISH         "Maksimum"
+
+REFERENCE           POLISH
+LANG_POLISH         "Polski"
+
+REFERENCE           SAFE
+LANG_POLISH         "Bezpieczny"
+
+REFERENCE           SAFE_MODE
+LANG_POLISH         "Tryb bezpieczny"
+
+REFERENCE           DEDICATEDONLY
+LANG_POLISH         "Tylko dedykowane:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_POLISH         "Automatyczne równoważenie drużyn:"
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_POLISH         "Zezwól na obserwowanie wroga:"
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_POLISH         "Zezwól na wolne oglądanie:"
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_POLISH         "Zezwól na pobieranie"
+
+REFERENCE           PRESS_START
+LANG_POLISH         "Naciśnij Start"
+
+REFERENCE           PLAYTOUJANE
+LANG_POLISH         "Zagraj Toujane"
+
+REFERENCE           SPLIT_SCREEN
+LANG_POLISH         "Podział ekranu"
+
+REFERENCE           START_GAME
+LANG_POLISH         "Rozpocznij grę"
+
+REFERENCE           JOIN_GAME
+LANG_POLISH         "Dołącz do gry"
+
+REFERENCE           CYCLE_ITEMS
+LANG_POLISH         "Zmieniaj przedmioty:"
+
+REFERENCE           USE_ITEM
+LANG_POLISH         "Użyj przedmiotu:"
+
+REFERENCE           HOLD_BREATH
+LANG_POLISH         "Wstrzymaj oddech"
+
+REFERENCE           MELEE_BREATH
+LANG_POLISH         "Wręcz/Wstrzymanie oddechu"
+
+REFERENCE           VOICECHAT
+LANG_POLISH         "Czat głosowy"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_POLISH         "Poziom nagrywania"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_POLISH         "Dostosowanie poziomu"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_POLISH         "Wskaźnik poziomu"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_POLISH         "Opcje gry wieloosobowej"
+
+REFERENCE           VOICE
+LANG_POLISH         "Głos"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_POLISH         "Czat głosowy"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_POLISH         "Czat głosowy:"
+
+REFERENCE           CAMPAIGN
+LANG_POLISH         "Kampania"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_POLISH         "Czułość rozglądania"
+
+REFERENCE           VERY_HIGH
+LANG_POLISH         "Bardzo wysokie"
+
+REFERENCE           LOOK_INVERSION
+LANG_POLISH         "Odwrócenie rozglądania się"
+
+REFERENCE           ENABLED
+LANG_POLISH         "Włączony"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_POLISH         "Włączony (domyślnie)"
+
+REFERENCE           DISABLED
+LANG_POLISH         "Wyłączone"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_POLISH         "Wyłączony (domyślnie)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_POLISH         "Wibracje kontrolera"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_POLISH         "Rozłożenie domyślne"
+
+REFERENCE           CLASSIC
+LANG_POLISH         "Klasyka"
+
+REFERENCE           LEFTY
+LANG_POLISH         "Leworęczny"
+
+REFERENCE           FINEST_HOUR
+LANG_POLISH         "Najlepsza godzina"
+
+REFERENCE           DIVER
+LANG_POLISH         "Sterownik"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_POLISH         "Rozłożenie przycisków"
+
+REFERENCE           SYSTEM_LINK
+LANG_POLISH         "Połączenie systemowe"
+
+REFERENCE           JOIN_GAME1
+LANG_POLISH         "Dołącz do gry"
+
+REFERENCE           CREATE_GAME
+LANG_POLISH         "Stwórz grę"
+
+REFERENCE           SOVIETS
+LANG_POLISH         "Sowieci"
+
+REFERENCE           AMERICANS
+LANG_POLISH         "Amerykanie"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_POLISH         "Wybierz następną misję"
+
+REFERENCE           COMPLETED
+LANG_POLISH         "Ukończono"
+
+REFERENCE           LOCKED
+LANG_POLISH         "Zablokowany"
+
+REFERENCE           UNLOCK
+LANG_POLISH         "Odblokuj"
+
+REFERENCE           RESET
+LANG_POLISH         "Resetuj"
+
+REFERENCE           LOAD_MISSION
+LANG_POLISH         "Wczytać misję?"
+
+REFERENCE           NOT_STARTED
+LANG_POLISH         "Nie rozpoczęta"
+
+REFERENCE           IN_PROGRESS
+LANG_POLISH         "W trakcie"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_POLISH         "Ukończono na poziomie: Nowicjusz"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_POLISH         "Ukończono na poziomie: Normalny"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_POLISH         "Ukończono na poziomie: Zaprawiony w boju"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_POLISH         "Ukończono na poziomie: Weteran"
+
+REFERENCE           ASPECT_RATIO
+LANG_POLISH         "Proporcje obrazu"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_POLISH         "Rozdzielczość tekstur"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_POLISH         "Rozdzielczość map normalnych"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_POLISH         "Rozdzielczość map odbłysków"
+
+REFERENCE           VERY_LOW
+LANG_POLISH         "Bardzo niskie"
+
+REFERENCE           AUTO
+LANG_POLISH         "Automatyczne  "
+
+REFERENCE           WIDE_16_9
+LANG_POLISH         "Panoramiczny 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_POLISH         "Panoramiczny 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_POLISH         "Nie można znaleźć menu!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_POLISH         "Powstań/Skok"
+
+REFERENCE           USE_RELOAD
+LANG_POLISH         "Użyj/Przeładuj"
+
+REFERENCE           SWITCH_WEAPON
+LANG_POLISH         "Zmień broń"
+
+REFERENCE           THROW_GRENADE
+LANG_POLISH         "Rzut granatem"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_POLISH         "Zmiana typu granatu"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_POLISH         "Chwilowe' celowanie przez przyrządy"
+
+REFERENCE           FIRE_WEAPON
+LANG_POLISH         "Strzelanie"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_POLISH         "Cele/Menu"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_POLISH         "Zmiana p. trudności"
+
+REFERENCE           RIGHT
+LANG_POLISH         "W prawo"
+
+REFERENCE           MOVE_FORWARD
+LANG_POLISH         "Do przodu"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_POLISH         "Obrót w lewo/prawo"
+
+REFERENCE           MOVE_BACK
+LANG_POLISH         "Do tyłu"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_POLISH         "Uniki lewo/prawo"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_POLISH         "Oczekiwanie na więcej graczy"
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_POLISH         "Mecz rozpocznie się za:"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_POLISH         "Lobby Xbox Live"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_POLISH         "Szybkie starcie: normalne"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_POLISH         "Zagraj szybkie starcie, nie mające wpływu na twój ranking"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_POLISH         "Szybki mecz: rankingowy"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_POLISH         "Zagraj szybkie starcie, mające wpływ na twój ranking"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_POLISH         "Gotowy mecz: Normalny"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_POLISH         "Zagraj wybrane starcie, nie mające wpływu na twój ranking"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_POLISH         "Mecz: Rankingowy"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_POLISH         "Zagraj wybrane starcie, mające wpływ na twój ranking"
+
+REFERENCE           TIME_LIMIT1
+LANG_POLISH         "Limit czasu "
+
+REFERENCE           2_MINUTES
+LANG_POLISH         "2 minuty"
+
+REFERENCE           3_MINUTES
+LANG_POLISH         "3 minuty"
+
+REFERENCE           4_MINUTES
+LANG_POLISH         "4 minuty"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_POLISH         "4 minuty (domyślne)"
+
+REFERENCE           5_MINUTES
+LANG_POLISH         "5 minut"
+
+REFERENCE           10_MINUTES
+LANG_POLISH         "10 minut"
+
+REFERENCE           15_MINUTES
+LANG_POLISH         "15 minut"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_POLISH         "15 minut (Domyślnie)"
+
+REFERENCE           30_MINUTES
+LANG_POLISH         "30 minut"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_POLISH         "30 minut (domyślne)"
+
+REFERENCE           45_MINUTES
+LANG_POLISH         "45 minut"
+
+REFERENCE           1_HOUR
+LANG_POLISH         "1 godzina"
+
+REFERENCE           SCORE_LIMIT
+LANG_POLISH         "Limit wyniku"
+
+REFERENCE           5_POINTS
+LANG_POLISH         "5 punktów"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_POLISH         "5 punktów (domyślne)"
+
+REFERENCE           10_POINTS
+LANG_POLISH         "10 punktów"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_POLISH         "10 punktów (domyślne)"
+
+REFERENCE           15_POINTS
+LANG_POLISH         "15 punktów"
+
+REFERENCE           20_POINTS
+LANG_POLISH         "20 punktów"
+
+REFERENCE           25_POINTS
+LANG_POLISH         "25 punktów"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_POLISH         "25 Punktów (Domyślnie)"
+
+REFERENCE           30_POINTS
+LANG_POLISH         "30 punktów"
+
+REFERENCE           50_POINTS
+LANG_POLISH         "50 punktów"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_POLISH         "50 punktów (Domyślnie)"
+
+REFERENCE           100_POINTS
+LANG_POLISH         "100 punktów"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_POLISH         "100 punktów (domyślne)"
+
+REFERENCE           200_POINTS
+LANG_POLISH         "200 punktów"
+
+REFERENCE           300_POINTS
+LANG_POLISH         "300 punktów"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_POLISH         "300 punktów (domyślne)"
+
+REFERENCE           400_POINTS
+LANG_POLISH         "400 punktów"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_POLISH         "400 Punktów (Domyślnie)"
+
+REFERENCE           450_POINTS
+LANG_POLISH         "450 punktów"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_POLISH         "450 punktów (domyślne)"
+
+REFERENCE           600_POINTS
+LANG_POLISH         "600 Punktów"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_POLISH         "600 punktów (Domyślna)"
+
+REFERENCE           800_POINTS
+LANG_POLISH         "800 punktów"
+
+REFERENCE           1000_POINTS
+LANG_POLISH         "1000 punktów"
+
+REFERENCE           SIGN_IN
+LANG_POLISH         "Wpisz się"
+
+REFERENCE           QUICK_OPTIONS
+LANG_POLISH         "Szybkie opcje"
+
+REFERENCE           5_ROUNDS
+LANG_POLISH         "5 rund"
+
+REFERENCE           10_ROUNDS
+LANG_POLISH         "10 rund"
+
+REFERENCE           15_ROUNDS
+LANG_POLISH         "15 rund"
+
+REFERENCE           20_ROUNDS
+LANG_POLISH         "20 rund"
+
+REFERENCE           ROUND_LENGTH1
+LANG_POLISH         "Długość rundy"
+
+REFERENCE           ROUND_LIMIT1
+LANG_POLISH         "Limit rund "
+
+REFERENCE           PLAYERS
+LANG_POLISH         "Gracze"
+
+REFERENCE           MODIFIERS
+LANG_POLISH         "Modyfikacje"
+
+REFERENCE           MAPS
+LANG_POLISH         "Mapy"
+
+REFERENCE           RANDOM
+LANG_POLISH         "Losowe"
+
+REFERENCE           BELTOT_FRANCE
+LANG_POLISH         "Beltot (Francja)"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_POLISH         "Brecourt (Francja)"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_POLISH         "Burgundia (Francja)"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_POLISH         "Carentan (Francja)"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_POLISH         "Północne Caen (Francja)"
+
+REFERENCE           CAEN_FRANCE
+LANG_POLISH         "Caen (Francja)"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_POLISH         "Sainte Mere Eglise (Francja)"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_POLISH         "Matmata (Tunezja)"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_POLISH         "Toujane (Tunezja)"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_POLISH         "El Alamein (Egipt)"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_POLISH         "Leningrad, Rosja"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_POLISH         "Moskwa (Rosja)"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_POLISH         "Stalingrad (Rosja)"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_POLISH         "Villers-Bocage (Francja)"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_POLISH         "Francja, Beltot"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_POLISH         "Brecourt (Francja)"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_POLISH         "Burgundia (Francja)"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_POLISH         "Carentan (Francja)"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_POLISH         "Północne Caen (Francja)"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_POLISH         "Caen (Francja)"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_POLISH         "Francja, Sainte Mere Eglise"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_POLISH         "Matmata (Tunezja)"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_POLISH         "Tunezja, Toujane"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_POLISH         "El Alamein (Egipt)"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_POLISH         "Leningrad, Rosja"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_POLISH         "Moskwa (Rosja)"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_POLISH         "Stalingrad (Rosja)"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_POLISH         "Villers-Bocage (Francja)"
+
+REFERENCE           GAME_TYPES
+LANG_POLISH         "Typy gier"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_POLISH         "Typ gry zostanie wybrany losowo."
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_POLISH         "Jesteś sam. Wyeliminuj wszystkich."
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_POLISH         "Deathmatch drużynowy"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_POLISH         "Siły Osi kontra alianci. Wyeliminuj drużynę nieprzyjaciela."
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_POLISH         "Zdobycie flagi"
+
+REFERENCE           CTF_DESC
+LANG_POLISH         "Zdobądź flagę wroga i broń swojej. Dotykanie własnej flagi uniemożliwi nieprzyjacielowi jej przejęcie."
+
+REFERENCE           HEADQUARTERS
+LANG_POLISH         "Sztab"
+
+REFERENCE           HQ_DESC
+LANG_POLISH         "Sztaby, oznaczane przez radia, są rozmieszczane losowo. Jedna drużyna musi zdobyć i bronić sztabu, inna musi go odbić."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_POLISH         "Znajdź i zniszcz  "
+
+REFERENCE           SD_DESC
+LANG_POLISH         "Alianci próbują zniszczyć niemieckie cele za pomocą ładunków wybuchowych. Niemcy muszą rozbroić podkładane ładunki."
+
+REFERENCE           CUSTOM_MATCH
+LANG_POLISH         "Gotowy mecz"
+
+REFERENCE           START_GAME_LOBBY
+LANG_POLISH         "Uruchom lobby gry"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_POLISH         "Zmiana typu gry"
+
+REFERENCE           GAME_SETUP
+LANG_POLISH         "Ustawienia gry"
+
+REFERENCE           LOCATION
+LANG_POLISH         "Lokacja:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_POLISH         "Zastosować ustawienia?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_POLISH         "Ustawienia będą zastosowane następnym razem"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_POLISH         "serwer został uruchomiony."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_POLISH         "Czat głosowy zostanie wyłączony, ponieważ"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_POLISH         "twoje ustawienia sieciowe"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_POLISH         "są zbyt słabe, aby obsłużyć czat głosowy."
+
+REFERENCE           VOICE_CHAT
+LANG_POLISH         "Czat głosowy"
+
+REFERENCE           CHANGE_WEAPON
+LANG_POLISH         "Zmiana broni"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_POLISH         "Zastosować ustawienia języka?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_POLISH         "Zimowa wojna"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_POLISH         "Okolice Moskwy (ZSRR) - 1941 r."
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_POLISH         "Szkolenie Armii Czerwonej"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_POLISH         "Naucz się, jak walczyć za Ojczyznę."
+
+REFERENCE           MISSION_01_02
+LANG_POLISH         "Wysadzanie"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_POLISH         "Odeprzyj atak wroga i zniszcz ich umocnienia."
+
+REFERENCE           MISSION_02
+LANG_POLISH         "Bitwa o El Alamein"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_POLISH         "Północny Egipt - 1942 r."
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_POLISH         "Uderzenie dywersyjne"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_POLISH         "Zaatakuj punkt zaopatrzenia przeciwnika."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_POLISH         "Obrona linii"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_POLISH         "Broń małej wioski na pustyni na południe od El Alamein."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_POLISH         "Operacja Superładunek"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_POLISH         "Wesprzyj czołgi w przełamywaniu linii Alamein."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_POLISH         "Koniec początku."
+
+REFERENCE           MISSION_02_04_DESC
+LANG_POLISH         "Zajmij miasto El Daba na wybrzeżu Morza Śródziemnego."
+
+REFERENCE           MISSION_03_TITLE
+LANG_POLISH         ""Ani kroku w tył!""
+
+REFERENCE           MISSION_03_LOCATION
+LANG_POLISH         "Stalingrad (ZSRR) - 1942 r."
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_POLISH         "Naprawa przewodu"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_POLISH         "Napraw uszkodzoną linię telefoniczną i zniszcz nieprzyjacielskie czołgi za pomocą lepkich bomb."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_POLISH         "Stacja kolejowa nr 1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_POLISH         "Zakradnij się rurociągiem na dworzec i zajmij go."
+
+REFERENCE           MISSION_04_TITLE
+LANG_POLISH         "Forteca Stalingrad"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_POLISH         "Stalingrad (ZSRR) - 1943 r."
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_POLISH         "Atak na przedmieścia"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_POLISH         "Zajmij kilka bloków w mieście, a następnie wesprzyj atak na nieprzyjacielski skład."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_POLISH         "Stalingrad - ratusz"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_POLISH         "Walcz na ulicach i dotrzyj do ratusza."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_POLISH         "Towarzysz snajper"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_POLISH         "Użyj karabinu snajperskiego, aby wesprzeć obronę ratusza."
+
+REFERENCE           MISSION_05_TITLE
+LANG_POLISH         "Szwadrony czołgów"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_POLISH         "Północno-wschodnia Libia - 1943 r."
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_POLISH         "Szarża Crusaderów"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_POLISH         "Walcz z najlepszymi czołgami Afrika Korps na pustyni libijskiej."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_POLISH         ""Grzbiet 88""
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_POLISH         "Podejdź z flanki i zniszcz przeciwpancerne działa 88 mm na pustynnym grzebiecie w Libii."
+
+REFERENCE           MISSION_06_TITLE
+LANG_POLISH         "Ostatni bastion Rommla"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_POLISH         "Centralna Tunezja - 1943 r."
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_POLISH         "Ucieczka wozem opancerzonym"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_POLISH         "Wycofaj się z Toujane w zdobycznym wozie pancernym."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_POLISH         "Zdobycie Toujane"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_POLISH         "Przepędź Afrika Korps z miasta Toujane."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_POLISH         "Atak na Matmatę"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_POLISH         "Zabezpiecz drogę z Matmaty do Tunisu i zestrzel samoloty wroga za pomocą działa przeciwlotniczego."
+
+REFERENCE           MISSION_07_LOCATION
+LANG_POLISH         "Normandia (Francja) - 1944 r."
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_POLISH         "Bitwa o Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_POLISH         "Znajdź i zniszcz nabrzeżne działa oraz zdobądź nieprzyjacielskie bunkry."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_POLISH         "Obrona Pointe"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_POLISH         "Odeprzyj duży kontratak na Pointe du Hoc."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_POLISH         "Silos"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_POLISH         "Zajmij wieś, a następnie wejdź na zniszczony silos i zdejmij obsługę moździerzy z karabinu snajperskiego."
+
+REFERENCE           MISSION_08_TITLE
+LANG_POLISH         "Bitwa o Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_POLISH         "Normandia (Francja) - 1944 r."
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_POLISH         "Jeńcy wojenni"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_POLISH         "Przeprowadź rozpoznanie miasta Beltot i zdobądź ciężarówkę do transportu rannych amerykanów."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_POLISH         "Skrzyżowanie"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_POLISH         "Zabezpiecz skrzyżowanie w Anctoville i zneutralizuj niemiecką stację radiową."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_POLISH         ""Tygrys""
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_POLISH         "Zajmij ratusz, kościół, pocztę i niemiecki sztab polowy w mieście St. Louet."
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_POLISH         ""Kwadrat brygady""
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_POLISH         "Zajmij niemiecki sztab polowy i odeprzyj kontratak wroga.."
+
+REFERENCE           MISSION_09_TITLE
+LANG_POLISH         "Wzgórze 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_POLISH         "Las Hurtgen (Niemcy) - 1944 r."
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_POLISH         "Oczyść miasto u stóp wzgórza 400, pomieszczenie po pomieszczeniu, dom po domu."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_POLISH         ""Rangersi przodem""
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_POLISH         "Przebij się na szczyt i wyeliminuj niemieckie siły broniące wzgórza."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_POLISH         "Bitwa o wzgórze 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_POLISH         "Odpieraj nieprzyjacielskie kontrataki na wzgórze 400 do momętu przybycia posiłków."
+
+REFERENCE           MISSION_10_TITLE
+LANG_POLISH         "Przeprawa przez Ren"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_POLISH         "Wallendar (Niemcy) - 1945 r."
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_POLISH         "Przeprawa"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_POLISH         "Zajmij niemieckie miasto Wallendar i utrzymaj punkt przeprawy przez Ren."
+
+REFERENCE           SELECT_LEVEL
+LANG_POLISH         "Wybierz poziom"
+
+REFERENCE           BINOCULARS
+LANG_POLISH         "Lornetka"
+
+REFERENCE           VETERAN_DESC
+LANG_POLISH         "Nie przetrwasz."
+
+REFERENCE           SKILLED
+LANG_POLISH         "Doświadczony"
+
+REFERENCE           REGULAR_DESC
+LANG_POLISH         "Zniszczysz niemiecką "
+
+REFERENCE           SKILLED_DESC
+LANG_POLISH         "Twoje umiejętności walki"
+
+REFERENCE           HARDENED_DESC
+LANG_POLISH         "Twoje umiejętności zostaną poddane próbie. "
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_POLISH         "Automatyczne celowanie przez przyrządy"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_POLISH         "P. trudności: Normalny"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_POLISH         "P. trudności: Doświadczony"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_POLISH         "P. trud: Zaprawiony w boju"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_POLISH         "P. trudności: Weteran"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_POLISH         "Ukończono na poziomie: Doświadczony"
+
+REFERENCE           REGULAR_DESC_2
+LANG_POLISH         "machinę wojenną bez wysiłku."
+
+REFERENCE           SKILLED_DESC_2
+LANG_POLISH         "zostaną sprawdzone."
+
+REFERENCE           HARDENED_DESC_2
+LANG_POLISH         "do punktu załamania."
+
+REFERENCE           REGULAR_DESC_3
+LANG_POLISH         "Dla graczy pierwszy"
+
+REFERENCE           REGULAR_DESC_4
+LANG_POLISH         "raz grających w grę FPP."
+
+REFERENCE           MISSION_SELECT
+LANG_POLISH         "Wybór misji"
+
+REFERENCE           USA_NAME
+LANG_POLISH         "Kapral Bill Taylor"
+
+REFERENCE           BRIT_NAME
+LANG_POLISH         "Sierżant John Davis"
+
+REFERENCE           BRIT_NAME_2
+LANG_POLISH         "Dowódca David Welsh, "Fox 3""
+
+REFERENCE           USSR_NAME
+LANG_POLISH         "Szeregowy Wasilij Iwanowicz Kozłow"
+
+REFERENCE           WEAPON_MENU
+LANG_POLISH         "Menu broni"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_POLISH         "Liczba dynamicznych świateł"
+
+REFERENCE           RED
+LANG_POLISH         "Czerwony"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_POLISH         "Włącz celownik"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_POLISH         "Kolor celownika"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_POLISH         "Wymuś tryb DX7"
+
+REFERENCE           AUTOMATIC
+LANG_POLISH         "Automatyczne  "
+
+REFERENCE           MANUAL
+LANG_POLISH         "Ustawiana ręcznie"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_POLISH         "Menu wyboru misji"
+
+REFERENCE           NEXT_MISSION
+LANG_POLISH         "Następna misja"
+
+REFERENCE           CONTINUE_MISSION
+LANG_POLISH         "Kontynuacja misji"
+
+REFERENCE           PROFILE_WARNING
+LANG_POLISH         "Nie jesteś wpisany w aktualny profil.\nJeśli się nie wpiszesz, nie będziesz mógł\nzapisać gry. \nChcesz kontynuować?"
+
+REFERENCE           QUIT_WARNING
+LANG_POLISH         "Na pewno chcesz wyjść?"
+
+REFERENCE           WARNING
+LANG_POLISH         "Uwaga"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_POLISH         "Limit zdobyć:"
+
+REFERENCE           CONTINUE_RESTART
+LANG_POLISH         "Kontynuować ponowne uruchamianie?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_POLISH         "Jeśli teraz uruchomisz ponownie, stracisz "
+
+REFERENCE           RESTART_TEXT_2
+LANG_POLISH         "wszystko, czego dokonałeś "
+
+REFERENCE           RESTART_TEXT_3
+LANG_POLISH         "w tej misji."
+
+REFERENCE           CONTINUE_SAVING
+LANG_POLISH         "Kontynuować zapis?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_POLISH         "Jeśli teraz dokonasz zapisu,"
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_POLISH         "stracisz cały postęp "
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_POLISH         "od ostatniego punktu kontrolnego."
+
+REFERENCE           CROSSHAIR
+LANG_POLISH         "Celownik"
+
+REFERENCE           SCORE_LIMIT1
+LANG_POLISH         "Limit wyniku:"
+
+REFERENCE           TIME_LIMIT2
+LANG_POLISH         "Limit czasu:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_POLISH         "Limit rundy:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_POLISH         "Długość rundy:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_POLISH         "Odparte uszkodzenia"
+
+REFERENCE           SHARED_DAMAGE
+LANG_POLISH         "Wspólne uszkodzenia"
+
+REFERENCE           SERVER_INFORMATION
+LANG_POLISH         "Informacje o serwerze"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_POLISH         "Wybierz urządzenie zapisu"
+
+REFERENCE           SAVE_ERROR
+LANG_POLISH         "Nie można zapisać na domyślny nośnik zapisów."
+
+REFERENCE           EXTRA_LOW
+LANG_POLISH         "Bardzo niskie"
+
+REFERENCE           RETRY_SAVE
+LANG_POLISH         "Ponownie spróbuj zapisać"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_POLISH         "Wyjść bez zapisywania"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_POLISH         "Wznowienie gry bez zapisywania."
+
+REFERENCE           FIND_GAME
+LANG_POLISH         "Znajdź grę"
+
+REFERENCE           SCOREBOARD
+LANG_POLISH         "Tablica wyników"
+
+REFERENCE           EASY
+LANG_POLISH         "Łatwy"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_POLISH         "P. trudności: Łatwy"
+
+REFERENCE           COMPLETED_EASY
+LANG_POLISH         "Ukończono na poziomie: Łatwy"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_POLISH         "Cheat odblokowany"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_POLISH         "Potrzebnych graczy: &&1 "
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_POLISH         "Potrzebny jeszcze jeden gracz"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_POLISH         "Zaraz rozpocznie się starcie"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_POLISH         "Wchodzenie do lobby gry"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_POLISH         "Zmiękczanie krawędzi dymu"
+
+REFERENCE           WORLD_ONLY
+LANG_POLISH         "Tylko świat"
+
+REFERENCE           PLAYER_SELECT
+LANG_POLISH         "Wybór gracza"
+
+REFERENCE           NEW
+LANG_POLISH         "Nowy"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_POLISH         "Nowe imię gracza:"
+
+REFERENCE           DELETE_PROFILE
+LANG_POLISH         "Usunąć wybrany profil?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_POLISH         "Profil o tej nazwie już istnieje"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_POLISH         "Nie ma wolnych miejsc na profile.\n\nNajpierw usuń stary profil."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_POLISH         "Nie udało się stworzyć profilu.\n\nUpewnij się, że na dysku jest wolne miejsce,\na ty masz uprawnienia do zapisu.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_POLISH         "Nie udało się usunąć profilu.\n\nMogą znajdować się tam pliki tylko do odczytu\nlub nie masz uprawnień do zapisu plików.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_POLISH         "Rzuć granat dymny"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_POLISH         "Rzuć granat odłamkowy"
+
+REFERENCE           LOADING_DOTS
+LANG_POLISH         "Wczytywanie..."
+
+REFERENCE           CONNECTION_COLON
+LANG_POLISH         "Połączenie:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_POLISH         "Jeżeli teraz wyjdziesz, przegrasz"
+
+REFERENCE           CONTINUE_QUIT
+LANG_POLISH         "Wyjść z gry!"
+
+REFERENCE           RETURN
+LANG_POLISH         "Powrót do gry"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_POLISH         "Znajdź grę rankingową"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_POLISH         "Znajdź zwykłą grę"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_POLISH         "Znajdź mecz nie rankingowy, do którego możesz zaprosić przyjaciół."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_POLISH         "Znajdź mecz rankingowy dla gry kooperatywnej. Nie można zapraszać przyjaciół do gry rankingowej."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_POLISH         "Wybierz typ gry."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_POLISH         "Funkcje specjalne"
+
+REFERENCE           MELEE_STEADY
+LANG_POLISH         "Atak wręcz/Wstrzymanie oddechu"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_POLISH         "Wstrzymanie oddechu"
+
+REFERENCE           GAME_OPTIONS
+LANG_POLISH         "Opcje gry"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_POLISH         "Utwórz profil gracza"
+
+REFERENCE           4X
+LANG_POLISH         "4X"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_POLISH         "Optymalizuj dla SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_POLISH         "Kliknij, aby kontynuować"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_POLISH         "Musisz utworzyć profil gracza, aby grać w Call of Duty 2"
+
+REFERENCE           SELECT_PROFILE
+LANG_POLISH         "Wybierz profil"
+
+REFERENCE           KEY_CODE
+LANG_POLISH         "Klucz CD"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_POLISH         "Wprowadź klucz CD"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_POLISH         "Wprowadź klucz CD w polu poniżej."
+
+REFERENCE           11KHZ
+LANG_POLISH         "11 KHZ (Niska jakość)"
+
+REFERENCE           22KHZ
+LANG_POLISH         "22 KHZ (Średnia jakość)"
+
+REFERENCE           44KHZ
+LANG_POLISH         "44 KHZ (Wysoka jakość)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_POLISH         "Nie można zmienić profilu podczas gry."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_POLISH         "Wyjść z bieżącej gry?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_POLISH         "Nie można zmienić ustawień, gdy gracz jest martwy."
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_POLISH         "Wczytanie poziomu, spowoduje utratę stanu gry w bieżącym poziomie."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_POLISH         "Kampania brytyjska została odblokowana w menu wyboru misji!"
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_POLISH         "Kampania amerykańska została odblokowana w menu wyboru misji!"
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_POLISH         "Ukończyłeś kampanię brytyjską."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_POLISH         "Ukończyłeś kampanię radziecką."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_POLISH         "Ukończyłeś kampanię radziecką! Została odblokowana kampania amerykańska w menu wyboru misji."
+
+REFERENCE           CONGRATULATIONS
+LANG_POLISH         "Gratulacje"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_POLISH         "Znajdź zwykły mecz"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_POLISH         "Znajdź mecz rankingowy"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_POLISH         "Nie można zmienić ustawień"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_POLISH         "podczas działania serwera. "
+
+REFERENCE           SHADOWS
+LANG_POLISH         "Cienie"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_POLISH         "Odświeżanie ekranu"
+
+REFERENCE           EXTRAS
+LANG_POLISH         "Dodatki"
+
+REFERENCE           CROUCH_PRONE
+LANG_POLISH         "Czołganie / kucanie"
+
+REFERENCE           JUMP
+LANG_POLISH         "Skok"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_POLISH         "Preferowana metoda renderowania"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_POLISH         "Zalecamy skorzystanie z ustawień 'optymalnych'. Ich ręczna zmiana może spowodować obniżenie wydajności."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_POLISH         "Zmiana p. trud. spowoduje restart gry."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_POLISH         "Zagraj dla zabawy, z graczami o podobnych profilach."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_POLISH         "Weź udział w meczu, który poprawi Twoją pozycję w rankingu w TrueSkill™."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_POLISH         "Wejdź szybko do gry. Parametry gry dobierane są losow."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_POLISH         "Znajdź grę zgodną z Twoimi ustawieniami."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_POLISH         "Wybierz typ gry"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_POLISH         "Wybierz typ meczu"
+
+REFERENCE           PLAYER_MATCH
+LANG_POLISH         "Mecz gracza"
+
+REFERENCE           RANKED_MATCH
+LANG_POLISH         "Mecz rankingowy"
+
+REFERENCE           QUICK_MATCH
+LANG_POLISH         "Szybki mecz"
+
+REFERENCE           SPECTATOR_MODE
+LANG_POLISH         "Tryb widza"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_POLISH         "Warunki gry w sieci, mogą ulegać zmianom."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_POLISH         "Ustawienia tekstur"
+
+ENDMARKER

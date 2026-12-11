@@ -1,0 +1,453 @@
+// French translation of CoD2 exe.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_FRENCH         "Serveur plein."
+
+REFERENCE           KEYWAIT
+LANG_FRENCH         "Entrer nouvelle commande. ECHAP : annuler ou RET. ARR. : effacer."
+
+REFERENCE           KEYCHANGE
+LANG_FRENCH         "Appuyez sur ENTREE ou CLIQUER pour modifier"
+
+REFERENCE           YES
+LANG_FRENCH         "Oui"
+
+REFERENCE           NO
+LANG_FRENCH         "Non"
+
+REFERENCE           ALL
+LANG_FRENCH         "Tous"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_FRENCH         "En attente de la réponse du serveur principal"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_FRENCH         "Récupération d'informations sur les serveurs &&1 (ECHAP pour annuler)"
+
+REFERENCE           REFRESHTIME
+LANG_FRENCH         "Temps d'actualisation : &&1"
+
+REFERENCE           CDKEYVALID
+LANG_FRENCH         "Le numéro de série semble valide."
+
+REFERENCE           CDKEYINVALID
+LANG_FRENCH         "Le numéro de série semble incorrect."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_FRENCH         "La dernière sauvegarde semble avoir été supprimée. Chargez une autre sauvegarde depuis le menu Charger ou lancez une nouvelle partie."
+
+REFERENCE           FAVORITELISTFULL
+LANG_FRENCH         "La liste des favoris est pleine."
+
+REFERENCE           FAVORITEADDED
+LANG_FRENCH         "Serveur favori ajouté."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_FRENCH         "Téléchargement de la mise à jour : &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_FRENCH         "Connexion à &&1..."
+
+REFERENCE           AWAITINGCONNECTION
+LANG_FRENCH         "En attente de connexion... &&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_FRENCH         "En attente de défi... &&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_FRENCH         "En attente de l'état du jeu..."
+
+REFERENCE           SAYTEAM
+LANG_FRENCH         "message_équipe"
+
+REFERENCE           SAY
+LANG_FRENCH         "message"
+
+REFERENCE           GAMESAVED
+LANG_FRENCH         "Partie sauvegardée"
+
+REFERENCE           PLAYERKICKED
+LANG_FRENCH         "Joueur exclu"
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_FRENCH         "Impossible d'exclure l'hôte."
+
+REFERENCE           SERVERKILLED
+LANG_FRENCH         "Serveur éteint."
+
+REFERENCE           SERVERQUIT
+LANG_FRENCH         "Serveur quitté."
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_FRENCH         "Le client a demandé la déconnexion de son propre serveur d'écoute."
+
+REFERENCE           ENDOFGAME
+LANG_FRENCH         "Fin de la partie"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_FRENCH         "Le serveur ne disposait pas du CD"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_FRENCH         "Réinitialisation du serveur"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_FRENCH         "Réinitialisation du serveur : &&1"
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_FRENCH         "Téléchargement depuis le serveur de mise à jour incorrect"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_FRENCH         "Impossible de télécharger &&1 car le téléchargement automatique est désactivé chez le client.\n\nVous devez obtenir ce fichier ailleurs avant de pouvoir vous connecter à ce serveur ou activer (Oui) le téléchargement automatique dans vos paramètres."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_FRENCH         "Impossible de télécharger automatiquement le fichier de jeu .IWD &&1"
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_FRENCH         "Impossible de télécharger &&1 car le téléchargement automatique est désactivé chez le client.\n\nVous devez obtenir ce fichier ailleurs avant de pouvoir vous connecter à ce serveur pur."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_FRENCH         "Impossible de télécharger &&1 car le téléchargement automatique est désactivé sur le serveur.\n\nSi vous possédez déjà le fichier, désactivez (Non) le téléchargement automatique dans vos paramètres afin d'essayer de vous connecter."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_FRENCH         "Impossible de trouver le fichier &&1 sur le serveur pour le téléchargement automatique."
+
+REFERENCE           DISCONNECTED
+LANG_FRENCH         "La session de jeu n'est plus disponible."
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_FRENCH         "Client impur détecté. Fichiers .IWD non valides référencés !"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_FRENCH         "Commandes préférées perdues"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_FRENCH         "Impossible de valider le client !"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_FRENCH         "Serveur de commandes submergé"
+
+REFERENCE           TIMEDOUT
+LANG_FRENCH         "Expiration du délai"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_FRENCH         "Serveur de message submergé"
+
+REFERENCE           FAVORITES
+LANG_FRENCH         "Favoris"
+
+REFERENCE           NETSOURCE
+LANG_FRENCH         "Source : &&1"
+
+REFERENCE           SERVERFILTER
+LANG_FRENCH         "Filtre : &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_FRENCH         "(pas de sauvegardes)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_FRENCH         "En attente de l'autorisation du numéro de série"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_FRENCH         "Serveur déconnecté : &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_FRENCH         "Serveur déconnecté"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_FRENCH         "Echec de l'initialisation du Miles Sound System.\nLe mode Solo ne fonctionne pas correctement sans son.\nAssurez-vous de posséder les derniers pilotes à jour pour votre carte son et vérifiez que DirectX est installé."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_FRENCH         "Impossible de charger &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_FRENCH         "Assurez-vous que Call of Duty est lancé depuis le bon répertoire."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_FRENCH         "Mémoire pleine."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_FRENCH         "Les données hunk n'ont pas pu allouer &&1 Mo"
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_FRENCH         "Chargement de OpenGL impossible. Vérifiez que vous avez correctement installé les pilotes les plus récents de carte graphique depuis le site officiel du constructeur"
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_FRENCH         "Echec de l'enregistrement de la classe de fenêtre. Erreur générée par Microsoft Windows(TM). Redémarrez votre ordinateur"
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_FRENCH         "Création de fenêtre impossible. Erreur générée par Microsoft Windows(TM). Redémarrez votre ordinateur."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_FRENCH         "Installez les derniers pilotes en date pour votre carte graphique en désinstallant d'abord les anciens pilotes. Si vous possédez déjà les derniers pilotes, désinstallez-les puis réinstallez-les. Cela résout la plupart des problèmes. Si le jeu ne fonctionne toujours pas, il est possible que votre carte graphique ne corresponde pas à la configuration minimale requise. Consultez le fichier LisezMoi pour obtenir de plus amples informations, dont une liste des cartes graphiques compatibles."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_FRENCH         "Votre carte graphique semble ne pas disposer de certains composants nécessaires à Call of Duty."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_FRENCH         "Multitexture OpenGL 1.3 trouvée, mais échec de l'initialisation. "
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_FRENCH         "Multitexture OpenGL 1.3 trouvée, mais autorisation des textures multiples impossible."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_FRENCH         "Multitexture GL_ARB trouvée, mais échec de l'initialisation"
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_FRENCH         "Multitexture GL_ARB trouvée, mais autorisation des textures multiples impossible"
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_FRENCH         "Votre version de Microsoft Windows(TM) n'est pas compatible avec Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_FRENCH         "Actualisation impossible"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_FRENCH         "Erreur de lecture du fichier journal"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_FRENCH         "Erreur d'écriture dans le fichier journal"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_FRENCH         "&&1 introuvable."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_FRENCH         "Impossible de configurer :"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_FRENCH         "Fichier hunkusage.dat corrompu."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_FRENCH         "Impossible de créer &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_FRENCH         "Impossible d'écrire sur &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_FRENCH         "Ecriture dans hunkusage.dat impossible, vérifiez l'espace libre de votre disque."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_FRENCH         "Commandes client submergées"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_FRENCH         "Commande fiable en boucle."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_FRENCH         "Requête de commande non reçue."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_FRENCH         "Numéro de série non valide.\nVeuillez saisir ce numéro dans le menu Options/Multijoueur/Saisir numéro de série et essayez de vous connecter de nouveau au serveur."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_FRENCH         "Mauvaise version de la carte &&1."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_FRENCH         "devrait être"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_FRENCH         "Répertoire non valide"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_FRENCH         "Echec de vérification du serveur dédié (&&1)"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_FRENCH         "Impossible de lancer le processus : &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_FRENCH         "Impossible d'ouvrir l'URL : '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_FRENCH         "Plantage du serveur :"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_FRENCH         "Numéro de série utilisé. Veuillez essayer de vous reconnecter ultérieurement."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_FRENCH         "Le serveur n'est pas un serveur démo."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_FRENCH         "Le serveur possède une version différente :\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_FRENCH         "Défi incompatible ou inexistant pour l'adresse."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_FRENCH         "Serveur réservé aux joueurs à ping élevé."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_FRENCH         "Serveur réservé aux joueurs à ping faible."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_FRENCH         "déconnecté du serveur"
+
+REFERENCE           MONTH_ABV_JANUARY
+LANG_FRENCH         "jan"
+
+REFERENCE           MONTH_ABV_FEBRUARY
+LANG_FRENCH         "fév"
+
+REFERENCE           MONTH_ABV_MARCH
+LANG_FRENCH         "mars"
+
+REFERENCE           MONTH_ABV_APRIL
+LANG_FRENCH         "avr"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_FRENCH         "mai"
+
+REFERENCE           MONTH_ABV_JUN
+LANG_FRENCH         "jun"
+
+REFERENCE           MONTH_ABV_JUNE
+LANG_FRENCH         "jun"
+
+REFERENCE           MONTH_ABV_JULY
+LANG_FRENCH         "jui"
+
+REFERENCE           MONTH_ABV_AUGUST
+LANG_FRENCH         "août"
+
+REFERENCE           MONTH_ABV_SEPTEMBER
+LANG_FRENCH         "sep"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_FRENCH         "oct"
+
+REFERENCE           MONTH_ABV_NOVEMBER
+LANG_FRENCH         "nov"
+
+REFERENCE           MONTH_ABV_DECEMBER
+LANG_FRENCH         "déc"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_FRENCH         "COD2 multijoueur"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_FRENCH         "Nom du serveur"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_FRENCH         "Adresse IP"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_FRENCH         "Nom de la partie"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_FRENCH         "Type de partie"
+
+REFERENCE           SV_INFO_MAP
+LANG_FRENCH         "Carte"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_FRENCH         "Version du protocole"
+
+REFERENCE           SV_INFO_SCORE
+LANG_FRENCH         "Score"
+
+REFERENCE           SV_INFO_NAME
+LANG_FRENCH         "nom"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_FRENCH         "Ping max."
+
+REFERENCE           SV_INFO_MINPING
+LANG_FRENCH         "Ping min."
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_FRENCH         "Taux max."
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_FRENCH         "Protection flood"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_FRENCH         "Autoriser anonymes"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_FRENCH         "Clients max."
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_FRENCH         "Clients privés"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_FRENCH         "Tir ami"
+
+REFERENCE           GIGABYTE
+LANG_FRENCH         "Go"
+
+REFERENCE           MEGABYTE
+LANG_FRENCH         "Mo"
+
+REFERENCE           KILOBYTE
+LANG_FRENCH         "Ko"
+
+REFERENCE           BYTES
+LANG_FRENCH         "octets"
+
+REFERENCE           HOURS
+LANG_FRENCH         "h"
+
+REFERENCE           DOWNLOADING
+LANG_FRENCH         "Téléchargement :"
+
+REFERENCE           EST_TIME_LEFT
+LANG_FRENCH         "Temps restant estimé :"
+
+REFERENCE           TRANS_RATE
+LANG_FRENCH         "Taux de transfert :"
+
+REFERENCE           ESTIMATING
+LANG_FRENCH         "estimation"
+
+REFERENCE           OF
+LANG_FRENCH         "de"
+
+REFERENCE           COPIED
+LANG_FRENCH         "copié"
+
+REFERENCE           BADSERVERADDRESS
+LANG_FRENCH         "Adresse serveur incorrecte."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_FRENCH         "Numéro de série incorrect."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_FRENCH         "Connexion au serveur expirée."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_FRENCH         "Mot de passe"
+
+REFERENCE           FAVORITEINLIST
+LANG_FRENCH         "Ce serveur fait déjà parti de vos serveurs favoris."
+
+REFERENCE           SV_INFO_PURE
+LANG_FRENCH         "Serveur pur"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_FRENCH         "Nom du serveur vide."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_FRENCH         "Adresse du serveur vide."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_FRENCH         "Anti lag"
+
+REFERENCE           SV_INFO_VOICE
+LANG_FRENCH         "Voix"
+
+REFERENCE           TRANSMITERROR
+LANG_FRENCH         "Déconnexion suite à une erreur de transmission"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_FRENCH         "Point de repère atteint"
+
+REFERENCE           HOSTUNREACH
+LANG_FRENCH         "L'hôte ne répond pas."
+
+REFERENCE           MATCHENDED
+LANG_FRENCH         "La partie a pris fin"
+
+REFERENCE           LOSTCONNECTION
+LANG_FRENCH         "Connexion réseau perdue"
+
+ENDMARKER

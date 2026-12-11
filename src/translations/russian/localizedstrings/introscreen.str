@@ -1,0 +1,309 @@
+// Russian translation of CoD2 introscreen.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MOSCOW_TITLE
+LANG_RUSSIAN        "'Битва под Москвой'"
+
+REFERENCE           MOSCOW_PLACE
+LANG_RUSSIAN        "СССР"
+
+REFERENCE           MOSCOW_DATE
+LANG_RUSSIAN        "17 декабря 1941"
+
+REFERENCE           MOSCOW_INFO
+LANG_RUSSIAN        "Около 30 километров к западу от Москвы"
+
+REFERENCE           DECOYTRENCHES_TITLE
+LANG_RUSSIAN        "'Диверсионный рейд'"
+
+REFERENCE           DECOYTRENCHES_PLACE
+LANG_RUSSIAN        "Северный Египет"
+
+REFERENCE           DECOYTRENCHES_DATE
+LANG_RUSSIAN        "29 октября 1942"
+
+REFERENCE           DECOYTRENCHES_INFO
+LANG_RUSSIAN        "25 миль к югу от Эль-Аламейна"
+
+REFERENCE           DECOYTOWN_TITLE
+LANG_RUSSIAN        "'Держать оборону'"
+
+REFERENCE           DECOYTOWN_PLACE
+LANG_RUSSIAN        "Северный Египет"
+
+REFERENCE           DECOYTOWN_DATE
+LANG_RUSSIAN        "29 октября 1942"
+
+REFERENCE           DECOYTOWN_INFO
+LANG_RUSSIAN        "30 миль к югу от Эль-Аламейна"
+
+REFERENCE           ELALAMEIN_TITLE
+LANG_RUSSIAN        "'Операция 'Сверхбросок'"
+
+REFERENCE           ELALAMEIN_PLACE
+LANG_RUSSIAN        "Северный Египет"
+
+REFERENCE           ELALAMEIN_DATE
+LANG_RUSSIAN        "3 ноября 1942"
+
+REFERENCE           ELALAMEIN_INFO
+LANG_RUSSIAN        "У линии обороны Эль-Аламейна"
+
+REFERENCE           ELDABA_TITLE
+LANG_RUSSIAN        "'Начало конца'"
+
+REFERENCE           ELDABA_PLACE
+LANG_RUSSIAN        "Эль-Даба, Египет"
+
+REFERENCE           ELDABA_DATE
+LANG_RUSSIAN        "6 ноября 1942"
+
+REFERENCE           ELDABA_INFO
+LANG_RUSSIAN        "Вблизи средиземноморского побережья"
+
+REFERENCE           DEMOLITION_TITLE
+LANG_RUSSIAN        "'Подрывные работы'"
+
+REFERENCE           DEMOLITION_PLACE
+LANG_RUSSIAN        "Сталинград, СССР"
+
+REFERENCE           DEMOLITION_DATE
+LANG_RUSSIAN        "2 декабря 1942"
+
+REFERENCE           DEMOLITION_INFO
+LANG_RUSSIAN        "В трех кварталах от ул. Солнечной"
+
+REFERENCE           TANKHUNT_INFO
+LANG_RUSSIAN        "13:00"
+
+REFERENCE           TANKHUNT_TITLE
+LANG_RUSSIAN        "'Восстановление связи'"
+
+REFERENCE           TANKHUNT_PLACE
+LANG_RUSSIAN        "Сталинград, СССР"
+
+REFERENCE           TANKHUNT_DATE
+LANG_RUSSIAN        "8 декабря 1942"
+
+REFERENCE           TRAINYARD_TITLE
+LANG_RUSSIAN        "'Трубопровод'"
+
+REFERENCE           TRAINYARD_PLACE
+LANG_RUSSIAN        "Сталинград, СССР"
+
+REFERENCE           TRAINYARD_DATE
+LANG_RUSSIAN        "8 декабря 1942"
+
+REFERENCE           TRAINYARD_INFO
+LANG_RUSSIAN        "200 метров от вокзала №1"
+
+REFERENCE           DOWNTOWN_ASSAULT_TITLE
+LANG_RUSSIAN        "'Уличные бои'"
+
+REFERENCE           DOWNTOWN_ASSAULT_PLACE
+LANG_RUSSIAN        "Сталинград, СССР"
+
+REFERENCE           DOWNTOWN_ASSAULT_DATE
+LANG_RUSSIAN        "15 января 1943"
+
+REFERENCE           DOWNTOWN_ASSAULT_INFO
+LANG_RUSSIAN        "15:00"
+
+REFERENCE           CITYHALL_TITLE
+LANG_RUSSIAN        "'Горсовет'"
+
+REFERENCE           CITYHALL_PLACE
+LANG_RUSSIAN        "Сталинград, СССР"
+
+REFERENCE           CITYHALL_DATE
+LANG_RUSSIAN        "15 января 1943"
+
+REFERENCE           CITYHALL_INFO
+LANG_RUSSIAN        "14:20"
+
+REFERENCE           DOWNTOWN_SNIPER_TITLE
+LANG_RUSSIAN        "'Товарищ снайпер'"
+
+REFERENCE           DOWNTOWN_SNIPER_PLACE
+LANG_RUSSIAN        "Сталинград, СССР"
+
+REFERENCE           DOWNTOWN_SNIPER_DATE
+LANG_RUSSIAN        "15 января 1943"
+
+REFERENCE           DOWNTOWN_SNIPER_INFO
+LANG_RUSSIAN        "16:30"
+
+REFERENCE           TOUJANE_RIDE_TITLE
+LANG_RUSSIAN        "'В уязвимом положении'"
+
+REFERENCE           TOUJANE_RIDE_PLACE
+LANG_RUSSIAN        "Тужен, Тунис"
+
+REFERENCE           TOUJANE_RIDE_DATE
+LANG_RUSSIAN        "10 марта 1943"
+
+REFERENCE           TOUJANE_RIDE_INFO
+LANG_RUSSIAN        "18:00"
+
+REFERENCE           TOUJANE_TITLE
+LANG_RUSSIAN        "'Контрнаступление'"
+
+REFERENCE           TOUJANE_PLACE
+LANG_RUSSIAN        "Тужен, Тунис"
+
+REFERENCE           TOUJANE_DATE
+LANG_RUSSIAN        "11 марта 1943"
+
+REFERENCE           TOUJANE_INFO
+LANG_RUSSIAN        "11:00"
+
+REFERENCE           MATMATA_TITLE
+LANG_RUSSIAN        "'Холмы Матмата'"
+
+REFERENCE           MATMATA_PLACE
+LANG_RUSSIAN        "Матмата, Тунис"
+
+REFERENCE           MATMATA_DATE
+LANG_RUSSIAN        "30 марта 1943"
+
+REFERENCE           LIBYA_TITLE
+LANG_RUSSIAN        "'Танковый бросок'"
+
+REFERENCE           LIBYA_PLACE
+LANG_RUSSIAN        "Северо-западная Ливия"
+
+REFERENCE           LIBYA_DATE
+LANG_RUSSIAN        "15 января 1943"
+
+REFERENCE           LIBYA_INFO
+LANG_RUSSIAN        "160 миль к юго-востоку от Триполи"
+
+REFERENCE           88RIDGE_TITLE
+LANG_RUSSIAN        "'Высота 88'"
+
+REFERENCE           88RIDGE_PLACE
+LANG_RUSSIAN        "Северо-западная Ливия"
+
+REFERENCE           88RIDGE_DATE
+LANG_RUSSIAN        "18 января 1943"
+
+REFERENCE           88RIDGE_INFO
+LANG_RUSSIAN        "65 миль к юго-востоку от Триполи"
+
+REFERENCE           DUHOC_ASSAULT_TITLE
+LANG_RUSSIAN        "'Бой за Пуэнт-дю-Хок'"
+
+REFERENCE           DUHOC_ASSAULT_PLACE
+LANG_RUSSIAN        "Нормандия, Франция"
+
+REFERENCE           DUHOC_ASSAULT_DATE
+LANG_RUSSIAN        "6 июня 1944"
+
+REFERENCE           DUHOC_ASSAULT_INFO
+LANG_RUSSIAN        "3 мили к западу от плацдарма 'Омаха-бич'"
+
+REFERENCE           DUHOC_DEFEND_TITLE
+LANG_RUSSIAN        "'Отступление? Мы наступаем, но в другом направлении.'"
+
+REFERENCE           DUHOC_DEFEND_PLACE
+LANG_RUSSIAN        "Нормандия, Франция"
+
+REFERENCE           DUHOC_DEFEND_DATE
+LANG_RUSSIAN        "7 июня 1944 года"
+
+REFERENCE           SILOTOWN_ASSAULT_TITLE
+LANG_RUSSIAN        "'Зернохранилище'"
+
+REFERENCE           SILOTOWN_ASSAULT_PLACE
+LANG_RUSSIAN        "Бомон-Гаага, Франция"
+
+REFERENCE           SILOTOWN_ASSAULT_DATE
+LANG_RUSSIAN        "14 июля 1944 года"
+
+REFERENCE           BELTOT_TITLE
+LANG_RUSSIAN        "'Военнопленные'"
+
+REFERENCE           BELTOT_PLACE
+LANG_RUSSIAN        "Бельто, Франция"
+
+REFERENCE           BELTOT_DATE
+LANG_RUSSIAN        "11 июня 1944"
+
+REFERENCE           BELTOT_INFO
+LANG_RUSSIAN        "18 миль к востоку от Кана"
+
+REFERENCE           CROSSROADS_TITLE
+LANG_RUSSIAN        "'Перекресток'"
+
+REFERENCE           CROSSROADS_PLACE
+LANG_RUSSIAN        "Анктовиль, Франция"
+
+REFERENCE           CROSSROADS_DATE
+LANG_RUSSIAN        "12 июня 1944"
+
+REFERENCE           CROSSROADS_INFO
+LANG_RUSSIAN        "17 миль к востоку от Кана"
+
+REFERENCE           NEWVILLERS_TITLE
+LANG_RUSSIAN        "'Тигр'"
+
+REFERENCE           NEWVILLERS_PLACE
+LANG_RUSSIAN        "Сен-Луэ, Франция"
+
+REFERENCE           NEWVILLERS_DATE
+LANG_RUSSIAN        "12 июня 1944"
+
+REFERENCE           NEWVILLERS_INFO
+LANG_RUSSIAN        "15 миль к востоку от Кана"
+
+REFERENCE           BREAKOUT_TITLE
+LANG_RUSSIAN        "'Коробочка'"
+
+REFERENCE           BREAKOUT_PLACE
+LANG_RUSSIAN        "Амайе сюр Сойль, Франция"
+
+REFERENCE           BREAKOUT_DATE
+LANG_RUSSIAN        "14 июня 1944"
+
+REFERENCE           BERGSTEIN_TITLE
+LANG_RUSSIAN        "'У высоты 400'"
+
+REFERENCE           BERGSTEIN_PLACE
+LANG_RUSSIAN        "Бергштайн, Германия"
+
+REFERENCE           BERGSTEIN_DATE
+LANG_RUSSIAN        "6 декабря 1944"
+
+REFERENCE           HILL400_ASSAULT_TITLE
+LANG_RUSSIAN        "'Рейнджеры идут первыми'"
+
+REFERENCE           HILL400_ASSAULT_PLACE
+LANG_RUSSIAN        "Бергштайн, Германия"
+
+REFERENCE           HILL400_ASSAULT_DATE
+LANG_RUSSIAN        "7 декабря 1944"
+
+REFERENCE           HILL400_ASSAULT_INFO
+LANG_RUSSIAN        "У подножия высоты 400"
+
+REFERENCE           HILL400_DEFEND_TITLE
+LANG_RUSSIAN        "'Бой за высоту 400'"
+
+REFERENCE           HILL400_DEFEND_PLACE
+LANG_RUSSIAN        "Бергштайн, Германия"
+
+REFERENCE           HILL400_DEFEND_DATE
+LANG_RUSSIAN        "8 декабря 1944"
+
+REFERENCE           RHINE_TITLE
+LANG_RUSSIAN        "'Переправа через Рейн'"
+
+REFERENCE           RHINE_PLACE
+LANG_RUSSIAN        "Валлендар, Германия"
+
+REFERENCE           RHINE_DATE
+LANG_RUSSIAN        "24 марта 1945"
+
+ENDMARKER

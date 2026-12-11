@@ -1,0 +1,300 @@
+// Italian translation of CoD2 introscreen.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MOSCOW_TITLE
+LANG_ITALIAN        ""Addestramento nell'Armata Rossa""
+
+REFERENCE           MOSCOW_PLACE
+LANG_ITALIAN        "Unione Sovietica"
+
+REFERENCE           MOSCOW_DATE
+LANG_ITALIAN        "17 dicembre 1941"
+
+REFERENCE           MOSCOW_INFO
+LANG_ITALIAN        "32 chilometri a ovest di Mosca"
+
+REFERENCE           DECOYTRENCHES_TITLE
+LANG_ITALIAN        ""Il raid di diversione""
+
+REFERENCE           DECOYTRENCHES_PLACE
+LANG_ITALIAN        "Egitto settentrionale"
+
+REFERENCE           DECOYTRENCHES_DATE
+LANG_ITALIAN        "29 ottobre 1942"
+
+REFERENCE           DECOYTRENCHES_INFO
+LANG_ITALIAN        "40 chilometri a sud di El Alamein"
+
+REFERENCE           DECOYTOWN_TITLE
+LANG_ITALIAN        ""Difendere la posizione""
+
+REFERENCE           DECOYTOWN_PLACE
+LANG_ITALIAN        "Egitto settentrionale"
+
+REFERENCE           DECOYTOWN_DATE
+LANG_ITALIAN        "29 ottobre 1942"
+
+REFERENCE           DECOYTOWN_INFO
+LANG_ITALIAN        "48 chilometri a sud di El Alamein"
+
+REFERENCE           ELALAMEIN_TITLE
+LANG_ITALIAN        ""Operazione Supercarica""
+
+REFERENCE           ELALAMEIN_PLACE
+LANG_ITALIAN        "Egitto settentrionale"
+
+REFERENCE           ELALAMEIN_DATE
+LANG_ITALIAN        "3 novembre 1942"
+
+REFERENCE           ELALAMEIN_INFO
+LANG_ITALIAN        "Verso El Alamein"
+
+REFERENCE           ELDABA_TITLE
+LANG_ITALIAN        ""La fine dell'inizio""
+
+REFERENCE           ELDABA_PLACE
+LANG_ITALIAN        "El Daba, Egitto"
+
+REFERENCE           ELDABA_DATE
+LANG_ITALIAN        "06 novembre 1942"
+
+REFERENCE           ELDABA_INFO
+LANG_ITALIAN        "Vicino alla costa mediterranea"
+
+REFERENCE           DEMOLITION_TITLE
+LANG_ITALIAN        ""Demolizione""
+
+REFERENCE           DEMOLITION_PLACE
+LANG_ITALIAN        "Stalingrado, URSS"
+
+REFERENCE           DEMOLITION_DATE
+LANG_ITALIAN        "2 dicembre 1942"
+
+REFERENCE           DEMOLITION_INFO
+LANG_ITALIAN        "Tre edifici a nord di via Solechnaya"
+
+REFERENCE           TANKHUNT_INFO
+LANG_ITALIAN        "Ore 13:00"
+
+REFERENCE           TANKHUNT_TITLE
+LANG_ITALIAN        ""Riparare il cavo""
+
+REFERENCE           TANKHUNT_PLACE
+LANG_ITALIAN        "Stalingrado, URSS"
+
+REFERENCE           TANKHUNT_DATE
+LANG_ITALIAN        "8 dicembre 1942"
+
+REFERENCE           TRAINYARD_TITLE
+LANG_ITALIAN        ""Il condotto""
+
+REFERENCE           TRAINYARD_PLACE
+LANG_ITALIAN        "Stalingrado, URSS"
+
+REFERENCE           TRAINYARD_DATE
+LANG_ITALIAN        "8 dicembre 1942"
+
+REFERENCE           TRAINYARD_INFO
+LANG_ITALIAN        "200 metri a est della stazione n. 1"
+
+REFERENCE           DOWNTOWN_ASSAULT_TITLE
+LANG_ITALIAN        ""Assalto al centro cittadino""
+
+REFERENCE           DOWNTOWN_ASSAULT_PLACE
+LANG_ITALIAN        "Stalingrado, URSS"
+
+REFERENCE           DOWNTOWN_ASSAULT_DATE
+LANG_ITALIAN        "15 gennaio 1943"
+
+REFERENCE           DOWNTOWN_ASSAULT_INFO
+LANG_ITALIAN        "Ore 15:00"
+
+REFERENCE           CITYHALL_TITLE
+LANG_ITALIAN        ""Il municipio""
+
+REFERENCE           CITYHALL_PLACE
+LANG_ITALIAN        "Stalingrado, URSS"
+
+REFERENCE           CITYHALL_DATE
+LANG_ITALIAN        "15 gennaio 1943"
+
+REFERENCE           CITYHALL_INFO
+LANG_ITALIAN        "Ore 14:20"
+
+REFERENCE           DOWNTOWN_SNIPER_TITLE
+LANG_ITALIAN        ""Compagno cecchino""
+
+REFERENCE           DOWNTOWN_SNIPER_PLACE
+LANG_ITALIAN        "Stalingrado, URSS"
+
+REFERENCE           DOWNTOWN_SNIPER_DATE
+LANG_ITALIAN        "15 gennaio 1943"
+
+REFERENCE           DOWNTOWN_SNIPER_INFO
+LANG_ITALIAN        "Ore 16:30"
+
+REFERENCE           TOUJANE_RIDE_TITLE
+LANG_ITALIAN        ""Inferiorità sotto tutti i punti di vista""
+
+REFERENCE           TOUJANE_RIDE_DATE
+LANG_ITALIAN        "10 marzo 1943"
+
+REFERENCE           TOUJANE_RIDE_INFO
+LANG_ITALIAN        "Ore 18:00"
+
+REFERENCE           TOUJANE_TITLE
+LANG_ITALIAN        ""Riguadagnare il terreno perduto""
+
+REFERENCE           TOUJANE_DATE
+LANG_ITALIAN        "11 marzo 1943"
+
+REFERENCE           TOUJANE_INFO
+LANG_ITALIAN        "Ore 11:00"
+
+REFERENCE           MATMATA_TITLE
+LANG_ITALIAN        ""Assalto a Matmata""
+
+REFERENCE           MATMATA_DATE
+LANG_ITALIAN        "30 marzo 1943"
+
+REFERENCE           LIBYA_TITLE
+LANG_ITALIAN        ""La carica dei crociati""
+
+REFERENCE           LIBYA_PLACE
+LANG_ITALIAN        "Libia nordoccidentale"
+
+REFERENCE           LIBYA_DATE
+LANG_ITALIAN        "15 gennaio 1943"
+
+REFERENCE           LIBYA_INFO
+LANG_ITALIAN        "260 chilometri a sudest di Tripoli"
+
+REFERENCE           88RIDGE_TITLE
+LANG_ITALIAN        ""Rilievo 88""
+
+REFERENCE           88RIDGE_PLACE
+LANG_ITALIAN        "Libia nordoccidentale"
+
+REFERENCE           88RIDGE_DATE
+LANG_ITALIAN        "18 gennaio 1943"
+
+REFERENCE           88RIDGE_INFO
+LANG_ITALIAN        "100 chilometri a sudest di Tripoli"
+
+REFERENCE           DUHOC_ASSAULT_TITLE
+LANG_ITALIAN        ""La battaglia di Pointe du Hoc""
+
+REFERENCE           DUHOC_ASSAULT_PLACE
+LANG_ITALIAN        "Normandia, Francia"
+
+REFERENCE           DUHOC_ASSAULT_DATE
+LANG_ITALIAN        "6 giugno 1944"
+
+REFERENCE           DUHOC_ASSAULT_INFO
+LANG_ITALIAN        "5 chilometri a ovest di Omaha Beach"
+
+REFERENCE           DUHOC_DEFEND_TITLE
+LANG_ITALIAN        ""Ritirata? Stiamo avanzando in un'altra direzione""
+
+REFERENCE           DUHOC_DEFEND_PLACE
+LANG_ITALIAN        "Normandia, Francia"
+
+REFERENCE           DUHOC_DEFEND_DATE
+LANG_ITALIAN        "7 giugno 1944"
+
+REFERENCE           SILOTOWN_ASSAULT_TITLE
+LANG_ITALIAN        ""Il silo""
+
+REFERENCE           SILOTOWN_ASSAULT_PLACE
+LANG_ITALIAN        "Beaumont-Hague, Francia"
+
+REFERENCE           SILOTOWN_ASSAULT_DATE
+LANG_ITALIAN        "14 luglio 1944"
+
+REFERENCE           BELTOT_TITLE
+LANG_ITALIAN        ""Prigionieri di guerra""
+
+REFERENCE           BELTOT_PLACE
+LANG_ITALIAN        "Beltot, Francia"
+
+REFERENCE           BELTOT_DATE
+LANG_ITALIAN        "11 giugno 1944"
+
+REFERENCE           BELTOT_INFO
+LANG_ITALIAN        "30 chilometri a est di Caen"
+
+REFERENCE           CROSSROADS_TITLE
+LANG_ITALIAN        ""Gli incroci""
+
+REFERENCE           CROSSROADS_PLACE
+LANG_ITALIAN        "Anctoville, Francia"
+
+REFERENCE           CROSSROADS_DATE
+LANG_ITALIAN        "12 giugno 1944"
+
+REFERENCE           CROSSROADS_INFO
+LANG_ITALIAN        "28 chilometri a est di Caen"
+
+REFERENCE           NEWVILLERS_TITLE
+LANG_ITALIAN        ""Il Tiger""
+
+REFERENCE           NEWVILLERS_PLACE
+LANG_ITALIAN        "St. Louet, Francia"
+
+REFERENCE           NEWVILLERS_DATE
+LANG_ITALIAN        "12 giugno 1944"
+
+REFERENCE           NEWVILLERS_INFO
+LANG_ITALIAN        "24 chilometri a est di Caen"
+
+REFERENCE           BREAKOUT_TITLE
+LANG_ITALIAN        ""La scatola della brigata""
+
+REFERENCE           BREAKOUT_PLACE
+LANG_ITALIAN        "Amaye sur Seulles, Francia"
+
+REFERENCE           BREAKOUT_DATE
+LANG_ITALIAN        "14 giugno 1944"
+
+REFERENCE           BERGSTEIN_TITLE
+LANG_ITALIAN        ""Verso la collina 400""
+
+REFERENCE           BERGSTEIN_PLACE
+LANG_ITALIAN        "Bergstein, Germania"
+
+REFERENCE           BERGSTEIN_DATE
+LANG_ITALIAN        "6 dicembre 1944"
+
+REFERENCE           HILL400_ASSAULT_TITLE
+LANG_ITALIAN        ""Ranger, fate strada""
+
+REFERENCE           HILL400_ASSAULT_PLACE
+LANG_ITALIAN        "Bergstein, Germania"
+
+REFERENCE           HILL400_ASSAULT_DATE
+LANG_ITALIAN        "7 dicembre 1944"
+
+REFERENCE           HILL400_ASSAULT_INFO
+LANG_ITALIAN        "Alla base della collina 400"
+
+REFERENCE           HILL400_DEFEND_TITLE
+LANG_ITALIAN        ""La battaglia per la collina 400""
+
+REFERENCE           HILL400_DEFEND_PLACE
+LANG_ITALIAN        "Bergstein, Germania"
+
+REFERENCE           HILL400_DEFEND_DATE
+LANG_ITALIAN        "8 dicembre 1944"
+
+REFERENCE           RHINE_TITLE
+LANG_ITALIAN        ""L'attraversamento del Reno""
+
+REFERENCE           RHINE_PLACE
+LANG_ITALIAN        "Wallendar, Germania"
+
+REFERENCE           RHINE_DATE
+LANG_ITALIAN        "24 marzo 1945"
+
+ENDMARKER

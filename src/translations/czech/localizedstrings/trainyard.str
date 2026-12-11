@@ -1,0 +1,33 @@
+// Czech translation of CoD2 trainyard.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_REGROUP
+LANG_CZECH          "Přeskup se s druhým oddílem u vlakového nádraží."
+
+REFERENCE           OBJ_CAPTUREHQ
+LANG_CZECH          "Obsaď nepřátelské velitelství na vlakové stanici."
+
+REFERENCE           OBJ_DEFENDHQ
+LANG_CZECH          "Ubraň vlakovou stanici."
+
+REFERENCE           OBJ_DESTROYTANK
+LANG_CZECH          "Použij nálože ke zničení nepřátelských tanků."
+
+REFERENCE           OBJ_HARDPOINT1
+LANG_CZECH          "Vyčisti podezřelé nepřátelské zásoby munice."
+
+REFERENCE           OBJ_HARDPOINT2
+LANG_CZECH          "Zneškodni nepřátelské předsunuté stanoviště."
+
+REFERENCE           OBJ_HARDPOINT3
+LANG_CZECH          "Zneškodni nepřátelský kulometný palpost."
+
+REFERENCE           OBJ_RENDEZVOUS
+LANG_CZECH          "Setkej se se svými soudruhy."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_CZECH          "Několik zlatých hvězd na kompasu znamená,\nže si můžeš vybrat, který z daných úkolů splníš nejdříve."
+
+ENDMARKER

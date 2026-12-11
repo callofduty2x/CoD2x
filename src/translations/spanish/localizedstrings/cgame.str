@@ -1,0 +1,135 @@
+// Spanish translation of CoD2 cgame.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_SPANISH        "Un espectador no puede participar en un chat de voz."
+
+REFERENCE           SPECTATOR
+LANG_SPANISH        "ESPECTADOR"
+
+REFERENCE           COMPLAINTFILED
+LANG_SPANISH        "Tu queja ha quedado presentada"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_SPANISH        "Queja desestimada"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_SPANISH        "No se puede presentar una queja contra el servidor"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_SPANISH        "Te ha matado tu compañero de equipo, el servidor"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_SPANISH        "¿Presentar queja contra &&1 por matar a un compañero de equipo?"
+
+REFERENCE           PRESSYESNO
+LANG_SPANISH        "Pulsa '&&1' para Sí o '&&2' para No"
+
+REFERENCE           VOTE
+LANG_SPANISH        "VOTO"
+
+REFERENCE           YES
+LANG_SPANISH        "SÍ"
+
+REFERENCE           FOLLOWING
+LANG_SPANISH        "siguiendo"
+
+REFERENCE           YOUKILLED
+LANG_SPANISH        "Has matado a &&1"
+
+REFERENCE           TEAMMATE
+LANG_SPANISH        "COMPAÑERO DE EQUIPO"
+
+REFERENCE           UNKNOWN
+LANG_SPANISH        "desconocido"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_SPANISH        "Objetivos de la misión"
+
+REFERENCE           PAUSED
+LANG_SPANISH        "Detenido"
+
+REFERENCE           PLAYERRENAMES
+LANG_SPANISH        "se ha renombrado a"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_SPANISH        "Conexión interrumpida"
+
+REFERENCE           SB_PLAYER
+LANG_SPANISH        "&&1 jugador"
+
+REFERENCE           SB_PLAYERS
+LANG_SPANISH        "&&1 jugadores"
+
+REFERENCE           SPECTATORS
+LANG_SPANISH        "Espectadores"
+
+REFERENCE           SB_SCORE
+LANG_SPANISH        "Puntuación"
+
+REFERENCE           SB_DEATHS
+LANG_SPANISH        "Muertes"
+
+REFERENCE           FOR
+LANG_SPANISH        "para"
+
+REFERENCE           DIED
+LANG_SPANISH        "muerto"
+
+REFERENCE           MELEE
+LANG_SPANISH        "cuerpo a cuerpo"
+
+REFERENCE           SUICIDE
+LANG_SPANISH        "suicidio"
+
+REFERENCE           FALLING
+LANG_SPANISH        "cayendo"
+
+REFERENCE           CRUSH
+LANG_SPANISH        "aplastado"
+
+REFERENCE           DROWN
+LANG_SPANISH        "ahogado"
+
+REFERENCE           SLIME
+LANG_SPANISH        "limo"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_SPANISH        "Esperando a que el servidor cargue un nuevo mapa"
+
+REFERENCE           HEAD_SHOT
+LANG_SPANISH        "tiro a la cabeza"
+
+REFERENCE           PRONE_BLOCKED
+LANG_SPANISH        "Bloqueado agachado"
+
+REFERENCE           HEALTH
+LANG_SPANISH        "Salud"
+
+REFERENCE           LISTENSERVER
+LANG_SPANISH        "Servidor activo"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_SPANISH        "Esta arma no dispone de modo alternativo al que cambiar."
+
+REFERENCE           YOUWEREKILLED
+LANG_SPANISH        "&&1 te ha matado."
+
+REFERENCE           NOW_SAVING
+LANG_SPANISH        "Guardando..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_SPANISH        "Guardar y salir"
+
+REFERENCE           SAVE_WARNING
+LANG_SPANISH        "Si guardas ahora, se perderán todos los progresos \ndesde el último control. \n\n¿Continuar guardando?"
+
+REFERENCE           RESTART_WARNING
+LANG_SPANISH        "Si reinicias ahora, se perderán todos \nlos progresos realizados \nen esta misión\n\n¿Continuar reinicio?"
+
+REFERENCE           SAVE_VICTORY
+LANG_SPANISH        "¿Quieres guardar los progresos del juego?"
+
+ENDMARKER

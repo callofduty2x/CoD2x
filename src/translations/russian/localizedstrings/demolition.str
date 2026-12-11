@@ -1,0 +1,51 @@
+// Russian translation of CoD2 demolition.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_RUSSIAN        "Найдите на Солнечной улице обороняющихся бойцов."
+
+REFERENCE           OBJ_2
+LANG_RUSSIAN        "Отразите немецкую атаку."
+
+REFERENCE           OBJ_3
+LANG_RUSSIAN        "Подавите немецкую огневую точку на дальней стороне перекрестка."
+
+REFERENCE           OBJ_4
+LANG_RUSSIAN        "Доложите лейтенанту Леонову."
+
+REFERENCE           OBJ_5
+LANG_RUSSIAN        "Возьмите взрывчатку у сапера."
+
+REFERENCE           OBJ_6A
+LANG_RUSSIAN        "Заложите взрывчатку в здании. "
+
+REFERENCE           OBJ_6
+LANG_RUSSIAN        "Заложите взрывчатку в здании. [Осталось: &&1.]"
+
+REFERENCE           OBJ_7
+LANG_RUSSIAN        "Отойдите на безопасное расстояние."
+
+REFERENCE           OBJ_HINT_COMMISSAR
+LANG_RUSSIAN        "Ваша цель обозначена желтой звездой на компасе."
+
+REFERENCE           OBJ_HINT_GET_EXPLOSIVES
+LANG_RUSSIAN        "Возьмите взрывчатку и сапера, его положение обозначено на компасе желтой звездой."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES
+LANG_RUSSIAN        "Заложите заряды в точке, обозначенной желтой звездой на вашем компасе."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_PLURAL
+LANG_RUSSIAN        "Эта взрывчатка - не ваша цель. Ваши цели обозначены желтыми звездами на вашем компасе."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_SINGULAR
+LANG_RUSSIAN        "Эта взрывчатка - не ваша цель. Ваша цель обозначена желтой звездой на вашем компасе."
+
+REFERENCE           OBJ_HINT_HEIGHT_BELOW
+LANG_RUSSIAN        "Иногда ваша цель расположена на этаже ниже звезды."
+
+REFERENCE           OBJ_HINT_HEIGHT_ABOVE
+LANG_RUSSIAN        "Иногда ваша цель расположена на этаже выше звезды."
+
+ENDMARKER

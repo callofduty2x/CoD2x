@@ -1,0 +1,138 @@
+// French translation of CoD2 moscow_platform.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_TO_FIRE
+LANG_FRENCH         "Appuyez sur [[{+attack}]] pour tirer."
+
+REFERENCE           HOLD_TO_ADS
+LANG_FRENCH         "Maintenez [[{+speed}]] pour regarder dans le viseur."
+
+REFERENCE           PUSH_TO_MELEE_NORM
+LANG_FRENCH         "Appuyez sur [[{+melee}]] pour frapper le mannequin avec la crosse de votre arme."
+
+REFERENCE           SWITCH_WEAPONS
+LANG_FRENCH         "Appuyez sur [[{weapnext}]] pour changer d'arme."
+
+REFERENCE           THROW_GRENADE
+LANG_FRENCH         "Appuyez sur [[{+smoke}]] pour lancer une grenade fumigène."
+
+REFERENCE           SWITCH_GRENADES
+LANG_FRENCH         "Appuyez sur [[{cycleoffhand}]] pour changer de grenade."
+
+REFERENCE           PUSH_TWICE_TO_CRAWL
+LANG_FRENCH         "Appuyez deux fois sur [[{lowerstance}]] pour ramper."
+
+REFERENCE           PUSH_TWICE_TO_STAND
+LANG_FRENCH         "Appuyez deux fois sur [[{raisestance}]] pour vous relever."
+
+REFERENCE           USE_TO_LOOK_AROUND
+LANG_FRENCH         "Utilisez la [SOURIS] pour tourner et regarder alentour."
+
+REFERENCE           USE_TO_MOVE
+LANG_FRENCH         "Utilisez [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]] ensemble pour vous déplacer."
+
+REFERENCE           PRESS_TO_MANTLE_GOSTAND
+LANG_FRENCH         "Approchez-vous du muret et appuyez sur [[{+gostand}]] pour passer par-dessus."
+
+REFERENCE           TOGGLE_ADS
+LANG_FRENCH         "Appuyez sur [[{toggleads}]] pour viser. Appuyez de nouveau pour arrêter."
+
+REFERENCE           GO_CROUCH
+LANG_FRENCH         "Appuyez sur [[{gocrouch}]] pour vous accroupir."
+
+REFERENCE           TOGGLE_CROUCH
+LANG_FRENCH         "Appuyez sur [[{togglecrouch}]] pour vous accroupir."
+
+REFERENCE           HOLD_CROUCH
+LANG_FRENCH         "Maintenez [[{+movedown}]] pour vous accroupir."
+
+REFERENCE           GO_PRONE
+LANG_FRENCH         "Appuyez sur [[{goprone}]] pour ramper."
+
+REFERENCE           TOGGLE_PRONE
+LANG_FRENCH         "Appuyez sur [[{toggleprone}]] pour ramper."
+
+REFERENCE           HOLD_PRONE
+LANG_FRENCH         "Maintenez [[{+prone}]] pour ramper."
+
+REFERENCE           GO_STAND
+LANG_FRENCH         "Appuyez sur [[{+gostand}]] pour vous relever."
+
+REFERENCE           TOGGLE_STAND
+LANG_FRENCH         "Appuyez de nouveau sur [[{togglecrouch}]] pour vous relever."
+
+REFERENCE           HOLD_STAND
+LANG_FRENCH         "Relâchez [[{+movedown}]] pour vous relever."
+
+REFERENCE           SWAP_WEAPON
+LANG_FRENCH         "Appuyez sur [[{+activate}]] au-dessus d'une arme pour l'échanger avec celle que vous tenez."
+
+REFERENCE           USE_TO_RELOAD
+LANG_FRENCH         "Appuyez sur [[{+reload}]] pour recharger votre arme."
+
+REFERENCE           GRAB_WEAPON
+LANG_FRENCH         "Appuyez sur [[{+activate}]] lorsque vous êtes sur une arme pour la ramasser."
+
+REFERENCE           OBJECTIVES
+LANG_FRENCH         "Appuyez longuement sur [[{+scores}]] pour revoir vos objectifs."
+
+REFERENCE           EXPLOSIVES
+LANG_FRENCH         "Approchez de l'indicateur qui brille et \nappuyez sur [[{+activate}]] pour placer les explosifs."
+
+REFERENCE           RELOAD_HINT
+LANG_FRENCH         "Appuyez sur [[{+reload}]] pour afficher\nvos munitions et grenades restantes."
+
+REFERENCE           UNBOUND
+LANG_FRENCH         "[&&1] n'est pas une touche assignée."
+
+REFERENCE           UNBOUND_MOVE
+LANG_FRENCH         "L'une des touches de mouvement n'est pas assignée."
+
+REFERENCE           PUSH_TO_MELEE_BREATH
+LANG_FRENCH         "Appuyez sur [[{+melee_breath}]] pour frapper le mannequin avec votre arme."
+
+REFERENCE           PRESS_TO_MANTLE_MOVEUP
+LANG_FRENCH         "Approchez-vous du muret et appuyez sur [[{+moveup}]] pour passer par-dessus."
+
+REFERENCE           PRESS_TO_MANTLE_RAISE
+LANG_FRENCH         "Approchez-vous du muret et appuyez sur [[{raisestance}]] pour passer par-dessus."
+
+REFERENCE           GO_CROUCH_LOWER
+LANG_FRENCH         "Appuyez sur [[{lowerstance}]] pour vous accroupir."
+
+REFERENCE           GO_STAND_RAISE
+LANG_FRENCH         "Appuyez sur [[{raisestance}]] pour vous relever."
+
+REFERENCE           GO_STAND_MOVEUP
+LANG_FRENCH         "Appuyez sur [[{+moveup}]] pour vous relever."
+
+REFERENCE           HOLD_STAND_PRONE
+LANG_FRENCH         "Relâchez [[{+prone}]] pour vous relever."
+
+REFERENCE           TOGGLE_STAND_PRONE
+LANG_FRENCH         "Appuyez de nouveau sur [[{toggleprone}]] pour vous relever."
+
+REFERENCE           PUSH_TWICE_TO_STAND_MOVEUP
+LANG_FRENCH         "Appuyez deux fois sur [[{+moveup}]] pour vous relever."
+
+REFERENCE           THROW_POTATO
+LANG_FRENCH         "Appuyez sur [[{+frag}]] pour lancer une patate \ndans les zones indiquées par des flèches."
+
+REFERENCE           MELEE_APPROACH
+LANG_FRENCH         "Approchez-vous du mannequin en surbrillance."
+
+REFERENCE           MOVE_FORWARD
+LANG_FRENCH         "Utilisez [[{+forward}]] pour avancer."
+
+REFERENCE           MOVE_BACKWARD
+LANG_FRENCH         "Utilisez [[{+back}]] pour reculer."
+
+REFERENCE           MOVE_RIGHT
+LANG_FRENCH         "Utilisez [[{+moveright}]] pour aller à droite."
+
+REFERENCE           MOVE_LEFT
+LANG_FRENCH         "Utilisez [[{+moveleft}]] pour aller à gauche."
+
+ENDMARKER

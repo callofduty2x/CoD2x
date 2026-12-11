@@ -1,0 +1,798 @@
+// French translation of CoD2 mp.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ROUNDCAM
+LANG_FRENCH         "CAMERA MANCHES"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_FRENCH         "Lancement de la nouvelle manche..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_FRENCH         "Appuyez sur Attaque pour passer"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_FRENCH         "Appuyez sur Utiliser pour ignorer"
+
+REFERENCE           AMERICAN_FORCES
+LANG_FRENCH         "Forces américaines"
+
+REFERENCE           BRITISH_FORCES
+LANG_FRENCH         "Forces britanniques"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_FRENCH         "Forces russes"
+
+REFERENCE           GERMAN_FORCES
+LANG_FRENCH         "Forces allemandes"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_FRENCH         "La carabine M1A1 est une arme verrouillée."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_FRENCH         "Le Garand M1 est une arme verrouillée."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_FRENCH         "La Thompson est une arme verrouillée."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_FRENCH         "Le BAR est une arme verrouillée."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_FRENCH         "Le Springfield est une arme verrouillée."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_FRENCH         "Le Lee-Enfield est une arme verrouillée."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_FRENCH         "La Sten est une arme verrouillée."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_FRENCH         "La Bren LMG est une arme verrouillée."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_FRENCH         "Le Springfield est une arme verrouillée."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_FRENCH         "Le Mosin-Nagant est une arme verrouillée."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_FRENCH         "La PPSh est une arme verrouillée."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_FRENCH         "Le Mosin-Nagant (lunette) est une arme verrouillée."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_FRENCH         "Le Kar98k est une arme verrouillée."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_FRENCH         "Le MP 40 est une arme verrouillée."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_FRENCH         "Le MP 44 est une arme verrouillée."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_FRENCH         "Le Kar98k (lunette) est une arme verrouillée."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_FRENCH         "Le panzerfaust est une arme verrouillée."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_FRENCH         "Le panzerschreck est une arme verrouillée."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_FRENCH         "Le bazooka M9 est une arme verrouillée."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_FRENCH         "Le Browning .30 est une arme à autorisation restreinte."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_FRENCH         "Le fusil M1897 est une arme verrouillée."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_FRENCH         "La M3 'GreaseGun' est une arme verrouillée."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_FRENCH         "La DP-28 est une arme verrouillée."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_FRENCH         "Arme sélectionnée inconnue."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_FRENCH         "Appuyez sur Attaque pour réapparaître"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_FRENCH         "Appuyez sur Utiliser pour réapparaître"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_FRENCH         "Appuyez sur [[{+activate}]] pour réapparaître"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_FRENCH         "Appuyez sur [[{+activate}]] pour ignorer"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_FRENCH         "Appuyez sur [{+usereload}] pour réapparaître"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_FRENCH         "Appuyez sur [{+usereload}] pour ignorer"
+
+REFERENCE           CONNECTED
+LANG_FRENCH         "&&1 connecté"
+
+REFERENCE           DISCONNECTED
+LANG_FRENCH         "&&1 déconnecté"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_FRENCH         "Limite de score atteinte."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_FRENCH         "Limite de manches atteinte."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_FRENCH         "Limite de temps atteinte."
+
+REFERENCE           ALLIES_WIN
+LANG_FRENCH         "Les Alliés gagnent !"
+
+REFERENCE           AXIS_WIN
+LANG_FRENCH         "L'Axe gagne !"
+
+REFERENCE           WINS
+LANG_FRENCH         "&&1 gagne !"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_FRENCH         "Match nul !"
+
+REFERENCE           JOINED_ALLIES
+LANG_FRENCH         "&&1 a rejoint les Alliés."
+
+REFERENCE           JOINED_AXIS
+LANG_FRENCH         "&&1 a rejoint l'Axe."
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_FRENCH         "Le tir ami n'est pas toléré !"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_FRENCH         "A la prochaine manche, vous réapparaîtrez dans le camp allié avec l'arme "&&1"."
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_FRENCH         "A la prochaine manche, vous réapparaîtrez dans le camp allié avec l'arme "&&1"."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_FRENCH         "A la prochaine manche, vous réapparaîtrez dans le camp de l'Axe avec l'arme "&&1"."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_FRENCH         "A la prochaine manche, vous réapparaîtrez dans le camp de l'Axe avec l'arme "&&1"."
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_FRENCH         "Vous réapparaîtrez avec l'arme "&&1"."
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_FRENCH         "Vous réapparaîtrez avec l'arme "&&1"."
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_FRENCH         "Vous aurez l'arme "&&1" à la prochaine réapparition alliée."
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_FRENCH         "Vous aurez l'arme "&&1" à la prochaine réapparition alliée."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_FRENCH         "Vous aurez l'arme "&&1" à la prochaine réapparition de l'Axe."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_FRENCH         "Vous aurez l'arme "&&1" à la prochaine réapparition de l'Axe."
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_FRENCH         "Les équipes seront automatiquement équilibrées à la prochaine manche."
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_FRENCH         "Les équipes seront automatiquement équilibrés dans &&1 secondes."
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_FRENCH         "Equilibrage automatique des équipes."
+
+REFERENCE           VOTE_CALLED
+LANG_FRENCH         "Vote demandé :"
+
+REFERENCE           VOTE_YES
+LANG_FRENCH         "(F1) Oui :  "
+
+REFERENCE           VOTE_NO
+LANG_FRENCH         "(F2)  Non :  "
+
+REFERENCE           NEUTRAL
+LANG_FRENCH         "Neutre :"
+
+REFERENCE           VOTE_MAPRESTART
+LANG_FRENCH         "Relancer carte"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_FRENCH         "Carte suivante"
+
+REFERENCE           CALLEDAVOTE
+LANG_FRENCH         "&&1 a demandé un vote."
+
+REFERENCE           VOTECAST
+LANG_FRENCH         "Vote lancé."
+
+REFERENCE           VOTEPASSED
+LANG_FRENCH         "Vote envoyé."
+
+REFERENCE           VOTEFAILED
+LANG_FRENCH         "Echec du vote."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_FRENCH         "Les spectateurs ne sont pas autorisés à demander un vote."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_FRENCH         "Les spectateurs ne sont pas autorisés à voter."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_FRENCH         "Pas de vote en cours."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_FRENCH         "Un vote est déjà en cours."
+
+REFERENCE           MAXVOTESCALLED
+LANG_FRENCH         "Vous avez demandé le nombre de votes maximum."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_FRENCH         "Type de partie non valide."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_FRENCH         "Texte du vote non valide."
+
+REFERENCE           VOTECOMMANDS
+LANG_FRENCH         "Commandes de vote : map_restart, map_rotate, map <mapname>, g_gametype <typename>, typemap <typename> <mapname>, kick <player>, clientkick <clientnum>, tempBanUser <player>, tempBanClient <clientNum>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_FRENCH         "Changer carte : &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_FRENCH         "Type partie : &&1"
+
+REFERENCE           VOTE_KICK
+LANG_FRENCH         "Exclure joueur : &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_FRENCH         "Exclure provisoirement joueur : &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_FRENCH         "Le serveur ne possède pas cette carte."
+
+REFERENCE           PRIVATE
+LANG_FRENCH         "Soldat"
+
+REFERENCE           CORPORAL
+LANG_FRENCH         "Caporal-chef"
+
+REFERENCE           SERGEANT
+LANG_FRENCH         "Sergent"
+
+REFERENCE           CAPTAIN
+LANG_FRENCH         "Capitaine"
+
+REFERENCE           MAJOR
+LANG_FRENCH         "Commandant"
+
+REFERENCE           GENERAL
+LANG_FRENCH         "Général"
+
+REFERENCE           UNKNOWN
+LANG_FRENCH         "Inconnue"
+
+REFERENCE           FIRSTSQUAD
+LANG_FRENCH         "1ère section"
+
+REFERENCE           SECONDSQUAD
+LANG_FRENCH         "2e section"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_FRENCH         "Sélection"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_FRENCH         "Victimes au pistolet"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_FRENCH         "A mains nues"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_FRENCH         "Tir à distance"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_FRENCH         "Ecrasé !"
+
+REFERENCE           HLR_HEADSHOT
+LANG_FRENCH         "Tir en pleine tête"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_FRENCH         "Coup fatal"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_FRENCH         "Victimes multiples"
+
+REFERENCE           BEACON
+LANG_FRENCH         "Balise"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_FRENCH         "Emparez-vous de la balise (étoile jaune) et apportez-la au manoir (carré bleu)."
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_FRENCH         "Empêchez l'Axe de s'emparer de la balise (étoile jaune) et de l'apporter au manoir (carré bleu)."
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_FRENCH         "Axe : emparez-vous de la balise (étoile jaune) et apportez-la au manoir (carré bleu).\nAlliés : empêchez l'Axe de s'emparer de la balise (étoile jaune) et de l'apporter au manoir (carré bleu)."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_FRENCH         "Vous avez été placé dans le camp allemand afin d'équilibrer les équipes."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_FRENCH         "Vous avez été placé dans le camp britannique afin d'équilibrer les équipes."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_FRENCH         "Vous avez été placé dans le camp russe afin d'équilibrer les équipes."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_FRENCH         "Vous avez été placé dans le camp américain afin d'équilibrer les équipes."
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_FRENCH         "Rejoindre le camp des Allemands entraînerait un déséquilibre du nombre de joueurs. Essayez de rejoindre &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_FRENCH         "Rejoindre le camp des Russes entraînerait un déséquilibre du nombre de joueurs. Essayez de rejoindre le camp allemand."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_FRENCH         "Rejoindre le camp des Britanniques entraînerait un déséquilibre du nombre de joueurs. Essayez de rejoindre le camp allemand."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_FRENCH         "Rejoindre le camp des Américains entraînerait un déséquilibre du nombre de joueurs. Essayez de rejoindre le camp allemand."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_FRENCH         "Rejoindre le camp des Allemands entraînerait un déséquilibre du nombre de joueurs."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_FRENCH         "Rejoindre &&1 entraînerait un déséquilibre du nombre de joueurs. Essayez de rejoindre le camp allemand."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_FRENCH         "Rejoindre &&1 entraînerait un déséquilibre du nombre de joueurs."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_FRENCH         "Emparez-vous de la carte de l'artillerie (étoile jaune) et apportez-la au portail en bois de la ferme (carré bleu)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_FRENCH         "Empêchez les Alliés de s'emparer de la carte de l'artillerie (étoile jaune) et de l'apporter au portail en bois de la ferme (carré bleu)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_FRENCH         "Alliés : emparez-vous de la carte de l'artillerie (étoile jaune) et apportez-la au portail en bois de la ferme (carré bleu).\n\nAxe : empêchez les Alliés de s'emparer de la carte de l'artillerie (étoile jaune) et de l'apporter au portail en bois de la ferme (repère bleu)."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_FRENCH         "Emparez-vous de la carte de l'artillerie des Allemands.\nApportez-la au portail en bois de la ferme.\nLa carte de l'artillerie est représentée par l'étoile jaune sur la boussole.\nLe portail en bois est représenté par le carré bleu."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_FRENCH         "Empêchez les Alliés de s'emparer de la carte de l'artillerie (étoile jaune)\net de l'apporter au portail en bois de la ferme (carré bleu).\nLa carte de l'artillerie est représentée par l'étoile jaune sur la boussole.\nLe portail en bois est représenté par le carré bleu."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_FRENCH         "Tuez les autres joueurs."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_FRENCH         "Tuez les joueurs de l'Axe."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_FRENCH         "Tuez les joueurs Alliés."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_FRENCH         "Alliés : tuez les joueurs de l'Axe.\nAxe : tuez les joueurs Alliés."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_FRENCH         "L'Axe a bloqué le Q.G. allié."
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_FRENCH         "Les Alliés ont bloqué le Q.G. de l'Axe."
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_FRENCH         "Les Alliés ont établi leur Q.G."
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_FRENCH         "L'Axe a établi son Q.G."
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_FRENCH         "Marquez des points en vous emparant du drapeau ennemi et en touchant votre propre drapeau dans votre base. La première équipe qui atteint &&1 prises l'emporte."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_FRENCH         "Marquez des points en vous emparant du drapeau ennemi et en touchant votre propre drapeau dans votre base."
+
+REFERENCE           OBJ_TEXT
+LANG_FRENCH         "Marquez des points en défendant les Q.G. neutres pendant 2 minutes ou en détruisant ceux de l'ennemi. La première équipe qui obtient &&1 points l'emporte."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_FRENCH         "Marquez des points en capturant et en défendant des QG neutres pendant 2 minutes ou en détruisant des QG ennemis."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_FRENCH         "Obtenez des points en éliminant d'autres joueurs. Le premier joueur à &&1 l'emporte."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_FRENCH         "Marquez des points en éliminant d'autres joueurs."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_FRENCH         "Obtenez des points en éliminant des joueurs ennemis. Le premier joueur à &&1 l'emporte."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_FRENCH         "Marquez des points en éliminant des joueurs ennemis."
+
+REFERENCE           REINFORCEMENTS
+LANG_FRENCH         "Les renforts vont apparaître dans &&1 seconde(s)."
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_FRENCH         "Renforts : &&1"
+
+REFERENCE           INSTANT
+LANG_FRENCH         "instantané"
+
+REFERENCE           SCORED_ALLIES
+LANG_FRENCH         "Les Alliés ont marqué &&1 points !"
+
+REFERENCE           SCORED_AXIS
+LANG_FRENCH         "L'Axe a marqué &&1 points !"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_FRENCH         "Installation du QG"
+
+REFERENCE           DESTROYING_HQ
+LANG_FRENCH         "Destruction du QG"
+
+REFERENCE           LOSING_HQ
+LANG_FRENCH         "Vous perdez votre QG !"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_FRENCH         "&&1 a tenu la radio pendant la durée maximale de &&2 minutes et &&3 secondes !"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_FRENCH         "&&1 a réussi à défendre son QG !"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_FRENCH         "&&1 a tenu la radio pendant la durée maximale de &&2 secondes !"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_FRENCH         "Les Alliés ont tenu la radio pendant la durée maximale de &&1 minutes !"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_FRENCH         "L'Axe a tenu la radio pendant la durée maximale de &&1 minutes !"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_FRENCH         "Réapparition "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_FRENCH         "Mort jusqu'à la neutralisation du QG"
+
+REFERENCE           MATCHSTARTING
+LANG_FRENCH         "Début de la partie"
+
+REFERENCE           MATCHRESUMING
+LANG_FRENCH         "Reprise de la partie"
+
+REFERENCE           ROUNDDRAW
+LANG_FRENCH         "Match nul"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_FRENCH         "Mission alliée réussie"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_FRENCH         "Mission de l'Axe réussie"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_FRENCH         "Les Alliés ont été décimés."
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_FRENCH         "Les forces de l'Axe ont été décimées !"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_FRENCH         "Temps écoulé"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_FRENCH         "Explosifs placés"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_FRENCH         "Explosifs désamorcés"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_FRENCH         "Détruisez la cible A ou la cible B en y plaçant des explosifs. La première équipe à obtenir &&1 points l'emporte."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_FRENCH         "Détruisez les cibles A ou B en y plaçant des explosifs."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_FRENCH         "Protégez les cibles A et B. Si des explosifs y sont placés, désamorcez-les avant qu'ils n'explosent. La première équipe à obtenir &&1 points l'emporte."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_FRENCH         "Protégez les cibles A et B. Si des explosifs sont placés à l'un de ces endroits, désamorcez-les avant qu'ils n'explosent."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_FRENCH         "Alliés : détruisez la cible A ou la cible B en y plaçant des explosifs.\n\nAxe : protégez les cibles A et B. Si des explosifs y sont placés, désamorcez-les avant qu'ils n'explosent."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_FRENCH         "Alliés : protégez les cibles A et B. Si des explosifs y sont placés, désamorcez-les avant qu'ils n'explosent.\n\nAxe : détruisez la cible A ou la cible B en y plaçant des explosifs."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_FRENCH         "Les Alliés tiennent l'objectif."
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_FRENCH         "L'Axe tient l'objectif."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_FRENCH         "Les Alliés se sont emparés de l'objectif."
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_FRENCH         "L'Axe s'est emparé de l'objectif."
+
+REFERENCE           ALLIESWINMATCH
+LANG_FRENCH         "Les Alliés remportent la partie !"
+
+REFERENCE           AXISWINMATCH
+LANG_FRENCH         "L'Axe remporte la partie ! "
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_FRENCH         "Capture de l'objectif..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_FRENCH         "L'ennemi s'empare de l'objectif !"
+
+REFERENCE           ALLIED_ATTACK
+LANG_FRENCH         "Attaquez l'objectif contrôlé par l'Axe !"
+
+REFERENCE           ALLIED_DEFEND
+LANG_FRENCH         "Défendez l'objectif contre l'assaut de l'Axe !"
+
+REFERENCE           AXIS_ATTACK
+LANG_FRENCH         "Attaquez l'objectif contrôlé par les Alliés !"
+
+REFERENCE           AXIS_DEFEND
+LANG_FRENCH         "Défendez l'objectif contre l'assaut des Alliés !"
+
+REFERENCE           WAITING_MATCH
+LANG_FRENCH         "En attente du début de la partie."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_FRENCH         "Vous êtes le chef du peloton Allié !"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_FRENCH         "Vous êtes le chef du peloton de l'Axe !"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_FRENCH         "%s est le chef de votre équipe."
+
+REFERENCE           LEFT_PLAYS
+LANG_FRENCH         "Stratégie gauche"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_FRENCH         "Stratégie milieu"
+
+REFERENCE           RIGHT_PLAYS
+LANG_FRENCH         "Stratégies droites"
+
+REFERENCE           ALL_PLAYS
+LANG_FRENCH         "Toutes stratégies"
+
+REFERENCE           PREV_PLAY
+LANG_FRENCH         "Stratégie précédente"
+
+REFERENCE           NEXT_PLAY
+LANG_FRENCH         "Stratégie suivante"
+
+REFERENCE           THIS_PLAY
+LANG_FRENCH         "Choisir cette stratégie"
+
+REFERENCE           EDIT_PLAY
+LANG_FRENCH         "Modifier Stratégie"
+
+REFERENCE           NEW_PLAY
+LANG_FRENCH         "Nouvelle stratégie"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_FRENCH         "Nouvelle stratégie gauche"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_FRENCH         "Nouvelle stratégie milieu"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_FRENCH         "Nouvelle stratégie droite"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_FRENCH         "Annuler Nouvelle stratégie"
+
+REFERENCE           NEXT_SQUAD
+LANG_FRENCH         "Section suivante"
+
+REFERENCE           PREV_SQUAD
+LANG_FRENCH         "Section précédente"
+
+REFERENCE           ADD_SQUAD
+LANG_FRENCH         "Ajouter section"
+
+REFERENCE           DELETE_SQUAD
+LANG_FRENCH         "Supprimer section"
+
+REFERENCE           DELETE_YES
+LANG_FRENCH         "Confirmer suppression"
+
+REFERENCE           DELETE_NO
+LANG_FRENCH         "Annuler suppression"
+
+REFERENCE           SAVE_PLAY
+LANG_FRENCH         "Sauvegarder"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_FRENCH         "Placer points"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_FRENCH         "1. Placez un point de passage"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_FRENCH         "2. Placez un point de ralliement"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_FRENCH         "2. Placez un point défensif"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_FRENCH         "3. Supprimez le dernier point placé"
+
+REFERENCE           4_PREV_SQUAD
+LANG_FRENCH         "4. Section précédente"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_FRENCH         "5. Section suivante"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_FRENCH         "6. Annuler les modifications"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_FRENCH         "7. Sauvegarder les modifications"
+
+REFERENCE           RETURN_EDITOR
+LANG_FRENCH         "Retour à la liste des missions"
+
+REFERENCE           PLAY_TYPE
+LANG_FRENCH         "Choisir type de partie"
+
+REFERENCE           ATTACK_PLAY
+LANG_FRENCH         "Attaquer"
+
+REFERENCE           DEFEND_PLAY
+LANG_FRENCH         "Défendez la stratégie"
+
+REFERENCE           TEAM_TYPE
+LANG_FRENCH         "Choisir type d'équipe"
+
+REFERENCE           UPTEAM
+LANG_FRENCH         "Alliés"
+
+REFERENCE           DOWNTEAM
+LANG_FRENCH         "Axe"
+
+REFERENCE           CHOOSE_OBJ
+LANG_FRENCH         "Choisir objectif"
+
+REFERENCE           PREV_OBJ
+LANG_FRENCH         "Objectif précédent"
+
+REFERENCE           NEXT_OBJ
+LANG_FRENCH         "Objectif suivant"
+
+REFERENCE           THIS_OBJ
+LANG_FRENCH         "Cet objectif"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_FRENCH         "Aucune stratégie défensive trouvée."
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_FRENCH         "Aucune stratégie d'attaque trouvée."
+
+REFERENCE           LEFT_SQUAD
+LANG_FRENCH         "Flanc gauche"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_FRENCH         "Attaque de front"
+
+REFERENCE           RIGHT_SQUAD
+LANG_FRENCH         "Flanc droit"
+
+REFERENCE           ONE_SQUAD
+LANG_FRENCH         "Une section"
+
+REFERENCE           TWO_SQUADS
+LANG_FRENCH         "Deux sections"
+
+REFERENCE           THREE_SQUADS
+LANG_FRENCH         "Trois sections"
+
+REFERENCE           LEFT_MIDDLE
+LANG_FRENCH         "Gauche Milieu"
+
+REFERENCE           PINCER
+LANG_FRENCH         "Tenailles"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_FRENCH         "Droite Milieu"
+
+REFERENCE           RALLY_REACHED
+LANG_FRENCH         "Point de ralliement atteint."
+
+REFERENCE           DEFEND_AREA
+LANG_FRENCH         "Défendez cette zone"
+
+REFERENCE           BACK
+LANG_FRENCH         "Retour"
+
+REFERENCE           CLOSE
+LANG_FRENCH         "Fermer"
+
+REFERENCE           WAITING_RESUME
+LANG_FRENCH         "En attente de la reprise de la partie par les joueurs."
+
+REFERENCE           CANT_SWITCH
+LANG_FRENCH         "Impossible de changer d'équipe avant le début de la manche."
+
+REFERENCE           JOINED_AUTO
+LANG_FRENCH         "%s sera assigné à la section A au début de la mission."
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_FRENCH         "Vous rejoindrez la 1ère section à la prochaine manche."
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_FRENCH         "Vous rejoindrez la 2e section à la prochaine manche."
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_FRENCH         "Une section vous sera assignée automatiquement à la prochaine manche."
+
+REFERENCE           JOINED_ONE
+LANG_FRENCH         "%s a rejoint la 1ère section."
+
+REFERENCE           JOINED_TWO
+LANG_FRENCH         "%s a rejoint la 2e section."
+
+REFERENCE           RANK_REQUIRED
+LANG_FRENCH         "Cette arme nécessite un grade de : %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_FRENCH         "Muet"
+
+REFERENCE           MUTED
+LANG_FRENCH         "Muet"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_FRENCH         "Installez puis défendez votre quartier général."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_FRENCH         "Capturez le drapeau ennemi."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_FRENCH         "Détruisez l'objectif."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_FRENCH         "Défendez votre objectif."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_FRENCH         "Eliminez les ennemis."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_FRENCH         "Eliminez l'ennemi."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_FRENCH         "Drapeau ennemi capturé !"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_FRENCH         "Votre drapeau a été capturé"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_FRENCH         "Votre drapeau a été récupéré"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_FRENCH         "Votre drapeau a été pris !"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_FRENCH         "Drapeau ennemi pris !"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_FRENCH         "Apparition des radios dans &&1 secondes"
+
+ENDMARKER

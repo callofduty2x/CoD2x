@@ -1,0 +1,447 @@
+// Spanish translation of CoD2 exe.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_SPANISH        "El servidor está lleno."
+
+REFERENCE           KEYWAIT
+LANG_SPANISH        "Esperando una nueva tecla. Pulsa ESC para cancelar o RETROCESO para borrar."
+
+REFERENCE           KEYCHANGE
+LANG_SPANISH        "Pulsa INTRO o haz CLIC para cambiar"
+
+REFERENCE           YES
+LANG_SPANISH        "Sí"
+
+REFERENCE           ALL
+LANG_SPANISH        "Todos"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_SPANISH        "Esperando respuesta del servidor maestro."
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_SPANISH        "Obteniendo información de &&1 servidores (ESC para cancelar)."
+
+REFERENCE           REFRESHTIME
+LANG_SPANISH        "Tiempo de actualización: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_SPANISH        "La clave de producto es válida."
+
+REFERENCE           CDKEYINVALID
+LANG_SPANISH        "La clave de producto no es válida."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_SPANISH        "La última partida guardada parece haber sido eliminada. Carga otra partida guardada distinta del menú Cargar partida o empieza una partida nueva."
+
+REFERENCE           FAVORITELISTFULL
+LANG_SPANISH        "La lista de favoritos ya está llena."
+
+REFERENCE           FAVORITEADDED
+LANG_SPANISH        "Añadido servidor favorito."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_SPANISH        "Descargando actualización: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_SPANISH        "Conectando a &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_SPANISH        "Esperando conexión...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_SPANISH        "Esperando desafío...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_SPANISH        "Esperando estado de juego..."
+
+REFERENCE           SAYTEAM
+LANG_SPANISH        "decir_equipo"
+
+REFERENCE           SAY
+LANG_SPANISH        "decir"
+
+REFERENCE           GAMESAVED
+LANG_SPANISH        "Partida guardada"
+
+REFERENCE           PLAYERKICKED
+LANG_SPANISH        "Jugador expulsado."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_SPANISH        "No se puede expulsar al anfitrión."
+
+REFERENCE           SERVERKILLED
+LANG_SPANISH        "Servidor muerto."
+
+REFERENCE           SERVERQUIT
+LANG_SPANISH        "El servidor ha desconectado."
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_SPANISH        "El cliente ha pedido desconectarlo de su propia lista de servidores activos."
+
+REFERENCE           ENDOFGAME
+LANG_SPANISH        "fin de la partida"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_SPANISH        "El servidor no tiene CD."
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_SPANISH        "Reiniciando servidor por desbordamiento temporal."
+
+REFERENCE           SERVERRESTARTMISC
+LANG_SPANISH        "Reiniciando servidor por desbordamiento de &&1."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_SPANISH        "Descarga no válida del servidor de actualización."
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_SPANISH        "No ha sido posible descargar &&1 por estar desactivada la descarga automática en el cliente.\n\nTendrás que conseguir este archivo en otra parte para poder conectar a este servidor o activar la descarga automática en tus ajustes."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_SPANISH        "No se puede descargar automáticamente el archivo de juego IWD &&1."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_SPANISH        "No ha sido posible descargar &&1 por estar desactivada la descarga automática en el servidor.\n\nTendrás que conseguir este archivo en otra parte para poder conectar a este servidor puro."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_SPANISH        "No ha sido posible descargar &&1 por estar desactivada la descarga automática en el servidor.\n\nDesactiva la descarga automática en tus ajustes y quizá puedas conectar si tienes el archivo."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_SPANISH        "Archivo &&1 no encontrado en el servidor para descarga automática."
+
+REFERENCE           DISCONNECTED
+LANG_SPANISH        "Esta partida ya no está disponible."
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_SPANISH        "Cliente impuro detectado. ¡Se han encontrado archivos .IWD no válidos!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_SPANISH        "Comandos fiables perdidos"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_SPANISH        "¡No se puede validar como cliente puro!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_SPANISH        "Desbordamiento de órdenes de servidor."
+
+REFERENCE           TIMEDOUT
+LANG_SPANISH        "Tiempo agotado"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_SPANISH        "Desbordamiento de mensajes del servidor."
+
+REFERENCE           FAVORITES
+LANG_SPANISH        "Favoritos"
+
+REFERENCE           NETSOURCE
+LANG_SPANISH        "Fuente: &&1"
+
+REFERENCE           SERVERFILTER
+LANG_SPANISH        "Filtro: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_SPANISH        "(Sin partidas guardadas)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_SPANISH        "Esperando autorización de la clave"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_SPANISH        "Servidor desconectado - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_SPANISH        "Servidor desconectado"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_SPANISH        "Error al inicializar el sistema de sonido Miles.\nEl modo de juego individual no funciona correctamente sin sonido.\nComprueba que tienes instalados los controladores más recientes para tu tarjeta de sonido y DirectX."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_SPANISH        "No ha sido posible cargar &&1."
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_SPANISH        "Comprueba que Call of Duty se está ejecutando desde la carpeta correcta."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_SPANISH        "Sin memoria."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_SPANISH        "Error en el bloque de datos al asignar &&1 megas."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_SPANISH        "No ha sido posible cargar OpenGL. Comprueba que dispones de los controladores más recientes para tu tarjeta de vídeo de la página web del fabricante."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_SPANISH        "No ha sido posible crear una clase de ventana. Se trata de un error de Microsoft Windows(TM) error. Quizá sea necesario reiniciar."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_SPANISH        "No ha sido posible crear una ventana. Se trata de un error de Microsoft Windows(TM) error. Quizá sea necesario reiniciar."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_SPANISH        "Deberías tener instalados los controladores más recientes para tu tarjeta de vídeo, asegurándote de desinstalar antes los controladores antiguos. En caso de disponer ya de los controladores más recientes, deberías desinstalarlos por completo para luego volver a instalarlos. Así se arreglan la mayoría de problemas. Si el juego siguiera sin funcionar, podría deberse a que la tarjeta de vídeo no cumple los requisitos mínimos exigidos. Consulta el archivo "readme" (léame) para más información, incluyendo una lista de tarjetas de vídeo compatibles."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_SPANISH        "Parece que la tarjeta de vídeo no cumple uno o más de los requisitos necesarios para ejecutar Call of Duty."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_SPANISH        "Se ha encontrado OpenGL 1.3 multitextura, pero no ha sido posible inicializarla."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_SPANISH        "Se ha encontrado OpenGL 1.3 multitextura, pero no permite texturas múltiples."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_SPANISH        "Encontrada GL_ARB_multitexture, pero no ha sido posible inicializarla."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_SPANISH        "Encontrada GL_ARB_multitexture, pero no permite texturas múltiples."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_SPANISH        "Esta versión de Microsoft Windows(TM) no es compatible con Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_SPANISH        "No ha sido posible inicializar la actualización."
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_SPANISH        "Error al leer del archivo de diario."
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_SPANISH        "Error al escribir en el archivo de diario."
+
+REFERENCE           ERR_NOT_FOUND
+LANG_SPANISH        "No se ha podido encontrar &&1."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_SPANISH        "No ha sido posible configurar:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_SPANISH        "El archivo hunkusage.dat file está dañado."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_SPANISH        "No ha sido posible crear &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_SPANISH        "No ha sido posible escribir en &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_SPANISH        "No ha sido posible escribir en hunkusage.dat, comprueba que el disco no esté lleno."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_SPANISH        "Desbordamiento de órdenes de cliente."
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_SPANISH        "Se ha perdido un comando fiable."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_SPANISH        "Se ha requerido un comando no recibido."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_SPANISH        "La clave de producto no es válida.\nIntroduce la clave en el menú Opciones multijugador/Accede al menú de clave de producto e intenta volver a conectar al servidor."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_SPANISH        "El mapa &&1 no tiene el número de versión correcto."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_SPANISH        "debería ser"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_SPANISH        "Carpeta de juego no válida"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_SPANISH        "El código de juego (&&1) no ha superado la comprobación de servidor puro."
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_SPANISH        "No ha sido posible iniciar el proceso: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_SPANISH        "No ha sido posible acceder a la URL: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_SPANISH        "Bloqueo total del servidor:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_SPANISH        "La clave de producto ya está siendo utilizada. Intenta volver a conectar más adelante."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_SPANISH        "El servidor no es un servidor demo."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_SPANISH        "El servidor es de una versión distinta:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_SPANISH        "Recibidos datos erróneos de la dirección."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_SPANISH        "Servidor exclusivo para jugadores con ping alto."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_SPANISH        "Servidor exclusivo para jugadores con ping bajo."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_SPANISH        "Desconectado del servidor"
+
+REFERENCE           MONTH_ABV_JANUARY
+LANG_SPANISH        "Ene."
+
+REFERENCE           MONTH_ABV_FEBRUARY
+LANG_SPANISH        "Feb."
+
+REFERENCE           MONTH_ABV_MARCH
+LANG_SPANISH        "Mar."
+
+REFERENCE           MONTH_ABV_APRIL
+LANG_SPANISH        "Abr."
+
+REFERENCE           MONTH_ABV_MAY
+LANG_SPANISH        "May."
+
+REFERENCE           MONTH_ABV_JUN
+LANG_SPANISH        "Jun."
+
+REFERENCE           MONTH_ABV_JUNE
+LANG_SPANISH        "Jun."
+
+REFERENCE           MONTH_ABV_JULY
+LANG_SPANISH        "Jul."
+
+REFERENCE           MONTH_ABV_AUGUST
+LANG_SPANISH        "Ago."
+
+REFERENCE           MONTH_ABV_SEPTEMBER
+LANG_SPANISH        "Sep."
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_SPANISH        "Oct."
+
+REFERENCE           MONTH_ABV_NOVEMBER
+LANG_SPANISH        "Nov."
+
+REFERENCE           MONTH_ABV_DECEMBER
+LANG_SPANISH        "Dic."
+
+REFERENCE           COD_MULTIPLAYER
+LANG_SPANISH        "COD2 Multijugador"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_SPANISH        "Nombre del servidor"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_SPANISH        "Dirección IP"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_SPANISH        "Nombre de partida"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_SPANISH        "Tipo de partida"
+
+REFERENCE           SV_INFO_MAP
+LANG_SPANISH        "Mapa"
+
+REFERENCE           SV_INFO_VERSION
+LANG_SPANISH        "Versión"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_SPANISH        "Vers. protocolo"
+
+REFERENCE           SV_INFO_NUM
+LANG_SPANISH        "núm."
+
+REFERENCE           SV_INFO_SCORE
+LANG_SPANISH        "puntuac."
+
+REFERENCE           SV_INFO_NAME
+LANG_SPANISH        "nombre"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_SPANISH        "Ping máx."
+
+REFERENCE           SV_INFO_MINPING
+LANG_SPANISH        "Ping mín."
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_SPANISH        "Tasa máx."
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_SPANISH        "Protec. saturación"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_SPANISH        "Permitir anónimos"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_SPANISH        "Máx. clientes"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_SPANISH        "Clientes privados"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_SPANISH        "Fuego amigo"
+
+REFERENCE           SV_INFO_KILLCAM
+LANG_SPANISH        "Cámara de muerte"
+
+REFERENCE           SECONDS
+LANG_SPANISH        "seg"
+
+REFERENCE           DOWNLOADING
+LANG_SPANISH        "Descargando:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_SPANISH        "Tiempo restante:"
+
+REFERENCE           TRANS_RATE
+LANG_SPANISH        "Velocidad transferencia:"
+
+REFERENCE           ESTIMATING
+LANG_SPANISH        "estimación"
+
+REFERENCE           OF
+LANG_SPANISH        "de"
+
+REFERENCE           COPIED
+LANG_SPANISH        "copiados"
+
+REFERENCE           BADSERVERADDRESS
+LANG_SPANISH        "Dirección errónea de servidor."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_SPANISH        "Clave de producto incorrecta."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_SPANISH        "Se ha agotado el tiempo para la conexión con el servidor."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_SPANISH        "Con contraseña"
+
+REFERENCE           FAVORITEINLIST
+LANG_SPANISH        "Este servidor ya es un servidor favorito."
+
+REFERENCE           SV_INFO_PURE
+LANG_SPANISH        "Servidor puro"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_SPANISH        "El nombre del servidor está vacío."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_SPANISH        "La dirección del servidor está vacía."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_SPANISH        "Antirretraso"
+
+REFERENCE           SV_INFO_VOICE
+LANG_SPANISH        "Voz"
+
+REFERENCE           TRANSMITERROR
+LANG_SPANISH        "Desconectado a causa de un error de transmisión"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_SPANISH        "Control alcanzado"
+
+REFERENCE           HOSTUNREACH
+LANG_SPANISH        "El anfitrión no responde"
+
+REFERENCE           MATCHENDED
+LANG_SPANISH        "La partida ha finalizado."
+
+REFERENCE           LOSTCONNECTION
+LANG_SPANISH        "Conexión de red perdida"
+
+ENDMARKER

@@ -1,0 +1,120 @@
+// Spanish translation of CoD2 weapon.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           30CAL
+LANG_SPANISH        "Calibre 30"
+
+REFERENCE           SUPPORTGUNNER
+LANG_SPANISH        "Tirador de apoyo"
+
+REFERENCE           BAR
+LANG_SPANISH        "Browning automático"
+
+REFERENCE           BREN
+LANG_SPANISH        "Ametralladora ligera Bren"
+
+REFERENCE           RIFLEMAN
+LANG_SPANISH        "Fusilero"
+
+REFERENCE           M1A1CARBINE
+LANG_SPANISH        "Carabina M1A1"
+
+REFERENCE           M1GARAND
+LANG_SPANISH        "Garand M1"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_SPANISH        "Mosin-Nagant con mira telescópica"
+
+REFERENCE           SNIPER
+LANG_SPANISH        "Francotirador"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_SPANISH        "Tirador"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_SPANISH        "Munición de Mosin Nagant"
+
+REFERENCE           ARMYENGINEER
+LANG_SPANISH        "Ingeniero del Ejército"
+
+REFERENCE           FASTAUTO
+LANG_SPANISH        "Automático rápido"
+
+REFERENCE           SLOWAUTO
+LANG_SPANISH        "Automático lento"
+
+REFERENCE           FULLAUTO
+LANG_SPANISH        "Automático"
+
+REFERENCE           SEMIAUTO
+LANG_SPANISH        "Semiautomático"
+
+REFERENCE           M2FRAGGRENADE
+LANG_SPANISH        "Granada de fragmentación M2"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_SPANISH        "Granada de fragmentación MK1"
+
+REFERENCE           RUSSIANGRENADE
+LANG_SPANISH        "Granada de palo RGD-33"
+
+REFERENCE           SCOPEDKAR98K
+LANG_SPANISH        "Kar98k con mira telescópica"
+
+REFERENCE           HOLDPIN
+LANG_SPANISH        "Anilla"
+
+REFERENCE           COOKOFF
+LANG_SPANISH        "Autodisparo"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_SPANISH        "Médico"
+
+REFERENCE           FRAGGRENADE
+LANG_SPANISH        "Fragm."
+
+REFERENCE           SMOKEGRENADE
+LANG_SPANISH        "Humo"
+
+REFERENCE           SHOTGUN
+LANG_SPANISH        "Escopeta M1897"
+
+REFERENCE           BINOCULARS
+LANG_SPANISH        "Prismáticos"
+
+REFERENCE           GREASEGUN
+LANG_SPANISH        "M3"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_SPANISH        "Lee-Enfield con mira telescópica"
+
+REFERENCE           SCOPEDG43
+LANG_SPANISH        "Gewehr 43 con mira telescópica"
+
+REFERENCE           DEFAULTWEAPON
+LANG_SPANISH        "Arma predeterminada"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_SPANISH        "Granada de humo AN-M8"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_SPANISH        "Granada de humo Nº77 WP"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_SPANISH        "Granada de humo RGD-1"
+
+REFERENCE           POTATO
+LANG_SPANISH        "Patata"
+
+REFERENCE           NO_AMMO
+LANG_SPANISH        "Sin munición"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_SPANISH        "No quedan granadas de fragmentación"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_SPANISH        "No quedan granadas de humo"
+
+ENDMARKER
