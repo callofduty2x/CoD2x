@@ -418,6 +418,43 @@ void SV_DropClient_SendServerCommand_Win32(int type, const char* format, int cmd
 }
 
 
+// Reads the user commands of a client packet. It also saves svs.time as the acknowledge time of the snapshot
+// the packet acknowledges (cl->frames[cl->messageAcknowledge & PACKET_MASK].messageAcked), used by SV_CalcPings.
+// Hooked in SV_ExecuteClientMessage.
+// 08090e34    void SV_UserMove(client_t* cl, msg_t* msg, int32_t delta)
+void SV_UserMove(client_t* cl, msg_t* msg, int delta)
+{
+    // CoD2x: Keep the time of the first acknowledge of a snapshot, like ioquake3.
+    // When the client sends more packets than it gets snapshots (cl_maxpackets above the snapshot rate), each
+    // snapshot is acknowledged by several packets. Vanilla saves the time of every one of them, so the last one
+    // counts and the ping is up to one snapshot interval too high. messageAcked is -1 until the first acknowledge.
+    clientSnapshot_t* frame = &cl->frames[cl->messageAcknowledge & PACKET_MASK];
+    int messageAcked = frame->messageAcked;
+    // CoD2x: End
+
+    // Call the original function
+    #if COD2X_WIN32
+        ASM_CALL(RETURN_VOID, 0x004560b0, 2, EAX(delta), PUSH(cl), PUSH(msg));
+    #endif
+    #if COD2X_LINUX
+        ASM_CALL(RETURN_VOID, 0x08090e34, 3, PUSH(cl), PUSH(msg), PUSH(delta));
+    #endif
+
+    // CoD2x: Restore the time of the first acknowledge
+    if (messageAcked != -1)
+        frame->messageAcked = messageAcked;
+    // CoD2x: End
+}
+
+// 004560b0    void SV_UserMove(int32_t delta @ eax, client_t* cl, msg_t* msg)
+void SV_UserMove_Win32(client_t* cl, msg_t* msg)
+{
+    int delta;
+    ASM( movr, delta, "eax" );
+    SV_UserMove(cl, msg, delta);
+}
+
+
 
 
 void server_unbanAll_command() {
@@ -1414,6 +1451,10 @@ void server_patch()
     patch_call(ADDR(0x00502883, 0x080ff799), (unsigned int)WL(I_CleanStr_Win32, I_CleanStr)); // G_Say
     patch_call(ADDR(0x0050486d, 0x0811084b), (unsigned int)Scr_ConstructMessageString_va); // Scr_ConstructMessageString
     patch_call(ADDR(0x0045488b, 0x0808f197), (unsigned int)WL(SV_DropClient_SendServerCommand_Win32, SV_DropClient_SendServerCommand)); // SV_DropClient
+
+    // Ping from the first acknowledge of a snapshot, not the last one
+    patch_call(ADDR(0x0045649a, 0x0809134d), (unsigned int)WL(SV_UserMove_Win32, SV_UserMove)); // SV_ExecuteClientMessage, delta
+    patch_call(ADDR(0x004564bd, 0x0809136f), (unsigned int)WL(SV_UserMove_Win32, SV_UserMove)); // SV_ExecuteClientMessage, no delta
 
     // Hook the SV_ConnectionlessPacket function
     patch_call(ADDR(0x0045bbc2, 0x08096126), (unsigned int)SV_ConnectionlessPacket);

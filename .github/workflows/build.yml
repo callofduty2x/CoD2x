@@ -73,9 +73,10 @@ jobs:
         with:
           msystem: MINGW32            # 32-bit mingw-w64 (mss32.dll is a 32-bit DLL)
           update: false
+          # nasm comes from the msys repo: MSYS2 dropped mingw-w64-i686-nasm, and the output format is set by -f win32 anyway
           install: >-
             mingw-w64-i686-gcc mingw-w64-i686-cmake mingw-w64-i686-ninja
-            mingw-w64-i686-nasm mingw-w64-i686-binutils zip
+            nasm mingw-w64-i686-binutils zip
       - name: Generate version headers
         run: bash .github/scripts/gen-version.sh "${{ inputs.version }}"
       - name: Build (Release, two-pass for symbols)
