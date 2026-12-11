@@ -55,6 +55,7 @@ extern vec4_t colYellow;
 #define fontBig			        *((fontHandle_t**)0x01979110)
 #define fontConsole		        *((fontHandle_t**)0x01979118)
 #define fontExtraBig            *((fontHandle_t**)0x01979124)
+#define bigDevFont              *((fontHandle_t**)0x014eb500)   // cgs.media.bigDevFont, font of the developer texts (CG_DrawBigDevString)
 
 #define shaderWhite             *((materialHandle_t**)0x00966bfc)
 #define shaderConsole           *((materialHandle_t**)0x00966c00)
@@ -216,6 +217,40 @@ inline screenRect_t drawing_screenRect(float x, float y, float w, float h, int h
     rect.h = h;
     CalcScreenPlacement(&rect.x, &rect.y, &rect.w, &rect.h, horzAlign, vertAlign);
     return rect;
+}
+
+/**
+ * Draws the material stretched over a rectangle of the virtual 640x480 screen, with the texture coordinates s1, t1 .. s2, t2.
+ * The aligns pick the screen edge the rectangle is relative to (see horizontalAlign_e / verticalAlign_e).
+ * Mac: CL_DrawStretchPic(x, y, w, h, horzAlign, vertAlign, s1, t1, s2, t2, color, material). Inlined in the callers in the Windows build
+ * (CalcScreenPlacement + R_AddCmdDrawStretchPic).
+ */
+inline void CL_DrawStretchPic(float x, float y, float w, float h, int horzAlign, int vertAlign, float s1, float t1, float s2, float t2, const float* color, const void* material) {
+    CalcScreenPlacement(&x, &y, &w, &h, horzAlign, vertAlign);
+    R_AddCmdDrawStretchPic(x, y, w, h, s1, t1, s2, t2, color, material);
+}
+
+/**
+ * Draws a developer text (unscaled font) right aligned to the right viewable edge of the screen - the text ends at the edge, there is
+ * no x. y is in units of the 640x480 screen from the top viewable edge. align only moves y: (align & 0xc) == 8 keeps y,
+ * 0xc adds half of the text height, anything else adds the text height. Returns the text height in real pixels.
+ * Mac: CG_DrawDevString(x, y, text, color, align, font, style) - x is not used there either.
+ */
+// 004c2600    int32_t CG_DrawDevString(float y, float* color, int32_t align, int32_t style, char* text @ edi, void* font @ esi)
+inline int CG_DrawDevString(float y, const float* color, int align, int style, const char* text, fontHandle_t* font) {
+    int ret;
+    ASM_CALL(RETURN(ret), 0x004c2600, 4, PUSH(y), PUSH(color), PUSH(align), PUSH(style), EDI(text), ESI(font));
+    return ret;
+}
+
+/**
+ * Draws a white developer text in the big font, see CG_DrawDevString - x is not used, the text is at the right edge.
+ * Mac: CG_DrawBigDevString(float x, float y, char const* text, float alpha, int align). Inlined in the Windows build.
+ */
+inline int CG_DrawBigDevString(float x, float y, const char* text, float alpha, int align) {
+    vec4_t color = { 1.0f, 1.0f, 1.0f, alpha };
+    (void)x;
+    return CG_DrawDevString(y, color, align, 0, text, bigDevFont);
 }
 
 void drawing_frame();

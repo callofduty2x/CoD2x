@@ -350,6 +350,14 @@ inline float* CG_FadeColor(int32_t startMsec, int32_t totalMsec, int32_t fadeMse
     return ret;
 }
 
+// Draws the "Connection Interrupted" text (CGAME_CONNECTIONINTERUPTED, centered at y 100) and the blinking net_disconnect icon
+// (48x48 at 296, 416, shown every other 512 ms) when the oldest user command of the command buffer (current - 127) is newer than the
+// last snapshot - the server did not acknowledge any command for a long time. Does nothing otherwise.
+// 004c7ac0    void CG_DrawDisconnect()
+inline void CG_DrawDisconnect() {
+    ASM_CALL(RETURN_VOID, 0x004c7ac0);
+}
+
 // Allocates the console buffers and message windows, called by the first print when the console is not initialized yet.
 // 004044a0    int32_t Con_OneTimeInit()
 inline void Con_OneTimeInit() {
@@ -486,5 +494,45 @@ inline struct dvar_s* Dvar_SetIntByName(const char* name, int value) {
     ASM_CALL(RETURN(ret), 0x00438e20, 2, PUSH(name), PUSH(value));
     return ret;
 }
+
+// Lagometer of the cgame (cg_draw.c of Quake 3): two ring buffers of LAG_SAMPLES samples
+//  - frame samples, one per rendered frame: cg.time - cg.latestSnapshotTime (CG_AddLagometerFrameInfo, inlined in CG_DrawActiveFrame)
+//  - snapshot samples, one per snapshot: snap->ping and snap->snapFlags, -1 = dropped (CG_AddLagometerSnapshotInfo)
+#define LAG_SAMPLES                 128
+#define SNAPFLAG_RATE_DELAYED       1       // the snapshot was delayed by the rate of the client
+
+typedef struct {
+    int frameSamples[LAG_SAMPLES];
+    int frameCount;
+    int snapshotFlags[LAG_SAMPLES];
+    int snapshotSamples[LAG_SAMPLES];
+    int snapshotCount;
+} lagometer_t;
+static_assert(sizeof(lagometer_t) == 0x608, "sizeof(lagometer_t)");
+
+#define lagometer                   (*((lagometer_t*)0x0166e108))
+
+#define cg_drawLagometer            (*((dvar_t**)0x0166bb7c))           // bool
+#define cg_nopredict                (*((dvar_t**)0x0166bafc))           // bool
+#define cg_synchronousClients       (*((dvar_t**)0x0166bb08))           // bool, dvar g_synchronousClients of the server
+#define cgs_localServer             (*((int*)0x014e5720))               // cgs.localServer, the server runs in this process
+#define cgs_media_whiteMaterial     (*((void**)0x014eb29c))             // cgs.media.whiteMaterial, "white"
+#define cgs_media_lagometerMaterial (*((void**)0x014eb2c0))             // cgs.media.lagometerMaterial, "lagometer"
+
+// Colors of the engine (q_shared.c)
+#define colorRed                    ((float*)0x0059cf68)
+#define colorGreen                  ((float*)0x0059cf78)
+#define colorBlue                   ((float*)0x0059cf98)
+#define colorYellow                 ((float*)0x0059cfb8)
+
+// Last valid snapshot of the client (cl.snap, clSnapshot_t), written by CL_ParseSnapshot
+#define cl_snap_snapFlags           (*((int*)0x0096b66c))
+#define cl_snap_serverTime          (*((int*)0x0096b670))               // server time the snapshot is valid for
+#define cl_snap_messageNum          (*((int*)0x0096b674))               // sequence number of the server message
+#define cl_snap_ping                (*((int*)0x0096b67c))               // time since the newest command the server got was sent, 999 = not known
+#define cl_snap_ps                  (*((playerState_t*)0x0096b684))
+
+// Handle of the render thread (r_smp_backend), NULL = none (renderThreadHandle of win_glimp.c in Quake 3)
+#define renderThreadHandle          (*((HANDLE*)0x00d528e8))
 
 #endif

@@ -244,6 +244,89 @@ void system_getGpuInfo() {
 }
 
 
+// D3DKMT structures of d3dkmthk.h (not in the MinGW headers)
+typedef struct {
+    UINT hAdapter;
+    LUID AdapterLuid;
+    ULONG NumOfSources;
+    BOOL bPrecisePresentRegionsPreferred;
+} system_adapterInfo_t;
+typedef struct {
+    ULONG NumAdapters;
+    system_adapterInfo_t* pAdapters;
+} system_enumAdapters2_t;
+typedef struct {
+    UINT hAdapter;
+    int Type;
+    void* pPrivateDriverData;
+    UINT PrivateDriverDataSize;
+} system_queryAdapterInfo_t;
+typedef struct {
+    UINT hAdapter;
+} system_closeAdapter_t;
+
+typedef LONG (APIENTRY *D3DKMTEnumAdapters2_t)(system_enumAdapters2_t* enumAdapters);
+typedef LONG (APIENTRY *D3DKMTQueryAdapterInfo_t)(const system_queryAdapterInfo_t* queryAdapterInfo);
+typedef LONG (APIENTRY *D3DKMTCloseAdapter_t)(const system_closeAdapter_t* closeAdapter);
+
+#define SYSTEM_KMTQAITYPE_WDDM_2_7_CAPS     70          // D3DKMT_WDDM_2_7_CAPS: bit 0 HwSchSupported, bit 1 HwSchEnabled
+#define SYSTEM_ADAPTERS                     16
+
+/**
+ * State of the hardware-accelerated GPU scheduling, SYSTEM_GPU_SCHEDULING_*. Asked from the graphics drivers: the registry value
+ * (HwSchMode) is missing when the default of the driver is used, and it says nothing about a driver that does not support it.
+ * The setting is used only after a restart of Windows, so it is read once.
+ */
+int system_getGpuScheduling() {
+    static int state = -1;
+    if (state >= 0)
+        return state;
+    state = SYSTEM_GPU_SCHEDULING_UNKNOWN;
+
+    // Windows 8 and newer, the caps since Windows 10 2004 (WDDM 2.7)
+    HMODULE gdi = GetModuleHandleA("gdi32.dll");
+    D3DKMTEnumAdapters2_t enumAdapters = gdi ? (D3DKMTEnumAdapters2_t)(void*)GetProcAddress(gdi, "D3DKMTEnumAdapters2") : NULL;
+    D3DKMTQueryAdapterInfo_t queryAdapterInfo = gdi ? (D3DKMTQueryAdapterInfo_t)(void*)GetProcAddress(gdi, "D3DKMTQueryAdapterInfo") : NULL;
+    D3DKMTCloseAdapter_t closeAdapter = gdi ? (D3DKMTCloseAdapter_t)(void*)GetProcAddress(gdi, "D3DKMTCloseAdapter") : NULL;
+    if (!enumAdapters || !queryAdapterInfo || !closeAdapter)
+        return state;
+
+    system_adapterInfo_t adapters[SYSTEM_ADAPTERS] = {};
+    system_enumAdapters2_t enumInfo = { SYSTEM_ADAPTERS, adapters };
+    if (enumAdapters(&enumInfo) < 0)
+        return state;
+
+    // The setting is one for all graphics cards, the ones that support it follow it (the software renderer does not)
+    bool answered = false, supported = false, enabled = false;
+    for (ULONG i = 0; i < enumInfo.NumAdapters && i < SYSTEM_ADAPTERS; i++) {
+        UINT caps = 0;
+        system_queryAdapterInfo_t query = { adapters[i].hAdapter, SYSTEM_KMTQAITYPE_WDDM_2_7_CAPS, &caps, sizeof(caps) };
+        if (queryAdapterInfo(&query) >= 0) {
+            answered = true;
+            if (caps & 1) {
+                supported = true;
+                if (caps & 2) enabled = true;
+            }
+        }
+        system_closeAdapter_t close = { adapters[i].hAdapter };
+        closeAdapter(&close);
+    }
+
+    if (answered)
+        state = !supported ? SYSTEM_GPU_SCHEDULING_UNSUPPORTED : (enabled ? SYSTEM_GPU_SCHEDULING_ON : SYSTEM_GPU_SCHEDULING_OFF);
+    return state;
+}
+
+const char* system_getGpuSchedulingName(int state) {
+    switch (state) {
+        case SYSTEM_GPU_SCHEDULING_ON:          return "on";
+        case SYSTEM_GPU_SCHEDULING_OFF:         return "off";
+        case SYSTEM_GPU_SCHEDULING_UNSUPPORTED: return "not supported";
+        default:                                return "unknown";
+    }
+}
+
+
 void system_getInfo() {
     // Get Windows version info
     system_getWindowsVersionInfoFromRegistry();

@@ -40,6 +40,7 @@
 #include "../shared/patch.h"
 #include "../shared/logger.h"
 #include "../shared/cod2_dvars.h"
+#include "lagometer.h"
 
 
 // Renderer functions, copied by the engine into the table gfx_funcs (0x0068a1e8) after the renderer is loaded
@@ -520,7 +521,15 @@ static void R_EndFrame()
     }
     // CoD2x: End
 
+    // CoD2x: the lagometer measures the time the main thread waits here for the graphics card
+    lagometer_renderBegin();
+    // CoD2x: End
+
     renderer_gfxOriginalEndFrame();
+
+    // CoD2x: see above
+    lagometer_renderEnd();
+    // CoD2x: End
 
     // CoD2x: a clip rectangle whose end did not fit into the commands of the frame is ended by the first command of the next one
     renderer_clearClip();
