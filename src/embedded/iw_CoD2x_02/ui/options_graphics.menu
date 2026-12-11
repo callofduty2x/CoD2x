@@ -1,0 +1,1636 @@
+#include "ui/menudef.h"
+
+// CoD2x: Graphics with pages, switched by the tabs under the header. All pages are items of this one menu (options_graphics):
+// the Options menu of the game (ui_mp/options.menu, not replaced) closes only the menus it knows when another section is
+// opened, so a page must not be a menu of its own. A tab hides the rows of the other pages (hide gfx_<page>) and shows its
+// own; the condition of a row (dvarTest) is checked on top of that:
+//   Display       video mode, display mode, refresh rate, aspect ratio, antialiasing, renderer, brightness
+//   Quality       texture filter, anisotropy, shadows, dynamic lights, soft smoke, model detail, glow, distortion, sun, polygon offset
+//   Textures      the texture resolutions (the vanilla page options_graphics_texture)
+//   Performance   max FPS, frame sleep type, timer resolution, process priority, processors, sync every frame, dual video
+//                 cards, CPU / GPU sync, brass, wall marks, Find Best Settings (fpstune)
+// The rows keep the order of the vanilla menu. A row is never hidden by a setting, it is disabled when it does nothing: anisotropy
+// without the anisotropic filter, transparency antialiasing without antialiasing, CPU / GPU sync with r_multiGpu (the renderer
+// turns it off then), and the rows the DirectX 7 renderer does not have (shadows, dynamic lights, soft smoke, glow - the glow
+// pass is skipped for dx7). The label is dimmed by enableDvar / disableDvar and the control is replaced by a gray copy that
+// can not be clicked (the engine paints the value of a disabled control in its normal color). The color of the bomb
+// (r_objectiveColorDx7Min / Max) is in Game Settings - General (ui_mp/options_multi.menu).
+// Settings that need vid_restart are kept in their ui_ copies (ui/options_graphics.cfg) and applied by Apply, which is shared
+// by all pages (ui/options_graphics_set.cfg also applies the texture resolutions). The other rows change their dvar at once.
+
+#define GFX_LABEL_STYLE origin OPTIONS_ITEM_ORIGIN textstyle OPTIONS_ITEM_TEXT_STYLE textalign OPTIONS_ITEM_ALIGN textalignx OPTIONS_ITEM_ALIGN_X textaligny OPTIONS_ITEM_ALIGN_Y textscale OPTIONS_CONTROL_TXTSCALE style WINDOW_STYLE_FILLED backcolor OPTIONS_CONTROL_BACKCOLOR forecolor OPTIONS_CONTROL_FORECOLOR
+#define GFX_CONTROL_STYLE origin OPTIONS_ITEM_ORIGIN textstyle OPTIONS_ITEM_TEXT_STYLE textalign OPTIONS_ITEM_ALIGN textalignx OPTIONS_BIND_ALIGN_X textaligny OPTIONS_ITEM_ALIGN_Y textscale OPTIONS_CONTROL_TXTSCALE style WINDOW_STYLE_FILLED backcolor OPTIONS_CONTROL_BACKCOLOR forecolor OPTIONS_CONTROL_FORECOLOR
+#define GFX_TAB_COLOR .9 .9 .9 1
+#define GFX_TAB_ACTIVE_COLOR UI_FOCUS_COLOR
+#define GFX_TAB_BACKCOLOR 0 0 0 .35
+#define GFX_TAB_ACTIVE_BACKCOLOR .35 .27 .08 .55
+#define GFX_TAB_BORDERCOLOR .6 .6 .6 .35
+#define GFX_DISABLED_COLOR .5 .5 .5 1	// disablecolor of the menu
+#define GFX_FPSTUNE_COLOR 1 .8 .1 1	// Find Best Settings: yellow
+
+{
+menuDef
+{
+	name options_graphics
+	fullScreen 0
+	rect OPTIONS_WINDOW_POS OPTIONS_WINDOW_SIZE
+	focusColor GLOBAL_FOCUSED_COLOR
+	disablecolor GFX_DISABLED_COLOR
+	soundloop ""
+	onOpen
+	{
+		uiScript loadControls;
+		exec "exec ui/options_graphics.cfg";
+
+		exec "set ui_lod -1\n";
+		execOnDvarFloatValue r_lodscale 4 "set ui_lod 4";	// extra low
+		execOnDvarFloatValue r_lodscale 2 "set ui_lod 3";	// low
+		execOnDvarFloatValue r_lodscale 1 "set ui_lod 2";	// normal
+
+		execOnDvarFloatValue r_zfeather 0 "set ui_zfeather 0";	// off
+		execOnDvarFloatValue r_zfeather 1 "set ui_zfeather 1";	// world
+		execOnDvarFloatValue r_depthPrepassModels 1 "set ui_zfeather 2";	// everything
+		setdvar ui_background_gradient_show "1";
+		hide graphicsapply;
+
+		// CoD2x: the first page
+		hide gfx_display;
+		hide gfx_quality;
+		hide gfx_textures;
+		hide gfx_performance;
+		show gfx_display;
+		hide gfx_fpstune;
+		setdvar ui_gfx_page "display";
+	}
+	onClose
+	{
+		// Put appropriate settings back into the lod dvars
+		execOnDvarIntValue ui_lod 4 "set r_lodscale 4;set r_lodbias -200"; // extra low
+		execOnDvarIntValue ui_lod 3 "set r_lodscale 2;set r_lodbias -100"; // low
+		execOnDvarIntValue ui_lod 2 "set r_lodscale 1;set r_lodbias 0";	// normal
+
+		execOnDvarIntValue ui_zfeather 0 "set r_zfeather 0;set r_depthPrepassModels 0";	// off
+		execOnDvarIntValue ui_zfeather 1 "set r_zfeather 1;set r_depthPrepassModels 0";	// world
+		execOnDvarIntValue ui_zfeather 2 "set r_zfeather 1;set r_depthPrepassModels 1";	// everything
+	}
+	onESC
+	{
+		close options_menu;
+	}
+
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		origin HEADER_ORIGIN
+		forecolor 1 1 1 1
+		text "@MENU_GRAPHICS"
+		textfont UI_FONT_NORMAL
+		textscale HEADER_SIZE
+		visible 1
+		decoration
+	}
+
+	// Tabs of the pages: boxes of the same width. Over the tab of the shown page (ui_gfx_page) its lit twin is drawn,
+	// in GFX_TAB_ACTIVE_COLOR / GFX_TAB_ACTIVE_BACKCOLOR - a decoration, the clicks go to the tab under it.
+	itemDef
+	{
+		name tab_display
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_DISPLAY"
+		rect 0 -4 73 17
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_CENTER
+		textalignx 36.5
+		textaligny 13
+		textscale .25
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordersize 1
+		bordercolor GFX_TAB_BORDERCOLOR
+		visible 1
+		backcolor GFX_TAB_BACKCOLOR
+		forecolor GFX_TAB_COLOR
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; hide gfx_display; hide gfx_quality; hide gfx_textures; hide gfx_performance; show gfx_display; hide gfx_fpstune; setdvar ui_gfx_page "display"; }
+	}
+	itemDef
+	{
+		name tab_display_active
+		text "@COD2X_DISPLAY"
+		rect 0 -4 73 17
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_CENTER
+		textalignx 36.5
+		textaligny 13
+		textscale .25
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordersize 1
+		bordercolor GFX_TAB_BORDERCOLOR
+		visible 1
+		backcolor GFX_TAB_ACTIVE_BACKCOLOR
+		forecolor GFX_TAB_ACTIVE_COLOR
+		dvarTest "ui_gfx_page"
+		showDvar { "display" }
+		decoration
+	}
+	itemDef
+	{
+		name tab_quality
+		type ITEM_TYPE_BUTTON
+		text "@MENU_QUALITY"
+		rect 77 -4 73 17
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_CENTER
+		textalignx 36.5
+		textaligny 13
+		textscale .25
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordersize 1
+		bordercolor GFX_TAB_BORDERCOLOR
+		visible 1
+		backcolor GFX_TAB_BACKCOLOR
+		forecolor GFX_TAB_COLOR
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; hide gfx_display; hide gfx_quality; hide gfx_textures; hide gfx_performance; show gfx_quality; hide gfx_fpstune; setdvar ui_gfx_page "quality"; }
+	}
+	itemDef
+	{
+		name tab_quality_active
+		text "@MENU_QUALITY"
+		rect 77 -4 73 17
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_CENTER
+		textalignx 36.5
+		textaligny 13
+		textscale .25
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordersize 1
+		bordercolor GFX_TAB_BORDERCOLOR
+		visible 1
+		backcolor GFX_TAB_ACTIVE_BACKCOLOR
+		forecolor GFX_TAB_ACTIVE_COLOR
+		dvarTest "ui_gfx_page"
+		showDvar { "quality" }
+		decoration
+	}
+	itemDef
+	{
+		name tab_textures
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_TEXTURES"
+		rect 154 -4 73 17
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_CENTER
+		textalignx 36.5
+		textaligny 13
+		textscale .25
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordersize 1
+		bordercolor GFX_TAB_BORDERCOLOR
+		visible 1
+		backcolor GFX_TAB_BACKCOLOR
+		forecolor GFX_TAB_COLOR
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; hide gfx_display; hide gfx_quality; hide gfx_textures; hide gfx_performance; show gfx_textures; hide gfx_fpstune; setdvar ui_gfx_page "textures"; }
+	}
+	itemDef
+	{
+		name tab_textures_active
+		text "@COD2X_TEXTURES"
+		rect 154 -4 73 17
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_CENTER
+		textalignx 36.5
+		textaligny 13
+		textscale .25
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordersize 1
+		bordercolor GFX_TAB_BORDERCOLOR
+		visible 1
+		backcolor GFX_TAB_ACTIVE_BACKCOLOR
+		forecolor GFX_TAB_ACTIVE_COLOR
+		dvarTest "ui_gfx_page"
+		showDvar { "textures" }
+		decoration
+	}
+	itemDef
+	{
+		name tab_performance
+		type ITEM_TYPE_BUTTON
+		text "@MENU_PERFORMANCE"
+		rect 231 -4 73 17
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_CENTER
+		textalignx 36.5
+		textaligny 13
+		textscale .25
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordersize 1
+		bordercolor GFX_TAB_BORDERCOLOR
+		visible 1
+		backcolor GFX_TAB_BACKCOLOR
+		forecolor GFX_TAB_COLOR
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; hide gfx_display; hide gfx_quality; hide gfx_textures; hide gfx_performance; show gfx_performance; show gfx_fpstune; setdvar ui_gfx_page "performance"; }
+	}
+	itemDef
+	{
+		name tab_performance_active
+		text "@MENU_PERFORMANCE"
+		rect 231 -4 73 17
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_CENTER
+		textalignx 36.5
+		textaligny 13
+		textscale .25
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordersize 1
+		bordercolor GFX_TAB_BORDERCOLOR
+		visible 1
+		backcolor GFX_TAB_ACTIVE_BACKCOLOR
+		forecolor GFX_TAB_ACTIVE_COLOR
+		dvarTest "ui_gfx_page"
+		showDvar { "performance" }
+		decoration
+	}
+
+	// ---------------------------------------------------------------------------------------------------------------
+	// Display
+	// ---------------------------------------------------------------------------------------------------------------
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_BUTTON
+		text "@MENU_VIDEO_MODE"
+		rect 0 20 1 13
+		GFX_LABEL_STYLE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_DVARENUM
+		text " "
+		dvar "ui_r_mode"
+		dvarEnumList "r_mode"
+		rect 0 20 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	// r_fullscreen can be changed by CoD2x only (window.cpp), so only in the multiplayer (the single player loads this file too)
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_DISPLAY_MODE"
+		rect 0 35 1 13
+		GFX_LABEL_STYLE
+		visible 1
+		dvartest "ui_multiplayer"
+		showDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_fullscreen"
+		dvarFloatList { "@MENU_FULLSCREEN" 1 "@COD2X_WINDOWED" 0 }
+		rect 0 35 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 1
+		dvartest "ui_multiplayer"
+		showDvar { "1" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_BUTTON
+		text "@MENU_SCREEN_REFRESH_RATE"
+		rect 0 50 1 13
+		GFX_LABEL_STYLE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_DVARENUM
+		text " "
+		dvar "ui_r_displayrefresh"
+		dvarEnumList "r_displayRefresh"
+		rect 0 50 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_BUTTON
+		text "@MENU_ASPECT_RATIO"
+		rect 0 65 1 13
+		GFX_LABEL_STYLE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_aspectratio"
+		dvarStrList { "@MENU_AUTO", "auto", "@MENU_STANDARD", "standard", "@MENU_WIDE_16_10", "wide 16:10", "@MENU_WIDE_16_9", "wide 16:9" }
+		rect 0 65 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_BUTTON
+		text "@MENU_ANTIALIASING"
+		rect 0 80 1 13
+		GFX_LABEL_STYLE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_aasamples"
+		dvarFloatList { "@MENU_OFF" 1 "@MENU_2X" 2 "@MENU_4X" 4 }
+		rect 0 80 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	// r_aaAlpha: antialiasing of alpha tested surfaces (foliage, fences), only with multisampling and a driver that has it; applied at once
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_TRANSPARENCY_AA"
+		rect 0 95 1 13
+		GFX_LABEL_STYLE
+		visible 1
+		dvartest "ui_r_aasamples"
+		disableDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "r_aaAlpha"
+		dvarStrList { "@MENU_OFF", "off", "@COD2X_DITHER", "dither (fast)", "@COD2X_SUPERSAMPLE", "supersample (nice)" }
+		rect 0 95 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 1
+		dvartest "ui_r_aasamples"
+		hideDvar { "1" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "r_aaAlpha"
+		dvarStrList { "@MENU_OFF", "off", "@COD2X_DITHER", "dither (fast)", "@COD2X_SUPERSAMPLE", "supersample (nice)" }
+		rect 0 95 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 1
+		dvartest "ui_r_aasamples"
+		showDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_BUTTON
+		text "@MENU_RENDERING_METHOD_PREFERENCE"
+		rect 0 110 1 13
+		GFX_LABEL_STYLE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_rendererpreference"
+		dvarStrList { "@MENU_AUTO", "none", "@MENU_DIRECTX_7", "dx7", "@MENU_DIRECTX_9", "dx9" }
+		rect 0 110 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	// Brightness: two sliders like the vanilla menu, by r_ignorehwgamma, with the value next to them
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_BUTTON
+		text "@MENU_BRIGHTNESS"
+		rect 0 125 1 13
+		GFX_LABEL_STYLE
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "r_gamma" 1 0.5 3
+		rect 0 123 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 1
+		dvartest "r_ignorehwgamma"
+		showDvar { "1" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_display
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "r_gamma" 1 0.5 3
+		rect 280 125 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		dvartest "r_ignorehwgamma"
+		showDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_display
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "r_gamma" 1.3 0.5 3
+		rect 0 123 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 1
+		dvartest "r_ignorehwgamma"
+		showDvar { "0" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_display
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "r_gamma" 1.3 0.5 3
+		rect 280 125 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT // the value is drawn after the text of the item - its start stays at one place
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		dvartest "r_ignorehwgamma"
+		showDvar { "0" }
+		decoration
+	}
+
+	// ---------------------------------------------------------------------------------------------------------------
+	// Quality
+	// ---------------------------------------------------------------------------------------------------------------
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@MENU_TEXTURE_FILTER"
+		rect 0 20 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_texturemode"
+		dvarStrList { "@MENU_BILINEAR", "bilinear", "@MENU_TRILINEAR", "trilinear", "@MENU_ANISOTROPIC", "anisotropic" }
+		rect 0 20 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	// r_anisotropy: used by the anisotropic filter only, applied at once
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_ANISOTROPY"
+		rect 0 35 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "ui_r_texturemode"
+		enableDvar { "anisotropic" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "r_anisotropy"
+		dvarFloatList { "2x" 2 "4x" 4 "8x" 8 "16x" 16 }
+		rect 0 35 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "ui_r_texturemode"
+		showDvar { "anisotropic" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "r_anisotropy"
+		dvarFloatList { "2x" 2 "4x" 4 "8x" 8 "16x" 16 }
+		rect 0 35 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "ui_r_texturemode"
+		hideDvar { "anisotropic" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@MENU_SHADOWS"
+		rect 0 50 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		disableDvar { "dx7" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "ui_sc_enable"
+		rect 0 50 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		hideDvar { "dx7" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "ui_sc_enable"
+		rect 0 50 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "r_rendererInUse"
+		showDvar { "dx7" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@MENU_NUMBER_OF_DYNAMIC_LIGHTS"
+		rect 0 65 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		disableDvar { "dx7" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "r_dlightlimit"
+		dvarFloatList { "@MENU_OFF" 0 "@MENU_LOW" 2 "@MENU_NORMAL" 4 "@MENU_HIGH" 8 }
+		rect 0 65 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		hideDvar { "dx7" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "r_dlightlimit"
+		dvarFloatList { "@MENU_OFF" 0 "@MENU_LOW" 2 "@MENU_NORMAL" 4 "@MENU_HIGH" 8 }
+		rect 0 65 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "r_rendererInUse"
+		showDvar { "dx7" }
+		decoration
+	}
+	// Soft smoke: ui_zfeather is applied to r_zFeather and r_depthPrepassModels by onClose
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@MENU_ZFEATHER_SMOKE"
+		rect 0 80 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		disableDvar { "dx7" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_zfeather"
+		dvarFloatList { "@MENU_OFF" 0 "@MENU_WORLD_ONLY" 1 "@MENU_EVERYTHING" 2 }
+		rect 0 80 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		hideDvar { "dx7" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_zfeather"
+		dvarFloatList { "@MENU_OFF" 0 "@MENU_WORLD_ONLY" 1 "@MENU_EVERYTHING" 2 }
+		rect 0 80 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "r_rendererInUse"
+		showDvar { "dx7" }
+		decoration
+	}
+	// Model Detail: r_lodScale reversed (menu_dvar.cpp), 0 = r_lodScale 1, the LODs of the game, 1 = r_lodScale 0, the best model in every distance - also the players; archived by CoD2x, applied at once
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@MENU_MODEL_DETAIL"
+		rect 0 95 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "ui_multiplayer"
+		showDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "1-r_lodScale" 0 0 1
+		rect 0 93 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "ui_multiplayer"
+		showDvar { "1" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "1-r_lodScale" 0 0 1
+		rect 280 95 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 0
+		dvartest "ui_multiplayer"
+		showDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@MENU_NUMBER_OF_CORPSES"
+		rect 0 95 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "ui_multiplayer"
+		showDvar { "0" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ai_corpsecount"
+		dvarFloatList { "@MENU_TINY" 3 "@MENU_SMALL" 5 "@MENU_MEDIUM" 10 "@MENU_LARGE" 20 "@MENU_INSANE" 64 }
+		rect 0 95 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "ui_multiplayer"
+		showDvar { "0" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// r_glow: the bloom pass over the whole screen, skipped by the renderer for dx7
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_GLOW"
+		rect 0 110 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		disableDvar { "dx7" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "r_glow"
+		rect 0 110 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		hideDvar { "dx7" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "r_glow"
+		rect 0 110 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "r_rendererInUse"
+		showDvar { "dx7" }
+		decoration
+	}
+	// r_distortion: heat and explosion distortion - a copy of the screen while it is seen; dx7 has no technique for it (materials_dx7/techniquesets/distortion.techset is empty)
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_DISTORTION"
+		rect 0 125 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		disableDvar { "dx7" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "r_distortion"
+		rect 0 125 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		hideDvar { "dx7" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "r_distortion"
+		rect 0 125 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "r_rendererInUse"
+		showDvar { "dx7" }
+		decoration
+	}
+	// r_drawSun: the sun and its flare, not drawn by the renderer for dx7
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_SUN"
+		rect 0 140 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		disableDvar { "dx7" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "r_drawSun"
+		rect 0 140 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "r_rendererInUse"
+		hideDvar { "dx7" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "r_drawSun"
+		rect 0 140 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "r_rendererInUse"
+		showDvar { "dx7" }
+		decoration
+	}
+	// r_polygonOffsetScale / Bias: how far decals (bullet holes, marks) are moved to the camera - against flickering decals
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_POLYGON_OFFSET_SCALE"
+		rect 0 155 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "r_polygonOffsetScale" -1 -4 4
+		rect 0 153 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "r_polygonOffsetScale" -1 -4 4
+		rect 280 155 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_POLYGON_OFFSET_BIAS"
+		rect 0 170 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_quality
+		type ITEM_TYPE_SLIDER
+		text " "
+		dvarfloat "r_polygonOffsetBias" -1 -16 16
+		rect 0 168 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_quality
+		text ""
+		type ITEM_TYPE_DECIMALFIELD
+		dvarfloat "r_polygonOffsetBias" -1 -16 16
+		rect 280 170 65 12
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_RIGHT
+		textalignx 0
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		textscale OPTIONS_CONTROL_TXTSCALE
+		style WINDOW_STYLE_FILLED
+		backcolor OPTIONS_CONTROL_BACKCOLOR
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 0
+		decoration
+	}
+
+	// ---------------------------------------------------------------------------------------------------------------
+	// Textures (the vanilla page options_graphics_texture), the resolutions are enabled with Manual
+	// ---------------------------------------------------------------------------------------------------------------
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_BUTTON
+		text "@MENU_TEXTURE_QUALITY"
+		rect 0 20 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_picmip_manual"
+		dvarFloatList { "@MENU_AUTOMATIC" 0 "@MENU_MANUAL" 1 }
+		rect 0 20 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_BUTTON
+		text "@MENU_TEXTURE_RESOLUTION"
+		rect 0 35 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "ui_r_picmip_manual"
+		enableDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_picmip"
+		dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
+		rect 0 35 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "ui_r_picmip_manual"
+		showDvar { "1" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_picmip"
+		dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
+		rect 0 35 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "ui_r_picmip_manual"
+		hideDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_BUTTON
+		text "@MENU_NORMAL_MAP_RESOLUTION"
+		rect 0 50 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "ui_r_picmip_manual"
+		enableDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_picmip_bump"
+		dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
+		rect 0 50 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "ui_r_picmip_manual"
+		showDvar { "1" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_picmip_bump"
+		dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
+		rect 0 50 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "ui_r_picmip_manual"
+		hideDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_BUTTON
+		text "@MENU_SPECULAR_MAP_RESOLUTION"
+		rect 0 65 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "ui_r_picmip_manual"
+		enableDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_picmip_spec"
+		dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
+		rect 0 65 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "ui_r_picmip_manual"
+		showDvar { "1" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	itemDef
+	{
+		name gfx_textures
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "ui_r_picmip_spec"
+		dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
+		rect 0 65 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "ui_r_picmip_manual"
+		hideDvar { "1" }
+		decoration
+	}
+
+	// ---------------------------------------------------------------------------------------------------------------
+	// Performance
+	// ---------------------------------------------------------------------------------------------------------------
+	// com_maxfps: a competitive server limits it to 125 - 250 (competitive.cpp)
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_MAX_FPS"
+		rect 0 20 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "com_maxfps"
+		dvarFloatList { "60" 60 "85" 85 "100" 100 "125" 125 "250" 250 "333" 333 "500" 500 "1000" 1000 "@MENU_UNLIMITED" 0 }
+		rect 0 20 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// com_frameSleepType: how the game waits for the next frame (frame_limiter.cpp) - the clock and Sleep(0) of the game, a precise clock, or a precise clock with a sleep
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_FRAME_SLEEP_TYPE"
+		rect 0 35 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "com_frameSleepType"
+		dvarFloatList { "@COD2X_FRAME_SLEEP_GAME" 0 "@COD2X_FRAME_SLEEP_PRECISE" 1 "@COD2X_FRAME_SLEEP_SLEEP" 2 }
+		rect 0 35 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// com_timerResolution: the timer of Windows, 1 ms or 0.5 ms (timer.cpp). Also with the precise frame sleep types, which do not wait on it: it is the clock of all waits of the process
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_TIMER_RESOLUTION"
+		rect 0 50 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "com_timerResolution"
+		dvarFloatList { "1 ms" 0 "0.5 ms" 1 }
+		rect 0 50 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// com_priority: the priority of the process (affinity.cpp), 0 = the one it was started with (normal)
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_PROCESS_PRIORITY"
+		rect 0 65 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "com_priority"
+		dvarFloatList { "@MENU_NORMAL" 0 "@COD2X_ABOVE_NORMAL" 1 "@MENU_HIGH" 2 }
+		rect 0 65 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// com_affinity: the processors the game runs on (affinity.cpp); a choice the computer does not have is taken as all processors
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_PROCESSORS"
+		rect 0 80 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "com_affinity"
+		dvarFloatList { "@COD2X_PROCESSORS_ALL" 0 "@COD2X_PROCESSORS_PERFORMANCE" 1 "@COD2X_PROCESSORS_NO_HT" 2 "@COD2X_PROCESSORS_PERFORMANCE_NO_HT" 3 }
+		rect 0 80 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@MENU_SYNC_EVERY_FRAME"
+		rect 0 95 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "ui_r_swapinterval"
+		rect 0 95 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; show graphicsapply; }
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@MENU_OPTIMIZE_FOR_DUAL_VIDEO_CARDS"
+		rect 0 110 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "r_multiGpu"
+		rect 0 110 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	// r_gpuSync: how far the CPU can be ahead of the GPU (input lag against FPS); r_multiGpu turns it off, made archived by CoD2x
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@COD2X_GPU_SYNC"
+		rect 0 125 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		dvartest "r_multiGpu"
+		disableDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "r_gpuSync"
+		dvarStrList { "@COD2X_ADAPTIVE", "adaptive", "@COD2X_FRAME_START", "beginning", "@COD2X_BEFORE_PRESENT", "beforePresent", "@MENU_OFF", "off" }
+		rect 0 125 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		dvartest "r_multiGpu"
+		hideDvar { "1" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "r_gpuSync"
+		dvarStrList { "@COD2X_ADAPTIVE", "adaptive", "@COD2X_FRAME_START", "beginning", "@COD2X_BEFORE_PRESENT", "beforePresent", "@MENU_OFF", "off" }
+		rect 0 125 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		forecolor GFX_DISABLED_COLOR
+		visible 0
+		dvartest "r_multiGpu"
+		showDvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@MENU_EJECTING_BRASS"
+		rect 0 140 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "cg_brass"
+		rect 0 140 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_BUTTON
+		text "@MENU_WALL_MARKS"
+		rect 0 155 1 13
+		GFX_LABEL_STYLE
+		visible 0
+		decoration
+	}
+	itemDef
+	{
+		name gfx_performance
+		type ITEM_TYPE_YESNO
+		text " "
+		dvar "cg_marks"
+		rect 0 155 OPTIONS_BIND_SIZE
+		GFX_CONTROL_STYLE
+		visible 0
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+
+	// Find Best Settings: the command fpstune measures the FPS with every combination of the rows above (timer,
+	// frame sleep type, priority, processors) on a listen server and keeps the best values. It loads a map, so a popup asks first.
+	// Under the place of Apply (shown only after a change), both centered.
+	// Disabled with a mod (fs_game), fpstune refuses to run then.
+	// Yellow, its text pulsing (ITEM_TEXTSTYLE_BLINK of the game), so it is noticed.
+	itemDef
+	{
+		name gfx_fpstune
+		text "@COD2X_FIND_BEST_SETTINGS"
+		type ITEM_TYPE_BUTTON
+		textscale .35
+		style UI_BUTTON_STYLE
+		textstyle ITEM_TEXTSTYLE_BLINK
+		rect 65 225 150 20
+		origin OPTIONS_ITEM_ORIGIN
+		textalign 1
+		textalignx 75
+		textaligny 14
+		forecolor GFX_FPSTUNE_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		visible 0
+		border UI_BUTTON_BORDER
+		bordercolor GFX_FPSTUNE_COLOR
+		dvarTest "fs_game"
+		enableDvar { "" }
+		action { play "mouse_click"; open cod2x_fpstune_confirm; }
+		mouseEnter { setitemcolor gfx_fpstune backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor gfx_fpstune backcolor UI_BUTTON_BACK_COLOR }
+	}
+
+	// Apply of the settings in the ui_ copies (vid_restart), shown by a change on any page; two buttons like the vanilla menu:
+	// a listen server can not be restarted the same way
+	itemDef
+	{
+		name graphicsapply
+		text "@MENU_APPLY"
+		type ITEM_TYPE_BUTTON
+		textscale .35
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 90 195 100 20
+		origin OPTIONS_ITEM_ORIGIN
+		textalign 1
+		textalignx 50
+		textaligny 14
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		visible 0
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		dvarTest "sv_running"
+		showDvar { "1" }
+		action { play "mouse_click"; uiScript openMenuOnDvar g_reloading 0 vid_restart_popmenu_listen; uiScript openMenuOnDvarNot g_reloading 0 vid_restart_popmenu_dead; }
+		mouseEnter { setitemcolor graphicsapply backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor graphicsapply backcolor UI_BUTTON_BACK_COLOR }
+	}
+	itemDef
+	{
+		name graphicsapply
+		text "@MENU_APPLY"
+		type ITEM_TYPE_BUTTON
+		textscale .35
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 90 195 100 20
+		origin OPTIONS_ITEM_ORIGIN
+		textalign 1
+		textalignx 50
+		textaligny 14
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		visible 0
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		dvarTest "sv_running"
+		hideDvar { "1" }
+		action { play "mouse_click"; open vid_restart_popmenu; }
+		mouseEnter { setitemcolor graphicsapply backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor graphicsapply backcolor UI_BUTTON_BACK_COLOR }
+	}
+}
+
+// CoD2x: Find Best Settings asks first - fpstune loads the map mp_toujane with bots (it leaves a server) and measures for about
+// two minutes; the game must not be touched meanwhile.
+menuDef
+{
+	name cod2x_fpstune_confirm
+	fullscreen 0
+	rect 110 175 420 120
+	focusColor GLOBAL_FOCUSED_COLOR
+	style 1
+	border 1
+	popup
+	onESC
+	{
+		close cod2x_fpstune_confirm;
+	}
+	itemDef
+	{
+		rect 0 0 420 120
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .5 .5 .5 .5
+		forecolor 1 1 1 1
+		backcolor 0 0 0 .9
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		rect 2 2 416 22
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .1 .1 .1 .2
+		forecolor 1 1 1 1
+		backcolor 1 1 .3 .3
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@COD2X_FIND_BEST_SETTINGS"
+		style 0
+		textscale .3
+		textstyle 3
+		rect 210 19 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@COD2X_FPSTUNE_CONFIRM_1"
+		style 0
+		textscale .25
+		textstyle 3
+		rect 210 48 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@COD2X_FPSTUNE_CONFIRM_2"
+		style 0
+		textscale .25
+		textstyle 3
+		rect 210 64 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name fpstuneconfirm_yes
+		text "@MENU_YES"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 120 88 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor fpstuneconfirm_yes backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor fpstuneconfirm_yes backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; close cod2x_fpstune_confirm; exec "fpstune"; }
+	}
+	itemDef
+	{
+		name fpstuneconfirm_no
+		text "@MENU_NO"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 230 88 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor fpstuneconfirm_no backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor fpstuneconfirm_no backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; close cod2x_fpstune_confirm; }
+	}
+}
+}

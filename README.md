@@ -160,8 +160,8 @@ It focuses on fixing bugs and adding new features to the game.
   - `com_autoaffinity 1` (default) - use all available CPU cores
   - `com_autoaffinity 0` - do not automatically set CPU affinity
 - Fixed sounds of invisible players caused by PVS
-- Changeable LODs (Level of Detail) for models
-  - `r_lodScale <value>`
+- Changeable LODs (Level of Detail) for models, also the players
+  - `r_lodScale <value>` (0 - 1, saved in the config), in the menu Graphics -> Quality -> Model Detail
     - `r_lodScale 1` (default) - original LODs
     - `r_lodScale 0.5` - better model detail in distance
     - `r_lodScale 0` - best model detail in distance
@@ -220,6 +220,14 @@ It focuses on fixing bugs and adding new features to the game.
   - the forms can be combined: `"1-name[index]/divisor"` shows `(1 - the number) / divisor`; the offset starts with a digit or `.` (`1-`, `0.5-`, `100-`)
   - a plain float cvar works like in vanilla; a cvar or a number that does not exist shows 0 and is not set
 - CoD2x settings in the options menu (multiplayer)
+  - Graphics with tabs Display, Quality, Textures and Performance (one page of Options, the vanilla Texture Settings page is the tab Textures). The rows keep the order of the vanilla menu; a row that does nothing with the current settings is grayed out and can not be clicked, it is never hidden
+    - Display: Video Mode, Display Mode (Fullscreen / Windowed = `r_fullscreen`), Refresh Rate, Aspect Ratio, Antialiasing, Transparency Antialiasing (`r_aaAlpha`: off / dither / supersample - antialiasing of foliage and fences, grayed out without antialiasing), Rendering Method, Brightness (with its value)
+    - Quality: Texture Filter, Anisotropy Level (`r_anisotropy` 2x - 16x, grayed out without the anisotropic filter), Shadows, Dynamic Lights, Soften Smoke Edges, Model Detail (a slider 0 - 1, more detail to the right = `r_lodScale` 1 - 0), Glow (`r_glow`), Heat Distortion (`r_distortion`, grayed out with DirectX 7 - it has no distortion), Sun (`r_drawSun`, grayed out with DirectX 7 - it has no sun), Polygon Offset Scale and Bias (`r_polygonOffsetScale` -4 - 4, `r_polygonOffsetBias` -16 - 16, sliders with their value - against flickering bullet holes and marks))
+    - Textures: Texture Quality, the texture, normal map and specular map resolutions (grayed out with Automatic)
+    - Performance: Max FPS (`com_maxfps`: 60 - 1000 or Unlimited, a competitive server limits it to 125 - 250), the game process - Frame Sleep Type (`com_frameSleepType`: Sleep(0) (original) / Precise / Precise + Sleep), Timer Resolution (`com_timerResolution`: 1 ms / 0.5 ms), Process Priority (`com_priority`: Normal / Above Normal / High), Processors (`com_affinity`: All / Performance Cores / No Hyper-Threading / both - a choice the computer does not have means all processors), Sync Every Frame, Optimize for SLI (`r_multiGpu`), CPU / GPU Sync (`r_gpuSync`: Adaptive / Frame start / Before present / Off - how far the CPU can be ahead of the GPU, input lag against FPS; grayed out with SLI, the renderer turns it off then), Ejecting Brass (`cg_brass`), Wall Marks (`cg_marks`), button Find Best Settings (yellow; runs `fpstune` after a confirmation: it loads `mp_toujane` with bots, measures the FPS with every combination of the game process settings for about 2 minutes and keeps the best values; grayed out with a mod, `fs_game`)
+    - DirectX 7: Shadows, Dynamic Lights, Soften Smoke Edges and Glow are grayed out (the renderer does not have them)
+    - Apply (`vid_restart`) is shared by all tabs and applies also the texture resolutions (vanilla: Apply of the Texture Settings page without `vid_restart`); the other rows change their cvar at once
+    - `r_gpuSync` and `r_multiGpu` are saved to the config now
   - Look: Machine Gun Sensitivity (`sensitivity_MG`), Raw Mouse Input (`m_rinput`)
   - Multiplayer Options is now Game Settings, with sections like Options: General, Player Name, Multiplayer Binds (voice chat, votes, chat, quick chat, weapon menu), HUD, Filmtweaks and Console. Mods replace the list of the Options sections for their own (zPAM Settings), the list of Game Settings stays
   - Player Name (section of Game Settings): the name with a preview and the text codes a name can have (`^0`-`^9`, `$0`-`$9`, `#0`-`#9`, `@0`-`@9`, rainbow, bold and console font, background), each shown in its color on a transparent black box

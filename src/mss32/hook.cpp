@@ -227,6 +227,9 @@ int hook_gfxDll() {
     patch_float(gfx_module_addr + 0x000acaa + 1, 1.0f); // r_lodScale max value,        originally 4.0f
     patch_int32(gfx_module_addr + 0x000aca5 + 1, (DVAR_ARCHIVE | DVAR_RENDERER)); // r_lodScale flags, originally DVAR_CHEAT | DVAR_RENDERER
 
+    // Saved to the config, they are set in the Graphics menu (Performance)
+    patch_int32(gfx_module_addr + 0x000ac44 + 1, (DVAR_ARCHIVE | DVAR_RENDERER)); // r_gpuSync flags, originally DVAR_RENDERER
+    patch_int32(gfx_module_addr + 0x000ac60 + 1, (DVAR_ARCHIVE | DVAR_RENDERER)); // r_multiGpu flags, originally DVAR_RENDERER
     // Colors of the objectives (the bomb, ...) of the DX7 renderer, a pulse between them; DX9 has them in its shader
     // (materials/shaders/objective_base.hlsl)
     patch_int32(gfx_module_addr + 0x000b0dc + 1, (DVAR_ARCHIVE | DVAR_RENDERER)); // r_objectiveColorDx7Min flags, originally DVAR_RENDERER
