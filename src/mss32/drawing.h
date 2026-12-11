@@ -149,6 +149,15 @@ inline int UI_TextHeight(fontHandle_t* font, float scale) {
 }
 
 /**
+ * Opens the menu of the given type. 0 = no menu: closes all open menus, ends the menu input (KEYCATCH_UI) and
+ * sets cl_paused to 0. 1 = the main menu.
+ * 00538540    int32_t UI_SetActiveMenu(int32_t menu)
+ */
+inline int UI_SetActiveMenu(int menu) {
+    ASM_CALL_RETURN(int, 0x00538540, 1, PUSH(menu))
+}
+
+/**
  * Returns the font for a UI font type (textfont of menu and HUD elements)
  * Fixed fonts: 2 = big, 3 = small, 5 = console. For the other types the font is picked by the scale
  * (converted to real screen pixels) compared with ui_smallFont / ui_bigFont / ui_extraBigFont:
