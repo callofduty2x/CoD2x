@@ -9,6 +9,7 @@
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_file.h"
+#include "teamcolor.h"
 
 
 #define mouse_offset_x              (((int*)0x0098fda8))
@@ -17,8 +18,6 @@
 #define gameType                    (*((char(*)[0x3f])0x019953b0))
 #define demo_isPlaying              (*((int*)0x0064a170))
 #define cg_hudCompassSize           (*((dvar_t**)0x0166bb34))
-#define g_TeamColor_Allies          (*((dvar_t**)0x017d03bc))
-#define g_TeamColor_Axis            (*((dvar_t**)0x01897e1c))
 
 #define radar_width 100
 #define radar_height 100
@@ -438,16 +437,16 @@ void radar_draw()
 			ci->infoValid == qtrue &&
 			ci->team < TEAM_SPECTATOR)
         ) {
-            // Get color of team based on g_TeamColor_Allies and g_TeamColor_Axis
+            // Get color of team: cg_teamColorAllies / cg_teamColorAxis of the player, else g_TeamColor_Allies / g_TeamColor_Axis
             vec4_t color;
             Vector4Copy(colWhite, color);
             if (ci->team == TEAM_ALLIES) {
-                dvar_t* alliesColor = Dvar_GetDvarByName("g_TeamColor_Allies");
+                dvar_t* alliesColor = teamcolor_getDvar(TEAM_ALLIES);
                 if (alliesColor) Dvar_StringToColor(alliesColor, &color);
                 color[3] = 1; // alpha
                 
             } else if (ci->team == TEAM_AXIS) {
-                dvar_t* axisColor = Dvar_GetDvarByName("g_TeamColor_Axis");
+                dvar_t* axisColor = teamcolor_getDvar(TEAM_AXIS);
                 if (axisColor) Dvar_StringToColor(axisColor, &color);
                 color[3] = 1; // alpha
             }

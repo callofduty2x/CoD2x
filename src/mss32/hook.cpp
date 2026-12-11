@@ -40,6 +40,7 @@
 #include "ownerdraw.h"
 #include "menu_dvar.h"
 #include "menu_list.h"
+#include "teamcolor.h"
 #include "ownerdraw_color_picker.h"
 #include "ownerdraw_release_notes.h"
 #include "ownerdraw_text_md.h"
@@ -272,6 +273,7 @@ void hook_CL_Init() {
     language_init();
     font_init();
     radar_init();
+    teamcolor_init();
     ownerdraw_color_picker_init();
     demo_init();
     vmix_init();
@@ -408,6 +410,7 @@ bool hook_patch() {
     ownerdraw_patch();
     menu_dvar_patch();
     menu_list_patch();
+    teamcolor_patch();
     charset_patch();
     chat_patch();
     editfield_patch();

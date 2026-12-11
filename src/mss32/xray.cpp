@@ -7,6 +7,7 @@
 #include "hook.h"
 #include "drawing.h"
 #include "renderer.h"
+#include "teamcolor.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_client.h"
 #include "../shared/game.h"
@@ -14,8 +15,6 @@
 // Protocol of the server that introduced x-ray and head info (1.4.7.x)
 #define XRAY_PROTOCOL 7
 
-#define g_TeamColor_Allies      (*((dvar_t**)0x017d03bc))
-#define g_TeamColor_Axis        (*((dvar_t**)0x01897e1c))
 
 // Renderer (gfx dll), the common globals are in renderer.h
 #define sceneEntities           (*((GfxEntity**)(gfx_module_addr + 0x008cc310)))   // entities of the scene being built (front end)
@@ -103,8 +102,8 @@ dvar_t* cg_xrayOutlineWidth;        // outline: width of one ring in pixels (2 r
 dvar_t* cg_xrayGlowIntensity;       // glow: strength of the big glow
 dvar_t* cg_xrayGlowCoreIntensity;   // glow: strength of the lighter glow on top
 dvar_t* cg_xrayHiddenThreshold;     // a part of a player is hidden only when it's this many units behind the world (feet in the ground are not hidden)
-dvar_t* cg_xrayColorAllies;         // color of allies ("r g b" 0..1), empty = g_TeamColor_Allies
-dvar_t* cg_xrayColorAxis;           // color of axis and free-for-all players, empty = g_TeamColor_Axis
+dvar_t* cg_xrayColorAllies;         // color of allies ("r g b" 0..1), empty = cg_teamColorAllies, then g_TeamColor_Allies
+dvar_t* cg_xrayColorAxis;           // color of axis and free-for-all players, empty = cg_teamColorAxis, then g_TeamColor_Axis
 dvar_t* cg_xrayHealth;              // health fill: the inside of a hurt player is filled from the bottom up to its health (100 = top), CoD2x servers only
 dvar_t* cg_xrayHealthColor;         // color of the health fill ("r g b" 0..1), empty = red
 dvar_t* cg_xrayHealthAlpha;         // opacity of the health fill
@@ -1475,8 +1474,9 @@ void xray_frame() {
     VectorCopy(cg.refdef.vieworg, xray_viewOrigin);
 
     // Team colors
-    xray_readColor(cg_xrayColorAllies, g_TeamColor_Allies, 0.2f, 0.4f, 1.0f, xray_teamColorVec[TEAM_ALLIES]);
-    xray_readColor(cg_xrayColorAxis, g_TeamColor_Axis, 1.0f, 0.2f, 0.2f, xray_teamColorVec[TEAM_AXIS]);
+    // The team colors of the player (cg_teamColorAllies / cg_teamColorAxis) come before the ones of the game
+    xray_readColor(cg_xrayColorAllies, teamcolor_getDvar(TEAM_ALLIES), 0.2f, 0.4f, 1.0f, xray_teamColorVec[TEAM_ALLIES]);
+    xray_readColor(cg_xrayColorAxis, teamcolor_getDvar(TEAM_AXIS), 1.0f, 0.2f, 0.2f, xray_teamColorVec[TEAM_AXIS]);
     memcpy(xray_teamColorVec[TEAM_NONE], xray_teamColorVec[TEAM_AXIS], sizeof(vec4_t));
     memcpy(xray_teamColorVec[TEAM_SPECTATOR], xray_teamColorVec[TEAM_ALLIES], sizeof(vec4_t));
     for (int i = 0; i < 4; i++)
