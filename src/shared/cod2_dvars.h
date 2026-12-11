@@ -115,6 +115,12 @@ inline dvar_t* Dvar_RegisterString(const char* name, const char* value, enum dva
 inline dvar_t* Dvar_RegisterEnum(const char* name, const char** value, int defaultIndex, enum dvarFlags_e flags) {
     return ((dvar_t* (__cdecl*)(const char*, const char**, int, unsigned short))ADDR(0x004383a0, 0x080b4292))(name, value, defaultIndex, flags);
 }
+// Registers a cvar of two numbers ("5 150"), both limited by min and max; an existing cvar (a text of the config) gets the type
+// 00438180    struct dvar_s* Dvar_RegisterVec2(char* name, float x, float y, float min, float max, int16_t flags)
+inline dvar_t* Dvar_RegisterVec2(const char *name, float x, float y, float min, float max, unsigned short flags) {
+    return ((dvar_t* (__cdecl*)(const char*, float, float, float, float, unsigned short))ADDR(0x00438180, 0x080b40de))
+        (name, x, y, min, max, flags);
+}
 inline dvar_t* Dvar_RegisterVec3(const char *name, float x, float y, float z, float min, float max, unsigned short flags) {
     return ((dvar_t* (__cdecl*)(const char*, float, float, float, float, float, unsigned short))ADDR(0x00438210, 0x080b4148))
         (name, x, y, z, min, max, flags);

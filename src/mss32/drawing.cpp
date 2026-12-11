@@ -1,5 +1,6 @@
 #include "drawing.h"
 
+#include <float.h>
 #include <math.h>
 
 #include "../shared/cod2_client.h"
@@ -877,9 +878,14 @@ void drawing_frame() {
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void drawing_init() {
     cg_drawSpectatedPlayerName = Dvar_RegisterBool("cg_drawSpectatedPlayerName", true, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
-    cg_drawCompass = Dvar_RegisterBool("cg_drawCompass", true, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
-    cg_hudCompassOffsetX = Dvar_RegisterFloat("cg_hudCompassOffsetX", 0.0f, -640.0f, 640.0f, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
-    cg_hudCompassOffsetY = Dvar_RegisterFloat("cg_hudCompassOffsetY", 0.0f, -480.0f, 480.0f, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    // Saved to the config: settings of the player (options menu, HUD)
+    cg_drawCompass = Dvar_RegisterBool("cg_drawCompass", true, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    cg_hudCompassOffsetX = Dvar_RegisterFloat("cg_hudCompassOffsetX", 0.0f, -640.0f, 640.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    cg_hudCompassOffsetY = Dvar_RegisterFloat("cg_hudCompassOffsetY", 0.0f, -480.0f, 480.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    // cg_hudCompassSize has a slider: registered like cgame does (CG_RegisterDvars), so it is a number also out of a match.
+    // The sliders and their values work only with float cvars - the value next to a slider of an integer cvar crashes the
+    // game (it reads the number as a text), a text of the config has no value.
+    Dvar_RegisterFloat("cg_hudCompassSize", 1.0f, 0.0f, FLT_MAX, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
     cg_debugBullets = Dvar_RegisterBool("cg_debugBullets", false, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET | DVAR_CHEAT));
 

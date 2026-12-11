@@ -38,6 +38,7 @@
 
 #include "text.h"
 
+#include <float.h>
 #include <limits.h>
 #include <math.h>
 #include <string.h>
@@ -2015,7 +2016,11 @@ void CG_DrawChatMessages()
         color[3] = alpha * 0.6f;
 
         float width = (float)(UI_TextWidth(text, 0, font, scale) + 24);
-        UI_DrawHandlePic(0.0f, y, width, 10.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, color, cg_chatBackgroundShader);
+        // CoD2x: the background moves with the text (cg_hudChatPosition), vanilla draws it from the left side of the screen
+        // also when the chat is moved to the right. The default position (x 5) is the same.
+        //UI_DrawHandlePic(0.0f, y, width, 10.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, color, cg_chatBackgroundShader);
+        UI_DrawHandlePic((float)(chatX - 5), y, width, 10.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, color, cg_chatBackgroundShader);
+        // CoD2x: End
 
         vec4_t textColor = { 1.0f, 1.0f, 1.0f, alpha };
         UI_DrawText(text, INT_MAX, font, (float)chatX, y + 9.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, scale, textColor, TEXT_STYLE_SHADOWED);
@@ -2219,6 +2224,14 @@ void text_init() {
     cg_gameMessageOffsetX = Dvar_RegisterFloat("cg_gameMessageOffsetX", 0.0f, -640.0f, 640.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     cg_gameMessageOffsetY = Dvar_RegisterFloat("cg_gameMessageOffsetY", 0.0f, -480.0f, 480.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     cg_gameMessageScale = Dvar_RegisterFloat("cg_gameMessageScale", 1.0f, 0.5f, 3.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+
+    // Seconds a game message stays: the cvar of the game (Con_Init), now saved to the config (options menu, HUD)
+    Dvar_RegisterFloat("con_gamemessagetime", 5.0f, 0.0f, FLT_MAX, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+
+    // Chat position and time: the cvars of cgame (CG_RegisterDvars), registered like there already at the game start - the
+    // sliders of the options menu (HUD) and its preview work with them also out of a match
+    Dvar_RegisterVec2("cg_hudChatPosition", 5.0f, 150.0f, 0.0f, 640.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    Dvar_RegisterInt("cg_chatTime", 12000, 0, 60000, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 }
 
 /** Called before the entry point is called. Used to patch the memory. */
