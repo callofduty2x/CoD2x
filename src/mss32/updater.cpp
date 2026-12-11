@@ -4,6 +4,7 @@
 #include "updater.h"
 #include "ownerdraw_announcements.h"
 #include "ownerdraw_release_notes.h"
+#include "ownerdraw_web_image.h"
 
 #include <windows.h>
 #include <shellapi.h>
@@ -44,6 +45,9 @@ char                updater_downloadingVersion[64];     // server: version of th
 std::string         updater_dllStamp;                   // the DLL this process was started from
 struct netaddr_s    updater_address = { NA_INIT, {0}, 0, {0} };
 dvar_t*             sv_update;
+
+// Client: the check of CL_Init was sent (updater_startupCheck), the first main menu does not send another one
+static bool         updater_startupCheckSent = false;
 
 // Debug builds: JSON file used as the response of the update check of the client, the master server is not asked
 // (path relative to the game folder). To test the update dialog and the panel of the main menu:
@@ -320,10 +324,12 @@ bool updater_resolveServerAddress() {
 
 
 // Sends the HTTPS update check with the same data as the UDP request (runs on a background thread).
-// If it fails, the UDP request is sent as a fallback.
-static void updater_sendHttpsRequest(bool periodic) {
+// If it fails, the UDP request is sent as a fallback. downloadImages: the pictures of the content are downloaded too.
+// Returns false when a check is already running.
+static bool updater_sendHttpsRequest(bool periodic, bool downloadImages = false) {
     UpdaterHttpsRequest request;
     request.periodic = periodic;
+    request.downloadImages = downloadImages;
 
     if (dedicated->value.boolean == 0) // Client
     {
@@ -349,9 +355,10 @@ static void updater_sendHttpsRequest(bool periodic) {
         request.type = "server";
     }
 
-    if (updater_https_checkForUpdate(request)) {
-        Com_Printf("Auto-Updater: Checking for updates...\n");
-    }
+    if (!updater_https_checkForUpdate(request))
+        return false;
+    Com_Printf("Auto-Updater: Checking for updates...\n");
+    return true;
 }
 
 // This function is called on startup to check for updates
@@ -510,6 +517,11 @@ static void updater_processHttpsResult(const UpdaterHttpsResult& result)
 
         // Client: events and announcements for the panel of the main menu, changes of the update for the update dialog
         if (dedicated->value.boolean == 0) {
+            // Pictures downloaded with the check are shown together with the text
+            for (const auto* items : { &result.events, &result.announcements }) {
+                for (const UpdaterContentItem& item : *items)
+                    ownerdraw_web_image_add(item.imageUrl.c_str(), item.imageData);
+            }
             ownerdraw_announcements_setContent(result.events, result.announcements);
             ownerdraw_release_notes_setChangeList(result.changeList);
         }
@@ -563,6 +575,15 @@ void updater_checkForUpdate() {
 }
 
 
+/**
+ * Client: the first check, sent by CL_Init where the original game asked its update server - before the renderer is
+ * loaded and the main menu is shown. Loading the game takes a while, the text and the pictures of the main menu are
+ * usually downloaded meanwhile and shown with its first frame. Replaces the call of AutoUpdateServer (0x0041162f).
+ */
+static void updater_startupCheck() {
+    updater_startupCheckSent = updater_sendHttpsRequest(false, true);
+}
+
 /** Called on renderer load (also after vid_restart) */
 void updater_renderer() {
     updater_lastClientState = -1; // Reset last client state to ensure we check for updates on next frame
@@ -578,7 +599,10 @@ void updater_frame() {
     // If player disconnect (so main menu is opened), check for updates again
     if (clientState != updater_lastClientState && clientState == CLIENT_STATE_DISCONNECTED) {
         updater_waitingForResponseRepeats = 0;
-        updater_checkForUpdate(); // Check for updates again
+        if (updater_startupCheckSent)
+            updater_startupCheckSent = false; // the first main menu, checked by CL_Init
+        else
+            updater_checkForUpdate(); // Check for updates again
     }
 
     // If we opened main menu while we were connected to the server, check for updates
@@ -637,7 +661,7 @@ void updater_patch() {
     // Hook function was was called when user confirm the update dialog (it previously open url)
     patch_jump(0x0053bc40, (unsigned int)&updater_dialogConfirmed);
 
-    // Disable original call to function that sends request to update server
-    patch_nop(0x0041162f, 5);
+    // Original call to function that sends request to update server (CL_Init, before the renderer is loaded)
+    patch_call(0x0041162f, (unsigned int)&updater_startupCheck);
 
 }

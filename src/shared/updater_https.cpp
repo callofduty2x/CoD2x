@@ -20,6 +20,9 @@
 
 #define UPDATE_HTTPS_TEST_FILE_MAX_SIZE (256 * 1024)  // UpdaterHttpsRequest::testResponseFile
 
+#define UPDATE_HTTPS_IMAGE_TIMEOUT_MS   3000            // UpdaterHttpsRequest::downloadImages, all pictures together
+#define UPDATE_HTTPS_IMAGE_MAX_SIZE     (2560 * 1024)   // like a picture of the menu (ownerdraw_web_image.cpp)
+
 // How often a running dedicated server checks for updates, with a random delay so servers
 // sharing a folder or started at the same time don't check together.
 #define UPDATE_PERIODIC_INTERVAL_MS (30 * 60 * 1000)
@@ -133,6 +136,36 @@ static void updater_https_jsonAddString(std::string& json, const char* name, con
 }
 
 
+// Downloads the pictures of the content into UpdaterContentItem::imageData, all at once, so the main menu shows them
+// together with the text. A picture that is not downloaded in time, redirected or failed stays empty - the menu
+// downloads it itself when it shows it.
+static void updater_https_downloadImages(HttpClient& client, UpdaterHttpsResult* result) {
+    std::vector<UpdaterContentItem*> items;
+    for (UpdaterContentItem& item : result->events)
+        items.push_back(&item);
+    for (UpdaterContentItem& item : result->announcements)
+        items.push_back(&item);
+
+    int count = 0;
+    for (UpdaterContentItem* item : items) {
+        if (!HttpClient::is_valid_url(item->imageUrl.c_str()))
+            continue;
+        count++;
+        client.get(item->imageUrl.c_str(),
+            [item](const HttpClient::Response& res) {
+                if (res.status == 200 && res.body.size() <= UPDATE_HTTPS_IMAGE_MAX_SIZE)
+                    item->imageData = res.body;
+            },
+            [item](const std::string& err) {
+                logger_add("[UPDATER-HTTPS] Picture '%s' not downloaded: %s", item->imageUrl.c_str(), err.c_str());
+            },
+            UPDATE_HTTPS_IMAGE_TIMEOUT_MS);
+    }
+    if (count > 0)
+        client.poll_max(UPDATE_HTTPS_IMAGE_TIMEOUT_MS + 500);
+}
+
+
 bool updater_https_checkForUpdate(const UpdaterHttpsRequest& request) {
     // Skip if a previous HTTPS check is still running.
     bool expected = false;
@@ -162,8 +195,9 @@ bool updater_https_checkForUpdate(const UpdaterHttpsRequest& request) {
 
     // Run the whole round-trip on a background thread so the caller is never blocked.
     bool periodic = request.periodic;
+    bool downloadImages = request.downloadImages;
     std::string testResponseFile = request.testResponseFile;
-    std::thread([json, periodic, testResponseFile]() {
+    std::thread([json, periodic, downloadImages, testResponseFile]() {
         UpdaterHttpsResult result;
         result.error = "No response";
 
@@ -217,6 +251,9 @@ bool updater_https_checkForUpdate(const UpdaterHttpsRequest& request) {
 
         // Drive the client until the request completes (connection closed) or times out.
         client.poll_max(7000);
+
+        if (result.ok && downloadImages)
+            updater_https_downloadImages(client, &result);
 
         result.periodic = periodic;
         updater_https_setResult(result);

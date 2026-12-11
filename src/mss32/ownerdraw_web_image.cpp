@@ -294,6 +294,34 @@ picture_t* ownerdraw_web_image_get(const char* url, bool trusted)
     return image.picture;
 }
 
+/**
+ * Keeps a picture of a trusted url that was downloaded by someone else - the update check downloads the pictures of
+ * the content of the main menu (updater.cpp) - as if it was downloaded here. Nothing is changed for a url that is
+ * already downloaded or on its way.
+ */
+void ownerdraw_web_image_add(const char* url, const std::string& data)
+{
+    if (!url || !url[0] || data.empty())
+        return;
+
+    uint64_t now = ticks_ms();
+
+    auto it = ownerdraw_web_image_all.find(url);
+    if (it == ownerdraw_web_image_all.end()) {
+        if (!ownerdraw_web_image_makeRoom(now))
+            return;
+        it = ownerdraw_web_image_all.emplace(url, webimage_t()).first;
+        it->second.publicUrl = false;
+    }
+    webimage_t& image = it->second;
+    if (image.picture || image.loading)
+        return;
+
+    image.lastUsed = now;
+    image.loading = true;
+    ownerdraw_web_image_loaded(it->first, true, data);
+}
+
 
 // ======================================================================================================
 // Menu item with a picture from the web (ownerdraw 502)

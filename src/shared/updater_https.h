@@ -30,6 +30,7 @@ struct UpdaterHttpsRequest {
     std::string hwid2Diff;      // description of what changed in HWID2
     std::string systemInfo;     // short system info string
     std::string testResponseFile;   // test: this JSON file is the response, the master server is not asked (path relative to the game folder)
+    bool        downloadImages = false; // client: the pictures of the content are downloaded with the check (UpdaterContentItem::imageData)
 };
 
 // Item of the content the master server sends with the update check: an event or an announcement, shown
@@ -39,6 +40,7 @@ struct UpdaterContentItem {
     std::string body;           // markdown text
     std::string url;            // web page with more
     std::string imageUrl;       // picture (uncompressed BMP)
+    std::string imageData;      // the file of the picture when it was downloaded with the check (UpdaterHttpsRequest::downloadImages)
     std::string startsAt;       // ISO 8601 dates, the server sends only the items that are active now
     std::string endsAt;
     std::string publishedAt;
