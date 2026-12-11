@@ -7,6 +7,7 @@
 // Debug builds only - call them inside #if DEBUG
 void debug_pipe_commandError(const char* msg);
 void debug_pipe_crash(const char* text);
+void debug_pipe_consoleText(const char* msg);    // a printed text for !log (dvar_print.cpp prints the "dvar set" lines)
 
 // Empty in release builds
 void debug_pipe_frame();

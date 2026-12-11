@@ -151,7 +151,7 @@ static void debug_pipe_addText(const char* text, int len) {
 }
 
 /** Console tap for every printed text, on any thread: removes color codes and carriage returns, then adds it under the lock. */
-static void debug_pipe_consoleText(const char* msg) {
+void debug_pipe_consoleText(const char* msg) {
     char clean[1024];
     int n = 0;
     auto flush = [&]() {
@@ -679,7 +679,7 @@ void debug_pipe_patch() {
     static const unsigned int sites[] = {
         0x0040ee7c,                                         // CL_ConnectionlessPacket
         0x00431f18,                                         // Com_Printf
-        0x004370c9, 0x0043716b,                             // Dvar_SetVariant ("dvar set", channel 4)
+        0x0043716b,                                         // Dvar_SetVariant ("dvar set", channel 4; 004370c9 is dvar_print.cpp)
         0x0043a6b8, 0x0043a7ad, 0x0043a7f6, 0x0043a801,     // Dvar_Dump
         0x0047681b, 0x00476831, 0x00476849, 0x0047685a,     // Scr_PrintSourcePos
         0x00476937, 0x004769de, 0x004769f6,                 // Scr_PrintPrevCodePos

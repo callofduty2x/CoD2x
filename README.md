@@ -214,6 +214,8 @@ It focuses on fixing bugs and adding new features to the game.
 - Smarter IWD handling and configs: always use `main/config_mp.cfg`; improved filtering to prevent sum/name mismatch; for demos only IWDs used at record-time are loaded; for listen servers only the latest zPAM files are loaded; assets in `movie` are included for demo playback; automatic extraction of `iw_CoD2x_01.iwd`.
 - Menu files: a slider (`ITEM_TYPE_SLIDER`) and its value (`ITEM_TYPE_DECIMALFIELD`) work also with one number of a cvar with more numbers (`dvarfloat "cg_hudChatPosition[1]" 150 20 480`), with a divided value (`dvarfloat "cg_chatTime/1000" 12 1 30`, milliseconds as seconds) and with integer cvars (a slider of an integer cvar crashed the game)
 - Typed letters of a keyboard layout of another language than the input language (Czech keyboard with the input language English: "č" was typed as "è") are read in the code page of the keyboard layout
+- A cvar changed by a menu, the game, the server or a script is printed into the console as `set <cvar> <value>`, so the player sees what a setting did (vanilla wrote `dvar set` lines only into `console_mp.log`)
+  - only a real change, once per frame; changes from the console (typed commands, configs, `exec` of menus) and the `ui_*` state of the menus are not printed; the `ui_` copies of cvars the graphics menu edits until Apply (`ui_r_swapinterval`, `ui_r_mode`, ...) are printed
 - Cvar to disable saving changes to config via cvar `com_writeConfig`
 - Allow scanning 32 LAN servers instead of 4
 

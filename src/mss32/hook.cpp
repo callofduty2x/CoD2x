@@ -54,6 +54,7 @@
 #include "debug_screenshot.h"
 #include "module_detection.h"
 #include "xray.h"
+#include "dvar_print.h"
 #include "../shared/iwd.h"
 #include "../shared/common.h"
 #include "../shared/server.h"
@@ -154,6 +155,7 @@ void hook_Com_Frame()
         xray_frame();
         lagometer_frame();
         fpstune_frame();
+        dvar_print_frame();
         debug_input_frame();    // debug builds only
         debug_screenshot_frame();   // debug builds only
     }
@@ -412,6 +414,7 @@ bool hook_patch() {
     demo_patch();
     vmix_patch();
     xray_patch();
+    dvar_print_patch();
 
     weapons_patch();
     // Patch server side
