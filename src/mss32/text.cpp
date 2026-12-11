@@ -66,6 +66,9 @@ extern bool cgame_hideServerIp;
 // so there only the vanilla "^N" colors are read and names are cleaned like vanilla. Updated every frame in text_frame.
 static bool text_cod2xCodes = true;
 
+// Text is drawn as it is, its codes as characters (text_setLiteral): the value of an edit field of a menu
+static bool text_literal = false;
+
 
 
 // ======================================================================================================
@@ -536,6 +539,21 @@ static float text_literalWidth(const char* text, int len, fontHandle_t* font, co
     return width;
 }
 
+// The cursor of an edit field (a byte index, like the engine keeps it) as the renderer counts it: RB_DrawTextWithCursor
+// counts the characters it reads (SEH_ReadCharFromString, charset.cpp) - a UTF-8 letter ("č", 2 bytes) is one, a color
+// code ("^1") two. Without the conversion the cursor was drawn one place further for every letter of 2 bytes before it.
+static int text_cursorToRenderer(const char* text, int cursorPos)
+{
+    if (cursorPos <= 0 || !charset_isUtf8())
+        return cursorPos;
+    int count = 0;
+    for (int pos = 0; pos < cursorPos && text[pos]; count++) {
+        int length = (uint8_t)text[pos] >= 0x80 ? charset_getUtf8Length(text + pos) : 1;
+        pos += length > 0 ? length : 1;
+    }
+    return count;
+}
+
 // Draws text without codes in one style and moves x behind it. With cursorPos >= 0 the cursor is drawn
 // in front of that character (at the end if cursorPos == len).
 static void text_drawLiteral(const char* text, int len, fontHandle_t* font, float* x, float y, float xScale, float yScale, const textStyle_t* textStyle, int style, int cursorPos = -1, char cursor = 0)
@@ -566,7 +584,7 @@ static void text_drawLiteral(const char* text, int len, fontHandle_t* font, floa
 
         int end = start + pieceLen;
         if (cursorPos >= start && (cursorPos < end || (end == len && cursorPos == len)))
-            text_gfx.R_AddCmdDrawTextWithCursor(piece, INT_MAX, font, *x, y, xScale, yScale, color, style, cursorPos - start, cursor);
+            text_gfx.R_AddCmdDrawTextWithCursor(piece, INT_MAX, font, *x, y, xScale, yScale, color, style, text_cursorToRenderer(piece, cursorPos - start), cursor);
         else
             text_gfx.R_DrawText(piece, INT_MAX, font, *x, y, xScale, yScale, color, style);
 
@@ -912,6 +930,16 @@ static int R_TextWidth(const char* text, int maxChars, fontHandle_t* font)
         return text_unicodeWidth(text + TEXT_UNICODE_PREFIX_LEN, maxChars, font);
     // CoD2x: End
 
+    // CoD2x: the codes as characters (the value of an edit field of a menu), IP addresses are hidden with cl_hideServerIp
+    if (text_literal) {
+        char hidden[1024];
+        text = text_hideIpAddresses(text, hidden, sizeof(hidden));
+        textStyle_t textStyle;
+        text_styleInit(&textStyle, colWhite);
+        return (int)text_literalWidth(text, (int)strnlen(text, maxChars > 0 ? maxChars : INT_MAX), font, &textStyle);
+    }
+    // CoD2x: End
+
     // CoD2x: vanilla double colors "^^11" count like "^1", text with CoD2x codes is measured by CoD2x,
     // IP addresses are hidden with cl_hideServerIp
     char resolved[1024];
@@ -933,6 +961,17 @@ static void R_DrawText(const char* text, int maxChars, fontHandle_t* font, float
     // CoD2x: "^U" + UTF-8 in the unified font
     if (text_isUnicode(text)) {
         text_drawUnicode(text + TEXT_UNICODE_PREFIX_LEN, maxChars, font, x, y, xScale, yScale, color, style);
+        return;
+    }
+    // CoD2x: End
+
+    // CoD2x: the codes as characters (the value of an edit field of a menu), IP addresses are hidden with cl_hideServerIp
+    if (text_literal) {
+        char hidden[1024];
+        text = text_hideIpAddresses(text, hidden, sizeof(hidden));
+        textStyle_t textStyle;
+        text_styleInit(&textStyle, color);
+        text_drawLiteral(text, (int)strnlen(text, maxChars > 0 ? maxChars : INT_MAX), font, &x, y, xScale, yScale, &textStyle, style);
         return;
     }
     // CoD2x: End
@@ -962,13 +1001,23 @@ static void R_AddCmdDrawTextWithCursor(const char* text, int maxChars, fontHandl
     char hidden[1024];
     text = text_hideIpAddresses(text, hidden, sizeof(hidden));
 
+    // The codes as characters (the value of an edit field of a menu)
+    if (text_literal) {
+        textStyle_t textStyle;
+        text_styleInit(&textStyle, color);
+        text_drawLiteral(text, (int)strnlen(text, maxChars >= 0 ? maxChars : INT_MAX), font, &x, y, xScale, yScale, &textStyle, style, cursorPos, cursor);
+        return;
+    }
+
     if (text_hasCoD2xCodes(text)) {
         text_draw(text, maxChars, font, x, y, xScale, yScale, color, style, cursorPos, cursor);
         return;
     }
     // CoD2x: End
 
-    text_gfx.R_AddCmdDrawTextWithCursor(text, maxChars, font, x, y, xScale, yScale, color, style, cursorPos, cursor);
+    // CoD2x: the cursor as the renderer counts the characters (UTF-8 letters)
+    text_gfx.R_AddCmdDrawTextWithCursor(text, maxChars, font, x, y, xScale, yScale, color, style, text_cursorToRenderer(text, cursorPos), cursor);
+    // CoD2x: End
 }
 
 
@@ -2141,6 +2190,12 @@ static void text_hookRenderer()
     gfx_funcs_R_ConsoleTextWidth = R_ConsoleTextWidth;
     gfx_funcs_R_DrawConsoleText = R_DrawConsoleText;
     gfx_funcs_R_AddCmdDrawTextWithCursor = R_AddCmdDrawTextWithCursor;
+}
+
+/** While true, texts are drawn and measured as they are, their codes as characters (the value of an edit field of a menu, editfield.cpp). */
+void text_setLiteral(bool literal)
+{
+    text_literal = literal;
 }
 
 /** Called every frame on frame start, and after the client is initialized. */

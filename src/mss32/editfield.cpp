@@ -5,15 +5,26 @@
  * backspace, delete and the arrows would split a UTF-8 character (the rest of it is then drawn as characters of the
  * code page). With the UTF-8 texts they work with whole characters, and a character is typed only if it fits whole.
  * Paste reads the Unicode text of the clipboard.
+ *
+ * Edit fields of the menus:
+ *   - always in insert mode (cursor "|"): vanilla switched to overstrike mode (cursor "_", the typed characters overwrite
+ *     the text) at every click on the field, Insert does not switch it any more
+ *   - a click puts the cursor at the clicked place, the keyboard (ENTER) at the end of the text - vanilla put it at the start
+ *   - the keys of the numeric keypad with digits are ignored with NumLock or Alt held (an Alt code), they only type
+ *   - held left / right arrow and Delete repeat like in the console - vanilla passed their repeats only to the console
+ *   - the value is drawn as it is typed, its codes as characters ("^1Name" - the field edits the codes, not their look)
  */
 
 #include "editfield.h"
 
 #include <windows.h>
+#include <math.h>
 #include <string.h>
 
 #include "shared.h"
 #include "charset.h"
+#include "text.h"
+#include "drawing.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_menu.h"
@@ -204,17 +215,71 @@ static void Field_Paste(field_t* edit)
     CloseClipboard();
 }
 
+// Bytes of the character at pos / before pos, at least 1 (whole UTF-8 characters with the UTF-8 texts)
+static int editfield_getStepAt(const char* text, int pos)
+{
+    int length = charset_isUtf8() ? editfield_getCharLengthAt(text, pos) : 1;
+    return length > 0 ? length : 1;
+}
+static int editfield_getStepBefore(const char* text, int pos)
+{
+    int length = charset_isUtf8() ? editfield_getCharLengthBefore(text, pos) : 1;
+    return length > 0 ? length : 1;
+}
+
+/** An arrow in the edit field of a menu: the cursor one character to the left / right, the drawn part follows it. */
+static void editfield_moveCursor(itemDef_t* item, editFieldDef_t* editDef, const char* value, bool right)
+{
+    int len = (int)strlen(value);
+    int cursor = item->cursorPos >= 0 && item->cursorPos <= len ? item->cursorPos : len;
+    if (right && cursor < len)
+        cursor += editfield_getStepAt(value, cursor);
+    else if (!right && cursor > 0)
+        cursor -= editfield_getStepBefore(value, cursor);
+    if (cursor > len)
+        cursor = len;
+    item->cursorPos = cursor;
+
+    // The drawn part (maxPaintChars bytes from paintOffset) shows the cursor
+    int offset = editDef->paintOffset >= 0 && editDef->paintOffset <= len ? editDef->paintOffset : 0;
+    if (cursor < offset)
+        offset = cursor;
+    while (editDef->maxPaintChars > 0 && cursor - offset > editDef->maxPaintChars)
+        offset += editfield_getStepAt(value, offset);
+    editDef->paintOffset = offset;
+}
+
 // Keys and characters (key | K_CHAR_FLAG) of the edit field of a menu that is edited (the value of its dvar).
 // Returns 0 when the editing ends.
 // 0053d590    int32_t Item_TextField_HandleKey(struct mouse_movement_data* dc, struct itemDef_t* item, int32_t key)
 static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, int key)
 {
+    // CoD2x: the edit fields of the menus are always in insert mode (Insert does not switch to overstrike)
+    key_overstrikeMode = 0;
+    // CoD2x: End
+
+    // CoD2x: a key of the numeric keypad with a digit does not move the cursor or delete while it types: with NumLock the
+    // digit comes as a character, with Alt held it is a part of an Alt code (Alt + 9 4 = "^") - vanilla moved the cursor by 4 and 6
+    if (key >= K_KP_HOME && key <= K_KP_DEL && key != K_KP_ENTER && ((GetKeyState(VK_NUMLOCK) & 1) || (GetKeyState(VK_MENU) & 0x8000)))
+        return 1;
+    // CoD2x: End
+
+    // CoD2x: the arrows move the cursor by one character - vanilla jumped over a color code ("^1") at once, the codes are
+    // shown as characters now
+    if (key == K_LEFTARROW || key == K_RIGHTARROW || key == K_KP_LEFTARROW || key == K_KP_RIGHTARROW) {
+        editFieldDef_t* arrowDef = Item_GetEditFieldDef(item);
+        if (arrowDef && item->dvar) {
+            editfield_moveCursor(item, arrowDef, Dvar_GetString(item->dvar), key == K_RIGHTARROW || key == K_KP_RIGHTARROW);
+            return 1;
+        }
+    }
+    // CoD2x: End
+
     // CoD2x: UTF-8 texts - backspace and delete delete the whole character, a character is typed only whole and in
     // overstrike mode replaces the whole character at the cursor (its bytes are inserted)
     editFieldDef_t* editDef = charset_isUtf8() ? Item_GetEditFieldDef(item) : NULL;
     const char* value = editDef && item->dvar ? Dvar_GetString(item->dvar) : NULL;
     int count = 1;
-    bool insert = false;
     if (value) {
         int cursor = item->cursorPos;
         int len = (int)strlen(value);
@@ -233,14 +298,10 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
             int del = K_DEL;
             for (int i = 0; i < replaced; i++)
                 ASM_CALL(RETURN_VOID, 0x0053d590, 3, PUSH(dc), PUSH(item), PUSH(del));
-            insert = true;
         }
         if (count == 0)
             return 1;
     }
-    int overstrike = key_overstrikeMode;
-    if (insert)
-        key_overstrikeMode = 0;
     // CoD2x: End
 
     // Call the original function
@@ -248,17 +309,11 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     for (int i = 0; i < count; i++)
         ASM_CALL(RETURN(ret), 0x0053d590, 3, PUSH(dc), PUSH(item), PUSH(key));
 
-    // CoD2x: UTF-8 texts - the arrows move over whole characters
-    key_overstrikeMode = overstrike;
+    // CoD2x: insert mode also after Insert; UTF-8 texts - the first drawn byte at the start of a character
+    key_overstrikeMode = 0;
     if (value && item->dvar) {
         value = Dvar_GetString(item->dvar);
         int len = (int)strlen(value);
-        int cursor = item->cursorPos;
-        if (cursor >= 0 && cursor <= len) {
-            bool right = key == K_RIGHTARROW || key == K_KP_RIGHTARROW;
-            if (right || key == K_LEFTARROW || key == K_KP_LEFTARROW)
-                item->cursorPos = editfield_snapCursor(value, cursor, right);
-        }
         int paintOffset = editDef->paintOffset;
         if (paintOffset > 0 && paintOffset <= len)
             editDef->paintOffset = editfield_getCharStart(value, paintOffset);
@@ -266,6 +321,128 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     // CoD2x: End
 
     return ret;
+}
+
+
+
+// The edit field the editing of which was started (editfield_beginEdit), NULL when no field is edited
+static itemDef_t* editfield_editItem = NULL;
+
+/** The editing of the edit field of a menu starts: insert mode, the cursor at the end of the text and shown. */
+static void editfield_beginEdit(itemDef_t* item)
+{
+    key_overstrikeMode = 0;
+
+    editFieldDef_t* editDef = Item_GetEditFieldDef(item);
+    if (!editDef || !item->dvar)
+        return;
+    const char* value = Dvar_GetString(item->dvar);
+    int len = (int)strlen(value);
+    item->cursorPos = len;
+
+    // The end of the text in the drawn part (maxPaintChars bytes from paintOffset), from the start of a character
+    int offset = 0;
+    while (editDef->maxPaintChars > 0 && len - offset > editDef->maxPaintChars)
+        offset += editfield_getStepAt(value, offset);
+    editDef->paintOffset = offset;
+}
+
+/**
+ * The place in the text of the edited field nearest to the cursor of the menus (the click): the byte index of a character
+ * boundary in the drawn part (from paintOffset, maxPaintChars bytes). Measured like the value is drawn (Item_TextField_Paint):
+ * 8 units behind the label, the codes as characters.
+ */
+static int editfield_getClickedPos(itemDef_t* item, editFieldDef_t* editDef, const char* value)
+{
+    int len = (int)strlen(value);
+    int offset = editDef->paintOffset > 0 && editDef->paintOffset <= len ? editDef->paintOffset : 0;
+    int end = editDef->maxPaintChars > 0 && offset + editDef->maxPaintChars < len ? offset + editDef->maxPaintChars : len;
+
+    float x = item->textRect.x + item->textRect.w + (item->text && item->text[0] ? 8.0f : 0.0f);
+    fontHandle_t* font = UI_GetFontHandle(item->textFont, item->textScale);
+    float cursorX, cursorY;
+    drawing_getMenuCursor(&cursorX, &cursorY);
+
+    int best = offset;
+    float bestDistance = 1e9f;
+    text_setLiteral(true);
+    for (int pos = offset; ; ) {
+        float width = pos > offset ? (float)UI_TextWidth(value + offset, pos - offset, font, item->textScale) : 0.0f;
+        float distance = fabsf(drawing_screenRect(x + width, 0.0f, 0.0f, 0.0f, item->window.rect.horzAlign, item->window.rect.vertAlign).x - cursorX);
+        if (distance < bestDistance) {
+            bestDistance = distance;
+            best = pos;
+        }
+        if (pos >= end)
+            break;
+        pos += editfield_getStepAt(value, pos);
+    }
+    text_setLiteral(false);
+    return best;
+}
+
+/**
+ * A key of a menu was handled by the game (Menu_HandleKey, ownerdraw.cpp). While an edit field is edited: insert mode;
+ * a click on it (it starts or continues the editing) puts the cursor at the clicked place.
+ */
+void editfield_menuKeyHandled(int key, int down)
+{
+    if (!g_editingField || !g_editItem)
+        return;
+    key_overstrikeMode = 0;
+    if (key != K_MOUSE1 || !down)
+        return;
+
+    itemDef_t* item = g_editItem;
+    editFieldDef_t* editDef = Item_GetEditFieldDef(item);
+    if (!editDef || !item->dvar)
+        return;
+    item->cursorPos = editfield_getClickedPos(item, editDef, Dvar_GetString(item->dvar));
+    editfield_editItem = item;  // started, Item_TextField_Paint does not move the cursor to the end
+}
+
+// 0053fa50    void Item_Text_Paint(struct itemDef_t* item @ eax, void* dc)
+// The label of an edit field, drawn by Item_TextField_Paint before the value: with its codes. Called instead of
+// Item_Text_Paint at that one call (the other items: ownerdraw.cpp).
+static void editfield_paintLabel_Win32(void* dc)
+{
+    itemDef_t* item;
+    ASM( movr, item, "eax" );
+
+    // CoD2x: only the value is drawn as it is
+    text_setLiteral(false);
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x0053fa50, 1, EAX(item), PUSH(dc));
+
+    // CoD2x: the value is drawn as it is
+    text_setLiteral(item->type == ITEM_TYPE_EDITFIELD);
+    // CoD2x: End
+}
+
+// 0053fb80    void Item_TextField_Paint(void* dc, struct itemDef_t* item)
+// Label and value of a text field (edit field, numeric and decimal field), every frame. Named after Quake 3.
+static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
+{
+    // CoD2x: the editing started since the last frame (click, ENTER, script setfocus): insert mode, the cursor at the end
+    if (!g_editingField)
+        editfield_editItem = NULL;
+    else if (g_editItem == item && editfield_editItem != item) {
+        editfield_editItem = item;
+        editfield_beginEdit(item);
+    }
+
+    // The value of an edit field is drawn as it is, its codes as characters
+    text_setLiteral(item->type == ITEM_TYPE_EDITFIELD);
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x0053fb80, 2, PUSH(dc), PUSH(item));
+
+    // CoD2x: End of the edit field
+    text_setLiteral(false);
+    // CoD2x: End
 }
 
 
@@ -285,4 +462,14 @@ void editfield_patch()
     patch_call(0x0040a1d1, (unsigned int)Field_Paste); // Field_CharEvent - ctrl-v
     patch_call(0x0053ea6b, (unsigned int)Item_TextField_HandleKey); // Menu_HandleKey
     patch_call(0x00541d65, (unsigned int)Item_TextField_HandleKey); // sub_541940 - key 0x9b to the edited field
+    patch_call(0x00541ffd, (unsigned int)Item_TextField_Paint); // Item_Paint (sub_541940)
+    patch_call(0x0053fbb2, (unsigned int)editfield_paintLabel_Win32); // Item_TextField_Paint - the label
+
+    // CL_KeyEvent: the repeats of a held key go to the menus only for the keys 0x9a .. 0xa4 with 0 in this table (up,
+    // down, page down, page up); the left / right arrow and Delete get 0 too, so they repeat in the edit fields (and
+    // move a slider, switch a list) - Alt, Ctrl, Shift and Insert stay without repeats
+    // 0040b7eb  lea eax, [keyNum - 0x9a];  cmp eax, 0xa;  ja drop;  movzx eax, byte [eax + 0x40bcb8];  jmp [eax * 4 + 0x40bcb0]
+    patch_byte(0x0040bcb8 + (K_LEFTARROW - 0x9a), 0);
+    patch_byte(0x0040bcb8 + (K_RIGHTARROW - 0x9a), 0);
+    patch_byte(0x0040bcb8 + (K_DEL - 0x9a), 0);
 }

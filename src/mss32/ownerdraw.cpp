@@ -19,6 +19,7 @@
 
 #include "shared.h"
 #include "drawing.h"
+#include "editfield.h"
 #include "ownerdraw_announcements.h"
 #include "ownerdraw_release_notes.h"
 #include "ownerdraw_text_md.h"
@@ -92,6 +93,11 @@ void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
     // Call the original function
     void* result;
     ASM_CALL(RETURN(result), 0x0053ea00, 4, PUSH(dc), PUSH(menu), PUSH(key), PUSH(down));
+
+    // CoD2x: Edit fields: insert mode, a click puts the cursor at the clicked place
+    editfield_menuKeyHandled(key, down);
+    // CoD2x: End
+
     return result;
 }
 

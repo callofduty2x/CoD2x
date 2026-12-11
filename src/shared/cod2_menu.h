@@ -52,12 +52,16 @@ struct windowDef_t {
 
 struct itemDef_t {
     windowDef_t window;
-    char field_210[0x60];
-    int32_t type;                   // 0x270 ITEM_TYPE_*
-    char field_274[0x10];
+    rectDef_t textRect;             // 0x210 the text (label) as drawn, set by Item_Text_Paint
+    char field_228[0x48];
+    int32_t type;                   // 0x270 ITEM_TYPE_* (ITEM_TYPE_EDITFIELD)
+    char field_274[0x8];
+    int32_t textFont;               // 0x27c "textfont" (UI_GetFontHandle)
+    char field_280[0x4];
     float textalignx;               // 0x284 "textalignx"
     float textaligny;               // 0x288 "textaligny"
-    char field_28c[0x8];
+    float textScale;                // 0x28c "textscale"
+    char field_290[0x4];
     const char* text;               // 0x294 "text", "@KEY" = localized string, NULL if none
     char field_298[0x4];
     menuDef_t* parent;              // 0x29c menu of the item
@@ -79,9 +83,18 @@ struct itemDef_t {
 struct editFieldDef_t {
     char field_0[0x10];
     int32_t maxChars;               // 0x10 "maxChars", 0 = no limit
-    char field_14[0x8];
+    char field_14[0x4];
+    int32_t maxPaintChars;          // 0x18 "maxPaintChars", bytes drawn from paintOffset, 0 = all
     int32_t paintOffset;            // 0x1c the first byte drawn
 };                                  // the end is not known
+
+// Item types (itemDef_t::type) of ui/menudef.h CoD2x uses
+#define ITEM_TYPE_EDITFIELD         4       // the value of "dvar" is edited
+
+// The edit field of a menu being edited (Quake 3 g_editingField, g_editItem): set when the editing starts (click,
+// ENTER, setfocus), the item gets the keys until ENTER / ESC / a click elsewhere
+#define g_editingField              (*((int32_t*)0x019a1c94))
+#define g_editItem                  (*((itemDef_t**)0x019a1c9c))
 
 // Dvar conditions of an item (itemDef_t::dvarFlags), checked with Item_EnableShowViaCvar
 #define CVAR_ENABLE                 0x1     // "enableDvar"
@@ -106,7 +119,10 @@ static_assert(offsetof(windowDef_t, flags) == 0xe8, "windowDef_t::flags");
 static_assert(offsetof(windowDef_t, foreColor) == 0x1cc, "windowDef_t::foreColor");
 static_assert(sizeof(windowDef_t) == 0x210, "windowDef_t");
 static_assert(offsetof(itemDef_t, type) == 0x270, "itemDef_t::type");
+static_assert(offsetof(itemDef_t, textRect) == 0x210, "itemDef_t::textRect");
+static_assert(offsetof(itemDef_t, textFont) == 0x27c, "itemDef_t::textFont");
 static_assert(offsetof(itemDef_t, textalignx) == 0x284, "itemDef_t::textalignx");
+static_assert(offsetof(itemDef_t, textScale) == 0x28c, "itemDef_t::textScale");
 static_assert(offsetof(itemDef_t, text) == 0x294, "itemDef_t::text");
 static_assert(offsetof(itemDef_t, parent) == 0x29c, "itemDef_t::parent");
 static_assert(offsetof(itemDef_t, mouseEnter) == 0x2a8, "itemDef_t::mouseEnter");
@@ -117,6 +133,7 @@ static_assert(offsetof(itemDef_t, cursorPos) == 0x2dc, "itemDef_t::cursorPos");
 static_assert(offsetof(itemDef_t, typeData) == 0x2e0, "itemDef_t::typeData");
 static_assert(sizeof(itemDef_t) == 0x2f0, "itemDef_t");
 static_assert(offsetof(editFieldDef_t, maxChars) == 0x10, "editFieldDef_t::maxChars");
+static_assert(offsetof(editFieldDef_t, maxPaintChars) == 0x18, "editFieldDef_t::maxPaintChars");
 static_assert(offsetof(editFieldDef_t, paintOffset) == 0x1c, "editFieldDef_t::paintOffset");
 static_assert(offsetof(menuDef_t, itemCount) == 0x218, "menuDef_t::itemCount");
 static_assert(offsetof(menuDef_t, focusColor) == 0x25c, "menuDef_t::focusColor");
@@ -177,8 +194,10 @@ struct menuList_t {
 #define K_MOUSE1                    200
 #define K_MWHEELDOWN                205
 #define K_MWHEELUP                  206
+#define K_KP_HOME                   182     // the first key of the numeric keypad (7), K_KP_HOME .. K_KP_DEL are the keys of the digits and the dot
 #define K_KP_LEFTARROW              185
 #define K_KP_RIGHTARROW             187
+#define K_KP_ENTER                  191
 #define K_KP_DEL                    193
 #define K_CHAR_FLAG                 0x400   // a character event of the menus (CL_CharEvent: UI_KeyEvent(ch | K_CHAR_FLAG))
 
