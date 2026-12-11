@@ -1,0 +1,396 @@
+// Spanish translation of CoD2 mpui.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_SPANISH        "Deathmatch por equipos"
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_SPANISH        "Capturar la bandera"
+
+REFERENCE           HEADQUARTERS
+LANG_SPANISH        "Cuartel general"
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_SPANISH        "Búsqueda y destrucción"
+
+REFERENCE           SQUADWARFARE
+LANG_SPANISH        "Guerra de pelotones"
+
+REFERENCE           MAIN_MENU
+LANG_SPANISH        "Menú principal"
+
+REFERENCE           TEAM
+LANG_SPANISH        "Equipo"
+
+REFERENCE           WEAPON
+LANG_SPANISH        "Arma"
+
+REFERENCE           VIEW_MAP
+LANG_SPANISH        "Ver mapa"
+
+REFERENCE           CALL_VOTE
+LANG_SPANISH        "Solicitar votación"
+
+REFERENCE           AUTOASSIGN
+LANG_SPANISH        "Asignación automática"
+
+REFERENCE           AMERICAN
+LANG_SPANISH        "Americano"
+
+REFERENCE           BRITISH
+LANG_SPANISH        "Británico"
+
+REFERENCE           RUSSIAN
+LANG_SPANISH        "Ruso"
+
+REFERENCE           GERMAN
+LANG_SPANISH        "Alemán"
+
+REFERENCE           SPECTATE
+LANG_SPANISH        "Espectador"
+
+REFERENCE           M1A1_CARBINE
+LANG_SPANISH        "Carabina M1A1"
+
+REFERENCE           M1_GARAND
+LANG_SPANISH        "Garand M1"
+
+REFERENCE           BAR
+LANG_SPANISH        "Browning automático"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_SPANISH        "Lee-Enfield con mira telescópica"
+
+REFERENCE           BREN_LMG
+LANG_SPANISH        "Ametralladora ligera Bren"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_SPANISH        "Mosin-Nagant con mira telescópica"
+
+REFERENCE           SCOPED_KAR98K
+LANG_SPANISH        "Kar98k con mira telescópica"
+
+REFERENCE           GREASEGUN
+LANG_SPANISH        "M3"
+
+REFERENCE           SHOTGUN
+LANG_SPANISH        "Escopeta M1897"
+
+REFERENCE           1_AMERICAN
+LANG_SPANISH        "1. Americano"
+
+REFERENCE           2_AMERICAN
+LANG_SPANISH        "2. Americano"
+
+REFERENCE           1_BRITISH
+LANG_SPANISH        "1. Británico"
+
+REFERENCE           2_BRITISH
+LANG_SPANISH        "2. Británico"
+
+REFERENCE           1_RUSSIAN
+LANG_SPANISH        "1. Ruso"
+
+REFERENCE           2_RUSSIAN
+LANG_SPANISH        "2. Ruso"
+
+REFERENCE           2_GERMAN
+LANG_SPANISH        "2. Alemán"
+
+REFERENCE           3_GERMAN
+LANG_SPANISH        "3. Alemán"
+
+REFERENCE           1_AUTOASSIGN
+LANG_SPANISH        "1. Asignación automática"
+
+REFERENCE           2_AUTOASSIGN
+LANG_SPANISH        "2. Asignación automática"
+
+REFERENCE           3_AUTOASSIGN
+LANG_SPANISH        "3. Asignación automática"
+
+REFERENCE           2_SPECTATE
+LANG_SPANISH        "2. Espectador"
+
+REFERENCE           4_SPECTATE
+LANG_SPANISH        "4. Espectador"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_SPANISH        "1. Carabina M1A1"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_SPANISH        "2. Carabina M1A1"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_SPANISH        "3. Carabina M1A1"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_SPANISH        "5. Carabina M1A1"
+
+REFERENCE           2_M1_GARAND
+LANG_SPANISH        "2. Garand M1"
+
+REFERENCE           3_M1_GARAND
+LANG_SPANISH        "3. Garand M1"
+
+REFERENCE           6_M1_GARAND
+LANG_SPANISH        "6. Garand M1"
+
+REFERENCE           4_BAR
+LANG_SPANISH        "4. Browning automático"
+
+REFERENCE           7_BAR
+LANG_SPANISH        "7. Browning automático"
+
+REFERENCE           8_BAR
+LANG_SPANISH        "8. Browning automático"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_SPANISH        "4. Lee-Enfield con mira telescópica"
+
+REFERENCE           7_BREN_LMG
+LANG_SPANISH        "7. Ametralladora ligera Bren"
+
+REFERENCE           3_BREN_LMG
+LANG_SPANISH        "3. Ametralladora ligera Bren"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_SPANISH        "3. Mosin-Nagant con mira telescóp."
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_SPANISH        "4. Mosin-Nagant con mira telescóp."
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_SPANISH        "7. Mosin-Nagant con mira telescóp."
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_SPANISH        "4. Kar98k con mira telescópica"
+
+REFERENCE           1_GREASEGUN
+LANG_SPANISH        "1. M3"
+
+REFERENCE           5_SHOTGUN
+LANG_SPANISH        "5. Escopeta M1897"
+
+REFERENCE           CHANGE_MAP
+LANG_SPANISH        "Cambiar mapa"
+
+REFERENCE           3_CHANGE_MAP
+LANG_SPANISH        "3. Cambiar mapa"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_SPANISH        "Cambiar tipo de partida/mapa"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_SPANISH        "4. Cambiar tipo de partida/mapa"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_SPANISH        "Cambiar tipo de partida"
+
+REFERENCE           KICK_PLAYER
+LANG_SPANISH        "Expulsar jugador"
+
+REFERENCE           5_KICK_PLAYER
+LANG_SPANISH        "5. Expulsar jugador"
+
+REFERENCE           OK
+LANG_SPANISH        "Aceptar"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_SPANISH        "Precisión:\nDaño:\nMovilidad:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_SPANISH        "La carabina M1A1 es un rifle semiautomático ligero y preciso. Carece de la potencia de rifles más grandes, pero su tamaño compacto le proporciona una mayor movilidad."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_SPANISH        "El Garand M1 es un rifle semiautomático potente y preciso. Su principal inconveniente es que su cargador tipo peine en bloque no puede recargarse rápidamente cuando está parcialmente vacío."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_SPANISH        "El Thompson es mortal a corta distancia, con sus potentes proyectiles de calibre .45. Es sumamente impreciso más allá de distancias cortas, pero lo compensa con una elevada cadencia de disparo."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_SPANISH        "El rifle automático Browning es un arma de apoyo de pelotón, utilizada para efectuar fuego de contención preciso sobre posiciones enemigas. Es más efectiva si se usa en posición de cuerpo a tierra."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_SPANISH        "Se trata de un rifle de precisión equipado con una mira telescópica de 4 aumentos. Es mejor usarlo cuerpo a tierra. Como todas las armas de repetición, su cadencia de disparo es baja, ya que recarga proyectiles de uno en uno."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_SPANISH        "El Lee-Enfield es un rifle de cerrojo potente y efectivo a larga distancia. Puede llevar hasta 10 proyectiles, que se cargan a través de dos peines de carga de 5 proyectiles."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_SPANISH        "El Sten modelo 2 es un subfusil de 9 mm eficaz para limpiar habitaciones y trincheras. Su ligero peso y compacta estructura lo dotan de una excelente movilidad."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_SPANISH        "La Bren es una excelente ametralladora como apoyo de pelotón. Su gran tamaño limita su movilidad, pero proporciona fuego automático preciso cuando se dispara cuerpo a tierra."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_SPANISH        "El Mosin-Nagant es un rifle capaz de disparar con gran precisión y potencia a larga distancia. Sin embargo, su baja cadencia de disparo supone un inconveniente en combate a corta distancia."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_SPANISH        "El subfusil PPSh41 tiene capacidad para 71 proyectiles de munición de pistola soviética y una cadencia de disparo muy elevada. Es inútil a largo alcance y dispara proyectiles relativamente endebles."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_SPANISH        "El Mosin-Nagant con mira telescópica es la variante para francotirador del Mosin-Nagant, equipado con una mira telescópica de 4 aumentos."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_SPANISH        "El Kar98k es el rifle reglamentario de la infantería alemana. Es preciso y mortífero a larga distancia, pero su mecanismo de cerrojo reduce significativamente su cadencia de disparo."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_SPANISH        "El subfusil MP40 es un arma eficaz para limpiar habitaciones. Su retroceso es relativamente mínimo incluso cuando se dispara en modo totalmente automático en ráfagas largas."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_SPANISH        "El MP44 es un rifle de asalto que dispara un proyectil de rifle "corto" único. A corta distancia, se puede usar como subfusil, mientras que a larga puede servir como rifle."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_SPANISH        "Esta variante de Kar98k utiliza la mira telescópica ZF-41. Debido a su gran capacidad de aumento, la vista por la mira es más firme estando cuerpo a tierra. La posición de la mira obliga a recargar los proyectiles uno a uno."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_SPANISH        "El Springfield M1903 es un rifle de precisión equipado con una mira telescópica de 4 aumentos. Al tratarse de un rifle de repetición, su cadencia de disparo es baja y exige recargar proyectiles de uno en uno. Es mejor usarlo tumbado."
+
+REFERENCE           TEMPORARY_BAN
+LANG_SPANISH        "Expulsar temporalmente"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_SPANISH        "Expulsar temporalmente al jugador"
+
+REFERENCE           NEXT_MAP
+LANG_SPANISH        "Mapa siguiente"
+
+REFERENCE           2_NEXT_MAP
+LANG_SPANISH        "2. Mapa siguiente"
+
+REFERENCE           NEWREF
+LANG_SPANISH        "Aleatorio"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_SPANISH        "Cambiar tipo de partida/mapa"
+
+REFERENCE           ON
+LANG_SPANISH        "Sí"
+
+REFERENCE           OFF
+LANG_SPANISH        "No"
+
+REFERENCE           REFLECT
+LANG_SPANISH        "Reflejar"
+
+REFERENCE           ENABLE_VOTING
+LANG_SPANISH        "Permitir Votación"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_SPANISH        "Límite para volver a conectar"
+
+REFERENCE           RESTART_MAP
+LANG_SPANISH        "Reiniciar mapa"
+
+REFERENCE           1_RESTART_MAP
+LANG_SPANISH        "1. Reiniciar mapa"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_SPANISH        "Arma como americano"
+
+REFERENCE           GERMAN_WEAPON
+LANG_SPANISH        "Arma como alemán"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_SPANISH        "Arma como ruso"
+
+REFERENCE           BRITISH_WEAPON
+LANG_SPANISH        "Arma como británico"
+
+REFERENCE           PLAYERSUSING
+LANG_SPANISH        "Jugadores que usan:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_SPANISH        "Haz clic para continuar"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_SPANISH        "Pulsa (A) para continuar"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_SPANISH        "Tienes que activar PunkBuster en el cliente para conectar a un servidor habilitado con PunkBuster.\n¿Activar PunkBuster y conectar?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_SPANISH        "Tienes que activar PunkBuster en el cliente antes de poner en marcha un servidor no dedicado.\n¿Activar PunkBuster e iniciar?"
+
+REFERENCE           PUNKBUSTERWITHCOLONANDTWOSPACES
+LANG_SPANISH        "PunkBuster  "
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_SPANISH        "1. Cambiar arma"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_SPANISH        "2. Cambiar de equipo"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_SPANISH        "3. Silenciar jugadores"
+
+REFERENCE           4_CALL_VOTE
+LANG_SPANISH        "4. Solicitar votación"
+
+REFERENCE           5_LEAVE_GAME
+LANG_SPANISH        "5. Abandonar partida"
+
+REFERENCE           CHANGE_WEAPON
+LANG_SPANISH        "Cambiar arma"
+
+REFERENCE           CHANGE_TEAM
+LANG_SPANISH        "Cambiar de equipo"
+
+REFERENCE           LEAVE_GAME
+LANG_SPANISH        "Abandonar partida"
+
+REFERENCE           LEAVE_GAME1
+LANG_SPANISH        "¿Abandonar partida?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_SPANISH        "Esquema del joystick:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_SPANISH        "Esquema de botones:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_SPANISH        "Sensibilidad de vista:"
+
+REFERENCE           LOOK_INVERSION
+LANG_SPANISH        "Inversión de vista:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_SPANISH        "Vibración del mando:"
+
+REFERENCE           END_GAME
+LANG_SPANISH        "¿Terminar partida?"
+
+REFERENCE           END_GAME1
+LANG_SPANISH        "¿Terminar partida?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_SPANISH        "Armas rusas"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_SPANISH        "Armas alemanas"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_SPANISH        "Armas británicas"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_SPANISH        "Armas americanas"
+
+REFERENCE           TEAMS
+LANG_SPANISH        "Equipos"
+
+REFERENCE           1_YES
+LANG_SPANISH        "1. Sí"
+
+REFERENCE           MUTE_PLAYERS
+LANG_SPANISH        "Silenciar jugadores"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_SPANISH        "Habilitar chat de voz"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_SPANISH        "Deshabilitar chat de voz"
+
+ENDMARKER

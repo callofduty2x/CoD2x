@@ -1,0 +1,24 @@
+// Czech translation of CoD2 hill400_assault.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           BREACH_CLEAR_BUNKERS
+LANG_CZECH          "Dobyj bunkry na kótě 400. [zbývá &&1]"
+
+REFERENCE           ELIMINATE_THE_ENEMY_MORTAR
+LANG_CZECH          "Zneškodni obsluhu minometů na vrcholu kopce. [zbývá &&1]"
+
+REFERENCE           ELIMINATE_PANZERWERFER
+LANG_CZECH          "Zneškodni obrněná vozidla Panzerwerfer. [zbývá &&1]"
+
+REFERENCE           SECURE_HILL
+LANG_CZECH          "Zajisti vrchol kóty 400."
+
+REFERENCE           EXPLOSIVES_PLANTED
+LANG_CZECH          "Nálože umístěny. Stáhni se!"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_CZECH          "Střelba do vlastních vojáků není tolerována!"
+
+ENDMARKER

@@ -1,0 +1,30 @@
+// French translation of CoD2 downtown_sniper.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_SECURE
+LANG_FRENCH         "Prenez le contrôle de l'aile ouest de l'hôtel de ville."
+
+REFERENCE           OBJ_PICKUP
+LANG_FRENCH         "Récupérez le fusil à lunette."
+
+REFERENCE           OBJ_KILL
+LANG_FRENCH         "Tuez le tireur embusqué ennemi."
+
+REFERENCE           OBJ_REPULSE
+LANG_FRENCH         "Repoussez les vagues d'assaut ennemies. [Il en reste &&1]"
+
+REFERENCE           OBJ_REPULSEDONE
+LANG_FRENCH         "Repoussez les vagues d'assaut ennemies."
+
+REFERENCE           OBJ_PANZER
+LANG_FRENCH         "Procurez-vous un Panzerschreck."
+
+REFERENCE           OBJ_HALFTRACK
+LANG_FRENCH         "Détruisez le half-track avec le Panzerschreck."
+
+REFERENCE           OBJ_RESISTANCE
+LANG_FRENCH         "Eliminez les derniers îlots de résistance ennemis."
+
+ENDMARKER

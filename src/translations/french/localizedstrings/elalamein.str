@@ -1,0 +1,21 @@
+// French translation of CoD2 elalamein.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ASSIST_TANKS_SQUADS_IN
+LANG_FRENCH         "Aidez les blindés britanniques à percer le front à El Alamein."
+
+REFERENCE           FOLLOW_THE_TANKS_ACROSS
+LANG_FRENCH         "Suivez les chars dans la vallée."
+
+REFERENCE           CLEAR_THE_ENEMY_BARRACKS
+LANG_FRENCH         "Nettoyez la caserne ennemie."
+
+REFERENCE           MEET_WITH_CAPTAIN_PRICE
+LANG_FRENCH         "Localisez la radio dans les bâtiments."
+
+REFERENCE           SECURE_THE_VILLAGE_USING
+LANG_FRENCH         "Capturez l'avant-poste radio ennemi."
+
+ENDMARKER

@@ -1,0 +1,126 @@
+// French translation of CoD2 moscow.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LADDER
+LANG_FRENCH         "Avancez vers l'échelle pour y monter."
+
+REFERENCE           OBJ_HINT
+LANG_FRENCH         "L'étoile jaune sur votre boussole indique \nvotre objectif actuel."
+
+REFERENCE           AXIS_OPTION_MENU1
+LANG_FRENCH         "Inverser les commandes"
+
+REFERENCE           AXIS_OPTION_MENU2
+LANG_FRENCH         "Modifier les commandes"
+
+REFERENCE           AXIS_OPTION_MENU1B
+LANG_FRENCH         "pour regarder vers le haut et le bas ?"
+
+REFERENCE           AXIS_OPTION_MENU2B
+LANG_FRENCH         "dans leur état initial ?"
+
+REFERENCE           SKILL_REC_REG
+LANG_FRENCH         "Niveau recommandé : aguerri"
+
+REFERENCE           SKILL_QUESTION
+LANG_FRENCH         "Changer le niveau de difficulté ?"
+
+REFERENCE           SKILL_REC_HARD
+LANG_FRENCH         "Niveau recommandé : commando"
+
+REFERENCE           SKILL_REC_VET
+LANG_FRENCH         "Niveau recommandé : vétéran"
+
+REFERENCE           SKILL_CUR_HARD
+LANG_FRENCH         "Niveau actuel : commando"
+
+REFERENCE           SKILL_CUR_REG
+LANG_FRENCH         "Niveau actuel : aguerri"
+
+REFERENCE           SKILL_CUR_VET
+LANG_FRENCH         "Niveau actuel : vétéran"
+
+REFERENCE           SKILL_CUR_EASY
+LANG_FRENCH         "Niveau actuel : 2nde classe"
+
+REFERENCE           SKILL_REC_EASY
+LANG_FRENCH         "Niveau recommandé : 2nde classe"
+
+REFERENCE           STANCE_HINT
+LANG_FRENCH         "Votre posture actuelle est indiquée près de la boussole."
+
+REFERENCE           OBJ_GRABGUN
+LANG_FRENCH         "Allez dans l'armurerie et récupérez un pistolet et un fusil."
+
+REFERENCE           OBJ_BEARS
+LANG_FRENCH         "Descendez les deux ours en peluche !"
+
+REFERENCE           OBJ_SHOOT
+LANG_FRENCH         "Tirez sur les bouteilles et les assiettes."
+
+REFERENCE           OBJ_TEST
+LANG_FRENCH         "Touchez autant de casques que possible en 15 secondes."
+
+REFERENCE           OBJ_MELEE
+LANG_FRENCH         "Frappez le mannequin avec votre fusil."
+
+REFERENCE           OBJ_POTATO1
+LANG_FRENCH         "Lancez des patates sur les cibles indiquées. [Il en reste &&1]"
+
+REFERENCE           OBJ_POTATO2
+LANG_FRENCH         "Lancez des patates sur les cibles indiquées."
+
+REFERENCE           OBJ_FOLLOW
+LANG_FRENCH         "Suivez le Commissaire."
+
+REFERENCE           OBJ_ARMORY
+LANG_FRENCH         "Frayez-vous un chemin jusqu'à l'armurerie."
+
+REFERENCE           OBJ_SMG
+LANG_FRENCH         "Ramassez un pistolet-mitrailleur et des grenades fumigènes et à fragmentation."
+
+REFERENCE           OBJ_LADDER
+LANG_FRENCH         "Montez à l'échelle."
+
+REFERENCE           OBJ_SMOKE1
+LANG_FRENCH         "Lancez une grenade fumigène pour traverser la rue en sécurité."
+
+REFERENCE           OBJ_SMOKE2
+LANG_FRENCH         "Attendez que la fumée recouvre le carrefour."
+
+REFERENCE           OBJ_PANZER
+LANG_FRENCH         "Placez vos explosifs sur le Panzerwerfer."
+
+REFERENCE           EXPLOSIVES_WARN
+LANG_FRENCH         "Explosifs placés ! A couvert !"
+
+REFERENCE           AXIS_OPTION_MENU1_ALL
+LANG_FRENCH         "Inverser les commandes de caméra haut/bas ?"
+
+REFERENCE           AXIS_OPTION_MENU2_ALL
+LANG_FRENCH         "Conserver vos commandes ?"
+
+REFERENCE           MISSION_FAIL_PRISONER
+LANG_FRENCH         "Il est interdit d'abattre les prisonniers de guerre."
+
+REFERENCE           GRAB_POTATO
+LANG_FRENCH         "Approchez-vous des caisses pour ramasser une patate."
+
+REFERENCE           MELEE_APPROACH
+LANG_FRENCH         "Approchez-vous du mannequin en surbrillance."
+
+REFERENCE           SMOKE_PLACEMENT
+LANG_FRENCH         "Lancez une grenade fumigène dans la\nrue pour masquer votre déplacement."
+
+REFERENCE           OBJ_WALK_TABLE
+LANG_FRENCH         "Approchez-vous de la table près du commissaire Letlev."
+
+REFERENCE           OBJ_GOBACK
+LANG_FRENCH         "Allez voir le commissaire Letlev."
+
+REFERENCE           OBJ_SHOOTB
+LANG_FRENCH         "Tirez sur les bouteilles et les assiettes en regardant dans votre viseur."
+
+ENDMARKER

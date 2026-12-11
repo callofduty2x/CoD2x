@@ -1,0 +1,138 @@
+// Czech translation of CoD2 moscow_platform.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_TO_FIRE
+LANG_CZECH          "Pro střelbu stiskni [[{+attack}]]"
+
+REFERENCE           HOLD_TO_ADS
+LANG_CZECH          "Pro zamíření drž klávesu [[{+speed}]]"
+
+REFERENCE           PUSH_TO_MELEE_NORM
+LANG_CZECH          "Abys udeřil figurínu pažbou, stiskni [[{+melee}]]"
+
+REFERENCE           SWITCH_WEAPONS
+LANG_CZECH          "Pro přepnutí na další zbraň stiskni [[{weapnext}]]"
+
+REFERENCE           THROW_GRENADE
+LANG_CZECH          "Pro hod dýmovnice stiskni [[{+smoke}]]"
+
+REFERENCE           SWITCH_GRENADES
+LANG_CZECH          "Pro přepnutí mezi typy granátů stiskni [[{cycleoffhand}]]"
+
+REFERENCE           PUSH_TWICE_TO_CRAWL
+LANG_CZECH          "Pro plížení stiskni dvakrát [[{lowerstance}]]"
+
+REFERENCE           PUSH_TWICE_TO_STAND
+LANG_CZECH          "Pro postavení stiskni dvakrát [[{raisestance}]]"
+
+REFERENCE           USE_TO_LOOK_AROUND
+LANG_CZECH          "Pro pohled po okolí použij [MYŠ]"
+
+REFERENCE           USE_TO_MOVE
+LANG_CZECH          "Pro pohyb po okolí použij společně [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]]"
+
+REFERENCE           PRESS_TO_MANTLE_GOSTAND
+LANG_CZECH          "Chceš-li přelézt nízkou zeď, přibliž se k ní a stiskni [[{+gostand}]]"
+
+REFERENCE           TOGGLE_ADS
+LANG_CZECH          "Pro zamíření stiskni [[{toggleads}]]. Normální pohled obnovíš dalším stiskem."
+
+REFERENCE           GO_CROUCH
+LANG_CZECH          "Pro přikrčení stiskni [[{gocrouch}]]"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_CZECH          "Pro přepínání mezi přikrčením stiskni [[{togglecrouch}]]"
+
+REFERENCE           HOLD_CROUCH
+LANG_CZECH          "Pro přikrčení podrž [[{+movedown}]]"
+
+REFERENCE           GO_PRONE
+LANG_CZECH          "Pro lehnutí stiskni [[{goprone}]]"
+
+REFERENCE           TOGGLE_PRONE
+LANG_CZECH          "Pro přepínání mezi lehnutím stiskni [[{toggleprone}]]"
+
+REFERENCE           HOLD_PRONE
+LANG_CZECH          "Pro zalehnutí stiskni [[{+prone}]]"
+
+REFERENCE           GO_STAND
+LANG_CZECH          "Pro postavení stiskni [[{+gostand}]]"
+
+REFERENCE           TOGGLE_STAND
+LANG_CZECH          "Pro postavení stiskni opět [[{togglecrouch}]]"
+
+REFERENCE           HOLD_STAND
+LANG_CZECH          "Pro postavení pusť klávesu [[{+movedown}]]"
+
+REFERENCE           SWAP_WEAPON
+LANG_CZECH          "Chceš-li vyměnit zbraň za jinou, stiskni [[{+activate}]]"
+
+REFERENCE           USE_TO_RELOAD
+LANG_CZECH          "Pro přebití zbraně stiskni [[{+reload}]]"
+
+REFERENCE           GRAB_WEAPON
+LANG_CZECH          "Pro zvednutí zbraně stiskni [[{+activate}]]"
+
+REFERENCE           OBJECTIVES
+LANG_CZECH          "Pro zobrazení současných úkolů stiskni [[{+scores}]]"
+
+REFERENCE           EXPLOSIVES
+LANG_CZECH          "Chceš-li umístit nálož, přibliž se k blikajícímu\nmístu a stiskni [[{+activate}]]"
+
+REFERENCE           RELOAD_HINT
+LANG_CZECH          "Stisknutím [[{+reload}]] se ti zobrazí počet munice a granátů."
+
+REFERENCE           UNBOUND
+LANG_CZECH          "Klávese [&&1] není přiřazena žádná funkce."
+
+REFERENCE           UNBOUND_MOVE
+LANG_CZECH          "Jedna z kláves pro pohyb není přiřazena."
+
+REFERENCE           PUSH_TO_MELEE_BREATH
+LANG_CZECH          "Abys udeřil figurínu pažbou, stiskni [[{+melee_breath}]]"
+
+REFERENCE           PRESS_TO_MANTLE_MOVEUP
+LANG_CZECH          "Chceš-li přelézt zeď, stiskni [[{+moveup}]]"
+
+REFERENCE           PRESS_TO_MANTLE_RAISE
+LANG_CZECH          "Chceš-li přelézt zeď, přibliž se k ní a stiskni [[{raisestance}]]"
+
+REFERENCE           GO_CROUCH_LOWER
+LANG_CZECH          "Pro přikrčení stiskni [[{lowerstance}]]"
+
+REFERENCE           GO_STAND_RAISE
+LANG_CZECH          "Pro postavení stiskni [[{raisestance}]]"
+
+REFERENCE           GO_STAND_MOVEUP
+LANG_CZECH          "Pro postavení stiskni [[{+moveup}]]"
+
+REFERENCE           HOLD_STAND_PRONE
+LANG_CZECH          "Pro postavení pusť klávesu [[{+prone}]]"
+
+REFERENCE           TOGGLE_STAND_PRONE
+LANG_CZECH          "Pro postavení stiskni znovu [[{toggleprone}]]"
+
+REFERENCE           PUSH_TWICE_TO_STAND_MOVEUP
+LANG_CZECH          "Pro postavení stiskni dvakrát [[{+moveup}]]"
+
+REFERENCE           THROW_POTATO
+LANG_CZECH          "Abys hodil bramboru na cíl\noznačený šipkami, stiskni [[{+frag}]]"
+
+REFERENCE           MELEE_APPROACH
+LANG_CZECH          "Přibliž se k označené figuríně."
+
+REFERENCE           MOVE_FORWARD
+LANG_CZECH          "Pro krok dopředu stiskni [[{+forward}]]"
+
+REFERENCE           MOVE_BACKWARD
+LANG_CZECH          "Pro krok dozadu stiskni [[{+back}]]"
+
+REFERENCE           MOVE_RIGHT
+LANG_CZECH          "Pro krok doprava stiskni [[{+moveright}]]"
+
+REFERENCE           MOVE_LEFT
+LANG_CZECH          "Pro krok doleva stiskni [[{+moveleft}]]"
+
+ENDMARKER

@@ -5,9 +5,11 @@ The game loads the fonts of a language from fonts/<language>/<font> (RegisterFon
 fonts use the material "fonts/gamefonts", and the localized IWD replaces the image images/gamefonts.iwi with the one
 that has the letters of the language. Two languages can therefore not be installed together.
 This script renames the material and image of the language to fonts/gamefonts_<language> / gamefonts_<language>, so
-the fonts of all languages can be in one IWD next to the fonts of the game.
+the fonts of all languages can be in one folder next to the fonts of the game - the font sets the unified fonts are made
+of (unicode_fonts.py, language/build_language_iwd.py).
 
-Input (--src, a localized IWD or its extracted folder, e.g. localized_russian_iw00.iwd):
+Input (--src, a localized IWD or its extracted folder, e.g. localized_russian_iw00.iwd; the build uses the original
+files in tools/language_iwd/sources/<language>):
   fonts/<language>/{smallFont,normalFont,bigFont,extraBigFont,boldFont,consoleFont}
                                        (--fonts-path: another folder, e.g. "fonts" of a version that replaced
                                        the western fonts of the english version)
@@ -20,9 +22,9 @@ Output (--out):
   images/<image>_<language>.iwi
 
 Usage:
-  python fonts/language_fonts.py --language russian --src russian_iwd --out out
-  python fonts/language_fonts.py --language czech --src "D:/CoD2 CZ/main/localized_english_iw11.iwd" --fonts-path fonts --out out
-  python fonts/language_fonts.py --language polish --src polish_fonts --image gamefonts_pc_loc.iwi --material-template fonts/gamefonts --out out
+  python fonts/language_fonts.py --language russian --src sources/russian --out out
+  python fonts/language_fonts.py --language czech --src sources/czech --fonts-path fonts --out out
+  python fonts/language_fonts.py --language polish --src sources/polish --image sources/polish/images/gamefonts_pc_loc.iwi --material-template fonts/gamefonts --out out
 """
 
 import argparse

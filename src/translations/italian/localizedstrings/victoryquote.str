@@ -1,0 +1,123 @@
+// Italian translation of CoD2 victoryquote.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           WHEN_YOU_HAVE_TO_KILL
+LANG_ITALIAN        ""Quando si deve uccidere un uomo, non costa nulla essere educati." - Winston Churchill"
+
+REFERENCE           BATTLES_ARE_WON_BY_SLAUGHTER
+LANG_ITALIAN        ""Le battaglie si vincono con i massacri o con le manovre. Un generale è tanto più grande quanto più fa ricorso alle manovre e meno esige massacri." - Winston Churchill"
+
+REFERENCE           HISTORY_WILL_BE_KIND
+LANG_ITALIAN        ""La storia sarà benevola con me, poiché intendo scriverla." - Winston Churchill"
+
+REFERENCE           NOTHING_IN_LIFE_IS_SO
+LANG_ITALIAN        ""Niente è più emozionante nella vita che vedersi sparare addosso e non essere colpiti." - Winston Churchill"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_ITALIAN        ""Il successo non è definitivo, il fallimento non è fatale: ciò che conta è il coraggio di andare avanti." - Winston Churchill"
+
+REFERENCE           WE_SHALL_DEFEND_OUR_ISLAND
+LANG_ITALIAN        ""Difenderemo la nostra isola a qualunque costo, combatteremo sulle spiagge, combatteremo sulle piste di atterraggio, combatteremo nei campi e nelle strade, combatteremo sulle colline: non ci arrenderemo mai." - Winston Churchill"
+
+REFERENCE           WHEN_YOU_GET_TO_THE_END
+LANG_ITALIAN        ""Se arrivi alla fine della corda, fai un nodo e non mollare." - Franklin D. Roosevelt"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_ITALIAN        ""Le vittorie più vere e durature sono quelle della pace, non della guerra." - Ralph Waldo Emerson"
+
+REFERENCE           A_HERO_IS_NO_BRAVER_THAN
+LANG_ITALIAN        ""Un eroe non è più coraggioso di un uomo comune, ma è coraggioso per cinque minuti di più." - Ralph Waldo Emerson"
+
+REFERENCE           OUR_GREATEST_GLORY_IS
+LANG_ITALIAN        ""La nostra gloria più grande non sta nel non fallire mai, ma nel risollevarci dopo un fallimento." - Ralph Waldo Emerson"
+
+REFERENCE           THE_CHARACTERISTIC_OF
+LANG_ITALIAN        ""La caratteristica di un autentico eroe è la sua perseveranza. Tutti gli uomini hanno impulsi estemporanei, sussulti di generosità, ma se decidete di essere grandi, tenete fede a voi stessi e non cercate di riconciliarvi con il mondo. L'eroico non può essere comune, né il comune può essere eroico." - Ralph Waldo Emerson"
+
+REFERENCE           IF_THE_OPPOSITION_DISARMS
+LANG_ITALIAN        ""Se l'opposizione disarma, tanto meglio. Se rifiuta di disarmare, la disarmeremo noi." - Joseph Stalin"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_ITALIAN        ""Lo scopo della guerra non è morire per il proprio paese, bensì fare in modo che l'altro bastardo muoia per il suo." - Generale George S. Patton"
+
+REFERENCE           BETTER_TO_FIGHT_FOR_SOMETHING
+LANG_ITALIAN        ""Meglio combattere per qualcosa che vivere per niente." - Generale George S. Patton"
+
+REFERENCE           COURAGE_IS_FEAR_HOLDING
+LANG_ITALIAN        ""Il coraggio è la paura che tarda un minuto di più." - Generale George S. Patton"
+
+REFERENCE           IF_A_MAN_DOES_HIS_BEST
+LANG_ITALIAN        ""Se un uomo fa del suo meglio, che altro c'è?" - Generale George S. Patton"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_ITALIAN        ""È assurdo e sbagliato piangere i caduti. Dovremmo piuttosto ringraziare Dio che uomini simili siano stati in vita." - Generale George S. Patton"
+
+REFERENCE           EVERY_MANS_LIFE_ENDS
+LANG_ITALIAN        ""La vita di ogni uomo finisce nello stesso modo. Sono i particolari del modo in cui è vissuto e in cui è morto che differenziano un uomo da un altro." - Ernest Hemingway"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_ITALIAN        ""Tutte le guerre sono guerre civili, perché tutti gli uomini sono fratelli." - Francois Fenelon"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_ITALIAN        ""Non sono mai stato un sostenitore della guerra, se non come mezzo per ottenere la pace." - Ulysses S. Grant"
+
+REFERENCE           WE_HAPPY_FEW_WE_BAND
+LANG_ITALIAN        ""Noi pochi beati, noi compagnia di fratelli/ poiché colui che oggi verserà il proprio sangue con me/ sarà mio fratello." - William Shakespeare, Enrico V"
+
+REFERENCE           COWARDS_DIE_MANY_TIMES
+LANG_ITALIAN        ""I codardi muoiono molte volte prima della morte, i valorosi muoiono soltanto una volta." - William Shakespeare, Giulio Cesare"
+
+REFERENCE           NEVER_INTERRUPT_YOUR
+LANG_ITALIAN        ""Non interrompere mai il tuo nemico quando sta commettendo un errore." - Napoleone Bonaparte"
+
+REFERENCE           THERE_ARE_ONLY_TWO_FORCES
+LANG_ITALIAN        ""Nel mondo ci sono soltanto due forze, la spada e lo spirito. Alla lunga la spada viene sempre vinta dallo spirito." - Napoleone Bonaparte"
+
+REFERENCE           THERE_WILL_ONE_DAY_SPRING
+LANG_ITALIAN        ""Un giorno scaturirà dalla mente della scienza una macchina o una forza talmente spaventosa nella sua potenzialità, così assolutamente terribile che perfino l'uomo, il combattente, colui che è disposto a sfidare la tortura e la morte per infliggere la tortura e la morte, sarà atterrito e allora abbandonerà per sempre la guerra." - Thomas A. Edison"
+
+REFERENCE           THERE_ARE_NO_ATHEISTS
+LANG_ITALIAN        ""'Non ci sono atei nelle buche' non è un argomento contro l'ateismo, è un argomento contro le buche." - James Morrow"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_ITALIAN        ""Se non poniamo fine alla guerra, la guerra porrà fine a noi." - H. G. Wells"
+
+REFERENCE           LIVE_AS_BRAVE_MEN_AND
+LANG_ITALIAN        ""Vivete da uomini coraggiosi e se la fortuna vi è avversa, affrontate i suoi colpi con cuori valorosi." - Cicerone"
+
+REFERENCE           COURAGE_AND_PERSEVERANCE
+LANG_ITALIAN        ""Il coraggio e la perseveranza possiedono un talismano magico di fronte al quale le difficoltà scompaiono e gli ostacoli svaniscono nel nulla." - John Quincy Adams"
+
+REFERENCE           COURAGE_IS_BEING_SCARED
+LANG_ITALIAN        ""Coraggio è essere spaventati a morte, ma montare comunque in sella." - John Wayne"
+
+REFERENCE           ABOVE_ALL_THINGS_NEVER
+LANG_ITALIAN        ""Soprattutto, non abbiate mai paura. Il nemico che vi costringe alla ritirata ha lui stesso paura di voi in quel preciso istante." - Andre Maurois"
+
+REFERENCE           I_HAVE_NEVER_MADE_BUT
+LANG_ITALIAN        ""Ho sempre rivolto a Dio una sola preghiera, molto breve: 'Oh Signore, ridicolizza i miei nemici.' E Dio l'ha esaudita." - Voltaire"
+
+REFERENCE           SAFEGUARDING_THE_RIGHTS
+LANG_ITALIAN        ""Morire difendendo i diritti degli altri è la fine più nobile e bella di un essere umano." - Kahlil Gibran, La voce del poeta"
+
+REFERENCE           HE_CONQUERS_WHO_ENDURES
+LANG_ITALIAN        ""Conquista chi resiste." - Persio"
+
+REFERENCE           IT_IS_BETTER_TO_DIE_ON
+LANG_ITALIAN        ""È meglio morire in piedi che vivere in ginocchio!" - Emiliano Zapata"
+
+REFERENCE           YOU_KNOW_THE_REAL_MEANING
+LANG_ITALIAN        ""Si conosce il vero significato della pace soltanto se si è passati attraverso la guerra." - un Kosovaro"
+
+REFERENCE           THOSE_WHO_HAVE_LONG_ENJOYED
+LANG_ITALIAN        ""Coloro che hanno a lungo goduto dei privilegi di cui noi godiamo, col tempo dimenticano che per conquistarli sono morti degli uomini." - Franklin D. Roosevelt"
+
+REFERENCE           IN_WAR_THERE_IS_NO_SUBSTITUTE
+LANG_ITALIAN        ""In guerra non c'è un valido surrogato per la vittoria." - Generale Douglas MacArthur"
+
+REFERENCE           WAR_IS_A_SERIES_OF_CATASTROPHES
+LANG_ITALIAN        ""La guerra è una serie di catastrofi che si risolve in una vittoria." - Georges Clemenceau"
+
+ENDMARKER

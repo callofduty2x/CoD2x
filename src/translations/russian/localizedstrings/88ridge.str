@@ -1,0 +1,27 @@
+// Russian translation of CoD2 88ridge.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DESTROY_FLAK88_POSITIONS
+LANG_RUSSIAN        "Уничтожьте расчеты зенитных орудий. Осталось: [&&1]."
+
+REFERENCE           DESTROY_DEFENDING_PANZER
+LANG_RUSSIAN        "Уничтожьте танки Panzer II. Осталось: [&&1]."
+
+REFERENCE           FOLLOW_TANK_SQUAD_TO
+LANG_RUSSIAN        "Обойдите с фланга батарею зенитных орудий."
+
+REFERENCE           DESTROY_THE_SUPPLY_PILES
+LANG_RUSSIAN        "Уничтожьте вражеские склады. Осталось: [&&1]."
+
+REFERENCE           DESTROY_FLAK88_POSITIONSDONE
+LANG_RUSSIAN        "Уничтожьте расчеты зенитных орудий."
+
+REFERENCE           DESTROY_DEFENDING_PANZERDONE
+LANG_RUSSIAN        "Уничтожьте танки Panzer II."
+
+REFERENCE           PANZER_TANKS_ARE_HEAVILY
+LANG_RUSSIAN        "Немецкие танки очень тяжело бронированы с фронта. Пытайтесь поражать их с фланга или с тыла."
+
+ENDMARKER

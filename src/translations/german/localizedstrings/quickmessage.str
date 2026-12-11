@@ -1,0 +1,210 @@
+// German translation of CoD2 quickmessage.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_GERMAN         "Schnellnachricht"
+
+REFERENCE           1_COMMANDS
+LANG_GERMAN         "1. Befehle"
+
+REFERENCE           2_STATEMENTS
+LANG_GERMAN         "2. Kommentare"
+
+REFERENCE           3_RESPONSES
+LANG_GERMAN         "3. Antworten"
+
+REFERENCE           ESC_EXIT
+LANG_GERMAN         "Esc. Beenden"
+
+REFERENCE           1_FOLLOW_ME
+LANG_GERMAN         "1. Mir nach!"
+
+REFERENCE           2_MOVE_IN
+LANG_GERMAN         "2. Vorwärts!"
+
+REFERENCE           3_FALL_BACK
+LANG_GERMAN         "3. Zurückfallen!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_GERMAN         "4. Sperrfeuer!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_GERMAN         "5. Linke Flanke angreifen!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_GERMAN         "6. Rechte Flanke angreifen!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_GERMAN         "7. Diese Position halten!"
+
+REFERENCE           8_REGROUP
+LANG_GERMAN         "8. Neu formieren!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_GERMAN         "5. Trupp, linke Flanke angreifen!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_GERMAN         "6. Trupp, rechte Flanke angreifen!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_GERMAN         "7. Trupp, diese Position halten!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_GERMAN         "8. Trupp, neu formieren!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_GERMAN         "1. Feind gesichtet!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_GERMAN         "2. Feind am Boden!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_GERMAN         "3. Ich bin in Position!"
+
+REFERENCE           4_AREA_SECURE
+LANG_GERMAN         "4. Gebiet gesichert!"
+
+REFERENCE           5_GRENADE
+LANG_GERMAN         "5. Granate!"
+
+REFERENCE           6_SNIPER
+LANG_GERMAN         "6. Scharfschütze!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_GERMAN         "7. Brauche Verstärkung!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_GERMAN         "8. Feuer einstellen!"
+
+REFERENCE           1_YES_SIR
+LANG_GERMAN         "1. Jawohl, Sir!"
+
+REFERENCE           2_NO_SIR
+LANG_GERMAN         "2. Nein, Sir!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_GERMAN         "3. Bin auf dem Weg"
+
+REFERENCE           3_ON_MY_WAY
+LANG_GERMAN         "3. Bin auf dem Weg."
+
+REFERENCE           4_SORRY
+LANG_GERMAN         "4. Entschuldigung."
+
+REFERENCE           5_GREAT_SHOT
+LANG_GERMAN         "5. Toller Schuss!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_GERMAN         "6. Hat lange genug gedauert!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_GERMAN         "7. Bist du verrückt?"
+
+REFERENCE           FOLLOW_ME
+LANG_GERMAN         "Mir nach!"
+
+REFERENCE           MOVE_IN
+LANG_GERMAN         "Vorwärts!"
+
+REFERENCE           FALL_BACK
+LANG_GERMAN         "Zurückfallen!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_GERMAN         "Sperrfeuer!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_GERMAN         "Rechte Flanke angreifen!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_GERMAN         "Linke Flanke angreifen!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_GERMAN         "Diese Position halten!"
+
+REFERENCE           REGROUP
+LANG_GERMAN         "Neu formieren!"
+
+REFERENCE           STICK_TOGETHER
+LANG_GERMAN         "Zusammenbleiben!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_GERMAN         "Trupp, rechte Flanke angreifen!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_GERMAN         "Trupp, linke Flanke angreifen!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_GERMAN         "Trupp, diese Position halten!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_GERMAN         "Trupp, neu formieren!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_GERMAN         "Zusammenbleiben!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_GERMAN         "Feind gesichtet!"
+
+REFERENCE           ENEMY_DOWN
+LANG_GERMAN         "Feind am Boden!"
+
+REFERENCE           IM_IN_POSITION
+LANG_GERMAN         "Ich bin in Position!"
+
+REFERENCE           AREA_SECURE
+LANG_GERMAN         "Gebiet gesichert!"
+
+REFERENCE           GRENADE
+LANG_GERMAN         "Granate!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_GERMAN         "Feindliche Granate!"
+
+REFERENCE           SNIPER
+LANG_GERMAN         "Scharfschütze!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_GERMAN         "Brauche Verstärkung!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_GERMAN         "Feuer einstellen!"
+
+REFERENCE           YES_SIR
+LANG_GERMAN         "Jawohl, Sir!"
+
+REFERENCE           NO_SIR
+LANG_GERMAN         "Nein, Sir!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_GERMAN         "Bin auf dem Weg"
+
+REFERENCE           ON_MY_WAY
+LANG_GERMAN         "Bin auf dem Weg."
+
+REFERENCE           SORRY
+LANG_GERMAN         "Entschuldigung."
+
+REFERENCE           GREAT_SHOT
+LANG_GERMAN         "Toller Schuss!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_GERMAN         "Hat lange genug gedauert!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_GERMAN         "Hat lange genug gedauert!"
+
+REFERENCE           YOURE_CRAZY
+LANG_GERMAN         "Das ist Wahnsinn!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_GERMAN         "Das ist verrückt!"
+
+REFERENCE           YOURE_NUTS
+LANG_GERMAN         "Einfach verrückt!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_GERMAN         "Bist du verrückt?"
+
+ENDMARKER

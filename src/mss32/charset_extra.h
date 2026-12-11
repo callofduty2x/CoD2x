@@ -8,7 +8,7 @@
 // CHARSET_EXTRA_LETTER + their index. Other characters above U+07FF are drawn as their letter without the accent
 // (ὶ -> ι), their cp1252 punctuation or '?'.
 //
-// The font tool (CoD2x-language-tools/fonts/unicode_fonts.py) reads this file - one entry per line, sorted by the
+// The font tool (tools/language_iwd/fonts/unicode_fonts.py) reads this file - one entry per line, sorted by the
 // code point (binary search), the index is the letter: append new characters at their place and rebuild the fonts.
 //   CHARSET_EXTRA_EMPTY   nothing is drawn (joiners, variation selectors, skin tones of the emoji before them)
 //   CHARSET_EXTRA_SYMBOL  Arial, else Segoe UI Symbol; white like the letters (drawn in the color of the text)

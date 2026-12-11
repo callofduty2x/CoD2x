@@ -1,0 +1,372 @@
+// Italian translation of CoD2 mpui.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_ITALIAN        "Deathmatch a squadre"
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_ITALIAN        "Cattura la bandiera"
+
+REFERENCE           HEADQUARTERS
+LANG_ITALIAN        "Quartier generale"
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_ITALIAN        "Cerca e distruggi"
+
+REFERENCE           SQUADWARFARE
+LANG_ITALIAN        "Operazioni di squadra"
+
+REFERENCE           MAIN_MENU
+LANG_ITALIAN        "Menu principale"
+
+REFERENCE           TEAM
+LANG_ITALIAN        "Squadra"
+
+REFERENCE           WEAPON
+LANG_ITALIAN        "Arma"
+
+REFERENCE           VIEW_MAP
+LANG_ITALIAN        "Vedi mappa"
+
+REFERENCE           CALL_VOTE
+LANG_ITALIAN        "Chiedi votazione"
+
+REFERENCE           AUTOASSIGN
+LANG_ITALIAN        "Assegnazione automatica"
+
+REFERENCE           AMERICAN
+LANG_ITALIAN        "Americani"
+
+REFERENCE           BRITISH
+LANG_ITALIAN        "Inglesi"
+
+REFERENCE           RUSSIAN
+LANG_ITALIAN        "Russi"
+
+REFERENCE           GERMAN
+LANG_ITALIAN        "Tedeschi"
+
+REFERENCE           SPECTATE
+LANG_ITALIAN        "Spettatore"
+
+REFERENCE           M1A1_CARBINE
+LANG_ITALIAN        "Carabina M1A1"
+
+REFERENCE           M1_GARAND
+LANG_ITALIAN        "Garand M1"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_ITALIAN        "Lee-Enfield con ottica"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_ITALIAN        "Mosin-Nagant con ottica"
+
+REFERENCE           SCOPED_KAR98K
+LANG_ITALIAN        "Kar98k con ottica"
+
+REFERENCE           GREASEGUN
+LANG_ITALIAN        "Greasegun"
+
+REFERENCE           SHOTGUN
+LANG_ITALIAN        "M1897 da trincea"
+
+REFERENCE           1_AMERICAN
+LANG_ITALIAN        "1. Americani"
+
+REFERENCE           2_AMERICAN
+LANG_ITALIAN        "2. Americani"
+
+REFERENCE           1_BRITISH
+LANG_ITALIAN        "1. Inglesi"
+
+REFERENCE           2_BRITISH
+LANG_ITALIAN        "2. Inglesi"
+
+REFERENCE           1_RUSSIAN
+LANG_ITALIAN        "1. Russi"
+
+REFERENCE           2_RUSSIAN
+LANG_ITALIAN        "2. Russi"
+
+REFERENCE           2_GERMAN
+LANG_ITALIAN        "2. Tedeschi"
+
+REFERENCE           3_GERMAN
+LANG_ITALIAN        "3. Tedeschi"
+
+REFERENCE           1_AUTOASSIGN
+LANG_ITALIAN        "1. Assegnazione automatica"
+
+REFERENCE           2_AUTOASSIGN
+LANG_ITALIAN        "2. Assegnazione automatica"
+
+REFERENCE           3_AUTOASSIGN
+LANG_ITALIAN        "3. Assegnazione automatica"
+
+REFERENCE           2_SPECTATE
+LANG_ITALIAN        "2. Spettatore"
+
+REFERENCE           4_SPECTATE
+LANG_ITALIAN        "4. Spettatore"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_ITALIAN        "1. Carabina M1A1"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_ITALIAN        "2. Carabina M1A1"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_ITALIAN        "3. Carabina M1A1"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_ITALIAN        "5. Carabina M1A1"
+
+REFERENCE           2_M1_GARAND
+LANG_ITALIAN        "2. Garand M1"
+
+REFERENCE           3_M1_GARAND
+LANG_ITALIAN        "3. Garand M1"
+
+REFERENCE           6_M1_GARAND
+LANG_ITALIAN        "6. Garand M1"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_ITALIAN        "4. Lee-Enfield con ottica"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_ITALIAN        "3. Mosin-Nagant con ottica"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_ITALIAN        "4. Mosin-Nagant con ottica"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_ITALIAN        "7. Mosin-Nagant con ottica"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_ITALIAN        "4. Kar98k con ottica"
+
+REFERENCE           1_GREASEGUN
+LANG_ITALIAN        "1. Greasegun"
+
+REFERENCE           5_SHOTGUN
+LANG_ITALIAN        "5. M1897 da trincea"
+
+REFERENCE           CHANGE_MAP
+LANG_ITALIAN        "Cambia mappa"
+
+REFERENCE           3_CHANGE_MAP
+LANG_ITALIAN        "3. Cambia mappa"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_ITALIAN        "Cambia modalità/mappa"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_ITALIAN        "4. Cambia modalità/mappa"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_ITALIAN        "Cambia modalità"
+
+REFERENCE           KICK_PLAYER
+LANG_ITALIAN        "Espelli giocatore"
+
+REFERENCE           5_KICK_PLAYER
+LANG_ITALIAN        "5. Espelli giocatore"
+
+REFERENCE           OK
+LANG_ITALIAN        "OK"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_ITALIAN        "Precisione:\nDanno:\nMobilità:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_ITALIAN        "La carabina M1A1 è un leggero e accurato fucile semiautomatico. Manca del potere di arresto dei fucili più grandi, ma le sue dimensioni ridotte permettono una grande mobilità."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_ITALIAN        "L'M1 Garand è un potente e accurato fucile semiautomatico. Il suo maggior difetto è che il caricatore non può essere rapidamente sostituito fino a quando non è completamente esaurito."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_ITALIAN        "Il Thompson è letale negli scontri ravvicinati grazie alle potenti munizioni .45 ACP. È notoriamente impreciso oltre il corto raggio, ma compensa con un alto rateo di fuoco."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_ITALIAN        "Il fucile automatico Browning è un'arma di supporto ottima per effettuare un accurato fuoco di soppressione sulle posizioni nemiche. È più efficiente quando viene utilizzato sdraiati a terra."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_ITALIAN        "Questo fucile di precisione è equipaggiato con un mirino 4x; si consiglia di utilizzarlo da sdraiati a terra. Essendo un'arma a culatta mobile, ha un rateo di fuoco ridotto e si ricarica un colpo alla volta."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_ITALIAN        "Il Lee-Enfield è un fucile a culatta mobile, potente ed efficace a lungo raggio. Contiene fino a dieci colpi, caricati con due lastrine da cinque colpi."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_ITALIAN        "Lo Sten Mark 2 è una pistola mitragliatrice da 9mm ottima per ripulire stanze e trincee. Il peso ridotto e le dimensioni compatte permettono un'ottima mobilità."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_ITALIAN        "Il Bren è un eccellente fucile mitragliatore utilizzato per il supporto, benché le sue grandi dimensioni limitino la mobilità. Se utilizzato da terra, permette efficaci e precise raffiche."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_ITALIAN        "Il Mosin-Nagant è un fucile a culatta mobile estremamente preciso e potente a lunga distanza. Il suo basso rateo di fuoco è però uno svantaggio negli scontri ravvicinati."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_ITALIAN        "La pistola mitragliatrice PPSh41 contiene 71 colpi di munizioni sovietiche per pistola e ha un rateo di fuoco estremamente elevato. Non è però efficace a lunga distanza e i suoi proiettili sono relativamente deboli."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_ITALIAN        "Il Mosin-Nagant con ottica è una variante di precisione del Mosin-Nagant con un mirino telescopico 4x."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_ITALIAN        "Il Kar98k è il fucile d'ordinanza della fanteria tedesca. È estremamente accurato a lunga distanza, ma possiede un rateo di fuoco ridotto a causa del meccanismo di ricarica a culatta mobile."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_ITALIAN        "La pistola mitragliatrice MP40 è un'arma efficace per ripulire le stanze. La canna tende poco ad alzarsi anche quando spara in automatico con lunghe raffiche."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_ITALIAN        "L'MP44 è un fucile d'assalto che utilizza proiettili particolarmente 'corti'. Può essere utilizzato come mitragliatore a corto raggio, ma ha una buona precisione anche a distanza."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_ITALIAN        "Questa variante del Kar98k utilizza l'ottica ZF-41. A causa dell'elevato ingrandimento, se ne consiglia l'uso da terra. La posizione dell'ottica costringe a ricaricare un colpo alla volta."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_ITALIAN        "Lo Springfield M1903 è un fucile di precisione equipaggiato con un mirino 4x. Essendo un fucile a culatta mobile, ha un ridotto rateo di fuoco. Conviene utilizzarlo da sdraiati a terra."
+
+REFERENCE           TEMPORARY_BAN
+LANG_ITALIAN        "Bandisci temporaneamente"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_ITALIAN        "Bandisci temporaneamente il giocatore"
+
+REFERENCE           NEXT_MAP
+LANG_ITALIAN        "Prossima mappa"
+
+REFERENCE           2_NEXT_MAP
+LANG_ITALIAN        "2. Prossima mappa"
+
+REFERENCE           NEWREF
+LANG_ITALIAN        "Casuale"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_ITALIAN        "Cambia modalità/mappa"
+
+REFERENCE           ON
+LANG_ITALIAN        "Sì"
+
+REFERENCE           OFF
+LANG_ITALIAN        "No"
+
+REFERENCE           REFLECT
+LANG_ITALIAN        "Rifletti"
+
+REFERENCE           ENABLE_VOTING
+LANG_ITALIAN        "Abilita votazione"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_ITALIAN        "Limite di riconnessioni"
+
+REFERENCE           RESTART_MAP
+LANG_ITALIAN        "Riavvia mappa"
+
+REFERENCE           1_RESTART_MAP
+LANG_ITALIAN        "1. Riavvia mappa"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_ITALIAN        "Armi degli americani"
+
+REFERENCE           GERMAN_WEAPON
+LANG_ITALIAN        "Armi dei tedeschi"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_ITALIAN        "Armi dei Russi"
+
+REFERENCE           BRITISH_WEAPON
+LANG_ITALIAN        "Armi degli inglesi"
+
+REFERENCE           PLAYERSUSING
+LANG_ITALIAN        "I giocatori usano:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_ITALIAN        "Clicca per continuare"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_ITALIAN        "Premi (A) per continuare"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_ITALIAN        "Devi abilitare PunkBuster sul client per connetterti a un server che supporti PunkBuster.\nVuoi abilitare PunkBuster e connetterti?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_ITALIAN        "Devi abilitare PunkBuster sul client prima di avviare un server non dedicato.\nVuoi abilitare PunkBuster e avviare il server?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_ITALIAN        "1. Cambia arma"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_ITALIAN        "2. Cambia squadra"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_ITALIAN        "3. Disattiva voce giocatori"
+
+REFERENCE           4_CALL_VOTE
+LANG_ITALIAN        "4. Chiedi votazione"
+
+REFERENCE           5_LEAVE_GAME
+LANG_ITALIAN        "5. Abbandona la partita"
+
+REFERENCE           CHANGE_WEAPON
+LANG_ITALIAN        "Cambia arma"
+
+REFERENCE           CHANGE_TEAM
+LANG_ITALIAN        "Cambia squadra"
+
+REFERENCE           LEAVE_GAME
+LANG_ITALIAN        "Abbandona la partita"
+
+REFERENCE           LEAVE_GAME1
+LANG_ITALIAN        "Abbandonare la partita?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_ITALIAN        "Config. levetta:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_ITALIAN        "Config. tasti:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_ITALIAN        "Sensibilità sguardo:"
+
+REFERENCE           LOOK_INVERSION
+LANG_ITALIAN        "Sguardo invertito:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_ITALIAN        "Vibrazione:"
+
+REFERENCE           END_GAME
+LANG_ITALIAN        "Fine partita"
+
+REFERENCE           END_GAME1
+LANG_ITALIAN        "Terminare la partita?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_ITALIAN        "Armi russe"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_ITALIAN        "Armi tedesche"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_ITALIAN        "Armi britanniche"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_ITALIAN        "Armi americane"
+
+REFERENCE           TEAMS
+LANG_ITALIAN        "Squadre"
+
+REFERENCE           1_YES
+LANG_ITALIAN        "1. Sì"
+
+REFERENCE           MUTE_PLAYERS
+LANG_ITALIAN        "Disattiva voce giocatori"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_ITALIAN        "Abilita chat vocale"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_ITALIAN        "Disabilita chat vocale"
+
+ENDMARKER

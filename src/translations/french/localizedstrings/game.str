@@ -1,0 +1,267 @@
+// French translation of CoD2 game.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_FRENCH         "Objectifs mis à jour"
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_FRENCH         "Objectif atteint"
+
+REFERENCE           OBJECTIVEFAILED
+LANG_FRENCH         "Objectif non atteint"
+
+REFERENCE           MISSIONFAILED
+LANG_FRENCH         "Echec de la mission"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_FRENCH         "Vous devez sélectionner les grenades pour ramasser un autre type de grenade."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_FRENCH         "Vous devez sélectionner le pistolet pour ramasser un autre type de pistolet."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_FRENCH         "Vous devez sélectionner une arme principale pour ramasser une autre arme principale."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_FRENCH         "Vous devez sélectionner une grenade fumigène pour ramasser un autre type de grenade fumigène."
+
+REFERENCE           PICKUP_AMMO
+LANG_FRENCH         "Munitions récupérées (&&1)"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_FRENCH         "Impossible de transporter plus de munitions (&&1)"
+
+REFERENCE           PICKUP_HEALTH
+LANG_FRENCH         "Santé récupérée (&&1)"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_FRENCH         "Difficulté : bleu"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_FRENCH         "Difficulté : 2nde classe"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_FRENCH         "Difficulté : commando"
+
+REFERENCE           DIFFICULTY_FU
+LANG_FRENCH         "Difficulté : vétéran"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_FRENCH         "Difficulté : inconnue"
+
+REFERENCE           HEALTH
+LANG_FRENCH         "Santé "
+
+REFERENCE           LEVELTIME
+LANG_FRENCH         "Temps niveau "
+
+REFERENCE           BADCLIENTSLOT
+LANG_FRENCH         "Mauvais emplacement client : "
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_FRENCH         "Le client &&1 n'est pas actif."
+
+REFERENCE           USERNOTONSERVER
+LANG_FRENCH         "L'utilisateur &&1 n'est pas sur le serveur."
+
+REFERENCE           CALLEDAVOTE
+LANG_FRENCH         "&&1 a demandé un vote."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_FRENCH         "Le client n'est pas présent sur le serveur."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_FRENCH         "Une plainte a été émise contre vous. (&&1 jusqu'à l'exclusion)"
+
+REFERENCE           WARNING
+LANG_FRENCH         "AVERTISSEMENT"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_FRENCH         "Exclusion après de trop nombreuses plaintes."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_FRENCH         "Aucun vote en cours."
+
+REFERENCE           VOTEALREADYCAST
+LANG_FRENCH         "Vote déjà soumis."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_FRENCH         "Les spectateurs ne peuvent pas voter."
+
+REFERENCE           VOTECAST
+LANG_FRENCH         "Vote soumis."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_FRENCH         "Le vote n'est pas activé sur ce serveur."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_FRENCH         "Un vote est déjà en cours."
+
+REFERENCE           MAXVOTESCALLED
+LANG_FRENCH         "Vous avez atteint le nombre maximal de votes."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_FRENCH         "Les spectateurs ne peuvent pas demander un vote."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_FRENCH         "Texte du vote non valide."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_FRENCH         "Les commandes de vote sont :"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_FRENCH         "Type de partie non valide."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_FRENCH         "carte suivante non établie."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_FRENCH         "Les codes de triche ne sont pas activés sur ce serveur."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_FRENCH         "Vous devez être en vie pour utiliser cette commande."
+
+REFERENCE           USAGE
+LANG_FRENCH         "utilisation"
+
+REFERENCE           CHANGEDTO
+LANG_FRENCH         "changé en"
+
+REFERENCE           SERVER
+LANG_FRENCH         "Serveur"
+
+REFERENCE           VOICECHATIGNORED
+LANG_FRENCH         "Chat vocal ignoré"
+
+REFERENCE           SPAMPROTECT
+LANG_FRENCH         "Protection anti-spam"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_FRENCH         "Tenez votre position !"
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_FRENCH         "Tenez la position !"
+
+REFERENCE           GC_COMEHERE
+LANG_FRENCH         "Par ici."
+
+REFERENCE           GC_COVERME
+LANG_FRENCH         "Couvrez-moi !"
+
+REFERENCE           GC_GUARDLOCATION
+LANG_FRENCH         "Gardez cet endroit."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_FRENCH         "Recherche et destruction"
+
+REFERENCE           GC_REPORT
+LANG_FRENCH         "Au rapport !"
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_FRENCH         "Commande inconnue &&1"
+
+REFERENCE           GODMODE_ON
+LANG_FRENCH         "Mode invincible : AVEC"
+
+REFERENCE           GODMODE_OFF
+LANG_FRENCH         "Mode invincible : SANS"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_FRENCH         "Mode demi dieu : AVEC"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_FRENCH         "Mode demi dieu : SANS"
+
+REFERENCE           NOTARGETON
+LANG_FRENCH         "Pas de cible : AVEC"
+
+REFERENCE           NOTARGETOFF
+LANG_FRENCH         "Pas de cible : SANS"
+
+REFERENCE           NOCLIPON
+LANG_FRENCH         "Passe-muraille : AVEC"
+
+REFERENCE           NOCLIPOFF
+LANG_FRENCH         "Passe-muraille : SANS"
+
+REFERENCE           UFOON
+LANG_FRENCH         "Mode ovni : AVEC"
+
+REFERENCE           UFOOFF
+LANG_FRENCH         "Mode ovni : SANS"
+
+REFERENCE           VOTEFAILED
+LANG_FRENCH         "Echec du vote."
+
+REFERENCE           VOTEPASSED
+LANG_FRENCH         "Vote réussi."
+
+REFERENCE           ALLIES
+LANG_FRENCH         "Alliés"
+
+REFERENCE           AXIS
+LANG_FRENCH         "Axe"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_FRENCH         "Munitions récupérées (&&1)"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_FRENCH         "Type de partie : &&1"
+
+REFERENCE           VOTE_MAPRESTART
+LANG_FRENCH         "Relancer carte"
+
+REFERENCE           VOTE_MAP
+LANG_FRENCH         "Carte : &&1"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_FRENCH         "Carte suivante"
+
+REFERENCE           VOTE_KICK
+LANG_FRENCH         "Exclure le joueur : &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_FRENCH         "La sauvegarde n'est plus valable ou est corrompue."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_FRENCH         "Le vote ne permet pas de changer de Type de partie ou de Carte."
+
+REFERENCE           SPECTATOR
+LANG_FRENCH         "Spectateur"
+
+REFERENCE           DEAD
+LANG_FRENCH         "Mort"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_FRENCH         "Espace insuffisant sur le disque dur.\n\nLibérez au moins 5 Mo d'espace sur le disque où est installé le jeu."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_FRENCH         "Attention : vous allez être exclu pour inactivité."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_FRENCH         "Exclu du serveur pour inactivité."
+
+REFERENCE           INVALIDPASSWORD
+LANG_FRENCH         "Mot de passe incorrect."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_FRENCH         "Accès au système de sauvegarde impossible. Assurez-vous que vous possédez un Profil utilisateur valide (compte Xbox Live. Utilisez "Outils" dans le Xenon Launcher)"
+
+REFERENCE           GET_TO_COVER
+LANG_FRENCH         "Vous êtes blessé. A couvert !"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_FRENCH         "Sauvegarde de Call of Duty 2"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_FRENCH         "Echec de la lecture du périphérique de sauvegarde. Vérifiez qu'il est inséré correctement."
+
+REFERENCE           STAND_BLOCKED
+LANG_FRENCH         "Impossible de se relever ici"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_FRENCH         "Impossible de s'accroupir ici"
+
+ENDMARKER

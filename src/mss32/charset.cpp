@@ -7,7 +7,7 @@
  * a chat message on unchanged, and every player draws them with his fonts - "žluťoučký" of a czech player is
  * "žlu?ouèký" for a german one and "ћluќouиkэ" for a russian one.
  *
- * CoD2x texts are UTF-8 for every language of the unified fonts (fonts/unicode: every letter of cp1250, cp1251, cp1252
+ * CoD2x texts are UTF-8 for every language of the unified fonts (fonts/<font style>: every letter of cp1250, cp1251, cp1252
  * and cp1254, Greek, symbols and emoji; one per font style): the .str files, typing, the chat. A byte that is not UTF-8
  * (texts of vanilla players and servers, older mods, old configs) is a character of the code page of the texts, so it
  * is drawn as vanilla draws it.
@@ -32,7 +32,7 @@
 // Code pages
 // ======================================================================================================
 
-/** True if the texts of a language with the code page are UTF-8, drawn with the unified fonts (fonts/unicode) */
+/** True if the texts of a language with the code page are UTF-8, drawn with the unified fonts (font.cpp) */
 bool charset_isUtf8CodePage(unsigned int codePage)
 {
     return codePage == 1250 || codePage == 1251 || codePage == 1252 || codePage == 1254;
@@ -396,7 +396,7 @@ static int charset_decodeUnicodeFontLetter(const char* text, uint32_t* letter)
     return len;
 }
 
-/** Reads one UTF-8 character and moves text behind it, returns its letter in the unified fonts (fonts/unicode) */
+/** Reads one UTF-8 character and moves text behind it, returns its letter in the unified fonts */
 uint32_t charset_readUnicodeFontLetter(const char** text)
 {
     uint32_t letter;

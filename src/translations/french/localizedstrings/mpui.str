@@ -1,0 +1,381 @@
+// French translation of CoD2 mpui.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_FRENCH         "Deathmatch en équipe"
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_FRENCH         "Capture du drapeau"
+
+REFERENCE           HEADQUARTERS
+LANG_FRENCH         "Q.G."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_FRENCH         "Recherche et destruction"
+
+REFERENCE           SQUADWARFARE
+LANG_FRENCH         "Combat en sections"
+
+REFERENCE           MAIN_MENU
+LANG_FRENCH         "Menu principal"
+
+REFERENCE           TEAM
+LANG_FRENCH         "Equipe"
+
+REFERENCE           WEAPON
+LANG_FRENCH         "Arme"
+
+REFERENCE           VIEW_MAP
+LANG_FRENCH         "Afficher carte"
+
+REFERENCE           CALL_VOTE
+LANG_FRENCH         "Demander vote"
+
+REFERENCE           AUTOASSIGN
+LANG_FRENCH         "Assignation auto"
+
+REFERENCE           AMERICAN
+LANG_FRENCH         "Américain"
+
+REFERENCE           BRITISH
+LANG_FRENCH         "Britannique"
+
+REFERENCE           RUSSIAN
+LANG_FRENCH         "Russe"
+
+REFERENCE           GERMAN
+LANG_FRENCH         "Allemand"
+
+REFERENCE           SPECTATE
+LANG_FRENCH         "Spectateur"
+
+REFERENCE           M1A1_CARBINE
+LANG_FRENCH         "Carbine M1A1"
+
+REFERENCE           M1_GARAND
+LANG_FRENCH         "Garand M1"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_FRENCH         "Lee-Enfield (lunette)"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_FRENCH         "Mosin-Nagant (lunette)"
+
+REFERENCE           SCOPED_KAR98K
+LANG_FRENCH         "Kar98k (lunette)"
+
+REFERENCE           GREASEGUN
+LANG_FRENCH         "M3 "GreaseGun""
+
+REFERENCE           SHOTGUN
+LANG_FRENCH         "Fusil à pompe M1897"
+
+REFERENCE           1_AMERICAN
+LANG_FRENCH         "1. Américain"
+
+REFERENCE           2_AMERICAN
+LANG_FRENCH         "2. Américain"
+
+REFERENCE           1_BRITISH
+LANG_FRENCH         "1. Britannique"
+
+REFERENCE           2_BRITISH
+LANG_FRENCH         "2. Britannique"
+
+REFERENCE           1_RUSSIAN
+LANG_FRENCH         "1. Russe"
+
+REFERENCE           2_RUSSIAN
+LANG_FRENCH         "2. Russe"
+
+REFERENCE           2_GERMAN
+LANG_FRENCH         "2. Allemand"
+
+REFERENCE           3_GERMAN
+LANG_FRENCH         "3. Allemand"
+
+REFERENCE           1_AUTOASSIGN
+LANG_FRENCH         "1. Assignation auto"
+
+REFERENCE           2_AUTOASSIGN
+LANG_FRENCH         "2. Assignation auto"
+
+REFERENCE           3_AUTOASSIGN
+LANG_FRENCH         "3. Assignation auto"
+
+REFERENCE           2_SPECTATE
+LANG_FRENCH         "2. Spectateur"
+
+REFERENCE           4_SPECTATE
+LANG_FRENCH         "4. Spectateur"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_FRENCH         "1. Carabine M1A1"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_FRENCH         "2. Carabine M1A1"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_FRENCH         "3. Carabine M1A1"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_FRENCH         "5. Carabine M1A1"
+
+REFERENCE           2_M1_GARAND
+LANG_FRENCH         "2. Garand M1"
+
+REFERENCE           3_M1_GARAND
+LANG_FRENCH         "3. Garand M1"
+
+REFERENCE           6_M1_GARAND
+LANG_FRENCH         "6. Garand M1"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_FRENCH         "4. Lee-Enfield (lunette)"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_FRENCH         "3. Mosin-Nagant (lunette)"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_FRENCH         "4. Mosin-Nagant (lunette)"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_FRENCH         "7. Mosin-Nagant (lunette)"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_FRENCH         "4. Kar98k (lunette)"
+
+REFERENCE           1_GREASEGUN
+LANG_FRENCH         "1. M3 "GreaseGun""
+
+REFERENCE           5_SHOTGUN
+LANG_FRENCH         "5. Fusil à pompe M1897"
+
+REFERENCE           CHANGE_MAP
+LANG_FRENCH         "Changer carte"
+
+REFERENCE           3_CHANGE_MAP
+LANG_FRENCH         "3. Changer de carte"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_FRENCH         "Changer type de partie/Carte"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_FRENCH         "4. Changer type de partie/Carte"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_FRENCH         "Changer type de partie"
+
+REFERENCE           KICK_PLAYER
+LANG_FRENCH         "Exclure joueur"
+
+REFERENCE           5_KICK_PLAYER
+LANG_FRENCH         "5. Exclure le joueur"
+
+REFERENCE           OK
+LANG_FRENCH         "OK"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_FRENCH         "Précision\nDégâts\nMobilité "
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_FRENCH         "La carabine M1A1 est un fusil semi-automatique léger et précis. Moins puissante que les fusils de gros calibre, sa taille réduite améliore sa maniabilité."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_FRENCH         "Le M1 Garand est un fusil semi-automatique puissant et précis. Son principal inconvénient reste que son magasin ne peut être rechargé rapidement quand il est partiellement vide."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_FRENCH         "La Thompson est mortelle à courte portée grâce à son puissant calibre .45 ACP. Elle est peu précise au-delà, inconvénient compensé par sa cadence de tir élevée."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_FRENCH         "Le fusil automatique Browning (BAR) est une arme de soutien de peloton, permettant d'effectuer des tirs de suppression précis sur les cibles ennemies. Il est plus efficace quand il est utilisé à terre."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_FRENCH         "Il s'agit d'un fusil de précision équipé d'une lunette de visée 4x. Il est plus efficace quand il est utilisé à terre. Fusil à verrou, sa cadence de tir est faible et il se recharge une cartouche à la fois."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_FRENCH         "Le fusil Lee-Enfield est un fusil à verrou puissant et efficace à longue portée. Il peut contenir jusqu'à 10 cartouches, soit 2 chargeurs de 5 cartouches."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_FRENCH         "Le Sten Mark 2 est une mitraillette 9 mm efficace pour nettoyer des pièces et des tranchées. Son poids léger et sa forme compacte permettent une excellente maniabilité."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_FRENCH         "Le Bren est une mitrailleuse très efficace dans le soutien de peloton. Sa grande taille limite sa maniabilité, mais son tir automatique est précis quand elle est utilisée à terre."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_FRENCH         "Le Mosin-Nagant est un fusil à verrou permettant des tirs longue portée très précis et puissants. Cependant, sa faible cadence de tir peut poser problème en combats rapprochés."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_FRENCH         "Le pistolet-mitrailleur PPSh41 peut contenir 71 cartouches de pistolet soviétiques et a une cadence de tir très élevée. Il est inefficace à longue portée et ses munitions sont relativement peu puissantes."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_FRENCH         "Le Mosin-Nagant avec lunette de visée est la version de précision du Mosin-Nagant. Il est équipé d'un zoom 4x."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_FRENCH         "Le Kar98k est le fusil d'infanterie allemande standard. Très précis et mortel à longue portée, il a malheureusement une cadence de tir faible à cause de son mécanisme à verrou."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_FRENCH         "Le pistolet-mitrailleur MP40 est une arme efficace pour nettoyer des pièces. Son recul est limité, même lors de salves prolongées en mode automatique."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_FRENCH         "Le MP44 est un fusil d'assaut qui utilise une cartouche 'courte' unique. De près, il peut être utilisé comme mitraillette, alors qu'à longue portée, il peut servir de fusil."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_FRENCH         "Cette version du Kar98k dispose d'une lunette de visée ZF-41. Son zoom puissant permet une visée plus stable quand il est utilisé à terre. L'emplacement de la lunette ne permet de recharger le fusil qu'avec une cartouche à la fois."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_FRENCH         "Le Springfield M1903 est un fusil de précision équipé d'une lunette de visée avec zoom 4x. En tant que fusil à verrou, sa cadence de tir est faible et son rechargement manuel. Il est plus efficace quand il est utilisé à terre. "
+
+REFERENCE           TEMPORARY_BAN
+LANG_FRENCH         "Exclusion provisoire"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_FRENCH         "Joueur provisoirement exclu"
+
+REFERENCE           NEXT_MAP
+LANG_FRENCH         "Carte suivante"
+
+REFERENCE           2_NEXT_MAP
+LANG_FRENCH         "2. Carte suivante"
+
+REFERENCE           NEWREF
+LANG_FRENCH         "Aléatoire"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_FRENCH         "Changer type de partie / carte"
+
+REFERENCE           ON
+LANG_FRENCH         "Avec"
+
+REFERENCE           OFF
+LANG_FRENCH         "Sans"
+
+REFERENCE           REFLECT
+LANG_FRENCH         "Réfléchi"
+
+REFERENCE           ENABLE_VOTING
+LANG_FRENCH         "Autoriser le vote"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_FRENCH         "Limite de reconnexion"
+
+REFERENCE           RESTART_MAP
+LANG_FRENCH         "Relancer carte"
+
+REFERENCE           1_RESTART_MAP
+LANG_FRENCH         "1. Relancer la carte"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_FRENCH         "Arme pour les Américains"
+
+REFERENCE           GERMAN_WEAPON
+LANG_FRENCH         "Arme pour les Allemands"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_FRENCH         "Arme pour les Russes"
+
+REFERENCE           BRITISH_WEAPON
+LANG_FRENCH         "Arme pour les Britanniques"
+
+REFERENCE           PLAYERSUSING
+LANG_FRENCH         "Joueurs utilisant :"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_FRENCH         "Cliquez pour continuer"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_FRENCH         "Appuyez sur (A) pour continuer."
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_FRENCH         "Vous devez autoriser PunkBuster du côté client pour pouvoir vous connecter à un serveur qui autorise PunkBuster.\nAutoriser PunkBuster et se connecter ?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_FRENCH         "Vous devez autoriser PunkBuster du côté client pour pouvoir lancer un serveur non dédié.\nAutoriser PunkBuster et lancer ?"
+
+REFERENCE           PUNKBUSTERWITHCOLON
+LANG_FRENCH         "PunkBuster :"
+
+REFERENCE           PUNKBUSTERWITHCOLONANDTWOSPACES
+LANG_FRENCH         "PunkBuster :  "
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_FRENCH         "1. Changer d'arme"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_FRENCH         "2. Changer d'équipe"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_FRENCH         "3. Rendre muets"
+
+REFERENCE           4_CALL_VOTE
+LANG_FRENCH         "4. Demander un vote"
+
+REFERENCE           5_LEAVE_GAME
+LANG_FRENCH         "5. Quitter la partie"
+
+REFERENCE           CHANGE_WEAPON
+LANG_FRENCH         "Changer d'arme"
+
+REFERENCE           CHANGE_TEAM
+LANG_FRENCH         "Changer d'équipe"
+
+REFERENCE           LEAVE_GAME
+LANG_FRENCH         "Quitter la partie"
+
+REFERENCE           LEAVE_GAME1
+LANG_FRENCH         "Quitter la partie ?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_FRENCH         "Configuration stick analogique :"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_FRENCH         "Configuration des commandes :"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_FRENCH         "Sensibilité caméra :"
+
+REFERENCE           LOOK_INVERSION
+LANG_FRENCH         "Inversion caméra :"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_FRENCH         "Vibration de la manette :"
+
+REFERENCE           END_GAME
+LANG_FRENCH         "Mettre fin à la partie"
+
+REFERENCE           END_GAME1
+LANG_FRENCH         "Mettre fin à la partie ?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_FRENCH         "Armes russes"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_FRENCH         "Armes allemandes"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_FRENCH         "Armes britanniques"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_FRENCH         "Armes américaines"
+
+REFERENCE           TEAMS
+LANG_FRENCH         "Equipes"
+
+REFERENCE           1_YES
+LANG_FRENCH         "1. Oui"
+
+REFERENCE           2_NO
+LANG_FRENCH         "2. Non"
+
+REFERENCE           MUTE_PLAYERS
+LANG_FRENCH         "Rendre des joueurs muets"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_FRENCH         "Activer chat vocal"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_FRENCH         "Désactiver chat vocal"
+
+ENDMARKER

@@ -1,0 +1,24 @@
+// German translation of CoD2 matmata.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SCOUT_OBJECTIVE
+LANG_GERMAN         "Erkunden Sie die Matmata-Route nach Tunis."
+
+REFERENCE           CLEAR_OBJECTIVE
+LANG_GERMAN         "Sichern Sie die Matmata-Route nach Tunis."
+
+REFERENCE           AAGUN_OBJECTIVE
+LANG_GERMAN         "Nehmen Sie die gegnerische Luftabwehr in der alten Festung ein."
+
+REFERENCE           FLAK_OBJECTIVE
+LANG_GERMAN         "Bemannen Sie das Luftabwehrgeschütz und schneiden Sie dem Feind die Luftunterstützung ab."
+
+REFERENCE           FAILED_TO_MAN_ANTIAIRCRAFTGUN
+LANG_GERMAN         "Sie haben die feindlichen Flugzeuge nicht abgeschossen!"
+
+REFERENCE           NOT_EFFECTIVE_AGAINST_INFANTRY
+LANG_GERMAN         "Diese Waffe ist gegen Infanterie ineffektiv."
+
+ENDMARKER

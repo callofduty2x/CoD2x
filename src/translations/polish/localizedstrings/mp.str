@@ -1,0 +1,804 @@
+// Polish translation of CoD2 mp.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           KILLCAM
+LANG_POLISH         "KAMERA POŚMIERTNA"
+
+REFERENCE           ROUNDCAM
+LANG_POLISH         "KAMERARUNDY"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_POLISH         "Rozpoczynanie nowej rundy..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_POLISH         "Naciśnij Atak, aby pominąć"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_POLISH         "Naciśnij Użyj, aby pominąć"
+
+REFERENCE           AMERICAN_FORCES
+LANG_POLISH         "Siły amerykańskie"
+
+REFERENCE           BRITISH_FORCES
+LANG_POLISH         "Siły brytyjskie"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_POLISH         "Siły rosyjskie"
+
+REFERENCE           GERMAN_FORCES
+LANG_POLISH         "Siły niemieckie"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_POLISH         "Karabinek M1A1 jest zakazaną bronią."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_POLISH         "M1 Garand jest zakazaną bronią."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_POLISH         "Thompson jest zakazaną bronią."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_POLISH         "BAR jest zakazaną bronią."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_POLISH         "Springfield jest zakazaną bronią."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_POLISH         "Lee-Enfield jest bronią zakazaną."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_POLISH         "Sten jest zakazaną bronią."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_POLISH         "LKM Bren jest bronią zakazaną."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_POLISH         "Springfield jest zakazaną bronią."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_POLISH         "Mosin-Nagant jest zakazaną bronią."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_POLISH         "PPSz jest zakazaną bronią."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_POLISH         "Mosin-Nagant z lunetą jest zakazaną bronią."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_POLISH         "Kar98k jest zakazaną bronią."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_POLISH         "MP40 jest zakazaną bronią."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_POLISH         "MP44 jest zakazaną bronią."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_POLISH         "Kar98k z lunetą jest zakazaną bronią."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_POLISH         "Pancerfaust jest zakazaną bronią."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_POLISH         "Panzerschreck jest zakazaną bronią."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_POLISH         "M9 Bazooka jest zakazaną bronią."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_POLISH         "Browning .30 cala jest bronią zakazaną."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_POLISH         "M1897 jest zakazaną bronią."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_POLISH         "M3 jest bronią zakazaną."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_POLISH         "DP to zabroniona broń."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_POLISH         "Wybrano nieznaną broń."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_POLISH         "Naciśnij Atak, aby się odrodzić"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_POLISH         "Naciśnij Użyj, aby się odrodzić"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_POLISH         "Naciśnij [[{+activate}]], aby się odrodzić"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_POLISH         "Naciśnij [[{+activate}]], aby pominąć"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_POLISH         "Naciśnij [[{+usereload}]], aby się odrodzić"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_POLISH         "Naciśnij [[{+usereload}]], aby pominąć"
+
+REFERENCE           CONNECTED
+LANG_POLISH         "&&1 połączony"
+
+REFERENCE           DISCONNECTED
+LANG_POLISH         "&&1 odłączony"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_POLISH         "Osiągnięto limit punktów."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_POLISH         "Osiągnięto limit rund."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_POLISH         "Czas minął."
+
+REFERENCE           ALLIES_WIN
+LANG_POLISH         "Alianci zwyciężyli!"
+
+REFERENCE           AXIS_WIN
+LANG_POLISH         "Siły Osi zwyciężyły!"
+
+REFERENCE           WINS
+LANG_POLISH         "&&1 zwycięża!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_POLISH         "Remis!"
+
+REFERENCE           JOINED_ALLIES
+LANG_POLISH         "&&1 dołączył do aliantów."
+
+REFERENCE           JOINED_AXIS
+LANG_POLISH         "&&1 dołączył do sił Osi. "
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_POLISH         "Przyjacielski ogień nie będzie tolerowany!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_POLISH         "W następnej rundzie odrodzisz się jako aliant z &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_POLISH         "W następnej rundzie odrodzisz się jako aliant z &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_POLISH         "W następnej rundzie odrodzisz się w siłach Osi z &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_POLISH         "W następnej rundzie odrodzisz się w siłach Osi z &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_POLISH         "Odrodzisz się z &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_POLISH         "Odrodzisz się z &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_POLISH         "Otrzymasz &&1 przy następnym odrodzeniu aliantów"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_POLISH         "Otrzymasz &&1 przy następnym odrodzeniu aliantów"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_POLISH         "Otrzymasz &&1 przy następnym odrodzeniu sił Osi"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_POLISH         "Otrzymasz &&1 przy następnym odrodzeniu sił Osi"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_POLISH         "W następnej rundzie drużyny zostaną automatycznie zbalansowane"
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_POLISH         "Drużyny zostaną automatycznie zbalansowane za &&1 sekund"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_POLISH         "Automatyczne balansowanie drużyn"
+
+REFERENCE           VOTE_CALLED
+LANG_POLISH         "Zarządzono głosowanie:"
+
+REFERENCE           VOTE_YES
+LANG_POLISH         "(F1) Tak:  "
+
+REFERENCE           VOTE_NO
+LANG_POLISH         "(F2) Nie:  "
+
+REFERENCE           NEUTRAL
+LANG_POLISH         "Neutralny:"
+
+REFERENCE           VOTE_MAPRESTART
+LANG_POLISH         "Ponowne uruchomienie mapy"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_POLISH         "Następna mapa"
+
+REFERENCE           CALLEDAVOTE
+LANG_POLISH         "&&1 ogłosił głosowanie."
+
+REFERENCE           VOTECAST
+LANG_POLISH         "Głos oddany."
+
+REFERENCE           VOTEPASSED
+LANG_POLISH         "Głosowanie powiodło się."
+
+REFERENCE           VOTEFAILED
+LANG_POLISH         "Głosowanie nie powiodło się."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_POLISH         "Widz nie może wzywać do głosowania."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_POLISH         "Widz nie może głosować."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_POLISH         "Nie toczy się żadne głosowanie."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_POLISH         "Głosowanie już się rozpoczęło."
+
+REFERENCE           MAXVOTESCALLED
+LANG_POLISH         "Oddałeś maksymalną ilość głosów."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_POLISH         "Zły typ gry."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_POLISH         "Zła ścieżka głosowania."
+
+REFERENCE           VOTECOMMANDS
+LANG_POLISH         "Komendy głosowania: map_restart, map_rotate, map <mapname>, g_gametype <typename>, typemap <typename> <mapname>, kick <player>, clientkick <clientnum>, tempBanUser <player>, tempBanClient <clientNum>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_POLISH         "Zmiana mapy: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_POLISH         "Rodzaj gry: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_POLISH         "Wyrzucenie gracza: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_POLISH         "Czasowe zablokowanie gracza: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_POLISH         "Na serwerze nie ma tej mapy."
+
+REFERENCE           PRIVATE
+LANG_POLISH         "Szeregowy"
+
+REFERENCE           CORPORAL
+LANG_POLISH         "Kapral  "
+
+REFERENCE           SERGEANT
+LANG_POLISH         "Sierżant"
+
+REFERENCE           LIEUTENANT
+LANG_POLISH         "Porucznik"
+
+REFERENCE           CAPTAIN
+LANG_POLISH         "Kapitan"
+
+REFERENCE           COLONEL
+LANG_POLISH         "Pułkownik"
+
+REFERENCE           GENERAL
+LANG_POLISH         "Generał"
+
+REFERENCE           UNKNOWN
+LANG_POLISH         "Nieznany"
+
+REFERENCE           FIRSTSQUAD
+LANG_POLISH         "1. drużyna"
+
+REFERENCE           SECONDSQUAD
+LANG_POLISH         "2. drużyna"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_POLISH         "Podświetl szpulę"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_POLISH         "Zabicie z pistoletu"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_POLISH         "Zabicie w walce wręcz"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_POLISH         "Strzał z dystansu"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_POLISH         "Zmiażdżony!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_POLISH         "Strzał w głowę"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_POLISH         "Ostatnia ofiara"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_POLISH         "Wiele ofiar"
+
+REFERENCE           BEACON
+LANG_POLISH         "Nadajnik"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_POLISH         "Zdobądź nadajnik (żółta gwiazdka) i zabierz go do dworku (niebieski kwadrat)."
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_POLISH         "Broń nadajnika (żółta gwiazdka) przed siłami Osi. Trzymaj go z dala od dworku (niebieski kwadrat)."
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_POLISH         "Siły Osi: Zdobądź nadajnik (żółta gwiazdka) i zabierz go do dworku (niebieski kwadrat).\nAlianci: Broń nadajnika (żółta gwiazdka) przed siłami Osi. Trzymaj go z dala od dworku (niebieski kwadrat)."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_POLISH         "Aby zbalansować drużyny przeniesiono cię do Niemców."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_POLISH         "Aby zbalansować drużyny przeniesiono cię do Brytyjczyków."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_POLISH         "Aby zbalansować drużyny przeniesiono cię do Rosjan."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_POLISH         "Aby zbalansować drużyny przeniesiono cię do Amerykanów."
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_POLISH         "Dołączenie do Niemców spowoduje zaburzenie równowagi liczebności drużyn. Spróbuj dołączyć do: &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_POLISH         "Dołączenie do Rosjan spowoduje zaburzenie równowagi liczebności drużyn. Spróbuj dołączyć do Niemców."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_POLISH         "Dołączenie do Brytyjczyków spowoduje zaburzenie równowagi liczebności drużyn. Spróbuj dołączyć do Niemców."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_POLISH         "Dołączenie do Amerykanów spowoduje zaburzenie równowagi liczebności drużyn. Spróbuj dołączyć do Niemców."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_POLISH         "Dołączenie do Niemców spowoduje zaburzenie równowagi liczebności drużyn."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_POLISH         "Dołączenie do &&1 spowoduje zaburzenie równowagi liczebności drużyn. Spróbuj dołączyć do Niemców."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_POLISH         "Dołączenie do &&1 spowoduje zaburzenie równowagi liczebności drużyn."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_POLISH         "Zdobądź mapę artylerii (żółta gwiazdka) i zanieś ją do bramy drewnianej farmy (niebieski kwadrat)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_POLISH         "Broń mapy artylerii (żółta gwiazdka). Nie pozwól aliantom zanieść ją do bramy drewnianej farmy (niebieski kwadrat)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_POLISH         "Alianci: Zdobyć mapę artylerii (żółta gwiazdka) i zanieść ją do bramy drewnianej farmy (niebieski kwadrat).\nSiły Osi: Bronić mapy artylerii (żółta gwiazdka). Nie pozwolić aliantom zanieść ją do bramy drewnianej farmy (niebieski kwadrat)."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_POLISH         "Zabierz Niemcom mapę artylerii.\nZanieś ją do bramy drewnianej farmy.\nMapa artylerii to żółta gwiazdka na kompasie.\nBrama drewnianej farmy to niebieski kwadrat na kompasie."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_POLISH         "Broń mapy artylerii przed aliantami.\nNie pozwól im zanieść ją do bramy drewnianej farmy.\nMapa artylerii to żółta gwiazdka na kompasie.\nBrama drewnianej farmy to niebieski kwadrat na kompasie."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_POLISH         "Zabij innych graczy."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_POLISH         "Zabij graczy sił Osi."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_POLISH         "Zabij alianckich graczy."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_POLISH         "Alianci: Zabić graczy Osi.\nSiły Osi: Zabić alianckich graczy."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_POLISH         "Siły Osi wyeliminowały aliancki sztab."
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_POLISH         "Alianci wyeliminowali sztab sił Osi."
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_POLISH         "Alianci założyli sztab"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_POLISH         "Siły Osi założyły sztab"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_POLISH         "Zdobądź flagę przeciwnika, dotykając ją w momencie, gdy Twoja flaga jest w bazie. Drużyna, która pierwsza zdobędzie &&1 punktów, wygrywa."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_POLISH         "Punkty zdobywasz, kradnąc flagę przeciwnika i następnie dotykając własnej flagi w Twojej bazie."
+
+REFERENCE           OBJ_TEXT
+LANG_POLISH         "Zdobywaj punkty przez zajęcie i obronę neutralnego sztabu przez 2 minuty lub przez zniszczenie sztabu przeciwnika. Wygrywa drużyna, która pierwsza zdobędzie &&1 punktów."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_POLISH         "Punkty zdobywasz, za zajęcie i obronę neutralnego sztabu przez 2 minuty, lub za zniszczenie sztabu przeciwnika."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_POLISH         "Zdobywaj punkty eliminując innych graczy. Wygrywa pierwszy gracz, który zdobędzie punktów: &&1."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_POLISH         "Punkty zdobywasz eliminując innych graczy."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_POLISH         "Zdobywaj punkty eliminując innych graczy. Wygrywa pierwsza drużyna, która zdobędzie punktów: &&1."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_POLISH         "Punkty zdobywasz eliminując wrogich graczy. "
+
+REFERENCE           REINFORCEMENTS
+LANG_POLISH         "Posiłki pojawią się za &&1 s."
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_POLISH         "Posiłki: &&1"
+
+REFERENCE           INSTANT
+LANG_POLISH         "natychmiastowe"
+
+REFERENCE           SCORED_ALLIES
+LANG_POLISH         "Alianci zdobyli punktów: &&1!"
+
+REFERENCE           SCORED_AXIS
+LANG_POLISH         "Siły Osi zdobyły punktów: &&1!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_POLISH         "Zakładanie sztabu!"
+
+REFERENCE           DESTROYING_HQ
+LANG_POLISH         "Niszczenie sztabu"
+
+REFERENCE           LOSING_HQ
+LANG_POLISH         "Tracimy sztab!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_POLISH         "&&1 utrzymali radio przez maksymalny czas &&2 minut(y) i &&3 sekund(y)!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_POLISH         "&&1 udało się obronić sztab!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_POLISH         "&&1 utrzymali radio przez maksymalny czas &&2 sekund(y)!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_POLISH         "Alianci utrzymali radio przez maksymalny czas &&1 minut(y)!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_POLISH         "Niemcy utrzymali radio przez maksymalny czas &&1 minut(y)!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_POLISH         "Odrodzenie"
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_POLISH         "Martwy do czasu zneutralizowania sztabu"
+
+REFERENCE           MATCHSTARTING
+LANG_POLISH         "Początek meczu"
+
+REFERENCE           MATCHRESUMING
+LANG_POLISH         "Wznawianie meczu"
+
+REFERENCE           ROUNDDRAW
+LANG_POLISH         "Remis w rundzie"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_POLISH         "Misja aliantów zakończona."
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_POLISH         "Misja sił Osi ukończona"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_POLISH         "Alianci zostali wyeliminowani"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_POLISH         "Siły Osi zostały wyeliminowane"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_POLISH         "Czas minął."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_POLISH         "Ładunek podłożony. "
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_POLISH         "Ładunek rozbrojony."
+
+REFERENCE           OBJ_ATTACKERS
+LANG_POLISH         "Zniszcz cel A lub B, podkładając pod niego ładunek. Pierwsza drużyna, która zdobędzie punktów: &&1 , wygrywa."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_POLISH         "Zniszcz cele A lub B, poprzez podłożenie w jednym z nich ładunków wybuchowych."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_POLISH         "Chroń cele A i B przed zniszczeniem. Jeśli zostaną pod nie podłożone ładunki, rozbrój je, zanim wybuchną. Pierwsza drużyna, która zdobędzie punktów: &&1, wygrywa."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_POLISH         "Chroń cele A lub B. Jeżeli zostanie podłożony ładunek wybuchowy, musisz go rozbroić."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_POLISH         "Alianci: Zniszcz cel A lub B podkładając pod niego ładunek.\n\nSiły Osi: Chronić cele A i B przed zniszczeniem. Jeśli zostaną pod nie podłożone ładunki, rozbrój je, zanim wybuchną. "
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_POLISH         "Alianci: Chronić cele A i B przed zniszczeniem. Jeśli zostaną pod nie podłożone ładunki, rozbrój je, zanim wybuchną.\n\nSiły Osi: Zniszcz cel A lub B podkładając pod niego ładunek."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_POLISH         "Alianci utrzymali cel"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_POLISH         "Siły Osi utrzymały cel."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_POLISH         "Alianci zajęli cel"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_POLISH         "Siły Osi zajęły cel."
+
+REFERENCE           ALLIESWINMATCH
+LANG_POLISH         "Alianci wygrali starcie!"
+
+REFERENCE           AXISWINMATCH
+LANG_POLISH         "Siły Osi wygrały starcie!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_POLISH         "Zdobywanie celu..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_POLISH         "Wróg zdobywa cel!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_POLISH         "Zaatakuj cel sił Osi!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_POLISH         "Broń celu przed atakiem sił Osi!"
+
+REFERENCE           AXIS_ATTACK
+LANG_POLISH         "Zaatakuj aliancki cel!"
+
+REFERENCE           AXIS_DEFEND
+LANG_POLISH         "Broń celu przed atakiem aliantów!"
+
+REFERENCE           WAITING_MATCH
+LANG_POLISH         "Oczekiwanie na rozpoczęcie starcia."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_POLISH         "Jesteś dowódcą alianckiego plutonu!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_POLISH         "Jesteś dowódcą plutonu sił Osi!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_POLISH         "%s jest dowódcą plutonu w twojej drużynie."
+
+REFERENCE           LEFT_PLAYS
+LANG_POLISH         "Lewy gra"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_POLISH         "Środkowy gra"
+
+REFERENCE           RIGHT_PLAYS
+LANG_POLISH         "Prawy gra"
+
+REFERENCE           ALL_PLAYS
+LANG_POLISH         "Wszyscy gracze"
+
+REFERENCE           PREV_PLAY
+LANG_POLISH         "Poprzednia gra"
+
+REFERENCE           NEXT_PLAY
+LANG_POLISH         "Następna gra"
+
+REFERENCE           THIS_PLAY
+LANG_POLISH         "Wybierz tę grę"
+
+REFERENCE           EDIT_PLAY
+LANG_POLISH         "Edycja gry"
+
+REFERENCE           NEW_PLAY
+LANG_POLISH         "Nowa gra"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_POLISH         "Nowa lewa gra"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_POLISH         "Nowa środkowa gra"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_POLISH         "Nowa prawa gra"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_POLISH         "Anuluj nową grę"
+
+REFERENCE           NEXT_SQUAD
+LANG_POLISH         "Następna drużyna"
+
+REFERENCE           PREV_SQUAD
+LANG_POLISH         "Poprzednia drużyna"
+
+REFERENCE           ADD_SQUAD
+LANG_POLISH         "Dodaj drużynę"
+
+REFERENCE           DELETE_SQUAD
+LANG_POLISH         "Usuń drużynę"
+
+REFERENCE           DELETE_YES
+LANG_POLISH         "Potwierdź usunięcie"
+
+REFERENCE           DELETE_NO
+LANG_POLISH         "Anuluj usuwanie"
+
+REFERENCE           SAVE_PLAY
+LANG_POLISH         "Zapisz grę"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_POLISH         "Ustaw punkty nawigacyjne"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_POLISH         "1. Umieść punkt nawigacyjny ruchu"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_POLISH         "2. Umieść punkt nawigacyjny zbiórki"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_POLISH         "2. Umieść punkt nawigacyjny obrony"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_POLISH         "3. Usuń ostatni punkt nawigacyjny"
+
+REFERENCE           4_PREV_SQUAD
+LANG_POLISH         "4. Poprzednia drużyna"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_POLISH         "5. Następna drużyna"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_POLISH         "6. Odrzuć zmiany gry"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_POLISH         "7. Zapisz zmiany gry"
+
+REFERENCE           RETURN_EDITOR
+LANG_POLISH         "Powrót do listy misji"
+
+REFERENCE           PLAY_TYPE
+LANG_POLISH         "Wybierz rodzaj gry"
+
+REFERENCE           ATTACK_PLAY
+LANG_POLISH         "Rozegraj atak"
+
+REFERENCE           DEFEND_PLAY
+LANG_POLISH         "Gra obronna"
+
+REFERENCE           TEAM_TYPE
+LANG_POLISH         "Wybierz rodzaj drużyny"
+
+REFERENCE           UPTEAM
+LANG_POLISH         "Alianci"
+
+REFERENCE           DOWNTEAM
+LANG_POLISH         "Siły Osi"
+
+REFERENCE           CHOOSE_OBJ
+LANG_POLISH         "Wybierz cel"
+
+REFERENCE           PREV_OBJ
+LANG_POLISH         "Poprzedni cel"
+
+REFERENCE           NEXT_OBJ
+LANG_POLISH         "Następny cel"
+
+REFERENCE           THIS_OBJ
+LANG_POLISH         "Ten cel"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_POLISH         "Nie znaleziono gier defensywnych"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_POLISH         "Nie znaleziono gier ofensywnych"
+
+REFERENCE           LEFT_SQUAD
+LANG_POLISH         "Lewa flanka"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_POLISH         "Atak frontalny"
+
+REFERENCE           RIGHT_SQUAD
+LANG_POLISH         "Prawa flanka"
+
+REFERENCE           ONE_SQUAD
+LANG_POLISH         "Jedna drużyna."
+
+REFERENCE           TWO_SQUADS
+LANG_POLISH         "Dwie drużyny"
+
+REFERENCE           THREE_SQUADS
+LANG_POLISH         "Trzy drużyny"
+
+REFERENCE           LEFT_MIDDLE
+LANG_POLISH         "Lewy środek"
+
+REFERENCE           PINCER
+LANG_POLISH         "Kleszcze"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_POLISH         "Prawy środkowy"
+
+REFERENCE           RALLY_REACHED
+LANG_POLISH         "Dotarłeś do punktu zbiórki"
+
+REFERENCE           DEFEND_AREA
+LANG_POLISH         "Broń tego miejsca"
+
+REFERENCE           BACK
+LANG_POLISH         "Powrót  "
+
+REFERENCE           CLOSE
+LANG_POLISH         "Zamknij"
+
+REFERENCE           WAITING_RESUME
+LANG_POLISH         "Oczekiwanie na wznowienie starcia."
+
+REFERENCE           CANT_SWITCH
+LANG_POLISH         "Nie można zmieniać drużyn do chwili rozpoczęcia rundy."
+
+REFERENCE           JOINED_AUTO
+LANG_POLISH         "&&1 zostanie przyłączony do drużyny w czasie rozpoczęcia misji"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_POLISH         "W następnej rundzie dołączysz do 1. drużyny."
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_POLISH         "W następnej rundzie dołączysz do 2. drużyny."
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_POLISH         "W następnej rundzie zostaniesz automatycznie przydzielony do jednej z drużyn"
+
+REFERENCE           JOINED_ONE
+LANG_POLISH         "&&1 dołączył do 1. drużyny. "
+
+REFERENCE           JOINED_TWO
+LANG_POLISH         "&&1 dołączył do 2. drużyny. "
+
+REFERENCE           RANK_REQUIRED
+LANG_POLISH         "Ta broń wymaga stopnia %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_POLISH         "Włącz wyciszenia"
+
+REFERENCE           MUTED
+LANG_POLISH         "Wyciszony"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_POLISH         "Załóż sztab i broń go."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_POLISH         "Zdobądź nieprzyjacielską flagę"
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_POLISH         "Zniszcz cel."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_POLISH         "Broń celu."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_POLISH         "Wyeliminuj wrogów."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_POLISH         "Wyeliminuj wroga."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_POLISH         "Zdobyto nieprzyjacielską flagę!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_POLISH         "Wasza flaga została zdobyta"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_POLISH         "Wasza flaga została odzyskana"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_POLISH         "Wasza flaga została zabrana"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_POLISH         "Zabrano nieprzyjacielską flagę!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_POLISH         "Radio odrodzi się w ciągu &&1 sekund."
+
+ENDMARKER

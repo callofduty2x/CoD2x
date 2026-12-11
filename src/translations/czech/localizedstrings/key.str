@@ -1,0 +1,108 @@
+// Czech translation of CoD2 key.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OR
+LANG_CZECH          "nebo"
+
+REFERENCE           UNBOUND
+LANG_CZECH          "Nepřiřazeno"
+
+REFERENCE           SPACE
+LANG_CZECH          "Mezerník"
+
+REFERENCE           UPARROW
+LANG_CZECH          "Šipka dopředu"
+
+REFERENCE           DOWNARROW
+LANG_CZECH          "Šipka dozadu"
+
+REFERENCE           LEFTARROW
+LANG_CZECH          "Šipka doleva"
+
+REFERENCE           RIGHTARROW
+LANG_CZECH          "Šipka doprava"
+
+REFERENCE           MOUSE1
+LANG_CZECH          "Levé tlačítko"
+
+REFERENCE           MOUSE2
+LANG_CZECH          "Pravé tlačítko"
+
+REFERENCE           MOUSE3
+LANG_CZECH          "Prostřední tlačítko"
+
+REFERENCE           MOUSE4
+LANG_CZECH          "Myš 4"
+
+REFERENCE           MOUSE5
+LANG_CZECH          "Myš 5"
+
+REFERENCE           MWHEELUP
+LANG_CZECH          "Kolečko nahoru"
+
+REFERENCE           MWHEELDOWN
+LANG_CZECH          "Kolečko dolů"
+
+REFERENCE           KP_HOME
+LANG_CZECH          "NUM Home"
+
+REFERENCE           KP_UPARROW
+LANG_CZECH          "NUM šipka dopředu"
+
+REFERENCE           KP_PGUP
+LANG_CZECH          "NUM Page Up"
+
+REFERENCE           KP_LEFTARROW
+LANG_CZECH          "NUM šipka vlevo"
+
+REFERENCE           KP_5
+LANG_CZECH          "NUM 5"
+
+REFERENCE           KP_RIGHTARROW
+LANG_CZECH          "NUM šipka doprava"
+
+REFERENCE           KP_END
+LANG_CZECH          "NUM End"
+
+REFERENCE           KP_DOWNARROW
+LANG_CZECH          "NUM šipka dolů"
+
+REFERENCE           KP_PGDN
+LANG_CZECH          "NUM Page Down"
+
+REFERENCE           KP_ENTER
+LANG_CZECH          "NUM Enter"
+
+REFERENCE           KP_INS
+LANG_CZECH          "NUM Ins"
+
+REFERENCE           KP_DEL
+LANG_CZECH          "NUM Del"
+
+REFERENCE           KP_SLASH
+LANG_CZECH          "NUM lomítko"
+
+REFERENCE           KP_MINUS
+LANG_CZECH          "NUM minus"
+
+REFERENCE           KP_PLUS
+LANG_CZECH          "NUM plus"
+
+REFERENCE           KP_STAR
+LANG_CZECH          "NUM hvězdička"
+
+REFERENCE           KP_EQUALS
+LANG_CZECH          "NUM rovná se"
+
+REFERENCE           SEMICOLON
+LANG_CZECH          "Středník"
+
+REFERENCE           COMMAND
+LANG_CZECH          "Příkaz"
+
+REFERENCE           USE
+LANG_CZECH          "použití"
+
+ENDMARKER

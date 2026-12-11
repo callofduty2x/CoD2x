@@ -1,0 +1,9 @@
+// Spanish translation of CoD2 libya_platform.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_YOUR_MOVEMENT_KEYS
+LANG_SPANISH        "Usa las teclas de movimiento para mover y girar el tanque."
+
+ENDMARKER

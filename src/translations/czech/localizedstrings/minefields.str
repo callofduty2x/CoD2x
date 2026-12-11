@@ -1,0 +1,12 @@
+// Czech translation of CoD2 minefields.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MINEDIED
+LANG_CZECH          "Vstoupil jsi do minového pole a zemřel.\nDávej si pozor na červenobílé označení těchto míst!"
+
+REFERENCE           MINEDIED_TANK
+LANG_CZECH          "Vjel jsi do minového pole a zemřel.\nDávej si pozor na červenobílé označení těchto míst!"
+
+ENDMARKER

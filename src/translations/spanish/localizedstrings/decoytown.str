@@ -1,0 +1,48 @@
+// Spanish translation of CoD2 decoytown.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE
+LANG_SPANISH        "Defiende la zona sur del pueblo."
+
+REFERENCE           DEFEND_THE_WEST_SIDE
+LANG_SPANISH        "Defiende la zona oeste del pueblo."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST
+LANG_SPANISH        "Defiende la zona suroeste del pueblo."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE
+LANG_SPANISH        "Defiende la zona norte del pueblo."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1
+LANG_SPANISH        "Defiende la zona sur del pueblo usando artillería. [&&1 restantes]"
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1
+LANG_SPANISH        "Defiende la zona norte del pueblo usando artillería. [&&1 restantes]"
+
+REFERENCE           DEFEND_THE_WEST_SIDE1
+LANG_SPANISH        "Defiende la zona oeste del pueblo usando artillería. [&&1 restantes]"
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1
+LANG_SPANISH        "Defiende la zona suroeste del pueblo usando artillería. [&&1 restantes]"
+
+REFERENCE           GET_A_BETTER_VANTAGE
+LANG_SPANISH        "Busca una posición estratégica mejor en el tejado."
+
+REFERENCE           TANKS_CAN_NOT_BE_HURT
+LANG_SPANISH        "No se pueden dañar los tanques con munición convencional o granadas."
+
+REFERENCE           FAILED_TO_DEFEND_THE
+LANG_SPANISH        "Las fuerzas alemanas han logrado llegar al centro de la ciudad. Misión fallida."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1DONE
+LANG_SPANISH        "Defiende el lado sur del pueblo mediante artillería."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1DONE
+LANG_SPANISH        "Defiende el lado norte del pueblo mediante artillería."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1DONE
+LANG_SPANISH        "Defiende el lado suroeste del pueblo mediante artillería."
+
+ENDMARKER

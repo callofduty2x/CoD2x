@@ -1,0 +1,366 @@
+// Polish translation of CoD2 autosave.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TRAINING
+LANG_POLISH         "Szkolenie saperskie"
+
+REFERENCE           PATHFINDER
+LANG_POLISH         "Gotowy"
+
+REFERENCE           BURNVILLE
+LANG_POLISH         "W domu"
+
+REFERENCE           BURNVILLE2
+LANG_POLISH         "Transporter"
+
+REFERENCE           BURNVILLE3
+LANG_POLISH         "Przez budynki"
+
+REFERENCE           BURNVILLE4
+LANG_POLISH         "Kościół"
+
+REFERENCE           BURNVILLE5
+LANG_POLISH         "Atak na stanowiska dział"
+
+REFERENCE           BURNVILLE6
+LANG_POLISH         "Ostatni bieg"
+
+REFERENCE           TRUCKRIDE
+LANG_POLISH         "Jazda ciężarówką"
+
+REFERENCE           TRUCKRIDE1
+LANG_POLISH         "Most"
+
+REFERENCE           TRUCKRIDE2
+LANG_POLISH         "Motocykle"
+
+REFERENCE           AIRFIELD
+LANG_POLISH         "Lotnisko"
+
+REFERENCE           AIRFIELD1
+LANG_POLISH         "Dywersja"
+
+REFERENCE           CARRIDE
+LANG_POLISH         "Za blokadą"
+
+REFERENCE           CARRIDE1
+LANG_POLISH         "Wejście do miasta"
+
+REFERENCE           CARRIDE2
+LANG_POLISH         "Wolny Kubelwagen"
+
+REFERENCE           CARRIDE3
+LANG_POLISH         "Ucieczka Kubelwagenem do sztabu"
+
+REFERENCE           BRECOURT
+LANG_POLISH         "Atak od prawej"
+
+REFERENCE           BRECOURT1
+LANG_POLISH         "W okopach"
+
+REFERENCE           BRECOURT2
+LANG_POLISH         "Niemieckie bunkry"
+
+REFERENCE           BRECOURT3
+LANG_POLISH         "Ładunki wybuchowe"
+
+REFERENCE           BRECOURT4
+LANG_POLISH         "Niemiecki odwrót"
+
+REFERENCE           POWOUTSKIRTS
+LANG_POLISH         "Do wyjścia"
+
+REFERENCE           PNIGHT
+LANG_POLISH         "Po lądowaniu"
+
+REFERENCE           PNIGHT1
+LANG_POLISH         "Bunkier zdobyty"
+
+REFERENCE           PNIGHT2
+LANG_POLISH         "Nowe rozkazy"
+
+REFERENCE           PDAY
+LANG_POLISH         "Obrona mostu"
+
+REFERENCE           PDAY2
+LANG_POLISH         "Potyczka na moście"
+
+REFERENCE           PDAY3
+LANG_POLISH         "Zatrzymanie czołgów"
+
+REFERENCE           PDAY4
+LANG_POLISH         "Czołg zniszczony"
+
+REFERENCE           PDAY5
+LANG_POLISH         "Czołg wyeliminowany"
+
+REFERENCE           DAM
+LANG_POLISH         "Na tamie"
+
+REFERENCE           DAM2
+LANG_POLISH         "Wejście na tamę"
+
+REFERENCE           DAM3
+LANG_POLISH         "Sterownia"
+
+REFERENCE           DAM4
+LANG_POLISH         "Pod turbinami"
+
+REFERENCE           DAM5
+LANG_POLISH         "U podstawy tamy"
+
+REFERENCE           DAM6
+LANG_POLISH         "Rozpoczęcie powrotu"
+
+REFERENCE           DAM7
+LANG_POLISH         "Koniec długiego tunelu"
+
+REFERENCE           DAM8
+LANG_POLISH         "Obok drugiej windy"
+
+REFERENCE           DAM9
+LANG_POLISH         "Powrót do sterowni"
+
+REFERENCE           DAM10
+LANG_POLISH         "Powrót na górę tamy"
+
+REFERENCE           SHIP
+LANG_POLISH         "Witamy na pokładzie"
+
+REFERENCE           SHIP1
+LANG_POLISH         "Zbrojownia"
+
+REFERENCE           SHIP2
+LANG_POLISH         "Wyjście z dolnego pokładu"
+
+REFERENCE           SHIP3
+LANG_POLISH         "Ucieczka"
+
+REFERENCE           STALINGRAD
+LANG_POLISH         "Na łodzi"
+
+REFERENCE           REDS
+LANG_POLISH         "Samobójczy bieg"
+
+REFERENCE           REDS1
+LANG_POLISH         "Od pokoju do pokoju"
+
+REFERENCE           REDS2
+LANG_POLISH         "Gniazdo snajpera"
+
+REFERENCE           REDS3
+LANG_POLISH         "Na dworzec kolejowy"
+
+REFERENCE           REDS4
+LANG_POLISH         "Ruiny Stalingradu"
+
+REFERENCE           PAVLOV
+LANG_POLISH         "Polowanie na snajpera"
+
+REFERENCE           PAVLOV1
+LANG_POLISH         "Przy murze"
+
+REFERENCE           PAVLOV2
+LANG_POLISH         "Atak na Dom Pawłowa"
+
+REFERENCE           PAVLOV3
+LANG_POLISH         "Ostatni bastion"
+
+REFERENCE           PAVLOV4
+LANG_POLISH         "Ocalić życie"
+
+REFERENCE           FACTORY
+LANG_POLISH         "Wejście do fabryki"
+
+REFERENCE           FACTORY1
+LANG_POLISH         "Nad czołgami"
+
+REFERENCE           FACTORY2
+LANG_POLISH         "Przed fabryką"
+
+REFERENCE           RAIL
+LANG_POLISH         "W pobliżu pociągów"
+
+REFERENCE           RAIL1
+LANG_POLISH         "Pokój łączności"
+
+REFERENCE           TCOUNTRY
+LANG_POLISH         "Atak T-34"
+
+REFERENCE           TCOUNTRY1
+LANG_POLISH         "Atak T-34"
+
+REFERENCE           TCOUNTRY2
+LANG_POLISH         "Czołgi zniszczone"
+
+REFERENCE           TTOWN
+LANG_POLISH         "Wejście do miasta"
+
+REFERENCE           TTOWN1
+LANG_POLISH         "Wejście do miasta"
+
+REFERENCE           TTOWN2
+LANG_POLISH         "Na estakadzie"
+
+REFERENCE           ROCKET
+LANG_POLISH         "Pierwsze działo plot. zniszczone"
+
+REFERENCE           ROCKET1
+LANG_POLISH         "Drugie działo plot. zniszczone"
+
+REFERENCE           ROCKET2
+LANG_POLISH         "Konwój zniszczony"
+
+REFERENCE           ROCKET3
+LANG_POLISH         "Znaleziono rakiety V-2"
+
+REFERENCE           ROCKET4
+LANG_POLISH         "Rakiety V-2 zatankowane"
+
+REFERENCE           BERLIN
+LANG_POLISH         "Pierwsze działo plot. zniszczone"
+
+REFERENCE           BERLIN1
+LANG_POLISH         "Utrzymać linie"
+
+REFERENCE           BERLIN2
+LANG_POLISH         "Szturm na Reichstag"
+
+REFERENCE           BERLIN3
+LANG_POLISH         "Na dach"
+
+REFERENCE           GAME
+LANG_POLISH         "Zacznij autozapisywanie gry"
+
+REFERENCE           NOGAME
+LANG_POLISH         "Nie podano nazwy"
+
+REFERENCE           BRECOURT5
+LANG_POLISH         "Trzy działa plot. zniszczone"
+
+REFERENCE           BRECOURT6
+LANG_POLISH         "W pobliżu dworku"
+
+REFERENCE           TRAININGWEAP
+LANG_POLISH         "Szkolenie z bronią"
+
+REFERENCE           AUTOSAVE
+LANG_POLISH         "autozapis"
+
+REFERENCE           BRECOURT7
+LANG_POLISH         "Drugi plik dokumentów zdobyty"
+
+REFERENCE           BRECOURT8
+LANG_POLISH         "Ostatnie działo"
+
+REFERENCE           BURNVILLE1
+LANG_POLISH         "Wymiatanie MG42"
+
+REFERENCE           DAWNVILLE
+LANG_POLISH         "Poszukiwanie schronienia"
+
+REFERENCE           DAWNVILLE1
+LANG_POLISH         "Za Foleyem"
+
+REFERENCE           DAWNVILLE2
+LANG_POLISH         "Zdobycie pancerfausta"
+
+REFERENCE           DAWNVILLE3
+LANG_POLISH         "Obrona kościoła"
+
+REFERENCE           DAWNVILLE4
+LANG_POLISH         "Północne podejście"
+
+REFERENCE           DAWNVILLE5
+LANG_POLISH         "Obrona północnego podejścia"
+
+REFERENCE           DAWNVILLE6
+LANG_POLISH         "Spychanie nieprzyjaciela"
+
+REFERENCE           DAWNVILLE7
+LANG_POLISH         "Atak na moździerze"
+
+REFERENCE           DAWNVILLE8
+LANG_POLISH         "W okopach"
+
+REFERENCE           POWCAMP
+LANG_POLISH         "Wejście do obozu"
+
+REFERENCE           POWCAMP1
+LANG_POLISH         "W pobliżu wieży"
+
+REFERENCE           POWCAMP2
+LANG_POLISH         "Wejście na teren wspólny"
+
+REFERENCE           POWCAMP3
+LANG_POLISH         "Wejście do kuchni"
+
+REFERENCE           POWCAMP4
+LANG_POLISH         "Eskortowanie Ingrama"
+
+REFERENCE           POWCAMP5
+LANG_POLISH         "Wyjście z kuchni"
+
+REFERENCE           POWCAMP6
+LANG_POLISH         "Powrót do wieży"
+
+REFERENCE           POWCAMP7
+LANG_POLISH         "Powrót do ciężarówki"
+
+REFERENCE           SEWER
+LANG_POLISH         "Wejście do holu"
+
+REFERENCE           SEWER1
+LANG_POLISH         "Za snajperami"
+
+REFERENCE           SEWER2
+LANG_POLISH         "Wejście na niższy poziom"
+
+REFERENCE           SEWER3
+LANG_POLISH         "W pobliżu barykady"
+
+REFERENCE           SEWER4
+LANG_POLISH         "Za zbombardowaną sekcją"
+
+REFERENCE           SEWER5
+LANG_POLISH         "Koniec bitwy"
+
+REFERENCE           TRAINSTATION
+LANG_POLISH         "W poblizu chodników"
+
+REFERENCE           TRAINSTATION1
+LANG_POLISH         "Klatka schodowa"
+
+REFERENCE           TRAINSTATION2
+LANG_POLISH         "Wejście do budynku"
+
+REFERENCE           TRAINSTATION3
+LANG_POLISH         "Wyjście z okopów"
+
+REFERENCE           HURTGEN
+LANG_POLISH         "Przegrupuj się z aliantami"
+
+REFERENCE           HURTGEN1
+LANG_POLISH         "Zdobycie dokumentów"
+
+REFERENCE           HURTGEN2
+LANG_POLISH         "Dokumenty zdobyte"
+
+REFERENCE           STALINGRAD1
+LANG_POLISH         "Doki Stalingradu"
+
+REFERENCE           STALINGRAD2
+LANG_POLISH         "Do bitwy"
+
+REFERENCE           STALINGRAD3
+LANG_POLISH         "Snajper prowadzi"
+
+REFERENCE           PATHFINDER1
+LANG_POLISH         "Wzywanie kawalerii"
+
+REFERENCE           PATHFINDER2
+LANG_POLISH         "Pokonywanie oporu"
+
+ENDMARKER

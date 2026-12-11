@@ -1,0 +1,24 @@
+// French translation of CoD2 tankhunt.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CABLE_OBJECTIVE
+LANG_FRENCH         "Réparez la ligne téléphonique entre le Q.G. et l'avant-poste de la rue Solechnaya. [Il en reste &&1]"
+
+REFERENCE           FIELD_PHONE_OBJECTIVE
+LANG_FRENCH         "Rétablissez le contact avec le Q.G. du régiment en utilisant le téléphone de campagne."
+
+REFERENCE           GET_STICKY_BOMB_OBJECTIVE
+LANG_FRENCH         "Ramassez les charges adhésives."
+
+REFERENCE           TANK_OBJECTIVE
+LANG_FRENCH         "Chassez et neutralisez les Panzer II avec les charges adhésives. [Il en reste &&1]"
+
+REFERENCE           TANKGRENADESBULLETS
+LANG_FRENCH         "Les chars sont invulnérables aux balles et aux grenades."
+
+REFERENCE           EXPLOSIVIES_PLANTED
+LANG_FRENCH         "Explosifs placés. Mettez-vous à couvert !"
+
+ENDMARKER

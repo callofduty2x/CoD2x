@@ -256,7 +256,7 @@ REFERENCE           FORWARD
 LANG_DANISH         "Frem"
 
 REFERENCE           BACKPEDAL
-LANG_DANISH         "Tilbage"
+LANG_DANISH         "Baglæns"
 
 REFERENCE           MOVE_LEFT
 LANG_DANISH         "Gå til venstre"
@@ -274,7 +274,7 @@ REFERENCE           STAND
 LANG_DANISH         "Stå"
 
 REFERENCE           CROUCH
-LANG_DANISH         "Huk"
+LANG_DANISH         "Duk"
 
 REFERENCE           PRONE
 LANG_DANISH         "Ligge ned"
@@ -289,13 +289,13 @@ REFERENCE           STANCE_UP
 LANG_DANISH         "Stilling op"
 
 REFERENCE           TOGGLE_CROUCH
-LANG_DANISH         "Skift huk"
+LANG_DANISH         "Duk til/fra"
 
 REFERENCE           TOGGLE_PRONE
-LANG_DANISH         "Skift ligge ned"
+LANG_DANISH         "Ligge ned til/fra"
 
 REFERENCE           HOLD_DOWN_CROUCH
-LANG_DANISH         "Hold for huk"
+LANG_DANISH         "Hold for at dukke"
 
 REFERENCE           HOLD_DOWN_PRONE
 LANG_DANISH         "Hold for ligge ned"
@@ -331,7 +331,7 @@ REFERENCE           ATTACK
 LANG_DANISH         "Angrib"
 
 REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
-LANG_DANISH         "Skift sigte"
+LANG_DANISH         "Sigt til/fra"
 
 REFERENCE           AIM_DOWN_THE_SIGHT
 LANG_DANISH         "Sigt"
@@ -394,7 +394,7 @@ REFERENCE           ERROR
 LANG_DANISH         "Fejl"
 
 REFERENCE           EXIT
-LANG_DANISH         "Afslut"
+LANG_DANISH         "Luk"
 
 REFERENCE           THIS_WILL_APPLY_VIDEO
 LANG_DANISH         "Dette anvender video-"
@@ -469,7 +469,7 @@ REFERENCE           CANCEL
 LANG_DANISH         "Annullér"
 
 REFERENCE           VERIFY
-LANG_DANISH         "Bekræft"
+LANG_DANISH         "Kontrollér"
 
 REFERENCE           NEW_FAVORITE
 LANG_DANISH         "Ny favorit"
@@ -601,7 +601,7 @@ REFERENCE           STANDJUMP
 LANG_DANISH         "Stå/hop"
 
 REFERENCE           GO_TO_CROUCH
-LANG_DANISH         "Gå i hug"
+LANG_DANISH         "Gå på hug"
 
 REFERENCE           GO_TO_PRONE
 LANG_DANISH         "Læg dig ned"
@@ -856,7 +856,7 @@ REFERENCE           RESET_TO
 LANG_DANISH         "Nulstil"
 
 REFERENCE           TO_ITS_OPTIMAL_VALUE
-LANG_DANISH         "til den optimale værdi."
+LANG_DANISH         "til deres optimale værdi."
 
 REFERENCE           RESTART_LEVEL_Q
 LANG_DANISH         "Genstart bane?"
@@ -868,7 +868,7 @@ REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
 LANG_DANISH         "Tilføj den valgte server til favoritter?"
 
 REFERENCE           REFLECT
-LANG_DANISH         "Reflektér"
+LANG_DANISH         "Reflekteret"
 
 REFERENCE           SHARED
 LANG_DANISH         "Delt"
@@ -2080,7 +2080,7 @@ REFERENCE           EXTRAS
 LANG_DANISH         "Ekstra"
 
 REFERENCE           CROUCH_PRONE
-LANG_DANISH         "Huk/ligge ned"
+LANG_DANISH         "Duk/ligge ned"
 
 REFERENCE           JUMP
 LANG_DANISH         "Hop"

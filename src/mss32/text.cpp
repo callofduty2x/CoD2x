@@ -819,7 +819,7 @@ static const uint16_t* text_hideIpAddressesInCells(const uint16_t* text, int tex
 // Unicode texts ("^U" + UTF-8)
 // ======================================================================================================
 
-// A text "^U" + UTF-8 is drawn with the unified font (fonts/unicode, the letters of every language) in every language
+// A text "^U" + UTF-8 is drawn with the unified font (fonts/original, the letters of every language) in every language
 // and code page - the native names of the languages of the language button of the main menu ("čeština", "Русский").
 // The fonts of the texts have only the letters of their code page, so CoD2x draws its glyphs itself. Without the
 // unified font the text is drawn by the engine without the prefix (only ASCII is right).

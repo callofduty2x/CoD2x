@@ -1,0 +1,51 @@
+// Spanish translation of CoD2 demolition.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_SPANISH        "Reúnete con la línea de defensa de la calle Solechnaya."
+
+REFERENCE           OBJ_2
+LANG_SPANISH        "Repele el ataque alemán."
+
+REFERENCE           OBJ_3
+LANG_SPANISH        "Despeja el punto fuerte alemán del otro extremo de la intersección."
+
+REFERENCE           OBJ_4
+LANG_SPANISH        "Preséntate ante el teniente Leonov."
+
+REFERENCE           OBJ_5
+LANG_SPANISH        "Obtén explosivos del ingeniero."
+
+REFERENCE           OBJ_6A
+LANG_SPANISH        "Coloca explosivos por todo el edificio."
+
+REFERENCE           OBJ_6
+LANG_SPANISH        "Coloca explosivos por todo el edificio. [&&1 restantes]"
+
+REFERENCE           OBJ_7
+LANG_SPANISH        "Ponte a una distancia segura."
+
+REFERENCE           OBJ_HINT_COMMISSAR
+LANG_SPANISH        "Tu objetivo aparece indicado mediante una estrella amarilla en la brújula."
+
+REFERENCE           OBJ_HINT_GET_EXPLOSIVES
+LANG_SPANISH        "Consigue los explosivos de un ingeniero siguiendo la estrella amarilla de la brújula."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES
+LANG_SPANISH        "Coloca los explosivos en tu objetivo, las estrellas amarillas de la brújula."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_PLURAL
+LANG_SPANISH        "Esos explosivos no son tu objetivo. Las estrellas amarillas de la brújula señalan tu objetivo."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_SINGULAR
+LANG_SPANISH        "Esos explosivos no son tu objetivo. La estrella amarilla de la brújula señala tu objetivo."
+
+REFERENCE           OBJ_HINT_HEIGHT_BELOW
+LANG_SPANISH        "A veces tu objetivo puede encontrarse una planta por debajo de la estrella."
+
+REFERENCE           OBJ_HINT_HEIGHT_ABOVE
+LANG_SPANISH        "A veces tu objetivo puede encontrarse una planta por encima de la estrella."
+
+ENDMARKER

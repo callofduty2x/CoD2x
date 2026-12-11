@@ -1,0 +1,33 @@
+// French translation of CoD2 duhoc_defend.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_FRENCH         "Défendez le barrage routier sud."
+
+REFERENCE           OBJ_1B
+LANG_FRENCH         "Défendez le barrage routier ouest."
+
+REFERENCE           OBJ_2
+LANG_FRENCH         "Battez en retraite et défendez le verger."
+
+REFERENCE           OBJ_3
+LANG_FRENCH         "Retournez à la mitrailleuse au premier étage pour fournir un tir de couverture."
+
+REFERENCE           OBJ_4
+LANG_FRENCH         "Battez en retraite et défendez la Pointe du Hoc."
+
+REFERENCE           OBJ_5
+LANG_FRENCH         "Défendez la Pointe du Hoc jusqu'à l'arrivée des renforts."
+
+REFERENCE           OBJ_6
+LANG_FRENCH         "Lâchez une fumée verte pour marquer un emplacement ami."
+
+REFERENCE           SMOKE_REMINDER
+LANG_FRENCH         "Allez sur le bunker pour lancer un fumigène vert."
+
+REFERENCE           TIMER
+LANG_FRENCH         "Renforts  : "
+
+ENDMARKER

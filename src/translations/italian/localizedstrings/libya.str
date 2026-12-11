@@ -1,0 +1,18 @@
+// Italian translation of CoD2 libya.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOW_TANK_FORMATION
+LANG_ITALIAN        "Segui la formazione di carri oltre la cresta."
+
+REFERENCE           DEFEAT_INCOMING_ENEMY
+LANG_ITALIAN        "Sconfiggi i carri armati in arrivo."
+
+REFERENCE           REGROUP_WITH_FRIENDLY
+LANG_ITALIAN        "Raggruppati con i carri alleati a est."
+
+REFERENCE           THE_MACHINE_GUN_ON_YOUR
+LANG_ITALIAN        "La mitragliatrice del tuo carro spara automaticamente alle truppe che si trovano davanti a esso."
+
+ENDMARKER

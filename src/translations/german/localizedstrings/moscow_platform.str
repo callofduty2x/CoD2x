@@ -1,0 +1,138 @@
+// German translation of CoD2 moscow_platform.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_TO_FIRE
+LANG_GERMAN         "Drücken Sie [[{+attack}]] zum Feuern."
+
+REFERENCE           HOLD_TO_ADS
+LANG_GERMAN         "Halten Sie [[{+speed}]] gedrückt, um\ndurch die Zielvorrichtung zu blicken."
+
+REFERENCE           PUSH_TO_MELEE_NORM
+LANG_GERMAN         "Drücken Sie [[{+melee}]], um die Puppe\nmit dem Kolben der Waffe zu schlagen."
+
+REFERENCE           SWITCH_WEAPONS
+LANG_GERMAN         "Drücken Sie [[{weapnext}]], um die Waffe zu wechseln."
+
+REFERENCE           THROW_GRENADE
+LANG_GERMAN         "Drücken Sie [[{+smoke}]], um eine Rauchgranate zu werfen."
+
+REFERENCE           SWITCH_GRENADES
+LANG_GERMAN         "Drücken Sie [[{cycleoffhand}]], um die Granate zu wechseln."
+
+REFERENCE           PUSH_TWICE_TO_CRAWL
+LANG_GERMAN         "Drücken Sie zweimal [[{lowerstance}]], um zu kriechen."
+
+REFERENCE           PUSH_TWICE_TO_STAND
+LANG_GERMAN         "Drücken Sie zweimal [[{raisestance}]], um wieder aufzustehen."
+
+REFERENCE           USE_TO_LOOK_AROUND
+LANG_GERMAN         "[MAUS] benutzen, um sich umzudrehen und umzuschauen."
+
+REFERENCE           USE_TO_MOVE
+LANG_GERMAN         "Benutzen Sie [[{+forward}], [{+moveleft}],\n[{+back}], [{+moveright}]], um sich zu bewegen."
+
+REFERENCE           PRESS_TO_MANTLE_GOSTAND
+LANG_GERMAN         "Laufen Sie zur Mauer und drücken Sie [[{+gostand}]],\num drüber zu klettern."
+
+REFERENCE           TOGGLE_ADS
+LANG_GERMAN         "Mit [[{toggleads}]] benutzen Sie die Zielvorrichtung.\nTaste erneut drücken zum Deaktivieren."
+
+REFERENCE           GO_CROUCH
+LANG_GERMAN         "Drücken Sie [[{gocrouch}]], um sich zu ducken."
+
+REFERENCE           TOGGLE_CROUCH
+LANG_GERMAN         "Drücken Sie [[{togglecrouch}]], um das Ducken ein- und auszuschalten."
+
+REFERENCE           HOLD_CROUCH
+LANG_GERMAN         "Halten Sie [[{+movedown}]] gedrückt, um sich zu ducken."
+
+REFERENCE           GO_PRONE
+LANG_GERMAN         "Drücken Sie [[{goprone}]], um zu kriechen."
+
+REFERENCE           TOGGLE_PRONE
+LANG_GERMAN         "Drücken Sie [[{toggleprone}]], um das Kriechen ein- und auszuschalten."
+
+REFERENCE           HOLD_PRONE
+LANG_GERMAN         "Halten Sie [[{+prone}]] gedrückt, um zu kriechen."
+
+REFERENCE           GO_STAND
+LANG_GERMAN         "Drücken Sie [[{+gostand}]], um wieder aufzustehen."
+
+REFERENCE           TOGGLE_STAND
+LANG_GERMAN         "Drücken Sie erneut [[{togglecrouch}]], um wieder aufzustehen."
+
+REFERENCE           HOLD_STAND
+LANG_GERMAN         "Lassen Sie [[{+movedown}]] los, um wieder aufzustehen."
+
+REFERENCE           SWAP_WEAPON
+LANG_GERMAN         "Drücken Sie [[{+activate}]] bei einer Waffe,\num sie gegen die derzeit gewählte auszutauschen."
+
+REFERENCE           USE_TO_RELOAD
+LANG_GERMAN         "Drücken Sie [[{+reload}]], um Ihre Waffe nachzuladen."
+
+REFERENCE           GRAB_WEAPON
+LANG_GERMAN         "Drücken Sie [[{+activate}]] bei einer Waffe, um sie aufzunehmen."
+
+REFERENCE           OBJECTIVES
+LANG_GERMAN         "Halten Sie [[{+scores}]] gedrückt, um Ihre Ziele einzusehen."
+
+REFERENCE           EXPLOSIVES
+LANG_GERMAN         "Nähern Sie sich dem Fahrzeug von vorn und drücken Sie\n[[{+activate}]], um Sprengsätze zu platzieren."
+
+REFERENCE           RELOAD_HINT
+LANG_GERMAN         "Wenn Sie [[{+reload}]] drücken, erscheint\nauch Ihr Munitions- und Granatenzähler."
+
+REFERENCE           UNBOUND
+LANG_GERMAN         "[&&1] ist keiner Taste zugewiesen."
+
+REFERENCE           UNBOUND_MOVE
+LANG_GERMAN         "Eine der Bewegungstasten ist nicht zugewiesen."
+
+REFERENCE           PUSH_TO_MELEE_BREATH
+LANG_GERMAN         "Drücken Sie [[{+melee_breath}]], um die Puppe\nmit dem Kolben der Waffe zu schlagen."
+
+REFERENCE           PRESS_TO_MANTLE_MOVEUP
+LANG_GERMAN         "Laufen Sie zur Mauer und drücken Sie [[{+moveup}]],\num drüber zu klettern."
+
+REFERENCE           PRESS_TO_MANTLE_RAISE
+LANG_GERMAN         "Laufen Sie zur Mauer und drücken Sie [[{raisestance}]],\num drüber zu klettern."
+
+REFERENCE           GO_CROUCH_LOWER
+LANG_GERMAN         "Drücken Sie [[{lowerstance}]] zum Ducken."
+
+REFERENCE           GO_STAND_RAISE
+LANG_GERMAN         "Drücken Sie [[{raisestance}]], um wieder aufzustehen."
+
+REFERENCE           GO_STAND_MOVEUP
+LANG_GERMAN         "Drücken Sie [[{+moveup}]], um wieder aufzustehen."
+
+REFERENCE           HOLD_STAND_PRONE
+LANG_GERMAN         "Lassen Sie [[{+prone}]] los, um wieder aufzustehen."
+
+REFERENCE           TOGGLE_STAND_PRONE
+LANG_GERMAN         "Drücken Sie erneut [[{toggleprone}]], um wieder aufzustehen."
+
+REFERENCE           PUSH_TWICE_TO_STAND_MOVEUP
+LANG_GERMAN         "Drücken Sie zweimal [[{+moveup}]], um wieder aufzustehen."
+
+REFERENCE           THROW_POTATO
+LANG_GERMAN         "Mit [[{+frag}]] werfen Sie eine Granate zu\nden markierten Gebieten."
+
+REFERENCE           MELEE_APPROACH
+LANG_GERMAN         "Laufen Sie auf die leuchtende Puppe zu."
+
+REFERENCE           MOVE_FORWARD
+LANG_GERMAN         "Drücken Sie [[{+forward}]], um vorwärts zu laufen."
+
+REFERENCE           MOVE_BACKWARD
+LANG_GERMAN         "Drücken Sie [[{+back}]], um rückwärts zu laufen."
+
+REFERENCE           MOVE_RIGHT
+LANG_GERMAN         "Drücken Sie [[{+moveright}]], um nach rechts zu laufen."
+
+REFERENCE           MOVE_LEFT
+LANG_GERMAN         "Drücken Sie [[{+moveleft}]], um nach links zu laufen."
+
+ENDMARKER

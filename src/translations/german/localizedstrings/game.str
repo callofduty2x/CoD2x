@@ -1,0 +1,264 @@
+// German translation of CoD2 game.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_GERMAN         "Ziele aktualisiert"
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_GERMAN         "Ziel erfüllt"
+
+REFERENCE           OBJECTIVEFAILED
+LANG_GERMAN         "Ziel gescheitert"
+
+REFERENCE           MISSIONFAILED
+LANG_GERMAN         "Mission gescheitert"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_GERMAN         "Sie müssen die Granaten gewählt haben, um einen anderen Granatentyp aufzunehmen."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_GERMAN         "Sie müssen die Pistole gewählt haben, um einen anderen Pistolentyp aufzunehmen."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_GERMAN         "Sie müssen eine Primärwaffe gewählt haben, um eine andere Primärwaffe aufzunehmen."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_GERMAN         "Sie müssen die Rauchgranaten gewählt haben, um einen andere Rauchgranatentyp aufzunehmen."
+
+REFERENCE           PICKUP_AMMO
+LANG_GERMAN         "Munition aufgenommen für: &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_GERMAN         "Sie können nicht noch mehr &&1-Munition tragen."
+
+REFERENCE           PICKUP_HEALTH
+LANG_GERMAN         "&&1 Erste Hilfe aufgenommen."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_GERMAN         "Schwierigkeit: Grünschnabel"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_GERMAN         "Schwierigkeit: Soldat"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_GERMAN         "Schwierigkeit: Söldner"
+
+REFERENCE           DIFFICULTY_FU
+LANG_GERMAN         "Schwierigkeit: Veteran"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_GERMAN         "Schwierigkeit: Unbekannt"
+
+REFERENCE           HEALTH
+LANG_GERMAN         "Gesundheit"
+
+REFERENCE           LEVELTIME
+LANG_GERMAN         "Level-Zeit"
+
+REFERENCE           BADCLIENTSLOT
+LANG_GERMAN         "Fehlerhafter Client-Slot:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_GERMAN         "Client &&1 ist nicht aktiv."
+
+REFERENCE           USERNOTONSERVER
+LANG_GERMAN         "Spieler &&1 ist nicht auf dem Server."
+
+REFERENCE           CALLEDAVOTE
+LANG_GERMAN         "&&1 hat eine Abstimmung verlangt."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_GERMAN         "Client nicht auf dem Server."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_GERMAN         "Beschwerde gegen Sie eingereicht. (&&1 bis zum Rauswurf)"
+
+REFERENCE           WARNING
+LANG_GERMAN         "WARNUNG"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_GERMAN         "nach zu vielen Beschwerden rausgeworfen."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_GERMAN         "Keine Abstimmung im Gange."
+
+REFERENCE           VOTEALREADYCAST
+LANG_GERMAN         "Abstimmung bereits verlangt."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_GERMAN         "Zuschauer können nicht abstimmen."
+
+REFERENCE           VOTECAST
+LANG_GERMAN         "Abstimmung läuft."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_GERMAN         "Abstimmungen sind auf diesem Server deaktiviert."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_GERMAN         "Es läuft bereits eine Abstimmung."
+
+REFERENCE           MAXVOTESCALLED
+LANG_GERMAN         "Sie haben das Abstimmungsmaximum erreicht."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_GERMAN         "Zuschauer können keine Abstimmung verlangen."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_GERMAN         "Ungültige Abstimmung."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_GERMAN         "Abstimmungsbefehle sind:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_GERMAN         "Ungültiger Spieltyp."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_GERMAN         "nächste Karte nicht gewählt."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_GERMAN         "Cheats sind auf diesem Server deaktiviert."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_GERMAN         "Nur aktive Spieler können diesen Befehl verwenden.."
+
+REFERENCE           USAGE
+LANG_GERMAN         "Syntax"
+
+REFERENCE           CHANGEDTO
+LANG_GERMAN         "gewechselt zu"
+
+REFERENCE           VOICECHATIGNORED
+LANG_GERMAN         "Sprach-Chat ignoriert"
+
+REFERENCE           SPAMPROTECT
+LANG_GERMAN         "Spam-Schutz"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_GERMAN         "Position halten."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_GERMAN         "Diese Position halten."
+
+REFERENCE           GC_COMEHERE
+LANG_GERMAN         "Hierher."
+
+REFERENCE           GC_COVERME
+LANG_GERMAN         "Gib mir jemand Deckung."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_GERMAN         "Bereich schützen."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_GERMAN         "Suchen und zerstören."
+
+REFERENCE           GC_REPORT
+LANG_GERMAN         "Bericht."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_GERMAN         "Unbekannter Befehl &&1"
+
+REFERENCE           GODMODE_ON
+LANG_GERMAN         "godmode AN"
+
+REFERENCE           GODMODE_OFF
+LANG_GERMAN         "godmode AUS"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_GERMAN         "demigod mode AN"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_GERMAN         "demigod mode AUS"
+
+REFERENCE           NOTARGETON
+LANG_GERMAN         "notarget AN"
+
+REFERENCE           NOTARGETOFF
+LANG_GERMAN         "notarget AUS"
+
+REFERENCE           NOCLIPON
+LANG_GERMAN         "noclip AN"
+
+REFERENCE           NOCLIPOFF
+LANG_GERMAN         "noclip AUS"
+
+REFERENCE           UFOON
+LANG_GERMAN         "ufomode AN"
+
+REFERENCE           UFOOFF
+LANG_GERMAN         "ufomode AUS"
+
+REFERENCE           VOTEFAILED
+LANG_GERMAN         "Abstimmung gescheitert."
+
+REFERENCE           VOTEPASSED
+LANG_GERMAN         "Abstimmung akzeptiert."
+
+REFERENCE           ALLIES
+LANG_GERMAN         "Alliierte"
+
+REFERENCE           AXIS
+LANG_GERMAN         "Achsenmächte"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_GERMAN         "&&1-Munition aufgenommen"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_GERMAN         "Spieltyp: "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_GERMAN         "Kartenneustart"
+
+REFERENCE           VOTE_MAP
+LANG_GERMAN         "Karte: "
+
+REFERENCE           VOTE_NEXTMAP
+LANG_GERMAN         "Nächste Karte"
+
+REFERENCE           VOTE_KICK
+LANG_GERMAN         "Rauswurf: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_GERMAN         "Spielstand veraltet oder beschädigt."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_GERMAN         "Abstimmung ändert weder Spieltyp noch Karte."
+
+REFERENCE           SPECTATOR
+LANG_GERMAN         "Zuschauer"
+
+REFERENCE           DEAD
+LANG_GERMAN         "Tot"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_GERMAN         "Unzureichender Festplattenspeicher.\n\nBitte geben Sie mindestens 5 MB auf dem Laufwerk frei."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_GERMAN         "Warnung: Aufgrund von Inaktivität werden Sie gleich aus dem Spiel geworfen."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_GERMAN         "Sie wurden aufgrund von Inaktivität vom Server geworfen."
+
+REFERENCE           INVALIDPASSWORD
+LANG_GERMAN         "Ungültiges Passwort"
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_GERMAN         "Zugriff auf Speichermedium nicht möglich. Stellen Sie bitte sicher, dass Sie ein gültiges Benutzerprofil haben. (Xbox Live-Konto. Verwenden Sie "Tools" im Xenon-Launcher.)"
+
+REFERENCE           GET_TO_COVER
+LANG_GERMAN         "Sie sind verletzt! Gehen Sie in Deckung!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_GERMAN         "Call of Duty 2-Spielstand"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_GERMAN         "Kann das Speichermedium nicht lesen. Bitte überprüfen Sie, dass das Medium richtig eingelegt ist."
+
+REFERENCE           STAND_BLOCKED
+LANG_GERMAN         "Aufstehen hier nicht möglich"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_GERMAN         "Ducken hier nicht möglich"
+
+ENDMARKER

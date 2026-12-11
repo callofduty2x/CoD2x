@@ -1,0 +1,72 @@
+// German translation of CoD2 script.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_GERMAN         "Sie haben Mütterchen Russland verraten!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_GERMAN         "Das Feuern auf Kameraden wird nicht toleriert!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_GERMAN         "Das Feuern auf Kameraden wird nicht toleriert!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_GERMAN         "Sie haben einen Teamkameraden erschossen!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_GERMAN         "Der Stern auf Ihrem Kompass markiert Ihr nächstes Missionsziel."
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_GERMAN         "Zerstören Sie die Flak-Panzer [&&1 übrig]."
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_GERMAN         "Reden Sie mit Foley an der Kreuzung."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_GERMAN         "Diese Tür lässt sich nicht öffnen. Sie müssen nie geschlossene Türen öffnen."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_GERMAN         "SPRENGSATZ ANGEBRACHT. WEG HIER!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_GERMAN         "Munition aus einer anderen Waffe nehmen Sie auf, indem Sie in die Nähe laufen oder sie ansehen und BENUTZEN [&&1] drücken."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_GERMAN         "Wenn Sie sich zu einer Seite lehnen, bewegen Sie sich langsamer."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_GERMAN         "Mehr Granaten können Sie nicht tragen."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_GERMAN         "Sie haben Stielhandgranaten aufgenommen."
+
+REFERENCE           GLOWING_MARKER
+LANG_GERMAN         "Suchen Sie die leuchtende Markierung des deutschen Luftabwehr-Fahrzeugs."
+
+REFERENCE           CLEARBUILDING
+LANG_GERMAN         "Sichern Sie das Gebäude mit den Maschinengewehren."
+
+REFERENCE           TAKELEFTFLANK
+LANG_GERMAN         "Nehmen Sie die linke Flanke."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_GERMAN         "Feuern zum Überspringen."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_GERMAN         "Zerstören Sie die Panzer mit der Panzerfaust hinter dem Bunker."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_GERMAN         "Sie sind zu weit vom Funker entfernt, um Artillerie einzusetzen."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_GERMAN         "Schalten Sie die Flak 88-Teams aus."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_GERMAN         "Eliminieren Sie die Flak-88-Teams [&&1 übrig]."
+
+REFERENCE           GRENADE_DEATH
+LANG_GERMAN         "Sie wurden von einer Granate getötet.\nAchten Sie auf die Granatenwarnung."
+
+ENDMARKER

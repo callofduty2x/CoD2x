@@ -1,0 +1,126 @@
+// Spanish translation of CoD2 moscow.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LADDER
+LANG_SPANISH        "Muévete hacia la escalerilla para trepar por ella."
+
+REFERENCE           OBJ_HINT
+LANG_SPANISH        "La posición de tu objetivo actual aparece \nseñalada en la brújula mediante una estrella amarilla."
+
+REFERENCE           AXIS_OPTION_MENU1
+LANG_SPANISH        "Invierte los controles"
+
+REFERENCE           AXIS_OPTION_MENU2
+LANG_SPANISH        "Intercambia los controles"
+
+REFERENCE           AXIS_OPTION_MENU1B
+LANG_SPANISH        "para alzar y bajar la vista?"
+
+REFERENCE           AXIS_OPTION_MENU2B
+LANG_SPANISH        "de vuelta a como estaban?"
+
+REFERENCE           SKILL_REC_REG
+LANG_SPANISH        "Dificultad recomendada: Experto"
+
+REFERENCE           SKILL_QUESTION
+LANG_SPANISH        "¿Quieres cambiar la dificultad?"
+
+REFERENCE           SKILL_REC_HARD
+LANG_SPANISH        "Dificultad recomendada: Curtido"
+
+REFERENCE           SKILL_REC_VET
+LANG_SPANISH        "Dificultad recomendada: Veterano"
+
+REFERENCE           SKILL_CUR_HARD
+LANG_SPANISH        "Dificultad actual: Curtido"
+
+REFERENCE           SKILL_CUR_REG
+LANG_SPANISH        "Dificultad actual: Experto"
+
+REFERENCE           SKILL_CUR_VET
+LANG_SPANISH        "Dificultad actual: Veterano"
+
+REFERENCE           SKILL_CUR_EASY
+LANG_SPANISH        "Dificultad actual: Profesional"
+
+REFERENCE           SKILL_REC_EASY
+LANG_SPANISH        "Dificultad recomendada: Profesional"
+
+REFERENCE           STANCE_HINT
+LANG_SPANISH        "Tu postura actual se indica junto a la brújula."
+
+REFERENCE           OBJ_GRABGUN
+LANG_SPANISH        "Ve al almacén y consigue una pistola y un rifle."
+
+REFERENCE           OBJ_BEARS
+LANG_SPANISH        "Dispara a los dos osos de peluche."
+
+REFERENCE           OBJ_SHOOT
+LANG_SPANISH        "Dispara a las botellas y platos."
+
+REFERENCE           OBJ_TEST
+LANG_SPANISH        "Dispara a tantos cascos como puedas en 15 segundos."
+
+REFERENCE           OBJ_MELEE
+LANG_SPANISH        "Ataca cuerpo a cuerpo al maniquí con tu arma."
+
+REFERENCE           OBJ_POTATO1
+LANG_SPANISH        "Lanza patatas a los blancos señalados. [&&1 restantes]"
+
+REFERENCE           OBJ_POTATO2
+LANG_SPANISH        "Lanza patatas a los blancos señalados."
+
+REFERENCE           OBJ_FOLLOW
+LANG_SPANISH        "Sigue al comisario."
+
+REFERENCE           OBJ_ARMORY
+LANG_SPANISH        "Dirígete al arsenal."
+
+REFERENCE           OBJ_SMG
+LANG_SPANISH        "Coge un subfusil y granadas de humo y de fragmentación."
+
+REFERENCE           OBJ_LADDER
+LANG_SPANISH        "Sube por la escalerilla."
+
+REFERENCE           OBJ_SMOKE1
+LANG_SPANISH        "Lanza una granada de humo para cruzar la calle a salvo."
+
+REFERENCE           OBJ_SMOKE2
+LANG_SPANISH        "Espera a que la intersección se llene de humo."
+
+REFERENCE           OBJ_PANZER
+LANG_SPANISH        "Coloca explosivos en el Panzerwerfer."
+
+REFERENCE           EXPLOSIVES_WARN
+LANG_SPANISH        "Explosivos colocados. ¡Atrás!"
+
+REFERENCE           AXIS_OPTION_MENU1_ALL
+LANG_SPANISH        "¿Invertir los controles para alzar y bajar la vista?"
+
+REFERENCE           AXIS_OPTION_MENU2_ALL
+LANG_SPANISH        "¿Mantener los controles así?"
+
+REFERENCE           MISSION_FAIL_PRISONER
+LANG_SPANISH        "Matar a los prisioneros de guerra es inadmisible."
+
+REFERENCE           GRAB_POTATO
+LANG_SPANISH        "Acércate a las cajas abiertas para coger una patata."
+
+REFERENCE           MELEE_APPROACH
+LANG_SPANISH        "Acércate al maniquí brillante."
+
+REFERENCE           SMOKE_PLACEMENT
+LANG_SPANISH        "Lanza la granada de humo a la \ncalle para ocultar tu movimiento."
+
+REFERENCE           OBJ_WALK_TABLE
+LANG_SPANISH        "Dirígete a la mesa junto al comisario Letlev."
+
+REFERENCE           OBJ_GOBACK
+LANG_SPANISH        "Preséntate ante el comisario Letlev."
+
+REFERENCE           OBJ_SHOOTB
+LANG_SPANISH        "Dispara a las botellas y platos mientras apuntas con la mira."
+
+ENDMARKER

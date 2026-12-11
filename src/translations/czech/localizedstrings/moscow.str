@@ -1,0 +1,126 @@
+// Czech translation of CoD2 moscow.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LADDER
+LANG_CZECH          "Chceš-li lézt po žebříku, pohybuj se dopředu."
+
+REFERENCE           OBJ_HINT
+LANG_CZECH          "Místo tvých úkolů\nje označeno na kompasu zlatou hvězdou."
+
+REFERENCE           AXIS_OPTION_MENU1
+LANG_CZECH          "Obrácené ovládání"
+
+REFERENCE           AXIS_OPTION_MENU2
+LANG_CZECH          "Přehodit ovládání"
+
+REFERENCE           AXIS_OPTION_MENU1B
+LANG_CZECH          "pro pohled nahoru a dolů?"
+
+REFERENCE           AXIS_OPTION_MENU2B
+LANG_CZECH          "zpátky, jako bylo předtím?"
+
+REFERENCE           SKILL_REC_REG
+LANG_CZECH          "Doporučená obtížnost: zkušený"
+
+REFERENCE           SKILL_QUESTION
+LANG_CZECH          "Přeješ si změnit obtížnost?"
+
+REFERENCE           SKILL_REC_HARD
+LANG_CZECH          "Doporučená obtížnost: zkušenější"
+
+REFERENCE           SKILL_REC_VET
+LANG_CZECH          "Doporučená obtížnost: veterán"
+
+REFERENCE           SKILL_CUR_HARD
+LANG_CZECH          "Současná obtížnost: zkušenější"
+
+REFERENCE           SKILL_CUR_REG
+LANG_CZECH          "Současná obtížnost: voják"
+
+REFERENCE           SKILL_CUR_VET
+LANG_CZECH          "Současná obtížnost: veterán"
+
+REFERENCE           SKILL_CUR_EASY
+LANG_CZECH          "Současná obtížnost: zelenáč"
+
+REFERENCE           SKILL_REC_EASY
+LANG_CZECH          "Doporučená obtížnost: voják"
+
+REFERENCE           STANCE_HINT
+LANG_CZECH          "Tvůj současný postoj je zobrazen vedle kompasu."
+
+REFERENCE           OBJ_GRABGUN
+LANG_CZECH          "Jdi do skladu a vezmi si tam pistoli a pušku."
+
+REFERENCE           OBJ_BEARS
+LANG_CZECH          "Tref se do těch dvou medvídků."
+
+REFERENCE           OBJ_SHOOT
+LANG_CZECH          "Tref se do těch lahví a talířů."
+
+REFERENCE           OBJ_TEST
+LANG_CZECH          "Za 15 sekund sestřel co nejvíce helem."
+
+REFERENCE           OBJ_MELEE
+LANG_CZECH          "Zaútoč alternativní akcí na figurínu."
+
+REFERENCE           OBJ_POTATO1
+LANG_CZECH          "Tref bramborami označené cíle. [zbývá: &&1]"
+
+REFERENCE           OBJ_POTATO2
+LANG_CZECH          "Tref bramborami označené cíle."
+
+REFERENCE           OBJ_FOLLOW
+LANG_CZECH          "Jdi s komisařem."
+
+REFERENCE           OBJ_ARMORY
+LANG_CZECH          "Dostav se do zbrojnice."
+
+REFERENCE           OBJ_SMG
+LANG_CZECH          "Vezmi si samopal, granáty a dýmovnice."
+
+REFERENCE           OBJ_LADDER
+LANG_CZECH          "Vylez po žebříku."
+
+REFERENCE           OBJ_SMOKE1
+LANG_CZECH          "Hoď dýmovnici na ulici."
+
+REFERENCE           OBJ_SMOKE2
+LANG_CZECH          "Vyčkej, dokud kouř nezaplní ulici."
+
+REFERENCE           OBJ_PANZER
+LANG_CZECH          "Umísti nálože na Panzerwerfer."
+
+REFERENCE           EXPLOSIVES_WARN
+LANG_CZECH          "Výbušniny umístěny. Stáhni se!"
+
+REFERENCE           AXIS_OPTION_MENU1_ALL
+LANG_CZECH          "Otočit ovládání pro pohled nahoru a dolů?"
+
+REFERENCE           AXIS_OPTION_MENU2_ALL
+LANG_CZECH          "Ponechat ovládání takhle?"
+
+REFERENCE           MISSION_FAIL_PRISONER
+LANG_CZECH          "Zabíjení válečných zajatců není tolerováno."
+
+REFERENCE           GRAB_POTATO
+LANG_CZECH          "Seber brambory z otevřené bedny."
+
+REFERENCE           MELEE_APPROACH
+LANG_CZECH          "Přibliž se k figuríně."
+
+REFERENCE           SMOKE_PLACEMENT
+LANG_CZECH          "Hoď dýmovnici na ulici."
+
+REFERENCE           OBJ_WALK_TABLE
+LANG_CZECH          "Jdi ke stolu za komisařem Letlevem."
+
+REFERENCE           OBJ_GOBACK
+LANG_CZECH          "Ohlas se komisaři Letlevovi."
+
+REFERENCE           OBJ_SHOOTB
+LANG_CZECH          "Se zamířením sestřel lahve a talíře."
+
+ENDMARKER

@@ -1,0 +1,105 @@
+// German translation of CoD2 weapon.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           30CAL
+LANG_GERMAN         ".30kal"
+
+REFERENCE           SUPPORTGUNNER
+LANG_GERMAN         "Hilfsschütze"
+
+REFERENCE           RIFLEMAN
+LANG_GERMAN         "Schütze"
+
+REFERENCE           M1A1CARBINE
+LANG_GERMAN         "M1A1 Karabiner"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_GERMAN         "Zielfernrohr-Mosin-Nagant"
+
+REFERENCE           SNIPER
+LANG_GERMAN         "Scharfschütze"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_GERMAN         "MP-Schütze"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_GERMAN         "Mosin Nagant-Munition"
+
+REFERENCE           ARMYENGINEER
+LANG_GERMAN         "Pionier"
+
+REFERENCE           FASTAUTO
+LANG_GERMAN         "Schnelle Automatik"
+
+REFERENCE           SLOWAUTO
+LANG_GERMAN         "Langsame Automatik"
+
+REFERENCE           FULLAUTO
+LANG_GERMAN         "Vollautomatik"
+
+REFERENCE           SEMIAUTO
+LANG_GERMAN         "Halbautomatik"
+
+REFERENCE           M2FRAGGRENADE
+LANG_GERMAN         "M2-Granate"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_GERMAN         "MK1-Granate"
+
+REFERENCE           RUSSIANGRENADE
+LANG_GERMAN         "RGD-33 Stabgranate"
+
+REFERENCE           SCOPEDKAR98K
+LANG_GERMAN         "Zielfernrohr-Kar98k"
+
+REFERENCE           HOLDPIN
+LANG_GERMAN         "Stift stecken lassen"
+
+REFERENCE           COOKOFF
+LANG_GERMAN         "Stift ziehen"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_GERMAN         "Sanitäter"
+
+REFERENCE           FRAGGRENADE
+LANG_GERMAN         "Splitter"
+
+REFERENCE           SMOKEGRENADE
+LANG_GERMAN         "Rauch"
+
+REFERENCE           BINOCULARS
+LANG_GERMAN         "Fernglas"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_GERMAN         "Zielfernrohr-Lee-Enfield"
+
+REFERENCE           SCOPEDG43
+LANG_GERMAN         "Zielfernrohr-Gewehr 43"
+
+REFERENCE           DEFAULTWEAPON
+LANG_GERMAN         "Standardwaffe"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_GERMAN         "AN-M8 Rauchgranate"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_GERMAN         "Nr. 77 WP Rauchgranate"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_GERMAN         "RGD-1 Rauchgranate"
+
+REFERENCE           POTATO
+LANG_GERMAN         "Granate"
+
+REFERENCE           NO_AMMO
+LANG_GERMAN         "Keine Munition"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_GERMAN         "Keine Splittergranaten übrig."
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_GERMAN         "Keine Rauchgranaten übrig."
+
+ENDMARKER

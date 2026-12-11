@@ -1,0 +1,42 @@
+// French translation of CoD2 decoytrenches.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_RENDEZVOUSBREN
+LANG_FRENCH         "Rejoignez le capitaine Price au point de ralliement."
+
+REFERENCE           OBJ_RENDEZVOUSDEPOT
+LANG_FRENCH         "Retrouvez le Capitaine Price près du dépôt."
+
+REFERENCE           OBJ_FLAK88
+LANG_FRENCH         "Détruisez le canon antiaérien."
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_FRENCH         "Neutralisez les positions fortifiées ennemies. [Il en reste &&1]"
+
+REFERENCE           OBJ_HARDPOINTSDONE
+LANG_FRENCH         "Neutralisez les positions fortifiées ennemies."
+
+REFERENCE           OBJ_DOCUMENTS
+LANG_FRENCH         "Fouillez le bunker à la recherche de documents ennemis. [Il en reste &&1]"
+
+REFERENCE           OBJ_DOCUMENTSDONE
+LANG_FRENCH         "Fouillez le bunker à la recherche de documents ennemis."
+
+REFERENCE           OBJ_STOCKPILES
+LANG_FRENCH         "Détruisez les stocks de munitions. [Il en reste &&1]"
+
+REFERENCE           OBJ_STOCKPILESDONE
+LANG_FRENCH         "Détruisez les stocks de munitions. "
+
+REFERENCE           OBJ_FUELCACHES
+LANG_FRENCH         "Détruisez les barils de carburant. [Il en reste &&1]"
+
+REFERENCE           OBJ_FUELCACHESDONE
+LANG_FRENCH         "Détruisez les barils de carburant. "
+
+REFERENCE           HINT_NONLINEAR1
+LANG_FRENCH         "Plusieurs étoiles dorées sur la boussole indiquent que vous pouvez choisir l'itinéraire que vous suivrez pour atteindre ces objectifs."
+
+ENDMARKER

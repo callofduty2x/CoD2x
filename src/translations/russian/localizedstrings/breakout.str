@@ -1,0 +1,33 @@
+// Russian translation of CoD2 breakout.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ASSEMBLE_CPT_PRC
+LANG_RUSSIAN        "Поговорите с капитаном Прайсом в безопасном месте."
+
+REFERENCE           ELIMINATE_THE_ENEMY_MORTAR
+LANG_RUSSIAN        "Уничтожьте вражеские минометные расчеты. Осталось: [&&1]."
+
+REFERENCE           CAPTURE_FIELDHQ
+LANG_RUSSIAN        "Захватите немецкий полевой штаб."
+
+REFERENCE           REGROUP_CPT_PRC_END
+LANG_RUSSIAN        "Найдите капитана Прайса."
+
+REFERENCE           HOLD_HQ
+LANG_RUSSIAN        "Продержитесь в штабе до прибытия подкрепления."
+
+REFERENCE           ELIMINATE_TIGER_TANK
+LANG_RUSSIAN        "Уничтожьте танк 'Тигр'."
+
+REFERENCE           REGROUP_CPT_PRC
+LANG_RUSSIAN        "Встретьтесь с капитаном Прайсом на кухне."
+
+REFERENCE           REINFORCEMENTS
+LANG_RUSSIAN        "Подкрепления: "
+
+REFERENCE           EXPLOSIVES_PLANTED
+LANG_RUSSIAN        "Взрывчатка заложена. Назад!"
+
+ENDMARKER

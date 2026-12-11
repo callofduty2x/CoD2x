@@ -1,0 +1,126 @@
+// Russian translation of CoD2 moscow.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LADDER
+LANG_RUSSIAN        "Чтобы подняться по лестнице, нажимайте клавишу движения вперед."
+
+REFERENCE           OBJ_HINT
+LANG_RUSSIAN        "Ваша текущая цель обозначена \nна компасе желтой звездой."
+
+REFERENCE           AXIS_OPTION_MENU1
+LANG_RUSSIAN        "Инвертировать управление"
+
+REFERENCE           AXIS_OPTION_MENU2
+LANG_RUSSIAN        "Восстановить исходную"
+
+REFERENCE           AXIS_OPTION_MENU1B
+LANG_RUSSIAN        "при обзоре?"
+
+REFERENCE           AXIS_OPTION_MENU2B
+LANG_RUSSIAN        "схему управления?"
+
+REFERENCE           SKILL_REC_REG
+LANG_RUSSIAN        "Рекомендованная сложность: молодой"
+
+REFERENCE           SKILL_QUESTION
+LANG_RUSSIAN        "Изменить сложность?"
+
+REFERENCE           SKILL_REC_HARD
+LANG_RUSSIAN        "Рекомендованная сложность: опытный"
+
+REFERENCE           SKILL_REC_VET
+LANG_RUSSIAN        "Рекомендованная сложность: ветеран"
+
+REFERENCE           SKILL_CUR_HARD
+LANG_RUSSIAN        "Сложность: опытный"
+
+REFERENCE           SKILL_CUR_REG
+LANG_RUSSIAN        "Сложность: молодой"
+
+REFERENCE           SKILL_CUR_VET
+LANG_RUSSIAN        "Сложность: ветеран"
+
+REFERENCE           SKILL_CUR_EASY
+LANG_RUSSIAN        "Сложность: молодой"
+
+REFERENCE           SKILL_REC_EASY
+LANG_RUSSIAN        "Рекомендованная сложность: новобранец"
+
+REFERENCE           STANCE_HINT
+LANG_RUSSIAN        "Рядом с компасом показано\nтекущее положение вашего тела."
+
+REFERENCE           OBJ_GRABGUN
+LANG_RUSSIAN        "Идите в оружейную комнату и получите пистолет и винтовку."
+
+REFERENCE           OBJ_BEARS
+LANG_RUSSIAN        "Поразите две мишени."
+
+REFERENCE           OBJ_SHOOT
+LANG_RUSSIAN        "Стреляйте по бутылкам и тарелкам."
+
+REFERENCE           OBJ_TEST
+LANG_RUSSIAN        "Поразите как можно больше касок за 15 секунд."
+
+REFERENCE           OBJ_MELEE
+LANG_RUSSIAN        "Ударьте манекен вашим оружием."
+
+REFERENCE           OBJ_POTATO1
+LANG_RUSSIAN        "Бросайте картофелины в мишени. [Осталось: &&1.]"
+
+REFERENCE           OBJ_POTATO2
+LANG_RUSSIAN        "Бросайте картофелины в мишени."
+
+REFERENCE           OBJ_FOLLOW
+LANG_RUSSIAN        "Проследуйте за комиссаром."
+
+REFERENCE           OBJ_ARMORY
+LANG_RUSSIAN        "Пройдите в оружейную комнату."
+
+REFERENCE           OBJ_SMG
+LANG_RUSSIAN        "Возьмите автомат, осколочную гранату и дымовую гранату."
+
+REFERENCE           OBJ_LADDER
+LANG_RUSSIAN        "Поднимитесь по лестнице."
+
+REFERENCE           OBJ_SMOKE1
+LANG_RUSSIAN        "Бросьте дымовую гранату через дорогу."
+
+REFERENCE           OBJ_SMOKE2
+LANG_RUSSIAN        "Проследите за тем, как дым окутает перекресток."
+
+REFERENCE           OBJ_PANZER
+LANG_RUSSIAN        "Заминируйте самоходный миномет."
+
+REFERENCE           EXPLOSIVES_WARN
+LANG_RUSSIAN        "Взрывчатка заложена. Назад!"
+
+REFERENCE           AXIS_OPTION_MENU1_ALL
+LANG_RUSSIAN        "Инвертировать вертикальную ось при обзоре?"
+
+REFERENCE           AXIS_OPTION_MENU2_ALL
+LANG_RUSSIAN        "Восстановить исходную схему управления?"
+
+REFERENCE           MISSION_FAIL_PRISONER
+LANG_RUSSIAN        "Не стреляйте в военнопленных."
+
+REFERENCE           GRAB_POTATO
+LANG_RUSSIAN        "Подойдите к открытым ящикам и возьмите несколько картофелин."
+
+REFERENCE           MELEE_APPROACH
+LANG_RUSSIAN        "Подойдите к светящемуся манекену."
+
+REFERENCE           SMOKE_PLACEMENT
+LANG_RUSSIAN        "Бросьте на улицу дымовую гранату\nчтобы скрыть ваше перемещение."
+
+REFERENCE           OBJ_WALK_TABLE
+LANG_RUSSIAN        "Идите к столу за комиссаром Летлевым."
+
+REFERENCE           OBJ_GOBACK
+LANG_RUSSIAN        "Доложитесь комиссару Летлеву."
+
+REFERENCE           OBJ_SHOOTB
+LANG_RUSSIAN        "Стреляйте по бутылкам и доскам пока вы их видите."
+
+ENDMARKER

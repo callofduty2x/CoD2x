@@ -1,17 +1,11 @@
 """
-Checks that the fonts can draw every character of the texts of every language, in every font style.
+Checks that the fonts of the CoD2x language IWD can draw every character of the texts of every language, in every font
+style.
 
-For each language (the game languages and the CoD2x text languages):
-  - the characters of its texts: the LANG_<LANGUAGE> lines of all .str files of the CoD2x language IWD (cod2x.str too),
-    in the code page of its fonts
-  - its fonts: the font folder (original style), fonts/cod4 (only the western languages), fonts/arial/<folder>
-  - every font (smallFont ... consoleFont) must have a glyph for every byte: an entry with an image (a space without)
-  - the ASCII glyphs 32 - 126 must be at the index letter - 32 (the game indexes them directly)
-  - the same image as another byte means a reused glyph (a warning - e.g. a letter drawn as another one)
-Writes a contact sheet per font folder: every non-ASCII character used, an Arial reference next to the glyphs of the
-big and normal font, so wrong glyphs (õ drawn for ő) can be seen.
+For each language (the game languages and the CoD2x text languages): the characters of its texts - the LANG_<LANGUAGE>
+lines of all .str files of the CoD2x language IWD (cod2x.str too) - must be characters of its code page.
 
-Unified fonts (unicode_fonts.py, fonts/unicode, fonts/cod4/unicode, fonts/arial/unicode - one font per style with the
+Unified fonts (unicode_fonts.py, fonts/original, fonts/cod4, fonts/arial - one font per style with the
 letters of every language, for the UTF-8 texts):
   - every character of cp1250, cp1251, cp1252, cp1254 and of charset_extra.h must have a glyph with an image (a space
     without) by every letter of it: ASCII, its cp1252 byte, its 2 byte UTF-8 letter, its charset_extra.h letter
@@ -32,8 +26,8 @@ import zipfile
 
 from PIL import Image, ImageDraw, ImageFont
 
-from fontfile import (FONTS, font_height, font_material, glyph_image, glyph_position, material_image, read_from_iwds,
-                      read_glyphs, read_iwi)
+from fontfile import (FONTS, font_height, font_material, glyph_position, material_image, read_from_iwds, read_glyphs,
+                      read_iwi)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "language"))
 from languages import IWD_LANGUAGES  # noqa: E402  (the language table and the .str files, ../language)
@@ -91,7 +85,7 @@ def language_chars(source):
 # Unified fonts (unicode_fonts.py): one font per style with the letters of every language
 # ------------------------------------------------------------------------------------------------------------------
 
-UNIFIED = [("original", "fonts/unicode/"), ("cod4", "fonts/cod4/unicode/"), ("arial", "fonts/arial/unicode/")]
+UNIFIED = [("original", "fonts/original/"), ("cod4", "fonts/cod4/"), ("arial", "fonts/arial/")]
 UNIFIED_CODE_PAGES = ["cp1252", "cp1250", "cp1251", "cp1254"]
 
 
@@ -258,10 +252,11 @@ def main():
     source = Source(args.iwd, args.cod2_main)
     os.makedirs(args.sheets, exist_ok=True)
 
-    # font folder (style) -> (code page, set of characters)
-    folders = {}
+    # The texts of a language must be characters of its code page: the unified fonts have every character of the code
+    # pages (checked below), and the players without UTF-8 texts read them in the code page
+    errors = warnings = 0
     texts = language_chars(source)
-    for language, code_page, folder, _, _ in IWD_LANGUAGES:
+    for language, code_page, _, _ in IWD_LANGUAGES:
         chars = texts.get(language.upper(), set())
         if not chars:
             print("%-10s no texts" % language)
@@ -269,87 +264,9 @@ def main():
         bad = sorted(c for c in chars if c.encode(code_page, errors="replace") == b"?" and c != "?")
         if bad:
             print("%-10s ERROR characters not in %s: %s" % (language, code_page, " ".join(bad)))
-        styles = [("original", "fonts/%s/" % folder if folder else "fonts/")]
-        if folder is None:
-            styles.append(("cod4", "fonts/cod4/"))
-        styles.append(("arial", "fonts/arial/%s/" % folder if folder else "fonts/arial/"))
-        for style, prefix in styles:
-            entry = folders.setdefault(prefix, (code_page, set(), set()))
-            if entry[0] != code_page:
-                print("ERROR %s: languages with different code pages share the fonts" % prefix)
-            entry[1].update(chars)
-            entry[2].add(language)
-
-    errors = warnings = 0
-    reference = ImageFont.truetype(args.arial, 26)
-    for prefix, (code_page, chars, languages) in sorted(folders.items()):
-        data = {name: source.read(prefix + name) for name in FONTS}
-        material = font_material(data["normalFont"])
-        atlas = read_iwi(source.read("images/%s.iwi" % material_image(source.read("materials/" + material))))
-        codes = sorted({c.encode(code_page)[0] for c in chars if c.encode(code_page, errors="replace") != b"?" and c >= " "})
-        problems = []
-        sheet_rows = []
-        for name in FONTS:
-            # The game indexes the ASCII glyphs directly (index = letter - 32)
-            ordered = read_glyphs(data[name])
-            wrong = [c for c in range(32, 127) if c - 32 >= len(ordered) or ordered[c - 32][0] != c]
-            if wrong:
-                problems.append("ERROR %s %s: the ASCII glyphs are not at the index letter - 32 (%d wrong, first %r)" % (
-                    prefix, name, len(wrong), chr(wrong[0])))
-                errors += 1
-            glyphs = {g[0]: g for g in ordered}
-            rects = {}
-            for g in glyphs.values():
-                if g[4] > 0:
-                    rects.setdefault((round(g[6], 5), round(g[7], 5), round(g[8], 5), round(g[9], 5)), []).append(g[0])
-            for code in codes:
-                ch = bytes([code]).decode(code_page)
-                g = glyphs.get(code)
-                if g is None:
-                    problems.append("ERROR %s %s: no glyph for %r (0x%02X)" % (prefix, name, ch, code))
-                    errors += 1
-                    continue
-                if g[4] == 0 and not ch.isspace():
-                    problems.append("ERROR %s %s: empty glyph for %r (0x%02X)" % (prefix, name, ch, code))
-                    errors += 1
-                    continue
-                if g[4] > 0:
-                    same = [c for c in rects[(round(g[6], 5), round(g[7], 5), round(g[8], 5), round(g[9], 5))] if c != code]
-                    if same:
-                        problems.append("warning %s %s: %r (0x%02X) has the image of %s" % (
-                            prefix, name, ch, code, ", ".join(repr(bytes([c]).decode(code_page, "replace")) for c in same)))
-                        warnings += 1
-        # Contact sheet: non-ASCII characters, Arial reference + big and normal font
-        special = [c for c in codes if c >= 0x80]
-        if special:
-            big = {g[0]: g for g in read_glyphs(data["bigFont"])}
-            normal = {g[0]: g for g in read_glyphs(data["normalFont"])}
-            columns = 12
-            cell_w, cell_h = 110, 56
-            rows = (len(special) + columns - 1) // columns
-            sheet = Image.new("RGBA", (columns * cell_w + 10, rows * cell_h + 40), (40, 40, 40, 255))
-            draw = ImageDraw.Draw(sheet)
-            draw.text((5, 5), "%s  (%s: %s)" % (prefix, code_page, ", ".join(sorted(languages))), fill=(255, 220, 0), font=ImageFont.truetype(args.arial, 16))
-            for i, code in enumerate(special):
-                x = 5 + (i % columns) * cell_w
-                y = 35 + (i // columns) * cell_h
-                ch = bytes([code]).decode(code_page)
-                draw.text((x, y + 4), ch, fill=(120, 200, 255), font=reference)
-                for table, dx in ((big, 32), (normal, 70)):
-                    g = table.get(code)
-                    if g and g[4] > 0:
-                        img = glyph_image(atlas, g)
-                        white = Image.new("RGBA", img.size, (255, 255, 255, 255))
-                        white.putalpha(img)
-                        sheet.alpha_composite(white, (x + dx + max(0, g[1]), y + 30 + g[2] + (0 if table is big else 4)))
-            out = os.path.join(args.sheets, prefix.strip("/").replace("/", "_") + ".png")
-            sheet.save(out)
-        print("%-22s %-7s %3d characters (%d special) for %s%s" % (prefix, code_page, len(codes), len(special), ", ".join(sorted(languages)),
-                                                               "" if not problems else " - %d problems" % len(problems)))
-        for p in problems[:40]:
-            print("    " + p)
-        if len(problems) > 40:
-            print("    ... %d more" % (len(problems) - 40))
+            errors += 1
+        else:
+            print("%-10s %3d characters, all in %s" % (language, len(chars), code_page))
 
     for style, prefix in UNIFIED:
         e, w = check_unified(source, style, prefix, args)

@@ -1,0 +1,18 @@
+// Russian translation of CoD2 libya.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOW_TANK_FORMATION
+LANG_RUSSIAN        "Следуйте за другими танками."
+
+REFERENCE           DEFEAT_INCOMING_ENEMY
+LANG_RUSSIAN        "Уничтожьте наступающие танки противника."
+
+REFERENCE           REGROUP_WITH_FRIENDLY
+LANG_RUSSIAN        "Доберитесь до танков союзников на востоке."
+
+REFERENCE           THE_MACHINE_GUN_ON_YOUR
+LANG_RUSSIAN        "Ваш пулеметчик будет вести огонь самостоятельно."
+
+ENDMARKER

@@ -1,0 +1,270 @@
+// Russian translation of CoD2 key.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OR
+LANG_RUSSIAN        "или"
+
+REFERENCE           UNBOUND
+LANG_RUSSIAN        "Не назначено"
+
+REFERENCE           ENTER
+LANG_RUSSIAN        "Ввод"
+
+REFERENCE           SPACE
+LANG_RUSSIAN        "Пробел"
+
+REFERENCE           UPARROW
+LANG_RUSSIAN        "Стрелка вверх"
+
+REFERENCE           DOWNARROW
+LANG_RUSSIAN        "Стрелка вниз"
+
+REFERENCE           LEFTARROW
+LANG_RUSSIAN        "Стрелка влево"
+
+REFERENCE           RIGHTARROW
+LANG_RUSSIAN        "Стрелка вправо"
+
+REFERENCE           CAPSLOCK
+LANG_RUSSIAN        "CapsLock"
+
+REFERENCE           PGDN
+LANG_RUSSIAN        "PgDn"
+
+REFERENCE           PGUP
+LANG_RUSSIAN        "PgUp"
+
+REFERENCE           MOUSE1
+LANG_RUSSIAN        "ЛКМ"
+
+REFERENCE           MOUSE2
+LANG_RUSSIAN        "ПКМ"
+
+REFERENCE           MOUSE3
+LANG_RUSSIAN        "СКМ"
+
+REFERENCE           MOUSE4
+LANG_RUSSIAN        "Мышь 4"
+
+REFERENCE           MOUSE5
+LANG_RUSSIAN        "Мышь 5"
+
+REFERENCE           MWHEELUP
+LANG_RUSSIAN        "КолМ вверх"
+
+REFERENCE           MWHEELDOWN
+LANG_RUSSIAN        "КолМ вниз"
+
+REFERENCE           JOY1
+LANG_RUSSIAN        "Джойстик 1"
+
+REFERENCE           JOY2
+LANG_RUSSIAN        "Джойстик 2"
+
+REFERENCE           JOY3
+LANG_RUSSIAN        "Джойстик 3"
+
+REFERENCE           JOY4
+LANG_RUSSIAN        "Джойстик 4"
+
+REFERENCE           JOY5
+LANG_RUSSIAN        "Джойстик 5"
+
+REFERENCE           JOY6
+LANG_RUSSIAN        "Джойстик 6"
+
+REFERENCE           JOY7
+LANG_RUSSIAN        "Джойстик 7"
+
+REFERENCE           JOY8
+LANG_RUSSIAN        "Джойстик 8"
+
+REFERENCE           JOY9
+LANG_RUSSIAN        "Джойстик 9"
+
+REFERENCE           JOY10
+LANG_RUSSIAN        "Джойстик 10"
+
+REFERENCE           JOY11
+LANG_RUSSIAN        "Джойстик 11"
+
+REFERENCE           JOY12
+LANG_RUSSIAN        "Джойстик 12"
+
+REFERENCE           JOY13
+LANG_RUSSIAN        "Джойстик 13"
+
+REFERENCE           JOY14
+LANG_RUSSIAN        "Джойстик 14"
+
+REFERENCE           JOY15
+LANG_RUSSIAN        "Джойстик 15"
+
+REFERENCE           JOY16
+LANG_RUSSIAN        "Джойстик 16"
+
+REFERENCE           JOY17
+LANG_RUSSIAN        "Джойстик 17"
+
+REFERENCE           JOY18
+LANG_RUSSIAN        "Джойстик 18"
+
+REFERENCE           JOY19
+LANG_RUSSIAN        "Джойстик 19"
+
+REFERENCE           JOY20
+LANG_RUSSIAN        "Джойстик 20"
+
+REFERENCE           JOY21
+LANG_RUSSIAN        "Джойстик 21"
+
+REFERENCE           JOY22
+LANG_RUSSIAN        "Джойстик 22"
+
+REFERENCE           JOY23
+LANG_RUSSIAN        "Джойстик 23"
+
+REFERENCE           JOY24
+LANG_RUSSIAN        "Джойстик 24"
+
+REFERENCE           JOY25
+LANG_RUSSIAN        "Джойстик 25"
+
+REFERENCE           JOY26
+LANG_RUSSIAN        "Джойстик 26"
+
+REFERENCE           JOY27
+LANG_RUSSIAN        "Джойстик 27"
+
+REFERENCE           JOY28
+LANG_RUSSIAN        "Джойстик 28"
+
+REFERENCE           JOY29
+LANG_RUSSIAN        "Джойстик 29"
+
+REFERENCE           JOY30
+LANG_RUSSIAN        "Джойстик 30"
+
+REFERENCE           JOY31
+LANG_RUSSIAN        "Джойстик 31"
+
+REFERENCE           JOY32
+LANG_RUSSIAN        "Джойстик 32"
+
+REFERENCE           AUX1
+LANG_RUSSIAN        "Доп. 1"
+
+REFERENCE           AUX2
+LANG_RUSSIAN        "Доп. 2"
+
+REFERENCE           AUX3
+LANG_RUSSIAN        "Доп. 3"
+
+REFERENCE           AUX4
+LANG_RUSSIAN        "Доп. 4"
+
+REFERENCE           AUX5
+LANG_RUSSIAN        "Доп. 5"
+
+REFERENCE           AUX6
+LANG_RUSSIAN        "Доп. 6"
+
+REFERENCE           AUX7
+LANG_RUSSIAN        "Доп. 7"
+
+REFERENCE           AUX8
+LANG_RUSSIAN        "Доп. 8"
+
+REFERENCE           AUX9
+LANG_RUSSIAN        "Доп. 9"
+
+REFERENCE           AUX10
+LANG_RUSSIAN        "Доп. 10"
+
+REFERENCE           AUX11
+LANG_RUSSIAN        "Доп. 11"
+
+REFERENCE           AUX12
+LANG_RUSSIAN        "Доп. 12"
+
+REFERENCE           AUX13
+LANG_RUSSIAN        "Доп. 13"
+
+REFERENCE           AUX14
+LANG_RUSSIAN        "Доп. 14"
+
+REFERENCE           AUX15
+LANG_RUSSIAN        "Доп. 15"
+
+REFERENCE           AUX16
+LANG_RUSSIAN        "Доп. 16"
+
+REFERENCE           KP_HOME
+LANG_RUSSIAN        "7 (цифр.)"
+
+REFERENCE           KP_UPARROW
+LANG_RUSSIAN        "8 (цифр.)"
+
+REFERENCE           KP_PGUP
+LANG_RUSSIAN        "9 (цифр.)"
+
+REFERENCE           KP_LEFTARROW
+LANG_RUSSIAN        "4 (цифр.)"
+
+REFERENCE           KP_5
+LANG_RUSSIAN        "5 (цифр.)"
+
+REFERENCE           KP_RIGHTARROW
+LANG_RUSSIAN        "6 (цифр.)"
+
+REFERENCE           KP_END
+LANG_RUSSIAN        "1 (цифр.)"
+
+REFERENCE           KP_DOWNARROW
+LANG_RUSSIAN        "2 (цифр.)"
+
+REFERENCE           KP_PGDN
+LANG_RUSSIAN        "3 (цифр.)"
+
+REFERENCE           KP_ENTER
+LANG_RUSSIAN        "Enter (цифр.)"
+
+REFERENCE           KP_INS
+LANG_RUSSIAN        "0 (цифр.)"
+
+REFERENCE           KP_DEL
+LANG_RUSSIAN        ". (цифр.)"
+
+REFERENCE           KP_SLASH
+LANG_RUSSIAN        "/ (цифр.)"
+
+REFERENCE           KP_MINUS
+LANG_RUSSIAN        "=- (цифр.)"
+
+REFERENCE           KP_PLUS
+LANG_RUSSIAN        "=+ (цифр.)"
+
+REFERENCE           KP_NUMLOCK
+LANG_RUSSIAN        "NumLock"
+
+REFERENCE           KP_STAR
+LANG_RUSSIAN        "(цифр.)"
+
+REFERENCE           KP_EQUALS
+LANG_RUSSIAN        "Equals (цифр.)"
+
+REFERENCE           PAUSE
+LANG_RUSSIAN        "Пауза"
+
+REFERENCE           SEMICOLON
+LANG_RUSSIAN        ";"
+
+REFERENCE           COMMAND
+LANG_RUSSIAN        "Команда"
+
+REFERENCE           USE
+LANG_RUSSIAN        "использовать"
+
+ENDMARKER

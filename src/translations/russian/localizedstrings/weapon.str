@@ -1,0 +1,183 @@
+// Russian translation of CoD2 weapon.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           30CAL
+LANG_RUSSIAN        "Пулемет Браунинга"
+
+REFERENCE           SUPPORTGUNNER
+LANG_RUSSIAN        "Стрелок прикрытия"
+
+REFERENCE           BAR
+LANG_RUSSIAN        "Винтовка BAR"
+
+REFERENCE           BREN
+LANG_RUSSIAN        "Пулемет 'Брен'"
+
+REFERENCE           COLT45
+LANG_RUSSIAN        "'Кольт' 45 калибра"
+
+REFERENCE           RIFLEMAN
+LANG_RUSSIAN        "Стрелок"
+
+REFERENCE           LEEENFIELD
+LANG_RUSSIAN        "Винтовка 'Ли-Энфильд'"
+
+REFERENCE           FG42
+LANG_RUSSIAN        "Винтовка FG-42"
+
+REFERENCE           KAR98K
+LANG_RUSSIAN        "Карабин Kar98k"
+
+REFERENCE           LUGER
+LANG_RUSSIAN        "'Люгер'"
+
+REFERENCE           M1A1CARBINE
+LANG_RUSSIAN        "Карабин M1A1"
+
+REFERENCE           M1GARAND
+LANG_RUSSIAN        "Винтовка М1 'Гаранд'"
+
+REFERENCE           MOSINNAGANT
+LANG_RUSSIAN        "Винтовка Мосина"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_RUSSIAN        "Винтовка Мосина с ОП"
+
+REFERENCE           SNIPER
+LANG_RUSSIAN        "Снайпер"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_RUSSIAN        "Автоматчик"
+
+REFERENCE           MP40
+LANG_RUSSIAN        "Автомат MP-40"
+
+REFERENCE           MP44
+LANG_RUSSIAN        "Автомат MP-44"
+
+REFERENCE           PPSH
+LANG_RUSSIAN        "ППШ"
+
+REFERENCE           SPRINGFIELD
+LANG_RUSSIAN        "Винтовка 'Спрингфилд'"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_RUSSIAN        "Патроны для винтовки Мосина"
+
+REFERENCE           STEN
+LANG_RUSSIAN        "Пистолет-пулемет 'Стен'"
+
+REFERENCE           ARMYENGINEER
+LANG_RUSSIAN        "Сапер"
+
+REFERENCE           THOMPSON
+LANG_RUSSIAN        "Автомат Томпсона"
+
+REFERENCE           FASTAUTO
+LANG_RUSSIAN        "Быстр. авт."
+
+REFERENCE           SLOWAUTO
+LANG_RUSSIAN        "Медл. авт."
+
+REFERENCE           FULLAUTO
+LANG_RUSSIAN        "Авт."
+
+REFERENCE           SEMIAUTO
+LANG_RUSSIAN        "Полуавт."
+
+REFERENCE           M2FRAGGRENADE
+LANG_RUSSIAN        "Оск.\nграната М2"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_RUSSIAN        "Оск.\nграната МК1"
+
+REFERENCE           RUSSIANGRENADE
+LANG_RUSSIAN        "Граната РГД-33"
+
+REFERENCE           GERMANGRENADE
+LANG_RUSSIAN        "Штильхандгранат"
+
+REFERENCE           PANZERSCHRECK
+LANG_RUSSIAN        "'Панцершрек'"
+
+REFERENCE           PANZERFAUST
+LANG_RUSSIAN        "Фаустпатрон-60"
+
+REFERENCE           SCOPEDKAR98K
+LANG_RUSSIAN        "Карабин Kar98k с ОП"
+
+REFERENCE           HOLDPIN
+LANG_RUSSIAN        "Чека"
+
+REFERENCE           COOKOFF
+LANG_RUSSIAN        "Остывает"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_RUSSIAN        "Врач"
+
+REFERENCE           FRAGGRENADE
+LANG_RUSSIAN        "Оск.\nграната"
+
+REFERENCE           SMOKEGRENADE
+LANG_RUSSIAN        "Дым"
+
+REFERENCE           SHOTGUN
+LANG_RUSSIAN        "Окопное ружье M1897"
+
+REFERENCE           BINOCULARS
+LANG_RUSSIAN        "Бинокль"
+
+REFERENCE           G43
+LANG_RUSSIAN        "Винтовка 'Гевер-43'"
+
+REFERENCE           GREASEGUN
+LANG_RUSSIAN        "Автомат M3"
+
+REFERENCE           PPS42
+LANG_RUSSIAN        "ППС-42"
+
+REFERENCE           SVT40
+LANG_RUSSIAN        "Винтовка СВТ-40"
+
+REFERENCE           TT30
+LANG_RUSSIAN        "Пистолет TT-30"
+
+REFERENCE           WEBLEY
+LANG_RUSSIAN        "Уэбли"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_RUSSIAN        "Винтовка 'Ли-Энфильд' с ОП"
+
+REFERENCE           SCOPEDG43
+LANG_RUSSIAN        "Винтовка 'Гевер-43' с ОП"
+
+REFERENCE           DEFAULTWEAPON
+LANG_RUSSIAN        "Оружие по умолчанию"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_RUSSIAN        "Дымовая шашка AN-M8"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_RUSSIAN        "Дымовая шашка 77 WP"
+
+REFERENCE           NEBELHANDGRANATE
+LANG_RUSSIAN        "Нибельхандгранат"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_RUSSIAN        "Дымовая граната РГД-1"
+
+REFERENCE           POTATO
+LANG_RUSSIAN        "Картофелина"
+
+REFERENCE           NO_AMMO
+LANG_RUSSIAN        "Нет Боеприпасов"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_RUSSIAN        "Не осталось осколочных  гранат"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_RUSSIAN        "Не осталось дымовых шашек"
+
+ENDMARKER

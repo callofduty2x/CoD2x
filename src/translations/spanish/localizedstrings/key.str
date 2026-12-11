@@ -1,0 +1,192 @@
+// Spanish translation of CoD2 key.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OR
+LANG_SPANISH        "o"
+
+REFERENCE           UNBOUND
+LANG_SPANISH        "Sin establecer"
+
+REFERENCE           ENTER
+LANG_SPANISH        "Intro"
+
+REFERENCE           ESCAPE
+LANG_SPANISH        "Esc"
+
+REFERENCE           SPACE
+LANG_SPANISH        "Espacio"
+
+REFERENCE           BACKSPACE
+LANG_SPANISH        "Retroceso"
+
+REFERENCE           UPARROW
+LANG_SPANISH        "Cursor arriba"
+
+REFERENCE           DOWNARROW
+LANG_SPANISH        "Cursor abajo"
+
+REFERENCE           LEFTARROW
+LANG_SPANISH        "Cursor izda."
+
+REFERENCE           RIGHTARROW
+LANG_SPANISH        "Cursor dcha."
+
+REFERENCE           SHIFT
+LANG_SPANISH        "Mayúsculas"
+
+REFERENCE           CAPSLOCK
+LANG_SPANISH        "Bloq Mayús"
+
+REFERENCE           DEL
+LANG_SPANISH        "Supr"
+
+REFERENCE           PGDN
+LANG_SPANISH        "Av Pág"
+
+REFERENCE           PGUP
+LANG_SPANISH        "Re Pág"
+
+REFERENCE           HOME
+LANG_SPANISH        "Inicio"
+
+REFERENCE           END
+LANG_SPANISH        "Fin"
+
+REFERENCE           MOUSE1
+LANG_SPANISH        "Ratón izda."
+
+REFERENCE           MOUSE2
+LANG_SPANISH        "Ratón dcha."
+
+REFERENCE           MOUSE3
+LANG_SPANISH        "Ratón central"
+
+REFERENCE           MOUSE4
+LANG_SPANISH        "Ratón 4"
+
+REFERENCE           MOUSE5
+LANG_SPANISH        "Ratón 5"
+
+REFERENCE           MWHEELUP
+LANG_SPANISH        "Rueda arriba"
+
+REFERENCE           MWHEELDOWN
+LANG_SPANISH        "Rueda abajo"
+
+REFERENCE           AUX1
+LANG_SPANISH        "Auxiliar 1"
+
+REFERENCE           AUX2
+LANG_SPANISH        "Auxiliar 2"
+
+REFERENCE           AUX3
+LANG_SPANISH        "Auxiliar 3"
+
+REFERENCE           AUX4
+LANG_SPANISH        "Auxiliar 4"
+
+REFERENCE           AUX5
+LANG_SPANISH        "Auxiliar 5"
+
+REFERENCE           AUX6
+LANG_SPANISH        "Auxiliar 6"
+
+REFERENCE           AUX7
+LANG_SPANISH        "Auxiliar 7"
+
+REFERENCE           AUX8
+LANG_SPANISH        "Auxiliar 8"
+
+REFERENCE           AUX9
+LANG_SPANISH        "Auxiliar 9"
+
+REFERENCE           AUX10
+LANG_SPANISH        "Auxiliar 10"
+
+REFERENCE           AUX11
+LANG_SPANISH        "Auxiliar 11"
+
+REFERENCE           AUX12
+LANG_SPANISH        "Auxiliar 12"
+
+REFERENCE           AUX13
+LANG_SPANISH        "Auxiliar 13"
+
+REFERENCE           AUX14
+LANG_SPANISH        "Auxiliar 14"
+
+REFERENCE           AUX15
+LANG_SPANISH        "Auxiliar 15"
+
+REFERENCE           AUX16
+LANG_SPANISH        "Auxiliar 16"
+
+REFERENCE           KP_HOME
+LANG_SPANISH        "Num Inicio"
+
+REFERENCE           KP_UPARROW
+LANG_SPANISH        "Num C. arriba"
+
+REFERENCE           KP_PGUP
+LANG_SPANISH        "Num Re Pág"
+
+REFERENCE           KP_LEFTARROW
+LANG_SPANISH        "Num C. izda."
+
+REFERENCE           KP_5
+LANG_SPANISH        "Num 5"
+
+REFERENCE           KP_RIGHTARROW
+LANG_SPANISH        "Num C. dcha."
+
+REFERENCE           KP_END
+LANG_SPANISH        "Num Fin"
+
+REFERENCE           KP_DOWNARROW
+LANG_SPANISH        "Num C. abajo"
+
+REFERENCE           KP_PGDN
+LANG_SPANISH        "Num Av Pág"
+
+REFERENCE           KP_ENTER
+LANG_SPANISH        "Num Intro"
+
+REFERENCE           KP_INS
+LANG_SPANISH        "Num Ins"
+
+REFERENCE           KP_DEL
+LANG_SPANISH        "Num Supr"
+
+REFERENCE           KP_SLASH
+LANG_SPANISH        "Num Barra"
+
+REFERENCE           KP_MINUS
+LANG_SPANISH        "Num Menos"
+
+REFERENCE           KP_PLUS
+LANG_SPANISH        "Num Más"
+
+REFERENCE           KP_NUMLOCK
+LANG_SPANISH        "Bloq Num"
+
+REFERENCE           KP_STAR
+LANG_SPANISH        "Num Asterisco"
+
+REFERENCE           KP_EQUALS
+LANG_SPANISH        "Num Igual"
+
+REFERENCE           PAUSE
+LANG_SPANISH        "Pausa"
+
+REFERENCE           SEMICOLON
+LANG_SPANISH        "Ñ"
+
+REFERENCE           COMMAND
+LANG_SPANISH        "Manzana"
+
+REFERENCE           USE
+LANG_SPANISH        "usar"
+
+ENDMARKER

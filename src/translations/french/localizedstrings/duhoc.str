@@ -1,0 +1,48 @@
+// French translation of CoD2 duhoc.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           INTROSCREEN_LINE1
+LANG_FRENCH         "Non loin de la Pointe du Hoc"
+
+REFERENCE           INTROSCREEN_LINE2
+LANG_FRENCH         "5 kilomètres à l'ouest d'Omaha Beach"
+
+REFERENCE           INTROSCREEN_LINE3
+LANG_FRENCH         "6 juin 1944"
+
+REFERENCE           INTROSCREEN_LINE4
+LANG_FRENCH         "07h00"
+
+REFERENCE           MOVEUPROPE
+LANG_FRENCH         "Avancez pour grimper à la corde."
+
+REFERENCE           OBJ_DESTROYGUNS
+LANG_FRENCH         "Détruisez les canons d'artillerie de 155mm."
+
+REFERENCE           OBJ_LOCATEDESTROYGUNS
+LANG_FRENCH         "Localisez et détruisez les canons d'artillerie de 155mm."
+
+REFERENCE           OBJ_FINDWEAPON
+LANG_FRENCH         "Trouvez une arme."
+
+REFERENCE           OBJ_REGROUPCLIFF
+LANG_FRENCH         "Rejoignez le sergent Randall."
+
+REFERENCE           OBJ_DESTROYGUNS_COUNT
+LANG_FRENCH         "Détruisez les canons d'artillerie de 155mm. [Il en reste &&1]"
+
+REFERENCE           OBJ_RALLYPOINT
+LANG_FRENCH         "Retrouvez votre section au barrage routier."
+
+REFERENCE           OBJ_BUNKERS
+LANG_FRENCH         "Sécurisez les bunkers de la Pointe du Hoc. [Il en reste &&1]"
+
+REFERENCE           OBJ_ENEMIES
+LANG_FRENCH         "Sécurisez la Pointe du Hoc."
+
+REFERENCE           OBJ_FINALSPEACH
+LANG_FRENCH         "Retrouvez le sergent Randall au point de ralliement."
+
+ENDMARKER

@@ -1,0 +1,387 @@
+// Russian translation of CoD2 credit.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ZIED_RIEKE_ADDITIONAL_SCRIPTWRITING
+LANG_RUSSIAN        "Zied Rieke, помощник сценариста"
+
+REFERENCE           VOICE_TALENT
+LANG_RUSSIAN        "Роли озвучивали"
+
+REFERENCE           VOICE
+LANG_RUSSIAN        "Звук"
+
+REFERENCE           VISUAL_EFFECTS
+LANG_RUSSIAN        "Художник по эффектам"
+
+REFERENCE           VINCE_ZAMPELLA_CCO
+LANG_RUSSIAN        "Vince Zampella, коммерческий директор"
+
+REFERENCE           VERY_SPECIAL_THANKS
+LANG_RUSSIAN        "Очень особая благодарность"
+
+REFERENCE           SERVICETHANKS
+LANG_RUSSIAN        "Всем людям в этом мире, кто отдал жизнь, защищая нашу свободу. Мы никогда вас не забудем"
+
+REFERENCE           TESTERS
+LANG_RUSSIAN        "Тестеры"
+
+REFERENCE           TECHNICAL_ANIMATION
+LANG_RUSSIAN        "Техническая анимация"
+
+REFERENCE           STEVE_FUKUDA_ADDITIONAL_VOICE_DIRECTION
+LANG_RUSSIAN        "Steve Fukuda,  помощник звукоинженера"
+
+REFERENCE           STEVE_FUKUDA_ADDITIONAL_SCRIPTWRITING
+LANG_RUSSIAN        "Steve Fukuda, помощник сценариста"
+
+REFERENCE           SPECIAL_THANKS
+LANG_RUSSIAN        "Особая благодарность"
+
+REFERENCE           SOUND_DESIGN
+LANG_RUSSIAN        "Звукооператоры"
+
+REFERENCE           PROJECT_LEAD
+LANG_RUSSIAN        "Лидер проекта"
+
+REFERENCE           SENIOR_DESIGN_LEAD
+LANG_RUSSIAN        "Старший ведущий дизайнер"
+
+REFERENCE           SCRIPT
+LANG_RUSSIAN        "Сценарий"
+
+REFERENCE           PRODUCTION_BABIES
+LANG_RUSSIAN        "Дети"
+
+REFERENCE           PCB_PRODUCTIONS_RECORDING_FACILITIES
+LANG_RUSSIAN        "PCB Productions, студия звукозаписи "
+
+REFERENCE           MUSIC
+LANG_RUSSIAN        "Музыка"
+
+REFERENCE           MODELS
+LANG_RUSSIAN        "Модели"
+
+REFERENCE           MICHAEL_SCHIFFER_SCRIPTWRITING
+LANG_RUSSIAN        "Michael Schiffer, сценарист"
+
+REFERENCE           MICHAEL_NICHOLS_SENIOR_RECRUITER
+LANG_RUSSIAN        "Michael Nichols, подбор персонала"
+
+REFERENCE           MAURICIO_BALVANERA_ADDITIONAL_VOICE_EDITING
+LANG_RUSSIAN        "Mauricio Balvanera, дополнительное редактирование"
+
+REFERENCE           MARK_CURRY_MIXING
+LANG_RUSSIAN        "Mark Curry, звукорежиссер"
+
+REFERENCE           MANAGEMENT
+LANG_RUSSIAN        "Менеджмент"
+
+REFERENCE           LINDA_ROSEMEIER_VOICE_EDITING_INTEGRATION
+LANG_RUSSIAN        "Linda Rosemeier, редактор"
+
+REFERENCE           LEVEL_DESIGN
+LANG_RUSSIAN        "Дизайн уровней и скрипты"
+
+REFERENCE           LEN_LOMELL
+LANG_RUSSIAN        "Len "Bud" Lomell и the Army Rangers"
+
+REFERENCE           LACEY_BRONSON_EXECUTIVE_ASSISTANT
+LANG_RUSSIAN        "Lacey Bronson, ассистент"
+
+REFERENCE           KEITH_AREM_VOICE_DIRECTION_DIALOG_ENGINEERING
+LANG_RUSSIAN        "Keith Arem, директор и звукоинженер"
+
+REFERENCE           JASON_WEST_CTO
+LANG_RUSSIAN        "Jason West, технический директор"
+
+REFERENCE           JANICE_TURNER_OFFICE_MANAGER
+LANG_RUSSIAN        "Janice Turner, офис-менеджер"
+
+REFERENCE           IW_NATION
+LANG_RUSSIAN        "IW Nation и всем нашим любимым фанатами"
+
+REFERENCE           HISTORICAL_MILITARY_ADVISORS
+LANG_RUSSIAN        "Исторические и военные консультанты"
+
+REFERENCE           GRANT_COLLIER_CEO
+LANG_RUSSIAN        "Grant Collier, исполнительный директор"
+
+REFERENCE           GRAEME_REVELL_ORIGINAL_SCORE
+LANG_RUSSIAN        "Graeme Revell, композитор"
+
+REFERENCE           FOCUS_GROUP_TEST
+LANG_RUSSIAN        "Фокус-группа"
+
+REFERENCE           EXECUTIVE_PRODUCER
+LANG_RUSSIAN        "Исполнительный продюсер"
+
+REFERENCE           ENVIRONMENTAL_ART_LEAD
+LANG_RUSSIAN        "Ведущий художник по ландшафтам"
+
+REFERENCE           ENGINEERING_LEADS
+LANG_RUSSIAN        "Ведущие инженеры"
+
+REFERENCE           ENGINEERING
+LANG_RUSSIAN        "Инженеры"
+
+REFERENCE           DIGITAL_SYNAPSE_CASTING_AND_SIGNATORY_SERVICES
+LANG_RUSSIAN        "Digital Synapse, подбор актеров и заключение контрактов"
+
+REFERENCE           DESIGN_LEADS
+LANG_RUSSIAN        "Ведущие дизайнеры"
+
+REFERENCE           CONCEPT_ART
+LANG_RUSSIAN        "Эскизы и наброски"
+
+REFERENCE           BRYAN_KUHN_SYSTEM_ADMINISTRATOR
+LANG_RUSSIAN        "Bryan Kuhn, системный администратор"
+
+REFERENCE           BABY_TRIPLETS
+LANG_RUSSIAN        "Тройняшки: Angela, Emma, Thaine Lyman и мама Terri"
+
+REFERENCE           BABY_KYLE_ZAMPELLA_AND_MOTHER_BRIGITTE
+LANG_RUSSIAN        "Kyle Zampella и мама Brigitte"
+
+REFERENCE           BABY_ELLA_CHUNG_AND_MOTHER_JULIE
+LANG_RUSSIAN        "Ella Chung и мама Julie"
+
+REFERENCE           BABY_DAKOTA_VOLKER_AND_MOTHER_STACI
+LANG_RUSSIAN        "Dakota Volker и мама Staci"
+
+REFERENCE           BABY_ALEXANDRA_WEST_AND_MOTHER_ADRIANA
+LANG_RUSSIAN        "Alexandra West и мама Adriana"
+
+REFERENCE           AUDIO_LEAD
+LANG_RUSSIAN        "Ведущий звукорежиссер"
+
+REFERENCE           ART_LEAD
+LANG_RUSSIAN        "Ведущий художник"
+
+REFERENCE           ART_DIRECTOR
+LANG_RUSSIAN        "Художественный директор"
+
+REFERENCE           ART
+LANG_RUSSIAN        "Художники"
+
+REFERENCE           ANIMATION
+LANG_RUSSIAN        "Анимация"
+
+REFERENCE           ADDITIONAL_ENGINEERING
+LANG_RUSSIAN        "Дополнительные инженерные работы"
+
+REFERENCE           ADDITIONAL_ART_ANIMATION
+LANG_RUSSIAN        "Дополнительная графика и анимация"
+
+REFERENCE           PRODUCTION
+LANG_RUSSIAN        "Производство"
+
+REFERENCE           ATVI_ADDRESS_AT_THE_US_RANGER_MONUMENT
+LANG_RUSSIAN        "“Обращение у памятника рейнджеру США. В честь 40 годовщины высадки союзных войск в Европе. \nPointe du Hoc, Нормандия, Франция” Речь предоставлена с разрешения президентской библиотеки Рейгана"
+
+REFERENCE           ATVI_ORDER_OF_THE_DAY_SPEECH
+LANG_RUSSIAN        "“Приказ дня” Речь предоставлена с разрешения библиотеки Дуайта Д. Эйзенхауэра"
+
+REFERENCE           ATVI_ACTIVISION_SPECIAL_THANKS
+LANG_RUSSIAN        "Activision. Особая благодарность"
+
+REFERENCE           ATVI_ACTIVISION_VERY_SPECIAL_THANKS
+LANG_RUSSIAN        "Activision. Очень особая благодарность"
+
+REFERENCE           ATVI_ASSOCIATE_BRAND_MANAGER
+LANG_RUSSIAN        "Помощники брэнд-менеджера"
+
+REFERENCE           ATVI_ASSOCIATE_PRODUCERS
+LANG_RUSSIAN        "Помощники продюсера"
+
+REFERENCE           ATVI_BRAND_MANAGER
+LANG_RUSSIAN        "Брэнд-менеджер"
+
+REFERENCE           ATVI_CENTRAL_LOCALIZATIONS
+LANG_RUSSIAN        "Группа локализации"
+
+REFERENCE           ATVI_CENTRAL_LOCALIZATIONS_US
+LANG_RUSSIAN        "Инспектор локализации (США)"
+
+REFERENCE           ATVI_CENTRAL_TECHNOLOGY
+LANG_RUSSIAN        "Технологическая группа"
+
+REFERENCE           ATVI_CHAPTER_BRIEFING_HISTORICAL_IMAGES
+LANG_RUSSIAN        "Исторические снимки для инструктажа предоставлены Jeff Hardy и Lauren Ulinat Floor 84 Studio. \nВидеоматериалы предоставлены Military Channel. \nГолос рассказчика записан в Little Big Room с разрешения Marshal Lowman, Brad Gilderman и Aaron Lepley."
+
+REFERENCE           ATVI_COMPATIBILITY_SENIOR_LEAD
+LANG_RUSSIAN        "Старший инженер по совместимости"
+
+REFERENCE           ATVI_COMPATIBILITY_TESTERS
+LANG_RUSSIAN        "Тестеры совместимости"
+
+REFERENCE           ATVI_CRG_FLOOR_LEAD
+LANG_RUSSIAN        "Инженер CRG"
+
+REFERENCE           ATVI_CRG_TESTERS
+LANG_RUSSIAN        "Тестеры CRG"
+
+REFERENCE           ATVI_CUSTOMER_SUPPORT_LEAD_EMAIL_SUPPORT
+LANG_RUSSIAN        "Поддержка пользователей по электронной почте"
+
+REFERENCE           ATVI_CUSTOMER_SUPPORT_LEAD_PHONE_SUPPORT
+LANG_RUSSIAN        "Телефонная поддержка пользователей"
+
+REFERENCE           ATVI_DATABASE_MANAGER
+LANG_RUSSIAN        "Менеджер базы данных"
+
+REFERENCE           ATVI_DIRECTOR_CORP_COMMUNICATIONS
+LANG_RUSSIAN        "Директор по внутрикорпоративным связям"
+
+REFERENCE           ATVI_DIRECTOR_GLOBAL_BRAND_MANAGEMENT
+LANG_RUSSIAN        "Директор по глобальному брэнд-менеджменту"
+
+REFERENCE           ATVI_DIRECTOR_TRADE_MARKETING
+LANG_RUSSIAN        "Директор по торговому маркетингу"
+
+REFERENCE           ATVI_EXECUTIVE_PRODUCER
+LANG_RUSSIAN        "Исполнительный продюсер"
+
+REFERENCE           ATVI_EXTERNAL_TEST_COORDINATOR
+LANG_RUSSIAN        "Координатор внешнего тестирования"
+
+REFERENCE           ATVI_FLOOR_LEAD
+LANG_RUSSIAN        "Ведущий работник студии"
+
+REFERENCE           ATVI_GLOBAL_BRAND_MANAGEMENT
+LANG_RUSSIAN        "Брэнд-менеджмент"
+
+REFERENCE           ATVI_HEAD_OF_GLOBAL_BRAND_MANAGEMENT
+LANG_RUSSIAN        "Глава глобального брэнд-менеджмента"
+
+REFERENCE           ATVI_HEAD_OF_WORLDWIDE_STUDIOS
+LANG_RUSSIAN        "Директор по глобальным студиям"
+
+REFERENCE           ATVI_INFORMATION_TECHNOLOGY
+LANG_RUSSIAN        "Информационные технологии"
+
+REFERENCE           ATVI_INSTALLER_PROGRAMMER
+LANG_RUSSIAN        "Программа установки игры"
+
+REFERENCE           ATVI_INTRODUCTION_CINEMATIC
+LANG_RUSSIAN        "Вводные видеоматериалы предоставлены"
+
+REFERENCE           ATVI_IT_TECHNICIAN
+LANG_RUSSIAN        "Технический специалист"
+
+REFERENCE           ATVI_JUNIOR_PUBLICIST
+LANG_RUSSIAN        "Младший специалист по рекламе"
+
+REFERENCE           ATVI_LEAD_CODE_RELEASE_GROUP
+LANG_RUSSIAN        "Ведущий менеджер, Code Release Group"
+
+REFERENCE           ATVI_LOCALIZATION_PROJECT_MANAGER
+LANG_RUSSIAN        "Менеджер проектор"
+
+REFERENCE           ATVI_LOCALIZATION_TOOLS
+LANG_RUSSIAN        "Программные средства и поддержка Xloc Inc."
+
+REFERENCE           ATVI_LOCALIZATIONS_PROJECT_LEAD
+LANG_RUSSIAN        "Ведущий специалист по локализации"
+
+REFERENCE           ATVI_LOCALIZATIONS_TESTERS
+LANG_RUSSIAN        "Тестеры локализованных версий"
+
+REFERENCE           ATVI_MP_COORDINATOR
+LANG_RUSSIAN        "Координатор съемки"
+
+REFERENCE           ATVI_NEIL_WOOD_AND_JON_LENAWAY
+LANG_RUSSIAN        "Neil Wood и Jon Lenaway, Step 3 Productions"
+
+REFERENCE           ATVI_NETWORK_LEAD
+LANG_RUSSIAN        "Ведущий инженер по сетевой игре"
+
+REFERENCE           ATVI_NETWORK_SENIOR_LEAD
+LANG_RUSSIAN        "Старший инженер по сетевой игре"
+
+REFERENCE           ATVI_NETWORK_TESTERS
+LANG_RUSSIAN        "Тестеры сетевой игры"
+
+REFERENCE           ATVI_NIGHT_CREW_MANAGER
+LANG_RUSSIAN        "Менеджер ночной смены"
+
+REFERENCE           ATVI_NIGHT_CREW_SENIOR_LEAD
+LANG_RUSSIAN        "Старший специалист ночной смены"
+
+REFERENCE           ATVI_PRODUCER
+LANG_RUSSIAN        "Продюсер"
+
+REFERENCE           ATVI_PRODUCTION
+LANG_RUSSIAN        "Производство"
+
+REFERENCE           ATVI_PRODUCTION_COORDINATORS
+LANG_RUSSIAN        "Координаторы"
+
+REFERENCE           ATVI_PRODUCTION_TESTERS
+LANG_RUSSIAN        "Тестеры"
+
+REFERENCE           ATVI_PROJECT_LEAD
+LANG_RUSSIAN        "Лидер проекта"
+
+REFERENCE           ATVI_PUBLIC_RELATIONS
+LANG_RUSSIAN        "Связи с общественностью"
+
+REFERENCE           ATVI_PUBLICIST
+LANG_RUSSIAN        "Специалист по рекламе"
+
+REFERENCE           ATVI_QA_SENIOR_MANAGER
+LANG_RUSSIAN        "Старший менеджер по контролю качества"
+
+REFERENCE           ATVI_QUALITY_ASSURANCECUSTOMER_SUPPORT
+LANG_RUSSIAN        "Контроль качества / поддержка"
+
+REFERENCE           ATVI_SENIOR_COMPATIBILITY_TECHNICIAN
+LANG_RUSSIAN        "Старший технический специалист по совместимости"
+
+REFERENCE           ATVI_SENIOR_LOCALIZATION_MANAGER
+LANG_RUSSIAN        "Старший менеджер по локализации"
+
+REFERENCE           ATVI_SENIOR_MANAGER
+LANG_RUSSIAN        "Старший менеджер"
+
+REFERENCE           ATVI_SENIOR_MANAGER_CODE_RELEASE_GROUP
+LANG_RUSSIAN        "Старший менеджер, Code Release Group"
+
+REFERENCE           ATVI_SENIOR_PROJECT_LEAD
+LANG_RUSSIAN        "Старший лидер проекта"
+
+REFERENCE           ATVI_SENIOR_PUBLICIST
+LANG_RUSSIAN        "Старший специалист по рекламе"
+
+REFERENCE           ATVI_SENIOR_VICE_PRESIDENT_NORTH_AMERICAN_SALES
+LANG_RUSSIAN        "Старший вице-президент по продажам в Северной Америке"
+
+REFERENCE           ATVI_SP_COORDINATOR
+LANG_RUSSIAN        "Координатор постановки"
+
+REFERENCE           ATVI_TESTERS
+LANG_RUSSIAN        "Тестеры"
+
+REFERENCE           ATVI_TRADE_MARKETING_MANAGER
+LANG_RUSSIAN        "Менеджер по торговому маркетингу"
+
+REFERENCE           ATVI_VICE_PRESIDENT_GLOBAL_BRAND_MANAGEMENT
+LANG_RUSSIAN        "Вице-президент по глобальному брэнд-менеджменту"
+
+REFERENCE           ATVI_VICE_PRESIDENT_IT
+LANG_RUSSIAN        "Вице-президент по информационным технологиям"
+
+REFERENCE           ATVI_VICE_PRESIDENT_NORTH_AMERICAN_STUDIOS
+LANG_RUSSIAN        "Вице-президент по студиям в Северной Америке"
+
+REFERENCE           ATVI_VICE_PRESIDENT_STUDIO_PLANNING_AND_OPERATIONS
+LANG_RUSSIAN        "Вице-президент по планированию и работе студий"
+
+REFERENCE           ATVI_FLOOR_LEAD_LOC
+LANG_RUSSIAN        "Специалист студии по локализации"
+
+REFERENCE           NO_COWS
+LANG_RUSSIAN        "В процессе создания игры ни одна корова не пострадала."
+
+ENDMARKER

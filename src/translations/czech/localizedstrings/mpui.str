@@ -1,0 +1,345 @@
+// Czech translation of CoD2 mpui.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_CZECH          "Týmový Deathmatch"
+
+REFERENCE           MAIN_MENU
+LANG_CZECH          "Hlavní nabídka"
+
+REFERENCE           TEAM
+LANG_CZECH          "Tým"
+
+REFERENCE           WEAPON
+LANG_CZECH          "Zbraň"
+
+REFERENCE           VIEW_MAP
+LANG_CZECH          "Zobrazit mapu"
+
+REFERENCE           CALL_VOTE
+LANG_CZECH          "Požadovat hlasování"
+
+REFERENCE           AUTOASSIGN
+LANG_CZECH          "Automatické přiřazení"
+
+REFERENCE           AMERICAN
+LANG_CZECH          "Američané"
+
+REFERENCE           BRITISH
+LANG_CZECH          "Britové"
+
+REFERENCE           RUSSIAN
+LANG_CZECH          "Rusové"
+
+REFERENCE           GERMAN
+LANG_CZECH          "Němci"
+
+REFERENCE           SPECTATE
+LANG_CZECH          "Diváci"
+
+REFERENCE           M1A1_CARBINE
+LANG_CZECH          "Karabina M1A1"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_CZECH          "Lee-Enfield s optikou"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_CZECH          "Mosin-Nagant s optikou"
+
+REFERENCE           SCOPED_KAR98K
+LANG_CZECH          "Kar98k s optikou"
+
+REFERENCE           GREASEGUN
+LANG_CZECH          "M3A1 Grease Gun"
+
+REFERENCE           1_AMERICAN
+LANG_CZECH          "1. Američan"
+
+REFERENCE           2_AMERICAN
+LANG_CZECH          "2. Američané"
+
+REFERENCE           1_BRITISH
+LANG_CZECH          "1. Britové"
+
+REFERENCE           2_BRITISH
+LANG_CZECH          "2. Britové"
+
+REFERENCE           1_RUSSIAN
+LANG_CZECH          "1. Rusové"
+
+REFERENCE           2_RUSSIAN
+LANG_CZECH          "2. Rusové"
+
+REFERENCE           2_GERMAN
+LANG_CZECH          "2. Němci"
+
+REFERENCE           3_GERMAN
+LANG_CZECH          "3. Němci"
+
+REFERENCE           1_AUTOASSIGN
+LANG_CZECH          "1. Automaticky přiřadit"
+
+REFERENCE           2_AUTOASSIGN
+LANG_CZECH          "2. Automaticky přiřadit"
+
+REFERENCE           3_AUTOASSIGN
+LANG_CZECH          "3. Automaticky přiřadit"
+
+REFERENCE           2_SPECTATE
+LANG_CZECH          "2. Divák"
+
+REFERENCE           4_SPECTATE
+LANG_CZECH          "4. Divák"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_CZECH          "1. Karabina M1A1"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_CZECH          "2. Karabina M1A1"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_CZECH          "3. Karabina M1A1"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_CZECH          "5. Karabina M1A1"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_CZECH          "4. Lee-Enfield s optikou"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_CZECH          "3. Mosin-Nagant s optikou"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_CZECH          "4. Mosin-Nagant s optikou"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_CZECH          "7. Mosin-Nagant s optikou"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_CZECH          "4. Kar98k s optikou"
+
+REFERENCE           1_GREASEGUN
+LANG_CZECH          "1. M3A1 Grease Gun"
+
+REFERENCE           CHANGE_MAP
+LANG_CZECH          "Změnit mapu"
+
+REFERENCE           3_CHANGE_MAP
+LANG_CZECH          "3. Změnit mapu"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_CZECH          "Změnit typ hry/mapu"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_CZECH          "4. Změnit typ hry/mapu"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_CZECH          "Změnit typ hry"
+
+REFERENCE           KICK_PLAYER
+LANG_CZECH          "Vykopnout hráče"
+
+REFERENCE           5_KICK_PLAYER
+LANG_CZECH          "5. Vykopnout hráče"
+
+REFERENCE           OK
+LANG_CZECH          "OK"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_CZECH          "Přesnost:\nPoškození:\nPohyblivost:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_CZECH          "Karabina M1A1 je lehká a přesná poloautomatická puška. Nemá takovou ničivou sílu jako větší pušky, ale její kompaktní velikost umožňuje větší pohyblivost."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_CZECH          "M1 Garand je výkonná a přesná poloautomatická puška. Její největší nevýhodou je, že její zásobník střeliva nemůže být doplněn, pokud není zcela prázdný."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_CZECH          "Thompson je výkonnou smrtící zbraní na krátkou vzdálenost. Je značně nepřesný na větší vzdálenost, což je však kompenzováno velkou kadencí."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_CZECH          "Automatická puška Browning je podpůrnou zbraní, která je používána pro palebnou převahu při útoku na nepřátelská postavení. Nejefektivnější je při střelbě vleže."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_CZECH          "Odstřelovačská puška vybavená optikou se čtyřnásobným přiblížením. Nejlépe použitelná vleže. Jako opakovací puška má malou kadenci a nabíjí se po jednom náboji."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_CZECH          "Puška Lee-Enfield je opakovací puška, výkonná a efektivní na velkou vzdálenost. Pojme až deset nábojů, nabíjených dvěma pětirannými nábojovými rámečky."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_CZECH          "Sten Mark 2 je 9mm samopal efektivní pro boj v místnostech a zákopech. Jeho lehká váha a kompaktní konstrukce umožňují výbornou pohyblivost."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_CZECH          "Bren je výborný lehký kulomet sloužící jako podpůrná zbraň. Jeho velikost omezuje pohyblivost, ale poskytuje přesnou střelbu vleže."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_CZECH          "Mosin-Nagant je opakovací puška, velmi přesná a výkonná při střelbě na velkou vzdálenost. Nízká kadence ji však znevýhodňuje v boji zblízka."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_CZECH          "Samopal PPSh41 může obsahovat až 71 nábojů a má obrovskou kadenci. Střelba na velkou vzdálenost není efektivní a má poměrně slabou průbojnost."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_CZECH          "Puška Mosin-Nagant s optikou je odstřelovačskou variantou samotné Mosin-Nagant, vybavená optikou se čtyřnásobným přiblížením."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_CZECH          "Puška Kar98k patří ke standardní výbavě německé pěchoty. Střelba z ní je přesná a smrtící na velkou vzdálenost, ale na boj zblízka je kvůli malé kadenci nevhodná."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_CZECH          "Samopal MP40 je efektivní zbraň pro boj v uzavřených prostorách. I při delších dávkách v plně automatickém režimu se jeho hlaveň zvedá jen málo."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_CZECH          "MP44 je útočná puška s unikátně krátkými patronami. Dá se používat jako samopal na krátkou vzdálenost i jako puška na dlouhou vzdálenost."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_CZECH          "Tato varianta Kar98k používá optiku ZF-41. Pro velké přiblížení je nejvhodnější střílet vleže. Umístění optiky zabraňuje rychlému přebíjení, které musí být prováděno po jedné patroně."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_CZECH          "Springfield M1903 je odstřelovačská puška vybavená optikou se čtyřnásobným přiblížením. Jde o zbraň pro nepřímý boj, má pomalou kadenci střelby a nabíjí se po jednom náboji. Nejlépe použitelná vleže."
+
+REFERENCE           TEMPORARY_BAN
+LANG_CZECH          "Dočasný trest"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_CZECH          "Dočasně potrestaný hráč"
+
+REFERENCE           NEXT_MAP
+LANG_CZECH          "Další mapa"
+
+REFERENCE           2_NEXT_MAP
+LANG_CZECH          "2. Další mapa"
+
+REFERENCE           NEWREF
+LANG_CZECH          "Náhodně"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_CZECH          "Změnit typ hry/mapy"
+
+REFERENCE           ON
+LANG_CZECH          "Zapnout"
+
+REFERENCE           OFF
+LANG_CZECH          "Vypnout"
+
+REFERENCE           REFLECT
+LANG_CZECH          "Zrcadlení"
+
+REFERENCE           ENABLE_VOTING
+LANG_CZECH          "Povolit hlasování"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_CZECH          "Limit pro opětovné připojení"
+
+REFERENCE           RESTART_MAP
+LANG_CZECH          "Restart mapy"
+
+REFERENCE           1_RESTART_MAP
+LANG_CZECH          "1. Restartovat mapu"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_CZECH          "Zbraň u Američanů"
+
+REFERENCE           GERMAN_WEAPON
+LANG_CZECH          "Zbraň u Němců"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_CZECH          "Zbraň u Rusů"
+
+REFERENCE           BRITISH_WEAPON
+LANG_CZECH          "Zbraň u Britů"
+
+REFERENCE           PLAYERSUSING
+LANG_CZECH          "hráč používá:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_CZECH          "Pro pokračování klikni"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_CZECH          "Pro pokračování stiskni klávesu (A)"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_CZECH          "Musíš u klienta povolit PunkBuster, aby ses mohl připojit k serveru, kde je PunkBuster povolen.\nPovolit PunkBuster a připojit se?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_CZECH          "Musíš u klienta povolit PunkBuster, než bude spuštěn nevyhrazený server.\nPovolit PunkBuster a spustit ho?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_CZECH          "1. Změnit zbraň"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_CZECH          "2. Změnit tým"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_CZECH          "3. Ztlumit hráče"
+
+REFERENCE           4_CALL_VOTE
+LANG_CZECH          "4. Požadovat hlasování"
+
+REFERENCE           5_LEAVE_GAME
+LANG_CZECH          "5. Ukončit hru"
+
+REFERENCE           CHANGE_WEAPON
+LANG_CZECH          "Změnit zbraň"
+
+REFERENCE           CHANGE_TEAM
+LANG_CZECH          "Změnit tým"
+
+REFERENCE           LEAVE_GAME
+LANG_CZECH          "Ukončit hru"
+
+REFERENCE           LEAVE_GAME1
+LANG_CZECH          "Ukončit hru?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_CZECH          "Návrh tlačítek:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_CZECH          "Rozmístění tlačítek:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_CZECH          "Citlivost rozhlížení:"
+
+REFERENCE           LOOK_INVERSION
+LANG_CZECH          "Obrácený pohled:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_CZECH          "Vibrace ovladače:"
+
+REFERENCE           END_GAME
+LANG_CZECH          "Konec hry"
+
+REFERENCE           END_GAME1
+LANG_CZECH          "Konec hry?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_CZECH          "Ruské zbraně"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_CZECH          "Německé zbraně"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_CZECH          "Britské zbraně"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_CZECH          "Americké zbraně"
+
+REFERENCE           TEAMS
+LANG_CZECH          "Týmy"
+
+REFERENCE           1_YES
+LANG_CZECH          "1. Ano"
+
+REFERENCE           2_NO
+LANG_CZECH          "2. Ne"
+
+REFERENCE           MUTE_PLAYERS
+LANG_CZECH          "Ztlumit hráče"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_CZECH          "Povolit hlas. chat"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_CZECH          "Zakázat hlas. chat"
+
+ENDMARKER

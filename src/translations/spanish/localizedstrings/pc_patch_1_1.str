@@ -1,0 +1,15 @@
+// Spanish translation of CoD2 pc_patch_1_1.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           UNEXPECTEDDOWNLOADMESSAGE
+LANG_SPANISH        "Mensaje inesperado de descarga www."
+
+REFERENCE           DOWNLOADDISCONNECTED
+LANG_SPANISH        "El cliente se ha desconectado."
+
+REFERENCE           SD_OBJECTIVES
+LANG_SPANISH        "Aliados: Destruye el objetivo A o B colocando explosivos en cualquier posición.\nEje: Evita que los objetivos A y B sean destruidos. Si se colocan explosivos en cualquier posición, desactívalos antes de que exploten.\n"
+
+ENDMARKER

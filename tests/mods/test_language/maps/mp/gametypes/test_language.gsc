@@ -33,7 +33,7 @@
 	Client cvars to try (or the binds of test_language.cfg):
 		cl_fontStyle cod4      CoD4 fonts (the files fonts/cod4/* of the CoD2x language IWD), applied by vid_restart
 		cl_fontStyle arial     Arial fonts (fonts/arial/*)
-		cl_fontStyle original  fonts of the game
+		cl_fontStyle original  the look of the fonts of the game (fonts/original/*)
 		loc_textLanguage       CoD2x text language (hungarian, ...), applied by vid_restart
 		cl_language            read-only, the language of your texts as the server sees it
 

@@ -1,0 +1,36 @@
+// German translation of CoD2 crossroads.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_SECURE_CROSSROADS
+LANG_GERMAN         "Sichern Sie die Kreuzung der Stadt für den anrückenden Konvoi."
+
+REFERENCE           OBJ_DESTORY_TIGER
+LANG_GERMAN         "Finden Sie eine Panzerfaust und zerstören Sie den Tiger-Panzer."
+
+REFERENCE           OBJ_REGROUP
+LANG_GERMAN         "Treffen Sie sich wieder mit Captain Price."
+
+REFERENCE           OBJ_FARMHOUSE
+LANG_GERMAN         "Sichern Sie das Bauernhaus."
+
+REFERENCE           OBJ_BARN
+LANG_GERMAN         "Sichern Sie den Stall."
+
+REFERENCE           OBJ_RADIO
+LANG_GERMAN         "Zerstören Sie die Funkanlage."
+
+REFERENCE           OBJ_REPULSE
+LANG_GERMAN         "Drängen Sie die feindlichen Angriffswellen zurück [&&1 übrig]."
+
+REFERENCE           OBJ_CONVOY
+LANG_GERMAN         "Eskortieren Sie den Konvoi in Sicherheit."
+
+REFERENCE           OBJ_REPULSE6
+LANG_GERMAN         "Drängen Sie die feindlichen Angriffswellen zurück [6 übrig]."
+
+REFERENCE           OBJ_REPULSE_2
+LANG_GERMAN         "Wehren Sie die Angriffswellen des Feindes ab."
+
+ENDMARKER

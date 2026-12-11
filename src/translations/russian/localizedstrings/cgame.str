@@ -1,0 +1,141 @@
+// Russian translation of CoD2 cgame.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_RUSSIAN        "Зрители не могут использовать голосовую связь."
+
+REFERENCE           SPECTATOR
+LANG_RUSSIAN        "ЗРИТЕЛЬ"
+
+REFERENCE           COMPLAINTFILED
+LANG_RUSSIAN        "Жалоба учтена."
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_RUSSIAN        "Жалоба отклонена."
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_RUSSIAN        "Нельзя пожаловаться на администратора сервера."
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_RUSSIAN        "Вас убил администратор вашей же команды."
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_RUSSIAN        "Отправить жалобу на игрока &&1 за внутрикомандное убийство?"
+
+REFERENCE           PRESSYESNO
+LANG_RUSSIAN        "Для ответа 'да' нажмите &&1, для ответа 'нет' - &&2."
+
+REFERENCE           VOTE
+LANG_RUSSIAN        "ГОЛОСОВАНИЕ"
+
+REFERENCE           YES
+LANG_RUSSIAN        "ДА"
+
+REFERENCE           NO
+LANG_RUSSIAN        "НЕТ"
+
+REFERENCE           FOLLOWING
+LANG_RUSSIAN        "следует за"
+
+REFERENCE           YOUKILLED
+LANG_RUSSIAN        "Вы убили игрока &&1."
+
+REFERENCE           TEAMMATE
+LANG_RUSSIAN        "СВОЙ"
+
+REFERENCE           UNKNOWN
+LANG_RUSSIAN        "неизвестно"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_RUSSIAN        "Задания"
+
+REFERENCE           PAUSED
+LANG_RUSSIAN        "Пауза"
+
+REFERENCE           PLAYERRENAMES
+LANG_RUSSIAN        "сменил имя на"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_RUSSIAN        "Связь прервана."
+
+REFERENCE           SB_PLAYER
+LANG_RUSSIAN        "&&1 игрок"
+
+REFERENCE           SB_PLAYERS
+LANG_RUSSIAN        "&&1 игр."
+
+REFERENCE           SPECTATORS
+LANG_RUSSIAN        "Зрители"
+
+REFERENCE           SB_SCORE
+LANG_RUSSIAN        "Счет"
+
+REFERENCE           SB_DEATHS
+LANG_RUSSIAN        "Погиб"
+
+REFERENCE           SB_PING
+LANG_RUSSIAN        "Пинг"
+
+REFERENCE           FOR
+LANG_RUSSIAN        "на"
+
+REFERENCE           DIED
+LANG_RUSSIAN        "погиб"
+
+REFERENCE           MELEE
+LANG_RUSSIAN        "рукопашная"
+
+REFERENCE           SUICIDE
+LANG_RUSSIAN        "самоубийство"
+
+REFERENCE           FALLING
+LANG_RUSSIAN        "падает"
+
+REFERENCE           CRUSH
+LANG_RUSSIAN        "уничтожил"
+
+REFERENCE           DROWN
+LANG_RUSSIAN        "утонул"
+
+REFERENCE           SLIME
+LANG_RUSSIAN        "мокрое место"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_RUSSIAN        "Загрузка новой карты на сервере..."
+
+REFERENCE           HEAD_SHOT
+LANG_RUSSIAN        "выстрел в голову"
+
+REFERENCE           PRONE_BLOCKED
+LANG_RUSSIAN        "Лечь на землю нельзя."
+
+REFERENCE           HEALTH
+LANG_RUSSIAN        "Здоровье"
+
+REFERENCE           LISTENSERVER
+LANG_RUSSIAN        "Совмещенный сервер"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_RUSSIAN        "У этого оружия один режим ведения огня."
+
+REFERENCE           YOUWEREKILLED
+LANG_RUSSIAN        "Вас убил игрок &&1."
+
+REFERENCE           NOW_SAVING
+LANG_RUSSIAN        "Сохранение..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_RUSSIAN        "Сохранить и выйти"
+
+REFERENCE           SAVE_WARNING
+LANG_RUSSIAN        "Вы действительно хотите \nсохранить игру? В этом случае \nвсе ваши достижения, начиная с последнего \nконтрольного пункта, будут утрачены."
+
+REFERENCE           RESTART_WARNING
+LANG_RUSSIAN        "Вы действительно хотите \nначать игру сначала? \nВ этом случае все ваши достижения \nв текущем эпизоде будут утрачены."
+
+REFERENCE           SAVE_VICTORY
+LANG_RUSSIAN        "Сохранить игру?"
+
+ENDMARKER

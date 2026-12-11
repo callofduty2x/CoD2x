@@ -1,0 +1,369 @@
+// Spanish translation of CoD2 autosave.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TRAINING
+LANG_SPANISH        "Formación en explosivos"
+
+REFERENCE           PATHFINDER
+LANG_SPANISH        "Listo para ir"
+
+REFERENCE           BURNVILLE
+LANG_SPANISH        "En la casa"
+
+REFERENCE           BURNVILLE2
+LANG_SPANISH        "El semioruga"
+
+REFERENCE           BURNVILLE3
+LANG_SPANISH        "Atajo entre las casas"
+
+REFERENCE           BURNVILLE4
+LANG_SPANISH        "Iglesia"
+
+REFERENCE           BURNVILLE5
+LANG_SPANISH        "Ataque antiaéreo"
+
+REFERENCE           BURNVILLE6
+LANG_SPANISH        "Ataque final"
+
+REFERENCE           TRUCKRIDE
+LANG_SPANISH        "Trayecto en camión"
+
+REFERENCE           TRUCKRIDE1
+LANG_SPANISH        "Puente"
+
+REFERENCE           TRUCKRIDE2
+LANG_SPANISH        "Motocicletas"
+
+REFERENCE           AIRFIELD
+LANG_SPANISH        "Aeródromo"
+
+REFERENCE           AIRFIELD1
+LANG_SPANISH        "Distracción"
+
+REFERENCE           CARRIDE
+LANG_SPANISH        "Tras el control de carretera"
+
+REFERENCE           CARRIDE1
+LANG_SPANISH        "Entrada al pueblo"
+
+REFERENCE           CARRIDE2
+LANG_SPANISH        "Kübelwagen libre"
+
+REFERENCE           CARRIDE3
+LANG_SPANISH        "Huída en Kübelwagen al CG"
+
+REFERENCE           BRECOURT
+LANG_SPANISH        "Flanquear por la derecha"
+
+REFERENCE           BRECOURT1
+LANG_SPANISH        "En las trincheras"
+
+REFERENCE           BRECOURT2
+LANG_SPANISH        "Búnkeres alemanes"
+
+REFERENCE           BRECOURT3
+LANG_SPANISH        "Explosivos obtenidos"
+
+REFERENCE           BRECOURT4
+LANG_SPANISH        "Retirada alemana"
+
+REFERENCE           POWOUTSKIRTS
+LANG_SPANISH        "Salida"
+
+REFERENCE           PNIGHT
+LANG_SPANISH        "Tras la llegada"
+
+REFERENCE           PNIGHT1
+LANG_SPANISH        "Búnker capturado"
+
+REFERENCE           PNIGHT2
+LANG_SPANISH        "Nuevas órdenes"
+
+REFERENCE           PDAY
+LANG_SPANISH        "Defensa del puente"
+
+REFERENCE           PDAY2
+LANG_SPANISH        "Escaramuza en el puente"
+
+REFERENCE           PDAY3
+LANG_SPANISH        "Detener a los tanques"
+
+REFERENCE           PDAY4
+LANG_SPANISH        "Tanque destruido"
+
+REFERENCE           PDAY5
+LANG_SPANISH        "Tanque eliminado"
+
+REFERENCE           DAM
+LANG_SPANISH        "En la presa"
+
+REFERENCE           DAM2
+LANG_SPANISH        "Entrada a la presa"
+
+REFERENCE           DAM3
+LANG_SPANISH        "Sala de control"
+
+REFERENCE           DAM4
+LANG_SPANISH        "Bajo las turbinas"
+
+REFERENCE           DAM5
+LANG_SPANISH        "Al pie de la presa"
+
+REFERENCE           DAM6
+LANG_SPANISH        "Inicio del regreso"
+
+REFERENCE           DAM7
+LANG_SPANISH        "Final del largo túnel"
+
+REFERENCE           DAM8
+LANG_SPANISH        "De vuelta al segundo ascensor"
+
+REFERENCE           DAM9
+LANG_SPANISH        "Regreso a la sala de control"
+
+REFERENCE           DAM10
+LANG_SPANISH        "De vuelta a lo alto de la presa"
+
+REFERENCE           SHIP
+LANG_SPANISH        "Bienvenido a bordo"
+
+REFERENCE           SHIP1
+LANG_SPANISH        "El arsenal"
+
+REFERENCE           SHIP2
+LANG_SPANISH        "Tras las cubiertas inferiores"
+
+REFERENCE           SHIP3
+LANG_SPANISH        "Esc"
+
+REFERENCE           STALINGRAD
+LANG_SPANISH        "En el barco"
+
+REFERENCE           REDS
+LANG_SPANISH        "Ataque suicida"
+
+REFERENCE           REDS1
+LANG_SPANISH        "Habitación por habitación"
+
+REFERENCE           REDS2
+LANG_SPANISH        "Nido de francotiradores"
+
+REFERENCE           REDS3
+LANG_SPANISH        "A la estación de tren"
+
+REFERENCE           REDS4
+LANG_SPANISH        "Ruinas de Stalingrado"
+
+REFERENCE           PAVLOV
+LANG_SPANISH        "Cebo para el francotirador"
+
+REFERENCE           PAVLOV1
+LANG_SPANISH        "En el muro"
+
+REFERENCE           PAVLOV2
+LANG_SPANISH        "Asalto a la casa de Pavlov"
+
+REFERENCE           PAVLOV3
+LANG_SPANISH        "Defensa final"
+
+REFERENCE           PAVLOV4
+LANG_SPANISH        "Mantenerse con vida"
+
+REFERENCE           FACTORY
+LANG_SPANISH        "Entrada a la fábrica"
+
+REFERENCE           FACTORY1
+LANG_SPANISH        "Por encima de los tanques"
+
+REFERENCE           FACTORY2
+LANG_SPANISH        "Exterior de la fábrica"
+
+REFERENCE           RAIL
+LANG_SPANISH        "Cerca de los trenes"
+
+REFERENCE           RAIL1
+LANG_SPANISH        "Sala de radio"
+
+REFERENCE           TCOUNTRY
+LANG_SPANISH        "Asalto del T34"
+
+REFERENCE           TCOUNTRY1
+LANG_SPANISH        "Asalto del T34"
+
+REFERENCE           TCOUNTRY2
+LANG_SPANISH        "Tanques destruidos"
+
+REFERENCE           TTOWN
+LANG_SPANISH        "Entrada al pueblo"
+
+REFERENCE           TTOWN1
+LANG_SPANISH        "Entrada al pueblo"
+
+REFERENCE           TTOWN2
+LANG_SPANISH        "En el paso elevado"
+
+REFERENCE           ROCKET
+LANG_SPANISH        "Primer antiaéreo destruido"
+
+REFERENCE           ROCKET1
+LANG_SPANISH        "Segundo antiaéreo destruido"
+
+REFERENCE           ROCKET2
+LANG_SPANISH        "Caravana destruida"
+
+REFERENCE           ROCKET3
+LANG_SPANISH        "Cohetes V-2 encontrados"
+
+REFERENCE           ROCKET4
+LANG_SPANISH        "Cohetes V-2 con combustible"
+
+REFERENCE           BERLIN
+LANG_SPANISH        "Primer Flak 88 destruido"
+
+REFERENCE           BERLIN1
+LANG_SPANISH        "Defiende las líneas"
+
+REFERENCE           BERLIN2
+LANG_SPANISH        "Asalta el Reichstag"
+
+REFERENCE           BERLIN3
+LANG_SPANISH        "Al tejado"
+
+REFERENCE           GAME
+LANG_SPANISH        "Iniciar autoguardado de partida"
+
+REFERENCE           NOGAME
+LANG_SPANISH        "No se ha especificado nombre"
+
+REFERENCE           LEVELSTART
+LANG_SPANISH        "Inicio"
+
+REFERENCE           BRECOURT5
+LANG_SPANISH        "3 Flak destruidos"
+
+REFERENCE           BRECOURT6
+LANG_SPANISH        "Aproximación a la mansión"
+
+REFERENCE           TRAININGWEAP
+LANG_SPANISH        "Formación en armas"
+
+REFERENCE           AUTOSAVE
+LANG_SPANISH        "autoguardado"
+
+REFERENCE           BRECOURT7
+LANG_SPANISH        "Segundos documentos adquiridos"
+
+REFERENCE           BRECOURT8
+LANG_SPANISH        "El último cañón"
+
+REFERENCE           BURNVILLE1
+LANG_SPANISH        "Barriendo a los MG42"
+
+REFERENCE           DAWNVILLE
+LANG_SPANISH        "Encontrar un refugio seguro"
+
+REFERENCE           DAWNVILLE1
+LANG_SPANISH        "Siguiendo a Foley"
+
+REFERENCE           DAWNVILLE2
+LANG_SPANISH        "Consiguiendo un Panzerfaust"
+
+REFERENCE           DAWNVILLE3
+LANG_SPANISH        "Defensa de la iglesia"
+
+REFERENCE           DAWNVILLE4
+LANG_SPANISH        "Sobre el acceso del norte"
+
+REFERENCE           DAWNVILLE5
+LANG_SPANISH        "Defensa del acceso del norte"
+
+REFERENCE           DAWNVILLE6
+LANG_SPANISH        "Forzando la retirada"
+
+REFERENCE           DAWNVILLE7
+LANG_SPANISH        "Sobre las dotaciones de morteros"
+
+REFERENCE           DAWNVILLE8
+LANG_SPANISH        "En las trincheras"
+
+REFERENCE           POWCAMP
+LANG_SPANISH        "Entrada al campamento"
+
+REFERENCE           POWCAMP1
+LANG_SPANISH        "Aproximación a la torre"
+
+REFERENCE           POWCAMP2
+LANG_SPANISH        "Entrada a zona común"
+
+REFERENCE           POWCAMP3
+LANG_SPANISH        "Entrada a la cocina"
+
+REFERENCE           POWCAMP4
+LANG_SPANISH        "Escolta de Ingram"
+
+REFERENCE           POWCAMP5
+LANG_SPANISH        "Salida de la cocina"
+
+REFERENCE           POWCAMP6
+LANG_SPANISH        "Regreso a la torre"
+
+REFERENCE           POWCAMP7
+LANG_SPANISH        "Regreso al camión"
+
+REFERENCE           SEWER
+LANG_SPANISH        "Entrada al vestíbulo"
+
+REFERENCE           SEWER1
+LANG_SPANISH        "Tras los francotiradores"
+
+REFERENCE           SEWER2
+LANG_SPANISH        "Entrada al nivel inferior"
+
+REFERENCE           SEWER3
+LANG_SPANISH        "Aproximación al punto fuerte"
+
+REFERENCE           SEWER4
+LANG_SPANISH        "Tras zona bombardeada"
+
+REFERENCE           SEWER5
+LANG_SPANISH        "Batalla final"
+
+REFERENCE           TRAINSTATION
+LANG_SPANISH        "Aproximación a las pasarelas"
+
+REFERENCE           TRAINSTATION1
+LANG_SPANISH        "Hueco de la escalera"
+
+REFERENCE           TRAINSTATION2
+LANG_SPANISH        "Entrada al edificio"
+
+REFERENCE           TRAINSTATION3
+LANG_SPANISH        "Salida de las trincheras"
+
+REFERENCE           HURTGEN
+LANG_SPANISH        "Reagruparse con los Aliados"
+
+REFERENCE           HURTGEN1
+LANG_SPANISH        "Recuperación de documentos"
+
+REFERENCE           HURTGEN2
+LANG_SPANISH        "Documentos recuperados"
+
+REFERENCE           STALINGRAD1
+LANG_SPANISH        "Muelles de Stalingrado"
+
+REFERENCE           STALINGRAD2
+LANG_SPANISH        "A la batalla"
+
+REFERENCE           STALINGRAD3
+LANG_SPANISH        "El francotirador guía"
+
+REFERENCE           PATHFINDER1
+LANG_SPANISH        "Llamada a la caballería"
+
+REFERENCE           PATHFINDER2
+LANG_SPANISH        "Abriéndose paso entre el enemigo"
+
+ENDMARKER

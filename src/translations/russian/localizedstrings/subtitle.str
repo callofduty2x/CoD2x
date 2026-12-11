@@ -1,0 +1,4791 @@
+// Russian translation of CoD2 subtitle.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ALAMEIN_BS1_BATTALIONHELP
+LANG_RUSSIAN        "Говорят, вам тут нужна помощь."
+
+REFERENCE           ALAMEIN_BS1_HOUSEISCLEAR
+LANG_RUSSIAN        "Этот дом чист!"
+
+REFERENCE           ALAMEIN_BS1_MACHINEGUNNEST
+LANG_RUSSIAN        "Пулеметное гнездо!"
+
+REFERENCE           ALAMEIN_BS2_CLEAR
+LANG_RUSSIAN        "Чисто!"
+
+REFERENCE           ALAMEIN_BS2_JERRYWINDOW
+LANG_RUSSIAN        "Фриц, вон в том окне!"
+
+REFERENCE           ALAMEIN_BS2_KNOCKOUTMOTARS
+LANG_RUSSIAN        "Перебейте минометчиков!"
+
+REFERENCE           ALAMEIN_BS3_CLEARHERE
+LANG_RUSSIAN        "Тут чисто!"
+
+REFERENCE           ALAMEIN_BS3_KEEPMOVING
+LANG_RUSSIAN        "Вперед!"
+
+REFERENCE           ALAMEIN_BS3_MGONRIDGE
+LANG_RUSSIAN        "Пулемет на холме!"
+
+REFERENCE           ALAMEIN_BS3_PANZERTANK
+LANG_RUSSIAN        "Танк!"
+
+REFERENCE           ALAMEIN_BS3_REPLACEMENTS
+LANG_RUSSIAN        "Подкрепление!"
+
+REFERENCE           ALAMEIN_HQR_BLOODYFINDWORKEND
+LANG_RUSSIAN        "(радио) Новые приказы вы получите в 9:00 на этой же частоте. До этого подготовьте ваших людей и дайте им немного отдохнуть. Штаб закончил.."
+
+REFERENCE           ALAMEIN_HQR_BLOODYFINEWORK
+LANG_RUSSIAN        "(радио) Черт возьми, это великолепно, сержант Дэвис! Если так пойдет и дальше, то мы к концу недели будем в Тобруке! "
+
+REFERENCE           ALAMEIN_PRC_ACROSSTHISVALLEY
+LANG_RUSSIAN        "Вперед, бегом к траншее! Используйте танки как прикрытие."
+
+REFERENCE           ALAMEIN_PRC_AHEADOFTANKS
+LANG_RUSSIAN        "Вперед, бегом к траншее! Используйте танки как прикрытие."
+
+REFERENCE           ALAMEIN_PRC_CAREFULMINEFIELDS
+LANG_RUSSIAN        "Берегись, минное поле!"
+
+REFERENCE           ALAMEIN_PRC_CLEARBUILDINGS
+LANG_RUSSIAN        "Зачистить эти здания! В бой!"
+
+REFERENCE           ALAMEIN_PRC_CLEARHOUSE
+LANG_RUSSIAN        "Зачистить дом!"
+
+REFERENCE           ALAMEIN_PRC_CLEAROUTBARRACKS
+LANG_RUSSIAN        "Сюда! Зачистить казарму!"
+
+REFERENCE           ALAMEIN_PRC_CMONBOYS
+LANG_RUSSIAN        "Ну же, парни!"
+
+REFERENCE           ALAMEIN_PRC_DESTROYLORRY
+LANG_RUSSIAN        "Уничтожить грузовик!"
+
+REFERENCE           ALAMEIN_PRC_ELIMINATEPOSITION
+LANG_RUSSIAN        "Перебейте бронебойщиков!"
+
+REFERENCE           ALAMEIN_PRC_ENEMYPANZERS
+LANG_RUSSIAN        "На холме вражеские танки!"
+
+REFERENCE           ALAMEIN_PRC_FIREONVEHICLE
+LANG_RUSSIAN        "Стрелять по грузовику!"
+
+REFERENCE           ALAMEIN_PRC_GETINTOBUNKER
+LANG_RUSSIAN        "Дэвис! Заберись в блиндаж и заткни эту пушку!"
+
+REFERENCE           ALAMEIN_PRC_GETTOTRENCHLINE
+LANG_RUSSIAN        "Как только доберемся до траншеи, спускайтесь вниз и уничтожьте бронебойщиков."
+
+REFERENCE           ALAMEIN_PRC_GRENADEMG
+LANG_RUSSIAN        "Гранату в пулеметное гнездо!"
+
+REFERENCE           ALAMEIN_PRC_GRENADEWINDOW
+LANG_RUSSIAN        "Гранаты в окна!"
+
+REFERENCE           ALAMEIN_PRC_HEREREPLACEMENTS
+LANG_RUSSIAN        "Подкрепление!"
+
+REFERENCE           ALAMEIN_PRC_HOLDFORARTILLERY
+LANG_RUSSIAN        "Дождитесь артподдержки!"
+
+REFERENCE           ALAMEIN_PRC_HOLDUP
+LANG_RUSSIAN        "Стоп! На том холме еще одна траншея!"
+
+REFERENCE           ALAMEIN_PRC_INCOMINGJERRIES
+LANG_RUSSIAN        "Фрицы!"
+
+REFERENCE           ALAMEIN_PRC_INTOTHETUNNEL
+LANG_RUSSIAN        "В туннель, вперед!"
+
+REFERENCE           ALAMEIN_PRC_KNOCKOUTMG
+LANG_RUSSIAN        "Уничтожить пулеметчиков!"
+
+REFERENCE           ALAMEIN_PRC_LETSGO
+LANG_RUSSIAN        "Уничтожить пулеметчиков!"
+
+REFERENCE           ALAMEIN_PRC_LOOKFORSIGNS
+LANG_RUSSIAN        "Берегись, мины!"
+
+REFERENCE           ALAMEIN_PRC_MACHINEGUN
+LANG_RUSSIAN        "Берегись! Там пулемет!"
+
+REFERENCE           ALAMEIN_PRC_MINEFIELDS
+LANG_RUSSIAN        "Осторожно, минное поле!"
+
+REFERENCE           ALAMEIN_PRC_MINESUPAHEAD
+LANG_RUSSIAN        "Впереди минное поле!"
+
+REFERENCE           ALAMEIN_PRC_MORTARS
+LANG_RUSSIAN        "Минометы! Не останавливаться! Вперед!"
+
+REFERENCE           ALAMEIN_PRC_MOVE
+LANG_RUSSIAN        "Беги! Не стой столбом!"
+
+REFERENCE           ALAMEIN_PRC_NOSTOPPING
+LANG_RUSSIAN        "Не останавливаться!"
+
+REFERENCE           ALAMEIN_PRC_ONTOTHERALLYPOINT
+LANG_RUSSIAN        "Хорошо! Вперед, к пункту сбора."
+
+REFERENCE           ALAMEIN_PRC_ONTOTHEVILLAGE
+LANG_RUSSIAN        "Отлично! Вперед, в деревню."
+
+REFERENCE           ALAMEIN_PRC_ORDERSTOLEAD
+LANG_RUSSIAN        "Отлично! Вперед, в деревню."
+
+REFERENCE           ALAMEIN_PRC_PANZERTANK
+LANG_RUSSIAN        "Танк! К орудию! Вон оно, в котловане!"
+
+REFERENCE           ALAMEIN_PRC_PINEAPPLE
+LANG_RUSSIAN        "Брось лимонку в пулеметное гнездо!"
+
+REFERENCE           ALAMEIN_PRC_PLANTSOMEEXPLOSIVES
+LANG_RUSSIAN        "Теперь заминируйте дверь в блиндаж."
+
+REFERENCE           ALAMEIN_PRC_RALLYPOINT
+LANG_RUSSIAN        "Пункт сбора - вон в тех зданиях!"
+
+REFERENCE           ALAMEIN_PRC_SECUREBUILDINGS
+LANG_RUSSIAN        "Штурмуем здания, парни!"
+
+REFERENCE           ALAMEIN_PRC_SENTYOUGUYS
+LANG_RUSSIAN        "Вас прислали сюда?"
+
+REFERENCE           ALAMEIN_PRC_SHOWSOVER
+LANG_RUSSIAN        "Вас прислали сюда?"
+
+REFERENCE           ALAMEIN_PRC_SILENCEANTITANKGUN
+LANG_RUSSIAN        "Уничтожить бронебойный расчет!"
+
+REFERENCE           ALAMEIN_PRC_SILENCEGUN
+LANG_RUSSIAN        "Заткнуть эту пушку!"
+
+REFERENCE           ALAMEIN_PRC_SIXPERTANK
+LANG_RUSSIAN        "Разбиться на группы! По шесть человек на танк!"
+
+REFERENCE           ALAMEIN_PRC_SPLITINTOGROUPS
+LANG_RUSSIAN        "Разбиться на группы! По шесть человек на танк!"
+
+REFERENCE           ALAMEIN_PRC_STAYWITHTANKS
+LANG_RUSSIAN        "Вперед! Не отходить от танков."
+
+REFERENCE           ALAMEIN_PRC_STOPYOUREDEAD
+LANG_RUSSIAN        "Бегом! Иначе ты труп!"
+
+REFERENCE           ALAMEIN_PRC_SUPPRESSLORRY
+LANG_RUSSIAN        "Немцы на грузовике! Подавить огонь!"
+
+REFERENCE           ALAMEIN_PRC_TAKEOUTANTITANK
+LANG_RUSSIAN        "Уничтожить бронебойщиков!"
+
+REFERENCE           ALAMEIN_PRC_THISISIT
+LANG_RUSSIAN        "Вот так, парни!"
+
+REFERENCE           ALAMEIN_PRC_THRUTHISTUNNEL
+LANG_RUSSIAN        "Дэвис, давай загоним фрицев в этот туннель. С той стороны их ждут наши танки!"
+
+REFERENCE           ALAMEIN_PRC_USEANTITANK
+LANG_RUSSIAN        "К орудию!"
+
+REFERENCE           ALAMEIN_PRC_USETANKSCOVER
+LANG_RUSSIAN        "Движемся к траншее! Укрывайтесь за танками!"
+
+REFERENCE           ALAMEIN_PRC_WAITFORGUNS
+LANG_RUSSIAN        "Ждите артиллерийского огня!"
+
+REFERENCE           ALAMEIN_PRC_WATCHFORMINES
+LANG_RUSSIAN        "Осторожно, мины!"
+
+REFERENCE           ALAMEIN_PRC_WELLCOMEON
+LANG_RUSSIAN        "Ну, за дело!"
+
+REFERENCE           ALAMEIN_PRC_WELLDONEBOYS
+LANG_RUSSIAN        "Молодцы, ребята! Неплохой урок Роммелю."
+
+REFERENCE           ALAMEIN_PRC_WELLDONELADS
+LANG_RUSSIAN        "Хорошо, парни."
+
+REFERENCE           ALAMEIN_PRC_WIRELESSRADIO
+LANG_RUSSIAN        "Дэвис! В этом здании должен быть радиопередатчик. Найди его, свяжись со штабом и сообщи парням Монти, что мы захватили пункт сбора."
+
+REFERENCE           ALAMEIN_PRI_SCHRECKTRENCH1
+LANG_RUSSIAN        "Дэвис! В траншеях есть панцершреки! Используй их, чтобы остановить танки!"
+
+REFERENCE           ALAMEIN_PRI_SCHRECKTRENCH2
+LANG_RUSSIAN        "Дэвис! Возьми панцершрек из траншеи и останови эти танки!"
+
+REFERENCE           ALAMEIN_PRI_USEFLAKNORTH1
+LANG_RUSSIAN        "Дэвис, к северу отсюда - противотанковая пушка! Найди ее и взорви эти танки!"
+
+REFERENCE           ALAMEIN_PRI_USEFLAKSOUTH2
+LANG_RUSSIAN        "Дэвис, к югу отсюда - противотанковая пушка! Найди ее и взорви эти танки!"
+
+REFERENCE           BELTOT_BS1_LAUNCHINGCOUNTER
+LANG_RUSSIAN        "Фрицы начинают контратаку! Мы должны спуститься и остановить их!"
+
+REFERENCE           BELTOT_BS1_MORTARCREW
+LANG_RUSSIAN        "Минометчики! Вон там, в развалинах! Всыпьте им!"
+
+REFERENCE           BELTOT_BS1_SAYWESLOT
+LANG_RUSSIAN        "Да мы их тут штабелями укладываем!"
+
+REFERENCE           BELTOT_BS1_WHATEVERYOUSAY
+LANG_RUSSIAN        "Как скажете, сэр..."
+
+REFERENCE           BELTOT_BS3_ACROSSTHESERUINS
+LANG_RUSSIAN        "Нужно добраться до других зданий. Идем через развалины! Укрывайтесь за завалами!"
+
+REFERENCE           BELTOT_GI2_DONTSHOOTPLEASE
+LANG_RUSSIAN        "Не стреляйте, не стреляйте! У нас тут раненный! "
+
+REFERENCE           BELTOT_MCG_ALMOSTGOTBUGGER
+LANG_RUSSIAN        "Почти завел... Есть! Держись, Дэвис - будет трясти!"
+
+REFERENCE           BELTOT_MCG_ARMORSTOOTHICK
+LANG_RUSSIAN        "Черт, броня слишком толстая! Стреляй еще!"
+
+REFERENCE           BELTOT_MCG_BLOODYHELL
+LANG_RUSSIAN        "Твою мать, 'Тигр'! Ну, держись!"
+
+REFERENCE           BELTOT_MCG_CMONANOTHERONE
+LANG_RUSSIAN        "Давай! Врежь ублюдку еще раз!"
+
+REFERENCE           BELTOT_MCG_COUNTER
+LANG_RUSSIAN        "Дэвис, немцы атакуют! Стреляй!"
+
+REFERENCE           BELTOT_MCG_DAMNTHISLORRY
+LANG_RUSSIAN        "Черт грузовик накрылся! Твою мать, давай же, чтоб тебя!!"
+
+REFERENCE           BELTOT_MCG_DAVISTAKEOUT
+LANG_RUSSIAN        "Дэвис! Возьми 'Панцершрек' и взорви танк!"
+
+REFERENCE           BELTOT_MCG_FOLLOW
+LANG_RUSSIAN        "Сюда, Дэвис!"
+
+REFERENCE           BELTOT_MCG_FOLLOW2
+LANG_RUSSIAN        "Давай, Дэвис, сюда, к грузовику!"
+
+REFERENCE           BELTOT_MCG_FOLLOW3
+LANG_RUSSIAN        "Дэвис, мы добрались до грузовика. В ту сторону, давай, двигай за мной."
+
+REFERENCE           BELTOT_MCG_FOLLOW4
+LANG_RUSSIAN        "Сюда, Дэвис."
+
+REFERENCE           BELTOT_MCG_FOLLOW5
+LANG_RUSSIAN        "Дэвис, сюда."
+
+REFERENCE           BELTOT_MCG_IDOSIR
+LANG_RUSSIAN        "Так точно, сэр."
+
+REFERENCE           BELTOT_MCG_JUMPINBACK
+LANG_RUSSIAN        "Ну, Дэвис, прыгай в кузов! Будешь прикрывать меня!"
+
+REFERENCE           BELTOT_MCG_LOOKSINGOODSHAPE
+LANG_RUSSIAN        "Хм. Кажется, он на ходу. Гансы даже оставили нам полный бак!"
+
+REFERENCE           BELTOT_MCG_NOTGONNAFIT
+LANG_RUSSIAN        "Черт! Ворота слишком узкие! Ладно, попробуем, держись!"
+
+REFERENCE           BELTOT_MCG_PANZERSCHRECK
+LANG_RUSSIAN        "Добудь Панцершрек и уничтожь этот танк!"
+
+REFERENCE           BELTOT_MCG_WEMADEIT
+LANG_RUSSIAN        "Есть, у нас получилось! Даже не верится. Дэвис с меня бутылка. Пожалуй, даже две!"
+
+REFERENCE           BELTOT_MCG_WILLDOSIR
+LANG_RUSSIAN        "Так точно, сэр. Дэвис, собирайся! Там могут быть еще фрицы. Мы выиграли одно сражение, но война еще не закончилась."
+
+REFERENCE           BELTOT_MCG_YESSIR
+LANG_RUSSIAN        "Так точно, сэр. Дэвис, собирайся! Там могут быть еще фрицы. Мы выиграли одно сражение, но война еще не закончилась."
+
+REFERENCE           BELTOT_PRICE_ALMOSTENVYBLOKES
+LANG_RUSSIAN        "Отлично, сержант... Знаешь, Дэвис, я почти завидую этим бедным янки. Для них-то война уже окончена..."
+
+REFERENCE           BELTOT_PRICE_ALMOSTENVYJERRIES
+LANG_RUSSIAN        "Отлично, сержант... Знаешь, Дэвис, я почти завидую этим бедным янки. Для них-то война уже окончена..."
+
+REFERENCE           BELTOT_PRICE_ALRIGHTCHAPS
+LANG_RUSSIAN        "Отлично, парни, вот и грузовик. За дело!"
+
+REFERENCE           BELTOT_PRICE_DAVISCLEARSECOND
+LANG_RUSSIAN        "Дэвис, зачистить второй этаж! Оттуда ты их перестреляешь как кроликов!"
+
+REFERENCE           BELTOT_PRICE_DOOURPART
+LANG_RUSSIAN        "Все остальные пойдут через сад и будут держать фрицев в напряжении."
+
+REFERENCE           BELTOT_PRICE_DOWNTHISROAD
+LANG_RUSSIAN        "Внимание! Мак-Грегор со вторым отрядом отправятся по этой дороге. Они атакуют фрицев с правого фланга."
+
+REFERENCE           BELTOT_PRICE_GETITWORKING
+LANG_RUSSIAN        "Его нужно починить и привезти сюда. Сержант Дэвис, пойдете с Мак-Грегором. Нам надо перевезти всех этих янки!"
+
+REFERENCE           BELTOT_PRICE_GETOVERHERE
+LANG_RUSSIAN        "Мак-Грегор, иди сюда. Помнишь немецкий грузовик на восточной стороне?"
+
+REFERENCE           BELTOT_PRICE_GOWITHMAC
+LANG_RUSSIAN        "Мак-Грегор, иди сюда. Помнишь немецкий грузовик на восточной стороне?"
+
+REFERENCE           BELTOT_PRICE_HOLDFIRELADS
+LANG_RUSSIAN        "Не стрелять, парни."
+
+REFERENCE           BELTOT_PRICE_JERRIEBASTARDSDONE
+LANG_RUSSIAN        "Не стрелять, парни."
+
+REFERENCE           BELTOT_PRICE_MACGREGORANDBOYS
+LANG_RUSSIAN        "Ребята Мак-Грегора должны прикончить пулеметчика иначе нам крышка!"
+
+REFERENCE           BELTOT_PRICE_MACHINEGUNSDOWN
+LANG_RUSSIAN        "Пулемет затих! Вперед, шевелись!"
+
+REFERENCE           BELTOT_PRICE_MG42ONSECONDFLOOR
+LANG_RUSSIAN        "Оставаться в укрытии! На втором этаже пулемет! Где Мак-Грегор, мать его?!"
+
+REFERENCE           BELTOT_PRICE_MORTARINSIDEBUILDING
+LANG_RUSSIAN        "Миномет! Укрыться в здании!"
+
+REFERENCE           BELTOT_PRICE_TAKEOUTMORTARS
+LANG_RUSSIAN        "Нужно перебить минометчиков!"
+
+REFERENCE           BELTOT_PRICE_THATSANORDER
+LANG_RUSSIAN        "Прекратить огонь! Это приказ!"
+
+REFERENCE           BELTOT_PRICE_THISPLAN
+LANG_RUSSIAN        "Прекратить огонь! Это приказ!"
+
+REFERENCE           BERGSTEIN_GR1_JERRIESBY88
+LANG_RUSSIAN        "Гансы рядом с пушкой!"
+
+REFERENCE           BERGSTEIN_GR1_LOOKOUTMG42
+LANG_RUSSIAN        "Осторожно, пулемет!"
+
+REFERENCE           BERGSTEIN_GR1_YESSIR
+LANG_RUSSIAN        "Так точно, сэр!"
+
+REFERENCE           BERGSTEIN_GR2_AGAINSTUS
+LANG_RUSSIAN        "Они используют против нас зенитку! "
+
+REFERENCE           BERGSTEIN_GR2_GETDOWNSTAIRS
+LANG_RUSSIAN        "Вниз! В укрытие!"
+
+REFERENCE           BERGSTEIN_GR2_MG42GETBACK
+LANG_RUSSIAN        "MG42, отходим!"
+
+REFERENCE           BERGSTEIN_GR5_CHURCHMORTAR
+LANG_RUSSIAN        "Миномет фрицев на церковном дворе!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP1
+LANG_RUSSIAN        "3-ий взвод! Рассеяться!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP2
+LANG_RUSSIAN        "Мне нужен тут пулемет!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP3
+LANG_RUSSIAN        "Установить посты на пересечениях!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP4
+LANG_RUSSIAN        "Обыщите тела на предмет документов!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP5
+LANG_RUSSIAN        "Укрепите фланги!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP6
+LANG_RUSSIAN        "Рядовой! Проверим тот КПП! Следуй за мной!"
+
+REFERENCE           BERGSTEIN_RND_ALRIGHTFELLAS
+LANG_RUSSIAN        "Хорошо, ребята, мы собираемся тут окапываться и ждать остальную часть роты. Будьте начеку, могут быть контратаки. Тот холм на севере кишмя кишит фрицами. Завтра утром мы им дадим жару."
+
+REFERENCE           BERGSTEIN_RND_BATTALIONWANTS
+LANG_RUSSIAN        "Штаб хочет, чтобы мы примерзли задницами к этому холму до завтрашнего вечера. Но сначала мы должны выбить гансов из этого городка."
+
+REFERENCE           BERGSTEIN_RND_DONTSTOP
+LANG_RUSSIAN        "Не останавливайтесь!"
+
+REFERENCE           BERGSTEIN_RND_FIRSTSQUAD
+LANG_RUSSIAN        "Первый взвоооод! Перегруппируйтесь около КПП!"
+
+REFERENCE           BERGSTEIN_RND_GOGOGO
+LANG_RUSSIAN        "Шевелись, шевелись!"
+
+REFERENCE           BERGSTEIN_RND_GOODWORK
+LANG_RUSSIAN        "Хорошая работа, теперь идем на север, на вражеские минометы!"
+
+REFERENCE           BERGSTEIN_RND_GOTTACLEARCHURCH
+LANG_RUSSIAN        "Мы должны очистить эту церковь. Тэйлор, ты ведешь!"
+
+REFERENCE           BERGSTEIN_RND_HEADSUP
+LANG_RUSSIAN        "Осторожно, гансы в церковном дворе!"
+
+REFERENCE           BERGSTEIN_RND_HOUSECLEARED
+LANG_RUSSIAN        "Тут чисто. Пошли!"
+
+REFERENCE           BERGSTEIN_RND_HOUSEISCLEAR
+LANG_RUSSIAN        "Этот дом очищен, к следующему!"
+
+REFERENCE           BERGSTEIN_RND_IWANTMORTARS
+LANG_RUSSIAN        "Мне нужно, чтобы эти минометы заткнулись!"
+
+REFERENCE           BERGSTEIN_RND_KEEPMOVING
+LANG_RUSSIAN        "Вперед!"
+
+REFERENCE           BERGSTEIN_RND_LETSGOTAYLOR
+LANG_RUSSIAN        "Пошли Тэйлор, пошевеливайся."
+
+REFERENCE           BERGSTEIN_RND_LISTENUP
+LANG_RUSSIAN        "Слушайте! Мы должны очистить этот дом. "
+
+REFERENCE           BERGSTEIN_RND_MORTARS
+LANG_RUSSIAN        "Минометы!"
+
+REFERENCE           BERGSTEIN_RND_NOW
+LANG_RUSSIAN        "Пошел!"
+
+REFERENCE           BERGSTEIN_RND_OKWECLEARED
+LANG_RUSSIAN        "ОК, мы очистили этот дом!"
+
+REFERENCE           BERGSTEIN_RND_ONMYCOMMAND
+LANG_RUSSIAN        "По моей команде, выбиваем двери и кидаем гранату."
+
+REFERENCE           BERGSTEIN_RND_READY
+LANG_RUSSIAN        "Готовы?"
+
+REFERENCE           BERGSTEIN_RND_ROADSBLOCKEDOFF
+LANG_RUSSIAN        "Ладно. Эта дорога перегорожена. Срежем путь на восток. Пошли."
+
+REFERENCE           BERGSTEIN_RND_SILENCEMORTARS
+LANG_RUSSIAN        "Заставьте минометы заткнуться!"
+
+REFERENCE           BERGSTEIN_RND_SQUADMOVEUP
+LANG_RUSSIAN        "Взвод, вперед! Хорошая работа, Тэйлор."
+
+REFERENCE           BERGSTEIN_RND_TAKEOUTMG42
+LANG_RUSSIAN        "Тэйлор, двигай туда и выруби пулеметчика."
+
+REFERENCE           BERGSTEIN_RND_THEYRESHOOTING
+LANG_RUSSIAN        "Они обстреливают нас из зенитки!"
+
+REFERENCE           BREAKOUT_BRV2_UNDERSTOOD
+LANG_RUSSIAN        "Вас понял, 'Кинг-6'. Внимание! К вам приближается еще несколько отрядов противника! Сдерживайте вражеские атаки! Нам нужно время, чтобы отвести назад другие подразделения!"
+
+REFERENCE           BREAKOUT_BS2_IHEARDIT
+LANG_RUSSIAN        "'Спитфайр' угробил их танк! Еле успел, а, парни?"
+
+REFERENCE           BREAKOUT_BS2_LOOKSRETREATING
+LANG_RUSSIAN        "Похоже, они отступают!"
+
+REFERENCE           BREAKOUT_BS4_ANTITANKWEAPON
+LANG_RUSSIAN        "Мы тут поляжем без противотанкового оружия!"
+
+REFERENCE           BREAKOUT_BS4_COMEBACKANYTIME
+LANG_RUSSIAN        "Приходите в любое время, фрицы! Будем ждать с нетерпением!"
+
+REFERENCE           BREAKOUT_BS4_HOWDOYOULOCK
+LANG_RUSSIAN        "Бородатая монахиня? Что за ерунда?"
+
+REFERENCE           BREAKOUT_FRIENDLIESARRIVED
+LANG_RUSSIAN        "Бородатая монахиня? Что за ерунда?"
+
+REFERENCE           BREAKOUT_LEFTFLANK_WARNING
+LANG_RUSSIAN        "Черт подери, с восточной стороны еще фрицы!"
+
+REFERENCE           BREAKOUT_LEFTFLANK_WARNING2
+LANG_RUSSIAN        "Гансы заходят с левого фланга! Нам необходимо подкрепление!"
+
+REFERENCE           BREAKOUT_MCG_ALMOSTGOTIT
+LANG_RUSSIAN        "Черт подери, с восточной стороны еще фрицы!"
+
+REFERENCE           BREAKOUT_MCG_BEARDEDNUN
+LANG_RUSSIAN        "Черт подери, с восточной стороны еще фрицы!"
+
+REFERENCE           BREAKOUT_MCG_BEENHONOR
+LANG_RUSSIAN        "Черт подери, с восточной стороны еще фрицы!"
+
+REFERENCE           BREAKOUT_MCG_GETREADY
+LANG_RUSSIAN        "Они идут с южной стороны! Все на позиции!"
+
+REFERENCE           BREAKOUT_MCG_HALFTRACKSOUTH
+LANG_RUSSIAN        "Броневик с южной стороны!"
+
+REFERENCE           BREAKOUT_MCG_HEARDITLADS
+LANG_RUSSIAN        "Парни, подготовьтесь к обороне здания! Пошли!"
+
+REFERENCE           BREAKOUT_MCG_HOLDDAMMIT
+LANG_RUSSIAN        "Держать позиции, мать вашу!"
+
+REFERENCE           BREAKOUT_MCG_INTHEHOUSE
+LANG_RUSSIAN        "Они в доме!"
+
+REFERENCE           BREAKOUT_MCG_JERRIESINCOMING
+LANG_RUSSIAN        "Фрицы подходят! Ну-ка, задайте им! Огонь!"
+
+REFERENCE           BREAKOUT_MCG_MORTARCREWS
+LANG_RUSSIAN        "Уничтожить минометчиков!"
+
+REFERENCE           BREAKOUT_MCG_MOVEOUT
+LANG_RUSSIAN        "Пойдем!"
+
+REFERENCE           BREAKOUT_MCG_SPITFIRE
+LANG_RUSSIAN        "'Спитфайр' угробил их танк! Еле успел, а, парни?"
+
+REFERENCE           BREAKOUT_MCG_STAYOFF
+LANG_RUSSIAN        "'Спитфайр' угробил их танк! Еле успел, а, парни?"
+
+REFERENCE           BREAKOUT_MCG_THERE
+LANG_RUSSIAN        "'Спитфайр' угробил их танк! Еле успел, а, парни?"
+
+REFERENCE           BREAKOUT_MCG_THEYREINSIDE
+LANG_RUSSIAN        "Они внутри!"
+
+REFERENCE           BREAKOUT_MCG_TIGERTANK
+LANG_RUSSIAN        "Тигр!"
+
+REFERENCE           BREAKOUT_MCG_UHCAPTAIN
+LANG_RUSSIAN        "Тигр!"
+
+REFERENCE           BREAKOUT_MCG_VERYCAREFULLY
+LANG_RUSSIAN        "Главное - осторожность, парни! Вперед!"
+
+REFERENCE           BREAKOUT_MCG_WHYDOI
+LANG_RUSSIAN        "Главное - осторожность, парни! Вперед!"
+
+REFERENCE           BREAKOUT_PRI_7THARMORED
+LANG_RUSSIAN        "Отличная работа, парни. Седьмая бронетанковая дивизия вырвалась благодаря нам. Дело сделано, теперь уходим."
+
+REFERENCE           BREAKOUT_PRI_ALRIGHTLADS
+LANG_RUSSIAN        "Отличная работа, парни. Седьмая бронетанковая дивизия вырвалась благодаря нам. Дело сделано, теперь уходим."
+
+REFERENCE           BREAKOUT_PRI_DESTROYTHATTIGER
+LANG_RUSSIAN        "Отличная работа, парни. Седьмая бронетанковая дивизия вырвалась благодаря нам. Дело сделано, теперь уходим."
+
+REFERENCE           BREAKOUT_PRI_DIGIN
+LANG_RUSSIAN        "Они знают, что мы здесь! Врываемся внутрь и атакуем!"
+
+REFERENCE           BREAKOUT_PRI_DIRECTINGARTILLERY
+LANG_RUSSIAN        "Они знают, что мы здесь! Врываемся внутрь и атакуем!"
+
+REFERENCE           BREAKOUT_PRI_EASYSTUFF
+LANG_RUSSIAN        "Так, парни! Вон в том доме - штаб немецкой обороны! Мы должны захватить его!"
+
+REFERENCE           BREAKOUT_PRI_EXCELLENTDAVIS
+LANG_RUSSIAN        "Так, парни! Вон в том доме - штаб немецкой обороны! Мы должны захватить его!"
+
+REFERENCE           BREAKOUT_PRI_GETITDONE
+LANG_RUSSIAN        "Так, парни! Вон в том доме - штаб немецкой обороны! Мы должны захватить его!"
+
+REFERENCE           BREAKOUT_PRI_HALFTRACKFULL
+LANG_RUSSIAN        "Берегись! Броневик с фрицами!"
+
+REFERENCE           BREAKOUT_PRI_HOLDBLOODYGROUND
+LANG_RUSSIAN        "Держите эти чертовы позиции, пока не подойдет подкрепление! Это приказ!"
+
+REFERENCE           BREAKOUT_PRI_HOLDUPHERELADS
+LANG_RUSSIAN        "Ждите здесь, парни. Нужно перебить этих минометчиков. Мак-Грегор, взломай дверь!"
+
+REFERENCE           BREAKOUT_PRI_HOLDUPLADS
+LANG_RUSSIAN        "Ждите здесь, парни. Нужно перебить этих минометчиков. Мак-Грегор, взломай дверь!"
+
+REFERENCE           BREAKOUT_PRI_KEEPMOVING
+LANG_RUSSIAN        "Вперед! Не останавливаться!"
+
+REFERENCE           BREAKOUT_PRI_KILLTANK
+LANG_RUSSIAN        "Сержант Дэвис! Зайдите слева и разнесите этот танк! Бегом!"
+
+REFERENCE           BREAKOUT_PRI_KILLTANKNAG
+LANG_RUSSIAN        "Сержант Дэвис! Взять взрывчатку и прилепить ее к тому танку! Вперед!"
+
+REFERENCE           BREAKOUT_PRI_LIKEWISEPRIVATE
+LANG_RUSSIAN        "Сержант Дэвис! Взять взрывчатку и прилепить ее к тому танку! Вперед!"
+
+REFERENCE           BREAKOUT_PRI_LORRYOFJERRIES
+LANG_RUSSIAN        "Сержант Дэвис! Взять взрывчатку и прилепить ее к тому танку! Вперед!"
+
+REFERENCE           BREAKOUT_PRI_MACIWANTCHARGERS
+LANG_RUSSIAN        "Сержант Дэвис! Взять взрывчатку и прилепить ее к тому танку! Вперед!"
+
+REFERENCE           BREAKOUT_PRI_MINDTHATHALFTRACK
+LANG_RUSSIAN        "Берегись, броневик!"
+
+REFERENCE           BREAKOUT_PRI_MINDTHATPANZER
+LANG_RUSSIAN        "Берегись, броневик!"
+
+REFERENCE           BREAKOUT_PRI_REGROUPLADS
+LANG_RUSSIAN        "Ко мне, парни! Сюда!"
+
+REFERENCE           BREAKOUT_PRI_REGROUPONMY
+LANG_RUSSIAN        "Ко мне, парни! Сюда!"
+
+REFERENCE           BREAKOUT_PRI_REGROUPOUTBACK
+LANG_RUSSIAN        "Ладно, отходим! Шевелись!"
+
+REFERENCE           BREAKOUT_PRI_SOMUCHFOREASY
+LANG_RUSSIAN        "Ладно, отходим! Шевелись!"
+
+REFERENCE           BREAKOUT_PRI_SPREADOUT
+LANG_RUSSIAN        "Ладно, отходим! Шевелись!"
+
+REFERENCE           BREAKOUT_PRI_TAKECOVERBARN
+LANG_RUSSIAN        "В укрытие! К сараю! Двигай!"
+
+REFERENCE           BREAKOUT_PRI_TAKEFIELDHQ
+LANG_RUSSIAN        "Молодцы, ребята! Вперед, нужно захватить полевой штаб на севере!"
+
+REFERENCE           BREAKOUT_PRI_TAKENOBJECTIVE
+LANG_RUSSIAN        "Это 'Кинг-6'. 'Изи-6', цель уничтожена к чертовой матери!"
+
+REFERENCE           BREAKOUT_PRI_WATCHSTRUCTURES
+LANG_RUSSIAN        "Это 'Кинг-6'. 'Изи-6', цель уничтожена к чертовой матери!"
+
+REFERENCE           BREAKOUT_PRI_WEDIDIT
+LANG_RUSSIAN        "Мы это сделали, парни! Отличная работа, вашу мать!"
+
+REFERENCE           BREAKOUT_PRI_WHATISIT
+LANG_RUSSIAN        "Мы это сделали, парни! Отличная работа, вашу мать!"
+
+REFERENCE           BREAKOUT_SMOKEATTACK_WARNING
+LANG_RUSSIAN        "Немецкая дымовая завеса! Вести огонь строго по целям! Каждый выстрел на счету!"
+
+REFERENCE           BRITISH_ARTY_BATTERYUNAVAIL
+LANG_RUSSIAN        "Не можем вести огонь! Прием."
+
+REFERENCE           BRITISH_ARTY_CANTFIREONTHAT
+LANG_RUSSIAN        "Мы не можем туда стрелять! Прием."
+
+REFERENCE           BRITISH_ARTY_FRIENDLYCLOSE
+LANG_RUSSIAN        "Слишком близко к нашим позициям! Прием."
+
+REFERENCE           BRITISH_ARTY_NOFIREAVAIL
+LANG_RUSSIAN        "Закончились снаряды. Ждите. Прием."
+
+REFERENCE           BRITISH_ARTY_NOMOREFIRES
+LANG_RUSSIAN        "У нас закончились снаряды! Прием."
+
+REFERENCE           BRITISH_ARTY_NOTPROPERTARGET
+LANG_RUSSIAN        "Это ошибка! Прием."
+
+REFERENCE           BRITISH_ARTY_NOTVALIDTARGET
+LANG_RUSSIAN        "Неверная цель! Прием."
+
+REFERENCE           BRITISH_ARTY_ONTHEWAY
+LANG_RUSSIAN        "Вас понял, прием."
+
+REFERENCE           BRITISH_ARTY_REQUESTNEW
+LANG_RUSSIAN        "Никак нет, запрашиваю новую цель! Прием."
+
+REFERENCE           BRITISH_ARTY_SHOTOVER
+LANG_RUSSIAN        "Огонь! Прием."
+
+REFERENCE           BRITISH_ARTY_STANDBYRELOAD
+LANG_RUSSIAN        "Подожди, перезаряжаем орудия! Прием."
+
+REFERENCE           BRITISH_ARTY_TOOCLOSE
+LANG_RUSSIAN        "Никак нет! Вы слишком близко к цели! Прием."
+
+REFERENCE           BRITISH_ARTY_WAITFORRELOAD
+LANG_RUSSIAN        "Ждите, перезаряжаем орудия! Прием."
+
+REFERENCE           BRITISH_ARTY_YOUREMAD
+LANG_RUSSIAN        "Вы сдурели! Там свои! Прием."
+
+REFERENCE           CITYHALL_RS2_COUNTERATTACK
+LANG_RUSSIAN        "Это контратака!"
+
+REFERENCE           CITYHALL_VSK_ATALLCOSTS
+LANG_RUSSIAN        "Товарищи, наша главная цель - здание Горсовета. Его нужно захватить любой ценой!"
+
+REFERENCE           CITYHALL_VSK_ITSOVER
+LANG_RUSSIAN        "Все!"
+
+REFERENCE           CITYHALL_VSK_OPENTHATDOOR
+LANG_RUSSIAN        "Козлов, выбей ту дверь."
+
+REFERENCE           CITYHALL_VSK_TAKENIT
+LANG_RUSSIAN        "Мы захватили здание! Поздравляю, товарищи! Это победа. Можете отдохнуть."
+
+REFERENCE           CITYHALL_VSK_THANKGOD
+LANG_RUSSIAN        "Слава Богу, это все!"
+
+REFERENCE           CITYHALL_VSK_THEYARERETREATING
+LANG_RUSSIAN        "Они отступают!"
+
+REFERENCE           CITYHALL_VSK_THRUDOOR
+LANG_RUSSIAN        "Так, заходим здесь. Нужно зачистить здание! Вперед, товарищи!"
+
+REFERENCE           CITYHALL_VSK_TOMORROW
+LANG_RUSSIAN        "Завтра может так не повезти."
+
+REFERENCE           CITYHALL_VSK_WEMUSTHOLD
+LANG_RUSSIAN        "Быстрее, товарищи! Держаться! Отбросьте фашистов!"
+
+REFERENCE           COMMISSAR_CHARGE_ATTACK
+LANG_RUSSIAN        "В бой! В АТАКУ!"
+
+REFERENCE           COMMISSAR_CHARGE_BETRAYER
+LANG_RUSSIAN        "Предатель! Умри!"
+
+REFERENCE           COMMISSAR_CHARGE_CHARGETHOSE
+LANG_RUSSIAN        "Займи эту вражескую позицию, дубина! Пошел туда! Шевелись!"
+
+REFERENCE           COMMISSAR_CHARGE_COWARDS
+LANG_RUSSIAN        "Всех трусов лично расстреляю!"
+
+REFERENCE           COMMISSAR_CHARGE_DESERTERS
+LANG_RUSSIAN        "Нет пощады дезертирам!"
+
+REFERENCE           COMMISSAR_CHARGE_DIETRAITOR
+LANG_RUSSIAN        "Умри, предатель!"
+
+REFERENCE           COMMISSAR_CHARGE_DOG
+LANG_RUSSIAN        "Изменник!"
+
+REFERENCE           COMMISSAR_CHARGE_FINALWARNING
+LANG_RUSSIAN        "Это последнее предупреждение!"
+
+REFERENCE           COMMISSAR_CHARGE_KEEPFORWARD
+LANG_RUSSIAN        "Вперед!"
+
+REFERENCE           COMMISSAR_CHARGE_KILLFASCISTS
+LANG_RUSSIAN        "Смерть оккупантам! Никакой жалости к фашистам!"
+
+REFERENCE           COMMISSAR_CHARGE_MOVECOWARD
+LANG_RUSSIAN        "Вперед, трус!"
+
+REFERENCE           COMMISSAR_CHARGE_NOFALLINGBACK
+LANG_RUSSIAN        "Не отступать! Не сдаваться!"
+
+REFERENCE           COMMISSAR_CHARGE_READY
+LANG_RUSSIAN        "Товарищи! За Родину, за Сталина! Готовся!"
+
+REFERENCE           COMMISSAR_CHARGE_SHOOTYOU
+LANG_RUSSIAN        "Вперед! Или я сам тебя пристрелю!"
+
+REFERENCE           CROSS_BS1_BEGLADTO
+LANG_RUSSIAN        "Есть, капитан, отлично!"
+
+REFERENCE           CROSS_BS1_LOOKAMBUSH
+LANG_RUSSIAN        "Осторожно! Засада!"
+
+REFERENCE           CROSS_BS1_PVTWILSON
+LANG_RUSSIAN        "Рядовой Уилсон, позывной 'Бейкер', сэр."
+
+REFERENCE           CROSS_BS1_THATSGOTHIM
+LANG_RUSSIAN        "Так его!"
+
+REFERENCE           CROSS_BS1_YESSIR
+LANG_RUSSIAN        "Так точно, сэр!"
+
+REFERENCE           CROSS_BS2_MG42
+LANG_RUSSIAN        "MG42 в окне!"
+
+REFERENCE           CROSS_BS2_SHOULDRUN
+LANG_RUSSIAN        "Бежим!"
+
+REFERENCE           CROSS_BS3_BLOWUSAWAY
+LANG_RUSSIAN        "Он нас сейчас в лепешку раскатает!"
+
+REFERENCE           CROSS_BS3_FIRSTTIGER
+LANG_RUSSIAN        "По дороге с севера подходит 'Тигр'!"
+
+REFERENCE           CROSS_BS3_GONNAKILLUS
+LANG_RUSSIAN        "Вот теперь нам крышка!"
+
+REFERENCE           CROSS_BS3_HOUSEISCLEAR
+LANG_RUSSIAN        "В доме все чисто!"
+
+REFERENCE           CROSS_BS4_DOWEDO
+LANG_RUSSIAN        "Что же делать?!"
+
+REFERENCE           CROSS_BS4_FALLINGBACK
+LANG_RUSSIAN        "Они отступают! Перекресток наш!"
+
+REFERENCE           CROSS_BS4_GETINBARN
+LANG_RUSSIAN        "Дэвис! Используй сарай как прикрытие! Давай, ШЕВЕЛИСЬ!"
+
+REFERENCE           CROSS_BS4_RECON
+LANG_RUSSIAN        "Осторожно, парни! Тут пулемет!"
+
+REFERENCE           CROSS_COUNTERATTACK_WARNING2
+LANG_RUSSIAN        "Гансы приближаются с запада!"
+
+REFERENCE           CROSS_COUNTERATTACK_WARNING
+LANG_RUSSIAN        "В атаку! Противник движется по дороге!"
+
+REFERENCE           CROSS_PRI_AMBUSHHOUSE
+LANG_RUSSIAN        "Сержант Дэвис, занять вон то здание сзади! Вперед!"
+
+REFERENCE           CROSS_PRI_BARNRADIO
+LANG_RUSSIAN        "Сержант Дэвис! Найдите в сарае вражеский радиопередатчик и уничтожьте его! "
+
+REFERENCE           CROSS_PRI_CHECKBARN
+LANG_RUSSIAN        "Хорошо. Теперь проверьте сарай."
+
+REFERENCE           CROSS_PRI_CLEARTHEAREA
+LANG_RUSSIAN        "Рядовой, внимание. Нужно зачистить все вокруг этого перекрестка. А вы, ребята, нам поможете."
+
+REFERENCE           CROSS_PRI_COUNTERATTACK
+LANG_RUSSIAN        "Занимайте оборону, парни! Мы должны удержать перекресток!"
+
+REFERENCE           CROSS_PRI_COVERINGFIRE
+LANG_RUSSIAN        "Прикройте его!"
+
+REFERENCE           CROSS_PRI_CROSSROADISOBJECTIVE
+LANG_RUSSIAN        "Нам нужен вон тот перекресток."
+
+REFERENCE           CROSS_PRI_DAVISFARMHOUSE
+LANG_RUSSIAN        "Дэвис! Возьми несколько человек и проверь, нет ли в доме фрицев."
+
+REFERENCE           CROSS_PRI_DAVISSTRIKE
+LANG_RUSSIAN        "Дэвис! Огонь по зданиям слева!"
+
+REFERENCE           CROSS_PRI_ENEMYHALFTRACK
+LANG_RUSSIAN        "Вражеский броневик!"
+
+REFERENCE           CROSS_PRI_FARMHOUSECONTROLS
+LANG_RUSSIAN        "С той фермы отлично простреливается перекресток."
+
+REFERENCE           CROSS_PRI_FARMMG42
+LANG_RUSSIAN        "Ставим дымовую завесу и заходим внутрь! Захватить дом! Вперед!"
+
+REFERENCE           CROSS_PRI_FINDATWEAPON
+LANG_RUSSIAN        "Сержант Дэвис! Найди подходящие оружие и уничтожь этот танк. Вперед!"
+
+REFERENCE           CROSS_PRI_FLANKBUILDING
+LANG_RUSSIAN        "Зайди слева! Пройди через это здание! Заткни его, черт возьми!"
+
+REFERENCE           CROSS_PRI_FRIENDLYLINES
+LANG_RUSSIAN        "Назад, на прежние позиции! Держаться вместе!"
+
+REFERENCE           CROSS_PRI_GETBEHINDSOMETHING
+LANG_RUSSIAN        "В укрытие! Противник, со стороны перекрестка!"
+
+REFERENCE           CROSS_PRI_GODBLESS
+LANG_RUSSIAN        "Господи! Благослови Королевскую авиацию.!"
+
+REFERENCE           CROSS_PRI_HALFTRACK
+LANG_RUSSIAN        "Броневик!"
+
+REFERENCE           CROSS_PRI_HALFTRACKKILL
+LANG_RUSSIAN        "Рядовой, разберись с этим броневиком!"
+
+REFERENCE           CROSS_PRI_INTROBRIEF
+LANG_RUSSIAN        "Внимание! Нам приказано взять под контроль перекресток в этой деревне и удержать его до прибытия наших. Пошли!"
+
+REFERENCE           CROSS_PRI_JERRYTRUCK
+LANG_RUSSIAN        "Грузовик с фрицами!"
+
+REFERENCE           CROSS_PRI_KEEPQUIET
+LANG_RUSSIAN        "Тихо!"
+
+REFERENCE           CROSS_PRI_LISTENUP
+LANG_RUSSIAN        "Тихо!"
+
+REFERENCE           CROSS_PRI_MEETCONVOY
+LANG_RUSSIAN        "Так, движемся к перекрестку! Пошли!"
+
+REFERENCE           CROSS_PRI_OUTRO
+LANG_RUSSIAN        "Отлично, парни. Мы должны провести эту колонну через следующий город. На севере заметили бронетехнику фрицев, так что будьте начеку! Выступаем! "
+
+REFERENCE           CROSS_PRI_PULLINGOUT
+LANG_RUSSIAN        "Парни внимание! Мы отходим!"
+
+REFERENCE           CROSS_PRI_RUNWHENISAY
+LANG_RUSSIAN        "Бежать можно, только когда я отдам приказ! Не раньше, мать вашу!"
+
+REFERENCE           CROSS_PRI_SHUTIT
+LANG_RUSSIAN        "Заткнись!"
+
+REFERENCE           CROSS_PRI_SPOTOFLUCK
+LANG_RUSSIAN        "Нам повезло!"
+
+REFERENCE           CROSS_PRI_STAYBACK
+LANG_RUSSIAN        "Пулемет! Назад!"
+
+REFERENCE           CROSS_PRI_USEMG
+LANG_RUSSIAN        "Сержант Дэвис, к пулемету! Бегом!"
+
+REFERENCE           CROSS_TIGERTANK
+LANG_RUSSIAN        "'Тигр'! В укрытие!"
+
+REFERENCE           CROSS_TIGERTANK2
+LANG_RUSSIAN        "Мать-перемать! 'Тигр'!"
+
+REFERENCE           DECOYTOWN_BRV2_ALMOSTINPLACE
+LANG_RUSSIAN        "(радио) ‘Кинг-5’, батарея почти на месте, приготовиться!"
+
+REFERENCE           DECOYTOWN_BRV2_BATTERYOCCUPIED
+LANG_RUSSIAN        "(радио) ‘Кинг-5’, это ‘Квин-6’. Отмена! Батарея блокирована, удерживайте позицию! Вы не одни на этой войне, конец связи!"
+
+REFERENCE           DECOYTOWN_BRV2_GOAHEADKINGFIVE
+LANG_RUSSIAN        "(радио) Это 'Квин-6'! 'Кинг-5', вперед!"
+
+REFERENCE           DECOYTOWN_BRV2_INLUCK
+LANG_RUSSIAN        "(радио) Вам везет, 'Кинг-5'! 'Бейкер-6' готов открыть огонь, ждет целеуказания!"
+
+REFERENCE           DECOYTOWN_BRV2_PREVENTKRAUTS
+LANG_RUSSIAN        "(радио) Отмена, ‘Кинг-5’! Вам приказано не допусить прорыва фрицев через минные поля! Батарея репозиционируется для огня! Отбой!"
+
+REFERENCE           DECOYTOWN_BRV2_STILLBUSY
+LANG_RUSSIAN        "(радио) ‘Кинг-5’, приготовиться! Батарея еще занята,  вы предоставлены сами себе! Конец связи!"
+
+REFERENCE           DECOYTOWN_BRV2_WORKINGONIT
+LANG_RUSSIAN        "(радио) ‘Кинг-5’, приготовиться, мы в процессе! Конец связи!"
+
+REFERENCE           DECOYTOWN_BS1_GOTTHEBASTARDS
+LANG_RUSSIAN        "Бегут, сукины дети! Не прекращать огонь!"
+
+REFERENCE           DECOYTOWN_BS1_KRAUTSALREADYHERE
+LANG_RUSSIAN        "Фрицы уже здесь! Готовьтесь к ближнему бою!"
+
+REFERENCE           DECOYTOWN_BS2_BREAKWESTFLANK
+LANG_RUSSIAN        "Они хотят прорваться через западный фланг! Остановить противника!"
+
+REFERENCE           DECOYTOWN_BS2_ONETANKNORTHWEST
+LANG_RUSSIAN        "Остался один танк на северо-западе!"
+
+REFERENCE           DECOYTOWN_BS2_ONETANKSOUTHWEST
+LANG_RUSSIAN        "Кто-нибудь, обойдите этот танк с юго-запада!"
+
+REFERENCE           DECOYTOWN_BS2_TANKSTOSOUTHWEST
+LANG_RUSSIAN        "Гансовы танки подходят с юго-запада!"
+
+REFERENCE           DECOYTOWN_BS2_YESSIR
+LANG_RUSSIAN        "Так точно, сэр!"
+
+REFERENCE           DECOYTOWN_BS3_DEFENDNORTHFOOT
+LANG_RUSSIAN        "Северный фланг придется защищать в пешем строю! Вперед!"
+
+REFERENCE           DECOYTOWN_BS3_FLAKGONE
+LANG_RUSSIAN        "Черт! Зенитка замолчала! Теперь их машины не остановить!"
+
+REFERENCE           DECOYTOWN_BS3_NORTHWESTCOMEON
+LANG_RUSSIAN        "Черт, еще гансы с северо-запада!"
+
+REFERENCE           DECOYTOWN_BS3_ONETANKSOUTH
+LANG_RUSSIAN        "Еще один танк с юга! Разберись с ним!"
+
+REFERENCE           DECOYTOWN_BS3_SWDONTLETTHRU
+LANG_RUSSIAN        "Фрицы с юго-западной стороны! Не дайте им пройти!"
+
+REFERENCE           DECOYTOWN_BS3_TANKSTONORTHWEST
+LANG_RUSSIAN        "Танки с северо-запада! Убрать их!"
+
+REFERENCE           DECOYTOWN_BS4_CANTCOVERNORTH
+LANG_RUSSIAN        "Дэвис! Те зенитки не простреливают северные подходы! Нам придется защищать северный фланг в пешем строю!"
+
+REFERENCE           DECOYTOWN_BS4_ONETANKWEST
+LANG_RUSSIAN        "Разделайтесь с танком с западной стороны !"
+
+REFERENCE           DECOYTOWN_BS4_SOUTHERNAPPROACH
+LANG_RUSSIAN        "Немцы на южных подходах!"
+
+REFERENCE           DECOYTOWN_BS4_TANKSTOSOUTH
+LANG_RUSSIAN        "Вражеские танки подходят с юга!"
+
+REFERENCE           DECOYTOWN_MCG_ALREADYONIT
+LANG_RUSSIAN        "Понял, сэр!"
+
+REFERENCE           DECOYTOWN_MCG_BOUTBLOODYTIME
+LANG_RUSSIAN        "Давно пора... Девис! Возьми бинокль и сообщай координаты!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME
+LANG_RUSSIAN        "'Квин-6', это 'Кинг-5'. Как меня слышите, прием!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME2
+LANG_RUSSIAN        "'Кинг-5' вызывает 'Квин-6'. 'Квин-6', выходите на связь!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME3
+LANG_RUSSIAN        "'Кинг-5' вызывает 'Квин-6'. Вы там живы? Прием!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME4
+LANG_RUSSIAN        "'Кинг-5' вызывает 'Квин-6'! 'Квин-6', выходите на связь, прием!!!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME5
+LANG_RUSSIAN        "Вызываю 'Квин-6'! 'Кинг-5' просит артподдержку! Мы без нее тут ноги протянем! Прием!"
+
+REFERENCE           DECOYTOWN_MCG_DIDNTHAVETIME
+LANG_RUSSIAN        "Вызываю 'Квин-6'! 'Кинг-5' просит артподдержку! Мы без нее тут ноги протянем! Прием!"
+
+REFERENCE           DECOYTOWN_MCG_FORGETFLAK
+LANG_RUSSIAN        "Сержант Дэвис! Плюньте на зенитку! Они заходят с северного фланга, мы должны выдвигаться туда!"
+
+REFERENCE           DECOYTOWN_MCG_FULLOFGOODNEWS
+LANG_RUSSIAN        "Сержант Дэвис! Плюньте на зенитку! Они заходят с северного фланга, мы должны выдвигаться туда!"
+
+REFERENCE           DECOYTOWN_MCG_LASTOFTHEHUNS
+LANG_RUSSIAN        "Похоже, это был последний, а, Дэвис?"
+
+REFERENCE           DECOYTOWN_MCG_LETJERRIESTHRU
+LANG_RUSSIAN        "'Квин-6', если нас не поддержат огнем, нам придется отступить, и гансы смогут пройти! Прием!"
+
+REFERENCE           DECOYTOWN_MCG_NEEDARTILLERYSUPPORT
+LANG_RUSSIAN        "Квин-6, нужна артподдержка! На нас прут немецкие танки! Гансы вот-вот нас накроют!"
+
+REFERENCE           DECOYTOWN_MCG_NOWGOOD
+LANG_RUSSIAN        "‘Квин-6’, прикройте мне треклятую задницу! Сейчас самое время, прием!"
+
+REFERENCE           DECOYTOWN_MCG_QUEENSIX
+LANG_RUSSIAN        "'Квин-6', это 'Кинг-5', конец связи!"
+
+REFERENCE           DECOYTOWN_MCG_RALLYPOINTFOX
+LANG_RUSSIAN        "'Квин-6', это 'Кинг-5', противник уже у сборного пункта! Нужна артподдержка, прием!"
+
+REFERENCE           DECOYTOWN_MCG_TELLROMMEL
+LANG_RUSSIAN        "Передавай привет Роммелю от злых парней из 7-й дивизии!"
+
+REFERENCE           DECOYTOWN_MCG_TIMETOARTY
+LANG_RUSSIAN        "‘Квин-6’, это ‘Кинг-5’! Сколько нам еще ждать артподдержки, вашу мать, прием!"
+
+REFERENCE           DECOYTOWN_MCG_TOWNSOIMPORTANT
+LANG_RUSSIAN        "‘Квин-6’, это ‘Кинг-5’! Сколько нам еще ждать артподдержки, вашу мать, прием!"
+
+REFERENCE           DECOYTOWN_MCG_USEBINOC
+LANG_RUSSIAN        "Давай, Дэвис! Бери чертов бинокль и дай нам парочку координат!"
+
+REFERENCE           DECOYTOWN_MCG_USEBINOC2
+LANG_RUSSIAN        "Дэвис! Артиллерийские рассчеты ждут! Бери бинокль, чтоб тебя!"
+
+REFERENCE           DECOYTOWN_MCG_WHEREARTY
+LANG_RUSSIAN        "‘Квин-6’, где ваша гребаная артиллерия, прием!"
+
+REFERENCE           DECOYTOWN_PRI_APPROACHINGWEST
+LANG_RUSSIAN        "Гансы заходят с запада!"
+
+REFERENCE           DECOYTOWN_PRI_CHECKSTATUSOFGUN
+LANG_RUSSIAN        "Мак-Грегор, проверь, батарея готова вести огонь?"
+
+REFERENCE           DECOYTOWN_PRI_CHOKEPOINT
+LANG_RUSSIAN        "Мак-Грегор, проверь, батарея готова вести огонь?"
+
+REFERENCE           DECOYTOWN_PRI_DRIVINGOFF
+LANG_RUSSIAN        "7-ая бронетанковая занялась остатками немцев! Самое время, да?"
+
+REFERENCE           DECOYTOWN_PRI_ENEMYREINFORCEMENTS
+LANG_RUSSIAN        "Большие силы противника заходят с юго-запада!"
+
+REFERENCE           DECOYTOWN_PRI_ENEMYTOSOUTH
+LANG_RUSSIAN        "Противник с юга!"
+
+REFERENCE           DECOYTOWN_PRI_FLAKWEST
+LANG_RUSSIAN        "Дэвис! С западной стороны есть еще одна зенитка. Двигай туда! Шевелись!"
+
+REFERENCE           DECOYTOWN_PRI_FLAKWEST2
+LANG_RUSSIAN        "Дэвис! Стреляй по танкам из орудия на западной стороне!"
+
+REFERENCE           DECOYTOWN_PRI_GETTOFLAK
+LANG_RUSSIAN        "Сержант Дэвис! Примите командование орудием и остановите танки!"
+
+REFERENCE           DECOYTOWN_PRI_GETTOFLAK2
+LANG_RUSSIAN        "Дэвис! Вперед, к орудию! Стреляй по танкам!"
+
+REFERENCE           DECOYTOWN_PRI_JERRYTANKSWEST
+LANG_RUSSIAN        "Немецкие танки с запада!"
+
+REFERENCE           DECOYTOWN_PRI_KRAUTMGSFIRING
+LANG_RUSSIAN        "Рядовой Аллан! Рядовой Карвер! К немецким пулеметам, бегом!"
+
+REFERENCE           DECOYTOWN_PRI_MOREENEMYARMOR
+LANG_RUSSIAN        "Еще бронетехника с северо-западной стороны!"
+
+REFERENCE           DECOYTOWN_PRI_MOREGERMANUNITS
+LANG_RUSSIAN        "Еще немцы! Заходят с юга!"
+
+REFERENCE           DECOYTOWN_PRI_MOREJERRIES
+LANG_RUSSIAN        "Новые фрицы заходят с юго-запада!"
+
+REFERENCE           DECOYTOWN_PRI_REINFORCEMENTSEAST
+LANG_RUSSIAN        "Крупное формирование приближается с восточной стороны! Следите за огнем!"
+
+REFERENCE           DECOYTOWN_PRI_ROOFTOP
+LANG_RUSSIAN        "Сержант Дэвис! Займите с Мак-Грегором крышу любого из этих зданий и направляйте огонь!"
+
+REFERENCE           DECOYTOWN_PRI_ROOFTOP2
+LANG_RUSSIAN        "Дэвис! Вперед, на крышу одного из этих домов! Нужно скорректировать артиллерийский огонь!"
+
+REFERENCE           DECOYTOWN_PRI_SOUTHWESTENEMY
+LANG_RUSSIAN        "С юго-запада! Крупные силы!"
+
+REFERENCE           DECOYTOWN_PRI_TAKEUPPOSITIONS
+LANG_RUSSIAN        "Занять позиции по периметру! Вперед!"
+
+REFERENCE           DECOYTOWN_PRI_TANKSTOWEST
+LANG_RUSSIAN        "Разберитесь с танками с западной стороны!"
+
+REFERENCE           DECOYTOWN_PRI_USEBINOC
+LANG_RUSSIAN        "Дэвис! Бери бинокль и дай Мак-Грегору парочку координат для огня!"
+
+REFERENCE           DECOYTOWN_PRI_USEBINOC2
+LANG_RUSSIAN        "Дэвис! Смотри в бинокль! Наведи артиллерию на цель!"
+
+REFERENCE           DECOYTOWN_PRI_USEBINOC3
+LANG_RUSSIAN        "Дэвис! Смотри в бинокль и передавай координаты Мак-Грегору!"
+
+REFERENCE           DECOYTRENCH_BS1_NEEDEDINTOWN
+LANG_RUSSIAN        "Нам нужно в город, сэр! Танки гансов на подходе к нашим восточным позициям!"
+
+REFERENCE           DECOYTRENCH_BS1_YESSIR
+LANG_RUSSIAN        "Так точно!"
+
+REFERENCE           DECOYTRENCH_BS2_YESSIRBUNKERDOOR
+LANG_RUSSIAN        "Так точно, сэр!"
+
+REFERENCE           DECOYTRENCH_BS4_GETBUNKEROPEN
+LANG_RUSSIAN        "Взорвите эту дверь, живо!"
+
+REFERENCE           DECOYTRENCH_BS4_LINKUP
+LANG_RUSSIAN        "Давай, Дэвис, нужно добраться до Прайса с Мак-Грегором!"
+
+REFERENCE           DECOYTRENCH_BS4_PLANTEXP3
+LANG_RUSSIAN        "Дэвис! Взорви эту пушку!"
+
+REFERENCE           DECOYTRENCH_BS4_PLANTEXP
+LANG_RUSSIAN        "Дэвис! Взорви эту зенитную пушку!"
+
+REFERENCE           DECOYTRENCH_BS4_PLANTEXP2
+LANG_RUSSIAN        "Уничтожить орудие! Взорвите его!"
+
+REFERENCE           DECOYTRENCH_BS4_SUPPLYDEPOT
+LANG_RUSSIAN        "'Квин-6', это 'Кинг-6'. Вражеские танки выезжают. Мы атакуем их. Прием!"
+
+REFERENCE           DECOYTRENCH_BS4_WIPEOUT
+LANG_RUSSIAN        "Отлично, ребята! Наши приманки задержат танки на некоторое время, а мы пока займемся их припасами. Вперед!"
+
+REFERENCE           DECOYTRENCH_MCG_BUT
+LANG_RUSSIAN        "Но..."
+
+REFERENCE           DECOYTRENCH_MCG_STUPIDMAPS
+LANG_RUSSIAN        "У нас нет времени, чтобы подбирать всякие идиотские карты!"
+
+REFERENCE           DECOYTRENCH_MCG_WEGOTTOMOVE
+LANG_RUSSIAN        "Живей, пора идти дальше!"
+
+REFERENCE           DECOYTRENCH_MCG_WHATTHEBLOODYHELL
+LANG_RUSSIAN        "А я что, по-твоему, делаю?"
+
+REFERENCE           DECOYTRENCH_PRI_BLOODYHARDFIGHT
+LANG_RUSSIAN        "Ну, сейчас здесь будет жарко, парни! "
+
+REFERENCE           DECOYTRENCH_PRI_BUNKERS
+LANG_RUSSIAN        "Дэвис! Взрывай блиндажи!"
+
+REFERENCE           DECOYTRENCH_PRI_BUNKERS2
+LANG_RUSSIAN        "Взрывай блиндажи, Дэвис!"
+
+REFERENCE           DECOYTRENCH_PRI_CHECKBUNKER
+LANG_RUSSIAN        "Дэвис! Поищи документы в блиндаже!"
+
+REFERENCE           DECOYTRENCH_PRI_GETINBRENCARRIER
+LANG_RUSSIAN        "Дэвис, Мак-Грегор! На самоходку, быстро! Здесь все!"
+
+REFERENCE           DECOYTRENCH_PRI_GIVEDAVISCOVER
+LANG_RUSSIAN        "Второй отряд - впереееед! Прикроем Дэвиса и его парней! "
+
+REFERENCE           DECOYTRENCH_PRI_GOODTOSEE
+LANG_RUSSIAN        "Дэвис! Все в порядке?"
+
+REFERENCE           DECOYTRENCH_PRI_INTHEBUNKER
+LANG_RUSSIAN        "Дэвис, в блиндаж, пошли! Смотреть в оба! Ищем вражеские документы."
+
+REFERENCE           DECOYTRENCH_PRI_NOTBADDAVIS
+LANG_RUSSIAN        "Неплохо, Дэвис. Это пригодится."
+
+REFERENCE           DECOYTRENCH_PRI_SHOOTFUEL
+LANG_RUSSIAN        "Дэвис! Стреляй по бочкам с горючим!"
+
+REFERENCE           DECOYTRENCH_PRI_SHOOTFUEL2
+LANG_RUSSIAN        "Дэвис! Бочки с горючим... стреляй по ним!"
+
+REFERENCE           DECOYTRENCH_PRI_SHOOTFUEL3
+LANG_RUSSIAN        "Еще бочки, Дэвис!"
+
+REFERENCE           DECOYTRENCH_PRI_SHUTITMAC
+LANG_RUSSIAN        "Заткнись, Мак-Грегор!"
+
+REFERENCE           DECOYTRENCH_PRI_KEEPMOUTHSHUT
+LANG_RUSSIAN        "Я сказал, заткни хлебало, рядовой!"
+
+REFERENCE           DECOYTRENCH_PRI_TAKEOUTAMMO
+LANG_RUSSIAN        "Дэвис! Уничтожить боеприпасы и горючее немцев. Вперед! Мак-Грегор! Смотри по сторонам!"
+
+REFERENCE           DECOYTRENCH_STOPMG
+LANG_RUSSIAN        "Дэвис! Займись этими пулеметами!"
+
+REFERENCE           DECOYTRENCH_STOPMG2
+LANG_RUSSIAN        "Дэвис! Надо заполучить эти  MG42!"
+
+REFERENCE           DECOYTRENCH_CLEARTHOSEBUNKERS
+LANG_RUSSIAN        "Захватить эти укрепления!"
+
+REFERENCE           DEMOLITION_RS1_ABOUTTOBLOW
+LANG_RUSSIAN        "Сейчас рванет! Все быстро из здания!"
+
+REFERENCE           DEMOLITION_RS1_BARRICADED
+LANG_RUSSIAN        "Черт! Они соорудили баррикаду наверху!"
+
+REFERENCE           DEMOLITION_RS1_COUNTINGONUS
+LANG_RUSSIAN        "Оставаться на местах, пока не прибудет подкрепление! В медпункте на Солнечной рассчитывают на нас. Остановим фашистов!"
+
+REFERENCE           DEMOLITION_RS1_DIRTY
+LANG_RUSSIAN        "Бегите, грязные немецкие ублюдки!"
+
+REFERENCE           DEMOLITION_RS1_DRIVETHEMBACK
+LANG_RUSSIAN        "За ними, товарищи! Отбросим их!"
+
+REFERENCE           DEMOLITION_RS1_FALLINGBACK
+LANG_RUSSIAN        "Они отступают! В атаку!"
+
+REFERENCE           DEMOLITION_RS1_FINALORDERS
+LANG_RUSSIAN        "Дорохов, Козлов - идите к майору Зубову, доложите обстановку! А мы тут пока подготовимся на случай контратаки."
+
+REFERENCE           DEMOLITION_RS1_HELPUSOUT
+LANG_RUSSIAN        "Козлов, возьми у них взрывчатку и приступай!"
+
+REFERENCE           DEMOLITION_RS1_HOWTOSURRENDER
+LANG_RUSSIAN        "Взорвем их к чертовой матери! Взрывчатку сюда, скорее!"
+
+REFERENCE           DEMOLITION_RS1_HURRYCOMRADES
+LANG_RUSSIAN        "Быстрее, быстрее!"
+
+REFERENCE           DEMOLITION_RS1_MASSING
+LANG_RUSSIAN        "Немцы готовятся к контратаке! Приготовьтесь!"
+
+REFERENCE           DEMOLITION_RS1_NEGOTIATE
+LANG_RUSSIAN        "Вот как мы отвечаем фашистам, товарищи!"
+
+REFERENCE           DEMOLITION_RS1_SOIL
+LANG_RUSSIAN        "Жри грязь! Это русская земля!"
+
+REFERENCE           DEMOLITION_RS1_WAITCLOSE
+LANG_RUSSIAN        "Спокойно, товарищи! Сейчас они подойдут поближе!"
+
+REFERENCE           DEMOLITION_RS3_BORSCHT
+LANG_RUSSIAN        "Ближе? Если подпустить их еще ближе, они учуят борщ, который мы ели!"
+
+REFERENCE           DEMOLITION_RS3_GOTSOMETNT
+LANG_RUSSIAN        "Вот и динамит!"
+
+REFERENCE           DEMOLITION_RS3_KEEPAFTERTHEM
+LANG_RUSSIAN        "За ними, не дайте им уйти!"
+
+REFERENCE           DEMOLITION_RS3_LETSGOLETSGO
+LANG_RUSSIAN        "Живей, живей!"
+
+REFERENCE           DEMOLITION_RS3_MAINSUPPORTS
+LANG_RUSSIAN        "Установи заряды на несущих опорах, быстро!"
+
+REFERENCE           DEMOLITION_RS3_OWNBLDG
+LANG_RUSSIAN        "Найди себе свое здание, фриц!"
+
+REFERENCE           DEMOLITION_RS3_TEAMONTHEWAY
+LANG_RUSSIAN        "Уничтожайте команду по ходу дела!"
+
+REFERENCE           DEMOLITION_RS3_TOOFEW
+LANG_RUSSIAN        "Нас слишком мало! Надо уходить отсюда, а то нас на клочки порвут!"
+
+REFERENCE           DEMOLITION_RS3_WEIGHSATON
+LANG_RUSSIAN        "Ух...Он весит целую тонну!"
+
+REFERENCE           DEMOLITION_RS4_ASKSURRENDER
+LANG_RUSSIAN        "Может, предложим им сдаться?"
+
+REFERENCE           DEMOLITION_RS4_DAMNTIME
+LANG_RUSSIAN        "Вас только за смертью посылать. Сюда!"
+
+REFERENCE           DEMOLITION_RS4_ENGINEERS
+LANG_RUSSIAN        "Есть, товарищ лейтенант. Подрывники! Сюда со взрывчаткой!"
+
+REFERENCE           DEMOLITION_RS4_GETDOWNNN
+LANG_RUSSIAN        "Танки! Ложись!"
+
+REFERENCE           DEMOLITION_RS4_HERETHEYCOME
+LANG_RUSSIAN        "Вот они! ОГОНЬ!"
+
+REFERENCE           DEMOLITION_RS4_HOLDLINE
+LANG_RUSSIAN        "Держать оборону! Не пропустим фашистов!"
+
+REFERENCE           DEMOLITION_RS4_MOTHERRUSSIA
+LANG_RUSSIAN        "За Родину!"
+
+REFERENCE           DEMOLITION_RS4_MOVEITRUN
+LANG_RUSSIAN        "Бегом! Скорее!"
+
+REFERENCE           DEMOLITION_RS4_RIGHTAWAYLETSGO
+LANG_RUSSIAN        "Есть, товарищ лейтенант! Козлов, пошли!"
+
+REFERENCE           DEMOLITION_RS4_SAFEDISTANCE
+LANG_RUSSIAN        "Заряды установлены. Всем отойти на безопасное расстояние!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORMYDOG
+LANG_RUSSIAN        "А вот это за мою собаку! Держите!! AAAAAAAAAAAAA-"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORMYFATHER
+LANG_RUSSIAN        "Это за моего отца, сукин сын!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORMYMOTHER
+LANG_RUSSIAN        "За мою маму!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORMYSISTER
+LANG_RUSSIAN        "Это вам за сестренку, подлюки!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORVALENTINA
+LANG_RUSSIAN        "Это за Валю!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_GOODDAY
+LANG_RUSSIAN        "Эй, здорово! Оставь и на мою долю кого-нибудь, ладно?!"
+
+REFERENCE           DOWNTOWNASSAULT_RS1_COWARDSRUN
+LANG_RUSSIAN        "Эй, здорово! Оставь и на мою долю кого-нибудь, ладно?!"
+
+REFERENCE           DOWNTOWNASSAULT_RS2_BUILDINGSECURE
+LANG_RUSSIAN        "Да! Здание охраняется!"
+
+REFERENCE           DOWNTOWNASSAULT_RS2_PANZER
+LANG_RUSSIAN        "Танк! Берегись! Всем в укрытие!"
+
+REFERENCE           DOWNTOWNASSAULT_RS3_MOREMEN
+LANG_RUSSIAN        "Танк! Берегись! Всем в укрытие!"
+
+REFERENCE           DOWNTOWNASSAULT_RS3_PANZERTANK
+LANG_RUSSIAN        "Танк!"
+
+REFERENCE           DOWNTOWNASSAULT_RS3_SECONDFLOORCLEAR
+LANG_RUSSIAN        "Второй этаж занят!"
+
+REFERENCE           DOWNTOWNASSAULT_RS3_THEREFALLINGBACK
+LANG_RUSSIAN        "Второй этаж занят!"
+
+REFERENCE           DOWNTOWNASSAULT_RS4_FIRSTFLOOR
+LANG_RUSSIAN        "Второй этаж зачищен!"
+
+REFERENCE           DOWNTOWNASSAULT_RS4_OURCOMRADES
+LANG_RUSSIAN        "Там наших прижали, им нужна помощь!"
+
+REFERENCE           DOWNTOWNASSAULT_RS4_THOSEMEN
+LANG_RUSSIAN        "Они погибли! У нас ничего не выйдет! Мы все тут сдохнем!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_BACKINSOVIETHANDS
+LANG_RUSSIAN        "Дом наш, товарищи! А теперь зачищаем вон то здание! Вперед!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_CITYHALL
+LANG_RUSSIAN        "Товарищи, это кратчайший путь к Горсовету! Вперед!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_CLEARAPT1
+LANG_RUSSIAN        "Товарищи! Отбейте вон то здание справа! Зачистить его, этаж за этажом!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_CLEARAPT2
+LANG_RUSSIAN        "Там в конторе еще есть немцы! Секции в северо-западном углу! Давайте туда и очистите их!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT1
+LANG_RUSSIAN        "Козлов, помоги уничтожить склад! Стреляй по фрицам, пока наши не войдут внутрь!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT2
+LANG_RUSSIAN        "Немцы засели вон в том доме слева! Василий, нужно подавить их огневую точку!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT3
+LANG_RUSSIAN        "Здание слева, Вася! Стреляй по окнам!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT4
+LANG_RUSSIAN        "Стреляй, чтоб они головы не могли поднять! Наши должны добраться до склада!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT5
+LANG_RUSSIAN        "Стреляй, стреляй! Наши уже близко!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_FROMTHESIDE
+LANG_RUSSIAN        "Василий, не лезь в герои, дурак! Надо зайти с другой стороны!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_GERMANHARDPOINT
+LANG_RUSSIAN        "Мы атакуем немецкие укрепления! Козлов, за пулемет! Прикрывай наших, пока они не войдут внутрь!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_INTRO
+LANG_RUSSIAN        "Товарищи, фашисты захватили несколько домов на этой улице. Наш долг - отбить у них эти здания, а потом уничтожить их склад боеприпасов возле Горсовета. Вперед!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_KEEPTOGETHER
+LANG_RUSSIAN        "Паша, держись! Василий! Бегом к нашим, может, у них есть противотанковое ружье! Мы тебя прикроем, скорее!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_LETSGO
+LANG_RUSSIAN        "Вася! Надо подорвать танк магнитными минами!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_MOVEIN
+LANG_RUSSIAN        "Поторопитесь, товарищи! Нам нужно подобраться ближе!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_PANZERTANK
+LANG_RUSSIAN        "Танк! Вася, берегись! Бегом от окна!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_PESEANTSLUCK
+LANG_RUSSIAN        "Ох, и везучий ты сукин сын... Молодец! Теперь надо заминировать танк!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_TAKECOVER
+LANG_RUSSIAN        "Василий! В укрытие!"
+
+REFERENCE           DOWNTOWNSNIPER_RS1_FIRSTFLOORISCLEAR
+LANG_RUSSIAN        "С первым этажом все!"
+
+REFERENCE           DOWNTOWNSNIPER_RS1_REINFORCEMENTSCOMING1
+LANG_RUSSIAN        "Подкрепление прибыло!"
+
+REFERENCE           DOWNTOWNSNIPER_RS1_REINFORCEMENTSCOMING2
+LANG_RUSSIAN        "Еще подкрепление!"
+
+REFERENCE           DOWNTOWNSNIPER_RS1_WATCHFORSNIPERS
+LANG_RUSSIAN        "Берегитесь, тут снай..."
+
+REFERENCE           DOWNTOWNSNIPER_RS4_GIVINGUP
+LANG_RUSSIAN        "Фашисты бегут! "
+
+REFERENCE           DOWNTOWNSNIPER_RS4_GROUNDFLOORCLEAR
+LANG_RUSSIAN        "Первый этаж захвачен!"
+
+REFERENCE           DOWNTOWNSNIPER_RS4_HERETHEYCOME
+LANG_RUSSIAN        "Вот они! Держитесь, ребята!"
+
+REFERENCE           DOWNTOWNSNIPER_RS4_HESDEAD
+LANG_RUSSIAN        "Готов! Отлично стреляешь!"
+
+REFERENCE           DOWNTOWNSNIPER_RS4_REINFORCEMENTSCOMING3
+LANG_RUSSIAN        "Третий отряд, сейчас нам помогут!"
+
+REFERENCE           DOWNTOWNSNIPER_RS4_RUNCOWARDSHAHA
+LANG_RUSSIAN        "Трусы! Бегите, бегите!"
+
+REFERENCE           DOWNTOWNSNIPER_RS4_YESCOMRADE
+LANG_RUSSIAN        "Да!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_AGAINTHIRDFLOORLEFT
+LANG_RUSSIAN        "Еще! Третий этаж, здание слева!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERFOURTHFLOOR
+LANG_RUSSIAN        "Еще один! Четвертый этаж в красном здании!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERFOURTHFLOORRIGHT
+LANG_RUSSIAN        "Еще один! Четвертый этаж, здание справа!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERGRAYSNDFLOOR
+LANG_RUSSIAN        "Еще один! Серое здание, второй этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERINSQUARELOUD
+LANG_RUSSIAN        "Сюда бежит пулеметчик!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERMG42LOUD
+LANG_RUSSIAN        "Вася! Еще один пулемет!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERREDSECONDFLOOR
+LANG_RUSSIAN        "Еще один, в красном здании на втором этаже!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERTHIRDFLOORLEFT
+LANG_RUSSIAN        "И еще один! Третий этаж в здании слева!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERTHIRDGRAYBLDG
+LANG_RUSSIAN        "Еще один! Cерое здание, третий этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ENEMYHALFTRACKAPP
+LANG_RUSSIAN        "Броневик приближается!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ENEMYRETREATING
+LANG_RUSSIAN        "Глядите, товарищи, враг бежит!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_FINDANTITANK
+LANG_RUSSIAN        "Василий! Надо уничтожить танк!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_FOURTHFLOORGRAY
+LANG_RUSSIAN        "Серое здание, четвертый этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_FOURTHFLOORLEFT
+LANG_RUSSIAN        "Здание слева, четвертый этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GERMANSFALLINGBACK
+LANG_RUSSIAN        "Немцы отступают!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GETDOWN
+LANG_RUSSIAN        "Берегись! Отойди от окна!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYBLDGFOURTH
+LANG_RUSSIAN        "Серый дом, четвертый этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYBLDGFOURTHFLOORLOUD
+LANG_RUSSIAN        "Пулеметчик! Серый дом, средний этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYBLDGMIDDLEFLOORLOUD
+LANG_RUSSIAN        "Пулеметчик! Серый дом, средний этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYBLDGSECONDFLOORLOUD
+LANG_RUSSIAN        "Пулемет! Серое здание, второй этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYSECONDFLOOR
+LANG_RUSSIAN        "Серое здание! Второй этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_LEFTFOURTHFLOOR
+LANG_RUSSIAN        "Дом слева, четвертый этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_LETSMOVEON
+LANG_RUSSIAN        "Молодец! Теперь пойдем. Нужно еще отбить Горсовет!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_MG42FRONTLINESLOUD
+LANG_RUSSIAN        "Немцы тащат пулемет! Стреляй!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_MG42MOVINGFRONTLINELOUD
+LANG_RUSSIAN        "Еще один пулемет!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_MG42SQUARELOUD
+LANG_RUSSIAN        "Там пулемет!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_MOVEWINDOW
+LANG_RUSSIAN        "Василий, смени окно. Если будешь вести огонь с одной и той же точки, тебя прихлопнут."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_NUMBERSDIDNTCOMEUP
+LANG_RUSSIAN        "Да, Вася. Не везет нам сегодня. Ну ничего, мы им еще покажем."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_OTHERBUILDING
+LANG_RUSSIAN        "Другое здание!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_OUTOFTHEWINDOW
+LANG_RUSSIAN        "Васька! Ложись! Отползай от окна!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_PAVELDOIT
+LANG_RUSSIAN        "Паша... давай!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_PICKUPRIFLE
+LANG_RUSSIAN        "Василий, хватай винтовку!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_PREPARECOUNTER
+LANG_RUSSIAN        "Товарищи, здание захвачено! Теперь нужно подготовиться к контратаке! Занять оборонительные позиции!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_QUICKHIDE
+LANG_RUSSIAN        "Вась! Быстро, прячься!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_QUICKOUTWINDOW
+LANG_RUSSIAN        "Быстро, отойди от окна!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_REDBLDGFOURTHFLOORLOUD
+LANG_RUSSIAN        "Пулемет! Красное здание, четвертый этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_REDBLDGLEFT
+LANG_RUSSIAN        "Вот он, Василий. В красном здании слева."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_REDBLDGSECONDFLOOR
+LANG_RUSSIAN        "Красное здание! Второй этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_REDBUILDINGLEFTLOUD
+LANG_RUSSIAN        "Пулемет! Вон там! Красное здание слева."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_SECONDFLOORLEFTBLDG
+LANG_RUSSIAN        "Второй этаж, левое здание!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_SECONDFLOORLEFTLOUD
+LANG_RUSSIAN        "Пулемет! Здание слева, третий этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_SECONDFLOORRIGHT
+LANG_RUSSIAN        "Здание справа, второй этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_STARTINGATTACKLOUD
+LANG_RUSSIAN        "Они готовятся к атаке!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_THIRDFLOORGRAY
+LANG_RUSSIAN        "Вон еще! В сером доме, на четвертом этаже!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_THIRDFLOORLEFT
+LANG_RUSSIAN        "Здание слева, третий этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_THIRDFLOORRIGHT
+LANG_RUSSIAN        "Здание справа, четвертый этаж!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_TOPFLOORCLEAR
+LANG_RUSSIAN        "Верхний этаж захвачен!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_TRYTRICKAGAIN
+LANG_RUSSIAN        "Верхний этаж захвачен!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_VasiliYGETDOWN
+LANG_RUSSIAN        "Василий! Ложись!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_WAITPAVEL
+LANG_RUSSIAN        "Отлично, теперь жди. Сейчас Паша привлечет внимание этого гада."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_WRONG
+LANG_RUSSIAN        "Не то здание!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_WRONGBUILDING
+LANG_RUSSIAN        "Не тот дом!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_YOUMISSED
+LANG_RUSSIAN        "Промазал!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_YOUMISSEDHIM
+LANG_RUSSIAN        "Мимо!"
+
+REFERENCE           DUHOC_ASSAULT_BRA_RADIOSLUGGER
+LANG_RUSSIAN        "Слагер, это Бейкер! Один-четыре, огневая задача, войска противника - ноль, ноль пять. Огонь!"
+
+REFERENCE           DUHOC_ASSAULT_COF_MOVEOUTBOAT
+LANG_RUSSIAN        "Двинулись!"
+
+REFERENCE           DUHOC_ASSAULT_GR1_INCOMINGBOAT
+LANG_RUSSIAN        "Они идут, ложись!"
+
+REFERENCE           DUHOC_ASSAULT_GR1_TIMETOGO
+LANG_RUSSIAN        "4Пойдем!"
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_GETTINGREPORTS
+LANG_RUSSIAN        "Сержант! Мне сообщают о немецких войсках, которые  все еще скрываются в Пуэнте! Штаб хочет, чтобы роты 'D', 'E' и 'F' зачистили там остаток бункеров!"
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_GUNSAREGONE
+LANG_RUSSIAN        "Сержант Рэндалл! Пушки пропали! Они не здесь!"
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_GUNSARENTHERE
+LANG_RUSSIAN        "ПУШКИ - НЕ - ЗДЕСЬ! Фрицы, должно быть, перетащили их куда-то!"
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_VOMITS
+LANG_RUSSIAN        "Знаешь, Донни... почему бы тебе не... - "
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_YESSIR
+LANG_RUSSIAN        "Так точно, сэр!"
+
+REFERENCE           DUHOCASSAULT_COFFEY_DOGCOMPANY
+LANG_RUSSIAN        "Рота 'Дог', слушайте! Ребята на побережье рассчитывают на нас, чтобы уничтожить прибрежные орудия на утесах! Двигайтесь быстро, забирайтесь наверх и делайте работу!"
+
+REFERENCE           DUHOCASSAULT_COXSWAIN_FIREROCKETS
+LANG_RUSSIAN        "Огонь из минометов!"
+
+REFERENCE           DUHOCASSAULT_COXSWAIN_LANDING
+LANG_RUSSIAN        "Янки, 30 секунд! Да пребудет с вами Бог!"
+
+REFERENCE           DUHOCASSAULT_GR1_CHARGESSET
+LANG_RUSSIAN        "Бомба установлена! Всем отойти от ворот, быстро!"
+
+REFERENCE           DUHOCASSAULT_GR1_CMONCLIMB
+LANG_RUSSIAN        "Давай! Поднимайся! Выше! Бегом!"
+
+REFERENCE           DUHOCASSAULT_GR1_EVERYBODYOUT
+LANG_RUSSIAN        "Все вон!"
+
+REFERENCE           DUHOCASSAULT_GR1_FINDAROPE
+LANG_RUSSIAN        "Найдите веревку и поднимитесь туда, солдат!"
+
+REFERENCE           DUHOCASSAULT_GR1_GATHERWEAPONS
+LANG_RUSSIAN        "Соберите оружие и боеприпасы!"
+
+REFERENCE           DUHOCASSAULT_GR2_ONROPES
+LANG_RUSSIAN        "Давай, по веревке!"
+
+REFERENCE           DUHOCASSAULT_GR2_PINNEDDOWN
+LANG_RUSSIAN        "Нас тут прижали, сэр! Мы должны двигаться!"
+
+REFERENCE           DUHOCASSAULT_GR2_STAYCLOSE
+LANG_RUSSIAN        "Держись близко к утесу! Это единственный путь!"
+
+REFERENCE           DUHOCASSAULT_GR3_ALONGTOP
+LANG_RUSSIAN        "Они все на вершине! Продолжать огонь!"
+
+REFERENCE           DUHOCASSAULT_GR3_COASTALROAD
+LANG_RUSSIAN        "Выступаем к прибрежной дороге!"
+
+REFERENCE           DUHOCASSAULT_GR3_FIRSTSQUAD
+LANG_RUSSIAN        "Первый взвод ко мне!"
+
+REFERENCE           DUHOCASSAULT_GR3_HEADFORCLIFFS
+LANG_RUSSIAN        "Вперед к утесам! Выступаем!"
+
+REFERENCE           DUHOCASSAULT_GR4_MACHINEGUN
+LANG_RUSSIAN        "Пулемет! На вершине утеса!"
+
+REFERENCE           DUHOCASSAULT_GR4_WATCHFORGRENADES
+LANG_RUSSIAN        "Осторожно - гранаты! Будьте начеку!"
+
+REFERENCE           DUHOCASSAULT_GR5_ROPECROWDED3
+LANG_RUSSIAN        "Эта веревка переполнена! Вниз! Найди другую веревку!"
+
+REFERENCE           DUHOCASSAULT_GR5_ROPECROWDED
+LANG_RUSSIAN        "Эта веревка переполнена! Вперед, к следующей!"
+
+REFERENCE           DUHOCASSAULT_GR5_ROPECROWDED2
+LANG_RUSSIAN        "У нас тут и так полно парней! Бегите к следующей веревке! Вперед!"
+
+REFERENCE           DUHOCASSAULT_GR6_MOREMENUPTOP
+LANG_RUSSIAN        "Надо больше народу закинуть наверх! Фрицы нас тут перебьют!"
+
+REFERENCE           DUHOCASSAULT_GR6_THISBUNKERSCLEAR
+LANG_RUSSIAN        "В бункере чисто, сэр!"
+
+REFERENCE           DUHOCASSAULT_GR6_UPTHOSECLIFFS
+LANG_RUSSIAN        "Забирайтесь на те утесы или вы тут умрете!"
+
+REFERENCE           DUHOCASSAULT_GR6_ROADBLOCKUP
+LANG_RUSSIAN        "Надо установить здесь КПП!"
+
+REFERENCE           DUHOCASSAULT_MCC_WHEREAREGUNS
+LANG_RUSSIAN        "Парни! Вы нашли эти пушки?"
+
+REFERENCE           DUHOCASSAULT_MCCLOSKEY_GONNAPUKE
+LANG_RUSSIAN        "Эй, Брэйберн, тебя, кажется, сейчас стошнит."
+
+REFERENCE           DUHOCASSAULT_RANDALL_BAKERONESIX
+LANG_RUSSIAN        "'Бейкер-1-6' вызывает 'Шугар-Чарли-6'! Дислокация - Пуэнт-дю-Хок, задание выполнено, нужны подкрепления и боеприпасы - высокие потери. Отбой!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_DAMNRIGHT
+LANG_RUSSIAN        "Проклятье, они здесь. За каким чертом, думаешь, мы сюда вернулись?!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_FOUNDDAMNGUNS
+LANG_RUSSIAN        "Мы нашли проклятые орудия! Обложите их термитными бомбами. Я буду следить, чтобы на нас не свалился немецкий патруль"
+
+REFERENCE           DUHOCASSAULT_RANDALL_GETGOINGCORPORAL
+LANG_RUSSIAN        "Вперед, капрал!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_GETTHEHELLOUT
+LANG_RUSSIAN        "Скорее, Тейлор, вылезай, чтоб тебя! Надо вернутся в точку сбора!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_GETUPSOLDIER
+LANG_RUSSIAN        "Лезь вверх по веревке, солдат!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_GOINGCORPORAL
+LANG_RUSSIAN        "Вперед, капрал!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_GOMOPUP
+LANG_RUSSIAN        "Тэйлор, Вард, Картер! Пошли, зачистим там все! Остальные остаются здесь и держат эту дорогу, пока не прибудет вторая часть роты!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_HALFTRACKMOVE
+LANG_RUSSIAN        "Броневик! С левого фланга! Вперед, бегом!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_HERETHEYARE
+LANG_RUSSIAN        "Тэйлор! Они здесь!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_ONESOVERHERE
+LANG_RUSSIAN        "Эта сторона - моя!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_OUTTATHERMITE
+LANG_RUSSIAN        "Тэйлор, у меня бомбы закончились! Доделывай давай!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_SITTINGDUCKS
+LANG_RUSSIAN        "Черт, шевелитесь, мы тут как утки в садке! Двигайтесь к точке сбора 'Бейкер' и установите там КПП! Тэйлор и я будем искать орудия оттуда!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_TAKEOUTGUNS
+LANG_RUSSIAN        "Тэйлор! Забрось веревки на вершину утеса! Мы должны подняться туда и уничтожить прибрежные орудия!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_THATROPESOLDIER
+LANG_RUSSIAN        "Лезь вверх по веревке, солдат!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WAITINGAROUND
+LANG_RUSSIAN        "Чего, черт возьми, ты ждешь, Тэйлор?"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WATCHTHEROAD
+LANG_RUSSIAN        "Брэйберн! Мак-Клоски! Вард! Картер! Держитесь здесь и следите за дорогой!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WHAT
+LANG_RUSSIAN        "Что?"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WHATTHEHELL
+LANG_RUSSIAN        "Чего, черт возьми, ты ждешь, Тэйлор?"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WHERESWEAPON
+LANG_RUSSIAN        "Где твое оружие? Пойди, найди замену и лови меня снова здесь!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WILCOOUT
+LANG_RUSSIAN        "Будет исполнено. Отбой!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_YOUREWITHME
+LANG_RUSSIAN        "Капрал Тэйлор! Ты со мной!"
+
+REFERENCE           DUHOCASSAULT_WELLS_YOUOKAY
+LANG_RUSSIAN        "Я тебя понял, Тэйлор! Ты будешь в порядке! Все будет просто отлично!"
+
+REFERENCE           DUHOCDEFEND_BRA_ABOUTFIVEMIN
+LANG_RUSSIAN        "Приблизительно пять минут, сэр!"
+
+REFERENCE           DUHOCDEFEND_BRA_IGOTTHROUGH
+LANG_RUSSIAN        "Сержант! Я прошел! Парни с 'Омахи' уже в пути! Еще летят наши со стороны Канала!"
+
+REFERENCE           DUHOCDEFEND_GR1_GERMANSLEFTFLANK
+LANG_RUSSIAN        "Немцы заходят с левого фланга!"
+
+REFERENCE           DUHOCDEFEND_GR1_GERMANWESTFLANK
+LANG_RUSSIAN        "Немецкая пехота на западном фланге!"
+
+REFERENCE           DUHOCDEFEND_GR1_HALFTRACKCOMINGTHRU
+LANG_RUSSIAN        "Броневик идет!"
+
+REFERENCE           DUHOCDEFEND_GR1_HERETHEYCOME
+LANG_RUSSIAN        "А вот и они!"
+
+REFERENCE           DUHOCDEFEND_GR1_HOLDUP
+LANG_RUSSIAN        "Отставить!"
+
+REFERENCE           DUHOCDEFEND_GR1_HOLYSMOKES
+LANG_RUSSIAN        "Черт меня раздери... вы только гляньте на это... Да они выслали против нас целую гребаную дивизию!"
+
+REFERENCE           DUHOCDEFEND_GR1_HOWDOYOULIKE
+LANG_RUSSIAN        "Ну, как тебе это понравится? Смотрите, кто решил зайти на огонек!"
+
+REFERENCE           DUHOCDEFEND_GR1_INCOMING
+LANG_RUSSIAN        "НАСТУПАЙ!"
+
+REFERENCE           DUHOCDEFEND_GR1_PENETRATIONSOUTH
+LANG_RUSSIAN        "Прорыв с юга! Броневик  идет вверх по дороге!"
+
+REFERENCE           DUHOCDEFEND_GR1_PUSHINGINSOUTH
+LANG_RUSSIAN        "Они идут с юга!"
+
+REFERENCE           DUHOCDEFEND_GR2_FALLBACKPOSITIONS
+LANG_RUSSIAN        "Мы трупы, если останемся здесь! Вперед на позиции отступления и удерживайте Пуэнт!"
+
+REFERENCE           DUHOCDEFEND_GR2_FIELDOFFIRE
+LANG_RUSSIAN        "Следи, куда стреляешь!"
+
+REFERENCE           DUHOCDEFEND_GR2_GERMANS
+LANG_RUSSIAN        "Немцы атакуют слева!"
+
+REFERENCE           DUHOCDEFEND_GR2_HOLDHERE
+LANG_RUSSIAN        "Держитесь здесь!"
+
+REFERENCE           DUHOCDEFEND_GR2_PUSHINGSOUTH
+LANG_RUSSIAN        "Они идут с юга!"
+
+REFERENCE           DUHOCDEFEND_GR2_TAKECOVER
+LANG_RUSSIAN        "В УКРЫТИЕ!"
+
+REFERENCE           DUHOCDEFEND_GR2_WESTFLANK
+LANG_RUSSIAN        "Немецкая пехота на западном фланге!"
+
+REFERENCE           DUHOCDEFEND_GR3_GERMANTROOPSEAST
+LANG_RUSSIAN        "Немецкие войска приближаются с востока!"
+
+REFERENCE           DUHOCDEFEND_GR3_INFANTRYFROMWEST
+LANG_RUSSIAN        "С запада к нам идет огромная толпа пехоты!"
+
+REFERENCE           DUHOCDEFEND_GR3_KRAUTSSOUTH
+LANG_RUSSIAN        "Фрицы подошли по южной дороге!"
+
+REFERENCE           DUHOCDEFEND_GR3_MOVINGFROMEAST
+LANG_RUSSIAN        "Враги приближаются с востока!"
+
+REFERENCE           DUHOCDEFEND_GR3_PULLINGBACK
+LANG_RUSSIAN        "Достаточно! Мы отступаем с дороги!"
+
+REFERENCE           DUHOCDEFEND_GR4_GERMANTROOPSEAST
+LANG_RUSSIAN        "Немецкие войска приближаются с востока!"
+
+REFERENCE           DUHOCDEFEND_GR4_GETOUTTATHERE
+LANG_RUSSIAN        "Тут просто чертова задница! Отступаем на позиции!"
+
+REFERENCE           DUHOCDEFEND_GR4_INFANTRYFROMWEST
+LANG_RUSSIAN        "С запада к нам идет огромная толпа пехоты!"
+
+REFERENCE           DUHOCDEFEND_GR4_KRAUTSUPSOUTHROAD
+LANG_RUSSIAN        "Фрицы подошли по южной дороге!"
+
+REFERENCE           DUHOCDEFEND_GR5_ACROSSROAD
+LANG_RUSSIAN        "Они пересекают дорогу! Они идут через дорогу!"
+
+REFERENCE           DUHOCDEFEND_GR5_BROKENTHRUABLE
+LANG_RUSSIAN        "Фрицы заняли Эйбл, восточный сборный пункт! Нас обходят с флангов, надо перемещаться!"
+
+REFERENCE           DUHOCDEFEND_GR5_COMINGFROMEAST
+LANG_RUSSIAN        "Они идут с востока!"
+
+REFERENCE           DUHOCDEFEND_GR5_HOLDTHELINE
+LANG_RUSSIAN        "ДЕРЖАТЬ СТРОЙ!"
+
+REFERENCE           DUHOCDEFEND_GR5_KEEPMOVING
+LANG_RUSSIAN        "Вперед!"
+
+REFERENCE           DUHOCDEFEND_GR5_KRAUTCOMPANY
+LANG_RUSSIAN        "Фрицы с западной стороны!"
+
+REFERENCE           DUHOCDEFEND_GR5_MORETUNNEL
+LANG_RUSSIAN        "Посмотрите наверх! Через тоннель бункера лезут еще гансы!"
+
+REFERENCE           DUHOCDEFEND_GR5_THRUTUNNELS
+LANG_RUSSIAN        "Они идут через туннель в бункере! Последний бункер в Пуэнте!"
+
+REFERENCE           DUHOCDEFEND_GR5_TOOKTHEFARM
+LANG_RUSSIAN        "Они взяли ферму! Они идут через ферму!"
+
+REFERENCE           DUHOCDEFEND_GR5_WHEREFLYBOYS
+LANG_RUSSIAN        "Где они, черт бы их побрал?!"
+
+REFERENCE           DUHOCDEFEND_GR6_COMINGFROMEAST
+LANG_RUSSIAN        "Они идут с востока!"
+
+REFERENCE           DUHOCDEFEND_GR6_KRAUTCOMPANY
+LANG_RUSSIAN        "Фрицы с западной стороны!"
+
+REFERENCE           DUHOCDEFEND_GR9_GERTANKSEAST
+LANG_RUSSIAN        "Немецкие танки с востока!"
+
+REFERENCE           DUHOCDEFEND_GR9_MOREKRAUTS
+LANG_RUSSIAN        "У нас еще гансы в тоннеле! Кто-нибудь, вернитесь туда и прикрывайте тыл!"
+
+REFERENCE           DUHOCDEFEND_GR9_NEXTPHASE
+LANG_RUSSIAN        "Пошли, пошли!!! Отступаем на следующую линию!! Бегом!!! Все отступают к пункту 'Чарли'!!!"
+
+REFERENCE           DUHOCDEFEND_GR9_THRUTUNNELSBIG
+LANG_RUSSIAN        "Они - идут - через – тоннель - бункера!  Бункера в Пуэнте! Следите за своим тылом!"
+
+REFERENCE           DUHOCDEFEND_RND_ABLEOVERRUN
+LANG_RUSSIAN        "Эйбл атакован! Нам нужно переместится! Отступаем на линию 'Чарли', быстро!"
+
+REFERENCE           DUHOCDEFEND_RND_BEFORE
+LANG_RUSSIAN        "Тейлор! Дай зеленый дым на бункере быстрее, черт возьми! Пока не появились самолеты!"
+
+REFERENCE           DUHOCDEFEND_RND_BOMBEVERY
+LANG_RUSSIAN        "Капрал Тэйлор! Дай зеленый дым на крыше бункера! Они нас уничтожат, если не будут знать, что мы здесь!"
+
+REFERENCE           DUHOCDEFEND_RND_CHARLIE
+LANG_RUSSIAN        "Отставить заградительный огонь! Отступаем за линию "Чарли"! Шевелись! Шевелись!"
+
+REFERENCE           DUHOCDEFEND_RND_CHARLIENOW
+LANG_RUSSIAN        "Тейлор! Назад на линию "Чарли"! ЖИВО! Бегом! Бегом!"
+
+REFERENCE           DUHOCDEFEND_RND_COMINGINWHEN
+LANG_RUSSIAN        "Когда?! Сколько еще, Брэйберн!?"
+
+REFERENCE           DUHOCDEFEND_RND_CORPORALTAYLOR
+LANG_RUSSIAN        "Капрал Тэйлор! Скорее! Сюда!"
+
+REFERENCE           DUHOCDEFEND_RND_DOGCOMPANY
+LANG_RUSSIAN        "Группа 'Дог'! Собираемся рядом со мной!"
+
+REFERENCE           DUHOCDEFEND_RND_DROPBACKORCHARD
+LANG_RUSSIAN        "Тэйлор, ты тоже! Отступай к садам, быстро!"
+
+REFERENCE           DUHOCDEFEND_RND_FALLBACKORCHARD
+LANG_RUSSIAN        "Все отступают в сады! Пошли, пошли, пошли! Назад! В сады!"
+
+REFERENCE           DUHOCDEFEND_RND_FIREPOWER
+LANG_RUSSIAN        "Давай, Тэйлор! Нам нужна вся огневая мощь, какая есть! Все зависит от тебя!"
+
+REFERENCE           DUHOCDEFEND_RND_GETONMG
+LANG_RUSSIAN        "Тэйлор! К пулемету! Шевелись!"
+
+REFERENCE           DUHOCDEFEND_RND_GETOUTFLANKED
+LANG_RUSSIAN        "Если мы останемся тут, нас охватят с флангов! Отступаем к Пуэнту!"
+
+REFERENCE           DUHOCDEFEND_RND_GIVESHOUT
+LANG_RUSSIAN        "Мы прикроем эту область, Тэйлор, возвращайся на другой конец. Мы будем кричать, если фрицы попробуют обойти с той стороны. "
+
+REFERENCE           DUHOCDEFEND_RND_GOODWORK
+LANG_RUSSIAN        "Хорошая работа, Тэйлор!"
+
+REFERENCE           DUHOCDEFEND_RND_HALFTRACKCOVER
+LANG_RUSSIAN        "БРОНЕВИК! В УКРЫТИЕ!"
+
+REFERENCE           DUHOCDEFEND_RND_HOLDTHELINE
+LANG_RUSSIAN        "Рейнджеры, держите строй! Огонь по фрицам!"
+
+REFERENCE           DUHOCDEFEND_RND_HTWESTCOVER
+LANG_RUSSIAN        "Броневик гансов с западной стороны! В укрытие!"
+
+REFERENCE           DUHOCDEFEND_RND_KEEPUPCORP
+LANG_RUSSIAN        "Тэйлор! Пошли! Держись, капрал!"
+
+REFERENCE           DUHOCDEFEND_RND_LASTLINE
+LANG_RUSSIAN        "Это наша - последняя - линия - обороны! Дальше отступать будет некуда!"
+
+REFERENCE           DUHOCDEFEND_RND_MGFARMHOUSE
+LANG_RUSSIAN        "Капрал Тэйлор! К пулемету в окне дома! Прикрой нас, чтобы мы могли отойти к деревне!"
+
+REFERENCE           DUHOCDEFEND_RND_MGISINWINDOW
+LANG_RUSSIAN        "Тэйлор! Пулемет в окне фермы! Быстрее!"
+
+REFERENCE           DUHOCDEFEND_RND_MOVINGINSOUTH
+LANG_RUSSIAN        "Фрицы с югааааа!"
+
+REFERENCE           DUHOCDEFEND_RND_ONFEET
+LANG_RUSSIAN        "Давай, солдат, поднимайся! Шевелись -- шевелись!"
+
+REFERENCE           DUHOCDEFEND_RND_POPSMOKE
+LANG_RUSSIAN        "Тейлор! Дай зеленый дым на крыше бункера! Пусть летчики знают, что мы все еще здесь!"
+
+REFERENCE           DUHOCDEFEND_RND_RESTLATER
+LANG_RUSSIAN        "Отдохнем потом! Нужно помочь группам 'Изи' и 'Фокс'! Пошли!"
+
+REFERENCE           DUHOCDEFEND_RND_TAYLORMOVE
+LANG_RUSSIAN        "Тэйлор! Бегом! Останешься тут, ты покойник!"
+
+REFERENCE           DUHOCDEFEND_RND_TRYINGRIGHTFLANK
+LANG_RUSSIAN        "Немцы хотят захватить правый фланг! Идите туда и остановите их!"
+
+REFERENCE           DUHOCDEFEND_RND_WATCHTUNNEL
+LANG_RUSSIAN        "Рейнджеры! Следите за этим тоннелем из бункера в тыл! Не давайте фрицам пройти!"
+
+REFERENCE           DUHOCDEFEND_RND_WHERESMOKE
+LANG_RUSSIAN        "Проклятье, Тэйлор, где наш зеленый дым!? ШЕВЕЛИСЬ!"
+
+REFERENCE           ELDABA_BS1_ITSALLCLEAR
+LANG_RUSSIAN        "Перегруппироваться у доков! Давай! Давай!"
+
+REFERENCE           ELDABA_BS1_SMOKEINPLACE
+LANG_RUSSIAN        "Есть! Цель помечена дымом!"
+
+REFERENCE           ELDABA_BS1_USEASMOKEGRENADE2
+LANG_RUSSIAN        "Дымовую!"
+
+REFERENCE           ELDABA_BS1_USEASMOKEGRENADE
+LANG_RUSSIAN        "Кто-то бросил дымовую шашку! Быстрей!"
+
+REFERENCE           ELDABA_BS1_USEASMOKEGRENADE3
+LANG_RUSSIAN        "Бросай дымовую!"
+
+REFERENCE           ELDABA_CCY_GETDOWNLADS
+LANG_RUSSIAN        "На землю, парни!"
+
+REFERENCE           ELDABA_HQR_BROADSWORD
+LANG_RUSSIAN        "(радио) Кинг-5, это Бродсворд! Видим цели, начинаем атаку."
+
+REFERENCE           ELDABA_MAC_FLANKRIGHT
+LANG_RUSSIAN        "Огневая точка! Дэвис, обойди справа и заткни этот пулемет! Давай!"
+
+REFERENCE           ELDABA_MAC_FLANKRIGHT2
+LANG_RUSSIAN        "Этот MG42 – настоящий сукин сын! Обойди его справа!"
+
+REFERENCE           ELDABA_MAC_FLANKRIGHT3
+LANG_RUSSIAN        "Нам нужно атаковать пулемет справа!"
+
+REFERENCE           ELDABA_MAC_DRINKTOTHAT
+LANG_RUSSIAN        "Так точно, я выпью за это, сэр!"
+
+REFERENCE           ELDABA_MAC_GOODWORKDAVIS
+LANG_RUSSIAN        "Отлично, Дэвис. За мной должок."
+
+REFERENCE           ELDABA_BS3_CLEARHERE
+LANG_RUSSIAN        "Здесь все чисто."
+
+REFERENCE           ELDABA_PRI_CHEERUPLADS
+LANG_RUSSIAN        "Отлично! Тебе повезло, Мак-Грегор! Ладно, здесь мы закончили. Отлично поработали, ребята!"
+
+REFERENCE           HILL400_ASSAULT_COF_THINKFAST
+LANG_RUSSIAN        "Тогда лучше думай быстрее, Мак!"
+
+REFERENCE           HILL400_ASSAULT_GR2_COUNTERSOUTH
+LANG_RUSSIAN        "Контратака! Южная сторона!"
+
+REFERENCE           HILL400_ASSAULT_GR5_LETSGOGET
+LANG_RUSSIAN        "Поживей, поучим ублюдков!"
+
+REFERENCE           HILL400_ASSAULT_GR5_RANGERSLEADWAY
+LANG_RUSSIAN        "Рэйнджеры идут сюда!"
+
+REFERENCE           HILL400_ASSAULT_GR7_RANGERS
+LANG_RUSSIAN        "Рэйнджеры идут сюда!"
+
+REFERENCE           HILL400_ASSAULT_GR8_RANGERSLEAD
+LANG_RUSSIAN        "Рэйнджеры идут сюда!"
+
+REFERENCE           HILL400_ASSAULT_GR9_TOSSINGSMOKE
+LANG_RUSSIAN        "Бросай дымовую шашку!"
+
+REFERENCE           HILL400_ASSAULT_MYERS_SHUTUP
+LANG_RUSSIAN        "Заткнись, заткнись! Я должен подумать об этом!"
+
+REFERENCE           HILL400_ASSAULT_MYERS_STANDDOWNPRIVATE
+LANG_RUSSIAN        "В-вольно, рядовой, удерживайте позицию! "
+
+REFERENCE           HILL400_ASSAULT_MYERS_WAITWAIT
+LANG_RUSSIAN        "Стой, стой! Что ты делаешь?"
+
+REFERENCE           HILL400_ASSAULT_RANGER1_COUNTERATTACK
+LANG_RUSSIAN        "Вражеская контратака! Идут по западному склону!"
+
+REFERENCE           HILL400_ASSAULT_RANGER1_WAITINGFOR
+LANG_RUSSIAN        "Какого дьявола мы ждем? Нас здесь накроют, надо убираться!"
+
+REFERENCE           HILL400_ASSAULT_RANGER3_COUNTEREAST
+LANG_RUSSIAN        "Контратака с востока! Нам нужна помощь!"
+
+REFERENCE           HILL400_ASSAULT_RANGER4_KRAUTSNORTHSLOPE
+LANG_RUSSIAN        "Фрицы на северном склоне!"
+
+REFERENCE           HILL400_ASSAULT_RANGER5_ENEMYNORTH
+LANG_RUSSIAN        "Фрицы на северном склоне!"
+
+REFERENCE           HILL400_ASSAULT_RND_CHARGESDOIT
+LANG_RUSSIAN        "Тэйлор! Ранцевый заряд, живее!"
+
+REFERENCE           HILL400_ASSAULT_RND_CLEARUP
+LANG_RUSSIAN        "Зачистка!"
+
+REFERENCE           HILL400_ASSAULT_RND_CONCEALSMOKE
+LANG_RUSSIAN        "Нам нужно прикрытие! Поставьте дымовую завесу!\nИспользуйте дымовые гранаты!"
+
+REFERENCE           HILL400_ASSAULT_RND_DCOMPANY
+LANG_RUSSIAN        "Рота 'D'! Несите раненых в бункер! Соберите оружие и боеприпасы! Гансы, я уверен, скоро вернутся! Пошевеливайся! Живо!"
+
+REFERENCE           HILL400_ASSAULT_RND_GETSATCHELCHARGES
+LANG_RUSSIAN        "Тэйлор! Приготовь взрывчатку! По моему сигналу!"
+
+REFERENCE           HILL400_ASSAULT_RND_GETSMOKE
+LANG_RUSSIAN        "Кто-то там получил дымовую гранату!"
+
+REFERENCE           HILL400_ASSAULT_RND_GOGOGO
+LANG_RUSSIAN        "Идем, вперед!"
+
+REFERENCE           HILL400_ASSAULT_RND_HOLDRIGHTHERE
+LANG_RUSSIAN        "Держитесь здесь! Ждите, чтобы они перезарядились!"
+
+REFERENCE           HILL400_ASSAULT_RND_KEEPUP4
+LANG_RUSSIAN        "Капрал Тэйлор! Выдвигайтесь на вершину холма! Здесь внизу вы покойник!"
+
+REFERENCE           HILL400_ASSAULT_RND_KEEPUP2
+LANG_RUSSIAN        "Капрал Тэйлор! Держитесь с отрядом! Минометы не должны засечь вашу позицию!"
+
+REFERENCE           HILL400_ASSAULT_RND_KEEPUP3
+LANG_RUSSIAN        "Тэйлор! Двигайся! Они постоянно засекают наше местоположение! Будешь сидеть на месте - подстрелят!"
+
+REFERENCE           HILL400_ASSAULT_RND_KEEPUP
+LANG_RUSSIAN        "Тэйлор! Двигайтесь со своим взводом! Минометы фрицев ведут прицельный огонь по нашим позициям!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING3
+LANG_RUSSIAN        "Минное поле! Берегись мин!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING6
+LANG_RUSSIAN        "Осторожно, минные поля!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING5
+LANG_RUSSIAN        "Не подходите к минному полю!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING4
+LANG_RUSSIAN        "Тут полно мин, смотрите куда наступаете!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING
+LANG_RUSSIAN        "Берегись, минное поле! "
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING2
+LANG_RUSSIAN        "Берегись! Минное поле!"
+
+REFERENCE           HILL400_ASSAULT_RND_RANGERS
+LANG_RUSSIAN        "Рэйнджеры! Держите позиции!"
+
+REFERENCE           HILL400_ASSAULT_RND_TAKEDOWNDOOR
+LANG_RUSSIAN        "Капрал Тэйлор! Взорвите эту дверь! Бегом!"
+
+REFERENCE           HILL400_ASSAULT_RND_TAYLORSMOKE
+LANG_RUSSIAN        "Тэйлор! Используй дымовые гранаты!"
+
+REFERENCE           HILL400_ASSAULT_RND_USESATCHELCHARGE
+LANG_RUSSIAN        "Тэйлор! Взорвите ту дверь! Быстрее!"
+
+REFERENCE           HILL400_ASSAULT_RND_USESMOKE
+LANG_RUSSIAN        "Кидайте дымовую шашку!"
+
+REFERENCE           HILL400_ASSAULT_RND_USEYOURGRENADES
+LANG_RUSSIAN        "Кидайте гранаты! Кидайте гранаты в те траншеи!"
+
+REFERENCE           HILL400_ASSAULT_RND_WECANTSITHERE
+LANG_RUSSIAN        "Черт, мы не можем сидеть здесь сиднем! Мы должны двигаться, двигаться, лейтенант!"
+
+REFERENCE           HILL400_ASSAULT_RND_WHATAREORDERS
+LANG_RUSSIAN        "Ну так какие приказы, сэр?! Фрицы почти окружили нас!"
+
+REFERENCE           HILL400_DEFEND_AIRCRAFT1
+LANG_RUSSIAN        "Самолет с запада! Это бомбардировка! В укрытие!"
+
+REFERENCE           HILL400_DEFEND_AIRCRAFT2
+LANG_RUSSIAN        "Эй, посмотрите на маркировку! Это союзники!"
+
+REFERENCE           HILL400_DEFEND_AIRCRAFT3
+LANG_RUSSIAN        "Черт меня подери! Это P-51 Мустанги! Они за нас!"
+
+REFERENCE           HILL400_DEFEND_BARRAGE1
+LANG_RUSSIAN        "Артиллерийский огонь! В укрытие!"
+
+REFERENCE           HILL400_DEFEND_BARRAGE2
+LANG_RUSSIAN        "Все в укрытие, бегом! Вперед, к укрытию!"
+
+REFERENCE           HILL400_DEFEND_BRA_ADVANCINGFROMSOUTH
+LANG_RUSSIAN        "Тэйлор! Вражеские броневики с юга!"
+
+REFERENCE           HILL400_DEFEND_BRA_DOGTHREE
+LANG_RUSSIAN        "'Дог-3' это 'Дог-5'! Вперед!"
+
+REFERENCE           HILL400_DEFEND_BRA_ENEMYWEST
+LANG_RUSSIAN        "Н.П.3 сообщает - вражеские транспорты на западной стороне!"
+
+REFERENCE           HILL400_DEFEND_BRA_GOTOWORK
+LANG_RUSSIAN        "Пора на работу! Сержант говорит броневики прут с юга!"
+
+REFERENCE           HILL400_DEFEND_BRA_HALFTRACKSEAST
+LANG_RUSSIAN        "Тэйлор! Мы должны двигаться! Еще броневики на востоке!"
+
+REFERENCE           HILL400_DEFEND_BRA_HALFTRACKSNORTH
+LANG_RUSSIAN        "Н.П.4 сообщает, что еще несколько броневиков едут с севера!"
+
+REFERENCE           HILL400_DEFEND_BRA_HALFTRACKSSOUTH
+LANG_RUSSIAN        "Капрал! Броневики приближаются с юга!"
+
+REFERENCE           HILL400_DEFEND_BRA_HALFTRACKSWEST
+LANG_RUSSIAN        "Н.П.1 сообщает о броневике на западе!"
+
+REFERENCE           HILL400_DEFEND_BRA_HEREWEGO
+LANG_RUSSIAN        "Ну, вот опять!"
+
+REFERENCE           HILL400_DEFEND_BRA_KRAUTSFROMWEST
+LANG_RUSSIAN        "Эй! Тэйлор! Н.П.3 докладывает, что танки фрицев едут с запада!"
+
+REFERENCE           HILL400_DEFEND_BRA_NOTGONNALAST
+LANG_RUSSIAN        "Тэйлор! Ты тут долго не протянешь! Найди траншею!"
+
+REFERENCE           HILL400_DEFEND_BRA_OP2TANKSNORTH
+LANG_RUSSIAN        "Н.П.2 сообщает танки врага на севере!"
+
+REFERENCE           HILL400_DEFEND_BRA_ROGEROUT
+LANG_RUSSIAN        "Принято! Отбой!"
+
+REFERENCE           HILL400_DEFEND_BRA_TANKSTOEAST
+LANG_RUSSIAN        "Тэйлор! Проснись! У нас немецкие танки на востоке!"
+
+REFERENCE           HILL400_DEFEND_BRA_TAYLORTAKECOVER
+LANG_RUSSIAN        "Тэйлор! В укрытие! Бегом! Тебя сейчас шрапнель накроет! В укрытие!"
+
+REFERENCE           HILL400_DEFEND_BRA_TROOPTRUCKSSOUTH
+LANG_RUSSIAN        "Вражеские грузовики с южной стороны!"
+
+REFERENCE           HILL400_DEFEND_BRA_TRUCKSTOEAST
+LANG_RUSSIAN        "Тэйлор! Это был сержант! Он сказал, чтобы мы ждали немецкие грузовики с востока!"
+
+REFERENCE           HILL400_DEFEND_BRA_VEHICLESTONORTH
+LANG_RUSSIAN        "Тэйлор! Н.П.2 сообщает о транспортах пехоты с севера!"
+
+REFERENCE           HILL400_DEFEND_BRAEBURN_MOVEIT
+LANG_RUSSIAN        "Да не спи же ты, Тэйлор! Мы тут сейчас вз - <бааабах>"
+
+REFERENCE           HILL400_DEFEND_BRAEBURN_TAKECOVER
+LANG_RUSSIAN        "В укрытие!"
+
+REFERENCE           HILL400_DEFEND_BRAEBURNDOWN
+LANG_RUSSIAN        "Блэйберн снижается!"
+
+REFERENCE           HILL400_DEFEND_BUNKERDEFEND1
+LANG_RUSSIAN        "Не дайте им проникнуть в бункер! Я слышал, эти гансы вообще не берут пленных!"
+
+REFERENCE           HILL400_DEFEND_BUNKERDEFEND2
+LANG_RUSSIAN        "Защищайте бункер! Не то они доберутся до наших раненных!"
+
+REFERENCE           HILL400_DEFEND_COUNTATKANNOUNCE1
+LANG_RUSSIAN        "Немецкая контратака!"
+
+REFERENCE           HILL400_DEFEND_COUNTATKANNOUNCE2
+LANG_RUSSIAN        "КОНТРАТАКА! Вражеские минометные команды на холме!"
+
+REFERENCE           HILL400_DEFEND_DEFEATED1
+LANG_RUSSIAN        "Они в бункере - ААААА!"
+
+REFERENCE           HILL400_DEFEND_DEFEATED2
+LANG_RUSSIAN        "Фрицы накрыли нас! Они вернули высоту! Мы отступаем!"
+
+REFERENCE           HILL400_DEFEND_DEFEATED3
+LANG_RUSSIAN        "Немцы взяли бункер! Они уже повсюду на холме! Нам не выстоять здесь!"
+
+REFERENCE           HILL400_DEFEND_ENEMYRUSH1
+LANG_RUSSIAN        "Они идут на прорыв! Держите позиции!"
+
+REFERENCE           HILL400_DEFEND_ENEMYRUSH2
+LANG_RUSSIAN        "Они идут на прорыв! Держите позиции!"
+
+REFERENCE           HILL400_DEFEND_FALINGBACK2
+LANG_RUSSIAN        "Стреляйте!"
+
+REFERENCE           HILL400_DEFEND_FALLINGBACK1
+LANG_RUSSIAN        "Они отступают!"
+
+REFERENCE           HILL400_DEFEND_FINALWAVE1
+LANG_RUSSIAN        "Новая атака! Рейнджеры, не отступать!"
+
+REFERENCE           HILL400_DEFEND_FINALWAVE2
+LANG_RUSSIAN        "Не дайте им пройти в этот бункер!"
+
+REFERENCE           HILL400_DEFEND_FIVEMINUTES1
+LANG_RUSSIAN        "Слушайте! Подкрепление уже в пути, расчетное время прибытия - пять минут!"
+
+REFERENCE           HILL400_DEFEND_FIVEMINUTES2
+LANG_RUSSIAN        "Подкрепление на пять часов! Отставить огонь!"
+
+REFERENCE           HILL400_DEFEND_GR1_INCOMING
+LANG_RUSSIAN        "5Пойдем!"
+
+REFERENCE           HILL400_DEFEND_GR1_TANKSTOOCLOSE
+LANG_RUSSIAN        "Эти танки подошли слишком близко, парни!"
+
+REFERENCE           HILL400_DEFEND_GR1_USEENEMYWEAPONS
+LANG_RUSSIAN        "Используйте вражеское оружие, если останетесь без патронов! Используйте все, что можете схватить!"
+
+REFERENCE           HILL400_DEFEND_GR2_FINDSOMECOVER
+LANG_RUSSIAN        "Найдите укрытие! В укрытие!"
+
+REFERENCE           HILL400_DEFEND_GR2_GETTOYOURFOXHOLES
+LANG_RUSSIAN        "В окопы! В окопы!"
+
+REFERENCE           HILL400_DEFEND_GR2_THEYREPULLINGBACK
+LANG_RUSSIAN        "Они отступают!"
+
+REFERENCE           HILL400_DEFEND_GR2_THISISITGUYS
+LANG_RUSSIAN        "Вот так, парни! Валите их! Валите!"
+
+REFERENCE           HILL400_DEFEND_GR7_GIVINGUPFIGHT
+LANG_RUSSIAN        "Эгей! Они проиграли!"
+
+REFERENCE           HILL400_DEFEND_GR9_YESSIR
+LANG_RUSSIAN        "Так точно, сэр!"
+
+REFERENCE           HILL400_DEFEND_HALFTRACK_WEST1
+LANG_RUSSIAN        "Броневик движется к бреши на западной стороне!"
+
+REFERENCE           HILL400_DEFEND_HALFTRACK_WEST2
+LANG_RUSSIAN        "К западной бреши! Туда движется броневик!"
+
+REFERENCE           HILL400_DEFEND_HALFTRACK_WEST3
+LANG_RUSSIAN        "Броневик - идет – по - западному - склону!"
+
+REFERENCE           HILL400_DEFEND_JUSTFIRSTGROUP
+LANG_RUSSIAN        "Это была первая группа! Они поднимут вторую волну в любой момент! Перезарядитесь, соберите оружие и боеприпасы!"
+
+REFERENCE           HILL400_DEFEND_MCC_WHERESTHEDOC
+LANG_RUSSIAN        "Это была первая группа! Они поднимут вторую волну в любой момент! Перезарядитесь, соберите оружие и боеприпасы!"
+
+REFERENCE           HILL400_DEFEND_MCC_WHOAREGUYS
+LANG_RUSSIAN        "Кто эти парни, сержант?"
+
+REFERENCE           HILL400_DEFEND_MOREARTY
+LANG_RUSSIAN        "Фрицы ведут огонь! В укрытие!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_EAST
+LANG_RUSSIAN        "Еще один миномет на восточной дороге!  Тэйлор, разберись с ним!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_EAST2
+LANG_RUSSIAN        "Миномет на восточной дороге!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTH
+LANG_RUSSIAN        "Минометная команда на северной дороге!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTH2
+LANG_RUSSIAN        "Минометчики на северной дороге!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTHEAST
+LANG_RUSSIAN        "Минометы! Северо-восток! Все с холма вниз!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTHEAST2
+LANG_RUSSIAN        "Миномет, северо-восток, вниз по склону!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTHWEST2
+LANG_RUSSIAN        "Минометчики! С северо-запада! На дороге!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTHWEST
+LANG_RUSSIAN        "Минометчики с северо-запада!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTH
+LANG_RUSSIAN        "Миномет на юге!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTH2
+LANG_RUSSIAN        "Миномет на юге!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTHEAST
+LANG_RUSSIAN        "Миномет на юго-востоке!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTHEAST2
+LANG_RUSSIAN        "Миномет к юго-востоку!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTHWEST
+LANG_RUSSIAN        "Минометчики на юго-западной стороне!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTHWEST2
+LANG_RUSSIAN        "Минометчики! Юго-запад!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WARNING
+LANG_RUSSIAN        "Тэйлор! Перебей минометчиков, или нам всем крышка! Живее!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WARNING2
+LANG_RUSSIAN        "Капрал Тэйлор! Перестрелять минометчиков!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WARNING3
+LANG_RUSSIAN        "Тэйлор! Уничтожь эти минометные команды на периметре, или мы все погибнем! Быстро!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WEST2
+LANG_RUSSIAN        "Минометчики! На дороге с запада!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WEST
+LANG_RUSSIAN        "Минометная команда на дороге, на запад!"
+
+REFERENCE           HILL400_DEFEND_NEXTWAVE1
+LANG_RUSSIAN        "Вторая волна! Удерживайте их!"
+
+REFERENCE           HILL400_DEFEND_NEXTWAVE2
+LANG_RUSSIAN        "Не отходите далеко от бункера!"
+
+REFERENCE           HILL400_DEFEND_NORTHBREACH
+LANG_RUSSIAN        "Прорыв периметра с северной стороны!"
+
+REFERENCE           HILL400_DEFEND_RND_DOGFIVE
+LANG_RUSSIAN        "(радио) 'Дог-5', это 'Дог-3', прием."
+
+REFERENCE           HILL400_DEFEND_RND_DONTWASTETIME
+LANG_RUSSIAN        "Не трать впустую время, капрал, он уволен в связи с профнепригодностью. Пошли. Мы должны вернуться."
+
+REFERENCE           HILL400_DEFEND_RND_GETBACKHERE
+LANG_RUSSIAN        "Вернитесь! Вернитесь в наши лисьи норы! Шевелись! Шевелись! Убирайтесь оттуда!"
+
+REFERENCE           HILL400_DEFEND_RND_GETTOCOVER
+LANG_RUSSIAN        "Назад, сюда! В укрытие! Живее, живее! Уходите с открытых мест!"
+
+REFERENCE           HILL400_DEFEND_RND_GUARDIANANGELS
+LANG_RUSSIAN        "Ангелы-хранители, Мак-Клоски - Мустанги P-51, и не слишком они торопились. Мы сделали это, парни."
+
+REFERENCE           HILL400_DEFEND_RND_INTRO1
+LANG_RUSSIAN        "Группа 'Дог' слушает, прием. Остались только мы, все остальные либо мертвы, либо ранены."
+
+REFERENCE           HILL400_DEFEND_RND_INTRO2
+LANG_RUSSIAN        "Батальон обещал скоро освободить нас. Но я бы не расслаблялся пока..."
+
+REFERENCE           HILL400_DEFEND_RND_MORTARTEAMS1
+LANG_RUSSIAN        "Тэйлор! Иди туда и уничтожь минометные команды фрицев! Все остальные - по местам!"
+
+REFERENCE           HILL400_DEFEND_RND_MORTARTEAMS2
+LANG_RUSSIAN        "Не дайте фрицам пройти в этот бункер! У нас там полно раненых!"
+
+REFERENCE           HILL400_DEFEND_RND_SECUREDOOR
+LANG_RUSSIAN        "Картер, жди первый взвод, а затем займись главной дверью."
+
+REFERENCE           HILL400_DEFEND_RND_WOUNDED
+LANG_RUSSIAN        "Мак-Клоски, помоги мне!"
+
+REFERENCE           HILL400_DEFEND_SMOKESCREEN1
+LANG_RUSSIAN        "Они идут под прикрытием дыма, готовьтесь!"
+
+REFERENCE           HILL400_DEFEND_SMOKESCREEN2
+LANG_RUSSIAN        "Я ни черта там не вижу! Откуда они идут?"
+
+REFERENCE           HILL400_DEFEND_STAYSHELTER1
+LANG_RUSSIAN        "Оставаться в окопах! Они не очень, но все же лучше, чем пуля в лоб!"
+
+REFERENCE           HILL400_DEFEND_STAYSHELTER2
+LANG_RUSSIAN        "Ждите заградительного огня! Оставайтесь в укрытии!"
+
+REFERENCE           HILL400_DEFEND_TANKNORTH1
+LANG_RUSSIAN        "'Тигр' движется вверх по северному склону!"
+
+REFERENCE           HILL400_DEFEND_TANKNORTH2
+LANG_RUSSIAN        "'Тигр' движется вверх по северному склону!"
+
+REFERENCE           HILL400_DEFEND_TETHER1
+LANG_RUSSIAN        "Они повсюду вокруг холма и подбираются все ближе! Капрал Тэйлор! Вернитесь сюда!"
+
+REFERENCE           HILL400_DEFEND_TETHER2
+LANG_RUSSIAN        "У них огромное численное превосходство! Тэйлор! Держитесь поближе к бункеру!"
+
+REFERENCE           HILL400_DEFEND_TETHER3
+LANG_RUSSIAN        "Бункер атакуют! Кто-нибудь, найдите Капрала Тэйлора и доставьте его сюда!"
+
+REFERENCE           HILL400_DEFEND_TETHER4
+LANG_RUSSIAN        "Мы теряем бункер!Где Капрал Тэйлор!"
+
+REFERENCE           HILL400_DEFEND_TETHER5
+LANG_RUSSIAN        "Они почти взяли бункер!"
+
+REFERENCE           HILL400_DEFEND_TIGERNORTH1
+LANG_RUSSIAN        "'ТИГР'! Фашистский танк на северном склоне!"
+
+REFERENCE           HILL400_DEFEND_WAVEPREP1
+LANG_RUSSIAN        "Не подведите меня! Это всего лишь разведка боем! Реальное нападение скоро начнется!"
+
+REFERENCE           HILL400_DEFEND_WAVEPREP2
+LANG_RUSSIAN        "Соберите оружие и боеприпасы! Перезарядите орудия!"
+
+REFERENCE           HILL400_DEFEND_WESTBREACH
+LANG_RUSSIAN        "Атака на западном фланге, идите туда! Сражайтесь! Вперед, вперед, вперед!"
+
+REFERENCE           LIBYA_BTC_BAKERFIVEHIT
+LANG_RUSSIAN        "(радио) 'Бейкер-5' подбит!"
+
+REFERENCE           LIBYA_BTC_BAKERFOURHIT
+LANG_RUSSIAN        "(радио) 'Бейкер-4' подбит!"
+
+REFERENCE           LIBYA_BTC_BAKERNINEBURNING
+LANG_RUSSIAN        "(радио) 'Бейкер-9' горит!"
+
+REFERENCE           LIBYA_BTC_BAKERONEREADY
+LANG_RUSSIAN        "(радио) Бейкер-1 готов!"
+
+REFERENCE           LIBYA_BTC_BAKERSEVENDOWN
+LANG_RUSSIAN        "(радио) 'Бейкер-7' подбит!"
+
+REFERENCE           LIBYA_BTC_BAKERTWOHIT
+LANG_RUSSIAN        "(радио) 'Бейкер-2' подбит!"
+
+REFERENCE           LIBYA_BTC_CIRCLEAROUND
+LANG_RUSSIAN        "(радио) Окружай!"
+
+REFERENCE           LIBYA_BTC_GOODEASYFIVE
+LANG_RUSSIAN        "(радио) Хороший выстрел, 'Изи-5'!"
+
+REFERENCE           LIBYA_BTC_GOODFOXSIX
+LANG_RUSSIAN        "(радио) Неплохо стреляешь, 'Фокс-6'!"
+
+REFERENCE           LIBYA_BTC_IMHIT
+LANG_RUSSIAN        "(радио) В меня попали!"
+
+REFERENCE           LIBYA_BTC_THERESSOMANY
+LANG_RUSSIAN        "(радио) Их тут много!"
+
+REFERENCE           LIBYA_EASYONE_EASYEIGHTBURNING
+LANG_RUSSIAN        "(радио) 'Изи-8' подбит!"
+
+REFERENCE           LIBYA_EASYONE_EASYESEVENBURNING
+LANG_RUSSIAN        "(радио) 'Изи-7' горит!"
+
+REFERENCE           LIBYA_EASYONE_EASYSIXDOWN
+LANG_RUSSIAN        "(радио) 'Изи-6' подбит!"
+
+REFERENCE           LIBYA_EASYONE_EASYTHREEHIT
+LANG_RUSSIAN        "(радио) 'Изи-3' подбит!"
+
+REFERENCE           LIBYA_EASYONE_EASYTWOHIT
+LANG_RUSSIAN        "(радио) 'Изи-2' подбит!"
+
+REFERENCE           LIBYA_EASYONE_GOODSHOTBAKER
+LANG_RUSSIAN        "(радио) Хорошо стреляешь, 'Бейкер-6'!"
+
+REFERENCE           LIBYA_EASYONE_GOTHIM
+LANG_RUSSIAN        "(радио) Вот так!"
+
+REFERENCE           LIBYA_EASYONE_IVEBEENHIT
+LANG_RUSSIAN        "(радио) Меня подбили!"
+
+REFERENCE           LIBYA_EASYONE_KILLTHEBASTARDS
+LANG_RUSSIAN        "(радио) Убить гадов!"
+
+REFERENCE           LIBYA_EASYONE_LITTLECLOSER
+LANG_RUSSIAN        "(радио) Ну вот, еще чуть-чуть поближе..."
+
+REFERENCE           LIBYA_EASYONE_READY
+LANG_RUSSIAN        "(радио) 'Изи-1' готов!"
+
+REFERENCE           LIBYA_EASYONE_THANKSMATE
+LANG_RUSSIAN        "(радио) Спасибо, приятель!"
+
+REFERENCE           LIBYA_FOXONE_ALMOSTINRANGE
+LANG_RUSSIAN        "(радио) Уже почти на месте..."
+
+REFERENCE           LIBYA_FOXONE_COMEBACK
+LANG_RUSSIAN        "(радио) 'Фокс-3', назад!"
+
+REFERENCE           LIBYA_FOXONE_FIVEHIT
+LANG_RUSSIAN        "(радио) 'Фокс-5' подбит!"
+
+REFERENCE           LIBYA_FOXONE_FOURBURNING
+LANG_RUSSIAN        "(радио) 'Фокс-4' горит!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEALRIGHT
+LANG_RUSSIAN        "(радио) 'Фокс-3', вы живы?"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEFIRE
+LANG_RUSSIAN        "(радио) 'Фокс-3', открыть огонь!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEOPENFIRE
+LANG_RUSSIAN        "(радио) ‘Фокс-3’! 'Вэлш'! Открыть огонь!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEPANZERLEFT
+LANG_RUSSIAN        "(радио) ‘Фокс-3’! Танк слева!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEPANZERREAR
+LANG_RUSSIAN        "(радио) 'Фокс-3'! Танк за тобой!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEPANZERRIGHT
+LANG_RUSSIAN        "(радио) 'Фокс-3', танк справа!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEWHY
+LANG_RUSSIAN        "(радио) 'Фокс-3', почему не стреляете?!"
+
+REFERENCE           LIBYA_FOXONE_GETPOSITION
+LANG_RUSSIAN        "(радио) 'Вэлш', займите место в строю!"
+
+REFERENCE           LIBYA_FOXONE_GOODSHOTFOXTHREE
+LANG_RUSSIAN        "(радио) Хороший выстрел, 'Фокс-3'!"
+
+REFERENCE           LIBYA_FOXONE_GOTONE
+LANG_RUSSIAN        "(радио) Ага!"
+
+REFERENCE           LIBYA_FOXONE_GOTONEGOTONE
+LANG_RUSSIAN        "(радио) Есть! Один готов!"
+
+REFERENCE           LIBYA_FOXONE_HOLDFORMATION
+LANG_RUSSIAN        "(радио) 'Фокс-3', держи строй!"
+
+REFERENCE           LIBYA_FOXONE_KEEPFIRING
+LANG_RUSSIAN        "(радио) Огонь! Стреляйте!"
+
+REFERENCE           LIBYA_FOXONE_MAINTAINFORM
+LANG_RUSSIAN        "(радио) 'Фокс-3', держать строй!"
+
+REFERENCE           LIBYA_FOXONE_NAILEDONE
+LANG_RUSSIAN        "(радио) Готово!"
+
+REFERENCE           LIBYA_FOXONE_NICESHOOTING
+LANG_RUSSIAN        "(радио) Отличная стрельба, 'Вэлш'."
+
+REFERENCE           LIBYA_FOXONE_NINEHIT
+LANG_RUSSIAN        "(радио) 'Фокс-9' подбили!"
+
+REFERENCE           LIBYA_FOXONE_READY
+LANG_RUSSIAN        "(радио) Фокс-1 готов!"
+
+REFERENCE           LIBYA_FOXONE_SEVENHIT
+LANG_RUSSIAN        "(радио) 'Фокс-7' подбит!"
+
+REFERENCE           LIBYA_FOXONE_STAYCLOSE
+LANG_RUSSIAN        "(радио) 'Фокс-3', держитесь рядом!"
+
+REFERENCE           LIBYA_FOXONE_STAYWITHUS
+LANG_RUSSIAN        "(радио) 'Вэлш', ты куда?"
+
+REFERENCE           LIBYA_FOXONE_THANKSWELSH
+LANG_RUSSIAN        "(радио) Спасибо, 'Вэлш'!"
+
+REFERENCE           LIBYA_FOXONE_THREEGETBACKFORM
+LANG_RUSSIAN        "(радио) 'Фокс-3'! Куда тебя несет! Вернись в строй!"
+
+REFERENCE           LIBYA_FOXONE_THREESTAYFORMATION
+LANG_RUSSIAN        "(радио) 'Фокс-3', держать строй!"
+
+REFERENCE           LIBYA_FOXONE_TWOISHIT
+LANG_RUSSIAN        "(радио) 'Фокс-2' подбит!"
+
+REFERENCE           LIBYA_FOXONE_WELSH
+LANG_RUSSIAN        "(радио) 'Вэлш', танк слева!"
+
+REFERENCE           LIBYA_FOXONE_WELSHALRIGHT
+LANG_RUSSIAN        "(радио) 'Вэлш', все в порядке?"
+
+REFERENCE           LIBYA_FOXONE_WELSHJERRYRIGHT
+LANG_RUSSIAN        "(радио) 'Вэлш', танк справа от тебя!"
+
+REFERENCE           LIBYA_FOXONE_WELSHJERRYSIX
+LANG_RUSSIAN        "(радио) 'Вэлш', гансы на шесть часов!"
+
+REFERENCE           LIBYA_FOXONE_WELSHMATTER
+LANG_RUSSIAN        "(радио) 'Вэлш', в чем дело? Почему не стреляете!"
+
+REFERENCE           LIBYA_FOXONE_WELSHOKAY
+LANG_RUSSIAN        "(радио) 'Вэлш', все нормально?"
+
+REFERENCE           LIBYA_FOXONE_WELSHSTAY
+LANG_RUSSIAN        "(радио) 'Вэлш', ты куда?"
+
+REFERENCE           LIBYA_FOXONE_WEREHIT
+LANG_RUSSIAN        "(радио) Нас подбили!"
+
+REFERENCE           LIBYA_FOXONE_WHEREYOUGOING
+LANG_RUSSIAN        "(радио) 'Фокс-3'! Куда вас понесло!"
+
+REFERENCE           LIBYA_TCD_ANOTHERAHEAD
+LANG_RUSSIAN        "Еще один перед нами!"
+
+REFERENCE           LIBYA_TCD_ANOTHERBEHINDUS
+LANG_RUSSIAN        "Еще один за нами!"
+
+REFERENCE           LIBYA_TCD_ANOTHERDIRECTFRONT
+LANG_RUSSIAN        "Еще один, прямо по курсу!"
+
+REFERENCE           LIBYA_TCD_ANOTHERINFRONT
+LANG_RUSSIAN        "Еще один перед нами!"
+
+REFERENCE           LIBYA_TCD_ANOTHERONLEFT
+LANG_RUSSIAN        "Еще один слева!"
+
+REFERENCE           LIBYA_TCD_ANOTHERONRIGHT
+LANG_RUSSIAN        "Еще один справа!"
+
+REFERENCE           LIBYA_TCD_ANOTHERTOLEFT
+LANG_RUSSIAN        "Еще один слева!"
+
+REFERENCE           LIBYA_TCD_ANOTHERTOREAR
+LANG_RUSSIAN        "Еще один заходит с тыла!"
+
+REFERENCE           LIBYA_TCD_ANOTHERTORIGHT
+LANG_RUSSIAN        "Еще один справа!"
+
+REFERENCE           LIBYA_TCD_CANTDRIVEDIRECTION
+LANG_RUSSIAN        "Туда нельзя."
+
+REFERENCE           LIBYA_TCD_CANTDRIVEFURTHER
+LANG_RUSSIAN        "Я дальше не поеду!"
+
+REFERENCE           LIBYA_TCD_CANTGOFURTHER
+LANG_RUSSIAN        "Дальше нельзя!"
+
+REFERENCE           LIBYA_TCD_DIDNTPENETRATE
+LANG_RUSSIAN        "В нас попали, но броню не пробили!"
+
+REFERENCE           LIBYA_TCD_DONTLETUP
+LANG_RUSSIAN        "Держитесь, парни."
+
+REFERENCE           LIBYA_TCD_ENEMYBEHIND
+LANG_RUSSIAN        "Вражеский танк позади нас!"
+
+REFERENCE           LIBYA_TCD_ENEMYDEADAHEAD
+LANG_RUSSIAN        "Вражеский танк, впереди!"
+
+REFERENCE           LIBYA_TCD_ENEMYONLEFT
+LANG_RUSSIAN        "Враг слева!"
+
+REFERENCE           LIBYA_TCD_ENEMYONRIGHT
+LANG_RUSSIAN        "Враг справа!"
+
+REFERENCE           LIBYA_TCD_ENEMYONSIX
+LANG_RUSSIAN        "Вражеский танк на шесть часов!"
+
+REFERENCE           LIBYA_TCD_ENEMYTANKFRONT
+LANG_RUSSIAN        "Вражеский танк, прямо перед нами!"
+
+REFERENCE           LIBYA_TCD_ENEMYTOLEFT
+LANG_RUSSIAN        "Враг с левой стороны!"
+
+REFERENCE           LIBYA_TCD_ENEMYTORIGHT
+LANG_RUSSIAN        "Враг справа от нас!"
+
+REFERENCE           LIBYA_TCD_FARASIGO
+LANG_RUSSIAN        "Все, дальше не поеду!"
+
+REFERENCE           LIBYA_TCD_FARASIGOSIR
+LANG_RUSSIAN        "Все, дальше не поеду!"
+
+REFERENCE           LIBYA_TCD_FOLLOWLEADTANK
+LANG_RUSSIAN        "Сэр, мы должны следовать за ведущим танком."
+
+REFERENCE           LIBYA_TCD_FOLLOWTANKSIR
+LANG_RUSSIAN        "Следуйте за тем танком, сэр!"
+
+REFERENCE           LIBYA_TCD_FOLLOWTHATTANK
+LANG_RUSSIAN        "Следуйте за тем танком, сэр!"
+
+REFERENCE           LIBYA_TCD_INTHEDUST
+LANG_RUSSIAN        "Давайте держаться ближе к остальным."
+
+REFERENCE           LIBYA_TCD_NOTSAFEFAR
+LANG_RUSSIAN        "Опасно так далеко удаляться от колонны, сэр."
+
+REFERENCE           LIBYA_TCD_OWWW
+LANG_RUSSIAN        "А-а-а-а!"
+
+REFERENCE           LIBYA_TCD_PANZER12OCLOCK
+LANG_RUSSIAN        "Танк на 12 часов!"
+
+REFERENCE           LIBYA_TCD_PANZERBEHINDUS
+LANG_RUSSIAN        "Танк позади нас!"
+
+REFERENCE           LIBYA_TCD_PANZERDEADAHEAD
+LANG_RUSSIAN        "Танк прямо по курсу!"
+
+REFERENCE           LIBYA_TCD_PANZERFRONT
+LANG_RUSSIAN        "Танк впереди!"
+
+REFERENCE           LIBYA_TCD_PANZERINFRONT
+LANG_RUSSIAN        "Танк впереди!"
+
+REFERENCE           LIBYA_TCD_PANZERONLEFT
+LANG_RUSSIAN        "Танк с левой стороны!"
+
+REFERENCE           LIBYA_TCD_PANZERONRIGHT
+LANG_RUSSIAN        "Танк справа от нас!"
+
+REFERENCE           LIBYA_TCD_PANZERONSIX
+LANG_RUSSIAN        "Танк на шесть часов!"
+
+REFERENCE           LIBYA_TCD_PANZERONTAIL
+LANG_RUSSIAN        "Танк у нас на хвосте!"
+
+REFERENCE           LIBYA_TCD_PANZERREAR
+LANG_RUSSIAN        "Танк с тыла!"
+
+REFERENCE           LIBYA_TCD_PANZERTOLEFT
+LANG_RUSSIAN        "Танк слева!"
+
+REFERENCE           LIBYA_TCD_PANZERTORIGHT
+LANG_RUSSIAN        "Танк справа!"
+
+REFERENCE           LIBYA_TCD_PUTOUTFIRE
+LANG_RUSSIAN        "Нас подбили! Джек, сбей огонь!"
+
+REFERENCE           LIBYA_TCD_SAFERAMONGOTHER
+LANG_RUSSIAN        "Рядом с другими танками безопаснее."
+
+REFERENCE           LIBYA_TCD_SIRFARASIGO
+LANG_RUSSIAN        "Все, дальше не поеду!"
+
+REFERENCE           LIBYA_TCD_STAYCONCEALED
+LANG_RUSSIAN        "Сэр, нам бы лучше ехать за тем танком и не высовываться из этой пыли."
+
+REFERENCE           LIBYA_TCD_STICKWITHOTHERS
+LANG_RUSSIAN        "Мы должны следовать маршруту."
+
+REFERENCE           LIBYA_TCD_TAKEMUCHMORE
+LANG_RUSSIAN        "Мы долго не протянем!"
+
+REFERENCE           LIBYA_TCD_TAKINGBEATING
+LANG_RUSSIAN        "Нас атаковали!"
+
+REFERENCE           LIBYA_TCD_TAKINGDAMAGE
+LANG_RUSSIAN        "У нас беда!"
+
+REFERENCE           LIBYA_TCD_TANKDIRECTFRONT
+LANG_RUSSIAN        "Вражеский танк перед нами!"
+
+REFERENCE           LIBYA_TCD_TANKTOREAR
+LANG_RUSSIAN        "Вражеский танк с тыла!"
+
+REFERENCE           LIBYA_TCD_WEREHIT
+LANG_RUSSIAN        "Нас подбили!"
+
+REFERENCE           LIBYA_TCD_WEVEBEENHIT
+LANG_RUSSIAN        "Нас подбили!"
+
+REFERENCE           LIBYA_TCD_WHEREYOUGOING
+LANG_RUSSIAN        "Эй! Куда?"
+
+REFERENCE           LIBYA_TCD_WONTDRIVEDIRECTION
+LANG_RUSSIAN        "Я туда не поеду!"
+
+REFERENCE           LIBYA_TCD_WONTDRIVEDIRECTIONSIR
+LANG_RUSSIAN        "Я туда не поеду!"
+
+REFERENCE           LIBYA_TCD_WONTDRIVEFURTHER
+LANG_RUSSIAN        "Я дальше не поеду!"
+
+REFERENCE           LIBYA_TCD_WONTDRIVEFURTHERSIR
+LANG_RUSSIAN        "Я дальше не поеду!"
+
+REFERENCE           LIBYA_TCD_WONTGOFURTHER
+LANG_RUSSIAN        "Дальше нельзя!"
+
+REFERENCE           LIBYA_TCD_WONTGOFURTHERSIR
+LANG_RUSSIAN        "Дальше нельзя!"
+
+REFERENCE           LIBYA_TCD_WRONGWAY
+LANG_RUSSIAN        "В другую сторону!"
+
+REFERENCE           LIBYA_TCG_ALREADYDEAD
+LANG_RUSSIAN        "Этот танк panzer уничтожен, сэр!"
+
+REFERENCE           LIBYA_TCG_ALREADYDEAD2
+LANG_RUSSIAN        "Эти танки больше небоеспособны, сэр!"
+
+REFERENCE           LIBYA_TCG_ALREADYDEAD3
+LANG_RUSSIAN        "Цель уже поражена, сэр!"
+
+REFERENCE           LIBYA_TCG_ANOTHERBEHIND
+LANG_RUSSIAN        "Еще один за нами!"
+
+REFERENCE           LIBYA_TCG_ANOTHERONEAHEAD
+LANG_RUSSIAN        "Еще один перед нами!"
+
+REFERENCE           LIBYA_TCG_ANOTHERONLEFT
+LANG_RUSSIAN        "Еще один слева!"
+
+REFERENCE           LIBYA_TCG_ANOTHERONRIGHT
+LANG_RUSSIAN        "Еще один справа!"
+
+REFERENCE           LIBYA_TCG_ANOTHERTOLEFT
+LANG_RUSSIAN        "Еще один слева!"
+
+REFERENCE           LIBYA_TCG_ANOTHERTOREAR
+LANG_RUSSIAN        "Еще один заходит с тыла!"
+
+REFERENCE           LIBYA_TCG_ANOTHERTORIGHT
+LANG_RUSSIAN        "Еще один справа!"
+
+REFERENCE           LIBYA_TCG_ARENTWEFIRING
+LANG_RUSSIAN        "Сэр! Почему мы не стреляем?!"
+
+REFERENCE           LIBYA_TCG_ENEMYBEHINDUS
+LANG_RUSSIAN        "Вражеский танк позади нас!"
+
+REFERENCE           LIBYA_TCG_ENEMYONRIGHT
+LANG_RUSSIAN        "Враг справа!"
+
+REFERENCE           LIBYA_TCG_ENEMYONTHELEFT
+LANG_RUSSIAN        "Враг слева!"
+
+REFERENCE           LIBYA_TCG_ENEMYTOLEFT
+LANG_RUSSIAN        "Враг с левой стороны!"
+
+REFERENCE           LIBYA_TCG_ENEMYTOREAR
+LANG_RUSSIAN        "Вражеский танк с тыла!"
+
+REFERENCE           LIBYA_TCG_ENEMYTORIGHT
+LANG_RUSSIAN        "Враг справа от нас!"
+
+REFERENCE           LIBYA_TCG_ENEMYTOSIX
+LANG_RUSSIAN        "Вражеский танк на шесть часов!"
+
+REFERENCE           LIBYA_TCG_GOODSHOOTING
+LANG_RUSSIAN        "Отличный выстрел!"
+
+REFERENCE           LIBYA_TCG_GOTDUST
+LANG_RUSSIAN        "Пыль в глаза попала, командир?"
+
+REFERENCE           LIBYA_TCG_GOTEM
+LANG_RUSSIAN        "С этим все!"
+
+REFERENCE           LIBYA_TCG_GOTHIM
+LANG_RUSSIAN        "С этим все!"
+
+REFERENCE           LIBYA_TCG_GOTHIM2
+LANG_RUSSIAN        "С этим все!"
+
+REFERENCE           LIBYA_TCG_GOTIM
+LANG_RUSSIAN        "С этим все!"
+
+REFERENCE           LIBYA_TCG_HITUS
+LANG_RUSSIAN        "Ублюдки в нас попали!"
+
+REFERENCE           LIBYA_TCG_ILLSEEYOU
+LANG_RUSSIAN        "Я вас в аду видал, сукины дети!"
+
+REFERENCE           LIBYA_TCG_INSIGHTS
+LANG_RUSSIAN        "Я держу его на прицеле."
+
+REFERENCE           LIBYA_TCG_NOTBAD
+LANG_RUSSIAN        "В нас попали, но вроде все цело!"
+
+REFERENCE           LIBYA_TCG_ONEDOWN
+LANG_RUSSIAN        "Один готов!"
+
+REFERENCE           LIBYA_TCG_ONTARGET
+LANG_RUSSIAN        "Вышли на цель."
+
+REFERENCE           LIBYA_TCG_PANZER12OCLOCK
+LANG_RUSSIAN        "Танк на 12 часов!"
+
+REFERENCE           LIBYA_TCG_PANZERBEHIND
+LANG_RUSSIAN        "Танк позади нас!"
+
+REFERENCE           LIBYA_TCG_PANZERDEADAHEAD
+LANG_RUSSIAN        "Танк прямо по курсу!"
+
+REFERENCE           LIBYA_TCG_PANZERINFRONT
+LANG_RUSSIAN        "Танк впереди!"
+
+REFERENCE           LIBYA_TCG_PANZERINRANGE
+LANG_RUSSIAN        "Танк под прицелом."
+
+REFERENCE           LIBYA_TCG_PANZERONLEFT
+LANG_RUSSIAN        "Танк с левой стороны!"
+
+REFERENCE           LIBYA_TCG_PANZERONRIGHT
+LANG_RUSSIAN        "Танк справа от нас!"
+
+REFERENCE           LIBYA_TCG_PANZERONSIX
+LANG_RUSSIAN        "Танк на шесть часов!"
+
+REFERENCE           LIBYA_TCG_PANZERONTAIL
+LANG_RUSSIAN        "Танк у нас на хвосте!"
+
+REFERENCE           LIBYA_TCG_PANZERTOLEFT
+LANG_RUSSIAN        "Танк слева!"
+
+REFERENCE           LIBYA_TCG_PANZERTOREAR
+LANG_RUSSIAN        "Танк с тыла!"
+
+REFERENCE           LIBYA_TCG_PANZERTORIGHT
+LANG_RUSSIAN        "Танк справа!"
+
+REFERENCE           LIBYA_TCG_READYTOFIRE
+LANG_RUSSIAN        "Готов стрелять."
+
+REFERENCE           LIBYA_TCG_SONOFA
+LANG_RUSSIAN        "Сукин сын!"
+
+REFERENCE           LIBYA_TCG_TAKETHAT
+LANG_RUSSIAN        "Жри, сволочь!"
+
+REFERENCE           LIBYA_TCG_TANKINRANGE
+LANG_RUSSIAN        "Противник в зоне поражения!"
+
+REFERENCE           LIBYA_TCG_THATSAMISS
+LANG_RUSSIAN        "Мимо!"
+
+REFERENCE           LIBYA_TCG_THATSGOTEM
+LANG_RUSSIAN        "Вот тебе!"
+
+REFERENCE           LIBYA_TCG_WEDIDNTHIT
+LANG_RUSSIAN        "Промазали!"
+
+REFERENCE           LIBYA_TCG_WEGOTEM
+LANG_RUSSIAN        "Вот так!"
+
+REFERENCE           LIBYA_TCG_WEMISSED
+LANG_RUSSIAN        "Мы промазали!"
+
+REFERENCE           LIBYA_TCG_WEMISSEDTHEM
+LANG_RUSSIAN        "Не попали!"
+
+REFERENCE           LIBYA_TCG_WEREON
+LANG_RUSSIAN        "Вышли на цель."
+
+REFERENCE           LIBYA_TCG_WEREONTARGET
+LANG_RUSSIAN        "Вышли на цель."
+
+REFERENCE           LIBYA_TCG_WERETARGET
+LANG_RUSSIAN        "Вышли на цель."
+
+REFERENCE           LIBYA_TCG_WEVEBEENHIT
+LANG_RUSSIAN        "Нас подбили!"
+
+REFERENCE           LIBYA_TCG_YOUMISSED
+LANG_RUSSIAN        "Промазал!"
+
+REFERENCE           LIBYA_TGC_ALLUNITSREGROUP
+LANG_RUSSIAN        "(радио) Все войска перегруппируются."
+
+REFERENCE           LIBYA_TGC_BATTLEISOVER
+LANG_RUSSIAN        "'Вэлш', прекратить огонь. Сражение окончено."
+
+REFERENCE           LIBYA_TGC_CHECKPOINTSUZY
+LANG_RUSSIAN        "(радио) Повторяю. Все к пункту Сьюзи."
+
+REFERENCE           LIBYA_TGC_CUTCHATTER
+LANG_RUSSIAN        "(радио) Хватит болтать, 'Бейкер-1'!"
+
+REFERENCE           LIBYA_TGC_FIREATWILL
+LANG_RUSSIAN        "(радио) Беглый огонь!"
+
+REFERENCE           LIBYA_TGC_FRITZOUTRANGES
+LANG_RUSSIAN        "(радио) Фрицы стреляют дальше нас. Нам нужно быстро вступить в ближний бой. Идем клином!"
+
+REFERENCE           LIBYA_TGC_GETCLOSE
+LANG_RUSSIAN        "(радио) Как подойдем поближе, окружай ублюдков и бей их!"
+
+REFERENCE           LIBYA_TGC_GROUPREPORTIN
+LANG_RUSSIAN        "(радио) Командиры экипажей! Доложить о готовности."
+
+REFERENCE           LIBYA_TGC_HOLDFIRE
+LANG_RUSSIAN        "(радио) Пока не подойдем ближе, не стрелять!"
+
+REFERENCE           LIBYA_TGC_KNOWTHEDRILL
+LANG_RUSSIAN        "(радио) Джентльмены, вы знаете, что делать."
+
+REFERENCE           LIBYA_TGC_LOADAPROUNDS
+LANG_RUSSIAN        "(радио) Заряжайте бронебойными, и вперед на полной скорости! Удачи, парни!"
+
+REFERENCE           LIBYA_TGC_PAYATTENTION
+LANG_RUSSIAN        "(радио) Внимание! Гансы впереди за холмом."
+
+REFERENCE           LIBYA_TGC_REPEATFIRE
+LANG_RUSSIAN        "(радио) Повторяю! Открыть огонь!"
+
+REFERENCE           LIBYA_TGC_ROMMELWALLOPING
+LANG_RUSSIAN        "(радио) Молодцы, парни! Роммель от нас сегодня крепко получил. Он не скоро это забудет. Я горжусь вами."
+
+REFERENCE           LIBYA_TGC_STAYTOGETHER
+LANG_RUSSIAN        "(радио) Держитесь рядом, парни!"
+
+REFERENCE           LIBYA_TGC_WEGOTTHEM
+LANG_RUSSIAN        "Отлично, ребята, мы здорово их потрепали. Собираемся в пункте шесть."
+
+REFERENCE           LIBYA_ZEBRA_AAAH
+LANG_RUSSIAN        "(радио) А-а-а!"
+
+REFERENCE           LIBYA_ZEBRA_EIGHTDOWN
+LANG_RUSSIAN        "(радио) 'Зебра-8' подбит!"
+
+REFERENCE           LIBYA_ZEBRA_FIVEISHIT
+LANG_RUSSIAN        "(радио) 'Зебра-5' подбит!"
+
+REFERENCE           LIBYA_ZEBRA_FOURBURNING
+LANG_RUSSIAN        "(радио) 'Зебра-4' горит!"
+
+REFERENCE           LIBYA_ZEBRA_GOODONE
+LANG_RUSSIAN        "(радио) Отлично, 'Фокс-3'."
+
+REFERENCE           LIBYA_ZEBRA_GOODSHOOTING
+LANG_RUSSIAN        "(радио) Хорошая стрельба, 'Фокс-1'!"
+
+REFERENCE           LIBYA_ZEBRA_NICESHOT
+LANG_RUSSIAN        "(радио) Классный выстрел, 'Зебра-2'!"
+
+REFERENCE           LIBYA_ZEBRA_READY
+LANG_RUSSIAN        "(радио) 'Зебра-1', мы готовы!"
+
+REFERENCE           LIBYA_ZEBRA_SEVENDOWN
+LANG_RUSSIAN        "(радио) 'Зебра-7' подбит!"
+
+REFERENCE           LIBYA_ZEBRA_TAKINGFIRE
+LANG_RUSSIAN        "(радио) Нас атакуют!"
+
+REFERENCE           LIBYA_ZEBRA_THANKS
+LANG_RUSSIAN        "(радио) Спасибо, 'Фокс-3'!"
+
+REFERENCE           LIBYA_ZEBRA_THREEHIT
+LANG_RUSSIAN        "(радио) 'Зебра-3' подбит!"
+
+REFERENCE           LIBYA88_TCG_FF
+LANG_RUSSIAN        "(радио) 'Зебра-3' подбит!"
+
+REFERENCE           MATMATA_BS2_BADFEELING
+LANG_RUSSIAN        "Что-то у меня плохое предчувствие..."
+
+REFERENCE           MATMATA_BS3_STAYAWAY
+LANG_RUSSIAN        "Отойти от машин!"
+
+REFERENCE           MATMATA_BS3_STAYAWAY2
+LANG_RUSSIAN        "Покинуть машины!"
+
+REFERENCE           MATMATA_BS4_ARRIVED
+LANG_RUSSIAN        "Прибыло подкрепление!"
+
+REFERENCE           MATMATA_BS4_ONITMATE
+LANG_RUSSIAN        "Я займусь воротами! Прикройте меня!"
+
+REFERENCE           MATMATA_BS4_EYESONROAD
+LANG_RUSSIAN        "Оставь свои предчувствия при себе, лучше смотри на дорогу..."
+
+REFERENCE           MATMATA_BS4_PZAMBUSH
+LANG_RUSSIAN        "Это засада! На крыше гранатометчики! "
+
+REFERENCE           MATMATA_BS4_RETFIRE
+LANG_RUSSIAN        "Открыть огонь! Ответный огонь!"
+
+REFERENCE           MATMATA_BS4_STAYAWAY
+LANG_RUSSIAN        "Наплюй на машины! Следи лучше за теми, кто на крыше!"
+
+REFERENCE           MATMATA_BS4_STOPASKING
+LANG_RUSSIAN        "НЕТ! Хватит болтать, высматривайте гансов! "
+
+REFERENCE           MATMATA_MCG_GATEISOPEN
+LANG_RUSSIAN        "Ворота открыты! Пошли!"
+
+REFERENCE           MATMATA_MCG_GATEISOPEN2
+LANG_RUSSIAN        "Сюда, парни! В ворота, скорее!"
+
+REFERENCE           MATMATA_MCG_JERRIESNORTH
+LANG_RUSSIAN        "Немцы с северной стороны!"
+
+REFERENCE           MATMATA_MCG_JERRIESSOUTH
+LANG_RUSSIAN        "Немцы с южной стороны!"
+
+REFERENCE           MATMATA_MCG_JERRIESWEST
+LANG_RUSSIAN        "Гансы с западной стороны!"
+
+REFERENCE           MATMATA_MCG_JERRYROOF
+LANG_RUSSIAN        "Ганс на крыше!"
+
+REFERENCE           MATMATA_MCG_OPENGATE
+LANG_RUSSIAN        "Выберемся через ворота.!"
+
+REFERENCE           MATMATA_MCG_PLANECHEER
+LANG_RUSSIAN        "Хорошо стреляешь, Дэвис!"
+
+REFERENCE           MATMATA_MCG_STAYAWAY
+LANG_RUSSIAN        "Держитесь подальше от машин!"
+
+REFERENCE           MATMATA_MCG_STAYAWAY2
+LANG_RUSSIAN        "Они целятся в наш конвой! Не прячьтесь за машинами!"
+
+REFERENCE           MATMATA_MCG_THEREYET
+LANG_RUSSIAN        "Сэр, мы уже на месте?"
+
+REFERENCE           MATMATA_MCG_TOEAST
+LANG_RUSSIAN        "Еще немцы с восточной стороны!"
+
+REFERENCE           MATMATA_MCG_TONORTH
+LANG_RUSSIAN        "Еще немцы с северной стороны!"
+
+REFERENCE           MATMATA_MCG_TOSOUTH
+LANG_RUSSIAN        "Гансы с южной стороны!"
+
+REFERENCE           MATMATA_MCG_TOWEST
+LANG_RUSSIAN        "Еще гансы с западной стороны!"
+
+REFERENCE           MATMATA_PLANEWARNING
+LANG_RUSSIAN        "Самолет! В укрытие!"
+
+REFERENCE           MATMATA_PLANEWARNING2
+LANG_RUSSIAN        "На бреющем полете! В укрытие!"
+
+REFERENCE           MATMATA_PLANEWARNING3
+LANG_RUSSIAN        "В укрытие! Вражеские самолеты!"
+
+REFERENCE           MATMATA_PLANEWARNING4
+LANG_RUSSIAN        "Новый заход! В укрытие!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON
+LANG_RUSSIAN        "Дог-6', это 'Кинг-5'! Столкновение с противником в пункте 'Бейкер'! Чтобы захватить город, нужна танковая и пехотная поддержка!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON2
+LANG_RUSSIAN        "'Дог-6', это 'Кинг-5'! Как слышите, прием!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON3
+LANG_RUSSIAN        "'Дог-6'! Ответьте, 'Дог-6'!!!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON4
+LANG_RUSSIAN        "'Дог-6', это 'Кинг-5'! Ответьте!!!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON5
+LANG_RUSSIAN        "'Дог-6', это 'Кинг-5'! Повторяю, нужна танковая и пехотная поддержка, иначе мы не сможем занять город! Черт!"
+
+REFERENCE           MATMATA_PRI_20MM2
+LANG_RUSSIAN        "Дэвис! Дуй к зенитке, стреляй по самолетам!"
+
+REFERENCE           MATMATA_PRI_20MM
+LANG_RUSSIAN        "Сержант Дэвис! Станьте к той зенитке и уберите эти треклятые самолеты!"
+
+REFERENCE           MATMATA_PRI_20MM3
+LANG_RUSSIAN        "Сержант Дэвис! Уничтожить  самолеты противника из зенитного орудия!"
+
+REFERENCE           MATMATA_PRI_ENDING
+LANG_RUSSIAN        "Молодцы, парни! Теперь обыщите тут все. Ищите документы и боеприпасы. Выдвигаемся через два часа. Свободны!"
+
+REFERENCE           MATMATA_PRI_JERRIESONNORTHWALL
+LANG_RUSSIAN        "Ганс на северной стороне!"
+
+REFERENCE           MATMATA_PRI_JERRIESONSOUTHWALL
+LANG_RUSSIAN        "Ганс на южной стороне!"
+
+REFERENCE           MATMATA_PRI_JERRIESONWESTWALL
+LANG_RUSSIAN        "Ганс на западной стороне!"
+
+REFERENCE           MATMATA_PRI_JERRIESTOEAST
+LANG_RUSSIAN        "Гансы на восточной стороне!"
+
+REFERENCE           MATMATA_PRI_MOREJERRIES
+LANG_RUSSIAN        "Еще немцы на восточной стороне!"
+
+REFERENCE           MATMATA_PRI_STOWIT
+LANG_RUSSIAN        "Еще немцы на восточной стороне!"
+
+REFERENCE           MCG_ARTY_0
+LANG_RUSSIAN        "Ноль!"
+
+REFERENCE           MCG_ARTY_1
+LANG_RUSSIAN        "Один!"
+
+REFERENCE           MCG_ARTY_2
+LANG_RUSSIAN        "Два!"
+
+REFERENCE           MCG_ARTY_3
+LANG_RUSSIAN        "Три!"
+
+REFERENCE           MCG_ARTY_4
+LANG_RUSSIAN        "Четыре!"
+
+REFERENCE           MCG_ARTY_5
+LANG_RUSSIAN        "Пять!"
+
+REFERENCE           MCG_ARTY_6
+LANG_RUSSIAN        "Шесть!"
+
+REFERENCE           MCG_ARTY_7
+LANG_RUSSIAN        "Семь!"
+
+REFERENCE           MCG_ARTY_8
+LANG_RUSSIAN        "Восемь!"
+
+REFERENCE           MCG_ARTY_9
+LANG_RUSSIAN        "Девять!"
+
+REFERENCE           MCG_ARTY_BAMPOT
+LANG_RUSSIAN        "Придурок, укажи нормальную цель!"
+
+REFERENCE           MCG_ARTY_DAFTIE
+LANG_RUSSIAN        "Ты что, хочешь нас на тот свет отправить?!"
+
+REFERENCE           MCG_ARTY_FIREMISSIONFUSE
+LANG_RUSSIAN        "Огонь на поражение, готовьсь! Конец связи!"
+
+REFERENCE           MCG_ARTY_FIREMISSIONTRP
+LANG_RUSSIAN        "'Бейкер-6', это ‘Кинг-5’, боевое задание, координаты цели( T.R.P)..."
+
+REFERENCE           MCG_ARTY_PROPERTARGET
+LANG_RUSSIAN        "Дэвис! Укажи цель, черт!"
+
+REFERENCE           MCG_ARTY_REALTARGET
+LANG_RUSSIAN        "Черт, Дэвис, мне нужна нормальная цель!"
+
+REFERENCE           MOSCOW_COMEHERE2
+LANG_RUSSIAN        "Сюда, Козлов! Ты что, оглох?"
+
+REFERENCE           MOSCOW_COMEHERE3
+LANG_RUSSIAN        "Козлов, я больше повторять не буду. Ко мне!"
+
+REFERENCE           MOSCOW_COMEHERE
+LANG_RUSSIAN        "Козлов! Я сказал, иди сюда!"
+
+REFERENCE           MOSCOW_GUREWICZ_IAM
+LANG_RUSSIAN        "(пленник говорит по-немецки)"
+
+REFERENCE           MOSCOW_GUREWICZ_IAMCOMMISSAR
+LANG_RUSSIAN        "(пленник говорит по-немецки)"
+
+REFERENCE           MOSCOW_RS1_ADS
+LANG_RUSSIAN        "Советую целиться, Козлов."
+
+REFERENCE           MOSCOW_RS1_ARMORY
+LANG_RUSSIAN        "Товарищи! В подвале дома, на восточной стороне находится оружейный склад. Идите, наберите там боеприпасов. Я останусь здесь, присмотрю за нашим гостем. Помните, чему вас учили! Вперед!"
+
+REFERENCE           MOSCOW_RS1_ARMORY2
+LANG_RUSSIAN        "Товарищи! В подвале дома, на восточной стороне находится оружейный склад. Идите, наберите там боеприпасов. Я останусь здесь, присмотрю за нашим гостем. Помните, чему вас учили! Вперед!"
+
+REFERENCE           MOSCOW_RS1_COMEWITHME
+LANG_RUSSIAN        "Василий! За мной."
+
+REFERENCE           MOSCOW_RS1_DIFFICULTYTEST1
+LANG_RUSSIAN        "Козлов, хватит. Теперь испытание на время. У тебя 15 секунд на то, чтобы сбить все каски... Готов?"
+
+REFERENCE           MOSCOW_RS1_DIFFICULTYTEST2
+LANG_RUSSIAN        "Огонь!"
+
+REFERENCE           MOSCOW_RS1_EXPECTTOKILL
+LANG_RUSSIAN        "Как вы будете воевать, если вы стрелять не умеете?! По каскам - огонь!"
+
+REFERENCE           MOSCOW_RS1_GERMANHELMETS
+LANG_RUSSIAN        "Ладно, хватит. Теперь стреляйте по каскам. Помните - это каски немцев!"
+
+REFERENCE           MOSCOW_RS1_GOODNOWFIRE
+LANG_RUSSIAN        "Так... Огонь!"
+
+REFERENCE           MOSCOW_RS1_HITMANNEQUIN
+LANG_RUSSIAN        "Нет, не так! Прикладом бей, прикладом!"
+
+REFERENCE           MOSCOW_RS1_HITMANNEQUIN3
+LANG_RUSSIAN        "Не так! Бей прикладом!"
+
+REFERENCE           MOSCOW_RS1_HITMANNEQUIN2
+LANG_RUSSIAN        "Да нет же! Ударь прикладом!"
+
+REFERENCE           MOSCOW_RS1_HOWGOODAIM
+LANG_RUSSIAN        "Ну, посмотрим, как ты стреляешь. Целься в мишень!"
+
+REFERENCE           MOSCOW_RS1_IMAGINE
+LANG_RUSSIAN        "Готовы? Стреляйте по посуде! Представьте, что это враг!"
+
+REFERENCE           MOSCOW_RS1_MANNEQUIN
+LANG_RUSSIAN        "Что-то плоховато. Ладно, попробуй еще раз."
+
+REFERENCE           MOSCOW_RS1_MANNEQUINSCOLD
+LANG_RUSSIAN        "Козлов! Мишень - вон там!"
+
+REFERENCE           MOSCOW_RS1_MANNEQUINSCOLD2
+LANG_RUSSIAN        "Ты спятил? Я сказал, целься в мишень!"
+
+REFERENCE           MOSCOW_RS1_NOBETTER
+LANG_RUSSIAN        "Помни, быстрей всего учишься в настоящем сражении!"
+
+REFERENCE           MOSCOW_RS1_ONLYPLATES
+LANG_RUSSIAN        "Это только посуда, кретины! На поле боя фашисты будут вести ответный огонь! Помните, целиться нужно ниже прицела!"
+
+REFERENCE           MOSCOW_RS1_PICKUPGRENADE
+LANG_RUSSIAN        "Хватит, товарищи. Подойдите сюда и возьмите гранаты!"
+
+REFERENCE           MOSCOW_RS1_PICKUPRIFLE
+LANG_RUSSIAN        "Товарищи! Помните: вы находитесь на линии фронта! Если хотите выжить, слушайте меня. Подойдите к столу и возьмите оружие."
+
+REFERENCE           MOSCOW_RS1_PICKUPRIFLE_ALTERNATE
+LANG_RUSSIAN        "Василий Иванович! Подойдите сюда и возьмите винтовку!"
+
+REFERENCE           MOSCOW_RS1_PICKUPVasili
+LANG_RUSSIAN        "Козлов! Подойди сюда и возьми оружие!"
+
+REFERENCE           MOSCOW_RS1_RANGEDWEAPONS
+LANG_RUSSIAN        "Пистолеты и автоматы годятся только для стрельбы на ближних дистанциях. Если цель далеко, бери винтовку!"
+
+REFERENCE           MOSCOW_RS1_SHOOTBEARSCOLD
+LANG_RUSSIAN        "Не дури! Стреляй по мишеням."
+
+REFERENCE           MOSCOW_RS1_SHOOTINGRANGE
+LANG_RUSSIAN        "К огневому рубежу!"
+
+REFERENCE           MOSCOW_RS1_STARTBASHING
+LANG_RUSSIAN        "Так, отлично! Теперь иди сюда и ударь по мишени прикладом."
+
+REFERENCE           MOSCOW_RS1_TEDDYBEAR
+LANG_RUSSIAN        "Теперь в другую."
+
+REFERENCE           MOSCOW_RS1_THROWCOMP2
+LANG_RUSSIAN        "Хороший бросок!"
+
+REFERENCE           MOSCOW_RS1_THROWCOMP4
+LANG_RUSSIAN        "Неплохо..."
+
+REFERENCE           MOSCOW_RS1_THROWCOMP3
+LANG_RUSSIAN        "Очень хорошо!"
+
+REFERENCE           MOSCOW_RS1_THROWCOMP
+LANG_RUSSIAN        "Отлично!"
+
+REFERENCE           MOSCOW_RS1_THROWDOOR2
+LANG_RUSSIAN        "Брось картофелину в дверной проем!"
+
+REFERENCE           MOSCOW_RS1_THROWDOOR
+LANG_RUSSIAN        "Видишь вон тот дверной проем? Кидай туда!"
+
+REFERENCE           MOSCOW_RS1_THROWPOTATO
+LANG_RUSSIAN        "Теперь бросайте картошку в мишени!"
+
+REFERENCE           MOSCOW_RS1_THROWTUB
+LANG_RUSSIAN        "Ну-ка, теперь вон в ту ванну."
+
+REFERENCE           MOSCOW_RS1_THROWWINDOW
+LANG_RUSSIAN        "Брось-ка ее в окно на третьем этаже!"
+
+REFERENCE           MOSCOW_RS1_THROWWINDOW2
+LANG_RUSSIAN        "Василий, теперь в окно на третьем этаже!"
+
+REFERENCE           MOSCOW_RS1_TOOMANYBOTTLES
+LANG_RUSSIAN        "Плохо! Цельтесь лучше, бойцы! Если бы там были немцы, они бы нас десять раз уже прикончили!"
+
+REFERENCE           MOSCOW_RS1_VALUABLE
+LANG_RUSSIAN        "Потому что настоящих гранат у нас слишком мало! Граната должна прикончить фашиста, понял?"
+
+REFERENCE           MOSCOW_RS3_CROUCH
+LANG_RUSSIAN        "Протискивайся в ту дыру, давай!"
+
+REFERENCE           MOSCOW_RS3_FIREINTHEHOLE
+LANG_RUSSIAN        "Берегись!"
+
+REFERENCE           MOSCOW_RS3_GATE
+LANG_RUSSIAN        "Там самоходка! Через ворота не пройти!"
+
+REFERENCE           MOSCOW_RS3_MORESMOKE
+LANG_RUSSIAN        "Козлов! Принеси еще дымовых гранат из подвала!"
+
+REFERENCE           MOSCOW_RS3_OFCOURSE
+LANG_RUSSIAN        "Так точно, товарищ комиссар, виноват!"
+
+REFERENCE           MOSCOW_RS3_OVERWALL
+LANG_RUSSIAN        "Вон к той стене! Живее!"
+
+REFERENCE           MOSCOW_RS3_PICKUPHAND
+LANG_RUSSIAN        "Бери осколочную гранату!"
+
+REFERENCE           MOSCOW_RS3_PICKUPSMOKE
+LANG_RUSSIAN        "Возьми дымовую гранату, быстро!"
+
+REFERENCE           MOSCOW_RS3_PICKUPSUBGUN
+LANG_RUSSIAN        "Вася, быстрее! Бери автомат!"
+
+REFERENCE           MOSCOW_RS3_POTATOES
+LANG_RUSSIAN        "Но это же картошка, товарищ комиссар. Почему у нас картошка вместо гранат?"
+
+REFERENCE           MOSCOW_RS3_SMOKEANDSUB
+LANG_RUSSIAN        "Козлов! Возьми дымовую гранату, осколочную и автомат!"
+
+REFERENCE           MOSCOW_RS3_THEIRFORCES
+LANG_RUSSIAN        "Товарищ комиссар, он говорит, что противник движется... мимо нашей линии обороны... на юго-восток..."
+
+REFERENCE           MOSCOW_RS3_THEYHAVEUS
+LANG_RUSSIAN        "...при поддержке полевой артиллерии."
+
+REFERENCE           MOSCOW_RS3_THOUGHTTRAINING
+LANG_RUSSIAN        "Черт! Я думал, нас тут просто учат!"
+
+REFERENCE           MOSCOW_RS3_WEAPTABLE
+LANG_RUSSIAN        "Оружие на столе, товарищ."
+
+REFERENCE           MOSCOW_RS3_PICKUPTABLE
+LANG_RUSSIAN        "Василий Иванович! Подойдите сюда и возьмите оружие со стола!"
+
+REFERENCE           MOSCOW_RS3_GOBACKMOVE
+LANG_RUSSIAN        "Хорошо. Теперь вернитесь, и доложите комиссару."
+
+REFERENCE           MOSCOW_RS4_COMRADECOMMISSAR
+LANG_RUSSIAN        "Товарищ комиссар! Товарищ комиссар!"
+
+REFERENCE           MOSCOW_RS4_DONTRUNOUT
+LANG_RUSSIAN        "Козлов! Стой, не торопись! Брось дымовую гранату, чтобы нас было не видно!"
+
+REFERENCE           MOSCOW_RS4_GETTOARMORY
+LANG_RUSSIAN        "Нужно добраться до оружейного склада! Бегом!"
+
+REFERENCE           MOSCOW_RS4_GOTPRISONER
+LANG_RUSSIAN        "У нас тут пленный - вот!"
+
+REFERENCE           MOSCOW_RS4_GRABSMG
+LANG_RUSSIAN        "Товарищи! У противника - несколько самоходных минометов. Возьмите автоматы. Проверьте, заряжены они или нет! Магазин должен быть полным!"
+
+REFERENCE           MOSCOW_RS4_HALFTRACK
+LANG_RUSSIAN        "БРОНЕВИК!"
+
+REFERENCE           MOSCOW_RS4_HOLDPOSITIONS
+LANG_RUSSIAN        "Держитесь, товарищи... Еще чуть-чуть..."
+
+REFERENCE           MOSCOW_RS4_LETSGO
+LANG_RUSSIAN        "Ну, ПОШЛИ! За мной!"
+
+REFERENCE           MOSCOW_RS4_PANZERTANK
+LANG_RUSSIAN        "PANZER ТАНК!"
+
+REFERENCE           MOSCOW_RS4_PANZERWERFER
+LANG_RUSSIAN        "Сбейте этот  Панцерверфер!"
+
+REFERENCE           MOSCOW_RS4_PANZERWERFER2
+LANG_RUSSIAN        "Козлов! Уничтожить самоходный миномет!"
+
+REFERENCE           MOSCOW_RS4_SERIOUSATTACK
+LANG_RUSSIAN        "Немцы готовятся атаковать с юго-восточной стороны! Это не шутки!"
+
+REFERENCE           MOSCOW_RS4_TOOCLOSE
+LANG_RUSSIAN        "Слишком близко! Бросай дальше!"
+
+REFERENCE           MOSCOW_RS4_TOOFAR
+LANG_RUSSIAN        "Слишком далеко! Бросай ближе!"
+
+REFERENCE           MOSCOW_RS4_TOOFARLEFT
+LANG_RUSSIAN        "Мимо! Бросай правее!"
+
+REFERENCE           MOSCOW_RS4_TOOFARRIGHT
+LANG_RUSSIAN        "Не попал! Бросай левее!"
+
+REFERENCE           MOSCOW_RS4_TOONARROW
+LANG_RUSSIAN        "По траншее друг за другом! Василий, ты первый! Остальные за ним!"
+
+REFERENCE           MOSCOW_RS4_UPLADDER
+LANG_RUSSIAN        "Сюда, по лестнице!"
+
+REFERENCE           MOSCOW_RS4_WAITFORSMOKE
+LANG_RUSSIAN        "Погоди! Пусть дым поднимется!"
+
+REFERENCE           MOSCOW_RS4_WHATYOUDOING
+LANG_RUSSIAN        "Ты что делаешь? Бросай перед броневиком!"
+
+REFERENCE           MOSCOW_TRAITOR2
+LANG_RUSSIAN        "Умри, трус!"
+
+REFERENCE           MOSCOW_TRAITOR3
+LANG_RUSSIAN        "Убить предателя!"
+
+REFERENCE           MOSCOW_TRAITOR
+LANG_RUSSIAN        "Предатель!"
+
+REFERENCE           MOSCOW_TCM_GUNSCOLD
+LANG_RUSSIAN        "Не испытывай мое терпение, Василий!"
+
+REFERENCE           MOSCOW_TCM_MOVEFASTER
+LANG_RUSSIAN        "Тебе надо двигаться быстрее, товарищ. И тебе нужно настоящее оружие, чтобы убивать фашистов!"
+
+REFERENCE           MOSCOW_TCM_LOOKCOMPASS
+LANG_RUSSIAN        "Смотри на твой компас. Звезда на компасе указывает на местоположение твоей текущей задачи."
+
+REFERENCE           MOSCOW_TCM_STOREROOM
+LANG_RUSSIAN        "Теперь иди на склад, и получи пистолет и винтовку."
+
+REFERENCE           MOSCOW_TCM_TESTPATIENCE
+LANG_RUSSIAN        "Василий, получи на складе пистолет и винтовку!"
+
+REFERENCE           MOSCOW_TCM_LASTCHANCE
+LANG_RUSSIAN        "Это твой последний шанс, товарищ."
+
+REFERENCE           MOSCOW_TCM_GOODCOMPASS
+LANG_RUSSIAN        "Очень хорошо, товарищ. Помни, что звезда на твоем компасе указывает на местоположение твоей текущей задачи."
+
+REFERENCE           NEWVILLERS_BS1_FIREONWINDOWS
+LANG_RUSSIAN        "Стреляйте вон по тем окнам!"
+
+REFERENCE           NEWVILLERS_BS1_HERETHEYCOME
+LANG_RUSSIAN        "Явились, не запылились! Открыть огонь!"
+
+REFERENCE           NEWVILLERS_BS1_MOVEUP
+LANG_RUSSIAN        "Шевелись, шевелись!"
+
+REFERENCE           NEWVILLERS_BS1_NOENEMIESSIGHTED
+LANG_RUSSIAN        "Враг не обнаружен! Тут чисто!"
+
+REFERENCE           NEWVILLERS_BS1_TAKEUPPOSITIONS
+LANG_RUSSIAN        "Занять огневые позиции в здании! Вперед! Зададим жару!"
+
+REFERENCE           NEWVILLERS_BS1_THISBUILDINGCLEAR
+LANG_RUSSIAN        "Тут чисто!"
+
+REFERENCE           NEWVILLERS_BS1_TIGERTANKTAKECOVER
+LANG_RUSSIAN        "'Тигр'! В укрытие!"
+
+REFERENCE           NEWVILLERS_BS2_AREASECURE
+LANG_RUSSIAN        "Тут все чисто!"
+
+REFERENCE           NEWVILLERS_BS2_CLEAR
+LANG_RUSSIAN        "Все чисто! Идем дальше!"
+
+REFERENCE           NEWVILLERS_BS3_AREASECURE
+LANG_RUSSIAN        "Территория зачищена, в здании чисто!"
+
+REFERENCE           NEWVILLERS_BS3_BOFLEFT
+LANG_RUSSIAN        "Огневая точка, огонь левее!"
+
+REFERENCE           NEWVILLERS_BS3_BOFRIGHT
+LANG_RUSSIAN        "Огневая точка, огонь правее!"
+
+REFERENCE           NEWVILLERS_BS3_OKGOGO
+LANG_RUSSIAN        "Ок! Вперед, живо, живо!"
+
+REFERENCE           NEWVILLERS_BS4_BROKENWALL
+LANG_RUSSIAN        "Занять позицию в развалинах!"
+
+REFERENCE           NEWVILLERS_BS4_BUILDINGSECURE
+LANG_RUSSIAN        "В этом доме все чисто!"
+
+REFERENCE           NEWVILLERS_PRI_BASEOFFIRE
+LANG_RUSSIAN        "Установите огневую точку в этом здании! Сосредоточьте огонь на церкви!"
+
+REFERENCE           NEWVILLERS_PRI_BASEOFFIREWALL
+LANG_RUSSIAN        "Взвод, живее! Стреляйте с той стены! Дэвис, зайди с фланга!"
+
+REFERENCE           NEWVILLERS_PRI_CAPTURECHURCH
+LANG_RUSSIAN        "Нужно захватить церковь! Не высовывайтесь, там пулеметы!"
+
+REFERENCE           NEWVILLERS_PRI_CLEARHOUSE
+LANG_RUSSIAN        "Дэвис, зачистить этот дом, мы прикроем!"
+
+REFERENCE           NEWVILLERS_PRI_CLEARROOMS
+LANG_RUSSIAN        "Дэвис, зачистить эти комнаты! Живее!"
+
+REFERENCE           NEWVILLERS_PRI_CORNERBUILDING
+LANG_RUSSIAN        "Немцы засели в угловом доме! Выкурите их оттуда!"
+
+REFERENCE           NEWVILLERS_PRI_COUNTERATTACK
+LANG_RUSSIAN        "Еще не все, ребята! Займите позиции по периметру и приготовьтесь к контратаке! Пошли!"
+
+REFERENCE           NEWVILLERS_PRI_DAVISCHURCH
+LANG_RUSSIAN        "Дэвис, к церкви!"
+
+REFERENCE           NEWVILLERS_PRI_DAVISMOVEUP
+LANG_RUSSIAN        "Дэвис, давай! Мы прикроем! Вперед!"
+
+REFERENCE           NEWVILLERS_PRI_ENEMYCOMMANDPOST
+LANG_RUSSIAN        "В этом доме немецкий штуб! Войти внутрь, зачистить помещение!"
+
+REFERENCE           NEWVILLERS_PRI_FIREATHAYCART
+LANG_RUSSIAN        "Отряд! Обустроить огневую точку на этой телеге!"
+
+REFERENCE           NEWVILLERS_PRI_FLAKGUN
+LANG_RUSSIAN        "Молодцы, парни! Идем дальше! Там на дороге должно быть зенитное орудие."
+
+REFERENCE           NEWVILLERS_PRI_FLUSHTHEMOUT
+LANG_RUSSIAN        "Дэвис! Выбей их оттуда!"
+
+REFERENCE           NEWVILLERS_PRI_GERMANHQ
+LANG_RUSSIAN        "Церковь зачищена! Нельсон и Уэтли - держать позицию до прибытия подкрепления. Все остальные - за мной! Нужно захватить немецкий штаб!"
+
+REFERENCE           NEWVILLERS_PRI_GETBLOODYMOVEON
+LANG_RUSSIAN        "Дэвис! Шевелись!"
+
+REFERENCE           NEWVILLERS_PRI_GETBUILDINGCLEAR
+LANG_RUSSIAN        "Гриффин, зачист то здание! Дэвис! Ты с ним! Пошли!"
+
+REFERENCE           NEWVILLERS_PRI_GETINTHERE
+LANG_RUSSIAN        "Дэвис, давай внутрь. Мы прикроем!"
+
+REFERENCE           NEWVILLERS_PRI_GETUPTHERE
+LANG_RUSSIAN        "Дэвис, встань там и стреляй по ним!"
+
+REFERENCE           NEWVILLERS_PRI_GOGOGO
+LANG_RUSSIAN        "Дэвис, вперед! Шевелись, шевелись!"
+
+REFERENCE           NEWVILLERS_PRI_GOODWORKMEN
+LANG_RUSSIAN        "Отлично! Идем дальше!"
+
+REFERENCE           NEWVILLERS_PRI_GOWITHDAVIS2
+LANG_RUSSIAN        "Давай туда с Дэвисом!"
+
+REFERENCE           NEWVILLERS_PRI_GOWITHDAVIS
+LANG_RUSSIAN        "Иди с ним!"
+
+REFERENCE           NEWVILLERS_PRI_GOWITHDAVIS3
+LANG_RUSSIAN        "Отправляйтесь с Сержантом Дэвисом!"
+
+REFERENCE           NEWVILLERS_PRI_GRENADESINWINDOWS
+LANG_RUSSIAN        "Дэвис, кинь пару гранат вон в те окна!"
+
+REFERENCE           NEWVILLERS_PRI_KEEPJERRIESBUSY
+LANG_RUSSIAN        "Дэвис! Таггарт! Отвлеките гансов! А мы пока закрепимся на том холме!"
+
+REFERENCE           NEWVILLERS_PRI_LETSMOVEUP
+LANG_RUSSIAN        "В здании чисто! Идем дальше! Шевелись, шевелись!"
+
+REFERENCE           NEWVILLERS_PRI_LOWWALL
+LANG_RUSSIAN        "Отряд, все вон к той низкой стене! Огонь по церкви!"
+
+REFERENCE           NEWVILLERS_PRI_MOVEDAVISGO
+LANG_RUSSIAN        "Шевелись, Дэвис, вперед! "
+
+REFERENCE           NEWVILLERS_PRI_MOVEOUT
+LANG_RUSSIAN        "Ладно, парни, пошли!"
+
+REFERENCE           NEWVILLERS_PRI_MOVEPOSTOFFICE
+LANG_RUSSIAN        "Стюарт, к зданию почты! Мы прикроем!"
+
+REFERENCE           NEWVILLERS_PRI_MOVEUP
+LANG_RUSSIAN        "Уэмбли! Дэвис! Мы вас прикрываем! Вперед!"
+
+REFERENCE           NEWVILLERS_PRI_MOVEUPALLEY
+LANG_RUSSIAN        "Дэвис, вперед по переулку! Мы прикроем!"
+
+REFERENCE           NEWVILLERS_PRI_POSTOFFICE
+LANG_RUSSIAN        "Мы захватили ратушу. Брэдли, Джейкобс, держите эту позицию, а мы двинемся к зданию почты."
+
+REFERENCE           NEWVILLERS_PRI_REGROUPTOWNHALL
+LANG_RUSSIAN        "Отряд, к ратуше! Пошли!"
+
+REFERENCE           NEWVILLERS_PRI_RETAKETOWN
+LANG_RUSSIAN        "Так, хорошо! Слушайте меня. Скорее всего, гансы сейчас готовятся к контратаке. Так что мы должны быть наготове."
+
+REFERENCE           NEWVILLERS_PRI_SECONDSTORYCLEARED
+LANG_RUSSIAN        "Палмер! Дэвис! Зачистить второй этаж!"
+
+REFERENCE           NEWVILLERS_PRI_SECURECHURCH
+LANG_RUSSIAN        "Хорошо, ребята, одной пушкой меньше. Шевелитесь, нам еще надо захватить церковь."
+
+REFERENCE           NEWVILLERS_PRI_SHIFTLEFT
+LANG_RUSSIAN        "Огневая точка, огонь левее!"
+
+REFERENCE           NEWVILLERS_PRI_SHIFTRIGHT
+LANG_RUSSIAN        "Огневая точка, огонь правее!"
+
+REFERENCE           NEWVILLERS_PRI_SQUADLEADERS
+LANG_RUSSIAN        "Командиры отрядов, расставить людей на оборонительных позициях! Пусть соберут оружие и боеприпасы. Надо навести тут порядок."
+
+REFERENCE           NEWVILLERS_PRI_STORMBUILDING
+LANG_RUSSIAN        "Взять это здание штурмом! Уильямс! Шевелись!"
+
+REFERENCE           NEWVILLERS_PRI_SUPPRESSINGFIRE
+LANG_RUSSIAN        "Отряд, огонь на подавление!"
+
+REFERENCE           NEWVILLERS_PRI_THERESTOWNHALL
+LANG_RUSSIAN        "Первый отряд! Ратуша перед вами. Войдите внутрь и зачистите здание!"
+
+REFERENCE           RHINE_BLAKE_CONGRATS1
+LANG_RUSSIAN        "Чертова отличная работа, парни. Мы взяли лучшие войска Германии, надрали им задницу и отправили плакаться к мамашам вверх по Рейну. "
+
+REFERENCE           RHINE_BLAKE_CONGRATS2
+LANG_RUSSIAN        "Я горжусь, что служу вместе с вами, мужики. Вы все отличные рейнджеры!"
+
+REFERENCE           RHINE_BLAKE_OFFICERGENTLEMAN
+LANG_RUSSIAN        "Я не знаю, как там по поводу джентльменов, но я тебе предлагаю стать офицером. Ты не хотел бы быть лейтенантом? Сейчас трудно найти хорошего лидера. Что скажешь?"
+
+REFERENCE           RHINE_BLAKE_ONEMORETHING
+LANG_RUSSIAN        "Сержант Рэндалл... еще кое-что..."
+
+REFERENCE           RHINE_BLAKE_SEETOYOURMEN
+LANG_RUSSIAN        "Хе, я это запомню, лейтенант. Иди поговори со своими людьми. Свободен."
+
+REFERENCE           RHINE_GR9_NICEPLACE
+LANG_RUSSIAN        "Хорошее место, чтобы приехать в гости, но не хотел бы я жить здесь!"
+
+REFERENCE           RHINE_RND_AMTRAC
+LANG_RUSSIAN        "Все вон из амфибии! Нас тут легко расстрелять!"
+
+REFERENCE           RHINE_RND_DOINGOOD
+LANG_RUSSIAN        "Хорошая работа, капрал! Продолжать огонь!"
+
+REFERENCE           RHINE_RND_FALLBACKCOVER
+LANG_RUSSIAN        "Отступить в укрытие!"
+
+REFERENCE           RHINE_RND_FELLAS
+LANG_RUSSIAN        "Похоже, что этот город наш, парни!"
+
+REFERENCE           RHINE_RND_GETOUT
+LANG_RUSSIAN        "Капрал Тэйлор, выметайтесь из машины, не то вы покойник!"
+
+REFERENCE           RHINE_RND_GUARDDOWN
+LANG_RUSSIAN        "Вокруг все еще полно фрицев! Будьте начеку, не расслабляться!"
+
+REFERENCE           RHINE_RND_HARDWAY
+LANG_RUSSIAN        "Похоже, фрицы хотят играть вслепую! Дайте туда немного дыма! "
+
+REFERENCE           RHINE_RND_HARDWAY2
+LANG_RUSSIAN        "Мы добрались сюда, вышибли их артиллерию и теперь контролируем этот берег реки! Дожимай их, ребята, живее, живее!"
+
+REFERENCE           RHINE_RND_HONOREDSIR
+LANG_RUSSIAN        "Я был бы очень рад, сэр. Но дело в том, что нам тогда будет недоставать сержанта. Вы могли бы обратить внимание на капрала Тэйлора."
+
+REFERENCE           RHINE_RND_HOWTHEHELL1
+LANG_RUSSIAN        "Парни, я не знаю, как, черт возьми, мы сделали это, но мы сделали это. Их было пять к одному, но мы полностью уделали немцев.  "
+
+REFERENCE           RHINE_RND_HOWTHEHELL2
+LANG_RUSSIAN        "Если так пойдет дальше, однажды мы отправимся домой.  Но до того...пока что отдохните.  У нас еще долгий путь. Я горжусь вами, парни."
+
+REFERENCE           RHINE_RND_IMMOBILIZE
+LANG_RUSSIAN        "Тэйлор! Подберись поближе и останови танки! Закладывай взрывчатку на гусеницы!"
+
+REFERENCE           RHINE_RND_MINED
+LANG_RUSSIAN        "Фрицы заминировали берег! Мы не можем идти дальше!"
+
+REFERENCE           RHINE_RND_ONTHELINE
+LANG_RUSSIAN        "Дымовые гранаты на линию!"
+
+REFERENCE           RHINE_RND_SUPPRESS
+LANG_RUSSIAN        "Капрал Тэйлор! Подавите немецкую оборону пулеметным огнем!"
+
+REFERENCE           RHINE_RND_THROWSMOKE
+LANG_RUSSIAN        "Давайте дымовую завесу, кидайте гранаты!"
+
+REFERENCE           RHINE_RND_TNT
+LANG_RUSSIAN        "Капрал Тэйлор! Попробуй приблизиться к танкам со стороны! Используй динамит!"
+
+REFERENCE           RHINECROSSING_COF_INCOMING
+LANG_RUSSIAN        "6Пойдем!"
+
+REFERENCE           RHINECROSSING_GR4_TIGERTANKS
+LANG_RUSSIAN        "У нас тут 'Тигр'! Откуда они, черт подери, лезут?!"
+
+REFERENCE           RHINECROSSING_MCC_BUGGINOUT
+LANG_RUSSIAN        "Сердж, фрицам точно задали перцу  сегодня!"
+
+REFERENCE           RHINECROSSING_MCC_GOTTAFLANKEM
+LANG_RUSSIAN        "Мы должны обойти их и уничтожить!"
+
+REFERENCE           RHINECROSSING_RND_88TAKEITOUT
+LANG_RUSSIAN        "88! Выбейте его!"
+
+REFERENCE           RHINECROSSING_RND_ASSEMBLERALLY
+LANG_RUSSIAN        "Рота 'Дог'! Сбор в заданной точке! Пошли!"
+
+REFERENCE           RHINECROSSING_RND_MOVEIN
+LANG_RUSSIAN        "Шевелитесь и захватите этот 88!"
+
+REFERENCE           RHINECROSSING_RND_THATSLASTONE
+LANG_RUSSIAN        "Это последний. Хорошая работа, капрал."
+
+REFERENCE           RIDGE88_BTC_BAKERONEREADY
+LANG_RUSSIAN        "(радио) Бейкер-1 готов!"
+
+REFERENCE           RIDGE88_BTC_HOPETHISWORKS
+LANG_RUSSIAN        "(радио) Надеюсь, все получится!"
+
+REFERENCE           RIDGE88_BTC_IMTAKINGFIRE
+LANG_RUSSIAN        "(радио) Я веду огонь!"
+
+REFERENCE           RIDGE88_BTC_WHATDIRECTION
+LANG_RUSSIAN        "(радио) Сообщите азимут, Фокс-1!"
+
+REFERENCE           RIDGE88_FOX_FOXONEREADY
+LANG_RUSSIAN        "(радио) Фокс-1 готов!"
+
+REFERENCE           RIDGE88_FOX_FROMTHEWEST
+LANG_RUSSIAN        "(радио) Они идут с запада!"
+
+REFERENCE           RIDGE88_FOX_NEGATIVESIR
+LANG_RUSSIAN        "(радио) Никак нет, сэр."
+
+REFERENCE           RIDGE88_FOX_PANZERSRIDGE
+LANG_RUSSIAN        "(радио) Немецкие танки выходят из-за холма!"
+
+REFERENCE           RIDGE88_FOX_SPOTTEDUS
+LANG_RUSSIAN        "(радио) Нас засекли!"
+
+REFERENCE           RIDGE88_FOX_TAKINGLOSSES
+LANG_RUSSIAN        "(радио) Мы несем потери!"
+
+REFERENCE           RIDGE88_TCD_ANOTHERTRENCH
+LANG_RUSSIAN        "Еще траншея! Осторожно."
+
+REFERENCE           RIDGE88_TCD_CAREFULTRENCH
+LANG_RUSSIAN        "Осторожно, тут траншея."
+
+REFERENCE           RIDGE88_TCD_OFTHATTRENCH
+LANG_RUSSIAN        "Осторожно, рядом траншея."
+
+REFERENCE           RIDGE88_TCD_SLITTRENCH
+LANG_RUSSIAN        "Берегись! Вон в той траншее могут сидеть фрицы с фаустпатронами!"
+
+REFERENCE           RIDGE88_TCD_TRENCHNEARBY
+LANG_RUSSIAN        "Траншея поблизости, сэр."
+
+REFERENCE           RIDGE88_TCG_ANOTHERLORRY
+LANG_RUSSIAN        "Еще грузовик!"
+
+REFERENCE           RIDGE88_TCG_BRILLIANT
+LANG_RUSSIAN        "Прелестно!"
+
+REFERENCE           RIDGE88_TCG_EXCELLENT
+LANG_RUSSIAN        "Отлично!"
+
+REFERENCE           RIDGE88_TCG_FF
+LANG_RUSSIAN        "Это свои, сэр!"
+
+REFERENCE           RIDGE88_TCG_FF2
+LANG_RUSSIAN        "Свои!"
+
+REFERENCE           RIDGE88_TCG_FF3
+LANG_RUSSIAN        "Это наш танк, сэр!"
+
+REFERENCE           RIDGE88_TCG_GETTINAWAY
+LANG_RUSSIAN        "Грузовик уходит!"
+
+REFERENCE           RIDGE88_TCG_LORRYESCAPE
+LANG_RUSSIAN        "Не дайте ему уйти!"
+
+REFERENCE           RIDGE88_TCG_LOVELY
+LANG_RUSSIAN        "Прелестно!"
+
+REFERENCE           RIDGE88_TCG_MAKINGABREAK
+LANG_RUSSIAN        "Грузовик хочет вырваться."
+
+REFERENCE           RIDGE88_TCG_NICEONE
+LANG_RUSSIAN        "Отлично!"
+
+REFERENCE           RIDGE88_TGC_ALLREGROUP
+LANG_RUSSIAN        "(радио) Всем экипажам - держать строй!"
+
+REFERENCE           RIDGE88_TGC_ALMOSTINRANGE
+LANG_RUSSIAN        "(радио) Мы уже близко!"
+
+REFERENCE           RIDGE88_TGC_COMEBACK
+LANG_RUSSIAN        "(радио) 'Бейкер-1', вернитесь!"
+
+REFERENCE           RIDGE88_TGC_EXCELLENT
+LANG_RUSSIAN        "(радио) Отличная работа, джентльмены. Займите оборонительные позиции и окружите пленных."
+
+REFERENCE           RIDGE88_TGC_FIREATWILL
+LANG_RUSSIAN        "(радио) Беглый огонь!"
+
+REFERENCE           RIDGE88_TGC_FOXTHREEHOLD
+LANG_RUSSIAN        "(радио)  ‘Фокс-3’! Продолжайте огонь, пока мы не выдем на линию!"
+
+REFERENCE           RIDGE88_TGC_HAVETARGETS
+LANG_RUSSIAN        "(радио) Кто-нибудь видит противника?"
+
+REFERENCE           RIDGE88_TGC_HOLDYOURFIRE
+LANG_RUSSIAN        "(радио) Не стрелять, дистанция слишком велика!"
+
+REFERENCE           RIDGE88_TGC_JUSTINTIME
+LANG_RUSSIAN        "(радио) Самое время, 'Зебра-1'."
+
+REFERENCE           RIDGE88_TGC_KILLCHATTER
+LANG_RUSSIAN        "(радио) 'Бейкер-1', не засоряйте эфир!"
+
+REFERENCE           RIDGE88_TGC_LOADAPROUNDS
+LANG_RUSSIAN        "(радио) 'Бейкер' и 'Фокс', зарядить бронебойными и вперед на полной скорости! Удачи, парни!"
+
+REFERENCE           RIDGE88_TGC_NEARLYTHERE
+LANG_RUSSIAN        "(радио) Уже почти рядом!"
+
+REFERENCE           RIDGE88_TGC_ONEHOLDPOSITION
+LANG_RUSSIAN        "(радио) 'Бейкер-1', держать позицию!"
+
+REFERENCE           RIDGE88_TGC_ONMYWAY
+LANG_RUSSIAN        "(радио) Есть!"
+
+REFERENCE           RIDGE88_TGC_PAYATTENTIONNOW
+LANG_RUSSIAN        "(радио) Внимание! За следующим холмом немцы с противотанковыми ружьями. Группа Зебра на Шерманах отвлечет их, а вы, Фокс и Бейкер, зайдите с фланга и атакуйте."
+
+REFERENCE           RIDGE88_TGC_REPEATFIRE
+LANG_RUSSIAN        "(радио) Повторяю! Открыть огонь!"
+
+REFERENCE           RIDGE88_TGC_REPORTIN
+LANG_RUSSIAN        "(радио) Командиры экипажей! Доложить о готовности."
+
+REFERENCE           RIDGE88_TGC_STAYTOGETHER
+LANG_RUSSIAN        "(радио) Держитесь рядом, парни!"
+
+REFERENCE           RIDGE88_TGC_STEADY
+LANG_RUSSIAN        "(радио) Тихо..."
+
+REFERENCE           RIDGE88_TGC_STEADYFOXONE
+LANG_RUSSIAN        "(радио) Спокойно, 'Фокс'! 'Зебра' уже близко!"
+
+REFERENCE           RIDGE88_TGC_STEADYYY
+LANG_RUSSIAN        "(радио) Тиииихо..."
+
+REFERENCE           RIDGE88_TGC_WAITTILINRANGE
+LANG_RUSSIAN        "(радио) 'Фокс-3', прекратить огонь! Противник вне зоны поражения!"
+
+REFERENCE           RIDGE88_TGC_WHATYOUDOING
+LANG_RUSSIAN        "(радио) Что происходит? 'Фокс-3', прекратить огонь!"
+
+REFERENCE           RIDGE88_TGC_ZEBRAONE
+LANG_RUSSIAN        "(радио) 'Зебра-1', двигайтесь сюда и атакуйте противника!"
+
+REFERENCE           RIDGE88_ZEBRA_FIREATWILL
+LANG_RUSSIAN        "(радио) 'Зебра', беглый огонь!"
+
+REFERENCE           RIDGE88_ZEBRA_GIVINGHELL
+LANG_RUSSIAN        "(радио) 'Зебра-1' дает им жару!"
+
+REFERENCE           RIDGE88_ZEBRA_NEGATIVETARGETS
+LANG_RUSSIAN        "(радио) Никак нет."
+
+REFERENCE           RIDGE88_ZEBRA_PLEASURESIR
+LANG_RUSSIAN        "(радио) С удовольствием, сэр."
+
+REFERENCE           SILOTOWN_BLAKE_CALMDOWN
+LANG_RUSSIAN        "(радио) Спокойно, 'Дог-5'! Будете держать город, пока мы вас не освободим! Отбой."
+
+REFERENCE           SILOTOWN_BLAKE_SHERMANS
+LANG_RUSSIAN        "(радио) 'Дог-5', это 'Бейкер-6'. Послал несколько Шерманов к вам. Время прибытия пять минут, прием."
+
+REFERENCE           SILOTOWN_BRAEBURN_CANTHEAR
+LANG_RUSSIAN        "Что!? Прости, Док, не слышу!"
+
+REFERENCE           SILOTOWN_BRAEBURN_CHICKENS
+LANG_RUSSIAN        "О господи, Мак-Клоски, как, черт возьми, ты смог стать взводным стрелком?!?! Цыплят в гумне из рогатки бил?!"
+
+REFERENCE           SILOTOWN_BRAEBURN_ENEMY11OCLOCK
+LANG_RUSSIAN        "Вражеское подкрепление, на 11 часов!"
+
+REFERENCE           SILOTOWN_BRAEBURN_GETBACKHERE
+LANG_RUSSIAN        "Тэйлор, вернись сюда! Мы должны вести огонь на подавление для остальной части взвода!"
+
+REFERENCE           SILOTOWN_BRAEBURN_HEADINGFLAKGUN
+LANG_RUSSIAN        "Вражеская пехота движется к зенитке!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MG42GAPBYHOUSE
+LANG_RUSSIAN        "MG42 в дырке живой изгороди около дома!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MG42GAPLEFT
+LANG_RUSSIAN        "MG42! Дыра в живой изгороди слева!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MG42WINDOW
+LANG_RUSSIAN        "MG42 в окне!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MGBYFLAKGUN
+LANG_RUSSIAN        "MG42 направо от зенитки! Уничтожить это!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARBYHOUSE
+LANG_RUSSIAN        "Минометная команда около дома!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTAREASTROAD
+LANG_RUSSIAN        "Минометчики у восточной дороги!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARFIELDNW
+LANG_RUSSIAN        "Немецкие минометчики в поле, к северо-западу!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARFIELDNW2
+LANG_RUSSIAN        "Они устанавливают миномет на северо-запад отсюда!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARFIELDSE
+LANG_RUSSIAN        "Немецкие минометчики в поле, к юго-востоку!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARGAPHEDGE
+LANG_RUSSIAN        "Минометная команда! Дыра в живой изгороди, на 11 часов!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARHTSW
+LANG_RUSSIAN        "Вражеский взвод с минометом к юго-западу, рядом с броневиком!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARNE
+LANG_RUSSIAN        "Вражеский миномет к северо-востоку! Уничтожте его!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARNNE
+LANG_RUSSIAN        "Устанавливается немецкий миномет! Северо-северо-восток!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARNORTH
+LANG_RUSSIAN        "Вражеский взвод с минометом к югу!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARNORTHFORK
+LANG_RUSSIAN        "Уничтожить минометный расчет на севере, у развилки дороги!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARSOUTH
+LANG_RUSSIAN        "Вражеский взвод с минометом к югу!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARSSEFLAK
+LANG_RUSSIAN        "Юго-юго-восток! Миномет фрицев рядом с зениткой, уничтожить его!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARSW
+LANG_RUSSIAN        "Миномет фрицев к юго-западу!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARWEST
+LANG_RUSSIAN        "Минометная команда на западе!"
+
+REFERENCE           SILOTOWN_BRAEBURN_ONITSARGE
+LANG_RUSSIAN        "Я здесь, сержант!"
+
+REFERENCE           SILOTOWN_BRAEBURN_PACKBAGS
+LANG_RUSSIAN        "Отличный стреляешь, Тэйлор... пакуй сумки, мы выступаем."
+
+REFERENCE           SILOTOWN_BRAEBURN_REQUEST
+LANG_RUSSIAN        "'Бейкер-6', это 'Дог-5', цель установлена на сборном пукте Эхо! Вражеская пехота контратакует, просим дополнительную поддержку, прием!"
+
+REFERENCE           SILOTOWN_BRAEBURN_RESPECT
+LANG_RUSSIAN        "При всем уважении, сэр, я не думаю, что мы продержимся долго!"
+
+REFERENCE           SILOTOWN_BRAEBURN_SPARECAN
+LANG_RUSSIAN        "У меня своих проблем довольно! Где тут запасные боеприпасы?"
+
+REFERENCE           SILOTOWN_BRAEBURN_SQUADGAPHOUSE
+LANG_RUSSIAN        "Команда фрицев в дыре живой изгороди около дома!"
+
+REFERENCE           SILOTOWN_BRAEBURN_SQUADWALL
+LANG_RUSSIAN        "Вражеский взвод под стеной далеко справа!"
+
+REFERENCE           SILOTOWN_BRAEBURN_WHATPLAN
+LANG_RUSSIAN        "Так какой у нас план, сержант?"
+
+REFERENCE           SILOTOWN_BRAEBURN_WHEREYOUGOING
+LANG_RUSSIAN        "Куда тебя, мать твою, несет, Тэйлор?! Поворачивай и прикрываай отряд!"
+
+REFERENCE           SILOTOWN_GR1_HERETHEYCOME
+LANG_RUSSIAN        "А вот и они!"
+
+REFERENCE           SILOTOWN_GR1_YESSIR
+LANG_RUSSIAN        "Так точно, сэр!"
+
+REFERENCE           SILOTOWN_GR2_COUNTERATTACK
+LANG_RUSSIAN        "Немецкая контратака!"
+
+REFERENCE           SILOTOWN_GR5_CHECKEACHROOM
+LANG_RUSSIAN        "Проверьте каждую из комнат!"
+
+REFERENCE           SILOTOWN_GR5_CHECKOTHERROOMS
+LANG_RUSSIAN        "Проверьте другие комнаты! Удостоверьтесь, что всюду чисто!"
+
+REFERENCE           SILOTOWN_GR5_MAKESURE
+LANG_RUSSIAN        "Будьте осторожны! Удостоверьтесь, что в комнатах чисто!"
+
+REFERENCE           SILOTOWN_GR5_MAKESUREROOMSCLEAR
+LANG_RUSSIAN        "Войдите внутрь и проверьте, что все чисто!"
+
+REFERENCE           SILOTOWN_GR5_MAKESURETHEYREDEAD
+LANG_RUSSIAN        "Войдите внутрь и проверьте, все ли там мертвы!"
+
+REFERENCE           SILOTOWN_GR5_MOREBUILDINGS
+LANG_RUSSIAN        "Нужно очистить другие дома! Шевелитесь!"
+
+REFERENCE           SILOTOWN_GR5_ONEBYONE
+LANG_RUSSIAN        "Зачистить комнаты, одну за другой!"
+
+REFERENCE           SILOTOWN_GR5_TWOBUILDINGSLEFT
+LANG_RUSSIAN        "Хорошая работа! Еще два здания осталось! Выступаем!"
+
+REFERENCE           SILOTOWN_GR5_USEGRENADES
+LANG_RUSSIAN        "Не расслабляйтесь! Сперва кидайте гранаты, потом подходите сами!"
+
+REFERENCE           SILOTOWN_MCCLOSKEY_DOC
+LANG_RUSSIAN        "Не расслабляйтесь! Сперва кидайте гранаты, потом подходите сами!"
+
+REFERENCE           SILOTOWN_MCCLOSKEY_DOCSAYS
+LANG_RUSSIAN        "Док, спасибо! Брэйберн! Док говорит, что ты забыл боеприпасы."
+
+REFERENCE           SILOTOWN_MCCLOSKEY_FRIENDLYTANKS
+LANG_RUSSIAN        "Эге-гей! Наши танки идут с востока! Похоже, они послали нам парочку Шерманов!"
+
+REFERENCE           SILOTOWN_MCCLOSKEY_RUNNINGOUT
+LANG_RUSSIAN        "Брэйберн! У меня закончились патроны 30-го калибра!"
+
+REFERENCE           SILOTOWN_MCCLOSKEY_YOUHADIT
+LANG_RUSSIAN        "Я думал, они у тебя!"
+
+REFERENCE           SILOTOWN_MED_AMMO
+LANG_RUSSIAN        "Брэйберн! Ты оставил боеприпасы на дороге! Ты бы и задницу свою потерял, если бы она не была к тебе приклеена!"
+
+REFERENCE           SILOTOWN_MED_PVTBRAEBURN
+LANG_RUSSIAN        "Рядовой Брэйберн!"
+
+REFERENCE           SILOTOWN_RND_ALLRIGHTMOVEUP
+LANG_RUSSIAN        "Хорошо. Давайте, и ждите моего сигнала."
+
+REFERENCE           SILOTOWN_RND_CLIMBSILO
+LANG_RUSSIAN        "Капрал Тэйлор, залезайте на эту башню с Брэйберном и Мак-Клоски и следите за противником."
+
+REFERENCE           SILOTOWN_RND_EVERYONEELSE
+LANG_RUSSIAN        "Все остальные займите позиции по периметру и держите ухо востро."
+
+REFERENCE           SILOTOWN_RND_FLANKERSOUT
+LANG_RUSSIAN        "Фланговый удар! Пошли, пошли!"
+
+REFERENCE           SILOTOWN_RND_GETTHRU
+LANG_RUSSIAN        "Брэйбеееерн! Бегом к полковнику Блейку и вызови для нас подкрепление!"
+
+REFERENCE           SILOTOWN_RND_GETUPHERE
+LANG_RUSSIAN        "Мак-Клоски, Брэйберн, Тэйлор! Сюда быстрее, мы должны зачистить эти здания!"
+
+REFERENCE           SILOTOWN_RND_GOODWORK
+LANG_RUSSIAN        "Хорошая работа, ребята."
+
+REFERENCE           SILOTOWN_RND_KEEPKRAUTSOFF
+LANG_RUSSIAN        "Сдерживайте их, пока мы не подойдем."
+
+REFERENCE           SILOTOWN_RND_LASTOFEM
+LANG_RUSSIAN        "Хорошо, я думаю, что это последнее! Все сюда, ко мне!"
+
+REFERENCE           SILOTOWN_RND_MCCLOSKEYDOIT
+LANG_RUSSIAN        "Мак-Клоски! Давай!"
+
+REFERENCE           SILOTOWN_RND_HAWKINS
+LANG_RUSSIAN        "Хокинс!"
+
+REFERENCE           SILOTOWN_RND_GARCIA
+LANG_RUSSIAN        "Гарсиа!"
+
+REFERENCE           SILOTOWN_RND_GETON88
+LANG_RUSSIAN        "Нужно захватить зенитку и взорвать ту башню!"
+
+REFERENCE           SILOTOWN_RND_NEEDRUNNERS
+LANG_RUSSIAN        "Мне нужно огневое прикрытие для атакующих. Гарсиа, Хокинс, берете левый фланг вместе с Росетти и Джонсом. Остальные - за мной! "
+
+REFERENCE           SILOTOWN_RND_SCREAMINGMEEMIES
+LANG_RUSSIAN        "Кажется, у нас там крики впереди, но не могу установить визуальный контакт."
+
+REFERENCE           SILOTOWN_RND_SECTORSCOVERED
+LANG_RUSSIAN        "Проверьте, что ваши сектора хорошо укрыты, и мы встретимся здесь снова через час. Свободны."
+
+REFERENCE           SILOTOWN_RND_SPOT88
+LANG_RUSSIAN        "Обнаружил зенитку с другой стороны живой изгороди. Там расчет минимум из двух человек и пара MG42."
+
+REFERENCE           SILOTOWN_RND_SQUADREGROUP
+LANG_RUSSIAN        "Взвод! Перегруппироваться, живо!"
+
+REFERENCE           SILOTOWN_RND_WANTGRENADES
+LANG_RUSSIAN        "Бросайте гранаты, как только подойдем. Брэйберн, Мак-Клоски и Тэйлор - поддержите нас огнем отсюда."
+
+REFERENCE           SLIDESHOW_BERGSTEIN_1
+LANG_RUSSIAN        "7 декабря 1944. Войска Союзников пересекают границу Бельгии с Германией и сталкиваются с ожесточенным сопротивлением немцев близ городка Бергштайн. "
+
+REFERENCE           SLIDESHOW_BERGSTEIN_2
+LANG_RUSSIAN        "Высота 400 является ключевой позицией. С нее немецкие наводчики наблюдают за всеми маневрами Союзников в радиусе нескольких километров. "
+
+REFERENCE           SLIDESHOW_BERGSTEIN_3
+LANG_RUSSIAN        "Заградительный огонь немцев приводит к многочисленным потерям среди войск Союзников. "
+
+REFERENCE           SLIDESHOW_BERGSTEIN_4
+LANG_RUSSIAN        "2-й батальон американских рейнджеров готовится захватить высоту 400, чтобы лишить немцев тактического преимущества..."
+
+REFERENCE           SLIDESHOW_CAEN_1
+LANG_RUSSIAN        "11 июня 1944. В нескольких милях к востоку от плацдарма 'Омаха' британские войска штурмуют важный форпост противника - город Кан. "
+
+REFERENCE           SLIDESHOW_CAEN_2
+LANG_RUSSIAN        "Им противостоят превосходящие силы немецкой обороны - элитные бронетанковые дивизии. "
+
+REFERENCE           SLIDESHOW_CAEN_3
+LANG_RUSSIAN        "Командование Союзников направляет в Нормандию 7-ю бронетанковую дивизию - бойцов-ветеранов, получивших прозвище 'Пустынные крысы'. "
+
+REFERENCE           SLIDESHOW_CAEN_4
+LANG_RUSSIAN        "Перед ними стоит задача прорвать западный фланг немецкой обороны и открыть Союзникам путь к Кану..."
+
+REFERENCE           SLIDESHOW_EARLYGRAD_1
+LANG_RUSSIAN        "Сталинград, 1942. Немецкие войска сровняли город с землей массированными воздушными бомбардировками. Тем не менее, в городе их пехотные части столкнулись с ожесточенным сопротивлением, поскольку на защиту Сталинграда были брошены все силы Красной Армии. "
+
+REFERENCE           SLIDESHOW_EARLYGRAD_2
+LANG_RUSSIAN        "В ходе постоянных боестолкновений в городе была практически стерта линия фронта. Среди руин оставалось множество укрепленных огневых точек, окруженных ничейной землей."
+
+REFERENCE           SLIDESHOW_EARLYGRAD_3
+LANG_RUSSIAN        "Немецкий расчет на бронетехнику и точные скоординированные удары оказался бесполезен на узких разрушенных улицах Сталинграда. "
+
+REFERENCE           SLIDESHOW_EARLYGRAD_4
+LANG_RUSSIAN        "Оборона Сталинграда имеет огромное значение для всего Советского Союза. Красноармейцы будут защищать город до последней капли крови... "
+
+REFERENCE           SLIDESHOW_LATEGRAD_1
+LANG_RUSSIAN        "2 января 1943. Сталинград оказался ловушкой для 6-ой немецкой армии. Город со всех сторон окружен советскими войсками, немцы лишены всякого снабжения. "
+
+REFERENCE           SLIDESHOW_LATEGRAD_2
+LANG_RUSSIAN        "Запертые в городе немецкие солдаты голодают и испытывают нехватку боеприпасов. Тем не менее, они не сдаются в плен, так как боятся, что их расстреляют советские комиссары. "
+
+REFERENCE           SLIDESHOW_LATEGRAD_3
+LANG_RUSSIAN        "Борьба за пылающие руины обостряется, когда в город входят тысячи советских солдат. Их единственная цель - отбить Сталинград квартал за кварталом..."
+
+REFERENCE           SLIDESHOW_LIBYA_1
+LANG_RUSSIAN        "Ливия, 1943. Британские танки 'Крусейдер' уже второй год несут службу в североафриканской пустыне. "
+
+REFERENCE           SLIDESHOW_LIBYA_2
+LANG_RUSSIAN        "Танковая война в пустыне оказалась трудной для обеих сторон. Облака песка и пыли, которые поднимаются в воздух при движении техники, значительно ухудшают видимость в бою. "
+
+REFERENCE           SLIDESHOW_LIBYA_3
+LANG_RUSSIAN        "Передвижение по песчаным дюнам также затруднено. На просторах Ливийской пустыни слишком мало различимых ориентиров."
+
+REFERENCE           SLIDESHOW_LIBYA_4
+LANG_RUSSIAN        "Пушки 'Крусейдеров' менее дальнобойны по сравнению с немецкими. Из-за этого союзники вынуждены применять опасную тактику быстрых массированных ударов."
+
+REFERENCE           SLIDESHOW_RHINE_1
+LANG_RUSSIAN        "7 марта 1945. В результате невероятного поворота событий единственный целый мост через Рейн оказался в руках американской 9-ой бронетанковой дивизии. "
+
+REFERENCE           SLIDESHOW_RHINE_2
+LANG_RUSSIAN        "Немцы в спешке выстраивают оборонительные линии на берегу Рейна, чтобы замедлить продвижение Союзников. "
+
+REFERENCE           SLIDESHOW_RHINE_3
+LANG_RUSSIAN        "24 марта воздушно-десантные дивизии Союзников начинают массированную атаку с целью захвата позиций к востоку от Рейна. "
+
+REFERENCE           SLIDESHOW_RHINE_4
+LANG_RUSSIAN        "Одновременно с этим организуется сразу несколько переправ через реку. Войска Союзников готовятся нанести удар по центральной части Германии..."
+
+REFERENCE           SLIDESHOW_TUNISIA_1
+LANG_RUSSIAN        "Тунис, 1943. Набрав силу, Союзники смогли оттеснить группу армий 'Африка' под командованием Роммеля к позиции Марет - полосе обороны в восточном Тунисе протяженностью 22 мили. "
+
+REFERENCE           SLIDESHOW_TUNISIA_2
+LANG_RUSSIAN        "В январе 1943 группа армий 'Африка' потеряла свою главную базу снабжения в Ливии. Теперь Роммель вынужден отражать наступление сразу с двух сторон - его войска оказались в клещах между силами американцев на западе и британскими войсками на востоке. "
+
+REFERENCE           SLIDESHOW_TUNISIA_3
+LANG_RUSSIAN        "Несмотря на преимущество, Союзники должны действовать очень осторожно, поскольку местный ландшафт благоприятствует обороняющейся стороне..."
+
+REFERENCE           TANKHUNT_RRV1_LOUDANDCLEAR
+LANG_RUSSIAN        "(Полевой телефон) Штаб на связи... Подождите... Секунду! Как это?! Не может быть! Товарищ Козлов, танки противника приближаются к вашей позиции! Уничтожьте их! Прием."
+
+REFERENCE           TANKHUNT_RS1_ANOTHERROOM
+LANG_RUSSIAN        "Еще одна комната, и еще один труп фрица!"
+
+REFERENCE           TANKHUNT_RS1_HURRYUP
+LANG_RUSSIAN        "Быстрее, шевелись! Нужно уничтожить танки!"
+
+REFERENCE           TANKHUNT_RS3_CABLEBREACHES
+LANG_RUSSIAN        "Черт, кабель порван! Мы где-то пропустили разрыв. Вася, нужно вернуться и отремонтировать кабель. "
+
+REFERENCE           TANKHUNT_RS3_PICKUPBOMBS2
+LANG_RUSSIAN        "Бери магнитные мины, быстро! Там, на ящиках, рядом с телефоном."
+
+REFERENCE           TANKHUNT_RS3_PICKUPBOMBS
+LANG_RUSSIAN        "Вася, возьми магнитные мины, они на ящиках!"
+
+REFERENCE           TANKHUNT_RS3_USEGRENADES
+LANG_RUSSIAN        "Ну-ка, гранату!"
+
+REFERENCE           TANKHUNT_VOLSKY_PENZENSKAIAST
+LANG_RUSSIAN        "Товарищи! Сюда! Нам нужно в депо! Скорее!"
+
+REFERENCE           TANKHUNT_VOLSKY_REPAIRTHEWIRE
+LANG_RUSSIAN        "Козлов! Нужно наладить связь! Иди со вторым отрядом и устрани разрыв кабеля! Мы с первым отрядом займемся этими зданиями. Встретимся с той стороны! Действуй!"
+
+REFERENCE           TOUJANE_BS1_BLOODYMG
+LANG_RUSSIAN        "Еще один пулемет!"
+
+REFERENCE           TOUJANE_BS1_BLOWUPTHAT88
+LANG_RUSSIAN        "Уничтожить бронебойщиков!"
+
+REFERENCE           TOUJANE_BS1_GETUPLADDERCHECK
+LANG_RUSSIAN        "Дэвис, Мак-Грегор! Поднимитесь по лестнице и проверьте, нет ли там гансов!"
+
+REFERENCE           TOUJANE_BS1_IMONIT
+LANG_RUSSIAN        "Ладно, Мак! Уже иду!"
+
+REFERENCE           TOUJANE_BS1_LOOKOUTTANK
+LANG_RUSSIAN        "Берегись, танк!"
+
+REFERENCE           TOUJANE_BS1_PANZER
+LANG_RUSSIAN        "Танк!"
+
+REFERENCE           TOUJANE_BS1_PANZERSHRECK
+LANG_RUSSIAN        "'Панцершрек'!"
+
+REFERENCE           TOUJANE_BS1_RIPTHRUTANKS
+LANG_RUSSIAN        "Эти зенитки пробивают наши танки! Мы должны уничтожить их, или не уйдем отсюда живыми!"
+
+REFERENCE           TOUJANE_BS1_SMASHINGGOTONE
+LANG_RUSSIAN        "Бабах! Вот так!"
+
+REFERENCE           TOUJANE_BS2_88DESTROYIT
+LANG_RUSSIAN        "Орудие! Нужно захватить его!"
+
+REFERENCE           TOUJANE_BS2_ANOTHERTANK
+LANG_RUSSIAN        "Еще один! Еще один танк!"
+
+REFERENCE           TOUJANE_BS2_ATLEASTOUTOFDESERT
+LANG_RUSSIAN        "Ну, он хоть выберется из этой чертовой пустыни."
+
+REFERENCE           TOUJANE_BS2_BASTARDDESTROYED
+LANG_RUSSIAN        "Ублюдок подорвал наш танк!"
+
+REFERENCE           TOUJANE_BS2_BRILLIANT
+LANG_RUSSIAN        "Прелестно!"
+
+REFERENCE           TOUJANE_BS2_COMINGTHISWAY
+LANG_RUSSIAN        "Гансы лезут отсюда!"
+
+REFERENCE           TOUJANE_BS2_COUNTERATTACK
+LANG_RUSSIAN        "Это контратака!"
+
+REFERENCE           TOUJANE_BS2_FLAKDEADAHEAD
+LANG_RUSSIAN        "Орудие прямо по курсу! Покинуть танк!"
+
+REFERENCE           TOUJANE_BS2_LUCKYBASTARD
+LANG_RUSSIAN        "Повезло ему, ничего не скажешь."
+
+REFERENCE           TOUJANE_BS2_MGNEST
+LANG_RUSSIAN        "Пулемет! Вражеское пулеметное гнездо!"
+
+REFERENCE           TOUJANE_BS3_COMEOVERHERE
+LANG_RUSSIAN        "Сюда!"
+
+REFERENCE           TOUJANE_BS3_GORDONBENNETTWHAT
+LANG_RUSSIAN        "Гордон Беннетт! Что это было!?"
+
+REFERENCE           TOUJANE_BS3_HERESTHEPANZERSHRECKS
+LANG_RUSSIAN        "Вот гранатометы!"
+
+REFERENCE           TOUJANE_BS3_MACHINEGUN
+LANG_RUSSIAN        "Пулемет! Вернись!"
+
+REFERENCE           TOUJANE_BS3_PANZERSHRECKSOVERHERE
+LANG_RUSSIAN        "Гранатометы здесь!"
+
+REFERENCE           TOUJANE_BS3_THATSGOTONE
+LANG_RUSSIAN        "Вот так!"
+
+REFERENCE           TOUJANE_BS3_USEONTANKS
+LANG_RUSSIAN        "Используйте эти гранатометы против танков!"
+
+REFERENCE           TOUJANE_BS4_88DESTROYIT
+LANG_RUSSIAN        "Зенитное орудие! Уничтожить расчет!"
+
+REFERENCE           TOUJANE_BS4_FORWARDOBSERVATION
+LANG_RUSSIAN        "Я думаю, они используют его как свой передовой наблюдательный пост!"
+
+REFERENCE           TOUJANE_BS4_JERRIESINTRUCK
+LANG_RUSSIAN        "Гансы в грузовике! Оттуда!"
+
+REFERENCE           TOUJANE_BS4_TRUCKFULLOFFRITZ
+LANG_RUSSIAN        "Осторожно! Грузовик с фрицами!"
+
+REFERENCE           TOUJANE_MACGREGOR_ANOTHER88
+LANG_RUSSIAN        "Есть еще одна зенитка!"
+
+REFERENCE           TOUJANE_MACGREGOR_BLOODYCRAZYWAR
+LANG_RUSSIAN        "Хорошо, Дэвис. Похоже, что мы пережили еще один день, а парень? Чертова сумасшедшая война."
+
+REFERENCE           TOUJANE_MACGREGOR_CAPTUREIT
+LANG_RUSSIAN        "Том прав! Фрицы использовали это здание как первый Аутпост Нам нужно захватить его."
+
+REFERENCE           TOUJANE_MACGREGOR_COMEWITHME
+LANG_RUSSIAN        "Дэвис, иди со мной, мы должны захватить эту мечеть!"
+
+REFERENCE           TOUJANE_MACGREGOR_DAMNGOTHER
+LANG_RUSSIAN        "Проклятье! Вот тебе!"
+
+REFERENCE           TOUJANE_MACGREGOR_DISABLEFLAKEXPLOSIVES
+LANG_RUSSIAN        "Томми! Подорви зенитку и пошли дальше!"
+
+REFERENCE           TOUJANE_MACGREGOR_FLANKTHATGO
+LANG_RUSSIAN        "Зенитное орудие! Вперед!"
+
+REFERENCE           TOUJANE_MACGREGOR_GRENADEIT
+LANG_RUSSIAN        "Забросать ее гранатами!"
+
+REFERENCE           TOUJANE_MACGREGOR_HURRYLADS
+LANG_RUSSIAN        "Быстрее, парни! Наши танки ждут нас, чтобы разнести в клочья пушку!"
+
+REFERENCE           TOUJANE_MACGREGOR_IMGOINGIMGOING
+LANG_RUSSIAN        "Я иду! Я иду!"
+
+REFERENCE           TOUJANE_MACGREGOR_INTOTHEMOSQUE
+LANG_RUSSIAN        "В мечеть! Бегом!"
+
+REFERENCE           TOUJANE_MACGREGOR_JERRIESHOLEDUP
+LANG_RUSSIAN        "Дэвис, фрицы окопались в мечети! Давай поучим ублюдков!"
+
+REFERENCE           TOUJANE_MACGREGOR_JERRIESONTHEROOF
+LANG_RUSSIAN        "Ой! Смотрите! Гансы на крыше здания!"
+
+REFERENCE           TOUJANE_MACGREGOR_KEEPMOVING
+LANG_RUSSIAN        "Дэвис! Мы должны продолжать двигаться! Сюда!"
+
+REFERENCE           TOUJANE_MACGREGOR_LOSTHISLEG
+LANG_RUSSIAN        "Этот 'счастливчик' потерял ногу."
+
+REFERENCE           TOUJANE_MACGREGOR_MOSQUEISOURS
+LANG_RUSSIAN        "Вот так вот! Нет больше фрицев! Мечеть наша."
+
+REFERENCE           TOUJANE_MACGREGOR_MOUNTEDMACHINEGUN
+LANG_RUSSIAN        "Идиот! Используй стационарный пулемет!"
+
+REFERENCE           TOUJANE_MACGREGOR_NORMANSENTHOME
+LANG_RUSSIAN        "Вы слыхали, что Нормана отослали домой?"
+
+REFERENCE           TOUJANE_MACGREGOR_OIOURTANKS
+LANG_RUSSIAN        "Ой! Это наши танки!"
+
+REFERENCE           TOUJANE_MACGREGOR_ONTHATMG
+LANG_RUSSIAN        "Дэвис! Берись за этот MG и и выбивай фрицев отсюда!"
+
+REFERENCE           TOUJANE_MACGREGOR_TAKETHOSEPANZERS
+LANG_RUSSIAN        "Нужно использовать гранатометы, которые мы нашли! Мы должны уничтожить эти танки!"
+
+REFERENCE           TOUJANE_MACGREGOR_THISWAY
+LANG_RUSSIAN        "Сюда, Дэвис!"
+
+REFERENCE           TOUJANE_MACGREGOR_TIMETOREST
+LANG_RUSSIAN        "Нет времени расслабляться, парни! Давайте зачищать район! Мы должны быть готовы к контратакам!"
+
+REFERENCE           TOUJANE_MACGREGOR_USEASMOKEGRENADE
+LANG_RUSSIAN        "Пулемет! Используй дымовую гранату!"
+
+REFERENCE           TOUJANE_MACGREGOR_USETHE42
+LANG_RUSSIAN        "Ой! Дэвис! Используй пулемет!"
+
+REFERENCE           TOUJANE_MACGREGOR_WITHOUTTANKSUPPORT
+LANG_RUSSIAN        "Нам придется заканчивать без танковой поддержки, парни!"
+
+REFERENCE           TOUJANE_MACGREGOR_YOUALRIGHT
+LANG_RUSSIAN        "С тобой все в порядке, Дэвис? Мы должны идти дальше, сюда!"
+
+REFERENCE           TOUJANERIDE_BS4_COVERREAR
+LANG_RUSSIAN        "Капитан Прайс! Мы думали, вы погибли, сэр! Гансы по всему городу! Командующий бригады приказал нам немедленно отступить!"
+
+REFERENCE           TOUJANERIDE_BS4_LADDERTOREAR
+LANG_RUSSIAN        "Фрицы с тыла! Уничтожить их!"
+
+REFERENCE           TOUJANERIDE_BS4_LASTTRUCK
+LANG_RUSSIAN        "Давайте, это последний грузовик! Надо выбираться отсюда! Сюда!"
+
+REFERENCE           TOUJANERIDE_BS4_RALLYTOSOUTH
+LANG_RUSSIAN        "Точка сбора на юге, продолжайте движение, сэр! Мы прикроем тыл!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_BLOODYHELL
+LANG_RUSSIAN        "Черт побери! Она ж на меня наведена!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_CONTROLSINGERMAN
+LANG_RUSSIAN        "Я стараюсь, сэр, но чертовы переключатели все чертовом немецком подписаны!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_DIDYOUSAYTANK
+LANG_RUSSIAN        "Танк? Я не ослышался - танк?"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_DOINMEBEST
+LANG_RUSSIAN        "Я делаю все, что могу, сэр!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_DONTSEETANK
+LANG_RUSSIAN        "Я не вижу чертового танка, сэр! Ни черта я не вижу через эти крошечные окошки, если вы их так называете, сэр!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_EVERYONEDOWN
+LANG_RUSSIAN        "Ложись!!!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_HANGON
+LANG_RUSSIAN        "Держитесь!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_IHOPEYOUKNOW
+LANG_RUSSIAN        "Я надеюсь, что -"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_IMONIT
+LANG_RUSSIAN        "Выполняю!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_PLACELOOKS
+LANG_RUSSIAN        "Это место мне знакомо, сэр."
+
+REFERENCE           TOUJANERIDE_MACGREGOR_LITTLETOOCLOSE
+LANG_RUSSIAN        "Это было немного слишком близко!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_RIGHTSIR
+LANG_RUSSIAN        "Верно, сэр!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_STAYANDFIGHT
+LANG_RUSSIAN        "Дерьмо! Мы остаемся и сражаемся - КАК БЫЛО ПРИКАЗАНО!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_THANKYOUSIR
+LANG_RUSSIAN        "Спасибо, сэр! Это очень полезно! Теперь все ясно как день!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_THATSDONEIT
+LANG_RUSSIAN        "Получилось! Бегом!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_YESSIR
+LANG_RUSSIAN        "Так точно, сэр!"
+
+REFERENCE           TOUJANERIDE_MCG_BACKFROMWINDOW
+LANG_RUSSIAN        "Сержант Дэвис! Отойдите от окна! Мы уходим! Шевелитесь!"
+
+REFERENCE           TOUJANERIDE_MCG_CONSIDERDONE
+LANG_RUSSIAN        "Так точно, сэр. Считайте, что уже сделано! Ну, ублюдки фрицы, сейчас вам будет..."
+
+REFERENCE           TOUJANERIDE_MCG_PZAHEAD
+LANG_RUSSIAN        "Гранатомет спереди!"
+
+REFERENCE           TOUJANERIDE_MCG_PZCORNERBLDG
+LANG_RUSSIAN        "Панцершрек на углу того здания! "
+
+REFERENCE           TOUJANERIDE_MCG_PZROOFTOPFRONT
+LANG_RUSSIAN        "Гранатомет на крыше на 12 часов!"
+
+REFERENCE           TOUJANERIDE_MCG_PZROOFTOPLEFT
+LANG_RUSSIAN        "Панцершрек на крыше слева!"
+
+REFERENCE           TOUJANERIDE_MCG_PZROOFTOPRIGHT
+LANG_RUSSIAN        "Гранатомет на крыше справа!"
+
+REFERENCE           TOUJANERIDE_MCG_SMOKETONORTH
+LANG_RUSSIAN        "Капитан, дым на севере! Они прорвались через нашу тыловую охрану. Мы должны вернутся, и выручить наших парней!"
+
+REFERENCE           TOUJANERIDE_MCG_TEACHTHOSE
+LANG_RUSSIAN        "Гансы сзади! Я преподам этим ублюдкам урок!"
+
+REFERENCE           TOUJANERIDE_MCG_TOTALLYOUTNUMBERED
+LANG_RUSSIAN        "Давай же Дэвис! Нас слишком мало. Мы чертовы трупы, если останемся тут. Черт возьми, не подведи меня!"
+
+REFERENCE           TOUJANERIDE_MCG_WATCHOUTPZ
+LANG_RUSSIAN        "Следи за гранатометами, Дэвис! Один удар - и мы все покойники!"
+
+REFERENCE           TOUJANERIDE_PRI_KEEPMOVINGSOUTH
+LANG_RUSSIAN        "Дэвис! Мак-Грегор! Пошли! Надо двигаться дальше на юг, к точке сбора! Идем!"
+
+REFERENCE           TOUJANERIDE_PRI_MACCOVERTHEREAR
+LANG_RUSSIAN        "Мак-Грегор! Прикрывай тыл! Уничтожать всех врагов позади нас!"
+
+REFERENCE           TOUJANERIDE_PRI_NOTIMEFORTHAT
+LANG_RUSSIAN        "Слишком поздно, Мак-Грегор! Мы должны добраться до точки сбора! Дэвис! Пошли!"
+
+REFERENCE           TOUJANERIDE_PRI_PUSHINGRALLY
+LANG_RUSSIAN        "Продолжайте двигаться в точку сбора! Давайте!"
+
+REFERENCE           TOUJANERIDE_PRI_RALLYJUSTAHEAD
+LANG_RUSSIAN        "Забудь, Мак-Грегор! Точка сбора впереди! Нас окружат, если мы останемся здесь! Двигайтесь!"
+
+REFERENCE           TOUJANERIDE_PRI_TAKEPOINTLEAD
+LANG_RUSSIAN        "Сержант Дэвис, ты первый! Вперед!"
+
+REFERENCE           TOUJANERIDE_PRI_WHERESRALLYPOINT
+LANG_RUSSIAN        "Где точка сбора?"
+
+REFERENCE           TOUJANERIDE_PRICE_BACKFORTHISTOWN
+LANG_RUSSIAN        "Теперь пошли на точку сбора бригады, парни, а в этот городок мы еще вернемся."
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISAREYOUDEAF
+LANG_RUSSIAN        "Дэвис! Ты что оглох?! Займись пулеметом!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISGETONMG
+LANG_RUSSIAN        "Дэвис! Займись пулеметом! Это приказ!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISHALFTRACK
+LANG_RUSSIAN        "Дэвис! Броневик прямо по курсу! Уничтожить!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISISNTDRILL
+LANG_RUSSIAN        "Дэвис! Это не чертова тренировка! Неси свою задницу на чертов пулемет!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISONPOINT
+LANG_RUSSIAN        "Дэвис, ты ведешь! Пошли, обойдем этого ублюдка!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISTWELVEOCLOCK
+LANG_RUSSIAN        "Дэвис! Вражеская  пехота, прямо на полдень! Открыть огонь!"
+
+REFERENCE           TOUJANERIDE_PRICE_EVERYONEOUTNOW
+LANG_RUSSIAN        "Все наружу через черный ход! Шевелись, шевелись!"
+
+REFERENCE           TOUJANERIDE_PRICE_FLANKARMOREDCAR
+LANG_RUSSIAN        "Мы должны обойти этот броневик и взять его под свой контроль! Это наш единственный путь отсюда!"
+
+REFERENCE           TOUJANERIDE_PRICE_HESPOTTEDUS
+LANG_RUSSIAN        "Зараза, он нас засек! Сойти с дороги!"
+
+REFERENCE           TOUJANERIDE_PRICE_HOPETHISWORKS
+LANG_RUSSIAN        "Давайте надеяться, что это сработает..."
+
+REFERENCE           TOUJANERIDE_PRICE_ITSADEADEND
+LANG_RUSSIAN        "Это тупик, поворачивай обратно! Давай! Дэвис! Отгони от нас фрицев!"
+
+REFERENCE           TOUJANERIDE_PRICE_KEEPITSTEADY
+LANG_RUSSIAN        "Спокойно, Мак-Грегор."
+
+REFERENCE           TOUJANERIDE_PRICE_LEFTTURNLEFT
+LANG_RUSSIAN        "Налево! Поверни налево!"
+
+REFERENCE           TOUJANERIDE_PRICE_LOOKOUTFORTANK
+LANG_RUSSIAN        "Осторожно, Мак-Грегор, там танк!"
+
+REFERENCE           TOUJANERIDE_PRICE_MACGREGOR
+LANG_RUSSIAN        "МАК-ГРЕГОР!"
+
+REFERENCE           TOUJANERIDE_PRICE_MACGREGORSRIGHT
+LANG_RUSSIAN        "Мак-Грегор прав. Удерживайте позиции. Дуайер, держи эту лестницу под прицелом."
+
+REFERENCE           TOUJANERIDE_PRICE_MACGREGORWHEEL
+LANG_RUSSIAN        "Мак-Грегор! За руль! Дэвис! В башню!"
+
+REFERENCE           TOUJANERIDE_PRICE_MAKEALEFT
+LANG_RUSSIAN        "Поверни налево, рядовой! Живо!"
+
+REFERENCE           TOUJANERIDE_PRICE_NOTBADSERGEANT
+LANG_RUSSIAN        "Неплохо, сержант!"
+
+REFERENCE           TOUJANERIDE_PRICE_NOW
+LANG_RUSSIAN        "ЖИВО!"
+
+REFERENCE           TOUJANERIDE_PRICE_NOWWOULDBEGOOD
+LANG_RUSSIAN        "Сейчас самое время, Мак-Грегор!"
+
+REFERENCE           TOUJANERIDE_PRICE_OIDAVIS
+LANG_RUSSIAN        "Дэвис! Тащи свою задницу сюда!"
+
+REFERENCE           TOUJANERIDE_PRICE_PANZERSHRECKS
+LANG_RUSSIAN        "Гранатометы! На 12 часов!"
+
+REFERENCE           TOUJANERIDE_PRICE_RIGHTHERE
+LANG_RUSSIAN        "Поверни направо, прямо тут!"
+
+REFERENCE           TOUJANERIDE_PRICE_SERGEANTDAVIS
+LANG_RUSSIAN        "Сержант Дэвис! Это был прямой приказ! Займись пулеметом! Живо!"
+
+REFERENCE           TOUJANERIDE_PRICE_TAKEOUTPANZERSHRECKS
+LANG_RUSSIAN        "Уничтожить эти гранатометы, Дэвис! Уничтожь их или мы покойники!"
+
+REFERENCE           TOUJANERIDE_PRICE_TIMEFORARUNNER
+LANG_RUSSIAN        "Время побегать, парни! Проверьте боезапас и не разбегайтесь!"
+
+REFERENCE           TOUJANERIDE_PRICE_WELLGETITSTARTED
+LANG_RUSSIAN        "Ну, начнем! Дэвис! Стреляй по танку сзади! Целься в мотор!"
+
+REFERENCE           TOUJANERIDE_PRICE_WHATONEARTH
+LANG_RUSSIAN        "Да что ты, черт побери, пытаешь сделать, Мак-Грегор? Это нетрудно, просто поворачивай руль в ту сторону, куда хочешь ехать!"
+
+REFERENCE           TOUJANERIDE_PRICE_WHATYOUWAITINFOR
+LANG_RUSSIAN        "Чего ты ждешь, чтобы тебя пожевало!? Ходу, Мак-Грегор, ходу!"
+
+REFERENCE           TOUJANERIDE_PRICE_WHEREWESTARTED
+LANG_RUSSIAN        "Поверни направо, прямо тут!"
+
+REFERENCE           TOUJANERIDE_PRICE_YOUDUNCE
+LANG_RUSSIAN        "Остолоп! Поставь ногу на ту педаль и нажми ее!"
+
+REFERENCE           TOUJANERIDE_RADIOVOICE1_ALLRECEIVINGUNITS
+LANG_RUSSIAN        "(радио) Всем частям! Отходите за рубеж 'Виктор'! Покиньте город немедленно!"
+
+REFERENCE           TOUJANERIDE_RADIOVOICE1_OPFIVEJERRIESATTACK
+LANG_RUSSIAN        "(радио) Наблюдательный пункт 5! Немцы атакуют в полную силу! Держитесь и ждите дальнейших приказов!"
+
+REFERENCE           TOUJANERIDE_RADIOVOICE2_OPTHREEUNDERATTACK
+LANG_RUSSIAN        "(радио) Это НП 3! Нас атакуют, Симонс мертв, нам нужна помощь! Повторяю, это НП 3, кто-нибудь... ОСТОРОЖНО!"
+
+REFERENCE           TOUJANERIDE_RADIOVOICE3_THISISOPSIX
+LANG_RUSSIAN        "(радио) Это НП 6! Как слышно? Прием! Нас окружили у той мечети! Что?! Они внутри, ОНИ ВНУТРИ - "
+
+REFERENCE           TRAINYARD_RS1_CLEARHERE
+LANG_RUSSIAN        "Тут чисто!"
+
+REFERENCE           TRAINYARD_RS1_GOODLUCK
+LANG_RUSSIAN        "Удачи, ребята."
+
+REFERENCE           TRAINYARD_RS1_INTHESTATION
+LANG_RUSSIAN        "Фашисты на станции!"
+
+REFERENCE           TRAINYARD_RS2_GERMANS
+LANG_RUSSIAN        "Немцы в здании!"
+
+REFERENCE           TRAINYARD_RS2_HEADSUP
+LANG_RUSSIAN        "Выше головы, товарищи! Готовьтесь к вражескому наступлению!"
+
+REFERENCE           TRAINYARD_RS2_INTHEBUILDING
+LANG_RUSSIAN        "Они в здании!"
+
+REFERENCE           TRAINYARD_RS2_THEYREINSIDE
+LANG_RUSSIAN        "Они внутри!"
+
+REFERENCE           TRAINYARD_RS3_ANYONESEETHEM
+LANG_RUSSIAN        "Что-нибудь заметили?"
+
+REFERENCE           TRAINYARD_RS3_BACKTOSTATION
+LANG_RUSSIAN        "Отлично, товарищи! Это их отвлечет на время. Но через несколько часов они вернутся. Назад, на станцию. Бегом!"
+
+REFERENCE           TRAINYARD_RS3_HARDPOINTOBJECTIVE
+LANG_RUSSIAN        "Немецкое укрепление к востоку от станции! Зачистить!"
+
+REFERENCE           TRAINYARD_RS3_LOOKOUT
+LANG_RUSSIAN        "Берегись! Они прорвались!"
+
+REFERENCE           TRAINYARD_RS3_MGOBJECTIVE
+LANG_RUSSIAN        "Вражеский пулемет с восточной стороны! Уничтожьте его!"
+
+REFERENCE           TRAINYARD_RS3_OKCOMRADE
+LANG_RUSSIAN        "Пойдем! Сюда!"
+
+REFERENCE           TRAINYARD_RS4_ALLCLEAR
+LANG_RUSSIAN        "Все чисто?"
+
+REFERENCE           TRAINYARD_RS4_ATALLCOSTS
+LANG_RUSSIAN        "Отразим контратаку, товарищи. Любой ценой! Нельзя сдавать позиции!"
+
+REFERENCE           TRAINYARD_RS4_LETSGOCOMRADES
+LANG_RUSSIAN        "Товарищииии! За Родину!"
+
+REFERENCE           TRAINYARD_RS4_PANZERSE
+LANG_RUSSIAN        "Танк к юго-востоку! "
+
+REFERENCE           TRAINYARD_RS4_STATIONHOUSE
+LANG_RUSSIAN        "Зачистите станцию, товарищи!"
+
+REFERENCE           TRAINYARD_RS4_STICKYBOMBS
+LANG_RUSSIAN        "Василий! Возьми магнитные мины и нетрализуй танк с юго-восточной стороны!"
+
+REFERENCE           TRAINYARD_RS4_SUPPLYOBJECTIVE
+LANG_RUSSIAN        "Немецкий склад! Северо-восточный угол!"
+
+REFERENCE           TRAINYARD_RS4_TANKTOSE
+LANG_RUSSIAN        "Козлов! Танк к юго-востоку от нас!"
+
+REFERENCE           TRAINYARD_RS5_WHISPERGO
+LANG_RUSSIAN        "Ладно, товарищи, пошли, пошли..."
+
+ENDMARKER

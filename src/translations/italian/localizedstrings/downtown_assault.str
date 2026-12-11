@@ -1,0 +1,27 @@
+// Italian translation of CoD2 downtown_assault.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_ITALIAN        "Riconquista la palazzina."
+
+REFERENCE           OBJ_1B
+LANG_ITALIAN        "Riconquista la palazzina. [ancora &&1]"
+
+REFERENCE           OBJ_2
+LANG_ITALIAN        "Trova le bombe adesive."
+
+REFERENCE           OBJ_3
+LANG_ITALIAN        "Distruggi il carro Panzer II con una bomba adesiva."
+
+REFERENCE           OBJ_6
+LANG_ITALIAN        "Aiuta a distruggere il deposito di munizioni."
+
+REFERENCE           OBJ_7
+LANG_ITALIAN        "Distruggi il secondo carro con una bomba adesiva."
+
+REFERENCE           OBJ_8
+LANG_ITALIAN        "Avanza fino al municipio."
+
+ENDMARKER

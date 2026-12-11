@@ -232,13 +232,13 @@ REFERENCE           MOUSE_LOOK
 LANG_SLOVENIAN      "Pogled z miško"
 
 REFERENCE           CENTER_VIEW
-LANG_SLOVENIAN      "Sredinski pogled"
+LANG_SLOVENIAN      "Centriraj pogled"
 
 REFERENCE           FREE_LOOK
 LANG_SLOVENIAN      "Prosti pogled"
 
 REFERENCE           INVERT_MOUSE
-LANG_SLOVENIAN      "Obrni miško"
+LANG_SLOVENIAN      "Obrni os miške"
 
 REFERENCE           SMOOTH_MOUSE
 LANG_SLOVENIAN      "Glajenje miške"
@@ -331,7 +331,7 @@ REFERENCE           LOW_QUALITY_SKY
 LANG_SLOVENIAN      "Nebo nizke kakovosti"
 
 REFERENCE           SYNC_EVERY_FRAME
-LANG_SLOVENIAN      "Sinhroniziraj vsako sliko"
+LANG_SLOVENIAN      "Sinhroniziraj vsako sličico"
 
 REFERENCE           NVIDIA_FOG_TYPE
 LANG_SLOVENIAN      "Vrsta megle Nvidia"
@@ -829,7 +829,7 @@ REFERENCE           CARRIER_INDICATOR
 LANG_SLOVENIAN      "Oznaka nosilca:  "
 
 REFERENCE           GRACE_PERIOD
-LANG_SLOVENIAN      "Čas milosti (sekunde):  "
+LANG_SLOVENIAN      "Začetni odlog (sekunde):  "
 
 REFERENCE           ROUND_LENGTH
 LANG_SLOVENIAN      "Dolžina runde (minute):  "
@@ -898,7 +898,7 @@ REFERENCE           CONNECTION
 LANG_SLOVENIAN      "Povezava"
 
 REFERENCE           TYPE1
-LANG_SLOVENIAN      "Vrsta"
+LANG_SLOVENIAN      "Način"
 
 REFERENCE           RESET_TO
 LANG_SLOVENIAN      "Ponastavi"
@@ -919,7 +919,7 @@ REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
 LANG_SLOVENIAN      "Dodam izbrani strežnik med priljubljene?"
 
 REFERENCE           REFLECT
-LANG_SLOVENIAN      "Zrcaljenje"
+LANG_SLOVENIAN      "Odboj"
 
 REFERENCE           SHARED
 LANG_SLOVENIAN      "Deljeno"
@@ -1153,10 +1153,10 @@ REFERENCE           TEXTURE_RESOLUTION
 LANG_SLOVENIAN      "Ločljivost tekstur"
 
 REFERENCE           NORMAL_MAP_RESOLUTION
-LANG_SLOVENIAN      "Ločljivost normalnih map"
+LANG_SLOVENIAN      "Ločljivost reliefa"
 
 REFERENCE           SPECULAR_MAP_RESOLUTION
-LANG_SLOVENIAN      "Ločljivost zrcalnih map"
+LANG_SLOVENIAN      "Ločljivost odsevov"
 
 REFERENCE           VERY_LOW
 LANG_SLOVENIAN      "Zelo nizko"

@@ -1,0 +1,2205 @@
+// Spanish translation of CoD2 menu.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_SPANISH        "Usar varias tarjetas de vídeo"
+
+REFERENCE           YES
+LANG_SPANISH        "Sí"
+
+REFERENCE           MULTIPLAYER
+LANG_SPANISH        "Multijugador"
+
+REFERENCE           QUIT
+LANG_SPANISH        "Salir"
+
+REFERENCE           OPTIONS
+LANG_SPANISH        "Opciones"
+
+REFERENCE           SAVELOADGAME
+LANG_SPANISH        "Guardar/Cargar partida"
+
+REFERENCE           LOADGAME
+LANG_SPANISH        "Cargar partida"
+
+REFERENCE           NEWGAME
+LANG_SPANISH        "Nueva partida"
+
+REFERENCE           TRAINING
+LANG_SPANISH        "Entrenamiento"
+
+REFERENCE           RESUMEGAME
+LANG_SPANISH        "Continuar partida"
+
+REFERENCE           BACKTOGAME
+LANG_SPANISH        "Volver a la partida"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_SPANISH        "Ya estás en una partida"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_SPANISH        "¿Continuar?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_SPANISH        "Escoge tu nivel de habilidad"
+
+REFERENCE           GREENHORN
+LANG_SPANISH        "Novato"
+
+REFERENCE           REGULAR
+LANG_SPANISH        "Profesional"
+
+REFERENCE           HARDENED
+LANG_SPANISH        "Curtido"
+
+REFERENCE           VETERAN
+LANG_SPANISH        "Veterano"
+
+REFERENCE           BACK
+LANG_SPANISH        "Atrás"
+
+REFERENCE           STARTTRAINING
+LANG_SPANISH        "¿Empezar entrenamiento?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_SPANISH        "¿Cambiar a multijugador?"
+
+REFERENCE           SAVEGAMELIST
+LANG_SPANISH        "Lista de partidas guardadas"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_SPANISH        "Mostrar guardados automáticos"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_SPANISH        "Mostrar guardados manuales"
+
+REFERENCE           NAME
+LANG_SPANISH        "Nombre"
+
+REFERENCE           DATE
+LANG_SPANISH        "Fecha"
+
+REFERENCE           SAVEAS
+LANG_SPANISH        "Guardar como:"
+
+REFERENCE           DELETE
+LANG_SPANISH        "Eliminar"
+
+REFERENCE           LOAD
+LANG_SPANISH        "Cargar"
+
+REFERENCE           SAVE
+LANG_SPANISH        "Guardar"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_SPANISH        "¿Eliminar partida guardada seleccionada?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_SPANISH        "¿Sobrescribir archivo existente?"
+
+REFERENCE           OK
+LANG_SPANISH        "Aceptar"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_SPANISH        "¡Debes especificar un nombre de archivo!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_SPANISH        "¿Seguro que quieres salir?"
+
+REFERENCE           CONTROLS
+LANG_SPANISH        "Controles"
+
+REFERENCE           LOOK
+LANG_SPANISH        "Mirar"
+
+REFERENCE           MOVE
+LANG_SPANISH        "Mover"
+
+REFERENCE           SHOOT
+LANG_SPANISH        "Disparar"
+
+REFERENCE           SAVE_INTERACT
+LANG_SPANISH        "Guardar/Interactuar"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_SPANISH        "Controles predeterminados"
+
+REFERENCE           SYSTEM
+LANG_SPANISH        "Sistema"
+
+REFERENCE           GRAPHICS
+LANG_SPANISH        "Gráficos"
+
+REFERENCE           SOUND
+LANG_SPANISH        "Sonido"
+
+REFERENCE           PERFORMANCE
+LANG_SPANISH        "Rendimiento"
+
+REFERENCE           DRIVERINFO
+LANG_SPANISH        "Información sobre controladores"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_SPANISH        "Ajustes óptimos del sistema"
+
+REFERENCE           CREDITS
+LANG_SPANISH        "Créditos"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_SPANISH        "Restablecer predeterminado"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_SPANISH        "Cada ajuste volverá"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_SPANISH        "a su valor predeterminado."
+
+REFERENCE           ARE_YOU_SURE
+LANG_SPANISH        "¿Estás seguro?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_SPANISH        "Se han restablecido los controles"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_SPANISH        "a sus valores predeterminados."
+
+REFERENCE           CLOSE
+LANG_SPANISH        "Cerrar"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_SPANISH        "Opciones - Sistema"
+
+REFERENCE           SET_RECOMMENDED
+LANG_SPANISH        "Configuración recomendada"
+
+REFERENCE           QUALITY
+LANG_SPANISH        "Calidad"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_SPANISH        "Calidad: Recomendada"
+
+REFERENCE           VIDEO_MODE
+LANG_SPANISH        "Modo de vídeo"
+
+REFERENCE           COLOR_DEPTH
+LANG_SPANISH        "Profundidad de color"
+
+REFERENCE           FULLSCREEN
+LANG_SPANISH        "Pantalla completa"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_SPANISH        "Detalle geométrico"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_SPANISH        "Texturas de personajes"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_SPANISH        "Texturas generales"
+
+REFERENCE           TEXTURE_FILTER
+LANG_SPANISH        "Filtro de texturas"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_SPANISH        "Calidad de textura"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_SPANISH        "Niebla de distancia nVidia"
+
+REFERENCE           BRIGHTNESS
+LANG_SPANISH        "Brillo"
+
+REFERENCE           LANGUAGE
+LANG_SPANISH        "Idioma"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_SPANISH        "Aplicar cambio de idioma"
+
+REFERENCE           APPLY
+LANG_SPANISH        "Aplicar"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_SPANISH        "Los ajustes se han establecido"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_SPANISH        "Opciones - Controles"
+
+REFERENCE           LOOK_UP
+LANG_SPANISH        "Alzar vista"
+
+REFERENCE           LOOK_DOWN
+LANG_SPANISH        "Bajar vista"
+
+REFERENCE           MOUSE_LOOK
+LANG_SPANISH        "Mirar con ratón"
+
+REFERENCE           CENTER_VIEW
+LANG_SPANISH        "Centrar vista"
+
+REFERENCE           FREE_LOOK
+LANG_SPANISH        "Mirada libre"
+
+REFERENCE           INVERT_MOUSE
+LANG_SPANISH        "Invertir ratón"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_SPANISH        "Suavidad del ratón"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_SPANISH        "Sensibilidad del ratón"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_SPANISH        "Mostrar objetivos/puntuaciones"
+
+REFERENCE           USE
+LANG_SPANISH        "Usar"
+
+REFERENCE           QUICK_SAVE
+LANG_SPANISH        "Guardado rápido"
+
+REFERENCE           QUICK_LOAD
+LANG_SPANISH        "Carga rápida"
+
+REFERENCE           SCREENSHOT
+LANG_SPANISH        "Captura de pantalla"
+
+REFERENCE           FORWARD
+LANG_SPANISH        "Avanzar"
+
+REFERENCE           BACKPEDAL
+LANG_SPANISH        "Retroceder"
+
+REFERENCE           MOVE_LEFT
+LANG_SPANISH        "Mover a la izquierda"
+
+REFERENCE           MOVE_RIGHT
+LANG_SPANISH        "Mover a la derecha"
+
+REFERENCE           LEAN_LEFT
+LANG_SPANISH        "Inclinarse a la izquierda"
+
+REFERENCE           LEAN_RIGHT
+LANG_SPANISH        "Inclinarse a la derecha"
+
+REFERENCE           STAND
+LANG_SPANISH        "Levantarse"
+
+REFERENCE           CROUCH
+LANG_SPANISH        "Agacharse"
+
+REFERENCE           PRONE
+LANG_SPANISH        "Cuerpo a tierra"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_SPANISH        "Saltar/Levantarse"
+
+REFERENCE           STANCE_DOWN
+LANG_SPANISH        "Bajar postura"
+
+REFERENCE           STANCE_UP
+LANG_SPANISH        "Subir postura"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_SPANISH        "Activar agacharse"
+
+REFERENCE           TOGGLE_PRONE
+LANG_SPANISH        "Activar cuerpo a tierra"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_SPANISH        "Mantenerse agachado"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_SPANISH        "Mantenerse cuerpo a tierra"
+
+REFERENCE           TURN_LEFT
+LANG_SPANISH        "Girar a la izquierda"
+
+REFERENCE           TURN_RIGHT
+LANG_SPANISH        "Girar a la derecha"
+
+REFERENCE           STRAFE
+LANG_SPANISH        "Desplazarse lateralmente"
+
+REFERENCE           WALL_MARKS
+LANG_SPANISH        "Marcas en las paredes"
+
+REFERENCE           EJECTING_BRASS
+LANG_SPANISH        "Expulsión de casquillos"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_SPANISH        "Luces dinámicas"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_SPANISH        "Cielo de baja calidad"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_SPANISH        "Sincronizar todas las imágenes"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_SPANISH        "Tipo de niebla nVidia"
+
+REFERENCE           ATTACK
+LANG_SPANISH        "Atacar"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_SPANISH        "Activar apuntar con la mira"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_SPANISH        "Apuntar con la mira"
+
+REFERENCE           MELEE_ATTACK
+LANG_SPANISH        "Ataque cuerpo a cuerpo"
+
+REFERENCE           RELOAD_WEAPON
+LANG_SPANISH        "Recargar arma"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_SPANISH        "Activar semiautomático "
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_SPANISH        "Elegir arma principal"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_SPANISH        "Elegir arma secundaria"
+
+REFERENCE           SELECT_PISTOL
+LANG_SPANISH        "Elegir pistola"
+
+REFERENCE           SELECT_GRENADE
+LANG_SPANISH        "Elegir granada"
+
+REFERENCE           NEXT_WEAPON
+LANG_SPANISH        "Arma siguiente"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_SPANISH        "Arma anterior"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_SPANISH        "Última arma usada"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_SPANISH        "Volumen de los efectos"
+
+REFERENCE           MUSIC_VOLUME
+LANG_SPANISH        "Volumen de la música"
+
+REFERENCE           SOUND_QUALITY
+LANG_SPANISH        "Calidad del sonido"
+
+REFERENCE           SOUND_PROVIDER
+LANG_SPANISH        "Dispositivo de sonido"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_SPANISH        "Se aplicarán los ajustes de vídeo"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_SPANISH        "y volverás"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_SPANISH        "al menú principal."
+
+REFERENCE           NOTICE
+LANG_SPANISH        "Aviso"
+
+REFERENCE           EXIT
+LANG_SPANISH        "Salir"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_SPANISH        "Se aplicarán los ajustes de sonido"
+
+REFERENCE           RESTART_LEVEL
+LANG_SPANISH        "Reiniciar nivel"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_SPANISH        "Cargar última partida guardada"
+
+REFERENCE           MAIN_MENU
+LANG_SPANISH        "Menú principal"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_SPANISH        "Haz clic para iniciar la misión"
+
+REFERENCE           NEXT_LEVEL
+LANG_SPANISH        "Siguiente nivel"
+
+REFERENCE           THIS_WILL_SET
+LANG_SPANISH        "Se establecerán los"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_SPANISH        "ajustes de vídeo recomendados"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_SPANISH        "y volverás al menú principal."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_SPANISH        "Unirse a una partida por Internet"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_SPANISH        "Unirse a una partida LAN"
+
+REFERENCE           DISCONNECT
+LANG_SPANISH        "Desconectar"
+
+REFERENCE           START_NEW_SERVER
+LANG_SPANISH        "Iniciar un nuevo servidor"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_SPANISH        "Opciones de multijugador"
+
+REFERENCE           SINGLE_PLAYER
+LANG_SPANISH        "Jugador individual"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_SPANISH        "Haz clic para autoactualizar"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_SPANISH        "¿Cambiar a jugador individual?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_SPANISH        "¿Descargar parche de autoactualización?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_SPANISH        "Versión instalada:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_SPANISH        "Versión disponible:"
+
+REFERENCE           CDKEY
+LANG_SPANISH        "CLAVE DE CD"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_SPANISH        "Introduce tu clave cifrada en el campo inferior."
+
+REFERENCE           KEY
+LANG_SPANISH        "Clave:"
+
+REFERENCE           CANCEL
+LANG_SPANISH        "Cancelar"
+
+REFERENCE           VERIFY
+LANG_SPANISH        "Verificar"
+
+REFERENCE           NEW_FAVORITE
+LANG_SPANISH        "Nuevo favorito"
+
+REFERENCE           NAME1
+LANG_SPANISH        "Nombre: "
+
+REFERENCE           IP_ADDRESS
+LANG_SPANISH        "Dirección IP: "
+
+REFERENCE           FILTER_SERVERS
+LANG_SPANISH        "Filtro de servidores"
+
+REFERENCE           VIEW_EMPTY
+LANG_SPANISH        "Ver vacíos:"
+
+REFERENCE           VIEW_FULL
+LANG_SPANISH        "Ver llenos:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_SPANISH        "Fuego amigo:  "
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_SPANISH        "Mostrar máx. de vidas:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_SPANISH        "Mostrar torneo:"
+
+REFERENCE           TYPE
+LANG_SPANISH        "Tipo:"
+
+REFERENCE           SERVER
+LANG_SPANISH        "Nombre del servidor"
+
+REFERENCE           MAP_NAME
+LANG_SPANISH        "Nombre del mapa"
+
+REFERENCE           NUMPLAYERS
+LANG_SPANISH        "Nº jugad."
+
+REFERENCE           GET_NEW_LIST
+LANG_SPANISH        "Obtener nueva lista"
+
+REFERENCE           REFRESH_LIST
+LANG_SPANISH        "Actualizar lista"
+
+REFERENCE           PASSWORD
+LANG_SPANISH        "Contraseña"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_SPANISH        "Añadir a favoritos"
+
+REFERENCE           DEL_FAVORITE
+LANG_SPANISH        "Borrar favorito"
+
+REFERENCE           SERVER_INFO
+LANG_SPANISH        "Información del servidor"
+
+REFERENCE           FIND_FRIEND
+LANG_SPANISH        "Encontrar amigo"
+
+REFERENCE           ACCEPT
+LANG_SPANISH        "Aceptar"
+
+REFERENCE           CONNECTION_TYPE
+LANG_SPANISH        "Tipo de conexión:"
+
+REFERENCE           LAUNCH
+LANG_SPANISH        "Iniciar"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_SPANISH        "Elegir nombre de MOD para iniciar"
+
+REFERENCE           JOIN_SERVER
+LANG_SPANISH        "Unirse a servidor"
+
+REFERENCE           CREATE_SERVER
+LANG_SPANISH        "Crear servidor"
+
+REFERENCE           ENTER
+LANG_SPANISH        "Introducir clave de CD"
+
+REFERENCE           SHOW_SCORES
+LANG_SPANISH        "Mostrar puntuaciones:"
+
+REFERENCE           TEAM_CHAT
+LANG_SPANISH        "Chat de equipo"
+
+REFERENCE           QUICK_CHAT
+LANG_SPANISH        "Chat rápido"
+
+REFERENCE           SHOW_COMPASS
+LANG_SPANISH        "Mostrar brújula:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_SPANISH        "Superposición de equipo:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_SPANISH        "Icono de tiempo de chat:"
+
+REFERENCE           NET_DATA_RATE
+LANG_SPANISH        "Tasa neta de datos:"
+
+REFERENCE           PLAYER_NAME
+LANG_SPANISH        "Nombre del jugador"
+
+REFERENCE           REFRESH
+LANG_SPANISH        "Actualizar"
+
+REFERENCE           CONTINUE
+LANG_SPANISH        "Continuar"
+
+REFERENCE           HIGHQUALITY
+LANG_SPANISH        "Alta calidad"
+
+REFERENCE           FAST
+LANG_SPANISH        "Rápida"
+
+REFERENCE           FASTEST
+LANG_SPANISH        "La más rápida"
+
+REFERENCE           CUSTOM
+LANG_SPANISH        "Personalizado"
+
+REFERENCE           INTERACT
+LANG_SPANISH        "Interactuar"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_SPANISH        "Establecer controles predeterminados"
+
+REFERENCE           STANDJUMP
+LANG_SPANISH        "Levantarse/Saltar"
+
+REFERENCE           GO_TO_CROUCH
+LANG_SPANISH        "Agacharse"
+
+REFERENCE           GO_TO_PRONE
+LANG_SPANISH        "Cuerpo a tierra"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_SPANISH        "¿Cargar partida seleccionada?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_SPANISH        "¿Eliminar favorito seleccionado de la lista?"
+
+REFERENCE           VOTE_YES
+LANG_SPANISH        "Votar sí"
+
+REFERENCE           VOTE_NO
+LANG_SPANISH        "Votar no"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_SPANISH        "Cambiar cadencia de disparo"
+
+REFERENCE           DRAW_HUD
+LANG_SPANISH        "Mostrar HUD"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_SPANISH        "Mostrar punto de mira"
+
+REFERENCE           QUICK_REFRESH
+LANG_SPANISH        "Actualización rápida"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_SPANISH        "Calidad de la iluminación dinámica del mundo"
+
+REFERENCE           SHOW_BLOOD
+LANG_SPANISH        "Mostrar sangre"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_SPANISH        "Esto aplicará el cambio"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_SPANISH        "de idioma y volverá"
+
+REFERENCE           LOW
+LANG_SPANISH        "Bajo"
+
+REFERENCE           HIGH
+LANG_SPANISH        "Alto"
+
+REFERENCE           BILINEAR
+LANG_SPANISH        "Bilineal"
+
+REFERENCE           TRILINEAR
+LANG_SPANISH        "Trilineal"
+
+REFERENCE           ANISOTROPIC
+LANG_SPANISH        "Anisotrópico"
+
+REFERENCE           DEFAULT
+LANG_SPANISH        "Predeterminado"
+
+REFERENCE           16BIT
+LANG_SPANISH        "16 bits"
+
+REFERENCE           32BIT
+LANG_SPANISH        "32 bits"
+
+REFERENCE           ENGLISH
+LANG_SPANISH        "Inglés"
+
+REFERENCE           FRENCH
+LANG_SPANISH        "Francés"
+
+REFERENCE           GERMAN
+LANG_SPANISH        "Alemán"
+
+REFERENCE           ITALIAN
+LANG_SPANISH        "Italiano"
+
+REFERENCE           SPANISH
+LANG_SPANISH        "Español"
+
+REFERENCE           BRITISH
+LANG_SPANISH        "Británico"
+
+REFERENCE           RUSSIAN
+LANG_SPANISH        "Ruso"
+
+REFERENCE           KOREAN
+LANG_SPANISH        "Coreano"
+
+REFERENCE           TAIWANESE
+LANG_SPANISH        "Taiwanés"
+
+REFERENCE           JAPANESE
+LANG_SPANISH        "Japonés"
+
+REFERENCE           CHINESE
+LANG_SPANISH        "Chino"
+
+REFERENCE           THAI
+LANG_SPANISH        "Tailandés"
+
+REFERENCE           ON
+LANG_SPANISH        "Sí"
+
+REFERENCE           OFF
+LANG_SPANISH        "No"
+
+REFERENCE           EVERYTHING
+LANG_SPANISH        "Todo"
+
+REFERENCE           MODELS_ONLY
+LANG_SPANISH        "Solo modelos"
+
+REFERENCE           NONE
+LANG_SPANISH        "Ninguno"
+
+REFERENCE           NICEST
+LANG_SPANISH        "Los mejores"
+
+REFERENCE           11KHZ__
+LANG_SPANISH        "11 KHz (calidad baja, memoria mínima)"
+
+REFERENCE           22KHZ__
+LANG_SPANISH        "22 KHz (calidad normal, memoria media)"
+
+REFERENCE           44KHZ__
+LANG_SPANISH        "44 KHz (calidad alta, memoria máxima)"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_SPANISH        "Ajustes del tipo de juego"
+
+REFERENCE           SERVER_SETTINGS
+LANG_SPANISH        "Ajustes del servidor"
+
+REFERENCE           GAME_TYPE
+LANG_SPANISH        "Tipo de partida:  "
+
+REFERENCE           SERVER_NAME
+LANG_SPANISH        "Nombre del servidor:  "
+
+REFERENCE           DEDICATED
+LANG_SPANISH        "Dedicado:  "
+
+REFERENCE           PURE
+LANG_SPANISH        "Puro:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_SPANISH        "Máximo número de jugadores:  "
+
+REFERENCE           MINIMUM_PING
+LANG_SPANISH        "Ping mínimo:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_SPANISH        "Ping máximo:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_SPANISH        "Tasa máxima:  "
+
+REFERENCE           PASSWORD1
+LANG_SPANISH        "Contraseña:  "
+
+REFERENCE           BOTH
+LANG_SPANISH        "Ambos"
+
+REFERENCE           288K
+LANG_SPANISH        "<=28.8 k"
+
+REFERENCE           336K
+LANG_SPANISH        "33.6 k"
+
+REFERENCE           56K
+LANG_SPANISH        "56 k"
+
+REFERENCE           ISDN
+LANG_SPANISH        "RDSI"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_SPANISH        "LAN/Cable/ADSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_SPANISH        "Límite de puntuación (jugador):"
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_SPANISH        "Límite de puntuación (equipo):"
+
+REFERENCE           TIME_LIMIT
+LANG_SPANISH        "Límite de tiempo (minutos):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_SPANISH        "Forzar reaparición:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_SPANISH        "Indicadores amigos:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_SPANISH        "Indicador de Carga:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_SPANISH        "Período de gracia (segundos):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_SPANISH        "Duración de la ronda (minutos):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_SPANISH        "Límite de rondas (rondas):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_SPANISH        "¿Pasar a Call of Duty para un jugador?"
+
+REFERENCE           TO_THE_GAME
+LANG_SPANISH        "a la partida."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_SPANISH        "Número de cadáveres"
+
+REFERENCE           TINY
+LANG_SPANISH        "Pequeño"
+
+REFERENCE           SMALL
+LANG_SPANISH        "Reducido"
+
+REFERENCE           MEDIUM
+LANG_SPANISH        "Medio"
+
+REFERENCE           LARGE
+LANG_SPANISH        "Grande"
+
+REFERENCE           INSANE
+LANG_SPANISH        "Demente"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_SPANISH        "Los ajustes se aplicarán"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_SPANISH        "la próxima vez que el juego"
+
+REFERENCE           IS_STARTED
+LANG_SPANISH        "el servidor."
+
+REFERENCE           JOIN
+LANG_SPANISH        "Unirse"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_SPANISH        "Se perderán todos los progresos actuales."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_SPANISH        "Jugar nivel de demostración"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_SPANISH        "Activar consola"
+
+REFERENCE           SUBTITLES
+LANG_SPANISH        "Subtítulos"
+
+REFERENCE           LOD
+LANG_SPANISH        "GdD:  "
+
+REFERENCE           AGGRESSIVE
+LANG_SPANISH        "Agresivo"
+
+REFERENCE           JOIN_A_GAME
+LANG_SPANISH        "Unirse a una partida"
+
+REFERENCE           RESUMEGAME_Q
+LANG_SPANISH        "¿Continuar partida?"
+
+REFERENCE           CONNECTION
+LANG_SPANISH        "Conexión"
+
+REFERENCE           TYPE1
+LANG_SPANISH        "Tipo"
+
+REFERENCE           RESET_TO
+LANG_SPANISH        "Restablecer"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_SPANISH        "a su valor óptimo."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_SPANISH        "¿Reiniciar nivel?"
+
+REFERENCE           START
+LANG_SPANISH        "Iniciar"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_SPANISH        "Grado de detalle:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_SPANISH        "¿Añadir servidor seleccionado a favoritos?"
+
+REFERENCE           REFLECT
+LANG_SPANISH        "Reflejar"
+
+REFERENCE           SHARED
+LANG_SPANISH        "Compartido"
+
+REFERENCE           KILLCAM
+LANG_SPANISH        "Cámara de muerte:  "
+
+REFERENCE           ALLOW_VOTING
+LANG_SPANISH        "Permitir votación:  "
+
+REFERENCE           AUTO_UPDATE
+LANG_SPANISH        "Actualización automática"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_SPANISH        "Permitir rifles de precisión:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_SPANISH        "Permitir Panzerfaust:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_SPANISH        "Permitir FG42:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_SPANISH        "Con contraseña:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_SPANISH        "Sin contraseña:"
+
+REFERENCE           VIEW_PURE
+LANG_SPANISH        "Solo servidores puros:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_SPANISH        "Fuego amigo:"
+
+REFERENCE           VIEW_KILLCAM
+LANG_SPANISH        "Cámara de muerte:"
+
+REFERENCE           ALL
+LANG_SPANISH        "Todos"
+
+REFERENCE           MASTER_VOLUME
+LANG_SPANISH        "Volumen general"
+
+REFERENCE           MODEL_DETAIL
+LANG_SPANISH        "Detalle de modelos"
+
+REFERENCE           MINIMUM
+LANG_SPANISH        "Mínimo"
+
+REFERENCE           UNLIMITED
+LANG_SPANISH        "Ilimitado"
+
+REFERENCE           MAXIMUM
+LANG_SPANISH        "Máximo"
+
+REFERENCE           POLISH
+LANG_SPANISH        "Polaco"
+
+REFERENCE           SAFE
+LANG_SPANISH        "Seguro"
+
+REFERENCE           SAFE_MODE
+LANG_SPANISH        "Modo seguro"
+
+REFERENCE           DEDICATEDONLY
+LANG_SPANISH        "Solo dedicado:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_SPANISH        "Nivelar automáticamente equipos:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_SPANISH        "Permitir espectador enemigo:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_SPANISH        "Permitir espectador libre:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_SPANISH        "Permitir descarga"
+
+REFERENCE           PRESS_START
+LANG_SPANISH        "Pulsa START"
+
+REFERENCE           PLAYTOUJANE
+LANG_SPANISH        "Jugar Toujane"
+
+REFERENCE           SPLIT_SCREEN
+LANG_SPANISH        "Pantalla dividida"
+
+REFERENCE           START_GAME
+LANG_SPANISH        "Empezar partida"
+
+REFERENCE           JOIN_GAME
+LANG_SPANISH        "Unirse a partida"
+
+REFERENCE           CYCLE_ITEMS
+LANG_SPANISH        "Rotar objetos:  "
+
+REFERENCE           USE_ITEM
+LANG_SPANISH        "Usar objeto:  "
+
+REFERENCE           HOLD_BREATH
+LANG_SPANISH        "Contener la respiración"
+
+REFERENCE           MELEE_BREATH
+LANG_SPANISH        "Ataq. cpo. cpo./Cont. respiración"
+
+REFERENCE           VOICECHAT
+LANG_SPANISH        "Chat de voz"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_SPANISH        "Nivel de grabación"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_SPANISH        "Ajuste de nivel"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_SPANISH        "Indicador de nivel"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_SPANISH        "Opciones de multijugador"
+
+REFERENCE           VOICE
+LANG_SPANISH        "Voz"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_SPANISH        "Chat de voz"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_SPANISH        "Chat de voz:"
+
+REFERENCE           CAMPAIGN
+LANG_SPANISH        "Campaña"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_SPANISH        "Sensibilidad de vista"
+
+REFERENCE           VERY_HIGH
+LANG_SPANISH        "Muy alto"
+
+REFERENCE           LOOK_INVERSION
+LANG_SPANISH        "Inversión de vista"
+
+REFERENCE           ENABLED
+LANG_SPANISH        "Activado"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_SPANISH        "Activado (predeterminado)"
+
+REFERENCE           DISABLED
+LANG_SPANISH        "Desactivado"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_SPANISH        "Desactivado (predeterminado)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_SPANISH        "Vibración del mando"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_SPANISH        "Esquema del joystick"
+
+REFERENCE           CLASSIC
+LANG_SPANISH        "Clásico"
+
+REFERENCE           LEFTY
+LANG_SPANISH        "Zurdo"
+
+REFERENCE           FINEST_HOUR
+LANG_SPANISH        "Mejor momento"
+
+REFERENCE           DIVER
+LANG_SPANISH        "Submarinista"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_SPANISH        "Esquema de botones"
+
+REFERENCE           SOUTHPAW
+LANG_SPANISH        "Zurdo"
+
+REFERENCE           LEGACY
+LANG_SPANISH        "Clásico"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_SPANISH        "Zurdo clásico"
+
+REFERENCE           SYSTEM_LINK
+LANG_SPANISH        "Interconexión de sistemas"
+
+REFERENCE           JOIN_GAME1
+LANG_SPANISH        "Unirse a partida"
+
+REFERENCE           CREATE_GAME
+LANG_SPANISH        "Crear partida"
+
+REFERENCE           SOVIETS
+LANG_SPANISH        "Soviéticos"
+
+REFERENCE           AMERICANS
+LANG_SPANISH        "Americanos"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_SPANISH        "Elegir misión siguiente"
+
+REFERENCE           COMPLETED
+LANG_SPANISH        "Cumplida"
+
+REFERENCE           LOCKED
+LANG_SPANISH        "Bloqueado"
+
+REFERENCE           UNLOCK
+LANG_SPANISH        "Desbloq."
+
+REFERENCE           RESET
+LANG_SPANISH        "Restablecer"
+
+REFERENCE           LOAD_MISSION
+LANG_SPANISH        "¿Cargar misión?"
+
+REFERENCE           STATUS
+LANG_SPANISH        "Estado:"
+
+REFERENCE           NOT_STARTED
+LANG_SPANISH        "No iniciada"
+
+REFERENCE           IN_PROGRESS
+LANG_SPANISH        "En marcha"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_SPANISH        "Terminado Novato"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_SPANISH        "Terminado Profesional"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_SPANISH        "Terminado Curtido"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_SPANISH        "Terminado Veterano"
+
+REFERENCE           ASPECT_RATIO
+LANG_SPANISH        "Relación de aspecto"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_SPANISH        "Resolución de texturas"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_SPANISH        "Resolución mapa de normales"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_SPANISH        "Resolución mapa especular"
+
+REFERENCE           VERY_LOW
+LANG_SPANISH        "Muy bajo"
+
+REFERENCE           AUTO
+LANG_SPANISH        "Automático"
+
+REFERENCE           STANDARD
+LANG_SPANISH        "Normal"
+
+REFERENCE           WIDE_16_9
+LANG_SPANISH        "Panorámico 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_SPANISH        "Panorámico 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_SPANISH        "¡No se ha podido encontrar el menú!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_SPANISH        "Levantarse/Saltar"
+
+REFERENCE           USE_RELOAD
+LANG_SPANISH        "Usar/Recargar"
+
+REFERENCE           SWITCH_WEAPON
+LANG_SPANISH        "Cambiar de arma"
+
+REFERENCE           THROW_GRENADE
+LANG_SPANISH        "Lanzar granada"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_SPANISH        "Cambiar tipo de granada"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_SPANISH        "Apuntar con la mira"
+
+REFERENCE           FIRE_WEAPON
+LANG_SPANISH        "Disparar arma"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_SPANISH        "Objetivos/Menú"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_SPANISH        "Cambiar dificultad"
+
+REFERENCE           RIGHT
+LANG_SPANISH        "Derecha"
+
+REFERENCE           MOVE_FORWARD
+LANG_SPANISH        "Avanzar"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_SPANISH        "Girar izquierda/derecha"
+
+REFERENCE           MOVE_BACK
+LANG_SPANISH        "Retroceder"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_SPANISH        "Desplazarse lateralmente izquierda/derecha"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_SPANISH        "Esperando a más jugadores."
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_SPANISH        "La partida comienza en:"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_SPANISH        "Punto de encuentro Xbox Live"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_SPANISH        "Partida rápida: Normal"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_SPANISH        "Jugar una partida rápida que no afectará a tu clasificación."
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_SPANISH        "Partida rápida: Clasificatoria"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_SPANISH        "Jugar una partida rápida que afectará a tu clasificación."
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_SPANISH        "Partida personalizada: Normal"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_SPANISH        "Jugar una partida personalizada que no afectará a tu clasificación."
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_SPANISH        "Partida personalizada: Clasificatoria"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_SPANISH        "Jugar una partida personalizada que afectará a tu clasificación."
+
+REFERENCE           TIME_LIMIT1
+LANG_SPANISH        "Límite de tiempo"
+
+REFERENCE           2_MINUTES
+LANG_SPANISH        "2 minutos"
+
+REFERENCE           3_MINUTES
+LANG_SPANISH        "3 minutos"
+
+REFERENCE           4_MINUTES
+LANG_SPANISH        "4 minutos"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_SPANISH        "4 minutos (predeterminado)"
+
+REFERENCE           5_MINUTES
+LANG_SPANISH        "5 minutos"
+
+REFERENCE           10_MINUTES
+LANG_SPANISH        "10 minutos"
+
+REFERENCE           15_MINUTES
+LANG_SPANISH        "15 minutos"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_SPANISH        "15 minutos (predeterminado)"
+
+REFERENCE           30_MINUTES
+LANG_SPANISH        "30 minutos"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_SPANISH        "30 minutos (predeterminado)"
+
+REFERENCE           45_MINUTES
+LANG_SPANISH        "45 minutos"
+
+REFERENCE           1_HOUR
+LANG_SPANISH        "1 hora"
+
+REFERENCE           SCORE_LIMIT
+LANG_SPANISH        "Límite de puntuación"
+
+REFERENCE           5_POINTS
+LANG_SPANISH        "5 puntos"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_SPANISH        "5 puntos (predeterminado)"
+
+REFERENCE           10_POINTS
+LANG_SPANISH        "10 puntos"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_SPANISH        "10 puntos (predeterminado)"
+
+REFERENCE           15_POINTS
+LANG_SPANISH        "15 puntos"
+
+REFERENCE           20_POINTS
+LANG_SPANISH        "20 puntos"
+
+REFERENCE           25_POINTS
+LANG_SPANISH        "25 puntos"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_SPANISH        "25 puntos (predeterminado)"
+
+REFERENCE           30_POINTS
+LANG_SPANISH        "30 puntos"
+
+REFERENCE           50_POINTS
+LANG_SPANISH        "50 puntos"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_SPANISH        "50 puntos (predeterminado)"
+
+REFERENCE           100_POINTS
+LANG_SPANISH        "100 puntos"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_SPANISH        "100 puntos (predeterminado)"
+
+REFERENCE           200_POINTS
+LANG_SPANISH        "200 puntos"
+
+REFERENCE           300_POINTS
+LANG_SPANISH        "300 puntos"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_SPANISH        "300 puntos (predeterminado)"
+
+REFERENCE           400_POINTS
+LANG_SPANISH        "400 puntos"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_SPANISH        "400 puntos (predeterminado)"
+
+REFERENCE           450_POINTS
+LANG_SPANISH        "450 puntos"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_SPANISH        "450 puntos (predeterminado)"
+
+REFERENCE           600_POINTS
+LANG_SPANISH        "600 puntos"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_SPANISH        "600 puntos (predeterminado)"
+
+REFERENCE           800_POINTS
+LANG_SPANISH        "800 puntos"
+
+REFERENCE           1000_POINTS
+LANG_SPANISH        "1.000 puntos"
+
+REFERENCE           SIGN_IN
+LANG_SPANISH        "Iniciar sesión"
+
+REFERENCE           QUICK_OPTIONS
+LANG_SPANISH        "Opciones rápidas"
+
+REFERENCE           5_ROUNDS
+LANG_SPANISH        "5 vueltas"
+
+REFERENCE           10_ROUNDS
+LANG_SPANISH        "10 vueltas"
+
+REFERENCE           15_ROUNDS
+LANG_SPANISH        "15 vueltas"
+
+REFERENCE           20_ROUNDS
+LANG_SPANISH        "20 vueltas"
+
+REFERENCE           ROUND_LENGTH1
+LANG_SPANISH        "Duración de la vuelta"
+
+REFERENCE           ROUND_LIMIT1
+LANG_SPANISH        "Límite de vueltas"
+
+REFERENCE           PLAYERS
+LANG_SPANISH        "Jugadores"
+
+REFERENCE           MODIFIERS
+LANG_SPANISH        "Modificadores"
+
+REFERENCE           MAPS
+LANG_SPANISH        "Mapas"
+
+REFERENCE           RANDOM
+LANG_SPANISH        "Aleatorio"
+
+REFERENCE           BELTOT_FRANCE
+LANG_SPANISH        "Beltot, Francia"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_SPANISH        "Brecourt, Francia"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_SPANISH        "Borgoña, Francia"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_SPANISH        "Carentan, Francia"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_SPANISH        "Norte de Caen, Francia"
+
+REFERENCE           CAEN_FRANCE
+LANG_SPANISH        "Caen, Francia"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_SPANISH        "St. Mere Eglise, Francia"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_SPANISH        "Matmata, Túnez"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_SPANISH        "Toujane, Túnez"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_SPANISH        "El Alamein, Egipto"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_SPANISH        "Leningrado, Rusia"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_SPANISH        "Moscú, Rusia"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_SPANISH        "Stalingrado, Rusia"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_SPANISH        "Villers-Bocage, Francia"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_SPANISH        "Beltot, Francia"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_SPANISH        "Brecourt, Francia"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_SPANISH        "Borgoña, Francia"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_SPANISH        "Carentan, Francia"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_SPANISH        "Norte de Caen, Francia"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_SPANISH        "Caen, Francia"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_SPANISH        "St. Mere Eglise, Francia"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_SPANISH        "Matmata, Túnez"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_SPANISH        "Toujane, Túnez"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_SPANISH        "El Alamein, Egipto"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_SPANISH        "Leningrado, Rusia"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_SPANISH        "Moscú, Rusia"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_SPANISH        "Stalingrado, Rusia"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_SPANISH        "Villers-Bocage, Francia"
+
+REFERENCE           GAME_TYPES
+LANG_SPANISH        "Tipos de partida"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_SPANISH        "Se elegirá un tipo de partida al azar."
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_SPANISH        "Estás solo. Elimina a todos los demás."
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_SPANISH        "Deathmatch por equipos"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_SPANISH        "Eje contra Aliados. Elimina al equipo enemigo."
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_SPANISH        "Capturar la bandera"
+
+REFERENCE           CTF_DESC
+LANG_SPANISH        "Hazte con la bandera enemiga a la vez que defiendes la tuya propia. Tocar tu bandera mientras sostienes la bandera enemiga cuenta como una captura."
+
+REFERENCE           HEADQUARTERS
+LANG_SPANISH        "Cuartel general"
+
+REFERENCE           HQ_DESC
+LANG_SPANISH        "Los equipos compiten por colocar una radio y defenderla para obtener puntos. Si el equipo enemigo coloca una radio, tienes que destruirla."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_SPANISH        "Búsqueda y destrucción"
+
+REFERENCE           SD_DESC
+LANG_SPANISH        "Los Aliados tratan de destruir los objetivos en poder del Eje colocando explosivos. El Eje tiene que desactivar los explosivos en caso de conseguir colocarlos."
+
+REFERENCE           CUSTOM_MATCH
+LANG_SPANISH        "Partida personalizada"
+
+REFERENCE           START_GAME_LOBBY
+LANG_SPANISH        "Iniciar punto de encuentro"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_SPANISH        "Cambiar tipo de partida"
+
+REFERENCE           GAME_SETUP
+LANG_SPANISH        "Ajustes de juego"
+
+REFERENCE           LOCATION
+LANG_SPANISH        "Lugar:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_SPANISH        "¿Aplicar ajustes?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_SPANISH        "Los ajustes se aplicarán la próxima vez"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_SPANISH        "la partida ya ha comenzado."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_SPANISH        "Se va a desactivar el chat de voz porque"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_SPANISH        "tus ajustes de red"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_SPANISH        "son tan bajos que no son compatibles con el chat de voz."
+
+REFERENCE           VOICE_CHAT
+LANG_SPANISH        "Chat de voz"
+
+REFERENCE           CHANGE_WEAPON
+LANG_SPANISH        "Cambiar arma"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_SPANISH        "¿Aplicar ajustes de idioma?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_SPANISH        "La guerra de invierno"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_SPANISH        "Cerca de Moscú, U.R.S.S. - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_SPANISH        "Instrucción del Ejército rojo"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_SPANISH        "Aprende a luchar por la Madre Patria."
+
+REFERENCE           MISSION_01_02
+LANG_SPANISH        "Demolición"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_SPANISH        "Rechaza el ataque enemigo y destruye su punto fuerte."
+
+REFERENCE           MISSION_02
+LANG_SPANISH        "La batalla de El Alamein"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_SPANISH        "Norte de Egipto - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_SPANISH        "Asalto de distracción"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_SPANISH        "Asalta las trincheras y el depósito de suministros enemigo."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_SPANISH        "Defendiendo las líneas"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_SPANISH        "Defiende un pequeño pueblo del desierto en las líneas británicas al sur de El Alamein."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_SPANISH        "Operación Sobrecarga"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_SPANISH        "Ayuda a tus tanques a atravesar las líneas de El Alamein."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_SPANISH        "El fin del principio"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_SPANISH        "Toma el pueblo de El Daba en la costa mediterránea."
+
+REFERENCE           MISSION_03_TITLE
+LANG_SPANISH        ""¡Ni un paso atrás!""
+
+REFERENCE           MISSION_03_LOCATION
+LANG_SPANISH        "Stalingrado, U.R.S.S. - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_SPANISH        "Repara el cable"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_SPANISH        "Repara la línea telefónica de campaña cortada y destruye los tanques enemigos con bombas adhesivas."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_SPANISH        "Estación de ferrocarril Nº1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_SPANISH        "Infíltrate por el conducto y recupera la estación."
+
+REFERENCE           MISSION_04_TITLE
+LANG_SPANISH        "Fortaleza Stalingrado"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_SPANISH        "Stalingrado, U.R.S.S. - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_SPANISH        "Asalto al centro"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_SPANISH        "Recupera un grupo de bloques de apartamentos de la ciudad e incorpórate luego el ataque al depósito de suministros enemigo."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_SPANISH        "Ayuntamiento de Stalingrado"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_SPANISH        "Ábrete paso por las calles hasta llegar al ayuntamiento."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_SPANISH        "Camarada francotirador"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_SPANISH        "Utiliza un rifle de precisión para ayudar en la defensa del ayuntamiento."
+
+REFERENCE           MISSION_05_TITLE
+LANG_SPANISH        "Los escuadrones de tanques"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_SPANISH        "Noreste de Libia - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_SPANISH        "Carga de Crusader"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_SPANISH        "Enfréntate a los tanques de los Afrika Korps en el desierto libio."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_SPANISH        ""Cresta 88""
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_SPANISH        "Flanquea y destruye los cañones antitanque de 88 mm de una cresta del desierto de Libia."
+
+REFERENCE           MISSION_06_TITLE
+LANG_SPANISH        "La última batalla de Rommel"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_SPANISH        "Centro de Túnez - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_SPANISH        "Huida en vehículo blindado"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_SPANISH        "Retírate de Toujane en un vehículo blindado capturado."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_SPANISH        "Recuperación de Toujane"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_SPANISH        "Expulsa a los Afrika Korps del pueblo de Toujane."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_SPANISH        "Asalto a Matmata"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_SPANISH        "Asegura la ruta de Matmata a Túnez y derriba los aviones enemigos usando un antiaéreo."
+
+REFERENCE           MISSION_07_TITLE
+LANG_SPANISH        "Día D"
+
+REFERENCE           MISSION_07_LOCATION
+LANG_SPANISH        "Normandía, Francia - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_SPANISH        "La batalla de Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_SPANISH        "Localiza y destruye la artillería costera y asegura los búnkeres que están en manos enemigas."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_SPANISH        "La defensa de Pointe du Hoc"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_SPANISH        "Rechaza un gran contraataque en Pointe du Hoc."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_SPANISH        "El silo"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_SPANISH        "Toma el pueblo y abate a las dotaciones de morteros enemigas desde lo alto del silo destruido durante el contraataque."
+
+REFERENCE           MISSION_08_TITLE
+LANG_SPANISH        "La batalla de Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_SPANISH        "Normandía, Francia - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_SPANISH        "Prisioneros de guerra"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_SPANISH        "Haz un reconocimiento del pueblo de Beltot y consigue un camión para trasladar a los americanos heridos."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_SPANISH        "El cruce"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_SPANISH        "Asegura el cruce de Anctoville y neutraliza una estación de radio alemana."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_SPANISH        ""El Tiger""
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_SPANISH        "Toma el ayuntamiento, la iglesia, la oficina de correos y el CG de campaña alemán del pueblo de St. Louet. "
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_SPANISH        ""La carga de la brigada""
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_SPANISH        "Toma un CG de campaña alemán y rechaza los contraataques enemigos."
+
+REFERENCE           MISSION_09_TITLE
+LANG_SPANISH        "Colina 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_SPANISH        "Bosque Hurtgen, Alemania - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_SPANISH        "Despeja el pueblo al pie de la Colina 400, habitación por habitación, casa por casa."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_SPANISH        ""Los ranger siempre en cabeza""
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_SPANISH        "Ábrete paso hasta la cima y acaba con las fuerzas alemanas que defienden la colina."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_SPANISH        "La batalla de la Colina 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_SPANISH        "Rechaza los múltiples contraataques en la cima de la Colina 400 hasta que lleguen las fuerzas aliadas."
+
+REFERENCE           MISSION_10_TITLE
+LANG_SPANISH        "Cruzando el Rin"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_SPANISH        "Wallendar, Alemania - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_SPANISH        "El punto de cruce"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_SPANISH        "Toma el pueblo alemán de Wallendar y asegura un punto de cruce en el río Rin para los Aliados."
+
+REFERENCE           SELECT_LEVEL
+LANG_SPANISH        "Elige nivel"
+
+REFERENCE           BINOCULARS
+LANG_SPANISH        "Prismáticos"
+
+REFERENCE           VETERAN_DESC
+LANG_SPANISH        "No sobrevivirás."
+
+REFERENCE           SKILLED
+LANG_SPANISH        "Experto"
+
+REFERENCE           REGULAR_DESC
+LANG_SPANISH        "Aplastarás a la máquina de"
+
+REFERENCE           SKILLED_DESC
+LANG_SPANISH        "Tus aptitudes en combate"
+
+REFERENCE           HARDENED_DESC
+LANG_SPANISH        "Tus habilidades se verán puestas a prueba."
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_SPANISH        "Apuntar automáticamente al apuntar con la mira"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_SPANISH        "Dificultad: Profesional"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_SPANISH        "Dificultad: Experto"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_SPANISH        "Dificultad: Curtido"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_SPANISH        "Dificultad: Veterano"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_SPANISH        "Terminado Experto"
+
+REFERENCE           REGULAR_DESC_2
+LANG_SPANISH        "guerra aleman sin dificultad."
+
+REFERENCE           SKILLED_DESC_2
+LANG_SPANISH        "se pondrán a prueba."
+
+REFERENCE           HARDENED_DESC_2
+LANG_SPANISH        "hasta el límite."
+
+REFERENCE           REGULAR_DESC_3
+LANG_SPANISH        "Para los que comienzan"
+
+REFERENCE           REGULAR_DESC_4
+LANG_SPANISH        "en los juegos de acción subjetiva."
+
+REFERENCE           MISSION_SELECT
+LANG_SPANISH        "Selección de misión"
+
+REFERENCE           USA_NAME
+LANG_SPANISH        "Cabo Bill Taylor"
+
+REFERENCE           BRIT_NAME
+LANG_SPANISH        "Sargento John Davis"
+
+REFERENCE           BRIT_NAME_2
+LANG_SPANISH        "Comandante David Welsh, "Fox 3""
+
+REFERENCE           USSR_NAME
+LANG_SPANISH        "Soldado Vassili Ivanovich Koslov"
+
+REFERENCE           WEAPON_MENU
+LANG_SPANISH        "Menú de arma"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_SPANISH        "Número de luces dinámicas"
+
+REFERENCE           RED
+LANG_SPANISH        "Rojo"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_SPANISH        "Activar punto de mira"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_SPANISH        "Color de punto de mira"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_SPANISH        "Forzar modo DirectX® 7"
+
+REFERENCE           AUTOMATIC
+LANG_SPANISH        "Automático"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_SPANISH        "Menú de selección de misión"
+
+REFERENCE           NEXT_MISSION
+LANG_SPANISH        "Misión siguiente"
+
+REFERENCE           CONTINUE_MISSION
+LANG_SPANISH        "Continuar misión"
+
+REFERENCE           PROFILE_WARNING
+LANG_SPANISH        "No has iniciado sesión con un perfil actual.\nSi no inicias la sesión, no podrás\nguardar tus progresos. \n¿Continuar?"
+
+REFERENCE           QUIT_WARNING
+LANG_SPANISH        "¿Seguro que quieres salir?"
+
+REFERENCE           WARNING
+LANG_SPANISH        "Aviso"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_SPANISH        "Límite de capturas:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_SPANISH        "¿Continuar reinicio?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_SPANISH        "Si reinicias ahora, se perderán "
+
+REFERENCE           RESTART_TEXT_2
+LANG_SPANISH        "todos los progresos realizados "
+
+REFERENCE           RESTART_TEXT_3
+LANG_SPANISH        "en esta misión."
+
+REFERENCE           CONTINUE_SAVING
+LANG_SPANISH        "¿Continuar guardando?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_SPANISH        "Si guardas ahora, "
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_SPANISH        "se perderán todos los progresos "
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_SPANISH        "desde el último control. "
+
+REFERENCE           CROSSHAIR
+LANG_SPANISH        "Punto de mira"
+
+REFERENCE           SCORE_LIMIT1
+LANG_SPANISH        "Límite de puntuación:"
+
+REFERENCE           TIME_LIMIT2
+LANG_SPANISH        "Límite de tiempo:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_SPANISH        "Límite de vueltas:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_SPANISH        "Duración de la vuelta:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_SPANISH        "Daño reflejado"
+
+REFERENCE           SHARED_DAMAGE
+LANG_SPANISH        "Daño compartido"
+
+REFERENCE           SERVER_INFORMATION
+LANG_SPANISH        "Información del servidor"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_SPANISH        "Elegir dispositivo de guardado"
+
+REFERENCE           SAVE_ERROR
+LANG_SPANISH        "No ha sido posible escribir en el dispositivo de guardado predeterminado."
+
+REFERENCE           EXTRA_LOW
+LANG_SPANISH        "Extra bajo"
+
+REFERENCE           RETRY_SAVE
+LANG_SPANISH        "Volver a intentar guardar"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_SPANISH        "Salir sin guardar"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_SPANISH        "Continuar sin guardar."
+
+REFERENCE           FIND_GAME
+LANG_SPANISH        "Encontrar partida"
+
+REFERENCE           SCOREBOARD
+LANG_SPANISH        "Puntuación"
+
+REFERENCE           EASY
+LANG_SPANISH        "Fácil"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_SPANISH        "Dificultad: Fácil"
+
+REFERENCE           COMPLETED_EASY
+LANG_SPANISH        "Terminado Fácil"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_SPANISH        "Cheat desbloqueado"
+
+REFERENCE           HOST_NAME
+LANG_SPANISH        "Anfitrión"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_SPANISH        "Se necesitan &&1 jugadores para estar listos."
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_SPANISH        "Se necesita 1 jugador más para estar listos."
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_SPANISH        "La partida está a punto de empezar"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_SPANISH        "Uniéndose a punto de encuentro"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_SPANISH        "Difuminar bordes del humo"
+
+REFERENCE           WORLD_ONLY
+LANG_SPANISH        "Solo mundo"
+
+REFERENCE           PLAYER_SELECT
+LANG_SPANISH        "Selección de jugador"
+
+REFERENCE           NEW
+LANG_SPANISH        "Nuevo"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_SPANISH        "Nuevo nombre de jugador"
+
+REFERENCE           DELETE_PROFILE
+LANG_SPANISH        "¿Eliminar perfil elegido?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_SPANISH        "Ya existe un perfil con el mismo nombre."
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_SPANISH        "No hay espacios de perfil libres.\n\nElimina primero un perfil antiguo."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_SPANISH        "Error al crear perfil.\n\nComprueba que el disco no esté lleno y\nque tienes privilegios de escritura de archivos.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_SPANISH        "Error al eliminar perfil.\n\nPodría haber archivos de solo lectura,\no podrías no tener privilegios de escritura de archivos.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_SPANISH        "Lanzar granada de humo"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_SPANISH        "Lanzar granada de fragmentación"
+
+REFERENCE           LOADING_DOTS
+LANG_SPANISH        "Cargando..."
+
+REFERENCE           CONNECTION_COLON
+LANG_SPANISH        "Conexión:  "
+
+REFERENCE           RANKING
+LANG_SPANISH        "Clasificación:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_SPANISH        "Si abandonas ahora, perderás "
+
+REFERENCE           CONTINUE_QUIT
+LANG_SPANISH        "¿Abandonar juego?"
+
+REFERENCE           RETURN
+LANG_SPANISH        "Volver al juego"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_SPANISH        "Encuentra una partida clasificatoria"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_SPANISH        "Encuentra una partida normal"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_SPANISH        "Encuentra una partida no clasificatoria a la que puedas invitar amigos."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_SPANISH        "Encuentra una partida clasificatoria en la que competir. No se puede invitar amigos a partidas clasificatorias."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_SPANISH        "Elige el tipo de partida a jugar."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_SPANISH        "Características especiales"
+
+REFERENCE           MELEE_STEADY
+LANG_SPANISH        "Estabilizar rifle prec./cpo. a cpo."
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_SPANISH        "Estabilizar rifle precisión"
+
+REFERENCE           GAME_OPTIONS
+LANG_SPANISH        "Opciones de juego"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_SPANISH        "Crear perfil de jugador"
+
+REFERENCE           ANTIALIASING
+LANG_SPANISH        "Antialiasing"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_SPANISH        "Optimizar para dos tarjetas de vídeo"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_SPANISH        "Haz clic para continuar"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_SPANISH        "Se necesita un perfil de jugador para jugar a Call of Duty 2."
+
+REFERENCE           SELECT_PROFILE
+LANG_SPANISH        "Elegir perfil"
+
+REFERENCE           KEY_CODE
+LANG_SPANISH        "Clave del producto"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_SPANISH        "Introducir clave del producto"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_SPANISH        "Introduce la clave del producto en el campo inferior."
+
+REFERENCE           11KHZ
+LANG_SPANISH        "11 KHz (Calidad baja)"
+
+REFERENCE           22KHZ
+LANG_SPANISH        "22 KHz (Calidad media)"
+
+REFERENCE           44KHZ
+LANG_SPANISH        "44 KHz (Calidad alta)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_SPANISH        "No se puede cambiar el perfil de jugador durante la partida."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_SPANISH        "¿Abandonar partida actual?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_SPANISH        "No se pueden cambiar los ajustes estando muerto."
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_SPANISH        "Cargar un nivel te hará perder los progresos en uno que no hayas completado."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_SPANISH        "Has desbloqueado la campaña británica en el menú de selección de misión."
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_SPANISH        "Has desbloqueado la campaña americana en el menú de selección de misión."
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_SPANISH        "Has completado la campaña británica."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_SPANISH        "Has completado la campaña rusa."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_SPANISH        "Has completado la campaña rusa. Has desbloqueado la campaña americana en el menú de selección de misión."
+
+REFERENCE           CONGRATULATIONS
+LANG_SPANISH        "Enhorabuena"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_SPANISH        "Buscar partida estándar"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_SPANISH        "Buscar partida clasificatoria"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_SPANISH        "Imposible cambiar ajustes"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_SPANISH        "al ejecutar un servidor."
+
+REFERENCE           SHADOWS
+LANG_SPANISH        "Sombras"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_SPANISH        "Tasa de actualización de la pantalla"
+
+REFERENCE           CROUCH_PRONE
+LANG_SPANISH        "Agacharse/Cuerpo a tierra"
+
+REFERENCE           JUMP
+LANG_SPANISH        "Saltar"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_SPANISH        "Método preferido de renderizado"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_SPANISH        "Los ajustes se han configurado de manera óptima para tu hardware. Si se cambian, el rendimiento puede verse afectado."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_SPANISH        "Al cambiar la dificultad el nivel actual se reiniciará."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_SPANISH        "Juega por diversión con gente de perfil similar."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_SPANISH        "Juega partidas competitivas para mejorar tu clasificación TrueSkill™."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_SPANISH        "Entra rápidamente en una partida. Los ajustes de juego se eligen al azar."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_SPANISH        "Busca una sesión con los ajustes que especifiques."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_SPANISH        "Seleccionar tipo de juego"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_SPANISH        "Seleccionar tipo de partida"
+
+REFERENCE           PLAYER_MATCH
+LANG_SPANISH        "Partida de jugador"
+
+REFERENCE           RANKED_MATCH
+LANG_SPANISH        "Partida clasificatoria"
+
+REFERENCE           QUICK_MATCH
+LANG_SPANISH        "Partida rápida"
+
+REFERENCE           SPECTATOR_MODE
+LANG_SPANISH        "Modo espectador"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_SPANISH        "La experiencia de juego puede cambiar durante el juego en línea."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_SPANISH        "Ajustes de texturas"
+
+ENDMARKER

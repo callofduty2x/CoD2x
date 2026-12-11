@@ -52,7 +52,8 @@ static dvar_t* loc_textLanguage = NULL;
 // The game languages (g_languages order)
 struct languageGame_t {
     const char* fontFolder; // fonts/<folder>/<font> of the languages with own fonts (RegisterFontHack, czech included),
-                            // NULL = the western fonts of the game
+                            // NULL = the western fonts of the game. Used only by the code pages that are not UTF-8
+                            // (the asian languages and thai), the others are drawn with the unified fonts (font.cpp)
     UINT codePage;          // Windows code page of its fonts - the bytes the fonts draw
     const char* code;       // shown by the language button of the main menu (ui_textLanguageCode): ISO 639-1, CZ for czech
 };
@@ -100,36 +101,35 @@ const char* language_getCurrentName()
 }
 
 // CoD2x text languages (loc_textLanguage, the row "Text Language" of the options menu): the game languages of the CoD2x
-// language IWD (the .str files of the game with all languages, the fonts of russian, polish and czech) and the
-// translations of the game's .str files to languages the game does not have (src/translations/<name>, merged into the
-// CoD2x language IWD as LANG_<NAME> lines). loc_language stays the engine language (the localized assets of the install,
-// the voices). The texts and the fonts follow the text language: its code page and the fonts with its characters (the
-// letters the fonts of the game do not have are added by tools/fonts/glyph_fix.py of the language IWD build).
+// language IWD (the .str files of the game with all languages, the unified fonts with the letters of all of them) and
+// the translations of the game's .str files to languages the game does not have (src/translations/<name>, merged into
+// the CoD2x language IWD as LANG_<NAME> lines). loc_language stays the engine language (the localized assets of the
+// install, the voices). The texts and the fonts follow the text language: its code page and the fonts with its
+// characters (the unified fonts "fonts/<font style>" of the language IWD, built by tools/language_iwd).
 struct languageText_t {
     const char* name;       // loc_textLanguage, LANG_<NAME> of the .str files, cl_language
-    UINT codePage;          // Windows code page of its fonts (the .str files are converted to it), 0 = the fonts and the
-                            // code page of loc_language
-    const char* fontFolder; // fonts/<folder>/<font> with its characters, NULL = the western fonts of the game
+    UINT codePage;          // Windows code page of its fonts (the .str files are converted to it; a UTF-8 one,
+                            // charset_isUtf8CodePage: the unified fonts), 0 = the fonts and the code page of loc_language
     const char* code;       // shown by the language button of the main menu (ui_textLanguageCode): ISO 639-1, CZ for czech
 };
 static const languageText_t language_texts[] = {
-    { "game",       0,    NULL,      NULL },    // 0: the texts of loc_language
-    { "english",    0,    NULL,      "EN" },    // the fonts of the install (like vanilla loc_forceEnglish): ASCII is in
-                                                // every font, the chat of the other players stays readable
-    { "french",     1252, NULL,      "FR" },    // the game languages of the CoD2x language IWD
-    { "german",     1252, NULL,      "DE" },
-    { "italian",    1252, NULL,      "IT" },
-    { "spanish",    1252, NULL,      "ES" },
-    { "russian",    1251, "russian", "RU" },
-    { "polish",     1250, "polish",  "PL" },
-    { "czech",      1250, "czech",   "CZ" },
-    { "hungarian",  1250, "czech",   "HU" },    // the czech fonts with ő ű
-    { "portuguese", 1252, NULL,      "PT" },    // brazilian portuguese
-    { "croatian",   1250, "czech",   "HR" },    // the czech fonts with ć đ; for bosnian and serbian latin too
-    { "turkish",    1254, "turkish", "TR" },    // the western fonts with ğ ı İ ş
-    { "dutch",      1252, NULL,      "NL" },
-    { "slovenian",  1250, "czech",   "SL" },
-    { "danish",     1252, NULL,      "DA" },
+    { "game",       0,    NULL },    // 0: the texts of loc_language
+    { "english",    0,    "EN" },    // the fonts of the install (like vanilla loc_forceEnglish): ASCII is in every font,
+                                     // the chat of the other players stays readable
+    { "french",     1252, "FR" },    // the game languages of the CoD2x language IWD
+    { "german",     1252, "DE" },
+    { "italian",    1252, "IT" },
+    { "spanish",    1252, "ES" },
+    { "russian",    1251, "RU" },
+    { "polish",     1250, "PL" },
+    { "czech",      1250, "CZ" },
+    { "hungarian",  1250, "HU" },
+    { "portuguese", 1252, "PT" },    // brazilian portuguese
+    { "croatian",   1250, "HR" },    // for bosnian and serbian latin too
+    { "turkish",    1254, "TR" },
+    { "dutch",      1252, "NL" },
+    { "slovenian",  1250, "SL" },
+    { "danish",     1252, "DA" },
 };
 #define LANGUAGE_TEXT_COUNT ((int)(sizeof(language_texts) / sizeof(language_texts[0])))
 static const char* language_textNames[LANGUAGE_TEXT_COUNT + 1];
@@ -142,11 +142,11 @@ int language_getTextSetting()
     return text > 0 && text < LANGUAGE_TEXT_COUNT ? text : 0;
 }
 
-// Folder of the fonts of a language with the code page: the unified fonts "unicode" for the UTF-8 texts (charset.cpp),
-// else the folder of the language (NULL = the western fonts - not used with UTF-8 texts)
+// Folder of the game's fonts of a language with the code page (fonts/<folder>/<font>, the asian languages and thai),
+// NULL for the UTF-8 texts (charset.cpp): the unified fonts of the font style (font.cpp)
 static const char* language_getFontFolder(const char* languageFolder, UINT codePage)
 {
-    return charset_isUtf8CodePage(codePage) ? "unicode" : languageFolder;
+    return charset_isUtf8CodePage(codePage) ? NULL : languageFolder;
 }
 
 // The language of the texts, from loc_language, loc_textLanguage and loc_isMultiByteLanguage. The renderer asks for it
@@ -160,7 +160,7 @@ struct languageTextState_t {
     const char* name;       // the text language, else the game language (cl_language, the LANG_ lines of the .str files)
     const char* code;       // "EN", "CZ", ... for the language button of the main menu
     UINT codePage;          // of the fonts of the texts: the one of the text language, else of loc_language
-    const char* fontFolder; // of the fonts of the texts (NULL = the western fonts)
+    const char* fontFolder; // of the game's fonts of the texts (NULL = the unified fonts of the UTF-8 texts)
 };
 
 static const languageTextState_t* language_getTextState()
@@ -183,7 +183,7 @@ static const languageTextState_t* language_getTextState()
     state.name = state.text ? text->name : language_getName(language);
     state.code = state.text ? text->code : game->code;
     state.codePage = textFonts ? text->codePage : game->codePage;
-    state.fontFolder = language_getFontFolder(textFonts ? text->fontFolder : game->fontFolder, state.codePage);
+    state.fontFolder = language_getFontFolder(textFonts ? NULL : game->fontFolder, state.codePage);
     return &state;
 }
 
@@ -211,7 +211,8 @@ unsigned int language_getTextCodePage()
     return language_getTextState()->codePage;
 }
 
-/** Folder of the fonts of the texts ("fonts/<folder>/<font>"), NULL = the western fonts of the game */
+/** Folder of the game's fonts of the texts ("fonts/<folder>/<font>": the asian languages and thai), NULL = the unified
+ *  fonts of the UTF-8 texts (font.cpp) */
 const char* language_getTextFontFolder()
 {
     return language_getTextState()->fontFolder;
@@ -328,7 +329,7 @@ static int SEH_UpdateLanguageInfo()
     int text = language_getText();
     const char* fontFolder = language_getTextFontFolder();
     if (text && text != textPrinted)
-        Com_Printf("Texts: %s (fonts %s)\n", language_texts[text].name, fontFolder ? fontFolder : "western");
+        Com_Printf("Texts: %s (fonts %s)\n", language_texts[text].name, fontFolder ? fontFolder : "unified");
     else if (!text && language_getTextSetting() && loc_isMultiByteLanguage)
         Com_Printf("^3Text language %s is not used with the multi-byte language %s\n", language_texts[language_getTextSetting()].name, language_getCurrentName());
     textPrinted = text;
@@ -528,11 +529,11 @@ static void UI_VerifyLanguage()
         languageChanged = false; // auto: the resolved language is the same as "As installed"
     bool textChanged = textLanguage != language_getTextSetting();
 
-    // The font styles of the texts: the fonts of the text language, else of the selected language
+    // The font styles of the texts: the unified fonts of the text language, else the fonts of the selected language
     const languageGame_t* game = language_getGame(selected == 0 ? language_install : selected);
-    const char* fontFolder = language_getFontFolder(game->fontFolder, game->codePage);
-    if (language_texts[textLanguage].codePage != 0)
-        fontFolder = language_getFontFolder(language_texts[textLanguage].fontFolder, language_texts[textLanguage].codePage);
+    const char* fontFolder = NULL;
+    if (language_texts[textLanguage].codePage == 0)
+        fontFolder = language_getFontFolder(game->fontFolder, game->codePage);
     bool hasFonts[FONT_STYLE_COUNT];
     for (int i = 0; i < FONT_STYLE_COUNT; i++)
         hasFonts[i] = font_hasStyle(i, fontFolder);

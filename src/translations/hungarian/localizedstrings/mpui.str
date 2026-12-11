@@ -160,13 +160,13 @@ REFERENCE           THE_M1A1_CARBINE_IS_A
 LANG_HUNGARIAN      "Az M1A1 karabély könnyű és pontos félautomata puska. Nincs olyan átütőereje, mint a nagyobb puskáknak, de kis mérete miatt jobban lehet vele mozogni."
 
 REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
-LANG_HUNGARIAN      "Az M1 Garand erős és pontos félautomata puska. Fő hátránya, hogy a tölténytárat félig üresen nem lehet gyorsan újratölteni."
+LANG_HUNGARIAN      "Az M1 Garand erős és pontos félautomata puska. Fő hátránya, hogy a félig kiürült töltőkeretet nem lehet gyorsan újratölteni."
 
 REFERENCE           THE_THOMPSON_IS_DEADLY
-LANG_HUNGARIAN      "A Thompson közelharcban halálos, erős .45 ACP lőszert tüzel. Nagyobb távolságon köztudottan pontatlan, ezt viszont magas tűzgyorsasággal ellensúlyozza."
+LANG_HUNGARIAN      "A Thompson kis távolságon halálos, erős .45 ACP lőszert tüzel. Nagyobb távolságon köztudottan pontatlan, ezt viszont magas tűzgyorsasággal ellensúlyozza."
 
 REFERENCE           THE_BROWNING_AUTOMATIC
-LANG_HUNGARIAN      "A Browning gépkarabély osztagtámogató fegyver, amellyel pontos lefogó tüzet lehet zúdítani az ellenséges állásokra. Hasalva a leghatékonyabb."
+LANG_HUNGARIAN      "A Browning automata puska osztagtámogató fegyver, amellyel pontos lefogó tüzet lehet zúdítani az ellenséges állásokra. Hasalva a leghatékonyabb."
 
 REFERENCE           THIS_IS_A_SNIPER_RIFLE
 LANG_HUNGARIAN      "Ez egy 4x-es nagyítású távcsővel felszerelt mesterlövészpuska. Hasalva a leghatékonyabb. Ismétlőpuskaként lassú a tűzgyorsasága, és egyesével kell újratölteni."
@@ -181,7 +181,7 @@ REFERENCE           THE_BREN_IS_AN_EXCELLENT
 LANG_HUNGARIAN      "A Bren kiváló géppuska osztagtámogató szerepben. Nagy mérete korlátozza a mozgást, de hasalva pontos sorozatlövést lehet leadni vele."
 
 REFERENCE           THE_MOSINNAGANT_IS_A
-LANG_HUNGARIAN      "A Mosin-Nagant ismétlőpuska, nagy távolságon nagyon pontos és erős. Alacsony tűzgyorsasága viszont hátrány a közelharcban."
+LANG_HUNGARIAN      "A Mosin-Nagant ismétlőpuska, nagy távolságon nagyon pontos és erős. Alacsony tűzgyorsasága viszont hátrány a közeli harcban."
 
 REFERENCE           THE_PPSH41_SUBMACHINE
 LANG_HUNGARIAN      "A PPSh41 géppisztoly tára 71 szovjet pisztolytöltényt fogad be, tűzgyorsasága nagyon magas. Nagy távolságon hatástalan, és viszonylag gyengébb lőszert tüzel."
@@ -190,7 +190,7 @@ REFERENCE           THE_SCOPED_MOSINNAGANT
 LANG_HUNGARIAN      "A távcsöves Mosin-Nagant a Mosin-Nagant 4x-es nagyítású távcsővel felszerelt mesterlövész változata."
 
 REFERENCE           THE_KAR98K_IS_THE_STANDARD
-LANG_HUNGARIAN      "A Kar98k a német gyalogság rendszeresített puskája. Nagy távolságon pontos és halálos, de ismétlőzáras szerkezete miatt lassú a tűzgyorsasága."
+LANG_HUNGARIAN      "A Kar98k a német gyalogság rendszeresített puskája. Nagy távolságon pontos és halálos, de ismétlőpuska lévén lassú a tűzgyorsasága."
 
 REFERENCE           THE_MP40_SUBMACHINE_GUN
 LANG_HUNGARIAN      "Az MP40 géppisztoly hatékony fegyver helyiségek megtisztítására. A csöve viszonylag keveset emelkedik, még hosszabb sorozatoknál is."

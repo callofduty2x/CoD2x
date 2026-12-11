@@ -1,0 +1,267 @@
+// Spanish translation of CoD2 game.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_SPANISH        "Objetivos actualizados."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_SPANISH        "Objetivo cumplido."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_SPANISH        "Objetivo fallido."
+
+REFERENCE           MISSIONFAILED
+LANG_SPANISH        "Misión fallida"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_SPANISH        "Para coger otro tipo de granadas distinto debes tenerlas seleccionadas."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_SPANISH        "Para coger otro tipo de pistola distinto debes tenerla seleccionada."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_SPANISH        "Para coger otra arma principal distinta debes tenerla seleccionada."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_SPANISH        "Para coger otro tipo de granadas de humo distinto debes tenerlas seleccionadas."
+
+REFERENCE           PICKUP_AMMO
+LANG_SPANISH        "Has cogido munición de &&1."
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_SPANISH        "No puedes llevar más munición de &&1."
+
+REFERENCE           PICKUP_HEALTH
+LANG_SPANISH        "Has cogido &&1 de salud."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_SPANISH        "Dificultad: Novato"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_SPANISH        "Dificultad: Profesional"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_SPANISH        "Dificultad: Curtido"
+
+REFERENCE           DIFFICULTY_FU
+LANG_SPANISH        "Dificultad: Veterano"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_SPANISH        "Dificultad: Desconocida"
+
+REFERENCE           HEALTH
+LANG_SPANISH        "Salud"
+
+REFERENCE           LEVELTIME
+LANG_SPANISH        "Tiempo de nivel"
+
+REFERENCE           BADCLIENTSLOT
+LANG_SPANISH        "Número de cliente erróneo:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_SPANISH        "El cliente &&1 no está activo."
+
+REFERENCE           USERNOTONSERVER
+LANG_SPANISH        "El usuario &&1 no está en el servidor."
+
+REFERENCE           CALLEDAVOTE
+LANG_SPANISH        "&&1 ha solicitado una votación."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_SPANISH        "El cliente no está en el servidor."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_SPANISH        "Se ha presentado una queja contra ti (&&1 hasta expulsión)."
+
+REFERENCE           WARNING
+LANG_SPANISH        "AVISO"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_SPANISH        "expulsado tras numerosas quejas."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_SPANISH        "No hay ninguna votación en marcha."
+
+REFERENCE           VOTEALREADYCAST
+LANG_SPANISH        "Voto ya emitido."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_SPANISH        "Los espectadores no pueden votar."
+
+REFERENCE           VOTECAST
+LANG_SPANISH        "Voto emitido."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_SPANISH        "No se permiten votaciones en este servidor."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_SPANISH        "Ya hay una votación en marcha."
+
+REFERENCE           MAXVOTESCALLED
+LANG_SPANISH        "Ya has solicitado el número máximo de votaciones."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_SPANISH        "Los espectadores no pueden solicitar una votación."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_SPANISH        "Línea de votación no válida."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_SPANISH        "Los comandos de votación son:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_SPANISH        "Tipo de partida no válida."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_SPANISH        "siguiente mapa sin determinar."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_SPANISH        "En este servidor no se permiten trampas."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_SPANISH        "Debes estar vivo para utilizar este comando."
+
+REFERENCE           USAGE
+LANG_SPANISH        "uso"
+
+REFERENCE           CHANGEDTO
+LANG_SPANISH        "cambiado a"
+
+REFERENCE           SERVER
+LANG_SPANISH        "Servidor"
+
+REFERENCE           VOICECHATIGNORED
+LANG_SPANISH        "Chat de voz ignorado."
+
+REFERENCE           SPAMPROTECT
+LANG_SPANISH        "Protección contra correo basura"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_SPANISH        "Mantén tu posición."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_SPANISH        "Mantén esta posición."
+
+REFERENCE           GC_COMEHERE
+LANG_SPANISH        "Ven aquí."
+
+REFERENCE           GC_COVERME
+LANG_SPANISH        "Cúbreme."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_SPANISH        "Protege el lugar."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_SPANISH        "Búsqueda y destrucción."
+
+REFERENCE           GC_REPORT
+LANG_SPANISH        "Informe."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_SPANISH        "Comando desconocido &&1"
+
+REFERENCE           GODMODE_ON
+LANG_SPANISH        "Activado modo dios"
+
+REFERENCE           GODMODE_OFF
+LANG_SPANISH        "Desactivado modo dios"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_SPANISH        "Activado modo semidiós"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_SPANISH        "Desactivado modo semidiós"
+
+REFERENCE           NOTARGETON
+LANG_SPANISH        "Activado modo sin blanco"
+
+REFERENCE           NOTARGETOFF
+LANG_SPANISH        "Desactivado modo sin blanco"
+
+REFERENCE           NOCLIPON
+LANG_SPANISH        "Activado modo fantasma"
+
+REFERENCE           NOCLIPOFF
+LANG_SPANISH        "Desactivado modo fantasma"
+
+REFERENCE           UFOON
+LANG_SPANISH        "Activado modo ovni"
+
+REFERENCE           UFOOFF
+LANG_SPANISH        "Desactivado modo ovni"
+
+REFERENCE           VOTEFAILED
+LANG_SPANISH        "Votación rechazada."
+
+REFERENCE           VOTEPASSED
+LANG_SPANISH        "Votación aprobada."
+
+REFERENCE           ALLIES
+LANG_SPANISH        "Aliados"
+
+REFERENCE           AXIS
+LANG_SPANISH        "Eje"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_SPANISH        "Has cogido &&1 de munición."
+
+REFERENCE           VOTE_GAMETYPE
+LANG_SPANISH        "Tipo de partida:"
+
+REFERENCE           VOTE_MAPRESTART
+LANG_SPANISH        "Reinicio de mapa"
+
+REFERENCE           VOTE_MAP
+LANG_SPANISH        "Mapa:"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_SPANISH        "Mapa siguiente"
+
+REFERENCE           VOTE_KICK
+LANG_SPANISH        "Expulsar jugador: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_SPANISH        "La partida guardada está anticuada o dañada."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_SPANISH        "La votación no cambiaría el tipo de partida ni el mapa."
+
+REFERENCE           SPECTATOR
+LANG_SPANISH        "Espectador"
+
+REFERENCE           DEAD
+LANG_SPANISH        "Muerto"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_SPANISH        "No hay espacio suficiente libre en el disco.\n\nLibera al menos 5 MB de espacio en la unidad del juego."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_SPANISH        "Aviso: estás a punto de ser expulsado del juego por inactividad."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_SPANISH        "Expulsado del servidor por inactividad."
+
+REFERENCE           INVALIDPASSWORD
+LANG_SPANISH        "Contraseña no válida."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_SPANISH        "No ha sido posible acceder al dispositivo de guardado. Comprueba que tienes un perfil de usuario válido (cuenta Xbox Live; utiliza "Herramientas" en el programa de inicio Xbox 360)."
+
+REFERENCE           GET_TO_COVER
+LANG_SPANISH        "Está herido. ¡Póngase a cubierto!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_SPANISH        "Partida guardada de Call of Duty 2"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_SPANISH        "No ha sido posible leer desde el dispositivo de memoria. Comprueba que el dispositivo está correctamente insertado. "
+
+REFERENCE           STAND_BLOCKED
+LANG_SPANISH        "No puedes levantarte aquí."
+
+REFERENCE           CROUCH_BLOCKED
+LANG_SPANISH        "No puedes agacharte aquí."
+
+ENDMARKER

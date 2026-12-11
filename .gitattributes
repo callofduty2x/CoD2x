@@ -10,3 +10,7 @@ compose.yaml  text eol=lf
 # Content of the CoD2x language IWD: stored byte for byte (.str files in UTF-8 with CRLF, fonts, images), so the IWD
 # zipped from the folder is the same on every checkout
 src/embedded/localized_CoD2x_01/** -text
+
+# Original font files of the CoD2x language IWD build (binary files without an extension)
+tools/language_iwd/sources/*/fonts/** binary
+tools/language_iwd/sources/*/images/** binary

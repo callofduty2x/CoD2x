@@ -1,0 +1,33 @@
+// Spanish translation of CoD2 trainyard.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_REGROUP
+LANG_SPANISH        "Reúnete con el segundo pelotón en la estación."
+
+REFERENCE           OBJ_CAPTUREHQ
+LANG_SPANISH        "Toma el CG enemigo de la comisaría."
+
+REFERENCE           OBJ_DEFENDHQ
+LANG_SPANISH        "Defiende la comisaría."
+
+REFERENCE           OBJ_DESTROYTANK
+LANG_SPANISH        "Utiliza las bombas adhesivas para destruir el tanque enemigo."
+
+REFERENCE           OBJ_HARDPOINT1
+LANG_SPANISH        "Despeja los posibles depósitos de suministros enemigos."
+
+REFERENCE           OBJ_HARDPOINT2
+LANG_SPANISH        "Elimina la posición de vanguardia enemiga."
+
+REFERENCE           OBJ_HARDPOINT3
+LANG_SPANISH        "Elimina la posición de ametralladora enemiga."
+
+REFERENCE           OBJ_RENDEZVOUS
+LANG_SPANISH        "Reúnete con tus camaradas."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_SPANISH        "Varios marcadores dorados en la brújula significan que puedes elegir el camino que quieras para cumplir esos objetivos."
+
+ENDMARKER

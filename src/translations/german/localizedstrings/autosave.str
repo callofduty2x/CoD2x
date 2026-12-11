@@ -1,0 +1,366 @@
+// German translation of CoD2 autosave.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TRAINING
+LANG_GERMAN         "Granaten-Training"
+
+REFERENCE           PATHFINDER
+LANG_GERMAN         "Wegsuche"
+
+REFERENCE           BURNVILLE
+LANG_GERMAN         "Im Haus"
+
+REFERENCE           BURNVILLE2
+LANG_GERMAN         "Die Halbketten"
+
+REFERENCE           BURNVILLE3
+LANG_GERMAN         "Durch die Häuser"
+
+REFERENCE           BURNVILLE4
+LANG_GERMAN         "Kirche"
+
+REFERENCE           BURNVILLE5
+LANG_GERMAN         "Flakangriff"
+
+REFERENCE           BURNVILLE6
+LANG_GERMAN         "Der letzte Ansturm"
+
+REFERENCE           TRUCKRIDE
+LANG_GERMAN         "Fahrt mit dem Laster"
+
+REFERENCE           TRUCKRIDE1
+LANG_GERMAN         "Brücke"
+
+REFERENCE           TRUCKRIDE2
+LANG_GERMAN         "Motorräder"
+
+REFERENCE           AIRFIELD
+LANG_GERMAN         "Flugfeld"
+
+REFERENCE           AIRFIELD1
+LANG_GERMAN         "Ablenkung"
+
+REFERENCE           CARRIDE
+LANG_GERMAN         "Hinter der Straßenblockade"
+
+REFERENCE           CARRIDE1
+LANG_GERMAN         "Eingang zur Stadt"
+
+REFERENCE           CARRIDE2
+LANG_GERMAN         "Freier Kübelwagen"
+
+REFERENCE           CARRIDE3
+LANG_GERMAN         "Kübelwagenflucht zum HQ"
+
+REFERENCE           BRECOURT
+LANG_GERMAN         "Rechte Flanke"
+
+REFERENCE           BRECOURT1
+LANG_GERMAN         "In den Gräben"
+
+REFERENCE           BRECOURT2
+LANG_GERMAN         "Deutsche Bunker"
+
+REFERENCE           BRECOURT3
+LANG_GERMAN         "Die Sprengladungen"
+
+REFERENCE           BRECOURT4
+LANG_GERMAN         "Deutscher Rückzug"
+
+REFERENCE           POWOUTSKIRTS
+LANG_GERMAN         "Marschbefehl"
+
+REFERENCE           PNIGHT
+LANG_GERMAN         "Nach der Landung"
+
+REFERENCE           PNIGHT1
+LANG_GERMAN         "Eingenommener Bunker"
+
+REFERENCE           PNIGHT2
+LANG_GERMAN         "Neue Befehle"
+
+REFERENCE           PDAY
+LANG_GERMAN         "Verteidigung der Brücke"
+
+REFERENCE           PDAY2
+LANG_GERMAN         "Brückenschlacht"
+
+REFERENCE           PDAY3
+LANG_GERMAN         "Stoppen der Panzer"
+
+REFERENCE           PDAY4
+LANG_GERMAN         "Zerstörter Panzer"
+
+REFERENCE           PDAY5
+LANG_GERMAN         "Kampfunfähiger Panzer"
+
+REFERENCE           DAM
+LANG_GERMAN         "Auf dem Damm"
+
+REFERENCE           DAM2
+LANG_GERMAN         "Eingang zum Damm"
+
+REFERENCE           DAM3
+LANG_GERMAN         "Der Kontrollraum"
+
+REFERENCE           DAM4
+LANG_GERMAN         "Unter den Turbinen"
+
+REFERENCE           DAM5
+LANG_GERMAN         "Am Fuß des Dammes"
+
+REFERENCE           DAM6
+LANG_GERMAN         "Start der Rückkehr"
+
+REFERENCE           DAM7
+LANG_GERMAN         "Ende des langen Tunnels"
+
+REFERENCE           DAM8
+LANG_GERMAN         "Der zweite Aufzug"
+
+REFERENCE           DAM9
+LANG_GERMAN         "Rückkehr zum Kontrollraum"
+
+REFERENCE           DAM10
+LANG_GERMAN         "Zurück zur Spitze des Damms"
+
+REFERENCE           SHIP
+LANG_GERMAN         "Willkommen an Bord"
+
+REFERENCE           SHIP1
+LANG_GERMAN         "Die Waffenkammer"
+
+REFERENCE           SHIP2
+LANG_GERMAN         "Die unteren Decks"
+
+REFERENCE           SHIP3
+LANG_GERMAN         "Die Flucht"
+
+REFERENCE           STALINGRAD
+LANG_GERMAN         "Docks von Stalingrad"
+
+REFERENCE           REDS
+LANG_GERMAN         "Himmelfahrtskommando"
+
+REFERENCE           REDS1
+LANG_GERMAN         "Von Raum zu Raum"
+
+REFERENCE           REDS2
+LANG_GERMAN         "Scharfschützennest"
+
+REFERENCE           REDS3
+LANG_GERMAN         "Zum Bahnhof"
+
+REFERENCE           REDS4
+LANG_GERMAN         "Die Ruinen von Stalingrad"
+
+REFERENCE           PAVLOV
+LANG_GERMAN         "Köder für den Scharfschützen"
+
+REFERENCE           PAVLOV1
+LANG_GERMAN         "An der Mauer"
+
+REFERENCE           PAVLOV2
+LANG_GERMAN         "Stürmung von Pavlovs Haus"
+
+REFERENCE           PAVLOV3
+LANG_GERMAN         "Die letzte Verteidigung"
+
+REFERENCE           PAVLOV4
+LANG_GERMAN         "Am Leben"
+
+REFERENCE           FACTORY
+LANG_GERMAN         "Eingang zur Fabrik"
+
+REFERENCE           FACTORY1
+LANG_GERMAN         "Über den Panzern"
+
+REFERENCE           FACTORY2
+LANG_GERMAN         "Außerhalb der Fabrik"
+
+REFERENCE           RAIL
+LANG_GERMAN         "In der Nähe der Züge"
+
+REFERENCE           RAIL1
+LANG_GERMAN         "Funkraum"
+
+REFERENCE           TCOUNTRY
+LANG_GERMAN         "T34-Angriff"
+
+REFERENCE           TCOUNTRY1
+LANG_GERMAN         "T34-Angriff"
+
+REFERENCE           TCOUNTRY2
+LANG_GERMAN         "Zerstörte Panzer"
+
+REFERENCE           TTOWN
+LANG_GERMAN         "Eingang zur Stadt"
+
+REFERENCE           TTOWN1
+LANG_GERMAN         "Eingang zur Stadt"
+
+REFERENCE           TTOWN2
+LANG_GERMAN         "An der Überführung"
+
+REFERENCE           ROCKET
+LANG_GERMAN         "Erste Flak zerstört"
+
+REFERENCE           ROCKET1
+LANG_GERMAN         "Zweite Flak zerstört"
+
+REFERENCE           ROCKET2
+LANG_GERMAN         "Konvoi zerstört"
+
+REFERENCE           ROCKET3
+LANG_GERMAN         "Raketen gefunden"
+
+REFERENCE           ROCKET4
+LANG_GERMAN         "Raketen betankt"
+
+REFERENCE           BERLIN
+LANG_GERMAN         "Erste Flak 88 zerstört"
+
+REFERENCE           BERLIN1
+LANG_GERMAN         "Stellung halten"
+
+REFERENCE           BERLIN2
+LANG_GERMAN         "Sturm auf den Reichstag"
+
+REFERENCE           BERLIN3
+LANG_GERMAN         "Zum Dach"
+
+REFERENCE           GAME
+LANG_GERMAN         "Automatischer Startspielstand"
+
+REFERENCE           NOGAME
+LANG_GERMAN         "Kein Name angegeben"
+
+REFERENCE           BRECOURT5
+LANG_GERMAN         "3 Flaks zerstört"
+
+REFERENCE           BRECOURT6
+LANG_GERMAN         "Zum Chateau"
+
+REFERENCE           TRAININGWEAP
+LANG_GERMAN         "Waffentraining"
+
+REFERENCE           AUTOSAVE
+LANG_GERMAN         "Auto-Spielstand"
+
+REFERENCE           BRECOURT7
+LANG_GERMAN         "Zweite Dokumente aufgenommen"
+
+REFERENCE           BRECOURT8
+LANG_GERMAN         "Das letzte Geschütz"
+
+REFERENCE           BURNVILLE1
+LANG_GERMAN         "Gegen die MG42"
+
+REFERENCE           DAWNVILLE
+LANG_GERMAN         "Ein ruhiges Plätzchen"
+
+REFERENCE           DAWNVILLE1
+LANG_GERMAN         "Foley folgen"
+
+REFERENCE           DAWNVILLE2
+LANG_GERMAN         "Die Panzerfaust"
+
+REFERENCE           DAWNVILLE3
+LANG_GERMAN         "Verteidigung der Kirche"
+
+REFERENCE           DAWNVILLE4
+LANG_GERMAN         "Auf dem nördlichen Zugang"
+
+REFERENCE           DAWNVILLE5
+LANG_GERMAN         "Verteidigung des nördlichen Zugangs"
+
+REFERENCE           DAWNVILLE6
+LANG_GERMAN         "Drängt sie zurück"
+
+REFERENCE           DAWNVILLE7
+LANG_GERMAN         "Zu den Mörserteams"
+
+REFERENCE           DAWNVILLE8
+LANG_GERMAN         "In den Gräben"
+
+REFERENCE           POWCAMP
+LANG_GERMAN         "Das Lager"
+
+REFERENCE           POWCAMP1
+LANG_GERMAN         "Auf dem Weg zum Turm"
+
+REFERENCE           POWCAMP2
+LANG_GERMAN         "Der allgemeine Bereich"
+
+REFERENCE           POWCAMP3
+LANG_GERMAN         "Betreten der Küche"
+
+REFERENCE           POWCAMP4
+LANG_GERMAN         "Ingrams Eskorte"
+
+REFERENCE           POWCAMP5
+LANG_GERMAN         "Verlassen der Küche"
+
+REFERENCE           POWCAMP6
+LANG_GERMAN         "Rückkehr zum Turm"
+
+REFERENCE           POWCAMP7
+LANG_GERMAN         "Rückkehr zum Laster"
+
+REFERENCE           SEWER
+LANG_GERMAN         "Eingangshalle"
+
+REFERENCE           SEWER1
+LANG_GERMAN         "Hinter den Scharfschützen"
+
+REFERENCE           SEWER2
+LANG_GERMAN         "Die untere Ebene"
+
+REFERENCE           SEWER3
+LANG_GERMAN         "Eine befestigte Stellung"
+
+REFERENCE           SEWER4
+LANG_GERMAN         "Hinter den Bomben"
+
+REFERENCE           SEWER5
+LANG_GERMAN         "Die letzte Schlacht"
+
+REFERENCE           TRAINSTATION
+LANG_GERMAN         "Auf dem Weg zum Steg"
+
+REFERENCE           TRAINSTATION1
+LANG_GERMAN         "Treppen"
+
+REFERENCE           TRAINSTATION2
+LANG_GERMAN         "Gebäudeeingang"
+
+REFERENCE           TRAINSTATION3
+LANG_GERMAN         "Aus den Gräben"
+
+REFERENCE           HURTGEN
+LANG_GERMAN         "Formieren mit den Alliierten"
+
+REFERENCE           HURTGEN1
+LANG_GERMAN         "Dokumentenbergung"
+
+REFERENCE           HURTGEN2
+LANG_GERMAN         "Dokumente geborgen"
+
+REFERENCE           STALINGRAD1
+LANG_GERMAN         "Stalingrad-Docks"
+
+REFERENCE           STALINGRAD2
+LANG_GERMAN         "Auf in den Kampf"
+
+REFERENCE           STALINGRAD3
+LANG_GERMAN         "Der Scharfschütze"
+
+REFERENCE           PATHFINDER1
+LANG_GERMAN         "Ruft die Kavallerie"
+
+REFERENCE           PATHFINDER2
+LANG_GERMAN         "Durch die feindlichen Linien"
+
+ENDMARKER

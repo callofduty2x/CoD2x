@@ -1,0 +1,72 @@
+// Russian translation of CoD2 script.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_RUSSIAN        "Ты предатель Родины!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_RUSSIAN        "Не стреляйте в своих!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_RUSSIAN        "Не стреляйте в своих!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_RUSSIAN        "Вы застрелили своего!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_RUSSIAN        "Ваша следующая цель на компасе обозначена звездочкой."
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_RUSSIAN        "Уничтожить зенитные установки 'Флакпанцер' [Осталось: &&1.]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_RUSSIAN        "Доберитесь до перекрестка и обратитесь к капитану Фоули."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_RUSSIAN        "Дверь заперта. Вам никогда не понадобится открывать закрытые двери."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_RUSSIAN        "ВЗРЫВЧАТКА ЗАЛОЖЕНА. НАЗАД!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_RUSSIAN        "Чтобы подобрать патроны от другого оружия, встаньте рядом и нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_RUSSIAN        "Скорость передвижения ниже, если вы на корточках."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_RUSSIAN        "Вы не сможете унести столько гранат."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_RUSSIAN        "Вы взяли несколько немецких гранат."
+
+REFERENCE           GLOWING_MARKER
+LANG_RUSSIAN        "Найдите мигающую отметку на немецком орудии."
+
+REFERENCE           CLEARBUILDING
+LANG_RUSSIAN        "Зачистить здание с пулеметными точками."
+
+REFERENCE           TAKELEFTFLANK
+LANG_RUSSIAN        "Займите левый фланг."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_RUSSIAN        "Нажмите ОГОНЬ, чтобы пропустить."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_RUSSIAN        "Уничтожьте танки за укреплениями с помощью фаустпатронов."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_RUSSIAN        "Вызвать артиллерию невозможно - вы слишком далеко от радиста."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_RUSSIAN        "Уничтожить бронебойщиков."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_RUSSIAN        "Уничтожить бронебойщиков. [Осталось: &&1.]"
+
+REFERENCE           GRENADE_DEATH
+LANG_RUSSIAN        "Вас убила граната. Следите за индикатором гранат."
+
+ENDMARKER

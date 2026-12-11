@@ -1,0 +1,48 @@
+// Polish translation of CoD2 duhoc.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           INTROSCREEN_LINE1
+LANG_POLISH         "W pobliżu Pointe du Hoc"
+
+REFERENCE           INTROSCREEN_LINE2
+LANG_POLISH         "5 kilometrów na zachód od plaży Omaha."
+
+REFERENCE           INTROSCREEN_LINE3
+LANG_POLISH         "6 czerwca 1944 r."
+
+REFERENCE           INTROSCREEN_LINE4
+LANG_POLISH         "7:00"
+
+REFERENCE           MOVEUPROPE
+LANG_POLISH         "Idź do przodu, aby wspiąć się po linie."
+
+REFERENCE           OBJ_DESTROYGUNS
+LANG_POLISH         "Zniszcz działa kalibru 155 mm."
+
+REFERENCE           OBJ_LOCATEDESTROYGUNS
+LANG_POLISH         "Znajdź i zniszcz działa 155 mm."
+
+REFERENCE           OBJ_FINDWEAPON
+LANG_POLISH         "Znajdź broń."
+
+REFERENCE           OBJ_REGROUPCLIFF
+LANG_POLISH         "Dołącz do sierżanta Randalla."
+
+REFERENCE           OBJ_DESTROYGUNS_COUNT
+LANG_POLISH         "Zniszcz działa kalibru 155 mm. [Zostało: &&1]."
+
+REFERENCE           OBJ_RALLYPOINT
+LANG_POLISH         "Spotkaj się przy barykadzie ze swoją drużyną."
+
+REFERENCE           OBJ_BUNKERS
+LANG_POLISH         "Zajmij bunkry w Pointe Du Hoc. [Zostało: &&1]."
+
+REFERENCE           OBJ_ENEMIES
+LANG_POLISH         "Zajmij Pointe du Hoc"
+
+REFERENCE           OBJ_FINALSPEACH
+LANG_POLISH         "Spotkaj się z sierżantem Randallem w punkcie zbiórki."
+
+ENDMARKER

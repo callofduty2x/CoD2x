@@ -10,11 +10,11 @@ A letter with a wider ink (the caron of ď ť ľ beside the letter) keeps the le
 advance of the base letter + half of the difference (the caron overhangs the next letter a little, like in other fonts).
 The consoleFont is monospaced: its letters keep the advance of the base letter.
 
-Works on the output folder of the CoD2x language IWD (language/build_language_iwd.py), after language_fonts.py and
-glyph_fix.py.
+Works on the folder of the font sets the unified fonts are made of (language/build_language_iwd.py), after
+language_fonts.py and glyph_fix.py.
 
 Usage:
-  python fonts/respace.py --language czech --out <the IWD folder> [--dry-run]
+  python fonts/respace.py --language czech --out <the folder of the font sets> [--dry-run]
 """
 
 import argparse
@@ -80,7 +80,7 @@ def respace(glyphs, alpha, W, H, code_page, monospace=False):
 def main():
     parser = argparse.ArgumentParser(description="Spacing of the accented letters like their base letters.")
     parser.add_argument("--language", required=True, choices=sorted(CODE_PAGES))
-    parser.add_argument("--out", required=True, help="the IWD folder")
+    parser.add_argument("--out", required=True, help="the folder of the font sets")
     parser.add_argument("--dry-run", action="store_true", help="only print the changes")
     args = parser.parse_args()
     code_page = CODE_PAGES[args.language]

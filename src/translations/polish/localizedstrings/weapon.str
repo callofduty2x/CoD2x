@@ -1,0 +1,123 @@
+// Polish translation of CoD2 weapon.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           30CAL
+LANG_POLISH         "kaliber .30 cala"
+
+REFERENCE           SUPPORTGUNNER
+LANG_POLISH         "Strzelec kaemu"
+
+REFERENCE           BREN
+LANG_POLISH         "LKM Bren"
+
+REFERENCE           RIFLEMAN
+LANG_POLISH         "Strzelec"
+
+REFERENCE           M1A1CARBINE
+LANG_POLISH         "Karabinek M1A1"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_POLISH         "Mosin-Nagant z lunetą"
+
+REFERENCE           SNIPER
+LANG_POLISH         "Snajper"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_POLISH         "Piechur z pistoletem maszynowym"
+
+REFERENCE           PPSH
+LANG_POLISH         "PPSz"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_POLISH         "Amunicja do Mosin-Naganta"
+
+REFERENCE           ARMYENGINEER
+LANG_POLISH         "Saper"
+
+REFERENCE           FASTAUTO
+LANG_POLISH         "Szybki automatyczny"
+
+REFERENCE           SLOWAUTO
+LANG_POLISH         "Wolny automatyczny"
+
+REFERENCE           FULLAUTO
+LANG_POLISH         "Pełny automatyczny"
+
+REFERENCE           SEMIAUTO
+LANG_POLISH         "Półautomatyczny"
+
+REFERENCE           M2FRAGGRENADE
+LANG_POLISH         "Granat odłamkowy M2"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_POLISH         "Granat odłamkowy MK1"
+
+REFERENCE           RUSSIANGRENADE
+LANG_POLISH         "Granat RGD-33 "
+
+REFERENCE           PANZERFAUST
+LANG_POLISH         "Pancerfaust 60"
+
+REFERENCE           SCOPEDKAR98K
+LANG_POLISH         "Kar98k z lunetą"
+
+REFERENCE           HOLDPIN
+LANG_POLISH         "Przytrzymaj zawleczkę"
+
+REFERENCE           COOKOFF
+LANG_POLISH         "Odbezpiecz"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_POLISH         "Sanitariusz"
+
+REFERENCE           FRAGGRENADE
+LANG_POLISH         "Odłam."
+
+REFERENCE           SMOKEGRENADE
+LANG_POLISH         "Dym"
+
+REFERENCE           SHOTGUN
+LANG_POLISH         "M1897"
+
+REFERENCE           BINOCULARS
+LANG_POLISH         "Lornetka"
+
+REFERENCE           GREASEGUN
+LANG_POLISH         "M3A1 Grease Gun"
+
+REFERENCE           SVT40
+LANG_POLISH         "SWT40"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_POLISH         "Lee-Enfield z lunetą"
+
+REFERENCE           SCOPEDG43
+LANG_POLISH         "Gewehr 43 z lunetą"
+
+REFERENCE           DEFAULTWEAPON
+LANG_POLISH         "Domyślna broń"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_POLISH         "Granat dymny AN-M8"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_POLISH         "Granat dymny nr 77 WP"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_POLISH         "Granat dymny RGD-1"
+
+REFERENCE           POTATO
+LANG_POLISH         "Ziemniak"
+
+REFERENCE           NO_AMMO
+LANG_POLISH         "Brak amunicji"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_POLISH         "Brak granatów odłamkowych"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_POLISH         "Brak granatów dymnych"
+
+ENDMARKER

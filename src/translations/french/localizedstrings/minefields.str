@@ -1,0 +1,12 @@
+// French translation of CoD2 minefields.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MINEDIED
+LANG_FRENCH         "Vous avez marché sur une mine et vous êtes mort.\nAttention aux panneaux rouges et blancs signalant les champs de mines !"
+
+REFERENCE           MINEDIED_TANK
+LANG_FRENCH         "Vous avez roulé sur une mine et vous êtes mort.\nAttention aux panneaux rouges et blancs signalant les champs de mines !"
+
+ENDMARKER

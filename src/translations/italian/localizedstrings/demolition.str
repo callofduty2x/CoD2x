@@ -1,0 +1,51 @@
+// Italian translation of CoD2 demolition.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_ITALIAN        "Raggiungi la linea difensiva presso via Solechnaya."
+
+REFERENCE           OBJ_2
+LANG_ITALIAN        "Respingi l'attacco tedesco."
+
+REFERENCE           OBJ_3
+LANG_ITALIAN        "Neutralizza la postazione tedesca dall'altra parte dell'intersezione."
+
+REFERENCE           OBJ_4
+LANG_ITALIAN        "Fai rapporto al tenente Leonov."
+
+REFERENCE           OBJ_5
+LANG_ITALIAN        "Fatti consegnare gli esplosivi dall'ingegnere."
+
+REFERENCE           OBJ_6A
+LANG_ITALIAN        "Piazza gli esplosivi per tutto l'edificio."
+
+REFERENCE           OBJ_6
+LANG_ITALIAN        "Piazza gli esplosivi per tutto l'edificio. [ancora &&1]"
+
+REFERENCE           OBJ_7
+LANG_ITALIAN        "Allontanati a una distanza di sicurezza."
+
+REFERENCE           OBJ_HINT_COMMISSAR
+LANG_ITALIAN        "Il tuo obiettivo è indicato da una stella gialla sulla bussola."
+
+REFERENCE           OBJ_HINT_GET_EXPLOSIVES
+LANG_ITALIAN        "Prendi l'esplosivo da un geniere. Segui semplicemente la stella gialla sulla bussola."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES
+LANG_ITALIAN        "Posiziona l'esplosivo sull'obiettivo, la stella gialla sulla bussola."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_PLURAL
+LANG_ITALIAN        "Questi esplosivi non sono il tuo obiettivo. Raggiungi le stelle gialle sulla bussola."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_SINGULAR
+LANG_ITALIAN        "Questi esplosivi non sono il tuo obiettivo. Raggiungi la stella gialla sulla bussola."
+
+REFERENCE           OBJ_HINT_HEIGHT_BELOW
+LANG_ITALIAN        "Ogni tanto l'obiettivo può essere al piano inferiore della stella."
+
+REFERENCE           OBJ_HINT_HEIGHT_ABOVE
+LANG_ITALIAN        "Ogni tanto l'obiettivo può essere al piano superiore della stella."
+
+ENDMARKER

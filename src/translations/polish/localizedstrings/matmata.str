@@ -1,0 +1,24 @@
+// Polish translation of CoD2 matmata.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SCOUT_OBJECTIVE
+LANG_POLISH         "Dokonaj zwiadu na drodze z Matmaty do Tunisu."
+
+REFERENCE           CLEAR_OBJECTIVE
+LANG_POLISH         "Oczyść drogę z Matmata do Tunisu."
+
+REFERENCE           AAGUN_OBJECTIVE
+LANG_POLISH         "Zajmij nieprzyjacielskie działa przeciwlotnicze w starej fortecy."
+
+REFERENCE           FLAK_OBJECTIVE
+LANG_POLISH         "Obsadź działko Flakvierling i zestrzel nieprzyjacielskie wsparcie powietrzne."
+
+REFERENCE           FAILED_TO_MAN_ANTIAIRCRAFTGUN
+LANG_POLISH         "Nie udało ci się obsadzić działka przeciwlotniczego!"
+
+REFERENCE           NOT_EFFECTIVE_AGAINST_INFANTRY
+LANG_POLISH         "Ta broń jest nieskuteczna przeciwko piechocie."
+
+ENDMARKER

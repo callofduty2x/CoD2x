@@ -1,0 +1,57 @@
+// French translation of CoD2 toujane.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ALLIED_TANK_1
+LANG_FRENCH         "Lili la Chance"
+
+REFERENCE           ALLIED_TANK_2
+LANG_FRENCH         "La revanche de Bazza"
+
+REFERENCE           ALLIED_TANK_3
+LANG_FRENCH         "Corbeau de la tempête"
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_FRENCH         "Localisez le point d'observation ennemi."
+
+REFERENCE           OBJ_OP
+LANG_FRENCH         "Capturez le point d'observation ennemi."
+
+REFERENCE           OBJ_FLAKCREWS
+LANG_FRENCH         "Eliminez les servants de la DCA de 88. [Il en reste &&1]"
+
+REFERENCE           OBJ_FLAKCREWS_DONE
+LANG_FRENCH         "Eliminez les servants des canons de 88."
+
+REFERENCE           OBJ_MOSQUE
+LANG_FRENCH         "Capturez la mosquée."
+
+REFERENCE           OBJ_REGROUPBALCONY
+LANG_FRENCH         "Rendez-vous sur le balcon de la mosquée."
+
+REFERENCE           OBJ_DEFEND
+LANG_FRENCH         "Défendez la mosquée."
+
+REFERENCE           OBJ_PANZERSCHRECK
+LANG_FRENCH         "Ramassez une arme antichar de type Panzerschreck."
+
+REFERENCE           OBJ_TANKS
+LANG_FRENCH         "Détruisez les chars ennemis. [Il en reste &&1]"
+
+REFERENCE           OBJ_TANKS_DONE
+LANG_FRENCH         "Détruisez les chars ennemis."
+
+REFERENCE           HINT_USE_PANZERSCHRECK
+LANG_FRENCH         "Trouvez un Panzerschreck"
+
+REFERENCE           HINT_AMMO_PANZERSCHRECK
+LANG_FRENCH         "Ramassez les Panzerschreck pour obtenir plus de munitions."
+
+REFERENCE           HINT_STAR
+LANG_FRENCH         "L'étoile jaune sur votre boussole indique \nvotre objectif actuel."
+
+REFERENCE           HINT_NONLINEAR
+LANG_FRENCH         "Plusieurs étoiles dorées sur la boussole indiquent que vous pouvez \nchoisir l'itinéraire que vous suivrez pour atteindre ces objectifs."
+
+ENDMARKER

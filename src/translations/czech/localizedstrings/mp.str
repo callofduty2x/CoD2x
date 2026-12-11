@@ -1,0 +1,798 @@
+// Czech translation of CoD2 mp.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_CZECH          "Spuštění nového kola..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_CZECH          "Pro přerušení klikni myší"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_CZECH          "Pro přerušení stiskni klávesu POUŽÍT"
+
+REFERENCE           AMERICAN_FORCES
+LANG_CZECH          "Americké síly"
+
+REFERENCE           BRITISH_FORCES
+LANG_CZECH          "Britské síly"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_CZECH          "Ruské síly"
+
+REFERENCE           GERMAN_FORCES
+LANG_CZECH          "Německé síly"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_CZECH          "Karabina M1A1 je zakázaná zbraň."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_CZECH          "M1 Garand je zakázaná zbraň."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_CZECH          "Thompson je zakázaná zbraň."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_CZECH          "BAR je zakázaná zbraň."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_CZECH          "Springfield je zakázaná zbraň."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_CZECH          "Lee-Enfield je zakázaná zbraň."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_CZECH          "Sten je zakázaná zbraň."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_CZECH          "Bren LMG je zakázaná zbraň."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_CZECH          "Springfield je zakázaná zbraň."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_CZECH          "Mosin-Nagant je zakázaná zbraň."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_CZECH          "PPSh je zakázaná zbraň."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_CZECH          "Mosin-Nagant s optikou je zakázaná zbraň."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_CZECH          "Kar98k je zakázaná zbraň."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_CZECH          "MP40 je zakázaná zbraň."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_CZECH          "MP44 je zakázaná zbraň."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_CZECH          "Kar98k s optikou je zakázaná zbraň."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_CZECH          "Panzerfaust je zakázaná zbraň."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_CZECH          "Panzerschreck je zakázaná zbraň."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_CZECH          "M9 Bazooka je zakázaná zbraň."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_CZECH          "Browning .30 Cal je zakázaná zbraň."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_CZECH          "Brokovnice M1897 je zakázaná zbraň."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_CZECH          "Samopal M3 je zakázaná zbraň."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_CZECH          "DP28 je zakázaná zbraň."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_CZECH          "Vybrána neznámá zbraň."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_CZECH          "Klikni pro oživení"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_CZECH          "Stiskni klávesu POUŽÍT pro oživení"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_CZECH          "Pro oživení stiskni [[{+activate}]]"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_CZECH          "Pro přerušení stiskni [[{+activate}]]"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_CZECH          "Pro oživení stiskni [[{+usereload}]]"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_CZECH          "Pro přerušení stiskni [[{+usereload}]]"
+
+REFERENCE           CONNECTED
+LANG_CZECH          "Připojil se &&1"
+
+REFERENCE           DISCONNECTED
+LANG_CZECH          "&&1 se odpojil."
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_CZECH          "Dosažen limit skóre."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_CZECH          "Uběhl čas určený pro kolo."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_CZECH          "Časový limit vypršel."
+
+REFERENCE           ALLIES_WIN
+LANG_CZECH          "Spojenci zvítězili!"
+
+REFERENCE           AXIS_WIN
+LANG_CZECH          "Osa zvítězila!"
+
+REFERENCE           WINS
+LANG_CZECH          "Zvítězil hráč &&1!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_CZECH          "Hra je nerozhodně!"
+
+REFERENCE           JOINED_ALLIES
+LANG_CZECH          "Hráč &&1 se připojil ke Spojencům"
+
+REFERENCE           JOINED_AXIS
+LANG_CZECH          "Hráč &&1 se připojil k Ose"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_CZECH          "Střelba do spoluhráčů není tolerována!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_CZECH          "Příští kolo budeš spojenecký voják se zbraní &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_CZECH          "Příští kolo budeš spojenecký voják se zbraní &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_CZECH          "Příští kolo budeš voják Osy se zbraní &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_CZECH          "Příští kolo budeš voják Osy se zbraní &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_CZECH          "Příště budeš oživen se zbraní &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_CZECH          "Příště budeš oživen se zbraní &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_CZECH          "Při příštím oživení jako spojenecký voják budeš mít zbraň &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_CZECH          "Při příštím oživení jako spojenecký voják budeš mít zbraň &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_CZECH          "Při příštím oživení jako voják Osy budeš mít zbraň a &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_CZECH          "Při příštím oživení jako voják Osy budeš mít zbraň &&1"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_CZECH          "V příštím kole budou týmy automaticky vyrovnány."
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_CZECH          "Týmy budou automaticky vyrovnány za &&1 sekund"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_CZECH          "Automatické vyrovnání týmů"
+
+REFERENCE           VOTE_CALLED
+LANG_CZECH          "Požadováno hlasování:  "
+
+REFERENCE           VOTE_YES
+LANG_CZECH          "(F1) Ano:  "
+
+REFERENCE           VOTE_NO
+LANG_CZECH          "(F2)  Ne:  "
+
+REFERENCE           NEUTRAL
+LANG_CZECH          "Neutrálně:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_CZECH          "Restart mapy"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_CZECH          "Další mapa"
+
+REFERENCE           CALLEDAVOTE
+LANG_CZECH          "&&1 požaduje hlasování."
+
+REFERENCE           VOTECAST
+LANG_CZECH          "Hlas odeslán."
+
+REFERENCE           VOTEPASSED
+LANG_CZECH          "Hlasování prošlo."
+
+REFERENCE           VOTEFAILED
+LANG_CZECH          "Hlasování neprošlo."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_CZECH          "Není možné požadovat hlasování jako divák."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_CZECH          "Není možné hlasovat jako divák."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_CZECH          "Žádné hlasování neprobíhá."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_CZECH          "Již jedno hlasování probíhá."
+
+REFERENCE           MAXVOTESCALLED
+LANG_CZECH          "Již jsi požadoval maximální počet povolených hlasování."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_CZECH          "Neplatný typ hry."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_CZECH          "Neplatný řetězec pro hlasování."
+
+REFERENCE           VOTECOMMANDS
+LANG_CZECH          "Příkazy pro hlasování: map_restart, map_rotate, map <mapname>, g_gametype <typename>, typemap <typename> <mapname>, kick <player>, clientkick <clientnum>, tempBanUser <player>, tempBanClient <clientNum>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_CZECH          "Změna mapy na: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_CZECH          "Typ hry: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_CZECH          "Vykopnutí hráče: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_CZECH          "Dočasné potrestání hráče: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_CZECH          "Server tuto mapu neobsahuje."
+
+REFERENCE           PRIVATE
+LANG_CZECH          "Vojín"
+
+REFERENCE           CORPORAL
+LANG_CZECH          "Desátník"
+
+REFERENCE           SERGEANT
+LANG_CZECH          "Seržant"
+
+REFERENCE           LIEUTENANT
+LANG_CZECH          "Poručík"
+
+REFERENCE           CAPTAIN
+LANG_CZECH          "Kapitán"
+
+REFERENCE           COLONEL
+LANG_CZECH          "Plukovník"
+
+REFERENCE           GENERAL
+LANG_CZECH          "Generál"
+
+REFERENCE           UNKNOWN
+LANG_CZECH          "Neznámý"
+
+REFERENCE           FIRSTSQUAD
+LANG_CZECH          "1. oddíl"
+
+REFERENCE           SECONDSQUAD
+LANG_CZECH          "2. oddíl"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_CZECH          "Nejlepší kousky"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_CZECH          "Zabit pistolí"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_CZECH          "Zabit v boji muže proti muži"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_CZECH          "Mířená střela"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_CZECH          "Rozstřílen!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_CZECH          "Průstřel hlavy"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_CZECH          "Finální zabití"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_CZECH          "Vícenásobné zabití"
+
+REFERENCE           BEACON
+LANG_CZECH          "Lucerna"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_CZECH          "Ukořisti lucernu (žlutá hvězda) a dones ji do sídla. (modrý čtverec)"
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_CZECH          "Ubraň lucernu (žlutá hvězda) před vojáky Osy. Drž ji dál od sídla. (modrý čtverec)"
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_CZECH          "Osa: Ukořisti lucernu (žlutá hvězda) a dones ji do sídla. (modrý čtverec)\nSpojenci: Ubraň lucernu (žlutá hvězda) před vojáky Osy. Drž ji dál od sídla. (modrý čtverec)"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_CZECH          "Kvůli vyvážení hry jsi byl přiřazen k Němcům"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_CZECH          "Kvůli vyvážení hry jsi byl přiřazen k Britům"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_CZECH          "Kvůli vyvážení hry jsi byl přiřazen k Rusům"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_CZECH          "Kvůli vyvážení hry jsi byl přiřazen k Američanům"
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_CZECH          "Připojení k Němcům bude mít za následek nevyvážený počet hráčů v týmu. Připoj se k &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_CZECH          "Připojení k Rusům bude mít za následek nevyvážený počet hráčů v týmu. Připoj se k Němcům."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_CZECH          "Připojení k Britům bude mít za následek nevyvážený počet hráčů v týmu. Připoj se k Němcům."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_CZECH          "Připojení k Američanům bude mít za následek nevyvážený počet hráčů v týmu. Připoj se k Němcům."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_CZECH          "Připojení k Němcům bude mít za následek nevyvážený počet hráčů v týmu."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_CZECH          "Připojení &&1 bude mít za následek nevyvážený počet hráčů v týmu. Připoj se k Němcům."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_CZECH          "Připojení &&1 bude mít za následek nevyvážený počet hráčů v týmu."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_CZECH          "Ukořisti dělostřeleckou mapu (žlutá hvězda) a dones ji k dřevěným vratům statku. (modrý čtverec)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_CZECH          "Ubraň dělostřeleckou mapu (žlutá hvězda). Zabraň Spojencům, aby ji donesli k dřevěným vratům statku. (modrý čtverec)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_CZECH          "Spojenci: Ukořisti dělostřeleckou mapu (žlutá hvězda) a dones ji k dřevěným vratům statku. (modrý čtverec)\nOsa: Ubraň dělostřeleckou mapu (žlutá hvězda). Zabraň Spojencům, aby ji donesli k dřevěným vratům statku. (modrý čtverec)"
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_CZECH          "Ukradni Němcům dělostřeleckou mapu.\nDones ji k dřevěným vratům statku.\nDělostřeleckou mapu označuje žlutá hvězda na tvém kompase.\nDřevěná vrata statku označuje modrý čtverec na kompasu."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_CZECH          "Ubraň dělostřeleckou mapu před Spojenci.\nNedovol Spojencům, aby ji donesli k dřevěným vratům statku.\nDělostřeleckou mapu označuje žlutá hvězda na tvém kompase.\nDřevěná vrata statku označuje modrý čtverec na kompasu."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_CZECH          "Zabij ostatní hráče."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_CZECH          "Zabij hráče Osy."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_CZECH          "Zabij spojenecké hráče."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_CZECH          "Spojenci: Zabij hráče Osy.\nOsa: Zabij spojenecké hráče."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_CZECH          "Osa dobyla spojenecké velitelství"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_CZECH          "Spojenci dobyli velitelství Osy"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_CZECH          "Spojenci založili svoje velitelství"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_CZECH          "Osa založila svoje velitelství"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_CZECH          "Získej body sebráním nepřátelské vlajky a jejím donesením ke své.  První tým s &&1 body vítězí."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_CZECH          "Získej body sebráním nepřátelské vlajky a jejím donesením ke své."
+
+REFERENCE           OBJ_TEXT
+LANG_CZECH          "Získej body obsazením a ubráněním neutrálního velitelství na 2 minuty nebo zničením nepřátelského velitelství. První tým s &&1 body vítězí."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_CZECH          "Získej body obsazením a ubráněním neutrálního velitelství na 2 minuty nebo zničením nepřátelského velitelství."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_CZECH          "Získej body zneškodněním ostatních hráčů. První hráč s &&1 body vítězí."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_CZECH          "Získej body zneškodněním ostatních hráčů."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_CZECH          "Získej body zneškodněním nepřátelských vojáků. První tým s &&1 body vítězí."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_CZECH          "Získej body zneškodněním nepřátelských vojáků."
+
+REFERENCE           REINFORCEMENTS
+LANG_CZECH          "Posily se objeví za &&1 sekund"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_CZECH          "Posily za: &&1"
+
+REFERENCE           INSTANT
+LANG_CZECH          "okamžitě"
+
+REFERENCE           SCORED_ALLIES
+LANG_CZECH          "Spojenci získali &&1 bod(y)(ů)!"
+
+REFERENCE           SCORED_AXIS
+LANG_CZECH          "Osa získala &&1 bod(y)(ů)!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_CZECH          "Založení HQ"
+
+REFERENCE           DESTROYING_HQ
+LANG_CZECH          "Zničení HQ"
+
+REFERENCE           LOSING_HQ
+LANG_CZECH          "Ztráta HQ!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_CZECH          "&&1 udržel vysílačku po dobu &&2 minut &&3 sekund!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_CZECH          "&&1 úspěšně ubránil velitelství!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_CZECH          "&&1 udržel vysílačku po dobu &&2 sekund!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_CZECH          "Spojenci udrželi vysílačku po dobu &&1 minut(u)(y)!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_CZECH          "Osa udržela vysílačku po dobu &&1 minut(u)(y)!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_CZECH          "Oživení za "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_CZECH          "Mrtev, dokud nebude velitelství neutralizováno"
+
+REFERENCE           MATCHSTARTING
+LANG_CZECH          "Hra začíná"
+
+REFERENCE           MATCHRESUMING
+LANG_CZECH          "Hra pokračuje"
+
+REFERENCE           ROUNDDRAW
+LANG_CZECH          "Nerozhodně"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_CZECH          "Spojenecká mise splněna"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_CZECH          "Mise Osy splněna"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_CZECH          "Spojenci byli zneškodněni"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_CZECH          "Osa byla zneškodněna"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_CZECH          "Čas vypršel"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_CZECH          "Nálože umístěny"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_CZECH          "Nálože zneškodněny"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_CZECH          "Znič cíl A nebo B umístěním výbušnin na určené místo. První tým s &&1 body vítězí."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_CZECH          "Znič cíl A nebo B umístěním výbušnin na určené místo."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_CZECH          "Ochraň cíl A nebo B před zničením. Pokud jsou již na dané místo umístěny výbušniny, můžeš je ještě před explozí zneškodnit. První tým s &&1 body vítězí."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_CZECH          "Ochraň cíl A nebo B před zničením. Pokud jsou již na dané místo umístěny výbušniny, můžeš je ještě před explozí zneškodnit."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_CZECH          "Spojenci: Znič cíl A nebo B umístěním výbušnin na určené místo.\n\nOsa: Ochraň cíl A nebo B před zničením. Pokud jsou již na dané místo umístěny výbušniny, můžeš je ještě před explozí zneškodnit."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_CZECH          "Spojenci: Ochraň cíl A nebo B před zničením. Pokud jsou již na dané místo umístěny výbušniny, můžeš je ještě před explozí zneškodnit."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_CZECH          "Spojenci ubránili oblast."
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_CZECH          "Osa ubránila oblast."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_CZECH          "Spojenci obsadili oblast."
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_CZECH          "Osa obsadila oblast."
+
+REFERENCE           ALLIESWINMATCH
+LANG_CZECH          "Spojenci zvítězili!"
+
+REFERENCE           AXISWINMATCH
+LANG_CZECH          "Osa zvítězila!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_CZECH          "Obsazování oblasti ..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_CZECH          "Nepřítel obsazuje oblast!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_CZECH          "Zaútoč na oblast v držení Osy!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_CZECH          "Ubraň oblast před útokem Osy!"
+
+REFERENCE           AXIS_ATTACK
+LANG_CZECH          "Zaútoč na oblast v držení Spojenců!"
+
+REFERENCE           AXIS_DEFEND
+LANG_CZECH          "Ubraň oblast před útokem Spojenců!"
+
+REFERENCE           WAITING_MATCH
+LANG_CZECH          "Čekání na začátek hry."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_CZECH          "Jsi spojeneckým velitelem čety!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_CZECH          "Jsi velitelem čety Osy!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_CZECH          "%s je tvým velitelem čety."
+
+REFERENCE           LEFT_PLAYS
+LANG_CZECH          "Levé hry"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_CZECH          "Střední hry"
+
+REFERENCE           RIGHT_PLAYS
+LANG_CZECH          "Pravé hry"
+
+REFERENCE           ALL_PLAYS
+LANG_CZECH          "Všechny hry"
+
+REFERENCE           PREV_PLAY
+LANG_CZECH          "Předchozí hra"
+
+REFERENCE           NEXT_PLAY
+LANG_CZECH          "Další hra"
+
+REFERENCE           THIS_PLAY
+LANG_CZECH          "Vybrat tuto hru"
+
+REFERENCE           EDIT_PLAY
+LANG_CZECH          "Upravit hru"
+
+REFERENCE           NEW_PLAY
+LANG_CZECH          "Nová hra"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_CZECH          "Nová levá hra"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_CZECH          "Nová střední hra"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_CZECH          "Nová pravá hra"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_CZECH          "Zrušit novou hru"
+
+REFERENCE           NEXT_SQUAD
+LANG_CZECH          "Další oddíl"
+
+REFERENCE           PREV_SQUAD
+LANG_CZECH          "Předchozí oddíl"
+
+REFERENCE           ADD_SQUAD
+LANG_CZECH          "Přidat oddíl"
+
+REFERENCE           DELETE_SQUAD
+LANG_CZECH          "Smazat oddíl"
+
+REFERENCE           DELETE_YES
+LANG_CZECH          "Potvrdit smazání"
+
+REFERENCE           DELETE_NO
+LANG_CZECH          "Zrušit smazání"
+
+REFERENCE           SAVE_PLAY
+LANG_CZECH          "Uložit stav"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_CZECH          "Označit body trasy"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_CZECH          "1. Označit počáteční bod"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_CZECH          "2. Označit konečný bod"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_CZECH          "2. Označit obranný bod"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_CZECH          "3. Smazat poslední bod"
+
+REFERENCE           4_PREV_SQUAD
+LANG_CZECH          "4. Předchozí oddíl"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_CZECH          "5. Další oddíl"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_CZECH          "6. Zahodit změny hry"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_CZECH          "7. Uložit změny hry"
+
+REFERENCE           RETURN_EDITOR
+LANG_CZECH          "Zpět k seznamu misí"
+
+REFERENCE           PLAY_TYPE
+LANG_CZECH          "Vyber typ hraní"
+
+REFERENCE           ATTACK_PLAY
+LANG_CZECH          "Útočná hra"
+
+REFERENCE           DEFEND_PLAY
+LANG_CZECH          "Obranná hra"
+
+REFERENCE           TEAM_TYPE
+LANG_CZECH          "Vyber typ hry"
+
+REFERENCE           UPTEAM
+LANG_CZECH          "Spojenci"
+
+REFERENCE           DOWNTEAM
+LANG_CZECH          "Osa"
+
+REFERENCE           CHOOSE_OBJ
+LANG_CZECH          "Vyber objekt"
+
+REFERENCE           PREV_OBJ
+LANG_CZECH          "Předchozí oblast"
+
+REFERENCE           NEXT_OBJ
+LANG_CZECH          "Další oblast"
+
+REFERENCE           THIS_OBJ
+LANG_CZECH          "Tato oblast"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_CZECH          "Žádné obranné hry nenalezeny"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_CZECH          "Žádné útočné hry nenalezeny"
+
+REFERENCE           LEFT_SQUAD
+LANG_CZECH          "Levé křídlo"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_CZECH          "Frontální útok"
+
+REFERENCE           RIGHT_SQUAD
+LANG_CZECH          "Pravé křídlo"
+
+REFERENCE           ONE_SQUAD
+LANG_CZECH          "Jeden oddíl"
+
+REFERENCE           TWO_SQUADS
+LANG_CZECH          "Dva oddíly"
+
+REFERENCE           THREE_SQUADS
+LANG_CZECH          "Tři oddíly"
+
+REFERENCE           LEFT_MIDDLE
+LANG_CZECH          "Levý střed"
+
+REFERENCE           PINCER
+LANG_CZECH          "Obchvat"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_CZECH          "Pravý střed"
+
+REFERENCE           RALLY_REACHED
+LANG_CZECH          "Dosažen cílový bod"
+
+REFERENCE           DEFEND_AREA
+LANG_CZECH          "Ubraň tuto oblast"
+
+REFERENCE           BACK
+LANG_CZECH          "Zpět"
+
+REFERENCE           CLOSE
+LANG_CZECH          "Zavřít"
+
+REFERENCE           WAITING_RESUME
+LANG_CZECH          "Čekání na hráče (pokračování ve hře)"
+
+REFERENCE           CANT_SWITCH
+LANG_CZECH          "Dokud kolo nezačne, není možné přejít k jinému týmu"
+
+REFERENCE           JOINED_AUTO
+LANG_CZECH          "Jakmile mise začne, hráč %s bude přiřazen k oddílu"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_CZECH          "Příští kolo se připojíš k oddílu 1"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_CZECH          "Příští kolo se připojíš k oddílu 2"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_CZECH          "Příští kolo budeš automaticky přiřazen k některému oddílu"
+
+REFERENCE           JOINED_ONE
+LANG_CZECH          "Hráč %s se připojil k oddílu 1"
+
+REFERENCE           JOINED_TWO
+LANG_CZECH          "Hráč %s se připojil k oddílu 2"
+
+REFERENCE           RANK_REQUIRED
+LANG_CZECH          "Použití této zbraně vyžaduje minimálně hodnost %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_CZECH          "Ztlumit"
+
+REFERENCE           MUTED
+LANG_CZECH          "Ztlumeno"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_CZECH          "Založte a ubraňte vlastní velitelství."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_CZECH          "Ukořisti nepřátelskou vlajku."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_CZECH          "Znič cíle."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_CZECH          "Ubraň cíle."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_CZECH          "Zneškodni nepřátele."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_CZECH          "Zneškodni nepřítele."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_CZECH          "Nepřátelská vlajka byla úspěšně ukořistěna!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_CZECH          "Vaše vlajka byla úspěšně ukořistěna"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_CZECH          "Vlajka tvého týmu byla vrácena"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_CZECH          "Sebrána vlajka tvého týmu!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_CZECH          "Sebrána nepřátelská vlajka!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_CZECH          "Objevení vysílačky za &&1 sekund(y)"
+
+ENDMARKER

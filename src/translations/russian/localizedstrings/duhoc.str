@@ -1,0 +1,48 @@
+// Russian translation of CoD2 duhoc.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           INTROSCREEN_LINE1
+LANG_RUSSIAN        "На подступах к Пуэнт-дю-Хок"
+
+REFERENCE           INTROSCREEN_LINE2
+LANG_RUSSIAN        "3 мили к западу от плацдарма 'Омаха-бич'"
+
+REFERENCE           INTROSCREEN_LINE3
+LANG_RUSSIAN        "6 июня 1944"
+
+REFERENCE           INTROSCREEN_LINE4
+LANG_RUSSIAN        "07:00"
+
+REFERENCE           MOVEUPROPE
+LANG_RUSSIAN        "Чтобы подняться по веревке, нажмите клавишу движения вперед."
+
+REFERENCE           OBJ_DESTROYGUNS
+LANG_RUSSIAN        "Уничтожьте береговые орудия."
+
+REFERENCE           OBJ_LOCATEDESTROYGUNS
+LANG_RUSSIAN        "Найдите и уничтожьте артиллерийские орудия."
+
+REFERENCE           OBJ_FINDWEAPON
+LANG_RUSSIAN        "Найдите оружие."
+
+REFERENCE           OBJ_REGROUPCLIFF
+LANG_RUSSIAN        "Встретьтесь с сержантом Рэндаллом."
+
+REFERENCE           OBJ_DESTROYGUNS_COUNT
+LANG_RUSSIAN        "Уничтожьте береговые орудия. [Осталось: &&1.]"
+
+REFERENCE           OBJ_RALLYPOINT
+LANG_RUSSIAN        "Найдите свой отряд у заставы."
+
+REFERENCE           OBJ_BUNKERS
+LANG_RUSSIAN        "Зачистите бункеры в Пуэнт-Дю-Хок [Осталось &&1]."
+
+REFERENCE           OBJ_ENEMIES
+LANG_RUSSIAN        "Защитите Пуэнт-Дю-Хок"
+
+REFERENCE           OBJ_FINALSPEACH
+LANG_RUSSIAN        "Доберитесь до сборного пункта и найдите сержанта Рэндалла."
+
+ENDMARKER

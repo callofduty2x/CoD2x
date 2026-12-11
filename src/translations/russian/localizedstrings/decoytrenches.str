@@ -1,0 +1,42 @@
+// Russian translation of CoD2 decoytrenches.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_RENDEZVOUSBREN
+LANG_RUSSIAN        "Доберитесь до сборного пункта и найдите капитана Прайса."
+
+REFERENCE           OBJ_RENDEZVOUSDEPOT
+LANG_RUSSIAN        "Найдите капитана Прайса у склада."
+
+REFERENCE           OBJ_FLAK88
+LANG_RUSSIAN        "Уничтожьте зенитное орудие."
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_RUSSIAN        "Подавите вражеские огневые точки. [Осталось: &&1.]"
+
+REFERENCE           OBJ_HARDPOINTSDONE
+LANG_RUSSIAN        "Подавите вражеские огневые точки."
+
+REFERENCE           OBJ_DOCUMENTS
+LANG_RUSSIAN        "Найдите в бункере документы противника. [Осталось: &&1.]"
+
+REFERENCE           OBJ_DOCUMENTSDONE
+LANG_RUSSIAN        "Найдите в бункере документы противника."
+
+REFERENCE           OBJ_STOCKPILES
+LANG_RUSSIAN        "Уничтожьте склады боеприпасов. [Осталось: &&1.]"
+
+REFERENCE           OBJ_STOCKPILESDONE
+LANG_RUSSIAN        "Уничтожьте склады боеприпасов."
+
+REFERENCE           OBJ_FUELCACHES
+LANG_RUSSIAN        "Уничтожьте бочки с топливом. [Осталось: &&1.]"
+
+REFERENCE           OBJ_FUELCACHESDONE
+LANG_RUSSIAN        "Уничтожьте бочки с топливом."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_RUSSIAN        "Если на компасе несколько золотых звезд, порядок выполнения заданий может быть любым."
+
+ENDMARKER

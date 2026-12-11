@@ -1,0 +1,462 @@
+// Czech translation of CoD2 exe.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_CZECH          "Server je plný."
+
+REFERENCE           KEYWAIT
+LANG_CZECH          "Stiskni novou klávesu. Pro přerušení stiskni ESCAPE nebo BACKSPACE pro smazání."
+
+REFERENCE           KEYCHANGE
+LANG_CZECH          "Ke změně dojde stiskem ENTER nebo KLIKNUTÍM"
+
+REFERENCE           YES
+LANG_CZECH          "Ano"
+
+REFERENCE           NO
+LANG_CZECH          "Ne"
+
+REFERENCE           ALL
+LANG_CZECH          "Vše"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_CZECH          "Čekání na odezvu z hlavního serveru"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_CZECH          "Získávání informací o serverech &&1 (pro přerušení ESC)"
+
+REFERENCE           REFRESHTIME
+LANG_CZECH          "Doba obnovení: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_CZECH          "Zdá se, že kód je platný."
+
+REFERENCE           CDKEYINVALID
+LANG_CZECH          "Zdá se, že kód není platný."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_CZECH          "Zdá se, že posledně uložená hra byla smazána. Načti jinou uloženou hru z nabídky "Načíst hru" nebo začni novou hru."
+
+REFERENCE           FAVORITELISTFULL
+LANG_CZECH          "Seznam oblíbených je plný."
+
+REFERENCE           FAVORITEADDED
+LANG_CZECH          "Přidán server do oblíbených."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_CZECH          "Stahování aktualizace: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_CZECH          "Připojování k &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_CZECH          "Čekání na připojení ... &&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_CZECH          "Čekání na odezvu hry ... &&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_CZECH          "Čekání na stav hry ..."
+
+REFERENCE           SAYTEAM
+LANG_CZECH          "Týmový chat"
+
+REFERENCE           SAY
+LANG_CZECH          "Chat"
+
+REFERENCE           GAMESAVED
+LANG_CZECH          "Hra uložena"
+
+REFERENCE           PLAYERKICKED
+LANG_CZECH          "Hráč vykopnut."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_CZECH          "Nelze vykopnout hráče, který hru založil."
+
+REFERENCE           SERVERKILLED
+LANG_CZECH          "Server spadl."
+
+REFERENCE           SERVERQUIT
+LANG_CZECH          "Server skončil"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_CZECH          "Klient požaduje odpojení ze svého vlastního naslouchacího serveru."
+
+REFERENCE           ENDOFGAME
+LANG_CZECH          "Konec hry"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_CZECH          "Server nemá CD"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_CZECH          "Restartování serveru díky časovému nastavení"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_CZECH          "Restartování serveru díky &&1."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_CZECH          "Neplatné stahování z aktualizačního serveru"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_CZECH          "Není možné stáhnout &&1, protože automatické stahování je v klientovi zakázáno.\n\nBude nutné tento soubor stáhnout někde jinde, než se pokusíš připojit k tomuto serveru, nebo v nastavení nastav automatické stahování na ANO."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_CZECH          "Není možné automaticky stáhnout herní soubor *.IWD &&1."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_CZECH          "Není možné stáhnout &&1, protože automatické stahování je na serveru zakázáno.\n\nBude nutné tento soubor stáhnout někde jinde, než se pokusíš připojit k tomuto serveru."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_CZECH          "Není možné stáhnout &&1, protože automatické stahování je na serveru zakázáno.\n\nNastav automatické stahování v nastavení na NE a možná budeš schopen(na) se připojit, pokud daný soubor máš."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_CZECH          "Soubor &&1 pro stažení nebyl na serveru nalezen."
+
+REFERENCE           DISCONNECTED
+LANG_CZECH          "Připojení ke hře již není dostupné"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_CZECH          "Detekován neplatný klient. Neplatný odkaz na soubory *.IWD!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_CZECH          "Ztraceny potřebné příkazy"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_CZECH          "Nelze schválit platného klienta!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_CZECH          "Přetečení příkazu ze serveru"
+
+REFERENCE           TIMEDOUT
+LANG_CZECH          "Čas vypršel"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_CZECH          "Přetečení zprávy ze serveru"
+
+REFERENCE           LOCAL
+LANG_CZECH          "Místní"
+
+REFERENCE           FAVORITES
+LANG_CZECH          "Oblíbené"
+
+REFERENCE           NETSOURCE
+LANG_CZECH          "Zdroj:     &&1"
+
+REFERENCE           SERVERFILTER
+LANG_CZECH          "Filtr: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_CZECH          "(žádné uložené hry)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_CZECH          "Čekání na autorizaci kódu"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_CZECH          "Server odpojen - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_CZECH          "Server odpojen"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_CZECH          "Inicializace zvukového systému Miles sound system selhala.\nHra pro jednoho hráče nefunguje bez zvuku správně.\nUjisti se, že máš nainstalovány nejnovější ovladače zvukové karty a ovladače DirectX."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_CZECH          "Není možné načíst &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_CZECH          "Ověř, zda je hra Call of Duty spuštěna ze správné složky."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_CZECH          "Nedostatek paměti."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_CZECH          "Selhání dat při alokaci &&1 mega."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_CZECH          "Není možné načíst OpenGL.  Ujisti se, že máš nainstalovanou poslední verzi ovladačů grafické karty ze stránek jejího výrobce."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_CZECH          "Není možné zaregistrovat třídu okna. Jedná se o chybu systému Microsoft Windows(TM). Doporučujeme restart systému."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_CZECH          "Není možné vytvořit okno. Jedná se o chybu systému Microsoft Windows(TM). Doporučujeme restart systému."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_CZECH          "Měl bys nainstalovat nejnovější ovladače grafické karty, nejdříve ale odinstaluj staré ovladače.  Pokud již nejnovější ovladače máš, měl bys je kompletně odinstalovat a znovu nainstalovat -  tím se vyřeší většina problémů.  Pokud hra stále nefunguje, možná to bude tím, že grafická karta nemá vyžadované funkce.  V souboru readme najdeš další informace, včetně seznamu podporovaných grafických karet."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_CZECH          "Zdá se, že u tvé grafické karty chybějí některé vlastnosti, vyžadované pro spuštění Call of Duty."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_CZECH          "Funkce OpenGL 1.3 multitexture nalezena, ale nebylo možné ji inicializovat."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_CZECH          "Funkce OpenGL 1.3 multitexture nalezena, ale neumožňuje různé textury."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_CZECH          "Funkce GL_ARB_multitexture nalezena, ale nebylo možné ji inicializovat."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_CZECH          "GL_ARB_multitexture nalezena, ale neumožňuje různé textury."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_CZECH          "Tvoje verze Microsoft Windows(TM) nepodporuje Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_CZECH          "Není možné inicializovat obnovení"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_CZECH          "Chyba při čtení z protokolového souboru"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_CZECH          "Chyba při zápisu do protokolového souboru"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_CZECH          "&&1 nenalezen."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_CZECH          "Není možné konfigurovat:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_CZECH          "Soubor hunkusage.dat je poškozen."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_CZECH          "Není možné vytvořit &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_CZECH          "Není možné zapisovat do &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_CZECH          "Není možné zapisovat hunkusage.dat. Zkontroluj, jestli není disk plný."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_CZECH          "Přetečení příkazu klienta"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_CZECH          "Příkaz se zacyklil."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_CZECH          "Požadovaný příkaz nebyl obdržen."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_CZECH          "Kód není platný.\nZadej svůj kód v možnostech Více hráčů/nebo v nabídce Kód a zkus se připojit k serveru znovu."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_CZECH          "Mapa &&1 máš špatné číslo verze."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_CZECH          "měl by být"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_CZECH          "Neplatná složka hry"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_CZECH          "Kód hry(&&1) selhal při kontrole platného serveru"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_CZECH          "Není možné spustit proces: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_CZECH          "Není možné otevřít URL: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_CZECH          "Fatální selhání serveru:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_CZECH          "Kód je používán. Zkus se připojit později."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_CZECH          "Server není demo serverem."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_CZECH          "Server je jiné verze:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_CZECH          "Žádná nebo špatná hra pro tuto adresu."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_CZECH          "Server je jen pro hráče s vysokou odezvou."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_CZECH          "Server je jen pro hráče s nízkou odezvou."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_CZECH          "Odpojen ze serveru"
+
+REFERENCE           MONTH_ABV_JANUARY
+LANG_CZECH          "Led"
+
+REFERENCE           MONTH_ABV_FEBRUARY
+LANG_CZECH          "Ún"
+
+REFERENCE           MONTH_ABV_MARCH
+LANG_CZECH          "Bře"
+
+REFERENCE           MONTH_ABV_APRIL
+LANG_CZECH          "Dub"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_CZECH          "Kvě"
+
+REFERENCE           MONTH_ABV_JUN
+LANG_CZECH          "Čer"
+
+REFERENCE           MONTH_ABV_JUNE
+LANG_CZECH          "Čer"
+
+REFERENCE           MONTH_ABV_JULY
+LANG_CZECH          "Črv"
+
+REFERENCE           MONTH_ABV_AUGUST
+LANG_CZECH          "Srp"
+
+REFERENCE           MONTH_ABV_SEPTEMBER
+LANG_CZECH          "Zá"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_CZECH          "Řjn"
+
+REFERENCE           MONTH_ABV_NOVEMBER
+LANG_CZECH          "Lst"
+
+REFERENCE           MONTH_ABV_DECEMBER
+LANG_CZECH          "Pro"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_CZECH          "Režim Více hráčů COD2"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_CZECH          "Název serveru"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_CZECH          "IP adresa"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_CZECH          "Název hry"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_CZECH          "typ hry"
+
+REFERENCE           SV_INFO_MAP
+LANG_CZECH          "Mapa"
+
+REFERENCE           SV_INFO_VERSION
+LANG_CZECH          "Verze"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_CZECH          "Verze protokolu"
+
+REFERENCE           SV_INFO_NUM
+LANG_CZECH          "počet"
+
+REFERENCE           SV_INFO_SCORE
+LANG_CZECH          "skóre"
+
+REFERENCE           SV_INFO_PING
+LANG_CZECH          "odezva"
+
+REFERENCE           SV_INFO_NAME
+LANG_CZECH          "jméno"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_CZECH          "Max odezva"
+
+REFERENCE           SV_INFO_MINPING
+LANG_CZECH          "Min odezva"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_CZECH          "Max rychlost"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_CZECH          "Ochrana proti spamu"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_CZECH          "Povolit anonymní"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_CZECH          "Max klientů"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_CZECH          "Soukromí klienti"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_CZECH          "Střelba do spoluhráčů"
+
+REFERENCE           SV_INFO_MOD
+LANG_CZECH          "Mód"
+
+REFERENCE           KILOBYTE
+LANG_CZECH          "kB"
+
+REFERENCE           BYTES
+LANG_CZECH          "bajtů"
+
+REFERENCE           HOURS
+LANG_CZECH          "hod"
+
+REFERENCE           SECONDS
+LANG_CZECH          "sek"
+
+REFERENCE           DOWNLOADING
+LANG_CZECH          "Stahování:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_CZECH          "Zbývající čas:"
+
+REFERENCE           TRANS_RATE
+LANG_CZECH          "Rychlost přenosu:"
+
+REFERENCE           ESTIMATING
+LANG_CZECH          "zbývá"
+
+REFERENCE           OF
+LANG_CZECH          "z"
+
+REFERENCE           COPIED
+LANG_CZECH          "kopírování"
+
+REFERENCE           BADSERVERADDRESS
+LANG_CZECH          "Špatná adresa serveru."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_CZECH          "Špatný kód."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_CZECH          "Čas pro připojeni k serveru vypršel."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_CZECH          "Chráněno heslem"
+
+REFERENCE           FAVORITEINLIST
+LANG_CZECH          "Tento server se již v oblíbených nachází."
+
+REFERENCE           SV_INFO_PURE
+LANG_CZECH          "Čistý server"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_CZECH          "Název serveru je prázdný."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_CZECH          "Adresa serveru je prázdná."
+
+REFERENCE           SV_INFO_VOICE
+LANG_CZECH          "Hlas"
+
+REFERENCE           TRANSMITERROR
+LANG_CZECH          "Odpojen díky chybě v komunikaci"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_CZECH          "Kontrolní bod dosažen"
+
+REFERENCE           HOSTUNREACH
+LANG_CZECH          "Host neodpovídá"
+
+REFERENCE           MATCHENDED
+LANG_CZECH          "Hra skončila"
+
+REFERENCE           LOSTCONNECTION
+LANG_CZECH          "Připojení sítě selhalo"
+
+ENDMARKER

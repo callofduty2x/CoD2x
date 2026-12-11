@@ -1,0 +1,138 @@
+// Polish translation of CoD2 moscow_platform.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_TO_FIRE
+LANG_POLISH         "Naciśnij [[{+attack}]], aby strzelić."
+
+REFERENCE           HOLD_TO_ADS
+LANG_POLISH         "Przytrzymaj [[{+speed}]], aby celować przez przyrządy."
+
+REFERENCE           PUSH_TO_MELEE_NORM
+LANG_POLISH         "Naciśnij [[{+melee}]], aby zaatakować manekina wręcz."
+
+REFERENCE           SWITCH_WEAPONS
+LANG_POLISH         "Naciśnij [[{weapnext}]], aby zmienić broń."
+
+REFERENCE           THROW_GRENADE
+LANG_POLISH         "Naciśnij [[{+smoke}]], aby rzucić granat dymny."
+
+REFERENCE           SWITCH_GRENADES
+LANG_POLISH         "Naciśnij [[{cycleoffhand}]], aby zmienić granat."
+
+REFERENCE           PUSH_TWICE_TO_CRAWL
+LANG_POLISH         "Naciśnij dwukrotnie [[{lowerstance}]], aby się czołgać."
+
+REFERENCE           PUSH_TWICE_TO_STAND
+LANG_POLISH         "Naciśnij dwukrotnie [[{raisestance}]], aby wstać."
+
+REFERENCE           USE_TO_LOOK_AROUND
+LANG_POLISH         "Użyj [Myszy], by się obracać i skręcać."
+
+REFERENCE           USE_TO_MOVE
+LANG_POLISH         "Użyj [[{+forward}], [{+moveleft}], [{+back}], [{movieright}]], aby poruszać się."
+
+REFERENCE           PRESS_TO_MANTLE_GOSTAND
+LANG_POLISH         "Dotknij dolnej części muru i naciśnij [[{+gostand}]], aby wspiąć się na niego."
+
+REFERENCE           TOGGLE_ADS
+LANG_POLISH         "Naciśnij [[{toggleads}]], aby celować przez przyrządy. Naciśnij ponownie, aby przestać."
+
+REFERENCE           GO_CROUCH
+LANG_POLISH         "Naciśnij [[{gocrouch}]], aby kucnąć."
+
+REFERENCE           TOGGLE_CROUCH
+LANG_POLISH         "Naciśnij [[{togglecrouch}]], aby kucnąć."
+
+REFERENCE           HOLD_CROUCH
+LANG_POLISH         "Przytrzymaj [[{+movedown}]], aby kucnąć."
+
+REFERENCE           GO_PRONE
+LANG_POLISH         "Naciśnij [[{goprone}]], aby się czołgać."
+
+REFERENCE           TOGGLE_PRONE
+LANG_POLISH         "Naciśnij [[{+toggleprone}]], aby się czołgać."
+
+REFERENCE           HOLD_PRONE
+LANG_POLISH         "Przytrzymaj [[{+prone}]], aby się czołgać."
+
+REFERENCE           GO_STAND
+LANG_POLISH         "Naciśnij [[{+gostand}]], aby wstać."
+
+REFERENCE           TOGGLE_STAND
+LANG_POLISH         "Naciśnij ponownie [[{togglecrouch}]], aby wstać."
+
+REFERENCE           HOLD_STAND
+LANG_POLISH         "Puść [[{+movedown}]], aby wstać."
+
+REFERENCE           SWAP_WEAPON
+LANG_POLISH         "Przytrzymaj [[{+activate}]] nad bronią, aby zamienić ją z aktualnie trzymaną."
+
+REFERENCE           USE_TO_RELOAD
+LANG_POLISH         "Naciśnij [[{+reload}]], aby przeładować broń."
+
+REFERENCE           GRAB_WEAPON
+LANG_POLISH         "Naciśnij [[{+activate}]], nad bronią, aby ją podnieść."
+
+REFERENCE           OBJECTIVES
+LANG_POLISH         "Przytrzymaj [[{+scores}]], aby sprawdzić swoje cele."
+
+REFERENCE           EXPLOSIVES
+LANG_POLISH         "Podejdź do śwecącego znacznika\ni naciśnij [[{+activate}]], aby podłożyć ładunek wybuchowy."
+
+REFERENCE           RELOAD_HINT
+LANG_POLISH         "Naciśnięcie [[{+reload}]] pokazuje\ni chowa licznik amunicji i granatów."
+
+REFERENCE           UNBOUND
+LANG_POLISH         "[&&1] nie jest przypisany."
+
+REFERENCE           UNBOUND_MOVE
+LANG_POLISH         "Jeden z klawiszy ruchu nie został zdefiniowany."
+
+REFERENCE           PUSH_TO_MELEE_BREATH
+LANG_POLISH         "Naciśnij [[{+melee_breath}]], aby zaatakować manekina wręcz."
+
+REFERENCE           PRESS_TO_MANTLE_MOVEUP
+LANG_POLISH         "Dotknij dolnej części muru i naciśnij [[{+moveup}]], aby wspiąć się na niego."
+
+REFERENCE           PRESS_TO_MANTLE_RAISE
+LANG_POLISH         "Dotknij dolnej części muru i naciśnij [[{raisestance}]], aby wspiąć się na niego."
+
+REFERENCE           GO_CROUCH_LOWER
+LANG_POLISH         "Naciśnij [[{lowerstance}]], aby kucnąć."
+
+REFERENCE           GO_STAND_RAISE
+LANG_POLISH         "Naciśnij [[{raisestance}]], aby wstać."
+
+REFERENCE           GO_STAND_MOVEUP
+LANG_POLISH         "Naciśnij [[{+moveup}]], aby wstać."
+
+REFERENCE           HOLD_STAND_PRONE
+LANG_POLISH         "Puść [[{+prone}]], aby wstać."
+
+REFERENCE           TOGGLE_STAND_PRONE
+LANG_POLISH         "Naciśnij ponownie [[{toggleprone}]], aby wstać."
+
+REFERENCE           PUSH_TWICE_TO_STAND_MOVEUP
+LANG_POLISH         "Naciśnij dwukrotnie [[{+moveup}]], aby wstać."
+
+REFERENCE           THROW_POTATO
+LANG_POLISH         "Naciśnij [[{+frag}]], aby rzucić ziemniakiem \nw miejsca wskazane strzałkami."
+
+REFERENCE           MELEE_APPROACH
+LANG_POLISH         "Podejdź do podświetlonego manekina."
+
+REFERENCE           MOVE_FORWARD
+LANG_POLISH         "Użyj [[{+forward}]], aby zrobić krok w przód."
+
+REFERENCE           MOVE_BACKWARD
+LANG_POLISH         "Użyj [[{+back}]], aby zrobić krok w tył."
+
+REFERENCE           MOVE_RIGHT
+LANG_POLISH         "Użyj [[{+moveright}]], aby zrobić krok w prawo."
+
+REFERENCE           MOVE_LEFT
+LANG_POLISH         "Użyj [[{+moveleft}]], aby zrobić krok w lewo."
+
+ENDMARKER

@@ -1,0 +1,57 @@
+// German translation of CoD2 toujane.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ALLIED_TANK_1
+LANG_GERMAN         "Glückliche Lily"
+
+REFERENCE           ALLIED_TANK_2
+LANG_GERMAN         "Bazzas Rache"
+
+REFERENCE           ALLIED_TANK_3
+LANG_GERMAN         "Sturmkrähe"
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_GERMAN         "Finden Sie den Beobachtungspunkt des Feindes."
+
+REFERENCE           OBJ_OP
+LANG_GERMAN         "Nehmen Sie den feindlichen Observationspunkt ein."
+
+REFERENCE           OBJ_FLAKCREWS
+LANG_GERMAN         "Eliminieren Sie die Flak-88-Teams [&&1 übrig]."
+
+REFERENCE           OBJ_FLAKCREWS_DONE
+LANG_GERMAN         "Schalten Sie die Flak 88-Teams aus."
+
+REFERENCE           OBJ_MOSQUE
+LANG_GERMAN         "Nehmen Sie die Moschee ein."
+
+REFERENCE           OBJ_REGROUPBALCONY
+LANG_GERMAN         "Sammeln Sie sich auf dem Balkon der Moschee."
+
+REFERENCE           OBJ_DEFEND
+LANG_GERMAN         "Verteidigen Sie die Moschee."
+
+REFERENCE           OBJ_PANZERSCHRECK
+LANG_GERMAN         "Nehmen Sie sich eine Panzerfaust."
+
+REFERENCE           OBJ_TANKS
+LANG_GERMAN         "Zerstören Sie die feindlichen Panzer [&&1 übrig]."
+
+REFERENCE           OBJ_TANKS_DONE
+LANG_GERMAN         "Zerstören Sie die feindlichen Panzer."
+
+REFERENCE           HINT_USE_PANZERSCHRECK
+LANG_GERMAN         "Finden Sie eine Panzerfaust."
+
+REFERENCE           HINT_AMMO_PANZERSCHRECK
+LANG_GERMAN         "Nehmen Sie weitere Panzerfäuste für zusätzliche Munition auf."
+
+REFERENCE           HINT_STAR
+LANG_GERMAN         "Der Standort Ihres momentanen Ziels wird durch\neinen goldenen Stern auf Ihrem Kompass markiert."
+
+REFERENCE           HINT_NONLINEAR
+LANG_GERMAN         "Mehrere goldene Sterne auf dem Kompass bedeuten,\ndass Sie die Ziele in beliebiger Reihenfolge erfüllen können."
+
+ENDMARKER

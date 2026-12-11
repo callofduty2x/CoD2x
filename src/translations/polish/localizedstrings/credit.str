@@ -1,0 +1,12 @@
+// Polish translation of CoD2 credit.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ATVI_ADDRESS_AT_THE_US_RANGER_MONUMENT
+LANG_POLISH         ""Address at the US Ranger Monument - Commemorating the 40th Anniversary of D-Day. \nPointe du Hoc, Normandy, France" Speech courtesy of Regan Presidential Library"
+
+REFERENCE           ATVI_ORDER_OF_THE_DAY_SPEECH
+LANG_POLISH         ""Order of the Day" Speech courtesy of Courtesy Dwight D. Eisenhower Library"
+
+ENDMARKER

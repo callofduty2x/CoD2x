@@ -1,0 +1,9 @@
+// Italian translation of CoD2 libya_platform.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_YOUR_MOVEMENT_KEYS
+LANG_ITALIAN        "Usa i tasti di movimento per far muovere e voltare il carro."
+
+ENDMARKER
