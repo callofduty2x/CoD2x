@@ -11,6 +11,7 @@
 #include "url_protocol.h"
 #include "affinity.h"
 #include "timer.h"
+#include "frame_limiter.h"
 #include "hotreload.h"
 #include "exception.h"
 #include "freeze.h"
@@ -120,6 +121,7 @@ void hook_Com_Frame()
             renderer_unload();      // first of the renderer modules - waits for the render thread and removes the hooks
             xray_unload();
             filmtweak_unload();
+            frame_limiter_unload();
 
             hotreload_loadDLL();
             hook_insideComFrame = false;
@@ -162,6 +164,7 @@ void hook_Com_Frame()
     demo_frame();
     vmix_frame();
     timer_frame();
+    frame_limiter_frame();
     debug_pipe_frame();     // last: a Com_Error in a pipe command does not skip the other modules (debug builds only)
 
     // Call the original function
@@ -316,6 +319,7 @@ void hook_Com_Init(const char* cmdline) {
     module_detection_init();
     affinity_init();
     timer_init();
+    frame_limiter_init();
     debug_init();
     debug_pipe_init();  // debug builds only: control pipe for automated tests
     admin_init();      // Must be called before file system initialization
