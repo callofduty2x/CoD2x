@@ -64,6 +64,12 @@ struct field_t {
 // replaces the one at the cursor. Non-zero = overstrike.
 #define key_overstrikeMode            (**((int32_t**)0x005cdd28))
 
+// Clock and FPS limiter of Com_Frame (Windows)
+#define com_maxfps                    (*((dvar_t**)0x00c28b10)) // int, 0 = no limit
+#define com_frameTime                 (*((int*)0x00c28b14)) // Sys_Milliseconds of the frame, from Com_EventLoop
+#define com_frameLastTime             (*((int*)0x00c28b30)) // com_frameTime of the last frame (static lastTime in Com_Frame of ET)
+#define sys_timeBase                  (*((int*)0x00d76ae0)) // timeGetTime of the first Sys_Milliseconds, Sys_Milliseconds = timeGetTime - sys_timeBase (inlined in ~40 places)
+
 
 // https://github.com/id-Software/Enemy-Territory/blob/40342a9e3690cb5b627a433d4d5cbf30e3c57698/src/game/q_shared.h#L1621
 enum clientState_e{

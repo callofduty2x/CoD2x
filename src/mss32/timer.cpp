@@ -5,9 +5,9 @@
 #include "../shared/cod2_common.h"
 #include "../shared/cod2_dvars.h"
 
-// When enabled, the finest system timer resolution (max 0.5ms) is requested and Windows 11 is told
-// to not ignore it. The FPS limiter in Com_Frame waits on timeGetTime(), so its accuracy depends on
-// the timer resolution. Without this, stable 250 FPS on Windows 11 needed tools like ISLC.
+// When enabled, the finest system timer resolution (max 0.5ms) is requested. The FPS limiter in Com_Frame waits on
+// timeGetTime(), so its accuracy depends on the timer resolution. Without this, stable 250 FPS on Windows 11 needed
+// tools like ISLC.
 dvar_t* com_timerResolution = NULL;
 
 // Values are in 100ns units
@@ -35,11 +35,10 @@ static bool timer_firstFrame = true;
 
 
 /**
- * Windows 11 may ignore timer resolution requests of a process when it decides to power-throttle it.
- * When disabled, opt out of it (and of EcoQoS), so the requested timer resolution is always honored.
- * When enabled, let the system decide again (default behavior).
+ * Windows 11 may slow down a process and ignore its timer resolution requests when it decides to power-throttle it
+ * (it thinks the process is in the background). The game always opts out of it (and of EcoQoS).
  */
-static void timer_setPowerThrottling(bool disable) {
+static void timer_disablePowerThrottling() {
     // Available since Windows 8
     SetProcessInformation_t pSetProcessInformation = (SetProcessInformation_t)(void*)GetProcAddress(GetModuleHandleA("kernel32.dll"), "SetProcessInformation");
     if (pSetProcessInformation == NULL) {
@@ -48,16 +47,7 @@ static void timer_setPowerThrottling(bool disable) {
 
     timer_powerThrottlingState_t state;
     state.Version = TIMER_POWER_THROTTLING_CURRENT_VERSION;
-    state.ControlMask = 0; // 0 = system manages throttling
     state.StateMask = 0;   // 0 = throttling is disabled for the flags in ControlMask
-
-    if (!disable) {
-        if (!pSetProcessInformation(GetCurrentProcess(), TIMER_PROCESS_POWER_THROTTLING, &state, sizeof(state))) {
-            Com_Printf("Timer: error resetting power throttling: %lu\n", GetLastError());
-        }
-        return;
-    }
-
     state.ControlMask = TIMER_POWER_THROTTLING_EXECUTION_SPEED | TIMER_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION;
     if (pSetProcessInformation(GetCurrentProcess(), TIMER_PROCESS_POWER_THROTTLING, &state, sizeof(state))) {
         Com_Printf("Timer: power throttling disabled.\n");
@@ -121,9 +111,8 @@ static void timer_setResolution(bool enable) {
 }
 
 static void timer_apply() {
-    bool enable = com_timerResolution->value.boolean;
-    timer_setPowerThrottling(enable);
-    timer_setResolution(enable);
+    timer_disablePowerThrottling();
+    timer_setResolution(com_timerResolution->value.boolean);
 }
 
 
@@ -142,7 +131,5 @@ void timer_frame() {
 void timer_init() {
     com_timerResolution = Dvar_RegisterBool("com_timerResolution", true, (dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
-    if (com_timerResolution->value.boolean) {
-        timer_apply();
-    }
+    timer_apply();
 }
