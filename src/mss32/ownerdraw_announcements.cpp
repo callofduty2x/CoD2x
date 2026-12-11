@@ -261,7 +261,7 @@ static bool ownerdraw_announcements_handleEventsKey(menuDef_t* menu, int key, in
         return false;
 
     float x, y;
-    ownerdraw_text_md_getCursor(&x, &y);
+    drawing_getMenuCursor(&x, &y);
     if (!slider.rect.contains(x, y))
         return false;
 

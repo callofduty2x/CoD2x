@@ -117,6 +117,22 @@ static void debug_input_error(const char* format, ...) {
     debug_pipe_commandError(msg);
 }
 
+/** True if s is a number with an optional fraction ("250", "250.5", "-3.25"). */
+static bool debug_input_isDecimal(const char* s) {
+    bool digits = false, dot = false;
+    if (*s == '-')
+        s++;
+    for (; *s; s++) {
+        if (*s == '.' && !dot)
+            dot = true;
+        else if (isdigit((unsigned char)*s))
+            digits = true;
+        else
+            return false;
+    }
+    return digits;
+}
+
 static bool debug_input_isNumber(const char* s) {
     if (*s == '-') {
         s++;
@@ -702,7 +718,7 @@ static itemDef_t* debug_input_findItem(const char* wanted) {
 // click <item> [keyname] / click <x> <y> [keyname]
 static void debug_input_cmdClick() {
     if (Cmd_Argc() < 2) {
-        debug_input_error("usage: click <item name or text> [key=MOUSE1], click <x> <y> [key=MOUSE1]   (x y in 640x480, see menus)");
+        debug_input_error("usage: click <item name or text> [key=MOUSE1], click <x> <y> [key=MOUSE1]   (x y in 640x480 with fractions, see menus)");
         return;
     }
     if (!(cls_keyCatchers & KEYCATCH_UI)) {
@@ -712,9 +728,9 @@ static void debug_input_cmdClick() {
 
     float x, y;
     int keyArg;
-    if (Cmd_Argc() >= 3 && debug_input_isNumber(Cmd_Argv(1)) && debug_input_isNumber(Cmd_Argv(2))) {
-        x = (float)atoi(Cmd_Argv(1));
-        y = (float)atoi(Cmd_Argv(2));
+    if (Cmd_Argc() >= 3 && debug_input_isDecimal(Cmd_Argv(1)) && debug_input_isDecimal(Cmd_Argv(2))) {
+        x = (float)atof(Cmd_Argv(1));
+        y = (float)atof(Cmd_Argv(2));
         keyArg = 3;
     } else {
         itemDef_t* item = debug_input_findItem(Cmd_Argv(1));
@@ -733,10 +749,10 @@ static void debug_input_cmdClick() {
         return;
     }
 
-    Mouse_SetMenuCursorPos((int)x, (int)y);    // also updates the hover (focus) of the items under the cursor
+    Mouse_SetMenuCursorPos(x, y);    // also updates the hover (focus) of the items under the cursor
     Sys_QueEvent(0, SE_KEY, key, 1, 0, NULL);
     Sys_QueEvent(0, SE_KEY, key, 0, 0, NULL);
-    Com_Printf("click %.0f %.0f\n", x, y);
+    Com_Printf("click %g %g\n", x, y);
 }
 
 

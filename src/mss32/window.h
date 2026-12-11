@@ -3,7 +3,8 @@
 
 #include <windows.h>
 
-void Mouse_SetMenuCursorPos(int x, int y);
+void Mouse_SetMenuCursorPos(float x, float y);
+void window_getMenuCursor(float* x, float* y);
 
 void window_frame();
 void window_rendered();

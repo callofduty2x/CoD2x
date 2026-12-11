@@ -40,7 +40,6 @@ void ownerdraw_text_md_draw(textMd_t* view, const ownerDraw_t& draw, float backg
 float ownerdraw_text_md_getHeight(textMd_t* view, const ownerDraw_t& draw);
 bool ownerdraw_text_md_handleKey(textMd_t* view, menuDef_t* menu, int key, int down);
 bool ownerdraw_text_md_scroll(textMd_t* view, float delta);
-void ownerdraw_text_md_getCursor(float* x, float* y);
 
 // Menu item with a markdown text (ownerdraw 501)
 void ownerdraw_text_md_itemDraw(const ownerDraw_t& draw);

@@ -4,12 +4,14 @@
 
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
+#include "../shared/cod2_menu.h"
 #include "demo.h"
 #include "error.h"
 #include "fpstune.h"
 #include "lagometer.h"
 #include "radar.h"
 #include "text.h"
+#include "window.h"
 #include "xray.h"
 #include "../shared/cod2_entity.h"
 #include "../shared/game.h"
@@ -857,6 +859,15 @@ void drawing_end(int num) {
 }
 
 
+
+/** Cursor of the UI menus in real screen pixels, with the precision of a pixel (window_getMenuCursor). */
+void drawing_getMenuCursor(float* x, float* y)
+{
+    // The cursor is drawn with the fullscreen aligns (UI_Refresh)
+    float w = 0.0f, h = 0.0f;
+    window_getMenuCursor(x, y);
+    CalcScreenPlacement(x, y, &w, &h, HORIZONTAL_ALIGN_FULLSCREEN, VERTICAL_ALIGN_FULLSCREEN);
+}
 
 /** Called every frame on frame start. */
 void drawing_frame() {

@@ -152,16 +152,6 @@ static bool ownerdraw_text_md_isVisible(const textMd_t* view)
     return ownerdraw_text_md_frameCount - view->drawFrame <= 1;
 }
 
-/** Cursor of the UI menus in real screen pixels. */
-void ownerdraw_text_md_getCursor(float* x, float* y)
-{
-    // The cursor is drawn with the fullscreen aligns (UI_Refresh)
-    float w = 0.0f, h = 0.0f;
-    *x = (float)ui_displayContext->cursorx;
-    *y = (float)ui_displayContext->cursory;
-    CalcScreenPlacement(x, y, &w, &h, HORIZONTAL_ALIGN_FULLSCREEN, VERTICAL_ALIGN_FULLSCREEN);
-}
-
 // Color of a focused menu item: pulses between the focusColor of the menu and 80 % of it.
 // The same as the engine does for the text of the item under the cursor (Item_TextColor in Quake 3, 0x0053f1e0).
 static void ownerdraw_text_md_getFocusColor(itemDef_t* item, float* out)
@@ -278,7 +268,7 @@ void ownerdraw_text_md_draw(textMd_t* view, const ownerDraw_t& draw, float backg
     // The mouse is for the menu that gets the keys, not for a text that slides
     bool focused = item && item->parent && Menu_GetFocused(ui_displayContext) == item->parent && view->offsetX == 0.0f;
     view->input.hasCursor = focused;
-    ownerdraw_text_md_getCursor(&view->input.cursorX, &view->input.cursorY);
+    drawing_getMenuCursor(&view->input.cursorX, &view->input.cursorY);
     if (focused)
         ownerdraw_text_md_getFocusColor(item, view->input.focusColor);
 
@@ -363,7 +353,7 @@ bool ownerdraw_text_md_handleKey(textMd_t* view, menuDef_t* menu, int key, int d
         return false;
 
     float x, y;
-    ownerdraw_text_md_getCursor(&x, &y);
+    drawing_getMenuCursor(&x, &y);
     if (!view->rect.contains(x, y))
         return false;
 

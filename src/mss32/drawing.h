@@ -262,6 +262,8 @@ inline int CG_DrawBigDevString(float x, float y, const char* text, float alpha, 
     return CG_DrawDevString(y, color, align, 0, text, bigDevFont);
 }
 
+void drawing_getMenuCursor(float* x, float* y);
+
 void drawing_frame();
 void drawing_init();
 void drawing_patch();

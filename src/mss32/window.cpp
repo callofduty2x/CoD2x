@@ -8,6 +8,7 @@
 #include "rinput.h"
 #include "demo.h"
 #include "charset.h"
+#include "drawing.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_menu.h"
@@ -82,15 +83,45 @@ void Mouse_ActivateIngameCursor()
 }
 
 
-void Mouse_SetMenuCursorPos(int x, int y) {
+// The cursor of the menus with fractions of the 640x480 units: it moves by real pixels. The engine keeps it in whole units
+// (cursorx / cursory of the display context - 2.5 pixels of a 1600 wide screen); they are set from it for the items under
+// the cursor (hover, clicks). CoD2x draws the cursor and reads it (drawing_getMenuCursor: the color picker, the click in an
+// edit field) with the fractions.
+static float window_menuCursorX = 320.0f;
+static float window_menuCursorY = 240.0f;
 
-    menu_cursorX = x;
-    menu_cursorY = y;
+/** The cursor of the menus in 640x480 units with fractions. Follows the whole units when something else moved them. */
+void window_getMenuCursor(float* x, float* y) {
+    if ((int)window_menuCursorX != menu_cursorX || (int)window_menuCursorY != menu_cursorY) {
+        window_menuCursorX = (float)menu_cursorX;
+        window_menuCursorY = (float)menu_cursorY;
+    }
+    *x = window_menuCursorX;
+    *y = window_menuCursorY;
+}
+
+/** Moves the cursor of the menus (640x480 units with fractions) and updates the items under it. */
+void Mouse_SetMenuCursorPos(float x, float y) {
+    window_menuCursorX = x;
+    window_menuCursorY = y;
+    menu_cursorX = (int)x;
+    menu_cursorY = (int)y;
 
     if (menu_loaded) {
         // Original function to process mouse movement
-        Display_MouseMove(ui_displayContext, nullptr, x, y);
+        Display_MouseMove(ui_displayContext, nullptr, menu_cursorX, menu_cursorY);
     }
+}
+
+/**
+ * Called instead of UI_DrawHandlePic in UI_Refresh for the cursor of the menus (32 x 32 units around the cursor, the
+ * fullscreen aligns): drawn at the place with the fractions, so it moves by real pixels.
+ */
+// 00546620    void UI_DrawHandlePic(float x, float y, float w, float h, int horzAlign @ edi, int vertAlign @ ebx, float* color, void* shader)
+static void window_drawMenuCursor(float x, float y, float w, float h, float* color, void* shader) {
+    float cursorX, cursorY;
+    window_getMenuCursor(&cursorX, &cursorY);
+    UI_DrawHandlePic(cursorX - w / 2.0f, cursorY - h / 2.0f, w, h, HORIZONTAL_ALIGN_FULLSCREEN, VERTICAL_ALIGN_FULLSCREEN, color, shader);
 }
 
 
@@ -124,8 +155,10 @@ void Mouse_ProcessMovement() {
                 menu_cursorY = 240;
             }
             // Get last menu cursor and translate it to monitor coordinates
-            cursorPoint.x += clientRect.left + (menu_cursorX * (clientRect.right - clientRect.left)) / 640;
-            cursorPoint.y += clientRect.top + (menu_cursorY * (clientRect.bottom - clientRect.top)) / 480;
+            float menuX, menuY;
+            window_getMenuCursor(&menuX, &menuY);
+            cursorPoint.x += clientRect.left + (int)(menuX * (clientRect.right - clientRect.left) / 640.0f);
+            cursorPoint.y += clientRect.top + (int)(menuY * (clientRect.bottom - clientRect.top) / 480.0f);
 
             SetCursorPos(cursorPoint.x, cursorPoint.y);
             return;
@@ -138,12 +171,12 @@ void Mouse_ProcessMovement() {
         }
 
         // Scale the cursor position to the game window resolution
-        // So if width is 1280 and cursor is at 1280, it will be 640 in 640x480 resolution
-        int newMenuX = (cursorRelativePoint.x * 640) / (clientRect.right - clientRect.left);
-        int newMenuY = (cursorRelativePoint.y * 480) / (clientRect.bottom - clientRect.top);
+        // So if width is 1280 and cursor is at 1280, it will be 640 in 640x480 resolution (with fractions: the pixel)
+        float newMenuX = cursorRelativePoint.x * 640.0f / (clientRect.right - clientRect.left);
+        float newMenuY = cursorRelativePoint.y * 480.0f / (clientRect.bottom - clientRect.top);
 
         // Cursor is outside window
-        bool isInsideWindow = newMenuX >= 0 && newMenuX <= 640 && newMenuY >= 0 && newMenuY <= 480;
+        bool isInsideWindow = newMenuX >= 0.0f && newMenuX <= 640.0f && newMenuY >= 0.0f && newMenuY <= 480.0f;
         if (isInsideWindow && !mouse_ingameMouseActive) {
             Mouse_ActivateIngameCursor(); // activate ingame cursor, hide system cursor
             mouse_ingameMouseActive = 1;
@@ -157,9 +190,9 @@ void Mouse_ProcessMovement() {
                 Com_Printf("Show system cursor\n");
         }
 
-        bool isCloseToWindow = newMenuX >= -20 && newMenuX <= 660 && newMenuY >= -20 && newMenuY <= 500;
-        if (m_debug->value.boolean && (menu_cursorX != newMenuX || menu_cursorY != newMenuY) && isCloseToWindow) {
-            Com_Printf("New menu cursor: (%d %d) (source: system)\n", newMenuX, newMenuY);
+        bool isCloseToWindow = newMenuX >= -20.0f && newMenuX <= 660.0f && newMenuY >= -20.0f && newMenuY <= 500.0f;
+        if (m_debug->value.boolean && (menu_cursorX != (int)newMenuX || menu_cursorY != (int)newMenuY) && isCloseToWindow) {
+            Com_Printf("New menu cursor: (%.2f %.2f) (source: system)\n", newMenuX, newMenuY);
         }
 
         Mouse_SetMenuCursorPos(newMenuX, newMenuY);
@@ -228,14 +261,20 @@ void Mouse_ProcessMovement() {
 
         if (in_menu) {
 
-            int newMenuX = menu_cursorX + x_offset;
-            int newMenuY = menu_cursorY + y_offset;
-            
+            // CoD2x: a step of the mouse moves the cursor by one real pixel (a fraction of the 640x480 units), like the
+            // cursor of Windows - vanilla moved it by one unit (2.5 pixels of a 1600 wide screen)
+            float menuX, menuY;
+            window_getMenuCursor(&menuX, &menuY);
+            int width = clientRect.right - clientRect.left;
+            int height = clientRect.bottom - clientRect.top;
+            float newMenuX = menuX + (width > 0 ? x_offset * 640.0f / width : (float)x_offset);
+            float newMenuY = menuY + (height > 0 ? y_offset * 480.0f / height : (float)y_offset);
+
             // Make sure the cursor is inside the window
-            if (newMenuX < 0) newMenuX = 0;
-            else if (newMenuX > 640) newMenuX = 640;
-            if (newMenuY < 0) newMenuY = 0;
-            else if (newMenuY > 480) newMenuY = 480;
+            if (newMenuX < 0.0f) newMenuX = 0.0f;
+            else if (newMenuX > 640.0f) newMenuX = 640.0f;
+            if (newMenuY < 0.0f) newMenuY = 0.0f;
+            else if (newMenuY > 480.0f) newMenuY = 480.0f;
 
             Mouse_SetMenuCursorPos(newMenuX, newMenuY);
 
@@ -713,4 +752,7 @@ void window_patch() {
     patch_call(0x0040932e, (unsigned int)&Mouse_Loop);
     patch_call(0x0040f787, (unsigned int)&Mouse_Loop);
     patch_call(0x0043512e, (unsigned int)&Mouse_Loop);
+
+    // UI_Refresh: the cursor of the menus at its place with the fractions
+    patch_call(0x005325b3, (unsigned int)&window_drawMenuCursor);
 }
