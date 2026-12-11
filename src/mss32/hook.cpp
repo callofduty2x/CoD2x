@@ -165,6 +165,7 @@ void hook_Com_Frame()
     vmix_frame();
     timer_frame();
     frame_limiter_frame();
+    affinity_frame();
     debug_pipe_frame();     // last: a Com_Error in a pipe command does not skip the other modules (debug builds only)
 
     // Call the original function

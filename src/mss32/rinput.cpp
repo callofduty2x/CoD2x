@@ -2,6 +2,7 @@
 
 #include "shared.h"
 #include "../shared/cod2_dvars.h"
+#include "../shared/cod2_client.h"
 
 
 dvar_t*             m_rinput;
@@ -25,8 +26,6 @@ int                 rinput_sampleIndex = 0;
 long                rinput_totalInputCount = 0;  // Rolling sum of last 10 updates
 long                rinput_lastTotalCount = 0;  // Tracks total input messages seen so far
 LONGLONG            rinput_frequency = 0;
-
-#define win_hwnd    (*((HWND*)0x00d7713c))
 
 
 
