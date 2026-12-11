@@ -58,6 +58,7 @@
 #include "module_detection.h"
 #include "xray.h"
 #include "dvar_print.h"
+#include "crosshair.h"
 #include "../shared/iwd.h"
 #include "../shared/common.h"
 #include "../shared/server.h"
@@ -274,6 +275,7 @@ void hook_CL_Init() {
     font_init();
     radar_init();
     teamcolor_init();
+    crosshair_init();
     ownerdraw_color_picker_init();
     demo_init();
     vmix_init();
@@ -411,6 +413,7 @@ bool hook_patch() {
     menu_dvar_patch();
     menu_list_patch();
     teamcolor_patch();
+    crosshair_patch();
     charset_patch();
     chat_patch();
     editfield_patch();
