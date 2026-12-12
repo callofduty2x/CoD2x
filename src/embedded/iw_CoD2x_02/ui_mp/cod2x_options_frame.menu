@@ -1,0 +1,240 @@
+// CoD2x: the frame of the Options menu (options_multi): the title and the tabs in the top bar (the background picture is
+// dimmed by ui_background_dim of ui_mp/background.menu), the information about the row under the cursor (ownerdraw 406)
+// and the preview on the right side, the warning when the changes are not saved. It opens the first section; Back and ESC
+// of a section close it.
+// The name is the one of the Multiplayer Options of the game: the main menu and the CD key menu open it.
+
+// A tab of the top bar: runs pScript (forgets a change that was not applied: ui_options_apply 0), closes the open section and
+// opens the first one of the tab (pFirst). Its lit copy is drawn while a section of the tab is open (ui_options_tab, the name
+// of the tab as a string).
+#define OPTIONS_TAB_EX(pX, pText, pTabString, pFirst, pScript) \
+	itemDef \
+	{ \
+		name options_tab \
+		type ITEM_TYPE_BUTTON \
+		text pText \
+		rect pX 30 78 22 0 0 \
+		textstyle OPTIONS_ITEM_TEXT_STYLE \
+		textalign ITEM_ALIGN_CENTER \
+		textalignx 39 \
+		textaligny 16 \
+		textscale .27 \
+		style WINDOW_STYLE_FILLED \
+		border 1 \
+		bordersize 1 \
+		bordercolor OPTIONS_TAB_BORDERCOLOR \
+		backcolor OPTIONS_TAB_BACKCOLOR \
+		forecolor OPTIONS_TAB_COLOR \
+		visible 1 \
+		mouseEnter { play "mouse_over"; } \
+		action { play "mouse_click"; pScript OPTIONS_CLOSE_SECTIONS open pFirst; } \
+	} \
+	itemDef \
+	{ \
+		name options_tab_active \
+		text pText \
+		rect pX 30 78 22 0 0 \
+		textstyle OPTIONS_ITEM_TEXT_STYLE \
+		textalign ITEM_ALIGN_CENTER \
+		textalignx 39 \
+		textaligny 16 \
+		textscale .27 \
+		style WINDOW_STYLE_FILLED \
+		border 1 \
+		bordersize 1 \
+		bordercolor OPTIONS_TAB_BORDERCOLOR \
+		backcolor OPTIONS_TAB_ACTIVE_BACKCOLOR \
+		forecolor OPTIONS_TAB_ACTIVE_COLOR \
+		visible 1 \
+		dvarTest "ui_options_tab" \
+		showDvar { pTabString } \
+		decoration \
+	}
+
+#define OPTIONS_TAB(pX, pText, pTabString, pFirst) \
+	OPTIONS_TAB_EX(pX, pText, pTabString, pFirst, setdvar ui_options_apply "0";)
+
+menuDef
+{
+	name options_multi
+	fullScreen 0
+	rect 0 0 640 480
+	focusColor GLOBAL_FOCUSED_COLOR
+	soundloop ""
+	onOpen
+	{
+		setdvar ui_logo_show "0";
+		setdvar ui_background_dim "1";	// the background picture dimmed (ui_mp/background.menu)
+		setdvar ui_showGame "0";		// Show Game off (menu_background.cpp)
+		setdvar ui_background_gradient_show "1";
+		setdvar ui_version_show "1";	// the version and language buttons of cod2x_footer (ui_mp/main.menu)
+		setdvar ui_options_apply "0";
+		open options_game_general;
+	}
+	onClose
+	{
+		OPTIONS_CLOSE_SECTIONS
+		setdvar ui_logo_show "1";
+		setdvar ui_background_dim "0";
+		setdvar ui_showGame "0";
+		open main_text;
+	}
+	onESC
+	{
+		close options_multi;
+	}
+
+	itemDef
+	{
+		type ITEM_TYPE_TEXT
+		origin HEADER_ORIGIN
+		forecolor 1 1 1 1
+		text "@MENU_OPTIONS"
+		textfont UI_FONT_NORMAL
+		textscale HEADER_SIZE
+		visible 1
+		decoration
+	}
+
+	// Tabs. Graphics loads the ui_ copies of the settings that are applied by Apply (vid_restart).
+	OPTIONS_TAB(202, "@COD2X_GAME", "game", options_game_general)
+	OPTIONS_TAB(285, "@MENU_CONTROLS", "controls", options_controls_look)
+	OPTIONS_TAB(368, "@COD2X_INTERFACE", "interface", options_interface_hud)
+	OPTIONS_TAB_EX(451, "@MENU_GRAPHICS", "graphics", options_graphics_display, setdvar ui_options_apply "0"; exec "exec ui_mp/cod2x_graphics.cfg";)
+	OPTIONS_TAB(534, "@COD2X_AUDIO", "audio", options_audio)
+
+	// Preview of the section (ui_options_previewShown: ui_options_preview, "0" with Show Game - menu_background.cpp): 1 = HUD,
+	// 2 = console, 3 = the player name (below)
+	itemDef
+	{
+		name options_preview_hud
+		ownerdraw 404 // UI_OWNERDRAW_COD2X_HUD_PREVIEW
+		rect OPTIONS_PANEL_X 82 OPTIONS_PANEL_WIDTH 186
+		dvarTest "ui_options_previewShown"
+		showDvar { "1" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name options_preview_console
+		ownerdraw 405 // UI_OWNERDRAW_COD2X_CONSOLE_PREVIEW
+		rect OPTIONS_PANEL_X 82 OPTIONS_PANEL_WIDTH 186
+		dvarTest "ui_options_previewShown"
+		showDvar { "2" }
+		visible 1
+		decoration
+	}
+
+	// Player Name (preview 3): the name as the scoreboard shows it
+	itemDef
+	{
+		name options_name_preview
+		rect OPTIONS_PANEL_X 82 OPTIONS_PANEL_WIDTH 42
+		style WINDOW_STYLE_FILLED
+		backcolor 0 0 0 .55
+		dvarTest "ui_options_previewShown"
+		showDvar { "3" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name options_name_preview
+		type ITEM_TYPE_TEXT
+		text "@COD2X_PREVIEW"
+		rect 390 88 232 12
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_LEFT
+		textalignx 0
+		textaligny 10
+		textscale .21
+		forecolor OPTIONS_HEADING_COLOR
+		dvarTest "ui_options_previewShown"
+		showDvar { "3" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name options_name_preview
+		type ITEM_TYPE_TEXT
+		dvar "ui_name"
+		rect 390 104 232 12
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_LEFT
+		textalignx 0
+		textaligny 10
+		textscale .3
+		forecolor 1 1 1 1
+		dvarTest "ui_options_previewShown"
+		showDvar { "3" }
+		visible 1
+		decoration
+	}
+
+	// The description of the row under the cursor, how it is applied, its cvar and why it is grayed out (ownerdraw 406,
+	// ownerdraw_options_info.cpp): under the preview, or at the top without one
+	itemDef
+	{
+		name options_info
+		ownerdraw 406 // UI_OWNERDRAW_COD2X_OPTIONS_INFO
+		rect OPTIONS_PANEL_X 278 OPTIONS_PANEL_WIDTH 128
+		textalignx 0
+		textaligny 0
+		textscale .2
+		forecolor .85 .85 .8 1
+		dvarTest "ui_options_previewShown"
+		showDvar { "1"; "2" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name options_info
+		ownerdraw 406 // UI_OWNERDRAW_COD2X_OPTIONS_INFO
+		rect OPTIONS_PANEL_X 134 OPTIONS_PANEL_WIDTH 272
+		textalignx 0
+		textaligny 0
+		textscale .2
+		forecolor .85 .85 .8 1
+		dvarTest "ui_options_previewShown"
+		showDvar { "3" }
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name options_info
+		ownerdraw 406 // UI_OWNERDRAW_COD2X_OPTIONS_INFO
+		rect OPTIONS_PANEL_X 82 OPTIONS_PANEL_WIDTH 324
+		textalignx 0
+		textaligny 0
+		textscale .2
+		forecolor .85 .85 .8 1
+		dvarTest "ui_options_previewShown"
+		hideDvar { "1"; "2"; "3" }
+		visible 1
+		decoration
+	}
+
+	// The changes are not saved to the config (com_writeConfig 0, iwd.cpp): a warning under every page
+	itemDef
+	{
+		name options_config_warning
+		type ITEM_TYPE_TEXT
+		text "@COD2X_CONFIG_NOT_SAVED"
+		rect OPTIONS_PANEL_X 420 OPTIONS_PANEL_WIDTH 24
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		textalign ITEM_ALIGN_LEFT
+		textalignx 0
+		textaligny 12
+		textscale .18
+		forecolor 1 .6 .25 1
+		autowrapped
+		dvarTest "com_writeConfig"
+		showDvar { "0" }
+		visible 1
+		decoration
+	}
+}

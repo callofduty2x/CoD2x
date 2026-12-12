@@ -259,6 +259,17 @@ inline menuDef_t* Menu_GetFocused(displayContextDef_t* dc) {
 }
 
 /**
+ * Opens the loaded menu with the name in the display context (the UI menus: ui_displayContext). Returns 0 when no menu
+ * has the name. The menus get the keys only with KEYCATCH_UI (CL_SetKeyCatchers).
+ */
+// 0053e600    int32_t Menus_OpenByName(char* name @ eax, void* dc @ esi)
+inline int Menus_OpenByName(const char* name, displayContextDef_t* dc) {
+    int result;
+    ASM_CALL(RETURN(result), 0x0053e600, 0, EAX(name), ESI(dc));
+    return result;
+}
+
+/**
  * Runs a script of a menu item (the text of its action, mouseEnter, onFocus, ...): the commands separated by ';' are
  * looked up in the command list of the menus (play, open, close, setdvar, exec, ...) and executed with the item,
  * an unknown command is passed to the uiScript handler. Does nothing when the item or the script is NULL or empty.
@@ -317,6 +328,16 @@ inline const char* String_Alloc(const char* p) {
 // 00543840    int32_t KeywordHash_Key(char* keyword @ esi)
 inline int KeywordHash_Key(const char* keyword) {
     ASM_CALL_RETURN(int, 0x00543840, 0, ESI(keyword));
+}
+
+/**
+ * The text of a localized string in the language of the game, by its reference without the "@" ("MENU_OPTIONS"). A
+ * reference that is not found gives the reference (or "UNLOCALIZED(...)" with loc_warnings). The text is in a static buffer
+ * of the engine for a reference that is not found, else in the string table.
+ */
+// 00539770    char* UI_SafeTranslateString(char* reference @ eax)
+inline const char* UI_SafeTranslateString(const char* reference) {
+    ASM_CALL_RETURN(const char*, 0x00539770, 0, EAX(reference));
 }
 
 #endif

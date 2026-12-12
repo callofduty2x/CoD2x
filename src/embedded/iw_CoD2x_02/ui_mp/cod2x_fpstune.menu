@@ -1,0 +1,61 @@
+// CoD2x: the buttons of the command fpstune (Find Best Settings, src/mss32/fpstune.cpp) in a bar under its table and over
+// the panel of the lagometer recording (at the bottom while it measures) - the table drawn by fpstune ends at about y 322
+// while it measures and y 378 with the result, the panel starts at about y 410. The menu is opened by fpstune over the
+// game while the player is in the map of the tuning, so the player has the cursor. ui_fpstune chooses the buttons:
+// 1 = measuring (Cancel), 2 = result without a change (Close, Run Again), 3 = result with changed settings (Save, Restore,
+// Run Again).
+
+// A button: its name, x, text, the values of ui_fpstune it is shown with and the command of fpstune it runs
+#define FPSTUNE_BUTTON(pName, pX, pText, pStates, pCommand) \
+	itemDef \
+	{ \
+		name pName \
+		text pText \
+		type ITEM_TYPE_BUTTON \
+		textscale .3 \
+		style UI_BUTTON_STYLE \
+		textstyle UI_BUTTON_TEXT_STYLE \
+		rect pX 3 100 20 0 0 \
+		textalign 1 \
+		textalignx 50 \
+		textaligny 15 \
+		textfont UI_FONT_NORMAL \
+		forecolor UI_BUTTON_TEXT_COLOR \
+		backcolor UI_BUTTON_BACK_COLOR \
+		border UI_BUTTON_BORDER \
+		bordercolor UI_BUTTON_BORDER_COLOR \
+		visible 1 \
+		dvarTest "ui_fpstune" \
+		showDvar { pStates } \
+		mouseEnter { setitemcolor pName backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; } \
+		mouseExit { setitemcolor pName backcolor UI_BUTTON_BACK_COLOR } \
+		action { play "mouse_click"; exec pCommand; } \
+	}
+
+menuDef
+{
+	name cod2x_fpstune
+	fullscreen 0
+	rect 0 383 640 26
+	focusColor GLOBAL_FOCUSED_COLOR
+	// ESC does nothing: the menu stays (fpstune opens it again when it is closed)
+	onESC { setdvar ui_fpstune_esc "1"; }
+
+	itemDef
+	{
+		rect 0 0 640 26 HORIZONTAL_ALIGN_FULLSCREEN VERTICAL_ALIGN_FULLSCREEN
+		style WINDOW_STYLE_FILLED
+		backcolor 0 0 0 .75
+		visible 1
+		decoration
+	}
+
+	FPSTUNE_BUTTON(fpstune_cancel, 270, "@MENU_CANCEL", "1", "fpstune cancel")
+
+	FPSTUNE_BUTTON(fpstune_close, 215, "@MENU_CLOSE", "2", "fpstune")
+	FPSTUNE_BUTTON(fpstune_again2, 325, "@COD2X_RUN_AGAIN", "2", "fpstune again")
+
+	FPSTUNE_BUTTON(fpstune_save, 160, "@MENU_SAVE", "3", "fpstune")
+	FPSTUNE_BUTTON(fpstune_restore, 270, "@COD2X_RESTORE", "3", "fpstune restore")
+	FPSTUNE_BUTTON(fpstune_again3, 380, "@COD2X_RUN_AGAIN", "3", "fpstune again")
+}

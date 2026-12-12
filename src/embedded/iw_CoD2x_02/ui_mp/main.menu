@@ -348,7 +348,7 @@
 		itemDef 
 		{
 			name		options
-			text		"@COD2X_GAME_SETTINGS" // CoD2x: Multiplayer Options of the game, with more sections
+			text		"@MENU_OPTIONS" // CoD2x: the Options of the multiplayer (vanilla: Multiplayer Options and Options)
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY	
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
@@ -374,42 +374,14 @@
 				
 				close mods_menu;
 				setdvar ui_cod2x_show "0";
-				// CoD2x: Game Settings has sections on the right side like Options (ui_mp/options_multi.menu): the buttons of
-				// this menu are closed first (closing them closes options_multi), then its first section is opened
+				// CoD2x: the Options (ui_mp/options_multi.menu) open their first section themselves; the buttons of this menu
+				// are closed first (closing them closes options_multi)
 				close main_text;
 				open options_multi;
-				open options_multi_general;
 				// CoD2x: End
-			} 
-		}		
-		itemDef 
-		{
-			name		options
-			text		"@MENU_OPTIONS"
-			type		ITEM_TYPE_BUTTON
-			style		WINDOW_STYLE_EMPTY	
-			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		MAIN_RECT_X 310 MAIN_RECT_WIDTH MAIN_RECT_HEIGHT MAIN_RECT_HORZALIGN MAIN_RECT_VERTALIGN
-			textalign	MAIN_TEXTALIGN
-			textscale	MAIN_TEXTSCALE		
-			textalignx	MAIN_TEXTALIGN_X
-			textaligny	MAIN_TEXTALIGN_Y
-			forecolor	MAIN_FORECOLOR
-			visible		1
-			textfont	UI_FONT_NORMAL
-			mouseEnter 
-			{
-				play "mouse_over";
 			}
-			action 
-			{
-				close mods_menu;
-				close main_text;
-				open options_menu;
-				play "mouse_click"; 
-//				open control_menu;
-			} 
 		}
+		// CoD2x: the vanilla Options (options_menu, the pages of ui/ shared with the single player) are in the Options above
 
 		itemDef 
 		{
@@ -418,7 +390,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY	
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		MAIN_RECT_X 340 MAIN_RECT_WIDTH MAIN_RECT_HEIGHT MAIN_RECT_HORZALIGN MAIN_RECT_VERTALIGN
+			rect		MAIN_RECT_X 310 MAIN_RECT_WIDTH MAIN_RECT_HEIGHT MAIN_RECT_HORZALIGN MAIN_RECT_VERTALIGN
 			textalign	MAIN_TEXTALIGN
 			textscale	MAIN_TEXTSCALE		
 			textalignx	MAIN_TEXTALIGN_X
@@ -448,7 +420,7 @@
 			type		ITEM_TYPE_BUTTON
 			style		WINDOW_STYLE_EMPTY	
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
-			rect		MAIN_RECT_X 370 MAIN_RECT_WIDTH MAIN_RECT_HEIGHT MAIN_RECT_HORZALIGN MAIN_RECT_VERTALIGN
+			rect		MAIN_RECT_X 340 MAIN_RECT_WIDTH MAIN_RECT_HEIGHT MAIN_RECT_HORZALIGN MAIN_RECT_VERTALIGN
 			textalign	MAIN_TEXTALIGN
 			textscale	MAIN_TEXTSCALE		
 			textalignx	MAIN_TEXTALIGN_X

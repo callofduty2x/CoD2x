@@ -48,6 +48,9 @@
  * The dvar is set by the script of a mod:    self setClientCvar("ui_my_text", "# Rules\n- **No** cheating");
  * or by the menu:                            onOpen { setdvar ui_my_text "# Rules\n- **No** cheating"; }
  *
+ * A value "@REFERENCE" is a localized string, shown in the language of the game:
+ *                                            mouseEnter { setdvar ui_my_text "@MY_DESCRIPTION"; }
+ *
  * The text is short: the value of a dvar is at most 1023 characters long (the engine cuts it), about the same
  * goes for a string in a menu file. Pictures of the text are downloaded only from public hosts
  * (see ownerdraw_web_image.cpp).
@@ -423,8 +426,12 @@ void ownerdraw_text_md_itemDraw(const ownerDraw_t& itemDraw)
     }
     textMd_t* view = &it->second;
 
-    // The value of the dvar can change any time (the same text is kept as it is)
-    ownerdraw_text_md_setText(view, ownerdraw_text_md_newLines(dvarName ? Dvar_GetString(dvarName) : staticText));
+    // The value of the dvar can change any time (the same text is kept as it is). A value "@REFERENCE" is a localized
+    // string: the description panel of the Options menu shows the string of the row under the cursor.
+    const char* text = dvarName ? Dvar_GetString(dvarName) : staticText;
+    if (dvarName && text[0] == '@' && text[1])
+        text = UI_SafeTranslateString(text + 1);
+    ownerdraw_text_md_setText(view, ownerdraw_text_md_newLines(text));
     ownerdraw_text_md_draw(view, draw);
 }
 

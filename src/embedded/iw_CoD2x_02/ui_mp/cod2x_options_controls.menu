@@ -1,0 +1,80 @@
+// CoD2x: Options - Controls: Look, Move, Shoot, Interact (the vanilla pages ui/options_look, _move, _shoot, _misc and the
+// keys of the multiplayer). The keys are loaded by "uiScript loadControls".
+
+// Look: the mouse and the keys of the view. Invert Mouse is ui_mousePitch, the engine sets m_pitch from it.
+OPTIONS_SECTION_EX(options_controls_look, controls, "0", uiScript loadControls;)
+	OPTIONS_TABS_CONTROLS
+	OPTIONS_BIND_STATUS
+	OPTIONS_YESNO_EX(0, "@MENU_INVERT_MOUSE", "ui_mousePitch", "@COD2X_DESCRIPTION_INVERT_MOUSE", action { play "mouse_click"; uiScript update ui_mousePitch; })
+	OPTIONS_BIND(15, "@MENU_LOOK_UP", "+lookup")
+	OPTIONS_BIND(30, "@MENU_LOOK_DOWN", "+lookdown")
+	OPTIONS_BIND(45, "@MENU_MOUSE_LOOK", "+mlook")
+	OPTIONS_BIND(60, "@MENU_CENTER_VIEW", "centerview")
+	OPTIONS_YESNO(75, "@MENU_FREE_LOOK", "cl_freelook", "@COD2X_DESCRIPTION_FREE_LOOK")
+	OPTIONS_YESNO(90, "@MENU_SMOOTH_MOUSE", "m_filter", "@COD2X_DESCRIPTION_SMOOTH_MOUSE")
+	OPTIONS_SLIDER(105, "@MENU_MOUSE_SENSITIVITY", "sensitivity", 1, 0.1, 3, "@COD2X_DESCRIPTION_SENSITIVITY")
+	// sensitivity_MG: the mounted machine guns; sensitivity_scope: a zoomed scope, linearly with the fov of the zoom (mouse.cpp)
+	OPTIONS_SLIDER(120, "@COD2X_MG_SENSITIVITY", "sensitivity_MG", 1, 0.1, 3, "@COD2X_DESCRIPTION_MG_SENSITIVITY")
+	OPTIONS_SLIDER(135, "@COD2X_SCOPE_SENSITIVITY", "sensitivity_scope", 1, 0.1, 3, "@COD2X_DESCRIPTION_SCOPE_SENSITIVITY")
+	// m_rinput: 1 = own thread, like the external Rinput, 2 = in the thread of the game; applied at once
+	OPTIONS_LIST(150, "@COD2X_RAW_INPUT", "m_rinput", "@COD2X_DESCRIPTION_RAW_INPUT", dvarFloatList { "@MENU_OFF" 0 "@COD2X_RAW_INPUT_THREAD" 1 "@COD2X_RAW_INPUT_INTEGRATED" 2 })
+OPTIONS_SECTION_END
+
+OPTIONS_SECTION_EX(options_controls_move, controls, "0", uiScript loadControls;)
+	OPTIONS_TABS_CONTROLS
+	OPTIONS_BIND_STATUS
+	OPTIONS_BIND(0, "@MENU_FORWARD", "+forward")
+	OPTIONS_BIND(15, "@MENU_BACKPEDAL", "+back")
+	OPTIONS_BIND(30, "@MENU_MOVE_LEFT", "+moveleft")
+	OPTIONS_BIND(45, "@MENU_MOVE_RIGHT", "+moveright")
+	OPTIONS_BIND(60, "@MENU_LEAN_LEFT", "+leanleft")
+	OPTIONS_BIND(75, "@MENU_LEAN_RIGHT", "+leanright")
+	OPTIONS_BIND(90, "@MENU_STANDJUMP", "+gostand")
+	OPTIONS_BIND(105, "@MENU_GO_TO_CROUCH", "gocrouch")
+	OPTIONS_BIND(120, "@MENU_GO_TO_PRONE", "goprone")
+	OPTIONS_BIND(135, "@MENU_JUMP_STANCE_UP", "+moveup")
+	OPTIONS_BIND(150, "@MENU_STANCE_DOWN", "lowerstance")
+	OPTIONS_BIND(165, "@MENU_STANCE_UP", "raisestance")
+	OPTIONS_BIND(180, "@MENU_TOGGLE_CROUCH", "togglecrouch")
+	OPTIONS_BIND(195, "@MENU_TOGGLE_PRONE", "toggleprone")
+	OPTIONS_BIND(210, "@MENU_CROUCH", "+movedown")
+	OPTIONS_BIND(225, "@MENU_PRONE", "+prone")
+	OPTIONS_BIND(240, "@MENU_TURN_LEFT", "+left")
+	OPTIONS_BIND(255, "@MENU_TURN_RIGHT", "+right")
+	OPTIONS_BIND(270, "@MENU_STRAFE", "+strafe")
+OPTIONS_SECTION_END
+
+OPTIONS_SECTION_EX(options_controls_shoot, controls, "0", uiScript loadControls;)
+	OPTIONS_TABS_CONTROLS
+	OPTIONS_BIND_STATUS
+	OPTIONS_BIND(0, "@MENU_ATTACK", "+attack")
+	OPTIONS_BIND(15, "@MENU_TOGGLE_AIM_DOWN_THE_SIGHT", "toggleads")
+	OPTIONS_BIND(30, "@MENU_AIM_DOWN_THE_SIGHT", "+speed")
+	OPTIONS_BIND(45, "@MENU_SWITCH_WEAPON", "weapnext")
+	OPTIONS_BIND(60, "@MENU_RELOAD_WEAPON", "+reload")
+	OPTIONS_BIND(75, "@MENU_THROW_FRAG_GRENADE", "+frag")
+	OPTIONS_BIND(90, "@MENU_THROW_SMOKE_GRENADE", "+smoke")
+	OPTIONS_BIND(105, "@MENU_BINOCULARS", "+binoculars")
+	OPTIONS_BIND(120, "@MENU_MELEE_STEADY", "+melee_breath")
+	OPTIONS_BIND(135, "@MENU_MELEE_ATTACK", "+melee")
+	OPTIONS_BIND(150, "@MENU_STEADY_SNIPER_RIFLE", "+holdbreath")
+OPTIONS_SECTION_END
+
+// Interact: the vanilla page and the keys of the multiplayer (chat, votes, weapon menu). The voice chat crashes the game
+// in CoD2x, its key is shown disabled until it is fixed.
+OPTIONS_SECTION_EX(options_controls_interact, controls, "0", uiScript loadControls;)
+	OPTIONS_TABS_CONTROLS
+	OPTIONS_BIND_STATUS
+	OPTIONS_BIND(0, "@MENU_SHOW_OBJECTIVES_SCORES", "+scores")
+	OPTIONS_BIND(15, "@MENU_USE", "+activate")
+	OPTIONS_BIND(30, "@MENU_SCREENSHOT", "screenshotjpeg")
+	OPTIONS_HEADING(45, "@MENU_MULTIPLAYER")
+	OPTIONS_BIND(67, "@MENU_CHAT", "chatmodepublic")
+	OPTIONS_BIND(82, "@MENU_TEAM_CHAT", "chatmodeteam")
+	OPTIONS_BIND(97, "@MENU_QUICK_CHAT", "mp_QuickMessage")
+	OPTIONS_BIND(112, "@MENU_WEAPON_MENU", "openscriptmenu ingame changeweapon")
+	OPTIONS_BIND(127, "@MENU_VOTE_YES", "vote yes")
+	OPTIONS_BIND(142, "@MENU_VOTE_NO", "vote no")
+	// OPTIONS_BIND(157, "@MENU_VOICE_CHAT_BUTTON", "+talk")
+	OPTIONS_LABEL(157, "@MENU_VOICE_CHAT_BUTTON", forecolor OPTIONS_DISABLED_COLOR)
+OPTIONS_SECTION_END

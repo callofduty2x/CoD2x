@@ -8,12 +8,14 @@
  *   ownerdraw 403   Release notes of the CoD2x versions                      ownerdraw_release_notes.cpp
  *   ownerdraw 404   Preview of the HUD settings in the options menu          ownerdraw_hud_preview.cpp
  *   ownerdraw 405   Preview of the console colors in the options menu        ownerdraw_console_preview.cpp
+ *   ownerdraw 406   Information about the row under the cursor in the options ownerdraw_options_info.cpp
  *
  * 501 ..: universal items, also for the menus of mods (they take their content from the dvar of the item)
  *   ownerdraw 501   Markdown text, scrolled, with links                      ownerdraw_text_md.cpp
  *   ownerdraw 502   Picture from the web                                     ownerdraw_web_image.cpp
  *   ownerdraw 503   Color box of a cvar, opens the color picker              ownerdraw_color_picker.cpp
  *   ownerdraw 504   Color picker (of the popup menu cod2x_color_picker)      ownerdraw_color_picker.cpp
+ *   ownerdraw 505   Reset button of a cvar (shown while it is not default)  ownerdraw_reset.cpp
  *
  * The menu item gives the position, size, padding of the text (textalignx / textaligny), text scale, color and
  * visibility.
@@ -28,7 +30,9 @@
 #include "ownerdraw_color_picker.h"
 #include "ownerdraw_console_preview.h"
 #include "ownerdraw_hud_preview.h"
+#include "ownerdraw_options_info.h"
 #include "ownerdraw_release_notes.h"
+#include "ownerdraw_reset.h"
 #include "ownerdraw_text_md.h"
 #include "ownerdraw_web_image.h"
 
@@ -53,10 +57,12 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
         case UI_OWNERDRAW_COD2X_VERSIONS:       ownerdraw_release_notes_drawVersions(draw); return;
         case UI_OWNERDRAW_COD2X_HUD_PREVIEW:    ownerdraw_hud_preview_draw(draw); return;
         case UI_OWNERDRAW_COD2X_CONSOLE_PREVIEW: ownerdraw_console_preview_draw(draw); return;
+        case UI_OWNERDRAW_COD2X_OPTIONS_INFO:   ownerdraw_options_info_draw(draw); return;
         case UI_OWNERDRAW_COD2X_TEXT_MD:        ownerdraw_text_md_itemDraw(draw); return;
         case UI_OWNERDRAW_COD2X_WEB_IMAGE:      ownerdraw_web_image_draw(draw); return;
         case UI_OWNERDRAW_COD2X_COLOR_BOX:      ownerdraw_color_picker_drawBox(draw); return;
         case UI_OWNERDRAW_COD2X_COLOR_PICKER:   ownerdraw_color_picker_drawPicker(draw); return;
+        case UI_OWNERDRAW_COD2X_RESET:          ownerdraw_reset_draw(draw); return;
     }
     // CoD2x: End
 
@@ -92,12 +98,14 @@ void Item_Text_Paint_Win32(void* dc)
 // Quake 3, the functions are not named in the Windows build.
 void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
 {
-    // CoD2x: Mouse and scroll keys over the CoD2x texts (links, scrolling) and the color pickers. The game gives the mouse
-    // wheel only to a list box. Every module gets the key (a released mouse button lets go of a held scrollbar).
+    // CoD2x: Mouse and scroll keys over the CoD2x texts (links, scrolling), the color pickers and the reset buttons (their
+    // click before the row under them). The game gives the mouse wheel only to a list box. Every module gets the key (a
+    // released mouse button lets go of a held scrollbar).
     bool used = ownerdraw_announcements_handleKey(menu, key, down);
     used |= ownerdraw_text_md_itemHandleKey(menu, key, down);
     used |= ownerdraw_release_notes_handleKey(menu, key, down);
     used |= ownerdraw_color_picker_handleKey(menu, key, down);
+    used |= ownerdraw_reset_handleKey(menu, key, down);
     if (used)
         return NULL;
     // CoD2x: End

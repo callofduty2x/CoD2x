@@ -38,7 +38,7 @@ static bool dvar_print_started = false;     // the first frame ran, the game sta
 /** Remembers the cvar of the name and its current value, once in a frame. */
 static void dvar_print_remember(const char* name)
 {
-    // ui_* is the state of the menus (ui_background_gradient_show, ui_gfx_page), set while they are opened and switched -
+    // ui_* is the state of the menus (ui_background_gradient_show, ui_options_section), set while they are opened and switched -
     // not a setting. A ui_ copy of a cvar is printed: the graphics menu edits ui_r_swapinterval, Apply copies it into
     // r_swapinterval.
     if (strncmp(name, "ui_", 3) == 0 && !Dvar_GetDvarByName(name + 3))

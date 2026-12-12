@@ -1,5 +1,6 @@
 /*
- * Preview of the HUD settings in the options menu (ownerdraw 404, the page options_hud of ui_mp/options_multi.menu).
+ * Preview of the HUD settings in the options menu (ownerdraw 404, the frame of the Options shows it for Interface -
+ * HUD, Layout and Colors, ui_mp/cod2x_options_frame.menu).
  *
  * The rect of the menu item is a small 640x480 screen: the compass, the game messages (killfeed), the chat, the FPS,
  * the lagometer (with an example cause of a lag under it, cg_drawLagometerInfo), the crosshair of a weapon

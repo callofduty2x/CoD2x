@@ -62,6 +62,7 @@
 #include "dvar_print.h"
 #include "crosshair.h"
 #include "menu_soundloopdvar.h"
+#include "menu_background.h"
 #include "../shared/iwd.h"
 #include "../shared/common.h"
 #include "../shared/server.h"
@@ -159,6 +160,7 @@ void hook_Com_Frame()
         language_frame();
         competitive_frame();
         cgame_frame();
+        menu_background_frame();
         xray_frame();
         lagometer_frame();
         fpstune_frame();
@@ -289,6 +291,7 @@ void hook_CL_Init() {
     teamcolor_init();
     crosshair_init();
     menu_soundloopdvar_init();
+    menu_background_init();
     ownerdraw_color_picker_init();
     demo_init();
     vmix_init();
@@ -429,6 +432,7 @@ bool hook_patch() {
     teamcolor_patch();
     crosshair_patch();
     menu_soundloopdvar_patch();
+    menu_background_patch();
     fps_patch();
     charset_patch();
     chat_patch();
@@ -469,6 +473,10 @@ bool hook_patch() {
     // Showed when game crashes (file __CoD2MP_s is found)
     patch_nop(0x004664cd, 2);           // 7506 (jne 0x4664d5)  ->  9090 (nop nop)
     patch_jump(0x004664d3, 0x4664fc);   // 7e27 (jle 0x4664fc)  ->  eb27 (jmp 0x4664fc)
+
+
+    // Default of com_maxfps 250 instead of 85 (the default of competitive servers; the reset button of the options sets it)
+    patch_int32(0x004340d1 + 1, 250);   // 004340d1  bf55000000  mov edi, 85 (Com_RegisterDvars)
 
 
     // Turn off "Set Optimal Settings?" and "Recommended Settings Update" dialog

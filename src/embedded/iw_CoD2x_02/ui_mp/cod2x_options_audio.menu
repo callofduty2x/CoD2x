@@ -1,0 +1,30 @@
+// CoD2x: Options - Audio: the volume, the music of the main menu and the sound device (the vanilla page ui/options_sound),
+// and the voice chat (ui_mp/options_voice), shown disabled: it crashes the game in CoD2x (until it is fixed).
+// The quality and the provider are kept in their ui_ copies (set when the page is opened) and applied by Apply: the popup
+// of the game (ui/snd_restart.menu) sets them and restarts the sound.
+
+// The lists of strings are defines: the engine needs their commas, a macro argument can not have them
+#define OPTIONS_LIST_SOUND_PROVIDER dvarStrList { "@MENU_CREATIVE_LABS_EAX_3", "Creative Labs EAX 3 (TM)", "@MENU_CREATIVE_LABS_EAX_2", "Creative Labs EAX 2 (TM)", "@MENU_CREATIVE_LABS_EAX", "Creative Labs EAX (TM)", "@MENU_MILES_FAST_2D_POSITIONAL_AUDIO", "Miles Fast 2D Positional Audio" }
+
+// A row that can not be used: its value in gray, ui_options_disabled is never set
+#define OPTIONS_DISABLED dvarTest "ui_options_disabled" enableDvar { "1" }
+
+OPTIONS_SECTION_EX(options_audio, audio, "0", exec "setfromdvar ui_snd_khz snd_khz"; exec "setfromdvar ui_mss_3d_provider mss_3d_provider";)
+	OPTIONS_SLIDER(0, "@MENU_MASTER_VOLUME", "snd_volume", 0.8, 0, 1, "@COD2X_DESCRIPTION_VOLUME")
+	// The music of the main menu (snd_volumeMainMenu - the soundloopdvar of ui_mp/main.menu, menu_soundloopdvar.cpp):
+	// 0 = no music, 1 = the volume of the game
+	OPTIONS_SLIDER(15, "@COD2X_MENU_MUSIC", "snd_volumeMainMenu", 0, 0, 1, "@COD2X_DESCRIPTION_MENU_MUSIC")
+	OPTIONS_LIST_EX(30, "@MENU_SOUND_QUALITY", "ui_snd_khz", "@COD2X_DESCRIPTION_SOUND_QUALITY", dvarFloatList { "@MENU_11KHZ" 11 "@MENU_22KHZ" 22 "@MENU_44KHZ" 44 }, OPTIONS_ACTION_APPLY)
+	OPTIONS_LIST_EX(45, "@MENU_SOUND_PROVIDER", "ui_mss_3d_provider", "@COD2X_DESCRIPTION_SOUND_PROVIDER", OPTIONS_LIST_SOUND_PROVIDER, OPTIONS_ACTION_APPLY)
+
+	// Voice chat: disabled, it crashes the game in CoD2x
+	OPTIONS_HEADING(60, "@MENU_VOICECHAT")
+	OPTIONS_LABEL(82, "@MENU_VOICE_CHAT_ENABLE", OPTIONS_DISABLED)
+	OPTIONS_GRAY(82, ITEM_TYPE_MULTI, dvar "cl_voice" dvarFloatList { "@MENU_ON" 1 "@MENU_OFF" 0 }, OPTIONS_NO_KEYWORDS)
+	OPTIONS_DISABLED_HOVER(82, "cl_voice", "@COD2X_DESCRIPTION_VOICE", "@COD2X_REASON_VOICE", OPTIONS_NO_KEYWORDS)
+	OPTIONS_SLIDER_EX(97, "@MENU_VOICECHAT_RECORD_LEVEL", "winvoice_mic_reclevel", 65535, 0, 65535, "@COD2X_DESCRIPTION_VOICE", OPTIONS_DISABLED)
+	OPTIONS_DISABLED_HOVER(97, "winvoice_mic_reclevel", "@COD2X_DESCRIPTION_VOICE", "@COD2X_REASON_VOICE", OPTIONS_NO_KEYWORDS)
+
+	// Apply: a listen server is restarted by its own popup
+	OPTIONS_APPLY(uiScript openMenuOnDvar sv_running 1 vid_restart_popmenu_listen; uiScript openMenuOnDvarNot sv_running 1 snd_restart_popmenu;)
+OPTIONS_SECTION_END

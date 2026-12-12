@@ -14,6 +14,7 @@
 #include "../shared/cod2_math.h"
 #include "../shared/cod2_entity.h"
 #include "../shared/cod2_server.h"
+#include "../shared/cod2_menu.h"
 
 /*
  * Command "fpstune": finds the settings of the game process that give the most stable FPS on this computer.
@@ -48,10 +49,17 @@
  *  - "fpstune" closes it and leaves the map
  *  - "fpstune restore" puts the settings from before back
  *  - "fpstune reset" sets the defaults of the game
- * "fpstune" while it measures stops it and puts the settings back.
+ *  - "fpstune again" measures again (the settings found are the ones of the player then)
+ * "fpstune" while it measures stops it and puts the settings back, "fpstune cancel" also leaves the map.
+ *
+ * In the map the menu FPSTUNE_MENU (ui_mp/cod2x_fpstune.menu) is open over the game, so the player has the cursor and
+ * its buttons run these commands: Cancel while it measures; Save (Close when nothing changed), Restore and Run Again
+ * with the result. ui_fpstune chooses the buttons (fpstune_updateMenu). The menu is drawn in every measurement, so
+ * they compare the same; the HUD of cgame (the FPS counter) is not drawn while a menu is open.
  */
 
 #define FPSTUNE_MAP                 "mp_toujane"
+#define FPSTUNE_MENU                "cod2x_fpstune"     // menu with the buttons (ui_mp/cod2x_fpstune.menu)
 #define FPSTUNE_VALUES              4           // values of one setting, the first one is the current value
 #define FPSTUNE_COMBINATIONS        72          // 2 timers * 3 sleep types * 3 priorities * 4 processor choices
 #define FPSTUNE_LOAD_TIMEOUT_MS     120000
@@ -95,6 +103,14 @@ enum {
     FPSTUNE_PRIORITY,
     FPSTUNE_AFFINITY,
     FPSTUNE_SETTINGS
+};
+
+// Buttons of the menu, ui_fpstune
+enum {
+    FPSTUNE_MENU_NONE,          // the menu is closed
+    FPSTUNE_MENU_RUNNING,       // Cancel
+    FPSTUNE_MENU_RESULT,        // Close, Run Again (nothing was changed)
+    FPSTUNE_MENU_CHANGED,       // Save, Restore, Run Again
 };
 
 // Measurements of one combination
@@ -167,6 +183,7 @@ typedef struct {
 } fpstune_setting_t;
 
 static int fpstune_state;
+static dvar_t* ui_fpstune;                  // buttons of the menu, FPSTUNE_MENU_*
 static LONGLONG fpstune_frequency;
 static LONGLONG fpstune_stateTicks;         // start of the state / of a measurement
 static LONGLONG fpstune_lastTicks;          // last frame
@@ -730,7 +747,7 @@ static void fpstune_updateLines()
     } else {
         int left = fpstune_getTimeLeft();
         fpstune_progress = fpstune_totalSeconds > 0 ? 1.0f - (float)left / fpstune_totalSeconds : 0;
-        fpstune_addLine(FPSTUNE_COLOR_TITLE, "FPS TUNE      %i:%02i left      do not touch the game      /fpstune = stop", left / 60, left % 60);
+        fpstune_addLine(FPSTUNE_COLOR_TITLE, "FPS TUNE      %i:%02i left      do not touch the game      Cancel = stop", left / 60, left % 60);
         fpstune_addLine(FPSTUNE_COLOR_TEXT, "")->type = FPSTUNE_LINE_BAR;
         if (fpstune_state == FPSTUNE_LOADING) {
             fpstune_addLine(FPSTUNE_COLOR_ACTIVE, "Loading the map " FPSTUNE_MAP " ...");
@@ -811,18 +828,21 @@ static void fpstune_updateLines()
             fpstune_addLine(FPSTUNE_COLOR_TITLE, "%s", hint2);
         }
         fpstune_addLine(FPSTUNE_COLOR_TEXT, "");
-        fpstune_addLine(FPSTUNE_COLOR_TEXT, "The game is as before again (FPS limit, FPS counter). Open the console and enter:");
+        fpstune_addLine(FPSTUNE_COLOR_TEXT, "The game is as before again (FPS limit, FPS counter). The buttons below:");
         line = fpstune_addRow(FPSTUNE_COLOR_ACTIVE);
-        fpstune_setCell(line, FPSTUNE_CELL_NAME, "  /fpstune");
+        fpstune_setCell(line, FPSTUNE_CELL_NAME, changed ? "  Save" : "  Close");
         fpstune_setCell(line, FPSTUNE_CELL_COMMAND, changed ? "keep the new settings and leave the map" : "close this and leave the map");
         if (changed) {
             line = fpstune_addRow(FPSTUNE_COLOR_ACTIVE);
-            fpstune_setCell(line, FPSTUNE_CELL_NAME, "  /fpstune restore");
+            fpstune_setCell(line, FPSTUNE_CELL_NAME, "  Restore");
             fpstune_setCell(line, FPSTUNE_CELL_COMMAND, "put your settings from before back and leave the map");
         }
+        line = fpstune_addRow(FPSTUNE_COLOR_ACTIVE);
+        fpstune_setCell(line, FPSTUNE_CELL_NAME, "  Run Again");
+        fpstune_setCell(line, FPSTUNE_CELL_COMMAND, "measure again, starting from the settings used now");
         line = fpstune_addRow(FPSTUNE_COLOR_TEXT);
         fpstune_setCell(line, FPSTUNE_CELL_NAME, "  /fpstune reset");
-        fpstune_setCell(line, FPSTUNE_CELL_COMMAND, "set the defaults of the game (timer 0.5 ms, frame sleep of the game, priority normal, all processors)");
+        fpstune_setCell(line, FPSTUNE_CELL_COMMAND, "(console) set the defaults of the game (timer 0.5 ms, frame sleep of the game, priority normal, all processors)");
     }
 }
 
@@ -879,8 +899,44 @@ static bool fpstune_isInMap()
         !strncasecmp(Dvar_GetString("mapname"), FPSTUNE_MAP, strlen(FPSTUNE_MAP));
 }
 
-/** Called every frame on frame start. */
-void fpstune_frame()
+// The menu with the buttons over the game, while the player is in the map of the tuning. While it measures it is the
+// only menu: the menus the server opens for a new player (server info, team) are closed, the player sees the game.
+// With the result another menu the player opened (ESC) stays.
+static void fpstune_updateMenu()
+{
+    int buttons = FPSTUNE_MENU_NONE;
+    if (fpstune_isInMap()) {
+        if (fpstune_state == FPSTUNE_WARMUP || fpstune_state == FPSTUNE_TESTING) {
+            buttons = FPSTUNE_MENU_RUNNING;
+        } else if (fpstune_state == FPSTUNE_RESULT && fpstune_finished) {
+            buttons = fpstune_restorable ? FPSTUNE_MENU_CHANGED : FPSTUNE_MENU_RESULT;
+        }
+    }
+    if (ui_fpstune->value.integer != buttons) {
+        Dvar_SetInt(ui_fpstune, buttons);
+    }
+
+    menuDef_t* focused = (cls_keyCatchers & KEYCATCH_UI) ? Menu_GetFocused(ui_displayContext) : NULL;
+    bool open = focused && focused->window.name && !strcasecmp(focused->window.name, FPSTUNE_MENU);
+
+    if (buttons == FPSTUNE_MENU_NONE) {
+        if (open) {
+            UI_SetActiveMenu(0);
+        }
+        return;
+    }
+    if (open || (focused && buttons != FPSTUNE_MENU_RUNNING)) {
+        return;
+    }
+    if (cls_keyCatchers & KEYCATCH_UI) {
+        UI_SetActiveMenu(0);
+    }
+    CL_SetKeyCatchers(cls_keyCatchers | KEYCATCH_UI);
+    Menus_OpenByName(FPSTUNE_MENU, ui_displayContext);
+}
+
+// The tuning: the map is loaded, the scene is built, the combinations are measured, the result is shown
+static void fpstune_frameState()
 {
     if (fpstune_state == FPSTUNE_IDLE) {
         return;
@@ -920,10 +976,6 @@ void fpstune_frame()
             } else {
                 fpstune_prepareGame();
                 fpstune_updateScene(msec);
-                // The menus the server opens for a new player (server info, team) are closed: the player sees the game
-                if (cls_keyCatchers & KEYCATCH_UI) {
-                    UI_SetActiveMenu(0);
-                }
             }
             break;
 
@@ -985,6 +1037,16 @@ void fpstune_frame()
 
     if (fpstune_state != FPSTUNE_RESULT && (now - fpstune_textTicks) * 1000 / fpstune_frequency >= FPSTUNE_TEXT_MS) {
         fpstune_updateLines();
+    }
+}
+
+/** Called every frame on frame start. */
+void fpstune_frame()
+{
+    // The menu also when the tuning ended (it is closed)
+    if (fpstune_state != FPSTUNE_IDLE || (ui_fpstune && ui_fpstune->value.integer != FPSTUNE_MENU_NONE)) {
+        fpstune_frameState();
+        fpstune_updateMenu();
     }
 }
 
@@ -1346,21 +1408,47 @@ static void fpstune_cmdFpstune()
         fpstune_close();
         return;
     }
-    if (argument[0]) {
-        Com_Printf("Usage: fpstune          - starts the tuning (stops it while it runs, closes its result)\n"
-                   "       fpstune restore  - puts the settings from before the last tuning back\n"
-                   "       fpstune reset    - sets the defaults of the game\n");
+    // Cancel of the menu: stops it, the settings are put back, the map is left
+    if (!strcasecmp(argument, "cancel")) {
+        if (running) {
+            fpstune_abort("cancelled");
+        }
+        if (fpstune_state == FPSTUNE_RESULT) {
+            bool inMap = fpstune_isInMap();
+            fpstune_state = FPSTUNE_IDLE;
+            fpstune_removeScene(inMap);
+            if (inMap) {
+                Cbuf_AddText("disconnect\n");
+            }
+        }
         return;
     }
-    if (running) {
+    bool again = !strcasecmp(argument, "again");
+    if (argument[0] && !again) {
+        Com_Printf("Usage: fpstune          - starts the tuning (stops it while it runs, closes its result)\n"
+                   "       fpstune restore  - puts the settings from before the last tuning back\n"
+                   "       fpstune reset    - sets the defaults of the game\n"
+                   "       fpstune again    - starts the tuning again (the settings used now are the ones before)\n"
+                   "       fpstune cancel   - stops the tuning, puts the settings back and leaves the map\n");
+        return;
+    }
+    if (running && !again) {
         fpstune_abort("the command fpstune was entered again");
         return;
     }
     // The result of a finished tuning is on the screen: closed, the settings stay
-    if (fpstune_state == FPSTUNE_RESULT && fpstune_finished) {
+    if (fpstune_state == FPSTUNE_RESULT && fpstune_finished && !again) {
         fpstune_close();
         Com_Printf("fpstune: closed, the settings stay (%s).\n", fpstune_getDvarsText());
         return;
+    }
+    // Run Again: the map is loaded again below, the scene is built again
+    if (again) {
+        if (running) {
+            fpstune_abort("started again");
+        }
+        fpstune_state = FPSTUNE_IDLE;
+        fpstune_removeScene(true);
     }
     if (Dvar_GetString("fs_game")[0]) {
         Com_Printf("fpstune: a mod is loaded (fs_game %s). Start the game without mods and run fpstune again.\n", Dvar_GetString("fs_game"));
@@ -1436,6 +1524,7 @@ static void fpstune_cmdFpstune()
 void fpstune_init()
 {
     Cmd_AddCommand("fpstune", fpstune_cmdFpstune);
+    ui_fpstune = Dvar_RegisterInt("ui_fpstune", FPSTUNE_MENU_NONE, FPSTUNE_MENU_NONE, FPSTUNE_MENU_CHANGED, (enum dvarFlags_e)0);
 }
 
 /** Called before the DLL is unloaded (hot reload). */

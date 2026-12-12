@@ -1,6 +1,6 @@
 /*
- * Preview of the console colors in the options menu (ownerdraw 405, the page options_console of
- * ui_mp/options_multi.menu).
+ * Preview of the console colors in the options menu (ownerdraw 405, the frame of the Options shows it for the console rows of
+ * Interface - Colors, ui_mp/cod2x_options_frame.menu).
  *
  * The rect of the menu item is a small 640x480 screen with a sketch of the open console (the full one, Shift + ~) in
  * the colors of the cvars of the game:

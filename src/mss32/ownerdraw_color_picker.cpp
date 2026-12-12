@@ -2,7 +2,7 @@
  * Colors of cvars in the menus, also for the menus of mods:
  *
  *   ownerdraw 503   color box: shows the color of its cvar, a click opens the color picker for it
- *   ownerdraw 504   color picker: the big picker of the popup menu cod2x_color_picker (ui_mp/options_multi.menu)
+ *   ownerdraw 504   color picker: the big picker of the popup menu cod2x_color_picker (ui_mp/cod2x_options_popups.menu)
  *
  *   itemDef
  *   {

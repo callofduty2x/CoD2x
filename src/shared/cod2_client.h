@@ -453,6 +453,15 @@ inline uint32_t SL_FindString(const char* str) {
 #define KEYCATCH_UI                   0x8     // a menu
 #define KEYCATCH_MESSAGE              0x10    // chat field (chatmodepublic / chatmodeteam)
 
+/**
+ * Sets the key catchers (KEYCATCH_*): who gets the key and char events. The console stays when it is open; without
+ * KEYCATCH_UI the menus lose the keys. UI_SetActiveMenu(0) closes all menus and takes KEYCATCH_UI away.
+ */
+// 00415830    void CL_SetKeyCatchers(int32_t catchers @ eax)
+inline void CL_SetKeyCatchers(int catchers) {
+    ASM_CALL(RETURN_VOID, 0x00415830, 0, EAX(catchers));
+}
+
 enum sysEventType_e {
     SE_NONE = 0,    // end of the queue
     SE_KEY = 1,     // value = key number, value2 = down (1) / up (0)

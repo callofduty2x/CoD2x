@@ -466,7 +466,8 @@ static void Dvar_WriteVariables(int f)
 // Options menu
 // ======================================================================================================
 
-// Options menu (ui/options_game.menu of iw_CoD2x_02, the vanilla one shows the language only with developer 1):
+// Options menu (Game - General, ui_mp/cod2x_options_game.menu of iw_CoD2x_02; the vanilla one shows the language only with
+// developer 1):
 //   - onOpen "uiScript getLanguage": ui_language = loc_language
 //   - the list ui_language: "uiScript verifyLanguage" skips the languages without assets, ui_languagechanged shows
 //     the button "Apply language change"

@@ -5,7 +5,7 @@
  * locked view, 004c8da0) gets its color from 004c8d50: white, green with the pm_flags bit 0x100000, the opacity
  * cg_crosshairAlpha. The spread makes it more transparent later (004c91e0, at least cg_crosshairAlphaMin).
  *
- * CoD2x: the white is the color cg_crosshairColor of the player ("r g b", 0 .. 1, saved in the config; Game Settings -
+ * CoD2x: the white is the color cg_crosshairColor of the player ("r g b", 0 .. 1, saved in the config; Options - Interface -
  * HUD has a color picker and the preview shows the crosshair). The green stays.
  */
 

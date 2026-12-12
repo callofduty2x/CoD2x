@@ -26,9 +26,25 @@
 			dvar "ui_background"
 			visible 1
 			decoration
-//			dvartest "ui_background_hide"
-//			hidedvar { "1" }
+			// CoD2x: hidden while the game is drawn behind the menus (Show Game of the Options in a match, menu_background.cpp)
+			dvartest "ui_background_hide"
+			hidedvar { "1" }
+			// CoD2x: End
 		}
+		// CoD2x: the picture dimmed by a semitransparent black while the Options are open (ui_background_dim, set by
+		// ui_mp/cod2x_options_frame.menu) - here under all menus, so the bars and the buttons of cod2x_footer stay on top
+		itemDef
+		{
+			name background_dim
+			style WINDOW_STYLE_FILLED
+			rect 0 0 640 480 4 4
+			backcolor 0 0 0 .55
+			visible 1
+			decoration
+			dvartest "ui_background_dim"
+			showdvar { "1" }
+		}
+		// CoD2x: End
 		itemDef
 		{
 			name background_gradient

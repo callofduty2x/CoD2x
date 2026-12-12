@@ -176,6 +176,20 @@ static void menu_dvar_setValue(const menuDvarNumber_t* number, const char* strin
     Dvar_SetFromStringFromSource(dvar, text, 0);
 }
 
+/**
+ * The cvar of the name of a menu item in any of its forms ("name", "name[1]", "name/1000", "1-name") and which of its numbers
+ * the item works with: index -1 = the whole cvar. NULL when the cvar does not exist or does not have the number.
+ */
+dvar_t* menu_dvar_getCvar(const char* name, int* index)
+{
+    menuDvarNumber_t number;
+    *index = -1;
+    if (!menu_dvar_parseName(name, &number))
+        return name ? Dvar_GetDvarByName(name) : NULL;     // a plain float or text cvar
+    *index = number.index;
+    return number.dvar;
+}
+
 
 /**
  * Called instead of Dvar_GetDvarByName by the slider (place of the thumb, click and drag) and the value field: the
