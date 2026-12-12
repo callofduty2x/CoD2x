@@ -940,8 +940,6 @@ char** Sys_ListFiles_Linux(char* directory, char* extension, char* filter, int32
 
 
 
-static bool iwd_firstTime = true;
-
 // Is called everytime FS system is restarted (every map change)
 void FS_RegisterDvars() {
     ASM_CALL(RETURN_VOID, ADDR(0x00425110, 0x080a2c3c));
@@ -952,8 +950,11 @@ void FS_RegisterDvars() {
         iwd_processedListRotate();
     #endif
 
-    if (iwd_firstTime) {
-        iwd_firstTime = false;
+    // Only once: Com_RegisterDvars sets the global dedicated first, it is NULL before. The state of the game, not a static
+    // flag - a hot reload of mss32.dll resets the flags of the DLL. A second call sets the running flag of the client
+    // (*(legacyHacks + 4)) to 0: the client, UI and renderer are not restarted with the next map (crashes in
+    // Menus_FindByName on the freed menus, in Con_DrawInput on the NULL console font).
+    if (dedicated == NULL) {
 
         // We moved loading cvars like dedicated, com_, etc here to be able to detect if its server or not
         // Com_RegisterDvars()
