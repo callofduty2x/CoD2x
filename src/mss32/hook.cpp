@@ -40,6 +40,7 @@
 #include "ownerdraw.h"
 #include "menu_dvar.h"
 #include "menu_list.h"
+#include "menu_keyword.h"
 #include "teamcolor.h"
 #include "ownerdraw_color_picker.h"
 #include "ownerdraw_release_notes.h"
@@ -60,6 +61,7 @@
 #include "xray.h"
 #include "dvar_print.h"
 #include "crosshair.h"
+#include "menu_soundloopdvar.h"
 #include "../shared/iwd.h"
 #include "../shared/common.h"
 #include "../shared/server.h"
@@ -286,6 +288,7 @@ void hook_CL_Init() {
     radar_init();
     teamcolor_init();
     crosshair_init();
+    menu_soundloopdvar_init();
     ownerdraw_color_picker_init();
     demo_init();
     vmix_init();
@@ -422,8 +425,10 @@ bool hook_patch() {
     ownerdraw_patch();
     menu_dvar_patch();
     menu_list_patch();
+    menu_keyword_patch();
     teamcolor_patch();
     crosshair_patch();
+    menu_soundloopdvar_patch();
     fps_patch();
     charset_patch();
     chat_patch();

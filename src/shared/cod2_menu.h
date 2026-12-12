@@ -106,7 +106,9 @@ struct menuDef_t {
     windowDef_t window;
     char field_210[0x8];
     int32_t itemCount;              // 0x218
-    char field_21c[0x40];
+    char field_21c[0x38];
+    const char* soundName;          // 0x254 "soundLoop", the looping sound alias played while the menu is drawn, NULL if none
+    char field_258[0x4];
     float focusColor[4];            // 0x25c "focusColor"
     char field_26c[0x10];
     itemDef_t** items;              // 0x27c
@@ -136,6 +138,7 @@ static_assert(offsetof(editFieldDef_t, maxChars) == 0x10, "editFieldDef_t::maxCh
 static_assert(offsetof(editFieldDef_t, maxPaintChars) == 0x18, "editFieldDef_t::maxPaintChars");
 static_assert(offsetof(editFieldDef_t, paintOffset) == 0x1c, "editFieldDef_t::paintOffset");
 static_assert(offsetof(menuDef_t, itemCount) == 0x218, "menuDef_t::itemCount");
+static_assert(offsetof(menuDef_t, soundName) == 0x254, "menuDef_t::soundName");
 static_assert(offsetof(menuDef_t, focusColor) == 0x25c, "menuDef_t::focusColor");
 static_assert(offsetof(menuDef_t, items) == 0x27c, "menuDef_t::items");
 
@@ -178,6 +181,34 @@ struct menuList_t {
 
 // Scale of the cursor (units of the 640x480 screen) to real screen pixels, x and y - the item hit test (0053a460) multiplies the cursor by it
 #define scrPlace_scaleVirtualToFull     ((float*)0x00c94c10)
+
+
+// ======================================================================================================
+// Parsing of the menu files
+// ======================================================================================================
+
+// A token of a menu file read by PC_ReadTokenHandle (Quake 3 pc_token_t)
+struct pc_token_t {
+    int32_t type;
+    int32_t subtype;
+    int32_t intvalue;
+    float floatvalue;
+    char string[1024];
+};
+static_assert(sizeof(pc_token_t) == 0x410, "pc_token_t");
+
+// A keyword of the menu files and the function that parses its value (Quake 3 keywordHash_t). The keywords of menuDef are in
+// menuParseKeywords (005dd1c0, ends with a NULL keyword), Menu_SetupKeywordHash (005442b0) links them into menuParseKeywordHash -
+// 512 lists by KeywordHash_Key, chained by next. Menu_Parse (00545e80) looks the keywords up there (case insensitive).
+struct keywordHash_t {
+    const char* keyword;
+    int (*func)(menuDef_t* menu, int handle);   // returns 0 when the value can not be parsed
+    keywordHash_t* next;
+};
+static_assert(sizeof(keywordHash_t) == 0xc, "keywordHash_t");
+
+#define KEYWORDHASH_SIZE            512
+#define menuParseKeywordHash        ((keywordHash_t**)0x0199dc18)
 
 
 // ======================================================================================================
@@ -257,6 +288,35 @@ inline int Item_EnableShowViaCvar(itemDef_t* item, int flag) {
 // 00542d60    void Display_MouseMove(void* dc, void* item, int32_t x, int32_t y)
 inline void Display_MouseMove(displayContextDef_t* dc, itemDef_t* item, int32_t x, int32_t y) {
     ASM_CALL(RETURN_VOID, 0x00542d60, 4, PUSH(dc), PUSH(item), PUSH(x), PUSH(y));
+}
+
+/**
+ * Reads the next token of the menu file opened as handle into token (a string without its quotes, a number, a brace, ...).
+ * Returns 0 at the end of the file or for an invalid handle (1 .. 63). The keyword functions of the menus read their values
+ * with it.
+ */
+// 00441860    int32_t PC_ReadTokenHandle(int32_t handle @ eax, void* pc_token @ edi)
+inline int PC_ReadTokenHandle(int handle, pc_token_t* token) {
+    ASM_CALL_RETURN(int, 0x00441860, 0, EAX(handle), EDI(token));
+}
+
+/**
+ * A copy of the string in the string pool of the menus (memory of the menus, 0042cb70); the same string gives the same
+ * pointer, "" a shared empty string, NULL gives NULL. The keyword functions keep their strings with it (MenuParse_soundLoop:
+ * menuDef_t::soundName).
+ */
+// 00547150    char* String_Alloc(char* p)
+inline const char* String_Alloc(const char* p) {
+    ASM_CALL_RETURN(const char*, 0x00547150, 1, PUSH(p));
+}
+
+/**
+ * The list of a keyword in the keyword hashes of the menu files (menuParseKeywordHash): a hash of the letters, case
+ * insensitive, 0 .. KEYWORDHASH_SIZE - 1.
+ */
+// 00543840    int32_t KeywordHash_Key(char* keyword @ esi)
+inline int KeywordHash_Key(const char* keyword) {
+    ASM_CALL_RETURN(int, 0x00543840, 0, ESI(keyword));
 }
 
 #endif

@@ -581,6 +581,23 @@ LANG_DUTCH          "Server-IP verbergen"
 LANG_SLOVENIAN      "Skrij IP strežnika"
 LANG_DANISH         "Skjul server-IP"
 
+REFERENCE           MENU_MUSIC
+LANG_ENGLISH        "Main Menu Music"
+LANG_FRENCH         "Musique du menu principal"
+LANG_GERMAN         "Hauptmenü-Musik"
+LANG_ITALIAN        "Musica del menu principale"
+LANG_SPANISH        "Música del menú principal"
+LANG_RUSSIAN        "Музыка главного меню"
+LANG_POLISH         "Muzyka menu głównego"
+LANG_CZECH          "Hudba v hlavním menu"
+LANG_HUNGARIAN      "Főmenü zenéje"
+LANG_PORTUGUESE     "Música do menu principal"
+LANG_CROATIAN       "Glazba glavnog izbornika"
+LANG_TURKISH        "Ana Menü Müziği"
+LANG_DUTCH          "Muziek hoofdmenu"
+LANG_SLOVENIAN      "Glasba glavnega menija"
+LANG_DANISH         "Hovedmenumusik"
+
 REFERENCE           GAME_MESSAGE_SIZE
 LANG_ENGLISH        "Game Message Size"
 LANG_FRENCH         "Taille des messages"

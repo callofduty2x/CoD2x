@@ -43,7 +43,8 @@
 		fullScreen		1				
 		rect			0 0 640 480		// Size and position of the menu
 		focusColor		GLOBAL_FOCUSED_COLOR		// Menu focus color for text and items
-		//COD2X: soundloop "music_mainmenu_mp"
+		//soundloop "music_mainmenu_mp"
+		soundloopdvar "music_mainmenu_mp", "snd_volumeMainMenu"	// CoD2x: the soundloop with the volume of the dvar, 0 = no music (menu_soundloopdvar.cpp)
 		onOpen
 		{ 
 			close bg;
