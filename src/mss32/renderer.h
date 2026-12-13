@@ -132,6 +132,9 @@ void renderer_addSceneCallback(renderer_sceneFunc_t func);
 typedef void (*renderer_func_t)();
 void renderer_addEndFrameCallback(renderer_func_t func);
 
+/** Number of frames given to the backend so far: + 2 since a command was added = the backend has run it. */
+unsigned int renderer_getEndFrames();
+
 /**
  * Called before the D3D device is reset or destroyed (R_ReleaseForShutdownOrReset) - release all D3D objects created
  * in the default pool, the device can not be reset while they exist. May run on the render thread.

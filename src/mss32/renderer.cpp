@@ -152,6 +152,9 @@ static unsigned int renderer_patchedGfx = 0;        // gfx_module_addr the patch
 static R_RenderScene_t renderer_gfxOriginalRenderScene = NULL;
 static R_EndFrame_t renderer_gfxOriginalEndFrame = NULL;
 
+// Frames given to the backend (R_EndFrame finished), see renderer_getEndFrames
+static unsigned int renderer_endFrames = 0;
+
 // Additional views
 static bool renderer_inSceneCallbacks = false;      // renderer_renderView is allowed
 static bool renderer_viewsRendered = false;         // the viewport must be set back to the main view
@@ -275,6 +278,16 @@ void renderer_clearClip() {
 
 void renderer_addSceneCallback(renderer_sceneFunc_t func) { renderer_sceneCallbacks.add(func); }
 void renderer_addEndFrameCallback(renderer_func_t func) { renderer_endFrameCallbacks.add(func); }
+
+/**
+ * Number of frames given to the backend so far (R_EndFrame finished). R_EndFrame gives the commands of the frame to the
+ * render thread (r_smp_backend) only after it has finished the frame before, so when this number is 2 higher than when a
+ * command was added, the backend has run it. Without the render thread the commands run in R_EndFrame itself.
+ * Use it to free objects of render commands instead of R_SyncRenderThread outside of the engine's own places: its event
+ * is the one that gives the frame to the render thread too, called right after R_EndFrame the render thread can wake up
+ * only once for both and the main thread waits for it forever (the freeze watchdog of freeze.cpp then).
+ */
+unsigned int renderer_getEndFrames() { return renderer_endFrames; }
 void renderer_addReleaseCallback(renderer_func_t func) { renderer_releaseCallbacks.add(func); }
 
 /** Releases the D3D objects of all modules. */
@@ -529,6 +542,10 @@ static void R_EndFrame()
 
     // CoD2x: see above
     lagometer_renderEnd();
+    // CoD2x: End
+
+    // CoD2x: counted after the frame was given to the backend (renderer_getEndFrames)
+    renderer_endFrames++;
     // CoD2x: End
 
     // CoD2x: a clip rectangle whose end did not fit into the commands of the frame is ended by the first command of the next one

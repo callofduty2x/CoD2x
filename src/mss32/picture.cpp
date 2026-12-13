@@ -16,8 +16,8 @@
  *     callback of renderer.cpp) and created again from the pixels by the next draw.
  *
  * Threads: the backend can run on the render thread (r_smp_backend), a frame later than the frontend.
- * The textures are touched only by the backend, or by the main thread while the render thread waits
- * (R_SyncRenderThread). The lists of pictures are protected by picture_lock.
+ * The textures are touched only by the backend: a freed picture is deleted 2 frames later (renderer_getEndFrames),
+ * its texture is released by our second render command. The lists are protected by picture_lock.
  */
 
 #include "picture.h"
@@ -42,6 +42,7 @@ struct pictureData_t : picture_t {
     std::vector<uint8_t> pixels;            // B, G, R, A (D3DFMT_A8R8G8B8), 4 bytes per pixel, top row first
     IDirect3DTexture9* texture = nullptr;   // made by the backend when the picture is drawn for the first time, and again after the device was created again
     bool textureFailed = false;             // the texture could not be created, not tried again for this device
+    unsigned int freedEndFrames = 0;        // renderer_getEndFrames when it was freed
 };
 
 // Our render command
@@ -51,10 +52,12 @@ struct PictureCmd {
 };
 
 static int picture_cmdType = -1;                // our render command (renderer_registerCmd)
+static int picture_releaseCmdType = -1;         // render command that releases the textures of deleted pictures
 
-static std::mutex picture_lock;                 // protects the two lists
+static std::mutex picture_lock;                 // protects the lists
 static std::vector<pictureData_t*> picture_all;     // loaded pictures
 static std::vector<pictureData_t*> picture_retired; // freed pictures the render commands of the last frame can still use
+static std::vector<IDirect3DTexture9*> picture_unusedTextures;  // textures of deleted pictures, released by the backend
 
 static IDirect3DStateBlock9* picture_state = NULL;  // engine values of the states we change
 static IDirect3DVertexDeclaration9* picture_savedDecl = NULL;  // engine vertex declaration (not in the state block)
@@ -171,6 +174,7 @@ void picture_free(picture_t* picture)
     std::lock_guard<std::mutex> lock(picture_lock);
     for (size_t i = 0; i < picture_all.size(); i++) {
         if (picture_all[i] == picture) {
+            picture_all[i]->freedEndFrames = renderer_getEndFrames();
             picture_retired.push_back(picture_all[i]);
             picture_all.erase(picture_all.begin() + i);
             break;
@@ -330,6 +334,14 @@ static void picture_drawQuad(IDirect3DDevice9* device, pictureData_t* picture, i
     picture_restoreState(device);
 }
 
+/** Releases the textures of the deleted pictures (picture_lock is held). */
+static void picture_releaseUnusedTextures()
+{
+    for (IDirect3DTexture9* texture : picture_unusedTextures)
+        texture->Release();
+    picture_unusedTextures.clear();
+}
+
 /**
  * Releases all D3D objects, must be done before the device is destroyed (they are created again by the next draw).
  * Release callback of the renderer, may run on the render thread.
@@ -345,6 +357,7 @@ static void picture_releaseResources()
             picture->textureFailed = false;
         }
     }
+    picture_releaseUnusedTextures();
 }
 
 
@@ -353,6 +366,13 @@ static void picture_cmd(const void* data)
 {
     const PictureCmd* cmd = (const PictureCmd*)data;
     picture_drawQuad(d3d9_device, cmd->picture, cmd->x, cmd->y, cmd->w, cmd->h);
+}
+
+/** Backend function of the release command: releases the textures of the deleted pictures. */
+static void picture_releaseCmd(const void* data)
+{
+    std::lock_guard<std::mutex> lock(picture_lock);
+    picture_releaseUnusedTextures();
 }
 
 
@@ -397,28 +417,40 @@ void picture_draw(picture_t* picture, float x, float y, float w, float h, int ho
 void picture_frame()
 {
     // Pictures freed in the previous frames. Their last render commands were given to the backend at the end of
-    // that frame - when the render thread has finished it, nothing uses them anymore.
-    std::vector<pictureData_t*> retired;
-    {
-        std::lock_guard<std::mutex> lock(picture_lock);
-        if (picture_retired.empty())
-            return;
-    }
-    R_SyncRenderThread();
-    {
-        std::lock_guard<std::mutex> lock(picture_lock);
-        retired.swap(picture_retired);
-    }
-    for (pictureData_t* picture : retired) {
+    // that frame - 2 frames later the render thread has finished it, nothing uses them anymore (renderer_getEndFrames).
+    // Not R_SyncRenderThread: right after R_EndFrame it can wait for the render thread forever (see renderer_getEndFrames).
+    std::lock_guard<std::mutex> lock(picture_lock);
+    unsigned int endFrames = renderer_getEndFrames();
+    for (size_t i = 0; i < picture_retired.size(); ) {
+        pictureData_t* picture = picture_retired[i];
+        if (endFrames - picture->freedEndFrames < 2) {
+            i++;
+            continue;
+        }
         if (picture->texture)
-            picture->texture->Release();
+            picture_unusedTextures.push_back(picture->texture);     // released by the backend (picture_endFrame)
         delete picture;
+        picture_retired.erase(picture_retired.begin() + i);
     }
+}
+
+/** End frame callback of the renderer: the release command when there are textures to release. */
+static void picture_endFrame()
+{
+    bool unused;
+    {
+        std::lock_guard<std::mutex> lock(picture_lock);
+        unused = !picture_unusedTextures.empty();
+    }
+    if (unused)
+        renderer_addCmd(picture_releaseCmdType, 4);
 }
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void picture_init()
 {
     picture_cmdType = renderer_registerCmd(picture_cmd);
+    picture_releaseCmdType = renderer_registerCmd(picture_releaseCmd);
+    renderer_addEndFrameCallback(picture_endFrame);
     renderer_addReleaseCallback(picture_releaseResources);
 }
