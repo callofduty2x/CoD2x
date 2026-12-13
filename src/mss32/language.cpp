@@ -589,8 +589,6 @@ void language_init() {
     // The language button of the main menu (ui_mp/main.menu of iw_CoD2x_02): "EN", the popup language_select sets
     // loc_textLanguage and restarts the video
     ui_textLanguageCode = Dvar_RegisterString("ui_textLanguageCode", language_getTextCode(), DVAR_ROM);
-
-    language_share_init();
 }
 
 /** Called before the entry point is called. Used to patch the memory. */

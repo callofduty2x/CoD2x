@@ -47,6 +47,5 @@ void language_assets_patch();
 // language_share.cpp
 
 void language_share_frame();
-void language_share_init();
 
 #endif

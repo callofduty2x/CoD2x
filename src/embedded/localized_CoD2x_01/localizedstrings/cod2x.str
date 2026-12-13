@@ -649,23 +649,6 @@ LANG_DUTCH          "Positie berichten Y"
 LANG_SLOVENIAN      "Zamik sporočil Y"
 LANG_DANISH         "Beskedposition Y"
 
-REFERENCE           SHARE_LANGUAGE_FILES
-LANG_ENGLISH        "Share Language Files"
-LANG_FRENCH         "Partage fichiers de langue"
-LANG_GERMAN         "Sprachdateien teilen"
-LANG_ITALIAN        "Condividi file di lingua"
-LANG_SPANISH        "Compartir archivos de idioma"
-LANG_RUSSIAN        "Делиться языковыми файлами"
-LANG_POLISH         "Udostępniaj pliki językowe"
-LANG_CZECH          "Sdílet jazykové soubory"
-LANG_HUNGARIAN      "Nyelvi fájlok megosztása"
-LANG_PORTUGUESE     "Compartilhar arq. de idioma"
-LANG_CROATIAN       "Dijeli jezične datoteke"
-LANG_TURKISH        "Dil Dosyalarını Paylaş"
-LANG_DUTCH          "Taalbestanden delen"
-LANG_SLOVENIAN      "Deli jezikovne datoteke"
-LANG_DANISH         "Del sprogfiler"
-
 REFERENCE           SHOW_FPS
 LANG_ENGLISH        "Show FPS"
 LANG_FRENCH         "Afficher les FPS"
@@ -2450,23 +2433,6 @@ LANG_TURKISH        "Metinlerin yazı tipi.\n- **{COD2X_FONT_ORIGINAL}**: oyunun
 LANG_DUTCH          "Het lettertype van de teksten.\n- **{COD2X_FONT_ORIGINAL}**: het lettertype van het spel.\n- **CoD4**: het lettertype van Call of Duty 4.\n- **Arial**: het lettertype Arial van Windows."
 LANG_SLOVENIAN      "Pisava besedil.\n- **{COD2X_FONT_ORIGINAL}**: pisava igre.\n- **CoD4**: pisava Call of Duty 4.\n- **Arial**: pisava Arial iz Windows."
 LANG_DANISH         "Teksternes skrifttype.\n- **{COD2X_FONT_ORIGINAL}**: spillets skrifttype.\n- **CoD4**: skrifttypen fra Call of Duty 4.\n- **Arial**: skrifttypen Arial fra Windows."
-
-REFERENCE           DESCRIPTION_SHARE_LANGUAGE
-LANG_ENGLISH        "Sends the text and font files of your localized game to CoD2x (only the ones it does not have yet), so it can add more languages. Nothing else is sent."
-LANG_FRENCH         "Envoie à CoD2x les fichiers de textes et de polices de votre jeu localisé (seulement ceux qu'il n'a pas encore) pour ajouter des langues. Rien d'autre n'est envoyé."
-LANG_GERMAN         "Sendet die Text- und Schriftdateien deines lokalisierten Spiels an CoD2x (nur die, die noch fehlen), damit mehr Sprachen hinzukommen. Sonst wird nichts gesendet."
-LANG_ITALIAN        "Invia a CoD2x i file di testo e dei font del tuo gioco localizzato (solo quelli che non ha ancora) per aggiungere lingue. Nient'altro viene inviato."
-LANG_SPANISH        "Envía a CoD2x los archivos de textos y fuentes de tu juego localizado (solo los que aún no tiene) para añadir idiomas. No se envía nada más."
-LANG_RUSSIAN        "Отправляет в CoD2x файлы текстов и шрифтов вашей локализованной игры (только тех, которых ещё нет), чтобы добавить языки. Больше ничего не отправляется."
-LANG_POLISH         "Wysyła do CoD2x pliki tekstów i czcionek Twojej zlokalizowanej gry (tylko tych, których jeszcze nie ma), aby dodać języki. Nic innego nie jest wysyłane."
-LANG_CZECH          "Pošle CoD2x soubory textů a písem vaší lokalizované hry (jen ty, které ještě nemá), aby mohl přidat další jazyky. Nic jiného se neposílá."
-LANG_HUNGARIAN      "Elküldi a CoD2x-nek a honosított játékod szöveg- és betűtípusfájljait (csak a még hiányzókat), hogy új nyelveket adhasson hozzá. Mást nem küld."
-LANG_PORTUGUESE     "Envia ao CoD2x os ficheiros de textos e fontes do teu jogo localizado (só os que ainda não tem) para acrescentar idiomas. Nada mais é enviado."
-LANG_CROATIAN       "Šalje CoD2x datoteke tekstova i fontova tvoje lokalizirane igre (samo one koje još nema) da doda jezike. Ništa drugo se ne šalje."
-LANG_TURKISH        "Yerelleştirilmiş oyununun metin ve yazı tipi dosyalarını (yalnızca henüz olmayanları) dil eklenebilmesi için CoD2x'e gönderir. Başka bir şey gönderilmez."
-LANG_DUTCH          "Stuurt de tekst- en lettertypebestanden van je gelokaliseerde spel naar CoD2x (alleen die het nog niet heeft) om talen toe te voegen. Verder wordt niets verzonden."
-LANG_SLOVENIAN      "Pošlje CoD2x datoteke besedil in pisav tvoje lokalizirane igre (samo tiste, ki jih še nima), da doda jezike. Nič drugega se ne pošlje."
-LANG_DANISH         "Sender tekst- og skrifttypefilerne fra dit lokaliserede spil til CoD2x (kun dem, den ikke har endnu), så den kan tilføje sprog. Intet andet sendes."
 
 REFERENCE           DESCRIPTION_APPLY_LANGUAGE
 LANG_ENGLISH        "Restarts the game with the new language."

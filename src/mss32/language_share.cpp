@@ -14,7 +14,7 @@
  *   4. Upload: only those files are sent, in one zip - its entries are copied from the IWDs as they are (compressed),
  *      named "<iwd name>/<path>".
  *
- * Cvar cl_shareLanguageFiles 0 turns it off (archived, on by default). Nothing else from the install is sent.
+ * Nothing else from the install is sent.
  */
 
 #include "language_internal.h"
@@ -52,8 +52,6 @@
 #define LANGUAGE_SHARE_REG_VALUE    "COD2X_LANGUAGE_FILES"                 // CRC32 of the last delivered manifest
 #define LANGUAGE_SHARE_MAX_FILE     (4 * 1024 * 1024)   // bigger files are not listed (gamefonts.iwi has 700 KB)
 #define LANGUAGE_SHARE_MAX_UPLOAD   (8 * 1024 * 1024)   // max size of one upload, more files go into more uploads
-
-static dvar_t* cl_shareLanguageFiles = NULL;
 
 static bool language_share_started = false;
 
@@ -372,7 +370,7 @@ static void language_share_thread(languageShareInfo_t info) {
 
 /** Called every frame on frame start. Starts the sharing once, in the first frame. */
 void language_share_frame() {
-    if (language_share_started || !cl_shareLanguageFiles || !cl_shareLanguageFiles->value.boolean)
+    if (language_share_started)
         return;
     language_share_started = true;
 
@@ -393,9 +391,4 @@ void language_share_frame() {
     info.hwid2 = platform.hwid2;
 
     std::thread(language_share_thread, info).detach();
-}
-
-/** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
-void language_share_init() {
-    cl_shareLanguageFiles = Dvar_RegisterBool("cl_shareLanguageFiles", true, (enum dvarFlags_e)(DVAR_ARCHIVE));
 }
