@@ -21,7 +21,8 @@
  *   The rectangles of the drawn links are returned to the caller, which handles the clicks.
  *   The CoD2x text codes (^1, $5, ...) work too, see text.cpp.
  *
- * The text is expected in UTF-8, the fonts of the game have only the Latin-1 characters.
+ * The text is expected in UTF-8 and stays UTF-8 for the unified fonts; for the fonts of the asian languages and thai it
+ * becomes Latin-1 (markdown_toGameText).
  *
  * The pictures are given by the caller (markdown_getImage_t) and drawn with picture_draw, see picture.cpp.
  *
@@ -39,6 +40,7 @@
 
 #include "shared.h"
 #include "../shared/cod2_math.h"
+#include "charset.h"
 #include "drawing.h"
 #include "renderer.h"
 
@@ -58,11 +60,23 @@ static const float markdown_codeColor[3]     = { 0.80f, 0.90f, 0.80f };
 // Parser
 // ======================================================================================================
 
-// UTF-8 to Latin-1. Characters the fonts do not have are replaced ('?', or a similar character).
-static std::string markdown_toLatin1(const char* text)
+// The text as the game draws it. With the unified fonts (charset_isUtf8) it stays UTF-8 - they have the letters of every
+// language, the drawing replaces the ones they do not have. The fonts of the asian languages and thai have only their
+// code page: UTF-8 becomes Latin-1 there, characters it does not have are replaced ('?', or a similar character).
+static std::string markdown_toGameText(const char* text)
 {
     std::string out;
     const unsigned char* p = (const unsigned char*)text;
+
+    if (charset_isUtf8()) {
+        if (p[0] == 0xef && p[1] == 0xbb && p[2] == 0xbf)
+            p += 3; // byte order mark
+        for (; *p; p++) {
+            if (*p != '\r')
+                out += (char)*p;
+        }
+        return out;
+    }
 
     while (*p) {
         unsigned char c = *p;
@@ -294,7 +308,7 @@ void markdown_parse(const char* text, markdownDoc_t* doc)
     if (!text)
         return;
 
-    std::string source = markdown_toLatin1(text);
+    std::string source = markdown_toGameText(text);
 
     bool insideCode = false;    // inside a ``` code block
     bool open = false;          // the last block can be continued by the next line
@@ -573,9 +587,21 @@ static void markdown_drawImage(const markdownDraw_t* draw, picture_t* picture, f
         markdown_drawFrame(draw, x, y, w, h, frameThickness);
 }
 
+// The first length bytes of the text as a text of its own (all of it with length <= 0 or past its end). The game counts
+// the characters of a text - a UTF-8 letter has more bytes - so a part of a text is copied, not limited by a count.
+static const char* markdown_part(const char* text, int length)
+{
+    static std::string part;
+    if (length <= 0 || strnlen(text, (size_t)length + 1) <= (size_t)length)
+        return text;
+    part.assign(text, (size_t)length);
+    return part.c_str();
+}
+
+// Draws the first length bytes of the text (INT_MAX = all)
 static void markdown_drawText(const markdownDraw_t* draw, const char* text, int length, fontHandle_t* font, float x, float y, float scale, float* color)
 {
-    UI_DrawText(text, length, font, x, y, draw->horzAlign, draw->vertAlign, scale, color, draw->textStyle);
+    UI_DrawText(markdown_part(text, length), INT_MAX, font, x, y, draw->horzAlign, draw->vertAlign, scale, color, draw->textStyle);
 }
 
 // Font of a word, regularFont is the font of the text without a style
@@ -604,11 +630,11 @@ static void markdown_getColor(int flags, const float* base, float* out)
     out[3] = base[3];
 }
 
-// Width of the text (length = number of characters, 0 = all). UI_TextWidth returns whole units of the 640x480
+// Width of the text (length = number of bytes, 0 = all). UI_TextWidth returns whole units of the 640x480
 // screen - the error of every word and space would add up in a line, so the text is measured 64 times bigger.
 static float markdown_textWidth(const char* text, int length, fontHandle_t* font, float scale)
 {
-    return (float)UI_TextWidth(text, length, font, scale * 64.0f) / 64.0f;
+    return (float)UI_TextWidth(markdown_part(text, length), 0, font, scale * 64.0f) / 64.0f;
 }
 
 // Height of the characters of the regular text
@@ -632,23 +658,33 @@ float markdown_lineHeight(float scale)
     return markdown_textHeight(scale) * MARKDOWN_LINE_HEIGHT;
 }
 
-// Number of the first characters of the text (at least 1) that fit into the width
+// Number of the first bytes of the text (at least one character) that fit into the width. A UTF-8 letter is not cut.
 static int markdown_fitLength(const char* text, int length, fontHandle_t* font, float scale, float maxWidth)
 {
     // Mostly all of it
     if (length <= 1 || markdown_textWidth(text, length, font, scale) <= maxWidth)
         return length > 1 ? length : 1;
 
-    int low = 1;
-    int high = length - 1;
+    // The ends of the characters
+    static std::vector<int> ends;
+    ends.clear();
+    bool utf8 = charset_isUtf8();
+    for (int i = 0; i < length; ) {
+        int charLength = utf8 ? charset_getUtf8Length(text + i) : 1;
+        i = (i + charLength < length) ? i + charLength : length;
+        ends.push_back(i);
+    }
+
+    size_t low = 0;
+    size_t high = ends.size() - 1;
     while (low < high) {
-        int middle = (low + high + 1) / 2;
-        if (markdown_textWidth(text, middle, font, scale) <= maxWidth)
+        size_t middle = (low + high + 1) / 2;
+        if (markdown_textWidth(text, ends[middle], font, scale) <= maxWidth)
             low = middle;
         else
             high = middle - 1;
     }
-    return low;
+    return ends[low];
 }
 
 // Draws the words wrapped into lines between x and the right edge, each line starts at x.
