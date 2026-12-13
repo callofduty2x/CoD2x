@@ -9,6 +9,7 @@
  *   ownerdraw 404   Preview of the HUD settings in the options menu          ownerdraw_hud_preview.cpp
  *   ownerdraw 405   Preview of the console colors in the options menu        ownerdraw_console_preview.cpp
  *   ownerdraw 406   Information about the row under the cursor in the options ownerdraw_options_info.cpp
+ *   ownerdraw 407   Preview of the teammates settings in the options menu    ownerdraw_teammates_preview.cpp
  *
  * 501 ..: universal items, also for the menus of mods (they take their content from the dvar of the item)
  *   ownerdraw 501   Markdown text, scrolled, with links                      ownerdraw_text_md.cpp
@@ -23,6 +24,8 @@
 
 #include "ownerdraw.h"
 
+#include <stdlib.h>
+
 #include "shared.h"
 #include "drawing.h"
 #include "editfield.h"
@@ -33,8 +36,27 @@
 #include "ownerdraw_options_info.h"
 #include "ownerdraw_release_notes.h"
 #include "ownerdraw_reset.h"
+#include "ownerdraw_teammates_preview.h"
 #include "ownerdraw_text_md.h"
 #include "ownerdraw_web_image.h"
+#include "../shared/cod2_dvars.h"
+
+
+/** Number of the cvar, also when it is a text (not registered by cgame yet); def when it does not exist. */
+float ownerdraw_getDvarFloat(const char* name, float def)
+{
+    dvar_t* dvar = Dvar_GetDvarByName(name);
+    if (!dvar)
+        return def;
+    switch (dvar->type) {
+        case DVAR_TYPE_BOOL:    return dvar->value.boolean ? 1.0f : 0.0f;
+        case DVAR_TYPE_FLOAT:   return dvar->value.decimal;
+        case DVAR_TYPE_INT:
+        case DVAR_TYPE_ENUM:    return (float)dvar->value.integer;
+        case DVAR_TYPE_STRING:  return dvar->value.string && dvar->value.string[0] ? (float)atof(dvar->value.string) : def;
+        default:                return def;
+    }
+}
 
 
 typedef void (__cdecl *UI_OwnerDraw_t)(float x, float y, float w, float h, int32_t horzAlign, int32_t vertAlign, float textAlignX, float textAlignY,
@@ -58,6 +80,7 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
         case UI_OWNERDRAW_COD2X_HUD_PREVIEW:    ownerdraw_hud_preview_draw(draw); return;
         case UI_OWNERDRAW_COD2X_CONSOLE_PREVIEW: ownerdraw_console_preview_draw(draw); return;
         case UI_OWNERDRAW_COD2X_OPTIONS_INFO:   ownerdraw_options_info_draw(draw); return;
+        case UI_OWNERDRAW_COD2X_TEAMMATES_PREVIEW: ownerdraw_teammates_preview_draw(draw); return;
         case UI_OWNERDRAW_COD2X_TEXT_MD:        ownerdraw_text_md_itemDraw(draw); return;
         case UI_OWNERDRAW_COD2X_WEB_IMAGE:      ownerdraw_web_image_draw(draw); return;
         case UI_OWNERDRAW_COD2X_COLOR_BOX:      ownerdraw_color_picker_drawBox(draw); return;

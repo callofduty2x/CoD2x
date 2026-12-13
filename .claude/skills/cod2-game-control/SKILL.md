@@ -60,6 +60,7 @@ The test commands below make the reply `error` (tool exit code 1) when they fail
 | --- | --- |
 | `players` | id, team, health, distance, alive / dead, match color (`color`, see `playercolor.h`) and name of every player (`(you)` = this client) |
 | `bones <id\|name>` | body parts that can be aimed at and their bones / positions |
+| `headpoint <id\|name>` | the head info point of the player as `Head_Draw` computes it: world, screen (640x480 units from the center) and its distance in front of the camera |
 | `aim <id\|name> [part\|bone] [ms\|hold]` | turns the view to the body part (default `head`); with ms / `hold` follows it each frame (`aim off`). Prints the angles and the **line of fire**: `clear`, `blocked by player <id> <name>` or `blocked by the world` |
 | `look <pitch> <yaw>` / `turn <pitch> <yaw>` | absolute world view angles (pitch < 0 = up) / relative turn (yaw > 0 = left) |
 | `press <+button> [ms=500]` | holds a button: `+attack`, `+forward`, `+back`, `+moveleft`, `+moveright`, `+gostand` (jump), `+movedown`, `+prone`, `+melee`, `+reload`, `+frag`, `+smoke`, `+activate`, `+leanleft`, `+leanright`, `+holdbreath`, ... |

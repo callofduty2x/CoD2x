@@ -66,23 +66,6 @@ struct hudPreview_t {
 };
 
 
-/** Number of the cvar, also when it is a text (not registered by cgame yet); def when it does not exist. */
-static float ownerdraw_hud_preview_getFloat(const char* name, float def)
-{
-    dvar_t* dvar = Dvar_GetDvarByName(name);
-    if (!dvar)
-        return def;
-    switch (dvar->type) {
-        case DVAR_TYPE_BOOL:    return dvar->value.boolean ? 1.0f : 0.0f;
-        case DVAR_TYPE_FLOAT:   return dvar->value.decimal;
-        case DVAR_TYPE_INT:
-        case DVAR_TYPE_ENUM:    return (float)dvar->value.integer;
-        case DVAR_TYPE_STRING:  return dvar->value.string && dvar->value.string[0] ? (float)atof(dvar->value.string) : def;
-        default:                return def;
-    }
-}
-
-
 /** Reads the picture of the map once. */
 static void ownerdraw_hud_preview_loadScene()
 {
@@ -143,11 +126,11 @@ static picture_t* ownerdraw_hud_preview_getScene()
     hudSceneColors_t colors;
     memset(&colors, 0, sizeof(colors));
     colors.enable = Dvar_GetBool("r_filmTweakEnable");
-    colors.contrast = colors.enable ? ownerdraw_hud_preview_getFloat("r_filmTweakContrast", 1.0f) : 1.0f;
-    colors.brightness = colors.enable ? ownerdraw_hud_preview_getFloat("r_filmTweakBrightness", 0.0f) : 0.0f;
-    colors.gamma = colors.enable ? ownerdraw_hud_preview_getFloat("r_filmTweakGamma", 1.0f) : 1.0f;
-    colors.saturation = colors.enable ? ownerdraw_hud_preview_getFloat("r_filmTweakSaturation", 1.0f) : 1.0f;
-    colors.skySaturation = colors.enable ? ownerdraw_hud_preview_getFloat("r_filmTweakSkySaturation", 1.0f) : 1.0f;
+    colors.contrast = colors.enable ? ownerdraw_getDvarFloat("r_filmTweakContrast", 1.0f) : 1.0f;
+    colors.brightness = colors.enable ? ownerdraw_getDvarFloat("r_filmTweakBrightness", 0.0f) : 0.0f;
+    colors.gamma = colors.enable ? ownerdraw_getDvarFloat("r_filmTweakGamma", 1.0f) : 1.0f;
+    colors.saturation = colors.enable ? ownerdraw_getDvarFloat("r_filmTweakSaturation", 1.0f) : 1.0f;
+    colors.skySaturation = colors.enable ? ownerdraw_getDvarFloat("r_filmTweakSkySaturation", 1.0f) : 1.0f;
     if (colors.gamma <= 0.0f)
         colors.gamma = 1.0f;
     static const char* names[3] = { "r_filmTweakColor", "r_filmTweakDarkTint", "r_filmTweakLightTint" };
@@ -266,7 +249,7 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
     // around the center, rotated by 0 / 90 / 180 / 270 degrees, as far from the center as the spread of the weapon - here
     // the spread of a Thompson standing (hipSpreadStandMin 1.5 degrees) at cg_fov 80: tan(1.5) / tan(fov_y / 2) * 240.
     // The color and the opacity of cg_crosshairColor and cg_crosshairAlpha (crosshair.cpp)
-    if (ownerdraw_hud_preview_getFloat("cg_drawCrosshair", 1.0f) != 0.0f) {
+    if (ownerdraw_getDvarFloat("cg_drawCrosshair", 1.0f) != 0.0f) {
         const float size = 6.0f;
         const float offset = 10.0f;
         vec4_t crosshairColor;
@@ -286,7 +269,7 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
     // Cursor hint ("Press F to ...", CG_DrawCursorhint 004c5c20 in the rect "0 70 40 40" centered of ui_mp/hud.menu): the
     // text, after it the icon, both centered; the icon grows down from the top of the rect. cg_cursorHints: 0 off, 1 size
     // pulse, 2 one way size pulse (grows for a second, then starts again), 3 alpha pulse, 4 static
-    int hintMode = (int)ownerdraw_hud_preview_getFloat("cg_cursorHints", 4.0f);
+    int hintMode = (int)ownerdraw_getDvarFloat("cg_cursorHints", 4.0f);
     if (hintMode > 0) {
         int time = ui_displayContext->realTime;
         float pulse = (sinf((float)time * 0.00666667f) + 1.0f) * 0.5f;
@@ -321,12 +304,12 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
     }
 
     // Lagometer in the right bottom corner (CG_DrawLagometer: -55 -140 48 48 from the right bottom)
-    if (ownerdraw_hud_preview_getFloat("cg_drawLagometer", 0.0f) != 0.0f) {
+    if (ownerdraw_getDvarFloat("cg_drawLagometer", 0.0f) != 0.0f) {
         ownerdraw_hud_preview_drawPic(preview, 640.0f - 55.0f, 480.0f - 140.0f, 48.0f, 48.0f, colWhite, CG_RegisterMaterialNoMip("lagometer", MATERIAL_TYPE_DEFAULT));
 
         // An example cause of a lag under the graph (cg_drawLagometerInfo, lagometer.cpp: right aligned to the graph, scale 0.2,
         // the color of the network causes)
-        if (ownerdraw_hud_preview_getFloat("cg_drawLagometerInfo", 1.0f) != 0.0f) {
+        if (ownerdraw_getDvarFloat("cg_drawLagometerInfo", 1.0f) != 0.0f) {
             static const float causeColor[3] = { 1.0f, 0.3f, 0.3f };
             const char* cause = "Network: jitter 30 ms";
             float scale = 0.2f;
@@ -337,11 +320,11 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
     }
 
     // Compass: grows up and to the right with cg_hudCompassSize, moved by the offsets of CoD2x
-    float compassSize = ownerdraw_hud_preview_getFloat("cg_hudCompassSize", 1.0f);
+    float compassSize = ownerdraw_getDvarFloat("cg_hudCompassSize", 1.0f);
     if (compassSize > 0.0f) {
         float size = HUD_COMPASS_SIZE * compassSize;
-        float x = HUD_COMPASS_X + ownerdraw_hud_preview_getFloat("cg_hudCompassOffsetX", 0.0f);
-        float y = HUD_COMPASS_Y - (compassSize - 1.0f) * HUD_COMPASS_SIZE + ownerdraw_hud_preview_getFloat("cg_hudCompassOffsetY", 0.0f);
+        float x = HUD_COMPASS_X + ownerdraw_getDvarFloat("cg_hudCompassOffsetX", 0.0f);
+        float y = HUD_COMPASS_Y - (compassSize - 1.0f) * HUD_COMPASS_SIZE + ownerdraw_getDvarFloat("cg_hudCompassOffsetY", 0.0f);
         ownerdraw_hud_preview_drawPic(preview, x, y, size, size, colWhite, CG_RegisterMaterialNoMip("gfx/hud/hud@compassback.tga", MATERIAL_TYPE_DEFAULT));
         ownerdraw_hud_preview_drawPic(preview, x, y, size, size, colWhite, CG_RegisterMaterialNoMip("gfx/hud/hud@compassface.tga", MATERIAL_TYPE_DEFAULT));
     }
@@ -353,10 +336,10 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
             "^5Player 3  ^7[M1 Garand]  ^1Player 1",
             "Player 4 connected",
         };
-        float scale = ownerdraw_hud_preview_getFloat("cg_gameMessageScale", 1.0f);
+        float scale = ownerdraw_getDvarFloat("cg_gameMessageScale", 1.0f);
         float height = 12.0f * scale;
-        float x = 6.0f + ownerdraw_hud_preview_getFloat("cg_gameMessageOffsetX", 0.0f);
-        float y = HUD_COMPASS_Y - (compassSize - 1.0f) * HUD_COMPASS_SIZE + 12.0f + ownerdraw_hud_preview_getFloat("cg_gameMessageOffsetY", 0.0f);
+        float x = 6.0f + ownerdraw_getDvarFloat("cg_gameMessageOffsetX", 0.0f);
+        float y = HUD_COMPASS_Y - (compassSize - 1.0f) * HUD_COMPASS_SIZE + 12.0f + ownerdraw_getDvarFloat("cg_gameMessageOffsetY", 0.0f);
         for (int i = 0; i < 3; i++)
             ownerdraw_hud_preview_drawText(preview, lines[i], x, y - (float)i * height, height / 48.0f, 1.0f);
     }

@@ -12,6 +12,7 @@
 #define UI_OWNERDRAW_COD2X_HUD_PREVIEW      404
 #define UI_OWNERDRAW_COD2X_CONSOLE_PREVIEW  405
 #define UI_OWNERDRAW_COD2X_OPTIONS_INFO     406
+#define UI_OWNERDRAW_COD2X_TEAMMATES_PREVIEW 407
 
 // 501 ..: universal items, also for the menus of mods
 #define UI_OWNERDRAW_COD2X_TEXT_MD          501
@@ -30,6 +31,8 @@ struct ownerDraw_t {
     const float* color;             // of the text
     int textStyle;
 };
+
+float ownerdraw_getDvarFloat(const char* name, float def);
 
 void ownerdraw_patch();
 

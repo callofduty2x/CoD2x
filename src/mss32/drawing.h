@@ -271,6 +271,7 @@ inline int CG_DrawBigDevString(float x, float y, const char* text, float alpha, 
 }
 
 void drawing_getMenuCursor(float* x, float* y);
+bool drawing_headPoint(int clientNum, vec3_t point, float* screenX, float* screenY, float* depth);
 
 void drawing_frame();
 void drawing_init();

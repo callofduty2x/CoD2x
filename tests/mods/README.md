@@ -10,6 +10,7 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 | `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
 | `test_language` | translations per player (`.str` with all languages), GSC `getLanguage()`, font sets `cl_fontStyle` |
 | `test_playercolors` | player colors of a match: teammates' names over the head and compass arrows in their match color (automated) |
+| `test_teammates_preview` | not a test: the screenshots of the preview of Options - Interface - Teammates - `python tests/test_teammates_preview.py` places the camera and a british bot behind the corner of a wall on mp_toujane without fog and effects (3/4 of it seen, `--measure` finds the place again), takes the x-ray variants in 5 grays right one after the other with the game time stopped (the preview interpolates each channel of the x-ray color between them, checked against other colors) and writes `ui_mp/cod2x_teammates_preview.bmp` and `src/mss32/ownerdraw_teammates_preview_scene.h` |
 
 ## Run
 

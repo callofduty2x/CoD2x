@@ -104,7 +104,7 @@ menuDef
 	OPTIONS_TAB(534, "@COD2X_AUDIO", "audio", options_audio)
 
 	// Preview of the section (ui_options_previewShown: ui_options_preview, "0" with Show Game - menu_background.cpp): 1 = HUD,
-	// 2 = console, 3 = the player name (below)
+	// 2 = console, 3 = the player name (below), 4 / 5 = a teammate alive / dead
 	itemDef
 	{
 		name options_preview_hud
@@ -122,6 +122,17 @@ menuDef
 		rect OPTIONS_PANEL_X 82 OPTIONS_PANEL_WIDTH 186
 		dvarTest "ui_options_previewShown"
 		showDvar { "2" }
+		visible 1
+		decoration
+	}
+
+	itemDef
+	{
+		name options_preview_teammates
+		ownerdraw 407 // UI_OWNERDRAW_COD2X_TEAMMATES_PREVIEW
+		rect OPTIONS_PANEL_X 82 OPTIONS_PANEL_WIDTH 186
+		dvarTest "ui_options_previewShown"
+		showDvar { "4"; "5" }
 		visible 1
 		decoration
 	}
@@ -185,7 +196,7 @@ menuDef
 		textscale .2
 		forecolor .85 .85 .8 1
 		dvarTest "ui_options_previewShown"
-		showDvar { "1"; "2" }
+		showDvar { "1"; "2"; "4"; "5" }
 		visible 1
 		decoration
 	}
@@ -213,7 +224,7 @@ menuDef
 		textscale .2
 		forecolor .85 .85 .8 1
 		dvarTest "ui_options_previewShown"
-		hideDvar { "1"; "2"; "3" }
+		hideDvar { "1"; "2"; "3"; "4"; "5" }
 		visible 1
 		decoration
 	}

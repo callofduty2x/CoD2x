@@ -1535,15 +1535,18 @@ void xray_unload() {
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void xray_init() {
     enum dvarFlags_e flags = (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET);  // not saved to the config
+    // The x-ray of a dead player is a setting of the Options (Interface - Teammates), saved to the config. The spectator ones
+    // are not saved: they are meant for the streamer mode.
+    enum dvarFlags_e deadFlags = (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET);
 
     // Styles of cg_xray: 0 = off, 1 = players drawn through walls, 2 = chams, 3 = outline, 4 = glow
     cg_xray =                   Dvar_RegisterInt("cg_xray", 0, 0, 4, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET | XRAY_CHEAT_FLAG));
     // Styles of the states: 0 = none, 1 = outline, 2 = glow (playing players have no x-ray)
     cg_xraySpectator =          Dvar_RegisterInt("cg_xraySpectator", 2, 0, 2, flags);
-    cg_xrayDead =               Dvar_RegisterInt("cg_xrayDead", 2, 0, 2, flags);
+    cg_xrayDead =               Dvar_RegisterInt("cg_xrayDead", 2, 0, 2, deadFlags);
     // Outline / glow also around the visible parts of players (players in sight too), 0 = only around the hidden parts
     cg_xrayVisibleSpectator =   Dvar_RegisterBool("cg_xrayVisibleSpectator", false, flags);
-    cg_xrayVisibleDead =        Dvar_RegisterBool("cg_xrayVisibleDead", false, flags);
+    cg_xrayVisibleDead =        Dvar_RegisterBool("cg_xrayVisibleDead", false, deadFlags);
     // X-ray and head info of hidden players fade near the screen center: radius in the 640x480 virtual space (0 = off), alpha at the center
     cg_xrayCenterFadeRadius =   Dvar_RegisterFloat("cg_xrayCenterFadeRadius", 80.0f, 0.0f, 320.0f, flags);
     cg_xrayCenterFadeAlpha =    Dvar_RegisterFloat("cg_xrayCenterFadeAlpha", 0.15f, 0.0f, 1.0f, flags);
@@ -1552,8 +1555,9 @@ void xray_init() {
     cg_xrayOutlineWidth =       Dvar_RegisterFloat("cg_xrayOutlineWidth", 1.5f, 0.5f, 4.0f, flags);
     cg_xrayGlowIntensity =      Dvar_RegisterFloat("cg_xrayGlowIntensity", 1.0f, 0.0f, 4.0f, flags);
     cg_xrayGlowCoreIntensity =  Dvar_RegisterFloat("cg_xrayGlowCoreIntensity", 0.5f, 0.0f, 2.0f, flags);
-    cg_xrayColorAllies =        Dvar_RegisterString("cg_xrayColorAllies", "", flags);
-    cg_xrayColorAxis =          Dvar_RegisterString("cg_xrayColorAxis", "", flags);
+    // The colors are a setting of the Options too (Interface - Teammates), saved
+    cg_xrayColorAllies =        Dvar_RegisterString("cg_xrayColorAllies", "", deadFlags);
+    cg_xrayColorAxis =          Dvar_RegisterString("cg_xrayColorAxis", "", deadFlags);
     // Health fill: the inside of a hurt player is filled from the bottom up to its health (CoD2x servers send the health of all players)
     cg_xrayHealth =             Dvar_RegisterBool("cg_xrayHealth", true, flags);
     cg_xrayHealthColor =        Dvar_RegisterString("cg_xrayHealthColor", "", flags);

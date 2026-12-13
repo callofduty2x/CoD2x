@@ -1,6 +1,7 @@
-// CoD2x: Options - Interface: HUD (what it shows), Layout (sizes and places) and Colors (of the teams, the objectives and the
-// console). The preview of the HUD (ownerdraw 404) shows the settings; on Colors the console rows show the console
-// (ownerdraw 405). Applied at once and saved. Offsets and positions are in 640x480 units.
+// CoD2x: Options - Interface: HUD (what it shows), Layout (sizes and places), Colors (of the teams, the objectives and the
+// console) and Teammates (x-ray and the head info of a dead or playing player). The preview of the HUD (ownerdraw 404) shows the
+// settings; on Colors the console rows show the console (ownerdraw 405), on Teammates a teammate (ownerdraw 407). Applied at
+// once and saved. Offsets and positions are in 640x480 units.
 
 // The lists of strings are defines: the engine needs their commas, a macro argument can not have them
 #define OPTIONS_LIST_CURSOR_HINTS dvarStrList { "@MENU_NO", "0", "@COD2X_CURSOR_HINTS_PULSE", "1", "@COD2X_CURSOR_HINTS_PULSE_ONE_WAY", "2", "@COD2X_CURSOR_HINTS_FADE", "3", "@COD2X_CURSOR_HINTS_STATIC", "4" }
@@ -57,7 +58,7 @@ OPTIONS_SECTION_END
 	{ \
 		name options_console_hover \
 		type ITEM_TYPE_BUTTON \
-		rect 0 pY 175 13 0 0 \
+		rect 0 pY 345 13 0 0 \
 		origin OPTIONS_ROWS_ORIGIN \
 		visible 1 \
 		mouseEnter { setdvar ui_options_preview "2"; OPTIONS_HOVER_SCRIPT(pDescription, pDvar, "") } \
@@ -85,4 +86,51 @@ OPTIONS_SECTION(options_interface_colors, interface, "1")
 	OPTIONS_CONSOLE_COLOR(134, "@COD2X_CONSOLE_OUTPUT_WINDOW", "con_outputWindowColor", "@COD2X_DESCRIPTION_CONSOLE_OUTPUT", 0.35 0.35 0.3 0.75)
 	OPTIONS_CONSOLE_COLOR(149, "@COD2X_CONSOLE_SCROLL_BAR", "con_outputBarColor", "@COD2X_DESCRIPTION_CONSOLE_BAR", 1 1 0.95 0.6)
 	OPTIONS_CONSOLE_COLOR(164, "@COD2X_CONSOLE_SCROLL_SLIDER", "con_outputSliderColor", "@COD2X_DESCRIPTION_CONSOLE_SLIDER", 0.15 0.15 0.1 0.6)
+OPTIONS_SECTION_END
+
+// Teammates: what a playing player (When Alive) and a dead player following teammates in the spectator session (When Dead)
+// see of their teammates - the x-ray (xray.cpp) and the head info (drawing.cpp), only on servers since protocol 7 (CoD2x
+// 1.4.7), always in demo playback. Sizes: of the head info and of all the icons of the game over the heads (cg_headIconScale,
+// on every server). The spectator settings (cg_xraySpectator, cg_head*Spectator) are not here: they are meant for the
+// streamer mode. The preview (ownerdraw 407) shows a teammate half behind a wall, alive (preview "4") or dead ("5", the
+// x-ray in its color).
+#define OPTIONS_LIST_XRAY_STYLE dvarFloatList { "@MENU_NONE" 0 "@COD2X_XRAY_OUTLINE" 1 "@COD2X_XRAY_GLOW" 2 }
+#define OPTIONS_LIST_HEAD_INFO dvarFloatList { "@MENU_OFF" 0 "@COD2X_WHEN_VISIBLE" 1 "@COD2X_THROUGH_WALLS" 2 }
+
+// The state of the preview by the rows under the cursor: an empty item over the rows of a state, before them - the engine runs
+// the mouseEnter of every item under the cursor, the focus and the clicks go to the last one (the row)
+#define OPTIONS_TEAMMATES_STATE(pY, pHeight, pPreview) \
+	itemDef \
+	{ \
+		name options_teammates_state \
+		type ITEM_TYPE_BUTTON \
+		rect 0 pY 300 pHeight 0 0 \
+		origin OPTIONS_ROWS_ORIGIN \
+		visible 1 \
+		mouseEnter { setdvar ui_options_preview pPreview; } \
+	}
+
+OPTIONS_SECTION(options_interface_teammates, interface, "4")
+	OPTIONS_TABS_INTERFACE
+	OPTIONS_TEAMMATES_STATE(0, 80, "4")
+	OPTIONS_TEAMMATES_STATE(82, 140, "5")
+	OPTIONS_HEADING(0, "@COD2X_WHEN_ALIVE")
+	OPTIONS_LIST(22, "@COD2X_NATION_ICON", "cg_headNationIconAlive", "@COD2X_DESCRIPTION_HEAD_NATION_ICON", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(37, "@MENU_PLAYER_NAME", "cg_headNameAlive", "@COD2X_DESCRIPTION_HEAD_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(52, "@COD2X_WEAPON_ICON", "cg_headWeaponIconAlive", "@COD2X_DESCRIPTION_HEAD_WEAPON_ICON", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(67, "@COD2X_WEAPON_NAME", "cg_headWeaponNameAlive", "@COD2X_DESCRIPTION_HEAD_WEAPON_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_HEADING(82, "@COD2X_WHEN_DEAD")
+	OPTIONS_LIST(104, "@COD2X_XRAY", "cg_xrayDead", "@COD2X_DESCRIPTION_XRAY_DEAD", OPTIONS_LIST_XRAY_STYLE)
+	// The x-ray colors: empty = the team color (Colors), the box shows it like the team colors
+	OPTIONS_COLOR_DIM_NOT(119, "@COD2X_XRAY_COLOR_ALLIES", "cg_xrayColorAllies", "@COD2X_DESCRIPTION_XRAY_COLOR", 0.5 0.5 1 1, "cg_xrayDead", "0", "@COD2X_REASON_NEEDS_XRAY_STYLE")
+	OPTIONS_COLOR_DIM_NOT(134, "@COD2X_XRAY_COLOR_AXIS", "cg_xrayColorAxis", "@COD2X_DESCRIPTION_XRAY_COLOR", 1 0.5 0.5 1, "cg_xrayDead", "0", "@COD2X_REASON_NEEDS_XRAY_STYLE")
+	OPTIONS_YESNO_DIM_NOT(149, "@COD2X_XRAY_VISIBLE_PARTS", "cg_xrayVisibleDead", "@COD2X_DESCRIPTION_XRAY_VISIBLE_DEAD", "cg_xrayDead", "0", "@COD2X_REASON_NEEDS_XRAY_STYLE", OPTIONS_NO_KEYWORDS)
+	OPTIONS_LIST(164, "@COD2X_NATION_ICON", "cg_headNationIconDead", "@COD2X_DESCRIPTION_HEAD_NATION_ICON", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(179, "@MENU_PLAYER_NAME", "cg_headNameDead", "@COD2X_DESCRIPTION_HEAD_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(194, "@COD2X_WEAPON_ICON", "cg_headWeaponIconDead", "@COD2X_DESCRIPTION_HEAD_WEAPON_ICON", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(209, "@COD2X_WEAPON_NAME", "cg_headWeaponNameDead", "@COD2X_DESCRIPTION_HEAD_WEAPON_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_HEADING(224, "@COD2X_SIZES")
+	OPTIONS_SLIDER(246, "@COD2X_NAME_SIZE", "cg_headNameScale", 1, 0.3, 3, "@COD2X_DESCRIPTION_HEAD_NAME_SIZE")
+	OPTIONS_SLIDER(261, "@COD2X_WEAPON_ICON_SIZE", "cg_headWeaponIconScale", 1, 0, 3, "@COD2X_DESCRIPTION_HEAD_WEAPON_ICON_SIZE")
+	OPTIONS_SLIDER(276, "@COD2X_HEAD_ICONS_SIZE", "cg_headIconScale", 1, 0, 3, "@COD2X_DESCRIPTION_HEAD_ICON_SIZE")
 OPTIONS_SECTION_END

@@ -8,6 +8,8 @@
  *   players                          players with id, team, health, distance, state, match color (index sent by the server,
  *                                    see playercolor.h) and name
  *   bones <id|name>                  which body parts / bones of the player can be aimed at
+ *   headpoint <id|name>              the head info point of the player (drawing.cpp): world, screen (640x480 units from
+ *                                    the center) and its distance in front of the camera
  *   aim <id|name> [part|bone] [ms|hold]   turns the view to the body part (default head) of the player; with ms or "hold"
  *                                    keeps following it for ms / until "aim off"
  *   look <pitch> <yaw>               sets the view angles (world angles, pitch < 0 = up)
@@ -49,6 +51,7 @@
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_math.h"
 #include "../shared/cod2_menu.h"
+#include "../shared/cod2_server.h"
 
 #define DEBUG_INPUT_HOLDS               16
 #define DEBUG_INPUT_MAX_TYPE            200     // characters per type command, the system event queue has 256 events
@@ -170,7 +173,7 @@ static bool debug_input_inGame() {
 static int debug_input_findPlayer(const char* who) {
     if (debug_input_isNumber(who)) {
         int clientNum = atoi(who);
-        if (clientNum >= 0 && clientNum < 64 && clientInfo[clientNum].infoValid) {
+        if (clientNum >= 0 && clientNum < MAX_CLIENTS && clientInfo[clientNum].infoValid) {
             return clientNum;
         }
         debug_input_error("no player with id %s", who);
@@ -181,7 +184,7 @@ static int debug_input_findPlayer(const char* who) {
     debug_input_cleanText(who, wanted, sizeof(wanted), true);
 
     int found = -1, count = 0;
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < MAX_CLIENTS; i++) {
         if (!clientInfo[i].infoValid) {
             continue;
         }
@@ -281,7 +284,7 @@ static void debug_input_lineOfFire(int clientNum, const vec3_t pos, char* out, s
     }
     if (trace.fraction >= 1.0f || trace.entityNum == clientNum) {
         snprintf(out, size, "clear");
-    } else if (trace.entityNum < 64) {
+    } else if (trace.entityNum < MAX_CLIENTS) {
         char name[64];
         debug_input_cleanText(clientInfo[trace.entityNum].name, name, sizeof(name), false);
         snprintf(out, size, "blocked by player %d %s", trace.entityNum, name);
@@ -364,7 +367,7 @@ static void debug_input_cmdPlayers() {
     bool playing = cg.snap->ps.clientNum == cg.clientNum && !(cg.snap->ps.pm_flags & PMF_SPECTATING);
 
     Com_Printf(" id  team       hp  dist  state    color  name\n");
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < MAX_CLIENTS; i++) {
         clientInfo_t* ci = &clientInfo[i];
         if (!ci->infoValid) {
             continue;
@@ -431,6 +434,29 @@ static void debug_input_cmdBones() {
             Com_Printf("%-11s %-14s not found\n", p.part, p.bone);
         }
     }
+}
+
+
+// headpoint <id|name>
+static void debug_input_cmdHeadPoint() {
+    if (Cmd_Argc() < 2) {
+        debug_input_error("usage: headpoint <id|name>");
+        return;
+    }
+    if (!debug_input_inGame()) {
+        return;
+    }
+    int clientNum = debug_input_findPlayer(Cmd_Argv(1));
+    if (clientNum < 0) {
+        return;
+    }
+    vec3_t point;
+    float x, y, depth;
+    if (!drawing_headPoint(clientNum, point, &x, &y, &depth)) {
+        debug_input_error("the head point of player %d is behind the camera", clientNum);
+        return;
+    }
+    Com_Printf("headpoint world (%.3f %.3f %.3f) screen %.3f %.3f depth %.3f\n", point[0], point[1], point[2], x, y, depth);
 }
 
 
@@ -789,6 +815,7 @@ void debug_input_frame() {
 static const struct { const char* name; void (*func)(); } debug_input_commands[] = {
     { "players", debug_input_cmdPlayers },
     { "bones",   debug_input_cmdBones },
+    { "headpoint", debug_input_cmdHeadPoint },
     { "aim",     debug_input_cmdAim },
     { "look",    debug_input_cmdLook },
     { "turn",    debug_input_cmdTurn },

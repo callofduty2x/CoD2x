@@ -115,7 +115,7 @@
 #define OPTIONS_CLOSE_SECTIONS \
 	close options_game_general; close options_game_name; \
 	close options_controls_look; close options_controls_move; close options_controls_shoot; close options_controls_interact; \
-	close options_interface_hud; close options_interface_layout; close options_interface_colors; \
+	close options_interface_hud; close options_interface_layout; close options_interface_colors; close options_interface_teammates; \
 	close options_graphics_display; close options_graphics_filmtweaks; close options_graphics_quality; close options_graphics_textures; \
 	close options_graphics_performance; \
 	close options_audio;
@@ -125,7 +125,7 @@
 // -------------------------------------------------------------------------------------------------------------------------
 
 // A section: the menu, its name and tab are kept in ui_options_section / ui_options_tab (the lit buttons), preview: "0" none,
-// "1" HUD, "2" console. OPTIONS_SECTION_EX also runs the script open when the section is opened, OPTIONS_SECTION_EX2 also the
+// "1" HUD, "2" console, "4" / "5" teammates alive / dead. OPTIONS_SECTION_EX also runs the script open when the section is opened, OPTIONS_SECTION_EX2 also the
 // script close when it is closed. The menu has Back; it ends with OPTIONS_SECTION_END.
 #define OPTIONS_SECTION_OPEN(pName, pTab, pPreview) \
 	setdvar ui_options_tab pTab; setdvar ui_options_section pName; setdvar ui_options_preview pPreview; \
@@ -270,7 +270,8 @@
 #define OPTIONS_TABS_INTERFACE \
 	OPTIONS_SECTION_BUTTON(0, 70, 35, "HUD", options_interface_hud, "options_interface_hud") \
 	OPTIONS_SECTION_BUTTON(74, 70, 35, "@COD2X_LAYOUT", options_interface_layout, "options_interface_layout") \
-	OPTIONS_SECTION_BUTTON(148, 70, 35, "@COD2X_COLORS", options_interface_colors, "options_interface_colors")
+	OPTIONS_SECTION_BUTTON(148, 70, 35, "@COD2X_COLORS", options_interface_colors, "options_interface_colors") \
+	OPTIONS_SECTION_BUTTON(222, 70, 35, "@COD2X_TEAMMATES", options_interface_teammates, "options_interface_teammates")
 
 #define OPTIONS_TABS_GRAPHICS \
 	OPTIONS_SECTION_BUTTON(0, 60, 30, "@COD2X_DISPLAY", options_graphics_display, "options_graphics_display") \
@@ -494,19 +495,26 @@
 #define OPTIONS_ENUM_DIM_NOT(pY, pText, pDvar, pEnumDvar, pDescription, pTest, pValues, pReason, pExtra) \
 	OPTIONS_DIM_NOT_ROW(pY, pText, ITEM_TYPE_DVARENUM, pDvar, dvar pDvar dvarEnumList pEnumDvar, pDescription, pTest, pValues, pReason, pExtra)
 
-// The left part of a row (the label) for a control that does not cover the row: an empty item that shows the description
-// and takes no click
-#define OPTIONS_LABEL_HOVER(pY, pName, pDescription, pExtra) \
+// A part of a row from its left side, pWidth wide, for a control that does not cover the row: an empty item that shows the
+// description and takes no click
+#define OPTIONS_ROW_HOVER(pY, pWidth, pName, pDescription, pExtra) \
 	itemDef \
 	{ \
 		name options_label_hover \
 		type ITEM_TYPE_BUTTON \
-		rect 0 pY 170 13 0 0 \
+		rect 0 pY pWidth 13 0 0 \
 		origin OPTIONS_ROWS_ORIGIN \
 		visible 1 \
 		mouseEnter { OPTIONS_HOVER_SCRIPT(pDescription, pName, "") } \
 		pExtra \
 	}
+// The label of a row (a slider has its own item over the bar)
+#define OPTIONS_LABEL_HOVER(pY, pName, pDescription, pExtra) \
+	OPTIONS_ROW_HOVER(pY, 170, pName, pDescription, pExtra)
+// The whole row of a color: the boxes are decorations (they take their clicks in Menu_HandleKey, before the items), so the
+// cursor on a box is on its row too - the description, and ui_options_cvar for the previews (the x-ray color of the team)
+#define OPTIONS_COLOR_HOVER(pY, pName, pDescription, pExtra) \
+	OPTIONS_ROW_HOVER(pY, 345, pName, pDescription, pExtra)
 
 // A slider: its item covers only the bar - the engine sets the value from the place of a click anywhere in the item, a
 // click on the label or next to the bar would change it
@@ -552,7 +560,7 @@
 	OPTIONS_SLIDER_EX(pY, pText, pDvar, pDefault, pMin, pMax, pDescription, dvarTest pTest disableDvar { pValues }) \
 	OPTIONS_DISABLED_HOVER(pY, pDvar, pDescription, pReason, dvarTest pTest showDvar { pValues })
 
-// A color box: the label is a decoration, OPTIONS_LABEL_HOVER over it shows the description (the box takes its own clicks)
+// A color box: the label is a decoration, OPTIONS_COLOR_HOVER over the row shows the description (the box takes its own clicks)
 #define OPTIONS_COLOR_BOX(pX, pY, pDvar, pExtra) \
 	itemDef \
 	{ \
@@ -570,7 +578,7 @@
 #define OPTIONS_COLOR_DEFAULT_EX(pY, pText, pDvar, pDescription, pColor, pExtra) \
 	OPTIONS_LABEL(pY, pText, pExtra) \
 	OPTIONS_RESET_BUTTON(pY, pDvar, pExtra) \
-	OPTIONS_LABEL_HOVER(pY, pDvar, pDescription, pExtra) \
+	OPTIONS_COLOR_HOVER(pY, pDvar, pDescription, pExtra) \
 	OPTIONS_COLOR_BOX(180, pY, pDvar, forecolor pColor pExtra)
 #define OPTIONS_COLOR_EX(pY, pText, pDvar, pDescription, pExtra) \
 	OPTIONS_COLOR_DEFAULT_EX(pY, pText, pDvar, pDescription, 1 1 1 1, pExtra)
@@ -587,7 +595,7 @@
 // Two colors of two cvars (one reset button each), disabled while pTest does not have one of pValues
 #define OPTIONS_COLOR2_DIM(pY, pText, pDvar1, pDvar2, pDescription, pTest, pValues, pReason) \
 	OPTIONS_LABEL(pY, pText, dvarTest pTest enableDvar { pValues }) \
-	OPTIONS_LABEL_HOVER(pY, pDvar1, pDescription, dvarTest pTest enableDvar { pValues }) \
+	OPTIONS_COLOR_HOVER(pY, pDvar1, pDescription, dvarTest pTest enableDvar { pValues }) \
 	OPTIONS_RESET_BUTTON(pY, pDvar1, dvarTest pTest enableDvar { pValues }) \
 	OPTIONS_COLOR_BOX(180, pY, pDvar1, dvarTest pTest enableDvar { pValues }) \
 	OPTIONS_COLOR_BOX(235, pY, pDvar2, dvarTest pTest enableDvar { pValues }) \

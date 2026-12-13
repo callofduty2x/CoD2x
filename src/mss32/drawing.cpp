@@ -6,6 +6,7 @@
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_menu.h"
+#include "../shared/cod2_server.h"
 #include "demo.h"
 #include "error.h"
 #include "fpstune.h"
@@ -55,7 +56,7 @@ static const float drawing_playerColorPalette[][3] = {
 };
 #define PLAYERCOLOR_PALETTE (int)(sizeof(drawing_playerColorPalette) / sizeof(drawing_playerColorPalette[0]))
 
-static int drawing_playerColorIndex[64];   // color index of every client in this frame, PLAYERCOLOR_NONE = none (team color)
+static int drawing_playerColorIndex[MAX_CLIENTS];   // color index of every client in this frame, PLAYERCOLOR_NONE = none (team color)
 
 /**
  * Reads the colors of the players in the snapshot from their entity state, once per frame. Nobody has a color when not in game or on a
@@ -63,7 +64,7 @@ static int drawing_playerColorIndex[64];   // color index of every client in thi
  */
 static void drawing_playerColorFrame() {
     bool server = clientState == CLIENT_STATE_ACTIVE && g_cod2x->value.integer >= PLAYERCOLOR_PROTOCOL;
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < MAX_CLIENTS; i++) {
         centity_t* cent = &cg_entities[i];
         bool valid = server && (cent->currentValid & 1) && cent->currentState.eType == ET_PLAYER;
         drawing_playerColorIndex[i] = valid ? playercolor_unpack(&cent->currentState) : PLAYERCOLOR_NONE;
@@ -75,7 +76,7 @@ static void drawing_playerColorFrame() {
  * uses its usual color.
  */
 static bool drawing_playerColorGet(int clientNum, vec4_t color) {
-    if (clientNum < 0 || clientNum >= 64 || drawing_playerColorIndex[clientNum] == PLAYERCOLOR_NONE)
+    if (clientNum < 0 || clientNum >= MAX_CLIENTS || drawing_playerColorIndex[clientNum] == PLAYERCOLOR_NONE)
         return false;
     if (xray_viewer != XRAY_VIEWER_DEAD && xray_viewer != XRAY_VIEWER_PLAYER)
         return false;
@@ -141,7 +142,7 @@ static dvar_t* cg_headIconMinScreenRadius;
 static dvar_t* cg_constantSizeHeadIcons;
 
 // Grenade (offhand weapon) pulled by the player
-static struct { int weapon; int time; } head_offhand[64];
+static struct { int weapon; int time; } head_offhand[MAX_CLIENTS];
 
 
 
@@ -406,7 +407,7 @@ static void Head_Draw() {
     const float alpha = 0.85f;  // of the icons and the weapon name
     bool depthTested = false;   // a point was marked for the depth test, the mark is cleared at the end
 
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < MAX_CLIENTS; i++) {
         centity_t* cent = &cg_entities[i];
         headInfo_t info;
         if (!Head_GetInfo(cent, &info))
@@ -499,6 +500,21 @@ static void Head_Draw() {
 }
 
 /**
+ * The head info point of the player like Head_Draw computes it (its bottom, above the icons of the game): in the world, on the
+ * screen (units of the 640x480 screen from its center) and its distance in front of the camera. False if behind the camera.
+ * For the tests (debug command headpoint), it does not check whether the head info shows the player.
+ */
+bool drawing_headPoint(int clientNum, vec3_t point, float* screenX, float* screenY, float* depth) {
+    if (clientNum < 0 || clientNum >= MAX_CLIENTS)
+        return false;
+    Head_GetPoint(&cg_entities[clientNum], point);
+    vec3_t delta;
+    VectorSubtract(point, cg.refdef.vieworg, delta);
+    *depth = DotProduct(delta, cg.refdef.viewaxis[0]);
+    return Head_WorldToScreen(point, screenX, screenY);
+}
+
+/**
  * True if the name under the crosshair of the game (CG_DrawCrosshairNames) is not drawn, because the head info draws the name of that player.
  * Runs the crosshair scan of the game (CG_ScanForCrosshairEntity) like CG_DrawCrosshairNames does, so the target is the current one.
  * Nothing is scanned when the game would not scan either (crosshair names off, third person) or the head name is off for the viewer.
@@ -517,7 +533,7 @@ static bool Head_HidesCrosshairName() {
     CG_ScanForCrosshairEntity();
 
     int clientNum = cg.crosshairClientNum;
-    if (clientNum < 0 || clientNum >= 64)
+    if (clientNum < 0 || clientNum >= MAX_CLIENTS)
         return false;
 
     // The same rules as Head_Draw: the name is drawn if the player is shown and the name is on (not too far)
@@ -625,7 +641,7 @@ static void CG_EntityEvent(int event, centity_t* cent)
 {
     // CoD2x: Remember the grenade pulled by a player, until it's thrown
     int number = cent->nextState.number;
-    if (number >= 0 && number < 64) {
+    if (number >= 0 && number < MAX_CLIENTS) {
         if (event == EV_PREP_OFFHAND) {
             head_offhand[number].weapon = cent->nextState.eventParm;
             head_offhand[number].time = cg.time;
@@ -667,15 +683,20 @@ static void Head_RegisterDvars() {
     static const int weaponIcon[HEAD_STATES] = { 2, 2, 0 };
     static const int weaponName[HEAD_STATES] = { 0, 0, 0 };
     for (int i = 0; i < HEAD_STATES; i++) {
-        cg_headNationIcon[i] = Dvar_RegisterInt(nationIconNames[i], nationIcon[i], 0, 2, flags);
-        cg_headName[i] = Dvar_RegisterInt(playerNameNames[i], playerName[i], 0, 2, flags);
-        cg_headWeaponIcon[i] = Dvar_RegisterInt(weaponIconNames[i], weaponIcon[i], 0, 2, flags);
-        cg_headWeaponName[i] = Dvar_RegisterInt(weaponNameNames[i], weaponName[i], 0, 2, flags);
+        // Dead and Alive are settings of the player (Options - Interface - Teammates), saved to the config. The spectator ones
+        // are not saved: they are meant for the streamer mode.
+        enum dvarFlags_e stateFlags = i == HEAD_SPECTATOR ? flags : (enum dvarFlags_e)(flags | DVAR_ARCHIVE);
+        cg_headNationIcon[i] = Dvar_RegisterInt(nationIconNames[i], nationIcon[i], 0, 2, stateFlags);
+        cg_headName[i] = Dvar_RegisterInt(playerNameNames[i], playerName[i], 0, 2, stateFlags);
+        cg_headWeaponIcon[i] = Dvar_RegisterInt(weaponIconNames[i], weaponIcon[i], 0, 2, stateFlags);
+        cg_headWeaponName[i] = Dvar_RegisterInt(weaponNameNames[i], weaponName[i], 0, 2, stateFlags);
     }
 
-    cg_headNameScale =          Dvar_RegisterFloat("cg_headNameScale", 1.0f, 0.3f, 3.0f, flags);
-    cg_headWeaponIconScale =    Dvar_RegisterFloat("cg_headWeaponIconScale", 1.0f, 0.0f, 3.0f, flags);
-    cg_headIconScale =          Dvar_RegisterFloat("cg_headIconScale", 1.0f, 0.0f, 10.0f, flags);
+    // The sizes are settings of the player too (Options - Interface - Teammates), saved to the config
+    enum dvarFlags_e sizeFlags = (enum dvarFlags_e)(flags | DVAR_ARCHIVE);
+    cg_headNameScale =          Dvar_RegisterFloat("cg_headNameScale", 1.0f, 0.3f, 3.0f, sizeFlags);
+    cg_headWeaponIconScale =    Dvar_RegisterFloat("cg_headWeaponIconScale", 1.0f, 0.0f, 3.0f, sizeFlags);
+    cg_headIconScale =          Dvar_RegisterFloat("cg_headIconScale", 1.0f, 0.0f, 10.0f, sizeFlags);
     cg_headOffset =             Dvar_RegisterFloat("cg_headOffset", 0.0f, -64.0f, 128.0f, flags);
     cg_headMaxDistance =        Dvar_RegisterFloat("cg_headMaxDistance", 0.0f, 0.0f, 10000.0f, flags);
 }
