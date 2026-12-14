@@ -17,7 +17,7 @@
  * The values that give the most stable FPS on a computer are found by the command fpstune (fpstune.cpp).
  */
 
-#define AFFINITY_CORES          64
+#define AFFINITY_CORES          512     // cores of all processor groups, the information of more does not fit
 #define AFFINITY_OLD_VERSION    "1.4.6.8"   // last version with the old meaning of com_affinity
 
 dvar_t* com_affinity = NULL;
@@ -37,6 +37,7 @@ typedef struct {
 } affinity_core_t;
 
 typedef BOOL (WINAPI *affinity_getLogicalProcessorInformationEx_t)(int relationship, void* buffer, PDWORD length);
+typedef BOOL (WINAPI *affinity_getProcessGroupAffinity_t)(HANDLE process, PUSHORT groupCount, PUSHORT groupArray);
 
 static const char* affinity_names[AFFINITY_COUNT] = { "all processors", "performance cores", "no hyper-threading", "perf. cores, no hyper-threading" };
 static const char* affinity_priorityNames[AFFINITY_PRIORITY_COUNT] = { "normal", "above normal", "high" };
@@ -77,21 +78,38 @@ static DWORD_PTR affinity_getMask(int mode)
     }
 
     // Available since Windows 7
+    HMODULE kernel32 = GetModuleHandleA("kernel32.dll");
     affinity_getLogicalProcessorInformationEx_t getInformation = (affinity_getLogicalProcessorInformationEx_t)(void*)
-        GetProcAddress(GetModuleHandleA("kernel32.dll"), "GetLogicalProcessorInformationEx");
+        GetProcAddress(kernel32, "GetLogicalProcessorInformationEx");
     static BYTE buffer[AFFINITY_CORES * 64];
     DWORD length = sizeof(buffer);
     if (!getInformation || !getInformation(0 /* RelationProcessorCore */, buffer, &length)) {
         return 0;
     }
 
+    // With more than 64 logical processors Windows splits them into processor groups. The masks of the process and of the
+    // cores are per group: only the cores of the group of the process are used (the process is in one group, otherwise
+    // SetProcessAffinityMask fails anyway).
+    WORD group = 0;
+    affinity_getProcessGroupAffinity_t getGroups = (affinity_getProcessGroupAffinity_t)(void*)GetProcAddress(kernel32, "GetProcessGroupAffinity");
+    if (getGroups) {
+        USHORT groups[4];
+        USHORT groupCount = 4;
+        if (!getGroups(GetCurrentProcess(), &groupCount, groups) || groupCount != 1) {
+            return 0;
+        }
+        group = groups[0];
+    }
+
     int maxClass = -1, minClass = 256;
     bool threads = false;       // a core has more logical processors
     for (DWORD offset = 0; offset + sizeof(affinity_core_t) <= length; ) {
         const affinity_core_t* core = (const affinity_core_t*)(buffer + offset);
-        if (core->efficiencyClass > maxClass) maxClass = core->efficiencyClass;
-        if (core->efficiencyClass < minClass) minClass = core->efficiencyClass;
-        if (core->mask & (core->mask - 1)) threads = true;
+        if (core->group == group) {
+            if (core->efficiencyClass > maxClass) maxClass = core->efficiencyClass;
+            if (core->efficiencyClass < minClass) minClass = core->efficiencyClass;
+            if (core->mask & (core->mask - 1)) threads = true;
+        }
         if (!core->size) break;
         offset += core->size;
     }
@@ -106,7 +124,7 @@ static DWORD_PTR affinity_getMask(int mode)
     int count = 0;
     for (DWORD offset = 0; offset + sizeof(affinity_core_t) <= length; ) {
         const affinity_core_t* core = (const affinity_core_t*)(buffer + offset);
-        DWORD_PTR coreMask = core->mask & systemMask;
+        DWORD_PTR coreMask = core->group == group ? core->mask & systemMask : 0;
         if (coreMask && (!performance || core->efficiencyClass == maxClass)) {
             mask |= single ? (coreMask & (~coreMask + 1)) : coreMask;   // the lowest processor of the core
             count++;
