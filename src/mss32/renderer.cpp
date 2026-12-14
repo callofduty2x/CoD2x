@@ -204,8 +204,10 @@ void* renderer_addCmd(int type, int dataSize) {
     if (size > 0xffff || CMDLIST_SIZE - used < size + 4)
         return NULL;
     RendererCmd* cmd = (RendererCmd*)(list + used);
+    // Not added to the extra size (+0x30004): the engine keeps the last 0x2000 bytes for its commands of the extra size
+    // (R_BeginDelayedDrawing), R_AddCmd* check only "0x30000 - used + extra - 0x2000", not the end of the list - our
+    // commands in the extra size would let them write past it
     *(int*)(list + CMDLIST_SIZE) = used + size;
-    *(int*)(list + CMDLIST_SIZE + 4) += size;
     *(char**)(list + CMDLIST_SIZE + 8) = (char*)cmd;
 
     memset(cmd, 0, size);
