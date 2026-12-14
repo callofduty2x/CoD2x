@@ -19,12 +19,7 @@
 #include "playerinfo.h"
 #include "iwd.h"
 #include "game.h"
-#if COD2X_WIN32
-#include "../mss32/updater.h"
-#endif
-#if COD2X_LINUX
-#include "../linux/updater.h"
-#endif
+#include "updater_server.h"
 
 #define originalAuthorizeServerUrl 				((const char*)(ADDR(0x005a3c90, 0x08149afb)))
 
@@ -1043,12 +1038,7 @@ void SV_ConnectionlessPacket( netaddr_s from, msg_t *msg )
 	// CoD2x: Auto-Updater
     else if (Q_stricmp(c, "updateResponse") == 0)
     {
-		#if COD2X_WIN32
-		updater_updatePacketResponse(from);
-		#endif
-		#if COD2X_LINUX
-		updater_updatePacketResponse(from);
-		#endif
+		updater_server_updatePacketResponse(from);
     }
 	// CoD2x: Master server getIp
 	else if (Q_stricmp(c, "getIpResponse") == 0)

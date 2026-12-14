@@ -158,23 +158,7 @@ static std::string ownerdraw_web_image_getRedirectUrl(const std::string& url, co
         if (mg_strcasecmp(mg_str(header.first.c_str()), mg_str("Location")) == 0)
             location = header.second;
     }
-    location = location.substr(0, location.find('#')); // the part for the web browser is not sent
-    if (location.empty())
-        return std::string();
-
-    // http://host[:port] and the path of the request, without the query
-    size_t hostStart = url.find("://") + 3;
-    size_t originEnd = url.find_first_of("/?#", hostStart);
-    std::string origin = url.substr(0, originEnd);
-    std::string path = originEnd == std::string::npos || url[originEnd] != '/' ? "/" : url.substr(originEnd, url.find_first_of("?#", originEnd) - originEnd);
-
-    if (location.compare(0, 2, "//") == 0)
-        return url.substr(0, hostStart - 2) + location;         // other host, the same scheme
-    if (location[0] == '/')
-        return origin + location;                               // path of the same host
-    if (HttpClient::is_valid_url(location.c_str()))
-        return location;                                        // whole url
-    return origin + path.substr(0, path.rfind('/') + 1) + location; // relative to the folder of the request
+    return HttpClient::resolve_redirect(url, location);
 }
 
 // Requests the picture of 'url' from 'address': the url itself, or where the redirects of it lead. A redirect has

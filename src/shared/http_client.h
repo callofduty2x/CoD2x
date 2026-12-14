@@ -426,6 +426,39 @@ class HttpClient {
         return true;
     }
 
+    /**
+     * Url a redirect of 'url' leads to: the Location header can be a whole url, relative to the scheme, to the host
+     * or to the folder of the path of 'url'. The fragment (#...) is for the web browser, it is not sent. Empty when
+     * the location is empty.
+     */
+    static std::string resolve_redirect(const std::string& url, const std::string& locationHeader) {
+        std::string location = locationHeader.substr(0, locationHeader.find('#'));
+        if (location.empty())
+            return std::string();
+
+        // "://" in the query of a relative location does not make it absolute
+        size_t scheme = location.find("://");
+        if (scheme != std::string::npos && location.find_first_of("/?#") == scheme + 1)
+            return location;
+
+        size_t hostStart = url.find("://") + 3;
+        size_t pathStart = url.find_first_of("/?#", hostStart);
+        if (pathStart == std::string::npos)
+            pathStart = url.size();
+
+        if (location.compare(0, 2, "//") == 0)
+            return url.substr(0, hostStart - 2) + location;     // other host, the same scheme
+
+        if (location[0] == '/')
+            return url.substr(0, pathStart) + location;         // path of the same host
+
+        // Relative to the folder of the path of the request, without its query
+        size_t pathEnd = url.rfind('/', url.find_first_of("?#", pathStart));
+        if (pathEnd < hostStart)
+            return url.substr(0, pathStart) + "/" + location;
+        return url.substr(0, pathEnd + 1) + location;
+    }
+
   private:
 
 
