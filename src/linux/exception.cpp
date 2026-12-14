@@ -303,8 +303,11 @@ static void exception_jsonModules() {
     exception_jsonRaw("\"modules\":[");
     int fd = open("/proc/self/maps", O_RDONLY);
     if (fd < 0) { exception_jsonRaw("]"); return; }
-    char buf[8192];
-    ssize_t total = read(fd, buf, sizeof(buf) - 1);
+    // The whole file (one read returns only a part of it), static - not on the small alternate signal stack
+    static char buf[128 * 1024];
+    ssize_t total = 0, n;
+    while (total < (ssize_t)sizeof(buf) - 1 && (n = read(fd, buf + total, sizeof(buf) - 1 - total)) > 0)
+        total += n;
     close(fd);
     if (total <= 0) { exception_jsonRaw("]"); return; }
     buf[total] = '\0';
