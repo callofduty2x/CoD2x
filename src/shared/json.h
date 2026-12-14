@@ -1,3 +1,6 @@
+#ifndef JSON_H
+#define JSON_H
+
 #include "mongoose/mongoose.h"
 #include <stdbool.h>
 #include <string.h>
@@ -261,3 +264,5 @@ static inline void json_appendLines(std::string& out, const char* fieldName, con
     }
     out += "]";
 }
+
+#endif

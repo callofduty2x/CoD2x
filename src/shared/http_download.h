@@ -99,6 +99,8 @@ class HttpDownload {
     static bool hasMagic(const std::string& path, const char* magic) {
         char buffer[16] = {0};
         size_t length = strlen(magic);
+        if (length > sizeof(buffer))
+            return false;
 
         FILE* f = fopen(path.c_str(), "rb");
         if (!f)
