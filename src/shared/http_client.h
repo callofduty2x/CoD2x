@@ -150,6 +150,7 @@ class HttpClient {
         ctx->url = url ? url : "";
         ctx->method = "GET";
         ctx->isDownload = true;
+        ctx->publicOnly = publicOnly;
         // Combine global headers
         ctx->headers.clear();
         for (const auto& h : this->headers) {
