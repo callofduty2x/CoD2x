@@ -176,7 +176,12 @@ static void iwd_deleteOtherCoD2xIwds() {
         if (shouldDelete(name)) {
             if (remove(fullPath) == 0) {
                 Com_Printf("Deleted CoD2x IWD: %s\n", fullPath);
+            } else if (COD2X_WIN32 && I_strnicmp(name, IWD_COD2X_PREFIX, (int)strlen(IWD_COD2X_PREFIX)) == 0) {
+                // Opened by another running client of another version - harmless, Sys_ListFiles of the client loads
+                // only the iw_CoD2x files of this version
+                Com_Printf("^3Warning: Failed to delete CoD2x IWD: %s (errno=%d)\n", fullPath, errno);
             } else {
+                // A localized_CoD2x file of another version could be loaded (FS_iwIwd)
                 Com_Error(ERR_FATAL, "Failed to delete CoD2x IWD: %s (errno=%d)\n", fullPath, errno);
             }
         }
