@@ -108,21 +108,38 @@ dvar_t* cg_xrayHealth;              // health fill: the inside of a hurt player 
 dvar_t* cg_xrayHealthColor;         // color of the health fill ("r g b" 0..1), empty = red
 dvar_t* cg_xrayHealthAlpha;         // opacity of the health fill
 
+// Main thread (frontend): who is watching and what is shown, set by xray_frame
 xrayViewer_e xray_viewer = XRAY_VIEWER_NONE;
 static bool xray_showTeam[4];       // team_t of players that are shown
-static bool xray_visibleParts = false;  // outline / glow also around the visible parts of players (cg_xrayVisible* of the state)
-static float xray_zNear = 4.0f;     // r_znear, for the hidden threshold
-static vec3_t xray_viewOrigin;      // camera position, for the hidden threshold
-static bool xray_depthBias = false; // the GPU supports D3DRS_DEPTHBIAS (checked when the state block is created)
-static bool xray_blendMax = false;  // the GPU supports D3DBLENDOP_MAX (checked when the state block is created)
 static vec4_t xray_teamColorVec[4]; // color of team_t
-static D3DCOLOR xray_teamColor[4];  // the same as D3D color
-static D3DCOLOR xray_healthColor;   // health fill color, premultiplied by its alpha
-static bool xray_healthMarked = false;  // a hurt player was marked for the health fill in this lit pass
 static bool xray_healthFill = false;    // health fill is on in this frame: cg_xrayHealth, chams / outline / glow and the server sends the player info
 static bool xray_playerInfoSeen = false;    // a player with player info was in a snapshot since the client became active (see xray_playerInfoAvailable)
+static int xray_mode = 0;                   // XRAY_* flags, 0 = off
+static int xray_settingsCmdType = -1;       // our render command with xray_settings_t (renderer_registerCmd)
 
-static int xray_mode = 0;                       // XRAY_* flags, 0 = off
+// Settings of a frame for the backend, which runs on the render thread with r_smp_backend - while the main thread already
+// prepares the next frame and changes the cvars and the globals above. xray_frame puts them into a render command at the
+// start of the frame, before all its scenes; the backend copies them into xray_rb when it runs the command.
+struct xray_settings_t {
+    int mode;                   // XRAY_* flags, 0 = off
+    bool visibleParts;          // outline / glow also around the visible parts of players (cg_xrayVisible* of the state)
+    bool healthFill;            // the health fill is marked in the stencil (xray_healthFill)
+    float zNear;                // r_znear, for the hidden threshold
+    float hiddenThreshold;      // cg_xrayHiddenThreshold
+    float centerFadeRadius;     // cg_xrayCenterFadeRadius
+    float centerFadeAlpha;      // cg_xrayCenterFadeAlpha
+    float outlineWidth;         // cg_xrayOutlineWidth
+    float glowIntensity;        // cg_xrayGlowIntensity
+    float glowCoreIntensity;    // cg_xrayGlowCoreIntensity
+    D3DCOLOR teamColor[4];      // color of team_t
+    D3DCOLOR healthColor;       // health fill color, premultiplied by its alpha
+};
+static xray_settings_t xray_rb = {};    // backend: the settings of the frame being drawn
+
+// Backend (render thread)
+static bool xray_depthBias = false; // the GPU supports D3DRS_DEPTHBIAS (checked when the state block is created)
+static bool xray_blendMax = false;  // the GPU supports D3DBLENDOP_MAX (checked when the state block is created)
+static bool xray_healthMarked = false;  // a hurt player was marked for the health fill in this lit pass
 static bool xray_hasStencil = false;            // the depth buffer of the last lit pass has 8 stencil bits (see xray_checkStencil)
 static bool xray_markPlayers = false;           // the lit pass is being drawn and the players are marked in the stencil
 static bool xray_playersDrawn = false;          // a player was marked in this lit pass
@@ -344,7 +361,7 @@ static void xray_drawQuadSized(IDirect3DDevice9* device, float w, float h, float
     // Center fade: 2nd texture coordinates of the fade texture by the position on the screen (not moved by u, v). The texture covers the fade radius
     // around the screen center, the radius is in the 640x480 virtual space (aspect correct, 480 units high), clamped outside to the edge (alpha 1).
     if (xray_fadeQuad) {
-        float scale = 480.0f / h / (2 * cg_xrayCenterFadeRadius->value.decimal);  // texture units per pixel
+        float scale = 480.0f / h / (2 * xray_rb.centerFadeRadius);  // texture units per pixel
         float u0 = 0.5f - w / 2 * scale, u1 = 0.5f + w / 2 * scale;
         float v0 = 0.5f - h / 2 * scale, v1 = 0.5f + h / 2 * scale;
         float quad[4][8] = { // x, y, z, rhw, u, v, fade u, fade v
@@ -401,7 +418,7 @@ static float xray_centerFade(float distance, float minAlpha) {
 /** Creates the center fade texture (again when cg_xrayCenterFadeAlpha changed): color and alpha are the fade, it covers -1..1 of the fade radius. */
 static bool xray_prepareFadeTexture(IDirect3DDevice9* device) {
     const int size = 128;
-    float minAlpha = cg_xrayCenterFadeAlpha->value.decimal;
+    float minAlpha = xray_rb.centerFadeAlpha;
     if (xray_fade && xray_fadeTextureAlpha == minAlpha)
         return true;
     if (xray_fade) { xray_fade->Release(); xray_fade = NULL; }
@@ -457,9 +474,14 @@ static void xray_setCenterFade(IDirect3DDevice9* device, bool enable) {
     }
 }
 
-/** True if things drawn for hidden players fade near the screen center (cg_xrayCenterFadeRadius). */
+/** True if things drawn for hidden players fade near the screen center (cg_xrayCenterFadeRadius). Main thread. */
 bool xray_centerFadeEnabled() {
     return cg_xrayCenterFadeRadius->value.decimal > 0;
+}
+
+/** Backend: the center fade is on in the frame being drawn and its texture is ready. */
+static bool xray_prepareCenterFade(IDirect3DDevice9* device) {
+    return xray_rb.centerFadeRadius > 0 && xray_prepareFadeTexture(device);
 }
 
 /**
@@ -621,8 +643,8 @@ static void xray_markPlayer(GfxDrawPrimArgs* args, GfxEntity* ent, int team) {
     // First player in this pass
     if (!xray_playersDrawn) {
         xray_playersDrawn = true;
-        xray_maskUsesStencil = xray_prepareMask(device, xray_mode & XRAY_MASK);
-        xray_clearStencil(device, XRAY_STENCIL_ALL | (xray_healthFill ? XRAY_STENCIL_HEALTH : 0));
+        xray_maskUsesStencil = xray_prepareMask(device, xray_rb.mode & XRAY_MASK);
+        xray_clearStencil(device, XRAY_STENCIL_ALL | (xray_rb.healthFill ? XRAY_STENCIL_HEALTH : 0));
 
         // Back to the vertex shader, declaration and stream of the player
         xray_restoreState(device);
@@ -640,13 +662,18 @@ static void xray_markPlayer(GfxDrawPrimArgs* args, GfxEntity* ent, int team) {
 
     // Visible pixels - moved closer to the camera by the hidden threshold, so a part only a little behind the world (feet in the ground) is visible.
     // The bias is in depth units (depth = 1 - zNear / distance), for the threshold in world units at the distance of the player it is zNear * threshold / distance^2.
+    // The distance is the length of the origin in view space of the scene being drawn (the view matrix only rotates and moves).
     float bias = 0;
-    if (xray_depthBias && cg_xrayHiddenThreshold->value.decimal > 0) {
-        vec3_t delta;
-        VectorSubtract(ent->origin, xray_viewOrigin, delta);
-        float distanceSquared = DotProduct(delta, delta);
+    char* viewParms = backEnd_viewParms;
+    if (xray_depthBias && xray_rb.hiddenThreshold > 0 && viewParms) {
+        const float (*view)[4] = (const float (*)[4])(viewParms + 0x48);
+        float distanceSquared = 0;
+        for (int c = 0; c < 3; c++) {
+            float v = ent->origin[0] * view[0][c] + ent->origin[1] * view[1][c] + ent->origin[2] * view[2][c] + view[3][c];
+            distanceSquared += v * v;
+        }
         if (distanceSquared > 1.0f)
-            bias = -xray_zNear * cg_xrayHiddenThreshold->value.decimal / distanceSquared;
+            bias = -xray_rb.zNear * xray_rb.hiddenThreshold / distanceSquared;
     }
     xray_setDepthBias(device, bias);
     device->SetRenderState(D3DRS_STENCILREF, visibleBit);
@@ -685,7 +712,7 @@ static void xray_markPlayer(GfxDrawPrimArgs* args, GfxEntity* ent, int team) {
     }
 
     // Multisampled screen - the mask texture can not use the stencil, the whole player silhouette is drawn into it (visible parts too)
-    if ((xray_mode & XRAY_MASK) && !xray_maskUsesStencil && xray_mask) {
+    if ((xray_rb.mode & XRAY_MASK) && !xray_maskUsesStencil && xray_mask) {
         IDirect3DSurface9* screen = NULL;
         IDirect3DSurface9* depth = NULL;
         device->GetRenderTarget(0, &screen);
@@ -693,7 +720,7 @@ static void xray_markPlayer(GfxDrawPrimArgs* args, GfxEntity* ent, int team) {
 
         xray_setFlatColor(device);
         device->SetRenderState(D3DRS_ZENABLE, FALSE);
-        device->SetRenderState(D3DRS_TEXTUREFACTOR, xray_teamColor[team]);
+        device->SetRenderState(D3DRS_TEXTUREFACTOR, xray_rb.teamColor[team]);
         xray_setMaskTarget(device, true, false, screen, depth);
         if (!xray_maskCleared) {
             device->Clear(0, NULL, D3DCLEAR_TARGET, 0, 1.0f, 0);
@@ -838,7 +865,7 @@ static void xray_drawMask(IDirect3DDevice9* device, IDirect3DSurface9* screen, I
     if (xray_maskUsesStencil) {
         static const DWORD hiddenBits[2] = { XRAY_STENCIL_HIDDEN_AXIS, XRAY_STENCIL_HIDDEN_ALLIES };
         static const DWORD visibleBits[2] = { XRAY_STENCIL_VISIBLE_AXIS, XRAY_STENCIL_VISIBLE_ALLIES };
-        D3DCOLOR colors[2] = { xray_teamColor[TEAM_AXIS], xray_teamColor[TEAM_ALLIES] };
+        D3DCOLOR colors[2] = { xray_rb.teamColor[TEAM_AXIS], xray_rb.teamColor[TEAM_ALLIES] };
         xray_setMaskTarget(device, true, true, screen, depth);
         device->Clear(0, NULL, D3DCLEAR_TARGET, 0, 1.0f, 0);
         for (int i = 0; i < 2; i++) {
@@ -865,7 +892,7 @@ static void xray_drawMask(IDirect3DDevice9* device, IDirect3DSurface9* screen, I
 
     // Glow is drawn from a blurred mask
     bool glow = false;
-    if (xray_mode & XRAY_GLOW) {
+    if (xray_rb.mode & XRAY_GLOW) {
         D3DVIEWPORT9 viewport;
         device->GetViewport(&viewport);
         glow = xray_makeGlow(device);
@@ -885,8 +912,8 @@ static void xray_drawMask(IDirect3DDevice9* device, IDirect3DSurface9* screen, I
 
     if (glow) {
         // The blur spreads the mask, so it's amplified: texture * factor * 4 (big glow), * 2 (small glow)
-        float bigIntensity = cg_xrayGlowIntensity->value.decimal / 4;
-        float smallIntensity = cg_xrayGlowCoreIntensity->value.decimal / 2;
+        float bigIntensity = xray_rb.glowIntensity / 4;
+        float smallIntensity = xray_rb.glowCoreIntensity / 2;
 
         // Big glow in team color, drawn twice to be denser
         device->SetTexture(0, xray_blur[1]);
@@ -906,7 +933,7 @@ static void xray_drawMask(IDirect3DDevice9* device, IDirect3DSurface9* screen, I
     } else {
         // Outline: 2 rings in screen pixels around the sharp mask, opaque and half transparent
         device->SetTexture(0, xray_mask);
-        xray_drawRings(device, xray_maskWidth, xray_maskHeight, 0, cg_xrayOutlineWidth->value.decimal, 1.0f, cg_xrayOutlineWidth->value.decimal * 2, 0.5f, 0, 0);
+        xray_drawRings(device, xray_maskWidth, xray_maskHeight, 0, xray_rb.outlineWidth, 1.0f, xray_rb.outlineWidth * 2, 0.5f, 0, 0);
     }
 
     xray_setCenterFade(device, false);
@@ -919,21 +946,21 @@ static void xray_drawMask(IDirect3DDevice9* device, IDirect3DSurface9* screen, I
 static void xray_drawHealth(IDirect3DDevice9* device) {
     xray_setFlatColor(device);
     device->SetRenderState(D3DRS_ZENABLE, FALSE);
-    device->SetRenderState(D3DRS_TEXTUREFACTOR, xray_healthColor);
+    device->SetRenderState(D3DRS_TEXTUREFACTOR, xray_rb.healthColor);
     // The color is premultiplied by its alpha, the center fade multiplies both
     device->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
     device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
     device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
 
     // Hidden parts: under the health level and no player visible there
-    bool fade = xray_centerFadeEnabled() && xray_prepareFadeTexture(device);
+    bool fade = xray_prepareCenterFade(device);
     xray_setStencilTest(device, XRAY_STENCIL_HEALTH, XRAY_STENCIL_HEALTH | XRAY_STENCIL_VISIBLE);
     xray_setCenterFade(device, fade);
     xray_drawQuad(device, 0, 0);
     xray_setCenterFade(device, false);
 
     // Visible parts: under the health level and a player of any team visible there (each pixel once)
-    if (xray_visibleParts) {
+    if (xray_rb.visibleParts) {
         static const DWORD visible[3] = { XRAY_STENCIL_VISIBLE_ALLIES, XRAY_STENCIL_VISIBLE_AXIS, XRAY_STENCIL_VISIBLE };
         for (int i = 0; i < 3; i++) {
             xray_setStencilTest(device, XRAY_STENCIL_HEALTH | visible[i], XRAY_STENCIL_HEALTH | XRAY_STENCIL_VISIBLE);
@@ -956,28 +983,28 @@ static void xray_drawPlayersEnd() {
     device->SetRenderState(D3DRS_ZENABLE, FALSE);
 
     // Chams - team color where a player is hidden and no player is visible
-    if (xray_mode & XRAY_CHAMS) {
+    if (xray_rb.mode & XRAY_CHAMS) {
         xray_setStencilTest(device, XRAY_STENCIL_HIDDEN_AXIS, XRAY_STENCIL_HIDDEN_AXIS | XRAY_STENCIL_VISIBLE);
-        device->SetRenderState(D3DRS_TEXTUREFACTOR, xray_teamColor[TEAM_AXIS]);
+        device->SetRenderState(D3DRS_TEXTUREFACTOR, xray_rb.teamColor[TEAM_AXIS]);
         xray_drawQuad(device, 0, 0);
         xray_setStencilTest(device, XRAY_STENCIL_HIDDEN_ALLIES, XRAY_STENCIL_HIDDEN_ALLIES | XRAY_STENCIL_VISIBLE);
-        device->SetRenderState(D3DRS_TEXTUREFACTOR, xray_teamColor[TEAM_ALLIES]);
+        device->SetRenderState(D3DRS_TEXTUREFACTOR, xray_rb.teamColor[TEAM_ALLIES]);
         xray_drawQuad(device, 0, 0);
     }
 
-    if ((xray_mode & XRAY_MASK) && xray_mask) {
+    if ((xray_rb.mode & XRAY_MASK) && xray_mask) {
         IDirect3DSurface9* screen = NULL;
         IDirect3DSurface9* depth = NULL;
         device->GetRenderTarget(0, &screen);
         device->GetDepthStencilSurface(&depth);
 
         // The center fade is only for the hidden parts, so the visible parts (cg_xrayVisible* of the state) are drawn separately without it
-        bool fade = xray_centerFadeEnabled() && xray_prepareFadeTexture(device);
-        if (fade && xray_visibleParts && xray_maskUsesStencil) {
+        bool fade = xray_prepareCenterFade(device);
+        if (fade && xray_rb.visibleParts && xray_maskUsesStencil) {
             xray_drawMask(device, screen, depth, false, true, false);
             xray_drawMask(device, screen, depth, true, false, true);
         } else {
-            xray_drawMask(device, screen, depth, true, xray_visibleParts, fade);
+            xray_drawMask(device, screen, depth, true, xray_rb.visibleParts, fade);
         }
 
         if (screen) screen->Release();
@@ -1099,7 +1126,7 @@ static void RB_RenderDrawSurfList(GfxDrawSurf* drawSurfs, int count, int techniq
     // They are drawn last, the marks need the whole world in the depth buffer.
     if (technique == TECHNIQUE_LIT)
         xray_hasStencil = xray_checkStencil(d3d9_device);
-    xray_markPlayers = technique == TECHNIQUE_LIT && xray_hasStencil && (xray_mode & (XRAY_CHAMS | XRAY_MASK));
+    xray_markPlayers = technique == TECHNIQUE_LIT && xray_hasStencil && (xray_rb.mode & (XRAY_CHAMS | XRAY_MASK));
     if (xray_markPlayers && order == 0)
         xray_sortPlayersLast(drawSurfs, count);
     xray_playersDrawn = false;
@@ -1419,7 +1446,7 @@ void xray_frame() {
     // or a playing player
     xray_viewer = XRAY_VIEWER_NONE;
     xray_mode = 0;
-    xray_visibleParts = false;
+    bool visibleParts = false;
 
     // X-ray and head info are used only on servers since XRAY_PROTOCOL (1.4.7.x), on older servers spectators and dead
     // players see the game like vanilla. Always with sv_cheats, in demo playback and in debug build.
@@ -1457,7 +1484,7 @@ void xray_frame() {
             all = true;
         } else if (style)
             xray_mode = stateModes[style->value.integer];
-        xray_visibleParts = visible && visible->value.boolean;
+        visibleParts = visible && visible->value.boolean;
 
         xray_showTeam[TEAM_NONE] = all;                         // free-for-all players have no teammates
         xray_showTeam[TEAM_AXIS] = all || team == TEAM_AXIS;
@@ -1465,32 +1492,50 @@ void xray_frame() {
         xray_showTeam[TEAM_SPECTATOR] = false;
     }
 
-    // Camera and near plane for the hidden threshold
-    static dvar_t* r_znear = NULL;
-    if (!r_znear)
-        r_znear = Dvar_GetDvarByName("r_znear");
-    if (r_znear && r_znear->type == DVAR_TYPE_FLOAT)
-        xray_zNear = r_znear->value.decimal;
-    VectorCopy(cg.refdef.vieworg, xray_viewOrigin);
-
     // Team colors
     // The team colors of the player (cg_teamColorAllies / cg_teamColorAxis) come before the ones of the game
     xray_readColor(cg_xrayColorAllies, teamcolor_getDvar(TEAM_ALLIES), 0.2f, 0.4f, 1.0f, xray_teamColorVec[TEAM_ALLIES]);
     xray_readColor(cg_xrayColorAxis, teamcolor_getDvar(TEAM_AXIS), 1.0f, 0.2f, 0.2f, xray_teamColorVec[TEAM_AXIS]);
     memcpy(xray_teamColorVec[TEAM_NONE], xray_teamColorVec[TEAM_AXIS], sizeof(vec4_t));
     memcpy(xray_teamColorVec[TEAM_SPECTATOR], xray_teamColorVec[TEAM_ALLIES], sizeof(vec4_t));
-    for (int i = 0; i < 4; i++)
-        xray_teamColor[i] = D3DCOLOR_COLORVALUE(xray_teamColorVec[i][0], xray_teamColorVec[i][1], xray_teamColorVec[i][2], 1.0f);
 
     // Health fill: only with chams / outline / glow (it uses their stencil marks) and with a server that sends the health
     bool playerInfo = xray_playerInfoAvailable();   // every frame, it resets when the client is not active
     xray_healthFill = playerInfo && cg_xrayHealth->value.boolean && (xray_mode & (XRAY_CHAMS | XRAY_MASK));
 
+    // Settings of this frame for the backend, the command is before all scenes of the frame
+    xray_settings_t* settings = (xray_settings_t*)renderer_addCmd(xray_settingsCmdType, sizeof(xray_settings_t));
+    if (!settings)
+        return;
+    settings->mode = xray_mode;
+    settings->visibleParts = visibleParts;
+    settings->healthFill = xray_healthFill;
+
+    // Near plane for the hidden threshold
+    static dvar_t* r_znear = NULL;
+    if (!r_znear)
+        r_znear = Dvar_GetDvarByName("r_znear");
+    settings->zNear = (r_znear && r_znear->type == DVAR_TYPE_FLOAT) ? r_znear->value.decimal : 4.0f;
+
+    settings->hiddenThreshold = cg_xrayHiddenThreshold->value.decimal;
+    settings->centerFadeRadius = cg_xrayCenterFadeRadius->value.decimal;
+    settings->centerFadeAlpha = cg_xrayCenterFadeAlpha->value.decimal;
+    settings->outlineWidth = cg_xrayOutlineWidth->value.decimal;
+    settings->glowIntensity = cg_xrayGlowIntensity->value.decimal;
+    settings->glowCoreIntensity = cg_xrayGlowCoreIntensity->value.decimal;
+    for (int i = 0; i < 4; i++)
+        settings->teamColor[i] = D3DCOLOR_COLORVALUE(xray_teamColorVec[i][0], xray_teamColorVec[i][1], xray_teamColorVec[i][2], 1.0f);
+
     // Health fill color, premultiplied by its alpha
     vec4_t health;
     xray_readColor(cg_xrayHealthColor, NULL, 1.0f, 0.0f, 0.0f, health);
     float alpha = cg_xrayHealthAlpha->value.decimal;
-    xray_healthColor = D3DCOLOR_COLORVALUE(health[0] * alpha, health[1] * alpha, health[2] * alpha, alpha);
+    settings->healthColor = D3DCOLOR_COLORVALUE(health[0] * alpha, health[1] * alpha, health[2] * alpha, alpha);
+}
+
+/** Backend: the settings of the frame from xray_frame, before all scenes of the frame. */
+static void xray_settingsCmd(const void* data) {
+    memcpy(&xray_rb, data, sizeof(xray_rb));
 }
 
 // Calls in the renderer DLL replaced by x-ray (offsets from the DLL base)
@@ -1565,6 +1610,7 @@ void xray_init() {
 
     // The device can not be reset or destroyed while we hold its objects
     renderer_addReleaseCallback(xray_releaseResources);
+    xray_settingsCmdType = renderer_registerCmd(xray_settingsCmd);
 }
 
 /** Called before the entry point is called. Used to patch the memory. */
