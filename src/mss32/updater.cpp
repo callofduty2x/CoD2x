@@ -244,11 +244,16 @@ bool updater_replaceDllFile(const char *dllFilePathNew, char *errorBuffer, size_
     FileLock lock = files_lockFolder(EXE_DIRECTORY_PATH, "update");
 
     bool ok;
-    if (lock != FILE_LOCK_NONE && !updater_isDllReplaced()) {
+    if (updater_isDllReplaced()) {
+        remove(dllFilePathNew); // another instance was faster
+        ok = true;
+    } else if (lock != FILE_LOCK_NONE) {
         ok = updater_swapDllFile(dllFilePathNew, errorBuffer, errorBufferSize);
     } else {
+        // Another instance is installing it right now, or the lock can not be created - the next check tries again
         remove(dllFilePathNew);
-        ok = true;
+        snprintf(errorBuffer, errorBufferSize, "Failed to lock the game folder to replace the DLL.");
+        ok = false;
     }
 
     if (lock != FILE_LOCK_NONE)

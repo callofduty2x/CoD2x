@@ -157,12 +157,17 @@ static bool updater_installDownloadedFile(std::string* error) {
     FileLock lock = files_lockFolder(LIB_FOLDER_PATH, "update");
 
     bool ok;
-    if (lock != FILE_LOCK_NONE && !updater_isLibraryReplaced()) {
-        ok = updater_replaceLibrary(error);
-    } else {
+    if (updater_isLibraryReplaced()) {
         updater_log("'%s' was replaced by another server instance", LIB_PATH);
         remove(updater_getNewFilePath().c_str());
         ok = true;
+    } else if (lock != FILE_LOCK_NONE) {
+        ok = updater_replaceLibrary(error);
+    } else {
+        // Another instance is installing it right now, or the folder can not be locked - the next check tries again
+        remove(updater_getNewFilePath().c_str());
+        *error = std::string("Failed to lock the folder of ") + LIB_PATH + " to replace it";
+        ok = false;
     }
 
     if (lock != FILE_LOCK_NONE)
