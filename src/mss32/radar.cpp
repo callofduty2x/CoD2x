@@ -310,7 +310,7 @@ void radar_draw()
             UI_DrawText("2. Select current location on the map", INT_MAX, fontNormal, 0, 130, HORIZONTAL_ALIGN_CENTER, VERTICAL_ALIGN_TOP, 0.2f, textColor, TEXT_STYLE_SHADOWED);
             float* color = cg_hudRadarCalibrateState == 1 ? incompletedPointColor : completedPointColor;
             CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point1_X - pointSize/2, y + cg_hudRadarCalibrate_point1_Y - pointSize/2, pointSize, pointSize, horizontalAlign, verticalAlign, 0, color, shaderWhite);
-            CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point1_X - 1, y + cg_hudRadarCalibrate_point1_Y - 1, 2, 2, horizontalAlign, verticalAlign, 0, colRed, shaderWhite);
+            CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point1_X - 1, y + cg_hudRadarCalibrate_point1_Y - 1, 2, 2, horizontalAlign, verticalAlign, 0, colorRed, shaderWhite);
         }
 
         if (cg_hudRadarCalibrateState >= 3) {
@@ -320,7 +320,7 @@ void radar_draw()
             UI_DrawText("4. Select current location on the map", INT_MAX, fontNormal, 0, 150, HORIZONTAL_ALIGN_CENTER, VERTICAL_ALIGN_TOP, 0.2f, textColor, TEXT_STYLE_SHADOWED);
             float* color = cg_hudRadarCalibrateState == 2 ? incompletedPointColor : completedPointColor;
             CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point2_X - pointSize/2, y + cg_hudRadarCalibrate_point2_Y - pointSize/2, pointSize, pointSize, horizontalAlign, verticalAlign, 0, color, shaderWhite);
-            CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point2_X - 1, y + cg_hudRadarCalibrate_point2_Y - 1, 2, 2, horizontalAlign, verticalAlign, 0, colRed, shaderWhite);
+            CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point2_X - 1, y + cg_hudRadarCalibrate_point2_Y - 1, 2, 2, horizontalAlign, verticalAlign, 0, colorRed, shaderWhite);
         }
 
         return;
@@ -360,7 +360,7 @@ void radar_draw()
         compute_coordinates(x, y, w, h, origin, objectiveSize, objectiveSize, rotation, radar_w, radar_h);
 
         CG_DrawRotatedPic(x - w / 2, y - h / 2, w, h, horizontalAlign, verticalAlign, 0, colWhite, shader);       
-        //CG_DrawRotatedPic(x, y, 1, 1, horizontalAlign, verticalAlign, 0, colRed, shaderWhite); // debug
+        //CG_DrawRotatedPic(x, y, 1, 1, horizontalAlign, verticalAlign, 0, colorRed, shaderWhite); // debug
     }
 
 
@@ -491,7 +491,7 @@ void radar_draw()
             if (cg.snap && i == cg.snap->ps.clientNum) {
                 player_arrow_scale = 1.5f;
                 player_circle_scale = 1.2f;
-                player_arrow_color = colYellow;
+                player_arrow_color = colorYellow;
             } 
             // Draw player
             CG_DrawRotatedPic(x - w*player_arrow_scale/2, y - h*player_arrow_scale/2, w*player_arrow_scale, h*player_arrow_scale, horizontalAlign, verticalAlign, 

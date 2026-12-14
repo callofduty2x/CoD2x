@@ -52,10 +52,8 @@ typedef void  (__cdecl *R_DrawText_t)(const char* text, int maxChars, fontHandle
 
 extern vec4_t colWhite;
 extern vec4_t colBlack;
-extern vec4_t colRed;
 extern vec4_t colGreen;
 extern vec4_t colBlue;
-extern vec4_t colYellow;
 
 #define fontNormal		        *((fontHandle_t**)0x01979120)
 #define fontNormalBold	        *((fontHandle_t**)0x0197911c)
@@ -271,9 +269,7 @@ inline int CG_DrawBigDevString(float x, float y, const char* text, float alpha, 
 }
 
 void drawing_getMenuCursor(float* x, float* y);
-bool drawing_headPoint(int clientNum, vec3_t point, float* screenX, float* screenY, float* depth);
 
-void drawing_frame();
 void drawing_init();
 void drawing_patch();
 

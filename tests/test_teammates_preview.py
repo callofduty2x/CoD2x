@@ -21,7 +21,7 @@ Then repack the CoD2x IWD (mingw32-make zip_iwd IWD_NUM=02) and build. Needs a d
 headpoint) and Pillow.
 
 --measure (when the scene changes) finds BOT and EDGE and prints them: the edge of the wall on a screenshot without the
-bot, the bot moved sideways until the edge goes through its head point (drawing_headPoint), the edge measured again where
+bot, the bot moved sideways until the edge goes through its head point (head_testPoint), the edge measured again where
 the wall cuts the bot off, then the bot moved away from the wall until VISIBLE_PART of it is seen.
 
 Usage (64-bit Python, from the repo root):

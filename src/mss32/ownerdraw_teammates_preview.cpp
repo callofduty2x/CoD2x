@@ -5,7 +5,7 @@
  *
  * The picture is a part of a screenshot of mp_toujane (800x600, cg_fov 80, no fog and effects): a british teammate partly
  * behind the corner of a wall (about 3/4 of him seen). It is cut and scaled so that 1 pixel is 1 unit of the 640x480 screen
- * of the game. The head info is drawn over it with the rules of Head_Draw (drawing.cpp) - the order of the elements, their sizes,
+ * of the game. The head info is drawn over it with the rules of head_draw (head.cpp) - the order of the elements, their sizes,
  * gaps and colors - from the head point measured on the screenshot.
  *
  * The picture and ownerdraw_teammates_preview_scene.h (the places of the patches, the wall, the head point and the distance)
@@ -57,7 +57,7 @@
 #define TEAMMATES_MATERIAL_NATION   "headicon_british"
 #define TEAMMATES_PLAYER_NAME       "Player"
 
-// Elements of the head info from the bottom up, like HEAD_NATION_ICON .. HEAD_WEAPON_NAME of drawing.cpp
+// Elements of the head info from the bottom up, like HEAD_NATION_ICON .. HEAD_WEAPON_NAME of head.cpp
 enum { TEAMMATES_ELEMENT_NATION_ICON, TEAMMATES_ELEMENT_NAME, TEAMMATES_ELEMENT_WEAPON_ICON, TEAMMATES_ELEMENT_WEAPON_NAME, TEAMMATES_ELEMENTS };
 
 static std::vector<uint8_t> ownerdraw_teammates_preview_source;  // B, G, R, A - 4 bytes per pixel, top row first
@@ -200,7 +200,7 @@ static float ownerdraw_teammates_preview_textWidth(const teammatesPreview_t& pre
     return (float)UI_TextWidth(text, INT_MAX, UI_GetFontHandle(0, textScale), textScale) / preview.scale;
 }
 
-/** Height of a line of the text in units of the picture, like Head_Draw: the font line is taller than the letters. */
+/** Height of a line of the text in units of the picture, like head_draw: the font line is taller than the letters. */
 static float ownerdraw_teammates_preview_lineHeight(const teammatesPreview_t& preview, float scale)
 {
     float textScale = scale * preview.scale;
@@ -220,7 +220,7 @@ static void ownerdraw_teammates_preview_drawText(const teammatesPreview_t& previ
 }
 
 /**
- * Radius of a game icon over the head on the screen (units of the picture), the same as Head_IconScreenRadius of drawing.cpp at
+ * Radius of a game icon over the head on the screen (units of the picture), the same as head_iconScreenRadius of head.cpp at
  * the distance of the teammate: size + 10 world units scaled by cg_headIconScale, at least cg_headIconMinScreenRadius (also
  * scaled) of the screen height; with cg_constantSizeHeadIcons (size + 10) * 0.0043 of the screen height. 0 = hidden.
  */
@@ -238,7 +238,7 @@ static float ownerdraw_teammates_preview_iconRadius(float size)
 }
 
 /**
- * The head info like Head_Draw: from the head point up the nation icon, the name, the weapon icon and the weapon name. Every
+ * The head info like head_draw: from the head point up the nation icon, the name, the weapon icon and the weapon name. Every
  * element that is on has its place; only the elements with the value draw (1 = only when visible, 2 = through walls).
  */
 static void ownerdraw_teammates_preview_drawHeadInfo(const teammatesPreview_t& preview, const int* values, int draw)
@@ -261,7 +261,7 @@ static void ownerdraw_teammates_preview_drawHeadInfo(const teammatesPreview_t& p
         y -= nationHeight + 2.0f;
     }
 
-    // Player name in the team color, the same as the x-ray (Head_Draw)
+    // Player name in the team color, the same as the x-ray (head_draw)
     if (values[TEAMMATES_ELEMENT_NAME]) {
         if (values[TEAMMATES_ELEMENT_NAME] == draw) {
             vec4_t teamColor;
@@ -340,7 +340,7 @@ void ownerdraw_teammates_preview_draw(const ownerDraw_t& draw)
     }
     picture_draw(scene, preview.x, preview.y, TEAMMATES_SCENE_WIDTH * preview.scale, TEAMMATES_SCENE_HEIGHT * preview.scale, preview.horzAlign, preview.vertAlign);
 
-    // Only when visible: under the wall. The nation icon alone is the 3D icon of the game (Head_GetInfo: gameNationIcon), centered
+    // Only when visible: under the wall. The nation icon alone is the 3D icon of the game (head_getInfo: gameNationIcon), centered
     // 21 world units over the head and hidden by the wall too.
     if (values[TEAMMATES_ELEMENT_NATION_ICON] == 1 && !values[TEAMMATES_ELEMENT_NAME] && !values[TEAMMATES_ELEMENT_WEAPON_ICON] && !values[TEAMMATES_ELEMENT_WEAPON_NAME]) {
         float radius = ownerdraw_teammates_preview_iconRadius(ownerdraw_getDvarFloat("cg_scriptIconSize", 0.0f));

@@ -41,6 +41,7 @@
 
 #include "shared.h"
 #include "drawing.h"
+#include "head.h"
 #include "window.h"
 #include "xray.h"
 #include "debug_pipe.h"
@@ -452,7 +453,7 @@ static void debug_input_cmdHeadPoint() {
     }
     vec3_t point;
     float x, y, depth;
-    if (!drawing_headPoint(clientNum, point, &x, &y, &depth)) {
+    if (!head_testPoint(clientNum, point, &x, &y, &depth)) {
         debug_input_error("the head point of player %d is behind the camera", clientNum);
         return;
     }

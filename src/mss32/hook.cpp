@@ -29,6 +29,7 @@
 #include "system_load.h"
 #include "system_trace.h"
 #include "drawing.h"
+#include "head.h"
 #include "text.h"
 #include "charset.h"
 #include "chat.h"
@@ -181,7 +182,7 @@ void hook_Com_Frame()
     gsc_frame();
     match_frame();
     registry_frame();      // called as last so other modules can handle version changes
-    drawing_frame();
+    teamcolor_frame();
     iwd_frame();
     radar_frame();
     demo_frame();
@@ -281,6 +282,7 @@ void hook_CL_Init() {
     master_server_init();
     match_init_client();
     drawing_init();
+    head_init();
     text_init();
     filmtweak_init();
     picture_init();
@@ -426,6 +428,7 @@ bool hook_patch() {
     master_server_patch();
     downloading_patch();
     drawing_patch();
+    head_patch();
     text_patch();
     ownerdraw_patch();
     menu_dvar_patch();
