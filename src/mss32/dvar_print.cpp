@@ -28,7 +28,7 @@
 // A cvar changed in this frame and its value before the change
 static struct {
     dvar_t* dvar;
-    char value[256];
+    char value[1024];   // whole value (MAX_STRING_CHARS), a cut one would differ from the current value and print every set
 } dvar_print_changed[DVAR_PRINT_MAX];
 static int dvar_print_changedCount = 0;
 
