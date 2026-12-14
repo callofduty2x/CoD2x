@@ -28,13 +28,20 @@ extern volatile bool hotreload_requested;
 DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
     (void)lpParameter; // Unused parameter.
     thread_setName(GetCurrentThread(), L"CoD2x FreezeWatchdog");
-    while (!freeze_exitThread && !exception_processCrashed && !hotreload_requested && !com_errorEntered) {
+    while (!freeze_exitThread && !exception_processCrashed && !hotreload_requested) {
 
         Sleep(1000);
 
         // The user reads a fatal error message box (DirectX error), the game exits after it
         if (freeze_errorDialog)
             continue;
+
+        // An error is being handled (Com_Error): ERR_DROP clears it again and the game continues, so the watchdog keeps running,
+        // only the time of the error is not counted as a freeze
+        if (com_errorEntered) {
+            freeze_lastHeartbeat = GetTickCount();
+            continue;
+        }
 
         DWORD currentTime = GetTickCount();
         if (currentTime - freeze_lastHeartbeat > DEBUG_RELEASE(20000, 12000)) {
@@ -66,7 +73,7 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
 
             } else {
                 // Ignore the freeze and wait for unfreeze
-                while ((currentTime - freeze_lastHeartbeat) > 5000 && !freeze_exitThread && !exception_processCrashed && !hotreload_requested && !com_errorEntered) {
+                while ((currentTime - freeze_lastHeartbeat) > 5000 && !freeze_exitThread && !exception_processCrashed && !hotreload_requested) {
                     Sleep(1000);
                     currentTime = GetTickCount();
                 }
