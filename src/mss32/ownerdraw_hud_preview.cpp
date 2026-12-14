@@ -78,23 +78,13 @@ static void ownerdraw_hud_preview_loadScene()
     if (size <= 0 || !buffer)
         return;
 
-    // BITMAPFILEHEADER + BITMAPINFOHEADER, 32 bit, not compressed, the bottom row first
-    const uint8_t* data = (const uint8_t*)buffer;
-    if (size > 54 && data[0] == 0x42 && data[1] == 0x4d) { // "BM"
-        uint32_t offset;
-        int32_t width, height;
-        uint16_t bits;
-        memcpy(&offset, data + 10, 4);
-        memcpy(&width, data + 18, 4);
-        memcpy(&height, data + 22, 4);
-        memcpy(&bits, data + 28, 2);
-        if (bits == 32 && width > 0 && height > 0 && width <= 1024 && height <= 1024 && (uint64_t)offset + (uint64_t)width * height * 4 <= (uint64_t)size) {
-            ownerdraw_hud_preview_sceneSource.resize((size_t)width * height * 4);
-            for (int y = 0; y < height; y++)
-                memcpy(&ownerdraw_hud_preview_sceneSource[(size_t)y * width * 4], data + offset + (size_t)(height - 1 - y) * width * 4, (size_t)width * 4);
-            ownerdraw_hud_preview_sceneWidth = width;
-            ownerdraw_hud_preview_sceneHeight = height;
-        }
+    // 32 bit BMP, the alpha channel is the sky
+    std::vector<uint8_t> pixels;
+    int width, height, bits;
+    if (picture_decodeBmp((const uint8_t*)buffer, (size_t)size, 1024, &pixels, &width, &height, &bits) && bits == 32) {
+        ownerdraw_hud_preview_sceneSource.swap(pixels);
+        ownerdraw_hud_preview_sceneWidth = width;
+        ownerdraw_hud_preview_sceneHeight = height;
     }
     FS_FreeFile(buffer);
 }

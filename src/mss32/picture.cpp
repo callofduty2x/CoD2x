@@ -46,7 +46,7 @@ struct pictureData_t : picture_t {
 };
 
 // Our render command
-struct PictureCmd {
+struct picture_cmdData_t {
     pictureData_t* picture;
     int32_t x, y, w, h;     // rectangle in real screen pixels
 };
@@ -59,9 +59,7 @@ static std::vector<pictureData_t*> picture_all;     // loaded pictures
 static std::vector<pictureData_t*> picture_retired; // freed pictures the render commands of the last frame can still use
 static std::vector<IDirect3DTexture9*> picture_unusedTextures;  // textures of deleted pictures, released by the backend
 
-static IDirect3DStateBlock9* picture_state = NULL;  // engine values of the states we change
-static IDirect3DVertexDeclaration9* picture_savedDecl = NULL;  // engine vertex declaration (not in the state block)
-static DWORD picture_savedFVF = 0;
+static renderer_stateBlock_t picture_state = {};    // engine values of the states we change
 
 
 
@@ -75,15 +73,15 @@ static uint32_t picture_readU32(const uint8_t* p)
 }
 
 /**
- * Loads an uncompressed 24 or 32 bit BMP from memory. Returns NULL if the data is not such a picture.
- * A 32 bit picture is drawn with its alpha channel, unless the channel is empty (all zeros, saved by
- * programs that do not use it). The picture is freed with picture_free.
+ * Decodes an uncompressed 24 or 32 bit BMP from memory into B, G, R, A pixels (4 bytes per pixel, the top row first),
+ * the alpha of a 24 bit picture is 255. Width and height are at most maxSize. Returns false if the data is not such a
+ * picture. Bits = bits per pixel of the file (24 or 32).
  */
-picture_t* picture_loadBmp(const uint8_t* data, size_t size)
+bool picture_decodeBmp(const uint8_t* data, size_t size, int maxSize, std::vector<uint8_t>* pixels, int* outWidth, int* outHeight, int* outBits)
 {
     // BITMAPFILEHEADER (14 bytes) + BITMAPINFOHEADER (40 bytes, or a newer and longer one)
     if (!data || size < 54 || data[0] != 'B' || data[1] != 'M')
-        return NULL;
+        return false;
 
     uint32_t pixelOffset = picture_readU32(data + 10);
     uint32_t headerSize = picture_readU32(data + 14);
@@ -93,50 +91,72 @@ picture_t* picture_loadBmp(const uint8_t* data, size_t size)
     uint32_t compression = picture_readU32(data + 30);
 
     if (headerSize < 40)
-        return NULL;
+        return false;
 
     // A negative height is a picture stored from the top row
     bool topDown = height < 0;
     if (topDown)
         height = -height;
 
-    if (width <= 0 || height <= 0 || width > PICTURE_MAX_SIZE || height > PICTURE_MAX_SIZE)
-        return NULL;
+    if (width <= 0 || height <= 0 || width > maxSize || height > maxSize)
+        return false;
     if (bits != 24 && bits != 32)
-        return NULL;
+        return false;
     // 0 = BI_RGB, 3 = BI_BITFIELDS (32 bit pictures saved with the alpha channel, the masks are expected to be BGRA)
     if (compression != 0 && !(compression == 3 && bits == 32))
-        return NULL;
+        return false;
 
     uint32_t bytesPerPixel = bits / 8;
     uint32_t stride = ((uint32_t)width * bits + 31) / 32 * 4; // rows are padded to 4 bytes
     if (pixelOffset > size || (uint64_t)stride * (uint32_t)height > size - pixelOffset)
-        return NULL;
+        return false;
 
-    pictureData_t* picture = new pictureData_t();
-    picture->width = width;
-    picture->height = height;
-    picture->pixels.resize((size_t)width * height * 4);
+    pixels->resize((size_t)width * height * 4);
 
     // The pixels of a BMP are B, G, R (, A) like ours
-    uint8_t anyAlpha = 0;
     for (int y = 0; y < height; y++) {
         const uint8_t* src = data + pixelOffset + (size_t)stride * (topDown ? y : height - 1 - y);
-        uint8_t* dst = &picture->pixels[(size_t)y * width * 4];
+        uint8_t* dst = &(*pixels)[(size_t)y * width * 4];
         for (int x = 0; x < width; x++) {
             dst[0] = src[0];
             dst[1] = src[1];
             dst[2] = src[2];
             dst[3] = bytesPerPixel == 4 ? src[3] : 255;
-            anyAlpha |= dst[3];
             src += bytesPerPixel;
             dst += 4;
         }
     }
+
+    *outWidth = width;
+    *outHeight = height;
+    *outBits = (int)bits;
+    return true;
+}
+
+/**
+ * Loads an uncompressed 24 or 32 bit BMP from memory. Returns NULL if the data is not such a picture.
+ * A 32 bit picture is drawn with its alpha channel, unless the channel is empty (all zeros, saved by
+ * programs that do not use it). The picture is freed with picture_free.
+ */
+picture_t* picture_loadBmp(const uint8_t* data, size_t size)
+{
+    std::vector<uint8_t> pixels;
+    int width, height, bits;
+    if (!picture_decodeBmp(data, size, PICTURE_MAX_SIZE, &pixels, &width, &height, &bits))
+        return NULL;
+
+    uint8_t anyAlpha = 0;
+    for (size_t i = 3; i < pixels.size(); i += 4)
+        anyAlpha |= pixels[i];
     if (!anyAlpha) {
-        for (size_t i = 3; i < picture->pixels.size(); i += 4)
-            picture->pixels[i] = 255;
+        for (size_t i = 3; i < pixels.size(); i += 4)
+            pixels[i] = 255;
     }
+
+    pictureData_t* picture = new pictureData_t();
+    picture->width = width;
+    picture->height = height;
+    picture->pixels.swap(pixels);
 
     std::lock_guard<std::mutex> lock(picture_lock);
     picture_all.push_back(picture);
@@ -226,57 +246,12 @@ static void picture_setStates(IDirect3DDevice9* device)
     device->SetVertexShader(NULL);
 }
 
-/** State block with all states set for the quad, to save and restore the engine values. */
-static bool picture_createStateBlock(IDirect3DDevice9* device)
+/** States recorded into the state block: all states set for the quad (the viewport is added by renderer_stateCreate). */
+static void picture_recordStates(IDirect3DDevice9* device)
 {
-    if (picture_state)
-        return true;
-
-    D3DVIEWPORT9 viewport;
-    device->GetViewport(&viewport);
-
-    // Only the list of states is recorded, keep the engine state in case the driver applies them while recording
-    IDirect3DStateBlock9* engineState = NULL;
-    if (FAILED(device->CreateStateBlock(D3DSBT_ALL, &engineState)))
-        return false;
-
-    device->BeginStateBlock();
     picture_setStates(device);
     device->SetTexture(0, NULL);
     device->SetStreamSource(0, NULL, 0, 0);     // DrawPrimitiveUP resets stream 0
-    device->SetViewport(&viewport);
-    // The vertex declaration is saved separately in picture_saveState - a recorded SetFVF would restore FVF 0 instead of the engine declaration
-
-    if (FAILED(device->EndStateBlock(&picture_state)))
-        picture_state = NULL;
-
-    engineState->Apply();
-    engineState->Release();
-    return picture_state != NULL;
-}
-
-/** Saves the engine values of all states changed for the quad. */
-static void picture_saveState(IDirect3DDevice9* device)
-{
-    picture_state->Capture();
-    device->GetVertexDeclaration(&picture_savedDecl);
-    device->GetFVF(&picture_savedFVF);
-}
-
-/**
- * Restores the engine values of all states changed for the quad. The engine caches its states and does not set them again,
- * so everything must be exactly as before (a missing vertex declaration stops drawing of everything that uses it).
- */
-static void picture_restoreState(IDirect3DDevice9* device)
-{
-    picture_state->Apply();
-    if (picture_savedDecl) {
-        device->SetVertexDeclaration(picture_savedDecl);
-        picture_savedDecl->Release();
-        picture_savedDecl = NULL;
-    } else {
-        device->SetFVF(picture_savedFVF);
-    }
 }
 
 /** Creates the texture of the picture and copies the pixels into it. Tried once per device. */
@@ -310,10 +285,10 @@ static void picture_drawQuad(IDirect3DDevice9* device, pictureData_t* picture, i
 {
     if (!picture->texture && !picture->textureFailed)
         picture_createTexture(device, picture);
-    if (!picture->texture || !picture_createStateBlock(device))
+    if (!picture->texture || !renderer_stateCreate(&picture_state, device, picture_recordStates))
         return;
 
-    picture_saveState(device);
+    renderer_stateSave(&picture_state, device);
 
     // The viewport can still be the one of the 3D scene
     D3DVIEWPORT9 viewport = { 0, 0, (DWORD)dx_targetWidth, (DWORD)dx_targetHeight, 0.0f, 1.0f };
@@ -321,17 +296,9 @@ static void picture_drawQuad(IDirect3DDevice9* device, pictureData_t* picture, i
     picture_setStates(device);
     device->SetTexture(0, picture->texture);
 
-    float x0 = (float)x, y0 = (float)y, x1 = (float)(x + w), y1 = (float)(y + h);
-    float quad[4][6] = { // x, y, z, rhw, u, v (-0.5 maps the pixel centers to the texel centers)
-        { x0 - 0.5f, y0 - 0.5f, 0, 1, 0, 0 },
-        { x1 - 0.5f, y0 - 0.5f, 0, 1, 1, 0 },
-        { x0 - 0.5f, y1 - 0.5f, 0, 1, 0, 1 },
-        { x1 - 0.5f, y1 - 0.5f, 0, 1, 1, 1 },
-    };
-    device->SetFVF(D3DFVF_XYZRHW | D3DFVF_TEX1);
-    device->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, quad, sizeof(quad[0]));
+    renderer_drawQuad(device, (float)x, (float)y, (float)(x + w), (float)(y + h), 0, 0, 0, 1, 1);
 
-    picture_restoreState(device);
+    renderer_stateRestore(&picture_state, device);
 }
 
 /** Releases the textures of the deleted pictures (picture_lock is held). */
@@ -348,7 +315,7 @@ static void picture_releaseUnusedTextures()
  */
 static void picture_releaseResources()
 {
-    if (picture_state) { picture_state->Release(); picture_state = NULL; }
+    renderer_stateRelease(&picture_state);
 
     std::lock_guard<std::mutex> lock(picture_lock);
     for (std::vector<pictureData_t*>* list : { &picture_all, &picture_retired }) {
@@ -364,7 +331,7 @@ static void picture_releaseResources()
 /** Backend function of our render command, called in the order of the commands after the collected quads were drawn. */
 static void picture_cmd(const void* data)
 {
-    const PictureCmd* cmd = (const PictureCmd*)data;
+    const picture_cmdData_t* cmd = (const picture_cmdData_t*)data;
     picture_drawQuad(d3d9_device, cmd->picture, cmd->x, cmd->y, cmd->w, cmd->h);
 }
 
@@ -397,7 +364,7 @@ void picture_draw(picture_t* picture, float x, float y, float w, float h, int ho
     if (pw < 1 || ph < 1 || pw > PICTURE_MAX_SCREEN_SIZE || ph > PICTURE_MAX_SCREEN_SIZE)
         return;
 
-    PictureCmd* cmd = (PictureCmd*)renderer_addCmd(picture_cmdType, sizeof(PictureCmd));
+    picture_cmdData_t* cmd = (picture_cmdData_t*)renderer_addCmd(picture_cmdType, sizeof(picture_cmdData_t));
     if (!cmd)
         return;
     cmd->picture = (pictureData_t*)picture; // every picture is made by picture_loadBmp

@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include <vector>
 
 // Picture loaded by picture_loadBmp, size in pixels. The pixels and the texture are kept by picture.cpp.
 struct picture_t {
@@ -10,6 +11,7 @@ struct picture_t {
     int height = 0;
 };
 
+bool picture_decodeBmp(const uint8_t* data, size_t size, int maxSize, std::vector<uint8_t>* pixels, int* width, int* height, int* bits);
 picture_t* picture_loadBmp(const uint8_t* data, size_t size);
 picture_t* picture_loadPixels(const uint8_t* bgra, int width, int height);
 void picture_free(picture_t* picture);
