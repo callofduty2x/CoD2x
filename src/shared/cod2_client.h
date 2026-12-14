@@ -341,6 +341,14 @@ inline int32_t SEH_PrintStrlen(const char* string) {
     ASM_CALL_RETURN(int32_t, 0x004abeb0, 0, EDX(string));
 }
 
+// Localizes the text (a localization reference like "WEAPON_KAR98K", or a text with references). Returns a static buffer.
+// 004ab700    char* SEH_LocalizeTextMessage(char* pszInputBuffer, char* pszMessageType, int32_t errType)
+inline const char* SEH_LocalizeTextMessage(const char* pszInputBuffer, const char* pszMessageType, int32_t errType) {
+    const char* ret;
+    ASM_CALL(RETURN(ret), 0x004ab700, 3, PUSH(pszInputBuffer), PUSH(pszMessageType), PUSH(errType));
+    return ret;
+}
+
 // Returns white with the alpha of a fade out: 1 until the last fadeMsec of totalMsec after startMsec, then down to 0.
 // Returns NULL when totalMsec is over or startMsec is 0. The color is a static buffer.
 // 004c2860    float* CG_FadeColor(int32_t startMsec @ edx, int32_t totalMsec @ ecx, int32_t fadeMsec)

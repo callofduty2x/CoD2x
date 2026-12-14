@@ -36,6 +36,7 @@
 #include "picture.h"
 #include "text.h"
 #include "xray.h"
+#include "../shared/cod2_client.h"
 #include "../shared/cod2_file.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_player.h"

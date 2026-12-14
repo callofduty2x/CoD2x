@@ -2056,8 +2056,8 @@ static bool text_escapeChatPlaceholder(const char* text, char* out, size_t size)
 }
 
 // 004ab700    char* SEH_LocalizeTextMessage(char* pszInputBuffer, char* pszMessageType, int32_t errType)
-// Hooked only in CG_ServerCommand, for the chat commands.
-char* SEH_LocalizeTextMessage(const char* pszInputBuffer, const char* pszMessageType, int32_t errType)
+// Hooked only in CG_ServerCommand, for the chat commands. Other texts use the original (cod2_client.h).
+static char* CG_ServerCommand_SEH_LocalizeTextMessage(const char* pszInputBuffer, const char* pszMessageType, int32_t errType)
 {
     // CoD2x: "&&1" in a player name is not the placeholder of the name
     char escaped[1024];
@@ -2066,8 +2066,7 @@ char* SEH_LocalizeTextMessage(const char* pszInputBuffer, const char* pszMessage
     // CoD2x: End
 
     // Call the original function
-    char* ret;
-    ASM_CALL(RETURN(ret), 0x004ab700, 3, PUSH(pszInputBuffer), PUSH(pszMessageType), PUSH(errType));
+    char* ret = (char*)SEH_LocalizeTextMessage(pszInputBuffer, pszMessageType, errType);
 
     // CoD2x: UTF-8 of the chat messages in the code page of the fonts
     ret = (char*)chat_convertMessage(ret);
@@ -2276,8 +2275,8 @@ void text_patch() {
     // Chat
     patch_jump(0x004d0e10, (unsigned int)CG_AddToTeamChat_Win32);
     patch_jump(0x004c7760, (unsigned int)CG_DrawChatMessages);
-    patch_call(0x004d1cbf, (unsigned int)SEH_LocalizeTextMessage); // CG_ServerCommand
-    patch_call(0x004d1d1c, (unsigned int)SEH_LocalizeTextMessage); // CG_ServerCommand
+    patch_call(0x004d1cbf, (unsigned int)CG_ServerCommand_SEH_LocalizeTextMessage); // CG_ServerCommand
+    patch_call(0x004d1d1c, (unsigned int)CG_ServerCommand_SEH_LocalizeTextMessage); // CG_ServerCommand
 
     // Player names without codes - they are colored only on the scoreboard
     patch_call(0x004c9891, (unsigned int)CG_DrawCrosshairNames_I_CleanStr_Win32); // CG_DrawCrosshairNames
