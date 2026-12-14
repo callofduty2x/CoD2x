@@ -54,7 +54,6 @@ static bool frame_limiter_firstFrame = true;
 static HANDLE frame_limiter_timer = NULL;                       // high resolution waitable timer, NULL = not supported
 
 // The precise clock: frame_limiter_msBase at frame_limiter_ticksBase, the time is read also by other threads of the game
-static LONGLONG frame_limiter_frequency;
 static LONGLONG frame_limiter_ticksBase;
 static DWORD frame_limiter_msBase;
 static volatile bool frame_limiter_precise = false;
@@ -69,9 +68,7 @@ static LONGLONG frame_limiter_frameStart = 0;                   // QPC when the 
 
 /** Time of the precise clock in ms, with the part of the ms. */
 static double frame_limiter_getPreciseMs(DWORD* whole) {
-    LARGE_INTEGER now;
-    QueryPerformanceCounter(&now);
-    double ms = (double)(now.QuadPart - frame_limiter_ticksBase) * 1000.0 / (double)frame_limiter_frequency;
+    double ms = qpc_ticksToMsecPrecise(qpc_getTicks() - frame_limiter_ticksBase);
     DWORD elapsed = (DWORD)ms;
     *whole = frame_limiter_msBase + elapsed;
     return ms - elapsed;
@@ -140,16 +137,13 @@ static void frame_limiter_wait(DWORD msec) {
 
 /** Replaces Sleep(0) in the limiter loop of Com_Frame: the loop checks the time again after it. */
 static void WINAPI frame_limiter_sleep(DWORD msec) {
-    LARGE_INTEGER now;
-    QueryPerformanceCounter(&now);
     if (frame_limiter_waitFirst == 0) {
-        frame_limiter_waitFirst = now.QuadPart;
+        frame_limiter_waitFirst = qpc_getTicks();
     }
 
     frame_limiter_wait(msec);
 
-    QueryPerformanceCounter(&now);
-    frame_limiter_waitLast = now.QuadPart;
+    frame_limiter_waitLast = qpc_getTicks();
 }
 
 // 00420c20    int32_t Cbuf_Execute()
@@ -157,9 +151,7 @@ static void WINAPI frame_limiter_sleep(DWORD msec) {
 static void Cbuf_Execute()
 {
     // CoD2x: start of the frame
-    LARGE_INTEGER now;
-    QueryPerformanceCounter(&now);
-    frame_limiter_frameStart = now.QuadPart;
+    frame_limiter_frameStart = qpc_getTicks();
     // CoD2x: End
 
     // Call the original function
@@ -172,10 +164,9 @@ static void frame_limiter_setPrecise(bool precise) {
         return;
     }
     if (precise) {
-        LARGE_INTEGER now;
-        QueryPerformanceCounter(&now);
+        LONGLONG now = qpc_getTicks();
         frame_limiter_msBase = frame_limiter_timeGetTime();  // the clock the game sees now (it may be held)
-        frame_limiter_ticksBase = now.QuadPart;
+        frame_limiter_ticksBase = now;
         frame_limiter_hold = false;
         MemoryBarrier();
         frame_limiter_precise = true;
@@ -212,8 +203,8 @@ const char* frame_limiter_getName(int mode) {
 /** Time the last frame waited in the limiter loop of Com_Frame (from its first wait to the end of its last one), in ms. */
 float frame_limiter_takeWaitMsec() {
     float msec = 0;
-    if (frame_limiter_waitFirst && frame_limiter_frequency > 0) {
-        msec = (float)((double)(frame_limiter_waitLast - frame_limiter_waitFirst) * 1000.0 / (double)frame_limiter_frequency);
+    if (frame_limiter_waitFirst) {
+        msec = (float)qpc_ticksToMsecPrecise(frame_limiter_waitLast - frame_limiter_waitFirst);
     }
     frame_limiter_waitFirst = 0;
     frame_limiter_waitLast = 0;
@@ -241,10 +232,6 @@ void frame_limiter_frame() {
 /** Called only once on game start after common initialization. Used to initialize variables, cvars, etc. */
 void frame_limiter_init() {
     com_frameSleepType = Dvar_RegisterInt("com_frameSleepType", FRAME_LIMITER_GAME, 0, FRAME_LIMITER_COUNT - 1, (dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
-
-    LARGE_INTEGER frequency;
-    QueryPerformanceFrequency(&frequency);
-    frame_limiter_frequency = frequency.QuadPart;
 
     // Available since Windows 10 1803, older systems refuse the flag
     CreateWaitableTimerExW_t pCreateWaitableTimerExW = (CreateWaitableTimerExW_t)(void*)GetProcAddress(GetModuleHandleA("kernel32.dll"), "CreateWaitableTimerExW");

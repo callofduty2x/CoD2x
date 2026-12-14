@@ -40,7 +40,7 @@
 
 #define LAGOMETER_RECORD_BUCKET_USEC    50      // histogram of the frame times
 #define LAGOMETER_RECORD_BUCKETS        2001    // 100 ms, the last one is everything longer
-#define LAGOMETER_RECORD_RECENT         256     // frames the usual frame time is taken from
+#define LAGOMETER_RECORD_RECENT        256     // frames the usual frame time is taken from
 #define LAGOMETER_RECORD_LATE_USEC      500     // a late frame is this longer than the usual one ...
 #define LAGOMETER_RECORD_LATE_PERCENT   25      // ... and this many percent
 #define LAGOMETER_RECORD_SLOT_MS        25      // one column of the graph
@@ -104,7 +104,6 @@ static bool lagometer_record_running;
 static bool lagometer_record_light;             // only the frames are measured (for fpstune): no programs, no trace, no report
 static bool lagometer_record_admin;
 static bool lagometer_record_traced;            // the kernel trace was started
-static LONGLONG lagometer_record_frequency;
 static LONGLONG lagometer_record_startTicks;
 static LONGLONG lagometer_record_stopTicks;
 static LONGLONG lagometer_record_lastTicks;     // end of the last frame, 0 = none
@@ -139,17 +138,10 @@ static char lagometer_record_report[LAGOMETER_RECORD_REPORT];
 static int lagometer_record_reportLength;
 
 
-static LONGLONG lagometer_record_ticks()
-{
-    LARGE_INTEGER now;
-    QueryPerformanceCounter(&now);
-    return now.QuadPart;
-}
-
 // Time since the start of the recording in ms
 static int lagometer_record_getMsec(LONGLONG ticks)
 {
-    return (int)((ticks - lagometer_record_startTicks) * 1000 / lagometer_record_frequency);
+    return (int)qpc_ticksToMsec(ticks - lagometer_record_startTicks);
 }
 
 static int lagometer_record_compareInt(const void* a, const void* b)
@@ -253,7 +245,7 @@ void lagometer_record_frame(float frameMsec, float graphicsOverMsec, float waitO
         system_load_keepAlive();
     }
 
-    LONGLONG now = lagometer_record_ticks();
+    LONGLONG now = qpc_getTicks();
     LONGLONG start = lagometer_record_lastTicks;
     lagometer_record_lastTicks = now;
 
@@ -262,7 +254,7 @@ void lagometer_record_frame(float frameMsec, float graphicsOverMsec, float waitO
     lagometer_record_paused = !win_isActivated;
     if (lagometer_record_paused || wasPaused) {
         if (start) {
-            lagometer_record_pausedUsec += (now - start) * 1000000 / lagometer_record_frequency;
+            lagometer_record_pausedUsec += qpc_ticksToUsec(now - start);
         }
         lagometer_record_renderCycles = 0;      // the render thread time of the next frame must not include the pause
         return;
@@ -417,7 +409,7 @@ static void lagometer_record_updatePanels()
     system_load_record_t load;
     system_trace_result_t trace;
     bool loadValid = system_load_recordGet(&load) && load.intervals >= 30;
-    int seconds = lagometer_record_getMsec(lagometer_record_ticks()) / 1000;
+    int seconds = lagometer_record_getMsec(qpc_getTicks()) / 1000;
     long long lost = lagometer_record_lostUsec;
     long long total = lagometer_record_totalUsec > 0 ? lagometer_record_totalUsec : 1;
     int verdict = lagometer_record_getVerdict();
@@ -634,7 +626,7 @@ void lagometer_record_draw()
         return;
     }
 
-    LONGLONG now = lagometer_record_ticks();
+    LONGLONG now = qpc_getTicks();
     int msec = lagometer_record_getMsec(now);
     if (msec - lagometer_record_textTime >= LAGOMETER_RECORD_TEXT_MS || !lagometer_record_panels[0].title[0]) {
         lagometer_record_textTime = msec;
@@ -869,7 +861,7 @@ static void lagometer_record_buildReport()
 
     lagometer_record_add("CoD2x lagometer report, %04i-%02i-%02i %02i:%02i:%02i", time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute, time.wSecond);
     lagometer_record_add("Recorded %i s, %i frames in the game and in the menus (%.0f s, loading is not counted, paused %.0f s while the game window was not active)",
-        (int)((lagometer_record_stopTicks - lagometer_record_startTicks) / lagometer_record_frequency), lagometer_record_frames, total / 1000000.0,
+        (int)((lagometer_record_stopTicks - lagometer_record_startTicks) / qpc_getFrequency()), lagometer_record_frames, total / 1000000.0,
         lagometer_record_pausedUsec / 1000000.0);
     lagometer_record_addSystem();
     lagometer_record_add("");
@@ -1039,11 +1031,7 @@ static void lagometer_record_buildReport()
 static void lagometer_record_start(bool light)
 {
     typedef DWORD (WINAPI *GetThreadId_t)(HANDLE thread);
-    LARGE_INTEGER frequency;
     GetThreadId_t getThreadId = (GetThreadId_t)(void*)GetProcAddress(GetModuleHandleA("kernel32.dll"), "GetThreadId");
-
-    QueryPerformanceFrequency(&frequency);
-    lagometer_record_frequency = frequency.QuadPart;
 
     lagometer_record_frames = 0;
     lagometer_record_totalUsec = 0;
@@ -1067,7 +1055,7 @@ static void lagometer_record_start(bool light)
     memset(lagometer_record_slots, 0, sizeof(lagometer_record_slots));
     memset(lagometer_record_worst, 0, sizeof(lagometer_record_worst));
     memset(lagometer_record_panels, 0, sizeof(lagometer_record_panels));
-    lagometer_record_startTicks = lagometer_record_ticks();
+    lagometer_record_startTicks = qpc_getTicks();
 
     lagometer_record_light = light;
     lagometer_record_traced = false;
@@ -1096,7 +1084,7 @@ static void lagometer_record_stop()
     char name[64];
 
     lagometer_record_running = false;
-    lagometer_record_stopTicks = lagometer_record_ticks();
+    lagometer_record_stopTicks = qpc_getTicks();
     system_load_recordStop();
     system_trace_stop();
     lagometer_record_buildReport();

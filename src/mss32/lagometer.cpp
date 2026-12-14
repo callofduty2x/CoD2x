@@ -228,17 +228,14 @@ static int lagometer_historyLost[LAGOMETER_LOSS_HISTORY];   // server messages l
 // Real time in microseconds, independent of the time of the engine (timescale, frame time limits)
 static long long lagometer_microseconds()
 {
-    static LARGE_INTEGER frequency, start;
-    LARGE_INTEGER now;
+    static bool started = false;
+    static long long start;
 
-    if (frequency.QuadPart == 0) {
-        QueryPerformanceFrequency(&frequency);
-        QueryPerformanceCounter(&start);
-        start.QuadPart -= frequency.QuadPart;   // starts at 1 s, 0 means "never"
+    if (!started) {
+        started = true;
+        start = qpc_getTicks() - qpc_getFrequency();   // starts at 1 s, 0 means "never"
     }
-    QueryPerformanceCounter(&now);
-
-    return (now.QuadPart - start.QuadPart) * 1000000 / frequency.QuadPart;
+    return qpc_ticksToUsec(qpc_getTicks() - start);
 }
 
 // Real time in ms

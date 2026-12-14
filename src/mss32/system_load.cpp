@@ -212,17 +212,11 @@ static PdhCloseQuery_t system_load_pdhCloseQuery;
 // Real time in ms, never 0
 static int system_load_milliseconds()
 {
-    static LARGE_INTEGER frequency, start;
-    LARGE_INTEGER now;
+    static long long start = 0;
+    if (start == 0)
+        start = qpc_getTicks() - qpc_getFrequency(); // 1 s before the first call
 
-    if (frequency.QuadPart == 0) {
-        QueryPerformanceCounter(&start);
-        QueryPerformanceFrequency(&frequency);
-        start.QuadPart -= frequency.QuadPart;
-    }
-    QueryPerformanceCounter(&now);
-
-    return (int)((now.QuadPart - start.QuadPart) * 1000 / frequency.QuadPart);
+    return (int)qpc_ticksToMsec(qpc_getTicks() - start);
 }
 
 // Adds the value to the sum of the program name, returns the number of sums
@@ -793,8 +787,7 @@ static DWORD WINAPI system_load_threadProc(LPVOID parameter)
             continue;
         }
 
-        LARGE_INTEGER costStart, costList, costEnd, frequency;
-        QueryPerformanceCounter(&costStart);
+        long long costStart = qpc_getTicks();
 
         system_load_snapshot_t* snapshot = &system_load_snapshots[system_load_snapshotCount % SYSTEM_LOAD_SNAPSHOTS];
         if (!system_load_takeSnapshot(snapshot)) {
@@ -802,15 +795,14 @@ static DWORD WINAPI system_load_threadProc(LPVOID parameter)
             continue;
         }
         system_load_snapshotCount++;
-        QueryPerformanceCounter(&costList);
+        long long costList = qpc_getTicks();
         system_load_readGpu(now);
 
         if (system_load_recording && previous && previous->time) {
             system_load_recordInterval(previous, snapshot);
-            QueryPerformanceCounter(&costEnd);
-            QueryPerformanceFrequency(&frequency);
-            double cost = (double)(costEnd.QuadPart - costStart.QuadPart) * 1000000.0 / (double)frequency.QuadPart;
-            double costOfList = (double)(costList.QuadPart - costStart.QuadPart) * 1000000.0 / (double)frequency.QuadPart;
+            long long costEnd = qpc_getTicks();
+            double cost = qpc_ticksToMsecPrecise(costEnd - costStart) * 1000.0;
+            double costOfList = qpc_ticksToMsecPrecise(costList - costStart) * 1000.0;
             system_load_recordCostUsec += (cost - system_load_recordCostUsec) * (system_load_recordCostUsec > 0 ? 0.05 : 1.0);
             system_load_recordCostListUsec += (costOfList - system_load_recordCostListUsec) * (system_load_recordCostListUsec > 0 ? 0.05 : 1.0);
 

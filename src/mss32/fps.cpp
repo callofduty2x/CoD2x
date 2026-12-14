@@ -119,20 +119,17 @@ static float fps_frameTimes[FPS_FRAMES];
 static float fps_frameTimesMs[FPS_FRAMES];
 static int fps_frameIndex = 0;
 static int fps_frameCount = 0;
-static LARGE_INTEGER fps_lastFrame;
-static LARGE_INTEGER fps_frequency;
+static long long fps_lastFrame;
 
 // Called before the frontend R_EndFrame (after the HUD, the menus and the console): the counter of the modes Simple, Number and
 // NumberMin over everything, in a match and in the menus
 static void fps_endFrame()
 {
-    LARGE_INTEGER now;
-    QueryPerformanceCounter(&now);
-    if (fps_frequency.QuadPart == 0)
-        QueryPerformanceFrequency(&fps_frequency);
-    if (fps_lastFrame.QuadPart != 0 && fps_frequency.QuadPart != 0) {
-        fps_frameTimes[fps_frameIndex] = (float)((double)(now.QuadPart - fps_lastFrame.QuadPart) * 1000.0 / (double)fps_frequency.QuadPart);
-        fps_frameTimesMs[fps_frameIndex] = (float)(now.QuadPart * 1000 / fps_frequency.QuadPart - fps_lastFrame.QuadPart * 1000 / fps_frequency.QuadPart);
+    long long now = qpc_getTicks();
+    if (fps_lastFrame != 0) {
+        fps_frameTimes[fps_frameIndex] = (float)qpc_ticksToMsecPrecise(now - fps_lastFrame);
+        // Whole milliseconds of the two times, like the game clock counts them
+        fps_frameTimesMs[fps_frameIndex] = (float)(qpc_ticksToMsec(now) - qpc_ticksToMsec(fps_lastFrame));
         fps_frameIndex = (fps_frameIndex + 1) % FPS_FRAMES;
         if (fps_frameCount < FPS_FRAMES)
             fps_frameCount++;

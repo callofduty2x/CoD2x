@@ -184,7 +184,6 @@ typedef struct {
 
 static int fpstune_state;
 static dvar_t* ui_fpstune;                  // buttons of the menu, FPSTUNE_MENU_*
-static LONGLONG fpstune_frequency;
 static LONGLONG fpstune_stateTicks;         // start of the state / of a measurement
 static LONGLONG fpstune_lastTicks;          // last frame
 static LONGLONG fpstune_textTicks;          // last fpstune_updateLines
@@ -216,16 +215,9 @@ static int fpstune_lineCount;
 static float fpstune_progress;              // 0 - 1
 
 
-static LONGLONG fpstune_ticks()
-{
-    LARGE_INTEGER now;
-    QueryPerformanceCounter(&now);
-    return now.QuadPart;
-}
-
 static int fpstune_getMsec(LONGLONG since)
 {
-    return (int)((fpstune_ticks() - since) * 1000 / fpstune_frequency);
+    return (int)qpc_ticksToMsec(qpc_getTicks() - since);
 }
 
 static const char* fpstune_getValueName(int setting, int value)
@@ -729,7 +721,7 @@ static void fpstune_updateLines()
     fpstune_line_t* line;
 
     fpstune_lineCount = 0;
-    fpstune_textTicks = fpstune_ticks();
+    fpstune_textTicks = qpc_getTicks();
     if (testing) {
         fpstune_computeStats();
     }
@@ -854,7 +846,7 @@ static void fpstune_startBlock()
     memset(&fpstune_blocks[combination][fpstune_mode], 0, sizeof(fpstune_block_t));
     fpstune_setCombination(combination);
     fpstune_setMaxFps(fpstune_mode == FPSTUNE_MODE_LIMIT ? fpstune_limit : 0);
-    fpstune_stateTicks = fpstune_ticks();
+    fpstune_stateTicks = qpc_getTicks();
     fpstune_updateLines();
 }
 
@@ -869,7 +861,7 @@ static void fpstune_abort(const char* reason)
     fpstune_restoreGame();
     fpstune_finished = false;
     fpstune_state = FPSTUNE_RESULT;
-    fpstune_stateTicks = fpstune_ticks();
+    fpstune_stateTicks = qpc_getTicks();
     fpstune_lineCount = 0;
     fpstune_addLine(FPSTUNE_COLOR_BAD, "FPS TUNE STOPPED: %s", reason);
     fpstune_addLine(FPSTUNE_COLOR_TEXT, "The settings are as they were before.");
@@ -944,9 +936,9 @@ static void fpstune_frameState()
 
     // The start of the frame, when the FPS limit let it go (see the comment on the top)
     LONGLONG now = frame_limiter_getFrameStart();
-    if (!now) now = fpstune_ticks();
+    if (!now) now = qpc_getTicks();
     LONGLONG last = fpstune_lastTicks;
-    int msec = (int)((now - fpstune_stateTicks) * 1000 / fpstune_frequency);
+    int msec = (int)qpc_ticksToMsec(now - fpstune_stateTicks);
     fpstune_lastTicks = now;
 
     switch (fpstune_state) {
@@ -998,7 +990,7 @@ static void fpstune_frameState()
             if (serverFrame) fpstune_serverFrames--;
 
             if (msec >= settle && !serverFrame) {
-                int usec = (int)((now - last) * 1000000 / fpstune_frequency);
+                int usec = (int)qpc_ticksToUsec(now - last);
                 // The first frame of the measurement started before it
                 if (msec - usec / 1000 >= settle) {
                     fpstune_addFrame(block, usec);
@@ -1035,7 +1027,7 @@ static void fpstune_frameState()
             return;
     }
 
-    if (fpstune_state != FPSTUNE_RESULT && (now - fpstune_textTicks) * 1000 / fpstune_frequency >= FPSTUNE_TEXT_MS) {
+    if (fpstune_state != FPSTUNE_RESULT && qpc_ticksToMsec(now - fpstune_textTicks) >= FPSTUNE_TEXT_MS) {
         fpstune_updateLines();
     }
 }
@@ -1456,10 +1448,6 @@ static void fpstune_cmdFpstune()
     }
     fpstune_close();    // message of a stopped tuning
 
-    LARGE_INTEGER frequency;
-    QueryPerformanceFrequency(&frequency);
-    fpstune_frequency = frequency.QuadPart;
-
     fpstune_addSetting(FPSTUNE_TIMER, "timer ", "TIMER OF WINDOWS", "com_timerResolution", 2);
     fpstune_addSetting(FPSTUNE_LIMITER, "sleep ", "FRAME SLEEP OF THE FPS LIMIT", "com_frameSleepType", FRAME_LIMITER_COUNT);
     fpstune_addSetting(FPSTUNE_PRIORITY, "priority ", "PRIORITY OF THE GAME", "com_priority", AFFINITY_PRIORITY_COUNT);
@@ -1500,7 +1488,7 @@ static void fpstune_cmdFpstune()
     fpstune_finished = false;
     fpstune_restorable = false;
     fpstune_state = FPSTUNE_LOADING;
-    fpstune_stateTicks = fpstune_lastTicks = fpstune_ticks();
+    fpstune_stateTicks = fpstune_lastTicks = qpc_getTicks();
     fpstune_totalSeconds = fpstune_getTimeLeft();
 
     // Always loaded again: the same scene every time. The game type and the number of players are put back at the end.

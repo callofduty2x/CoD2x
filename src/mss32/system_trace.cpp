@@ -473,7 +473,6 @@ bool system_trace_start(DWORD mainThreadId, DWORD renderThreadId)
 {
     system_trace_properties_t p;
     TRACEHANDLE session = 0;
-    LARGE_INTEGER frequency;
     ULONG status;
 
     if (system_trace_running || system_trace_threadHandle) {
@@ -483,8 +482,7 @@ bool system_trace_start(DWORD mainThreadId, DWORD renderThreadId)
         InitializeCriticalSection(&system_trace_lock);
         system_trace_lockReady = true;
     }
-    QueryPerformanceFrequency(&frequency);
-    system_trace_frequency = frequency.QuadPart;
+    system_trace_frequency = qpc_getFrequency();
 
     memset(system_trace_threads, 0, sizeof(system_trace_threads));
     memset(system_trace_programs, 0, sizeof(system_trace_programs));
