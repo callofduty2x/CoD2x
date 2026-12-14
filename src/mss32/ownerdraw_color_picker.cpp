@@ -295,10 +295,13 @@ static void ownerdraw_color_picker_barMark(const screenRect_t& bar, float y, flo
     ownerdraw_color_picker_fill(bar.x - line, y - 0.5f * line, bar.w + 2.0f * line, line, white);
 }
 
-/** True if the item was drawn in the last frames, so its rectangle is where the player sees it. */
+/**
+ * True if the item was drawn in the last frames, so its rectangle is where the player sees it. The time first: an item not
+ * drawn for a while can be freed already (the menus were loaded again), it is not read then.
+ */
 static bool ownerdraw_color_picker_isShown(itemDef_t* item, int drawTime, menuDef_t* menu)
 {
-    return item && item->parent == menu && ui_displayContext->realTime - drawTime <= COLOR_PICKER_VISIBLE_TIME;
+    return item && ui_displayContext->realTime - drawTime <= COLOR_PICKER_VISIBLE_TIME && item->parent == menu;
 }
 
 
