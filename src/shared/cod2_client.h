@@ -22,10 +22,6 @@
 #define cg_fovScale                   (*((dvar_t**)0x0166ba88)) // multiplier of every fov
 #define cg_fovMin                     (*((dvar_t**)0x014b5bb8)) // the scaled fov is never lower
 
-// Weapon definitions, index 1 .. bg_numWeapons (0 = no weapon). BG_GetWeaponDef is inlined in the Windows build.
-#define bg_weaponDefs                 (*((weaponDef_t* (*)[0x80])0x01728200))
-#define bg_numWeapons                 (*((int*)0x019a1c74))
-
 #define cl_downloadName               ((char*)0x00966db0) // www download: the URL (256 bytes)
 #define cl_downloadTempName           ((char*)0x00966eb0) // www download: full path of the .tmp file (256 bytes)
 #define cl_downloadLocalName          ((char*)0x00966fb0) // www download: "main/file.iwd" after the rename (64 bytes)

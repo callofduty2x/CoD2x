@@ -73,6 +73,7 @@
 #include "../shared/gsc.h"
 #include "../shared/match.h"
 #include "../shared/weapons.h"
+#include "../shared/wallbang.h"
 #include "../shared/punkbuster.h"
 
 HMODULE hModule;
@@ -329,6 +330,7 @@ void hook_SV_Init() {
     // Shared & Server 
     freeze_init();
     weapons_init();
+    wallbang_init();
     common_init();
     server_init();
     dvar_init();
@@ -447,6 +449,7 @@ bool hook_patch() {
     dvar_print_patch();
 
     weapons_patch();
+    wallbang_patch();
     // Patch server side
     common_patch();
     server_patch();

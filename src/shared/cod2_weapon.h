@@ -3,6 +3,8 @@
 
 #include <stddef.h>
 
+#include "shared.h"
+
 // Weapon definition loaded from a weapon file (weapons/mp/kar98k_mp), the fields are in the order of the
 // weapon field table (0x005db8a4 on Windows). Mirrors struct weaponDef of the Binary Ninja databases.
 typedef struct weaponDef_s
@@ -18,7 +20,7 @@ typedef struct weaponDef_s
 	int weaponType;						// 3 = binoculars
 	int weaponClass;
 	unsigned int weaponSlot;
-	int offhandClass;
+	int offhandClass;					// 0 = not an offhand weapon, 1 = frag, 2 = smoke
 	int slotStackable;
 	int stance;
 	const char *viewFlashEffect;
@@ -99,9 +101,9 @@ typedef struct weaponDef_s
 	const char *modeIcon;
 	int startAmmo;
 	char *ammoName;
-	int ammoIndex;
+	int ammoIndex;						// index to ps.ammo (reserve)
 	char *clipName;
-	int clipIndex;
+	int clipIndex;						// index to ps.ammoclip
 	int maxAmmo;
 	int clipSize;
 	int shotCount;
@@ -308,10 +310,39 @@ typedef struct weaponDef_s
 static_assert(sizeof(weaponDef_t) == 0x604);
 static_assert(offsetof(weaponDef_t, displayName) == 0x004);
 static_assert(offsetof(weaponDef_t, weaponType) == 0x078);
+static_assert(offsetof(weaponDef_t, offhandClass) == 0x084);
 static_assert(offsetof(weaponDef_t, hudIcon) == 0x1b8);
+static_assert(offsetof(weaponDef_t, ammoIndex) == 0x1c8);
+static_assert(offsetof(weaponDef_t, clipIndex) == 0x1d0);
+static_assert(offsetof(weaponDef_t, shotCount) == 0x1dc);
+static_assert(offsetof(weaponDef_t, damage) == 0x1ec);
 static_assert(offsetof(weaponDef_t, adsZoomFov) == 0x268);
 static_assert(offsetof(weaponDef_t, adsOverlayShader) == 0x274);
+static_assert(offsetof(weaponDef_t, rifleBullet) == 0x31c);
+static_assert(offsetof(weaponDef_t, armorPiercing) == 0x320);
 static_assert(offsetof(weaponDef_t, aimDownSight) == 0x32c);
 static_assert(offsetof(weaponDef_t, killIcon) == 0x34c);
+static_assert(offsetof(weaponDef_t, minDamage) == 0x590);
+static_assert(offsetof(weaponDef_t, maxDamageRange) == 0x598);
+static_assert(offsetof(weaponDef_t, minDamageRange) == 0x59c);
+
+// Weapon definitions, index 1 .. bg_numWeapons (0 = no weapon). BG_GetWeaponDef is inlined in the Windows build.
+#define bg_weaponDefs                 (*((weaponDef_t* (*)[0x80])ADDR(0x01728200, 0x086270a0)))
+#define bg_numWeapons                 (*((int*)ADDR(0x019a1c74, 0x08627080)))   // BG_GetNumWeapons
+
+// Which hit part of a player wins when the locational trace hits more parts
+#define riflePriorityMap              ((unsigned char*)ADDR(0x005dca38, 0x08187c1f))
+#define bulletPriorityMap             ((unsigned char*)ADDR(0x005dca24, 0x08187c0c))
+
+// Parameters of the fired weapon, passed to the bullet functions
+struct weaponParms
+{
+	float forward[3];
+	float right[3];
+	float up[3];
+	float muzzleTrace[3];
+	float gunForward[3];
+	weaponDef_t* weapDef;
+};
 
 #endif

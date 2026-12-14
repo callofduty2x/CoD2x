@@ -207,6 +207,24 @@ typedef struct playerState
 	hudElemState hud;
 } playerState_t;
 static_assert((sizeof(playerState_t) == 0x26a8));
+static_assert(offsetof(playerState_t, weaponslots) == 0x554);
+
+enum sessionState_t
+{
+	SESS_STATE_PLAYING,
+	SESS_STATE_DEAD,
+	SESS_STATE_SPECTATOR,
+	SESS_STATE_INTERMISSION
+};
+
+// Game client (gentity_t::client), only the known start: the playerState, the session follows it (ClientEndFrame)
+typedef struct gclient_s
+{
+	playerState_t ps;
+	sessionState_t sessionState;
+} gclient_t;
+static_assert(offsetof(gclient_t, ps) == 0);
+static_assert(offsetof(gclient_t, sessionState) == 0x26a8);
 
 
 

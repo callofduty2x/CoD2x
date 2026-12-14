@@ -260,6 +260,7 @@ static_assert(offsetof(entityState_t, solid) == 0x9c && offsetof(entityState_t, 
 static_assert(offsetof(entityState_t, weapon) == 0xc8 && offsetof(entityState_t, leanf) == 0xd4, "entityState_t::weapon");
 static_assert(offsetof(entityState_t, scale) == 0xd8 && offsetof(entityState_t, playerInfo) == 0xdc, "entityState_t::playerInfo");
 static_assert(offsetof(entityState_t, fWaistPitch) == 0xec, "entityState_t::fWaistPitch");
+static_assert(offsetof(entityState_t, playerColor) == 0x58, "entityState_t::playerColor");
 
 typedef struct
 {
@@ -320,6 +321,7 @@ typedef struct gentity_s
 	gentity_s *nextFree;
 } gentity_t;
 static_assert((sizeof(gentity_t) == 560));
+static_assert(offsetof(gentity_t, health) == 0x194, "gentity_t::health");
 
 
 

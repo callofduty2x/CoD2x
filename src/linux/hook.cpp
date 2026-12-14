@@ -7,6 +7,7 @@
 #include "../shared/cod2_common.h"
 #include "../shared/common.h"
 #include "../shared/weapons.h"
+#include "../shared/wallbang.h"
 #include "../shared/server.h"
 #include "../shared/dvar.h"
 #include "../shared/game.h"
@@ -48,6 +49,7 @@ void hook_SV_Init() {
     // Shared & Server
     common_init();
     weapons_init();
+    wallbang_init();
     server_init();
     dvar_init();
     updater_init();
@@ -97,6 +99,7 @@ bool hook_patch() {
 
 
     weapons_patch();
+    wallbang_patch();
     common_patch();
     server_patch();
     game_patch();
