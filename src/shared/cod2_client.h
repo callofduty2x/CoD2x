@@ -345,6 +345,13 @@ inline const char* SEH_LocalizeTextMessage(const char* pszInputBuffer, const cha
     return ret;
 }
 
+// Prints a line to the game messages of this client (the killfeed area, like iprintln / server command 'e'), not to
+// the console. Only while in game (cgame loaded).
+// 004bf650    void CG_GameMessage(char* msg @ ecx)
+inline void CG_GameMessage(const char* msg) {
+    ASM_CALL(RETURN_VOID, 0x004bf650, 0, ECX(msg));
+}
+
 // Returns white with the alpha of a fade out: 1 until the last fadeMsec of totalMsec after startMsec, then down to 0.
 // Returns NULL when totalMsec is over or startMsec is 0. The color is a static buffer.
 // 004c2860    float* CG_FadeColor(int32_t startMsec @ edx, int32_t totalMsec @ ecx, int32_t fadeMsec)

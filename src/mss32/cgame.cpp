@@ -55,6 +55,55 @@ void Cmd_Increase_Decrease() {
     }
 }
 
+/**
+ * echo <text> - prints the text to the console and, when in game, to the game messages (only for this player).
+ * $(name) is replaced by the value of the dvar, bool dvars as "on" / "off", an unknown dvar as "?", so a menu or
+ * bind can report a change:
+ *   toggle cg_fov; echo ^3FOV is now ^1$(cg_fov)
+ * The arguments are joined by one space (the tokenizer drops the original spacing).
+ */
+void cgame_cmdEcho() {
+    char text[1024] = "";
+    for (int i = 1; i < Cmd_Argc(); i++) {
+        if (i > 1) strncat(text, " ", sizeof(text) - strlen(text) - 1);
+        strncat(text, Cmd_Argv(i), sizeof(text) - strlen(text) - 1);
+    }
+
+    char out[1024];
+    size_t len = 0;
+    for (const char* p = text; *p && len < sizeof(out) - 1; ) {
+        const char* end = (p[0] == '$' && p[1] == '(') ? strchr(p + 2, ')') : NULL;
+        if (end == NULL) {
+            out[len++] = *p++;
+            continue;
+        }
+
+        char name[64];
+        size_t nameLen = end - (p + 2);
+        if (nameLen >= sizeof(name)) nameLen = sizeof(name) - 1;
+        memcpy(name, p + 2, nameLen);
+        name[nameLen] = '\0';
+
+        dvar_t* dvar = Dvar_GetDvarByName(name);
+        const char* value = "";
+        if (dvar == NULL)
+            value = "?";
+        else if (dvar->type == DVAR_TYPE_BOOL)
+            value = dvar->value.boolean ? "on" : "off";
+        else
+            value = Dvar_ValueToString(dvar, dvar->value);
+
+        len += snprintf(out + len, sizeof(out) - len, "%s", value);
+        if (len > sizeof(out) - 1) len = sizeof(out) - 1;
+        p = end + 1;
+    }
+    out[len] = '\0';
+
+    Com_Printf("%s\n", out);
+    if (clientState == CLIENT_STATE_ACTIVE)
+        CG_GameMessage(out);
+}
+
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void cgame_init() {
 
@@ -71,6 +120,7 @@ void cgame_init() {
 
     Cmd_AddCommand("increase", Cmd_Increase_Decrease);
     Cmd_AddCommand("decrease", Cmd_Increase_Decrease);
+    Cmd_AddCommand("echo", cgame_cmdEcho);
 }
 
 
