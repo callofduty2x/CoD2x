@@ -1292,7 +1292,22 @@ void SV_Shutdown(const char* error) {
 
 
 
+// A kicked bot goes to CS_ZOMBIE like a player, but SV_CheckTimeouts skips test clients, so it is never freed. Its slot
+// stays taken until the map changes and addtestclient (needs a CS_FREE slot) fails after a few spawns and kicks.
+// Bots do not need the zombie time (it lets a real client get the disconnect message): the slot is freed at once.
+// SV_DirectConnect clears the whole client_t, so the next client in the slot is not a test client.
+static void server_freeKickedBots() {
+	for (int i = 0; i < sv_maxclients->value.integer; i++) {
+		client_t* cl = &svs_clients[i];
+		if (cl->bIsTestClient && cl->state == CS_ZOMBIE)
+			cl->state = CS_FREE;
+	}
+}
+
 void G_RunFrame(int time) {
+	// Kicked bots free their slot (before the game frame, a script may add a bot in it)
+	server_freeKickedBots();
+
     // Call the original function
     ASM_CALL(RETURN_VOID, ADDR(0x004fd1b0, 0x0810a13a), WL(0, 1), WL(EAX, PUSH)(time));
 
