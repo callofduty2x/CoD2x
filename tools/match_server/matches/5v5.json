@@ -1,0 +1,33 @@
+{
+    "matchId": "test-5v5",
+    "maps": ["mp_toujane", "mp_burgundy"],
+    "hideServerIp": true,
+    "playersCount": 5,
+    "demoUploadURL": "http://127.0.0.1:28999/demos",
+    "team1": {
+        "id": "team-a",
+        "name": "Team A",
+        "tag": "TA",
+        "players": [
+            { "uuid": "tc-a1", "name": "A1", "country": "CZ" },
+            { "uuid": "tc-a2", "name": "A2", "country": "SK" },
+            { "uuid": "tc-a3", "name": "A3" },
+            { "uuid": "tc-a4", "name": "A4" },
+            { "uuid": "tc-a5", "name": "A5" },
+            { "uuid": "tc-a6", "name": "A6 substitute" }
+        ]
+    },
+    "team2": {
+        "id": "team-b",
+        "name": "Team B",
+        "tag": "TB",
+        "players": [
+            { "uuid": "tc-b1", "name": "B1", "country": "DE" },
+            { "uuid": "tc-b2", "name": "B2" },
+            { "uuid": "tc-b3", "name": "B3" },
+            { "uuid": "tc-b4", "name": "B4" },
+            { "uuid": "tc-b5", "name": "B5" },
+            { "uuid": "tc-b6", "name": "B6 substitute" }
+        ]
+    }
+}

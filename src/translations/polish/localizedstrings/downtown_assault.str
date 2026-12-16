@@ -1,0 +1,27 @@
+// Polish translation of CoD2 downtown_assault.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_POLISH         "Odbij apartamentowce."
+
+REFERENCE           OBJ_1B
+LANG_POLISH         "Odbij apartamentowce. [Zostało: &&1]"
+
+REFERENCE           OBJ_2
+LANG_POLISH         "Znajdź lepkie bomby."
+
+REFERENCE           OBJ_3
+LANG_POLISH         "Zniszcz czołg za pomocą lepkiej bomby."
+
+REFERENCE           OBJ_6
+LANG_POLISH         "Pomóż towarzyszom zniszczyć skład amunicji."
+
+REFERENCE           OBJ_7
+LANG_POLISH         "Zniszcz drugi czołg za pomocą lepkiej bomby."
+
+REFERENCE           OBJ_8
+LANG_POLISH         "Nacieraj w kierunku ratusza."
+
+ENDMARKER

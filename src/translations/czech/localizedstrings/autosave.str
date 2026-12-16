@@ -1,0 +1,369 @@
+// Czech translation of CoD2 autosave.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TRAINING
+LANG_CZECH          "Trénink s náložemi"
+
+REFERENCE           PATHFINDER
+LANG_CZECH          "Připraven"
+
+REFERENCE           BURNVILLE
+LANG_CZECH          "V domě"
+
+REFERENCE           BURNVILLE2
+LANG_CZECH          "Lehký obrněnec"
+
+REFERENCE           BURNVILLE3
+LANG_CZECH          "Skrz domy"
+
+REFERENCE           BURNVILLE4
+LANG_CZECH          "Kostel"
+
+REFERENCE           BURNVILLE5
+LANG_CZECH          "Útok flaků"
+
+REFERENCE           BURNVILLE6
+LANG_CZECH          "Poslední běh"
+
+REFERENCE           TRUCKRIDE
+LANG_CZECH          "Jízda náklaďákem"
+
+REFERENCE           TRUCKRIDE1
+LANG_CZECH          "Most"
+
+REFERENCE           TRUCKRIDE2
+LANG_CZECH          "Motorky"
+
+REFERENCE           AIRFIELD
+LANG_CZECH          "Letiště"
+
+REFERENCE           AIRFIELD1
+LANG_CZECH          "Rozptýlení"
+
+REFERENCE           CARRIDE
+LANG_CZECH          "Za zátarasy"
+
+REFERENCE           CARRIDE1
+LANG_CZECH          "Vstup do města"
+
+REFERENCE           CARRIDE2
+LANG_CZECH          "Krádež kubelwagenu"
+
+REFERENCE           CARRIDE3
+LANG_CZECH          "Únik s kubelwagenem"
+
+REFERENCE           BRECOURT
+LANG_CZECH          "Pravobok"
+
+REFERENCE           BRECOURT1
+LANG_CZECH          "V zákopech"
+
+REFERENCE           BRECOURT2
+LANG_CZECH          "Německé bunkry"
+
+REFERENCE           BRECOURT3
+LANG_CZECH          "Získání náloží"
+
+REFERENCE           BRECOURT4
+LANG_CZECH          "Německý ústup"
+
+REFERENCE           POWOUTSKIRTS
+LANG_CZECH          "Cesta ven"
+
+REFERENCE           PNIGHT
+LANG_CZECH          "Po vylodění"
+
+REFERENCE           PNIGHT1
+LANG_CZECH          "Obsazen bunkr"
+
+REFERENCE           PNIGHT2
+LANG_CZECH          "Nové rozkazy"
+
+REFERENCE           PDAY
+LANG_CZECH          "Obrana mostu"
+
+REFERENCE           PDAY2
+LANG_CZECH          "Střet na mostě"
+
+REFERENCE           PDAY3
+LANG_CZECH          "Zastavení tanků"
+
+REFERENCE           PDAY4
+LANG_CZECH          "Tank zničen"
+
+REFERENCE           PDAY5
+LANG_CZECH          "Tank zneškodněn"
+
+REFERENCE           DAM
+LANG_CZECH          "Na přehradu"
+
+REFERENCE           DAM2
+LANG_CZECH          "Vstup do přehrady"
+
+REFERENCE           DAM3
+LANG_CZECH          "Řídicí místnost"
+
+REFERENCE           DAM4
+LANG_CZECH          "Pod turbínami"
+
+REFERENCE           DAM5
+LANG_CZECH          "V základech přehrady"
+
+REFERENCE           DAM6
+LANG_CZECH          "Začátek a návrat"
+
+REFERENCE           DAM7
+LANG_CZECH          "Konec dlouhého tunelu"
+
+REFERENCE           DAM8
+LANG_CZECH          "Zpět do druhého výtahu"
+
+REFERENCE           DAM9
+LANG_CZECH          "Návrat do řídicí místnosti"
+
+REFERENCE           DAM10
+LANG_CZECH          "Zpátky na vrchol přehrady"
+
+REFERENCE           SHIP
+LANG_CZECH          "Vítejte na palubě"
+
+REFERENCE           SHIP1
+LANG_CZECH          "Zbrojnice"
+
+REFERENCE           SHIP2
+LANG_CZECH          "Opuštění spodní paluby"
+
+REFERENCE           SHIP3
+LANG_CZECH          "Únik"
+
+REFERENCE           STALINGRAD
+LANG_CZECH          "Na lodi"
+
+REFERENCE           REDS
+LANG_CZECH          "Sebevražedný běh"
+
+REFERENCE           REDS1
+LANG_CZECH          "Místnost po místnosti"
+
+REFERENCE           REDS2
+LANG_CZECH          "Odstřelovačský posed"
+
+REFERENCE           REDS3
+LANG_CZECH          "Na železniční stanici"
+
+REFERENCE           REDS4
+LANG_CZECH          "Ruiny Stalingradu"
+
+REFERENCE           PAVLOV
+LANG_CZECH          "Odstřelovačská štvanice"
+
+REFERENCE           PAVLOV1
+LANG_CZECH          "Ke zdi"
+
+REFERENCE           PAVLOV2
+LANG_CZECH          "Dobytí domu v Pavlově"
+
+REFERENCE           PAVLOV3
+LANG_CZECH          "Konečná obrana"
+
+REFERENCE           PAVLOV4
+LANG_CZECH          "Přežití"
+
+REFERENCE           FACTORY
+LANG_CZECH          "Vstup do továrny"
+
+REFERENCE           FACTORY1
+LANG_CZECH          "U tanků"
+
+REFERENCE           FACTORY2
+LANG_CZECH          "Vnější továrna"
+
+REFERENCE           RAIL
+LANG_CZECH          "Poblíž vlaků"
+
+REFERENCE           RAIL1
+LANG_CZECH          "Rádiová místnost"
+
+REFERENCE           TCOUNTRY
+LANG_CZECH          "Útok T34"
+
+REFERENCE           TCOUNTRY1
+LANG_CZECH          "Útok T34"
+
+REFERENCE           TCOUNTRY2
+LANG_CZECH          "Zničení tanků"
+
+REFERENCE           TTOWN
+LANG_CZECH          "Vstup do města"
+
+REFERENCE           TTOWN1
+LANG_CZECH          "Vstup do města"
+
+REFERENCE           TTOWN2
+LANG_CZECH          "Nadjezd"
+
+REFERENCE           ROCKET
+LANG_CZECH          "První zničená protiletecká zbraň"
+
+REFERENCE           ROCKET1
+LANG_CZECH          "Druhá zničená protiletecká zbraň"
+
+REFERENCE           ROCKET2
+LANG_CZECH          "Zničení konvoje"
+
+REFERENCE           ROCKET3
+LANG_CZECH          "Nalezení raket V-2"
+
+REFERENCE           ROCKET4
+LANG_CZECH          "Doplnění paliva u V-2"
+
+REFERENCE           BERLIN
+LANG_CZECH          "Zničení prvního Flak88"
+
+REFERENCE           BERLIN1
+LANG_CZECH          "Udržení linie"
+
+REFERENCE           BERLIN2
+LANG_CZECH          "Dobytí Reichstagu"
+
+REFERENCE           BERLIN3
+LANG_CZECH          "Na střechu"
+
+REFERENCE           GAME
+LANG_CZECH          "Začátek automatického ukládání hry"
+
+REFERENCE           NOGAME
+LANG_CZECH          "Není specifikován název"
+
+REFERENCE           LEVELSTART
+LANG_CZECH          "Spustit"
+
+REFERENCE           BRECOURT5
+LANG_CZECH          "Zničení 3 flaků"
+
+REFERENCE           BRECOURT6
+LANG_CZECH          "Poblíž panství"
+
+REFERENCE           TRAININGWEAP
+LANG_CZECH          "Trénink se zbraněmi"
+
+REFERENCE           AUTOSAVE
+LANG_CZECH          "Automatické uložení"
+
+REFERENCE           BRECOURT7
+LANG_CZECH          "Druhé dokumenty nalezeny"
+
+REFERENCE           BRECOURT8
+LANG_CZECH          "Poslední zbraň"
+
+REFERENCE           BURNVILLE1
+LANG_CZECH          "Čištění MG42"
+
+REFERENCE           DAWNVILLE
+LANG_CZECH          "Hledání útočiště"
+
+REFERENCE           DAWNVILLE1
+LANG_CZECH          "Foley"
+
+REFERENCE           DAWNVILLE2
+LANG_CZECH          "Získání panzerfaustu"
+
+REFERENCE           DAWNVILLE3
+LANG_CZECH          "Obrana kostela"
+
+REFERENCE           DAWNVILLE4
+LANG_CZECH          "Na severní straně"
+
+REFERENCE           DAWNVILLE5
+LANG_CZECH          "Obrana severní strany"
+
+REFERENCE           DAWNVILLE6
+LANG_CZECH          "Zatlačení nepřítele"
+
+REFERENCE           DAWNVILLE7
+LANG_CZECH          "U minometných postavení"
+
+REFERENCE           DAWNVILLE8
+LANG_CZECH          "V zákopech"
+
+REFERENCE           POWCAMP
+LANG_CZECH          "Vstup do tábora"
+
+REFERENCE           POWCAMP1
+LANG_CZECH          "U věže"
+
+REFERENCE           POWCAMP2
+LANG_CZECH          "Vstup do oblasti"
+
+REFERENCE           POWCAMP3
+LANG_CZECH          "Vstup do kuchyně"
+
+REFERENCE           POWCAMP4
+LANG_CZECH          "Ingram"
+
+REFERENCE           POWCAMP5
+LANG_CZECH          "Únik z kuchyně"
+
+REFERENCE           POWCAMP6
+LANG_CZECH          "Návrat na věž"
+
+REFERENCE           POWCAMP7
+LANG_CZECH          "Návrat na náklaďák"
+
+REFERENCE           SEWER
+LANG_CZECH          "Vstup"
+
+REFERENCE           SEWER1
+LANG_CZECH          "To byli odstřelovači"
+
+REFERENCE           SEWER2
+LANG_CZECH          "Vstup do spodní části"
+
+REFERENCE           SEWER3
+LANG_CZECH          "U postavení"
+
+REFERENCE           SEWER4
+LANG_CZECH          "Po bombardování"
+
+REFERENCE           SEWER5
+LANG_CZECH          "Konec bitvy"
+
+REFERENCE           TRAINSTATION
+LANG_CZECH          "U mola"
+
+REFERENCE           TRAINSTATION1
+LANG_CZECH          "Schodišťová šachta"
+
+REFERENCE           TRAINSTATION2
+LANG_CZECH          "U budovy"
+
+REFERENCE           TRAINSTATION3
+LANG_CZECH          "Únik ze zákopů"
+
+REFERENCE           HURTGEN
+LANG_CZECH          "Přeskupení u Spojenců"
+
+REFERENCE           HURTGEN1
+LANG_CZECH          "Získání dokumentů"
+
+REFERENCE           HURTGEN2
+LANG_CZECH          "Dokumenty získány"
+
+REFERENCE           STALINGRAD1
+LANG_CZECH          "Stalingradské doky"
+
+REFERENCE           STALINGRAD2
+LANG_CZECH          "V bitvě"
+
+REFERENCE           STALINGRAD3
+LANG_CZECH          "Odstřelovači vedou"
+
+REFERENCE           PATHFINDER1
+LANG_CZECH          "Volání po kavalerii"
+
+REFERENCE           PATHFINDER2
+LANG_CZECH          "Skrz nepřátelství"
+
+ENDMARKER

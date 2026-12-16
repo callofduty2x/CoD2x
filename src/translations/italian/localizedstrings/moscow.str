@@ -1,0 +1,126 @@
+// Italian translation of CoD2 moscow.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LADDER
+LANG_ITALIAN        "Avvicinati alla scala per salirci sopra."
+
+REFERENCE           OBJ_HINT
+LANG_ITALIAN        "La posizione del tuo obiettivo attuale è\nsegnalata sulla tua bussola da una stella dorata."
+
+REFERENCE           AXIS_OPTION_MENU1
+LANG_ITALIAN        "Inverti i comandi"
+
+REFERENCE           AXIS_OPTION_MENU2
+LANG_ITALIAN        "Riportare i comandi"
+
+REFERENCE           AXIS_OPTION_MENU1B
+LANG_ITALIAN        "per guardare in alto e in basso?"
+
+REFERENCE           AXIS_OPTION_MENU2B
+LANG_ITALIAN        "alle impostazioni originarie?"
+
+REFERENCE           SKILL_REC_REG
+LANG_ITALIAN        "Difficoltà consigliata: Temprato"
+
+REFERENCE           SKILL_QUESTION
+LANG_ITALIAN        "Vuoi cambiare livello di difficoltà?"
+
+REFERENCE           SKILL_REC_HARD
+LANG_ITALIAN        "Difficoltà consigliata: Esperto"
+
+REFERENCE           SKILL_REC_VET
+LANG_ITALIAN        "Difficoltà consigliata: Veterano"
+
+REFERENCE           SKILL_CUR_HARD
+LANG_ITALIAN        "Difficoltà attuale: Esperto"
+
+REFERENCE           SKILL_CUR_REG
+LANG_ITALIAN        "Difficoltà attuale: Temprato"
+
+REFERENCE           SKILL_CUR_VET
+LANG_ITALIAN        "Difficoltà attuale: Veterano"
+
+REFERENCE           SKILL_CUR_EASY
+LANG_ITALIAN        "Difficoltà attuale: Soldato"
+
+REFERENCE           SKILL_REC_EASY
+LANG_ITALIAN        "Difficoltà consigliata: Soldato"
+
+REFERENCE           STANCE_HINT
+LANG_ITALIAN        "La tua postura è indicata accanto alla bussola."
+
+REFERENCE           OBJ_GRABGUN
+LANG_ITALIAN        "Entra nel magazzino e recupera una pistola e un fucile."
+
+REFERENCE           OBJ_BEARS
+LANG_ITALIAN        "Spara ai due orsacchiotti."
+
+REFERENCE           OBJ_SHOOT
+LANG_ITALIAN        "Spara alle bottiglie e ai piatti."
+
+REFERENCE           OBJ_TEST
+LANG_ITALIAN        "Spara a tutti gli elmetti che puoi entro 15 secondi."
+
+REFERENCE           OBJ_MELEE
+LANG_ITALIAN        "Attacca corpo a corpo il manichino con l'arma."
+
+REFERENCE           OBJ_POTATO1
+LANG_ITALIAN        "Lancia le patate contro i bersagli indicati. [ancora &&1]"
+
+REFERENCE           OBJ_POTATO2
+LANG_ITALIAN        "Lancia le patate contro i bersagli indicati."
+
+REFERENCE           OBJ_FOLLOW
+LANG_ITALIAN        "Segui il commissario."
+
+REFERENCE           OBJ_ARMORY
+LANG_ITALIAN        "Raggiungi l'armeria."
+
+REFERENCE           OBJ_SMG
+LANG_ITALIAN        "Prendi una mitragliatrice e le granate a frammentazione e fumogene."
+
+REFERENCE           OBJ_LADDER
+LANG_ITALIAN        "Sali la scala."
+
+REFERENCE           OBJ_SMOKE1
+LANG_ITALIAN        "Lancia un fumogeno per attraversare la strada in sicurezza."
+
+REFERENCE           OBJ_SMOKE2
+LANG_ITALIAN        "Aspetta che il fumo copra l'incrocio."
+
+REFERENCE           OBJ_PANZER
+LANG_ITALIAN        "Piazza gli esplosivi sul Panzerwerfer."
+
+REFERENCE           EXPLOSIVES_WARN
+LANG_ITALIAN        "Esplosivo piazzato. Allontanati!"
+
+REFERENCE           AXIS_OPTION_MENU1_ALL
+LANG_ITALIAN        "Invertire i comandi per guardare in alto e in basso?"
+
+REFERENCE           AXIS_OPTION_MENU2_ALL
+LANG_ITALIAN        "Vuoi utilizzare questi comandi?"
+
+REFERENCE           MISSION_FAIL_PRISONER
+LANG_ITALIAN        "Non sarà tollerato l'omicidio dei prigionieri di guerra."
+
+REFERENCE           GRAB_POTATO
+LANG_ITALIAN        "Avvicinati alle casse per raccogliere una patata."
+
+REFERENCE           MELEE_APPROACH
+LANG_ITALIAN        "Avvicinati al manichino luminoso."
+
+REFERENCE           SMOKE_PLACEMENT
+LANG_ITALIAN        "Lancia una granata fumogena in mezzo\nalla strada per nascondere i tuoi movimenti."
+
+REFERENCE           OBJ_WALK_TABLE
+LANG_ITALIAN        "Avvicinati al tavolo del commissario Letlev."
+
+REFERENCE           OBJ_GOBACK
+LANG_ITALIAN        "Fai rapporto al commissario Letlev."
+
+REFERENCE           OBJ_SHOOTB
+LANG_ITALIAN        "Spara alle bottiglie e ai piatti mentre usi il mirino."
+
+ENDMARKER

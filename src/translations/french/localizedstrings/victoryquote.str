@@ -1,0 +1,123 @@
+// French translation of CoD2 victoryquote.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           WHEN_YOU_HAVE_TO_KILL
+LANG_FRENCH         ""Quand on doit tuer quelqu'un, ça ne coûte rien d'être poli." - Winston Churchill"
+
+REFERENCE           BATTLES_ARE_WON_BY_SLAUGHTER
+LANG_FRENCH         ""Les guerres sont gagnées par des manœuvres et des tueries. Plus le général est doué, plus il dirige de manœuvres et moins de tueries." - Winston Churchill"
+
+REFERENCE           HISTORY_WILL_BE_KIND
+LANG_FRENCH         ""L'histoire me sera indulgente, car j'ai l'intention de l'écrire." - Winston Churchill"
+
+REFERENCE           NOTHING_IN_LIFE_IS_SO
+LANG_FRENCH         ""Rien dans la vie n'est plus réjouissant que de se faire tirer dessus sans résultat." - Winston Churchill"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_FRENCH         ""Le succès n'est pas une fin en soi, l'échec n'est pas fatal : c'est le courage de continuer qui compte." - Winston Churchill"
+
+REFERENCE           WE_SHALL_DEFEND_OUR_ISLAND
+LANG_FRENCH         ""Nous défendrons notre île, quel qu'en soit le prix, nous lutterons sur les plages, nous lutterons sur terre, nous lutterons dans les champs et les rue, nous lutterons sur les collines; jamais nous ne nous rendrons." - Winston Churchill"
+
+REFERENCE           WHEN_YOU_GET_TO_THE_END
+LANG_FRENCH         ""Lorsque tu arrives à la fin de la corde, fais un noeud et tiens bon." - Franklin D. Roosevelt"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_FRENCH         ""Les seules vraies victoires sont celles de la paix, pas de la guerre." - Ralph Waldo Emerson"
+
+REFERENCE           A_HERO_IS_NO_BRAVER_THAN
+LANG_FRENCH         ""Un héros n'est pas plus brave qu'un homme ordinaire, mais il est brave quelques minutes de plus." - Ralph Waldo Emerson"
+
+REFERENCE           OUR_GREATEST_GLORY_IS
+LANG_FRENCH         ""Notre plus grande victoire n'est pas de ne jamais tomber, mais de nous relever après chaque échec." - Ralph Waldo Emerson"
+
+REFERENCE           THE_CHARACTERISTIC_OF
+LANG_FRENCH         ""Les caractéristiques du véritable héroïsme c'est sa continuité. Tous les hommes ont des pulsions vacillantes pleines de bonne volonté. Mais quand vous avez décidé d'être héroïque restez fidèle à vous-même, et ne vous abaissez pas à vous réconcilier avec le monde. L'héroïque ne peut être commun, pas plus que le commun est héroïque." - Ralph Waldo Emerson"
+
+REFERENCE           IF_THE_OPPOSITION_DISARMS
+LANG_FRENCH         ""Si l'ennemi pose les armes, tant mieux. S'il refuse nous le désarmerons nous-même." - Joseph Staline"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_FRENCH         ""L'objet de la guerre n'est pas de mourir pour son pays, mais de faire en sorte que le salaud d'en face meure pour le sien." - Général George S. Patton"
+
+REFERENCE           BETTER_TO_FIGHT_FOR_SOMETHING
+LANG_FRENCH         ""Il vaut mieux se battre pour quelque chose que de vivre pour rien." - Général George S. Patton"
+
+REFERENCE           COURAGE_IS_FEAR_HOLDING
+LANG_FRENCH         ""Le courage c'est avoir peur avec une minute de retard." - Général George S. Patton"
+
+REFERENCE           IF_A_MAN_DOES_HIS_BEST
+LANG_FRENCH         ""Si un homme fait de son mieux, qui y'a-t-il d'autre à attendre ?" - Général George S. Patton"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_FRENCH         ""Il est stupide et vain de pleurer les morts. Nous devrions plutôt remercier Dieu qu'ils aient vécu." - Général George S. Patton"
+
+REFERENCE           EVERY_MANS_LIFE_ENDS
+LANG_FRENCH         ""La vie de chaque homme se termine de la même façon. C'est juste la façon dont il vécut et la façon dont il mourut qui le distingue d'un autre." - Ernest Hemingway"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_FRENCH         ""Toutes les guerres sont civiles, car c'est toujours l'homme contre l'homme qui répand son propre sang." - François Fénelon"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_FRENCH         ""Je n'ai jamais défendu la guerre sauf comme un moyen de faire la paix." - Ulysses S. Grant"
+
+REFERENCE           WE_HAPPY_FEW_WE_BAND
+LANG_FRENCH         ""De nous, cette poignée, cette heureuse poignée d'hommes, cette fratrie/Car quiconque aujourd'hui verse son sang avec moi/Sera mon frère" - William Shakespeare, Henri V"
+
+REFERENCE           COWARDS_DIE_MANY_TIMES
+LANG_FRENCH         ""Les lâches meurent plusieurs fois avant leur mort ; le brave ne goûte jamais la mort qu'une fois." - William Shakespeare, Jules César"
+
+REFERENCE           NEVER_INTERRUPT_YOUR
+LANG_FRENCH         ""N'interrompez jamais un ennemi qui est en train de faire une erreur." - Napoléon Bonaparte"
+
+REFERENCE           THERE_ARE_ONLY_TWO_FORCES
+LANG_FRENCH         "Il n'y a que deux puissances au monde, le sabre et l'esprit: à la longue, le sabre est toujours vaincu par l'esprit. - Napoléon Bonaparte"
+
+REFERENCE           THERE_WILL_ONE_DAY_SPRING
+LANG_FRENCH         ""Il y aura un jour, à l'apogée de la science, une machine ou une force si effrayante dans son potentiel, si absolument terrifiante, que l'homme, le soldat, lui qui torture et meurt pour infliger souffrance et mort, sera subjugué, et abandonnera alors la guerre pour toujours." - Thomas A. Edison"
+
+REFERENCE           THERE_ARE_NO_ATHEISTS
+LANG_FRENCH         ""'Il n'y a pas d'athées dans les bunkers' n'est pas un argument contre les athées, c'est un argument contre les bunkers." - James Morrow"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_FRENCH         ""Si nous n'achevons pas la guerre, elle nous achèvera." - H. G. Wells"
+
+REFERENCE           LIVE_AS_BRAVE_MEN_AND
+LANG_FRENCH         "" Vis comme un homme brave ; et si la fortune t'es contraire, affronte-la avec un coeur empli de courage." Cicéron"
+
+REFERENCE           COURAGE_AND_PERSEVERANCE
+LANG_FRENCH         ""Le courage et la persévérance ont un talisman magique devant lequel les difficultés disparaissent et les obstacles s’évaporent." - John Quincy Adams"
+
+REFERENCE           COURAGE_IS_BEING_SCARED
+LANG_FRENCH         ""Ton courage est mort de peur, mais il te collera à la peau de toute façon." - John Wayne"
+
+REFERENCE           ABOVE_ALL_THINGS_NEVER
+LANG_FRENCH         ""De toutes choses, ne soyez jamais effrayés. L'ennemi qui vous force à la retraite a lui-même peur de vous à ce moment là." - André Maurois"
+
+REFERENCE           I_HAVE_NEVER_MADE_BUT
+LANG_FRENCH         ""J'ai toujours fait une prière à Dieu, qui est fort courte. La voici : "Mon Dieu, rendez nos ennemis bien ridicules !" Dieu m'a exaucé" - Voltaire"
+
+REFERENCE           SAFEGUARDING_THE_RIGHTS
+LANG_FRENCH         ""Protéger les droits des autres est l'accomplissement le plus beau et le plus noble d'un être humain." - Kahlil Gibran, "La voix du poète""
+
+REFERENCE           HE_CONQUERS_WHO_ENDURES
+LANG_FRENCH         ""Celui qui endure conquiert." - Persée"
+
+REFERENCE           IT_IS_BETTER_TO_DIE_ON
+LANG_FRENCH         ""Mieux vaut mourir debout que vivre à genoux !" - Emiliano Zapata"
+
+REFERENCE           YOU_KNOW_THE_REAL_MEANING
+LANG_FRENCH         ""On ne connaît le vrai sens du mot paix que si l'on a connu la guerre." - Kosovar"
+
+REFERENCE           THOSE_WHO_HAVE_LONG_ENJOYED
+LANG_FRENCH         ""Nous aimons à profiter de nos privilèges comme nous aimons à oublier que des hommes sont morts pour eux." - Franklin D. Roosevelt"
+
+REFERENCE           IN_WAR_THERE_IS_NO_SUBSTITUTE
+LANG_FRENCH         ""A la guerre, il n'y a rien qui remplace la victoire." - Général Douglas MacArthur"
+
+REFERENCE           WAR_IS_A_SERIES_OF_CATASTROPHES
+LANG_FRENCH         ""La guerre est une série de catastrophes qui se terminent par une victoire." - Georges Clemenceau"
+
+ENDMARKER

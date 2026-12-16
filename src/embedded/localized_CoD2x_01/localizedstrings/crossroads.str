@@ -1,0 +1,119 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_SECURE_CROSSROADS
+LANG_FRENCH         "Sécurisez les carrefours du village pour le convoi qui doit arriver."
+LANG_GERMAN         "Sichern Sie die Kreuzung der Stadt für den anrückenden Konvoi."
+LANG_ITALIAN        "Rendi sicuri gli incroci cittadini per il convoglio in arrivo."
+LANG_SPANISH        "Asegura el cruce del pueblo para la llegada de la caravana."
+LANG_RUSSIAN        "Обеспечьте безопасный проезд колонны через перекресток."
+LANG_POLISH         "Zabezpiecz skrzyżowanie w mieście na czas przejazdu konwoju."
+LANG_CZECH          "Zajisti městskou křižovatku pro přijíždějící konvoj."
+LANG_ENGLISH        "Secure the town crossroads for the inbound convoy."
+
+REFERENCE           OBJ_DESTORY_TIGER
+LANG_FRENCH         "Trouvez un Panzerschreck pour détruire le char Tigre."
+LANG_GERMAN         "Finden Sie eine Panzerfaust und zerstören Sie den Tiger-Panzer."
+LANG_ITALIAN        "Trova un Panzerschreck per distruggere il Tiger."
+LANG_SPANISH        "Encuentra un antitanque Panzerschreck para destruir el tanque Tiger."
+LANG_RUSSIAN        "Найдите Панцершрек и уничтожьте Тигр."
+LANG_POLISH         "Znajdź Panzerschrecka i zniscz tygrysa."
+LANG_CZECH          "Abys zničil tank Tiger, najdi protitankovou zbraň Panzerschreck."
+LANG_ENGLISH        "Find a Panzerschreck anti-tank weapon to destroy the Tiger tank."
+
+REFERENCE           OBJ_REGROUP
+LANG_FRENCH         "Faites votre jonction avec le Capitaine Price."
+LANG_GERMAN         "Treffen Sie sich wieder mit Captain Price."
+LANG_ITALIAN        "Raggiungi il capitano Price."
+LANG_SPANISH        "Reúnete con el capitán Price."
+LANG_RUSSIAN        "Найдите капитана Прайса."
+LANG_POLISH         "Spotkaj się z kapitanem Price'em."
+LANG_CZECH          "Setkej se s kapitánem Pricem."
+LANG_ENGLISH        "Regroup with Cpt. Price."
+
+REFERENCE           OBJ_FARMHOUSE
+LANG_FRENCH         "Prenez le contrôle du corps de ferme."
+LANG_GERMAN         "Sichern Sie das Bauernhaus."
+LANG_ITALIAN        "Ripulisci la fattoria."
+LANG_SPANISH        "Asegura la casa."
+LANG_RUSSIAN        "Осмотрите дом в деревне."
+LANG_POLISH         "Zabezpiecz farmę."
+LANG_CZECH          "Zajisti statek."
+LANG_ENGLISH        "Secure the farm house."
+
+REFERENCE           OBJ_BARN
+LANG_FRENCH         "Prenez le contrôle de la grange."
+LANG_GERMAN         "Sichern Sie den Stall."
+LANG_ITALIAN        "Ripulisci il fienile."
+LANG_SPANISH        "Asegura el granero."
+LANG_RUSSIAN        "Осмотрите сарай."
+LANG_POLISH         "Zdobądź stodołę."
+LANG_CZECH          "Zajisti stáj."
+LANG_ENGLISH        "Secure the barn."
+
+REFERENCE           OBJ_RADIO
+LANG_FRENCH         "Détruisez l'équipement-radio."
+LANG_GERMAN         "Zerstören Sie die Funkanlage."
+LANG_ITALIAN        "Distruggi l'equipaggiamento radio."
+LANG_SPANISH        "Destruye el equipo de radio."
+LANG_RUSSIAN        "Уничтожьте радиопередатчик."
+LANG_POLISH         "Zniszcz wyposażenie radiowe."
+LANG_CZECH          "Znič vysílačku."
+LANG_ENGLISH        "Destroy the radio equipment."
+
+REFERENCE           OBJ_REPULSE
+LANG_FRENCH         "Repoussez les vagues d'assaut à venir. [Il en reste &&1]"
+LANG_GERMAN         "Drängen Sie die feindlichen Angriffswellen zurück [&&1 übrig]."
+LANG_ITALIAN        "Respingi gli attacchi nemici. [ancora &&1]"
+LANG_SPANISH        "Repele las oleadas de ataque enemigo. [&&1 restantes]"
+LANG_RUSSIAN        "Отразите вражеские атаки. [Осталось: &&1.]"
+LANG_POLISH         "Odeprzyj fale niemieckich ataków. [Zostało: &&1]"
+LANG_CZECH          "Odraz vlny útoků nepřítele.  [zbývá &&1]"
+LANG_ENGLISH        "Repulse the enemy attack waves.  [&&1 remaining]"
+
+REFERENCE           OBJ_CONVOY
+LANG_FRENCH         "Escortez le convoi jusqu'à un lieu sûr."
+LANG_GERMAN         "Eskortieren Sie den Konvoi in Sicherheit."
+LANG_ITALIAN        "Scorta il convoglio al sicuro."
+LANG_SPANISH        "Escolta la caravana a lugar seguro."
+LANG_RUSSIAN        "Сопроводите колонну в безопасное место."
+LANG_POLISH         "Eskortuj konwój w bezpieczne miejsce."
+LANG_CZECH          "Eskortuj konvoj do bezpečí."
+LANG_ENGLISH        "Escort the convoy to safety."
+
+REFERENCE           OBJ_REPULSE6
+LANG_FRENCH         "Repoussez les vagues d'assaut à venir [il en reste 6]."
+LANG_GERMAN         "Drängen Sie die feindlichen Angriffswellen zurück [6 übrig]."
+LANG_ITALIAN        "Respingi gli attacchi nemici. [ancora 6]"
+LANG_SPANISH        "Repele las oleadas de ataque enemigo. [6 restantes]"
+LANG_RUSSIAN        "Отразите вражеские атаки. [Осталось: 6.]"
+LANG_POLISH         "Odeprzyj fale niemieckich ataków. [Pozostało: 6]"
+LANG_CZECH          "Odraz vlny útoků nepřítele.  [zbývá 6]"
+LANG_ENGLISH        "Repulse the enemy attack waves.  [6 remaining]"
+
+REFERENCE           OBJ_REPULSE_2
+LANG_FRENCH         "Repoussez les vagues d'assaut ennemies."
+LANG_GERMAN         "Wehren Sie die Angriffswellen des Feindes ab."
+LANG_ITALIAN        "Respingi gli attacchi nemici."
+LANG_SPANISH        "Repele las oleadas de ataque enemigas."
+LANG_RUSSIAN        "Отразите атаки врага."
+LANG_POLISH         "Odeprzyj fale niemieckich ataków."
+LANG_CZECH          "Odraz vlny útoků nepřítele."
+LANG_ENGLISH        "Repulse the enemy attack waves."
+
+
+ENDMARKER
+
+

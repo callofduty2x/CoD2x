@@ -1,0 +1,807 @@
+// Turkish translation of CoD2 mp.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           KILLCAM
+LANG_TURKISH        "ÖLÜM KAMERASI"
+
+REFERENCE           ROUNDCAM
+LANG_TURKISH        "RAUNT KAMERASI"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_TURKISH        "Yeni raunt başlıyor..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_TURKISH        "Geçmek için Ateş tuşuna bas"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_TURKISH        "Geçmek için Kullan tuşuna bas"
+
+REFERENCE           AMERICAN_FORCES
+LANG_TURKISH        "Amerikan Kuvvetleri"
+
+REFERENCE           BRITISH_FORCES
+LANG_TURKISH        "İngiliz Kuvvetleri"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_TURKISH        "Sovyet Kuvvetleri"
+
+REFERENCE           GERMAN_FORCES
+LANG_TURKISH        "Alman Kuvvetleri"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_TURKISH        "M1A1 Karabina yasaklı bir silah."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_TURKISH        "M1 Garand yasaklı bir silah."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_TURKISH        "Thompson yasaklı bir silah."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_TURKISH        "BAR yasaklı bir silah."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_TURKISH        "Springfield yasaklı bir silah."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_TURKISH        "Lee-Enfield yasaklı bir silah."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_TURKISH        "Sten yasaklı bir silah."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_TURKISH        "Bren LMG yasaklı bir silah."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_TURKISH        "Springfield yasaklı bir silah."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_TURKISH        "Mosin-Nagant yasaklı bir silah."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_TURKISH        "PPSh yasaklı bir silah."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_TURKISH        "Dürbünlü Mosin-Nagant yasaklı bir silah."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_TURKISH        "Kar98k yasaklı bir silah."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_TURKISH        "MP40 yasaklı bir silah."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_TURKISH        "MP44 yasaklı bir silah."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_TURKISH        "Dürbünlü Kar98k yasaklı bir silah."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_TURKISH        "Panzerfaust yasaklı bir silah."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_TURKISH        "Panzerschreck yasaklı bir silah."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_TURKISH        "M9 Bazooka yasaklı bir silah."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_TURKISH        "Browning .30 Cal yasaklı bir silah."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_TURKISH        "M1897 Trenchgun yasaklı bir silah."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_TURKISH        "M3 Greasegun yasaklı bir silah."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_TURKISH        "DP yasaklı bir silah."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_TURKISH        "Bilinmeyen silah seçildi."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_TURKISH        "Yeniden doğmak için Ateş tuşuna bas"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_TURKISH        "Yeniden doğmak için Kullan tuşuna bas"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_TURKISH        "Yeniden doğmak için [[{+activate}]] tuşuna bas"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_TURKISH        "Geçmek için [[{+activate}]] tuşuna bas"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_TURKISH        "Yeniden doğmak için [[{+usereload}]] tuşuna bas"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_TURKISH        "Geçmek için [[{+usereload}]] tuşuna bas"
+
+REFERENCE           CONNECTED
+LANG_TURKISH        "&&1 bağlandı"
+
+REFERENCE           DISCONNECTED
+LANG_TURKISH        "&&1 ayrıldı"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_TURKISH        "Skor sınırına ulaşıldı."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_TURKISH        "Raunt sınırına ulaşıldı."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_TURKISH        "Süre sınırına ulaşıldı."
+
+REFERENCE           ALLIES_WIN
+LANG_TURKISH        "Müttefikler Kazandı!"
+
+REFERENCE           AXIS_WIN
+LANG_TURKISH        "Mihver Kazandı!"
+
+REFERENCE           WINS
+LANG_TURKISH        "&&1 Kazandı!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_TURKISH        "Oyun berabere bitti!"
+
+REFERENCE           JOINED_ALLIES
+LANG_TURKISH        "&&1 Müttefiklere katıldı"
+
+REFERENCE           JOINED_AXIS
+LANG_TURKISH        "&&1 Mihvere katıldı"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_TURKISH        "Dost ateşine müsamaha gösterilmeyecek!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_TURKISH        "Sonraki rauntta Müttefik olarak doğacaksın. Silah: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_TURKISH        "Sonraki rauntta Müttefik olarak doğacaksın. Silah: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_TURKISH        "Sonraki rauntta Mihver olarak doğacaksın. Silah: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_TURKISH        "Sonraki rauntta Mihver olarak doğacaksın. Silah: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_TURKISH        "Yeniden doğduğunda silahın: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_TURKISH        "Yeniden doğduğunda silahın: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_TURKISH        "Sonraki Müttefik doğuşunda silahın: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_TURKISH        "Sonraki Müttefik doğuşunda silahın: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_TURKISH        "Sonraki Mihver doğuşunda silahın: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_TURKISH        "Sonraki Mihver doğuşunda silahın: &&1"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_TURKISH        "Takımlar sonraki rauntta otomatik dengelenecek"
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_TURKISH        "Takımlar &&1 saniye içinde otomatik dengelenecek"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_TURKISH        "Takımlar otomatik dengeleniyor"
+
+REFERENCE           VOTE_CALLED
+LANG_TURKISH        "Oylama:  "
+
+REFERENCE           VOTE_YES
+LANG_TURKISH        "(F1) Evet:  "
+
+REFERENCE           VOTE_NO
+LANG_TURKISH        "(F2)  Hayır:  "
+
+REFERENCE           NEUTRAL
+LANG_TURKISH        "Tarafsız:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_TURKISH        "Haritayı Yeniden Başlat"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_TURKISH        "Sonraki Harita"
+
+REFERENCE           CALLEDAVOTE
+LANG_TURKISH        "&&1 bir oylama başlattı."
+
+REFERENCE           VOTECAST
+LANG_TURKISH        "Oy verildi."
+
+REFERENCE           VOTEPASSED
+LANG_TURKISH        "Oylama kabul edildi."
+
+REFERENCE           VOTEFAILED
+LANG_TURKISH        "Oylama reddedildi."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_TURKISH        "İzleyiciyken oylama başlatamazsın."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_TURKISH        "İzleyiciyken oy veremezsin."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_TURKISH        "Devam eden bir oylama yok."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_TURKISH        "Zaten devam eden bir oylama var."
+
+REFERENCE           MAXVOTESCALLED
+LANG_TURKISH        "Başlatabileceğin en fazla oylama sayısına ulaştın."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_TURKISH        "Geçersiz oyun modu."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_TURKISH        "Geçersiz oylama komutu."
+
+REFERENCE           VOTECOMMANDS
+LANG_TURKISH        "Oylama komutları: map_restart, map_rotate, map <haritaadı>, g_gametype <modadı>, typemap <modadı> <haritaadı>, kick <oyuncu>, clientkick <oyuncuno>, tempBanUser <oyuncu>, tempBanClient <oyuncuno>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_TURKISH        "Harita Değiştir: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_TURKISH        "Oyun Modu: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_TURKISH        "Oyuncuyu At: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_TURKISH        "Oyuncuyu Geçici Yasakla: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_TURKISH        "Sunucuda bu harita yok."
+
+REFERENCE           PRIVATE
+LANG_TURKISH        "Er"
+
+REFERENCE           CORPORAL
+LANG_TURKISH        "Onbaşı"
+
+REFERENCE           SERGEANT
+LANG_TURKISH        "Çavuş"
+
+REFERENCE           LIEUTENANT
+LANG_TURKISH        "Teğmen"
+
+REFERENCE           CAPTAIN
+LANG_TURKISH        "Yüzbaşı"
+
+REFERENCE           MAJOR
+LANG_TURKISH        "Binbaşı"
+
+REFERENCE           COLONEL
+LANG_TURKISH        "Albay"
+
+REFERENCE           GENERAL
+LANG_TURKISH        "General"
+
+REFERENCE           UNKNOWN
+LANG_TURKISH        "Bilinmeyen"
+
+REFERENCE           FIRSTSQUAD
+LANG_TURKISH        "1. Tim"
+
+REFERENCE           SECONDSQUAD
+LANG_TURKISH        "2. Tim"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_TURKISH        "Öne Çıkanlar"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_TURKISH        "Tabancayla Leş"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_TURKISH        "Yakın Dövüş Leşi"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_TURKISH        "Uzak Mesafe Atışı"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_TURKISH        "Ezildi!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_TURKISH        "Kafadan Vuruş"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_TURKISH        "Son Leş"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_TURKISH        "Çoklu Leş"
+
+REFERENCE           BEACON
+LANG_TURKISH        "İşaret Fişeği"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_TURKISH        "İşaret Fişeğini (Sarı Yıldız) ele geçir ve kır evine götür. (Mavi Kutu)"
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_TURKISH        "İşaret Fişeğini (Sarı Yıldız) Mihvere karşı savun. Kır evine ulaşmasını engelle. (Mavi Kutu)"
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_TURKISH        "Mihver: İşaret Fişeğini (Sarı Yıldız) ele geçir ve kır evine götür. (Mavi Kutu)\nMüttefikler: İşaret Fişeğini (Sarı Yıldız) Mihvere karşı savun. Kır evine ulaşmasını engelle. (Mavi Kutu)"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_TURKISH        "Takımları dengelemek için Alman tarafına aktarıldın"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_TURKISH        "Takımları dengelemek için İngiliz tarafına aktarıldın"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_TURKISH        "Takımları dengelemek için Sovyet tarafına aktarıldın"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_TURKISH        "Takımları dengelemek için Amerikan tarafına aktarıldın"
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_TURKISH        "Alman takımına katılmak oyuncu sayısını dengesizleştirir. Şu takıma katılmayı dene: &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_TURKISH        "Sovyet takımına katılmak oyuncu sayısını dengesizleştirir. Alman takımına katılmayı dene."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_TURKISH        "İngiliz takımına katılmak oyuncu sayısını dengesizleştirir. Alman takımına katılmayı dene."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_TURKISH        "Amerikan takımına katılmak oyuncu sayısını dengesizleştirir. Alman takımına katılmayı dene."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_TURKISH        "Alman takımına katılmak oyuncu sayısını dengesizleştirir."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_TURKISH        "&&1 takımına katılmak oyuncu sayısını dengesizleştirir. Alman takımına katılmayı dene."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_TURKISH        "&&1 takımına katılmak oyuncu sayısını dengesizleştirir."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_TURKISH        "Topçu Haritasını (Sarı Yıldız) ele geçir ve ahşap çiftlik kapısına geri götür. (Mavi Kutu)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_TURKISH        "Topçu Haritasını (Sarı Yıldız) savun. Müttefiklerin onu ahşap çiftlik kapısına götürmesini engelle. (Mavi Kutu)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_TURKISH        "Müttefikler: Topçu Haritasını (Sarı Yıldız) ele geçirin ve ahşap çiftlik kapısına götürün. (Mavi Kutu)\nMihver: Topçu Haritasını (Sarı Yıldız) savunun ve Müttefiklerin onu ahşap çiftlik kapısına götürmesini engelleyin. (Mavi Kutu)"
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_TURKISH        "Topçu Haritasını Almanlardan al.\nOnu ahşap çiftlik kapısına geri getir.\nTopçu Haritası pusulandaki Sarı Yıldızdır.\nAhşap çiftlik kapısı pusulandaki Mavi Karedir."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_TURKISH        "Topçu Haritasını Müttefiklere karşı savun.\nMüttefiklerin onu ahşap çiftlik kapısına götürmesine izin verme.\nTopçu Haritası pusulandaki Sarı Yıldızdır.\nAhşap çiftlik kapısı pusulandaki Mavi Karedir."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_TURKISH        "Diğer oyuncuları öldür."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_TURKISH        "Mihver oyuncularını öldür."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_TURKISH        "Müttefik oyuncularını öldür."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_TURKISH        "Müttefikler: Mihver oyuncularını öldürün.\nMihver: Müttefik oyuncularını öldürün."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_TURKISH        "Mihver, Müttefik karargahını kapattı"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_TURKISH        "Müttefikler, Mihver karargahını kapattı"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_TURKISH        "Müttefikler karargahlarını kurdu"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_TURKISH        "Mihver karargahını kurdu"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_TURKISH        "Düşman bayrağını çalıp üssündeki kendi bayrağına dokunarak puan kazan. &&1 bayrak kapan ilk takım kazanır."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_TURKISH        "Düşman bayrağını çalıp üssündeki kendi bayrağına dokunarak puan kazan."
+
+REFERENCE           OBJ_TEXT
+LANG_TURKISH        "Tarafsız karargahları ele geçirip 2 dakika savunarak veya düşman karargahlarını yok ederek puan kazan. &&1 puana ulaşan ilk takım kazanır."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_TURKISH        "Tarafsız karargahları ele geçirip 2 dakika savunarak veya düşman karargahlarını yok ederek puan kazan."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_TURKISH        "Diğer oyuncuları öldürerek puan kazan. &&1 puana ulaşan ilk oyuncu kazanır."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_TURKISH        "Diğer oyuncuları öldürerek puan kazan."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_TURKISH        "Düşman oyuncuları öldürerek puan kazan. &&1 puana ulaşan ilk takım kazanır."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_TURKISH        "Düşman oyuncuları öldürerek puan kazan."
+
+REFERENCE           REINFORCEMENTS
+LANG_TURKISH        "Takviye &&1 saniye içinde doğacak"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_TURKISH        "Takviye: &&1"
+
+REFERENCE           INSTANT
+LANG_TURKISH        "anında"
+
+REFERENCE           SCORED_ALLIES
+LANG_TURKISH        "Müttefikler &&1 puan kazandı!"
+
+REFERENCE           SCORED_AXIS
+LANG_TURKISH        "Mihver &&1 puan kazandı!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_TURKISH        "Karargah Kuruluyor"
+
+REFERENCE           DESTROYING_HQ
+LANG_TURKISH        "Karargah Yok Ediliyor"
+
+REFERENCE           LOSING_HQ
+LANG_TURKISH        "Karargah Kaybediliyor!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_TURKISH        "&&1, telsizi azami süre olan &&2 dakika &&3 saniye boyunca elinde tuttu!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_TURKISH        "&&1, karargahı başarıyla savundu!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_TURKISH        "&&1, telsizi azami süre olan &&2 saniye boyunca elinde tuttu!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_TURKISH        "Müttefikler telsizi azami süre olan &&1 dakika boyunca elinde tuttu!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_TURKISH        "Mihver telsizi azami süre olan &&1 dakika boyunca elinde tuttu!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_TURKISH        "Doğmaya kalan: "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_TURKISH        "Karargah etkisiz hale gelene kadar ölüsün"
+
+REFERENCE           MATCHSTARTING
+LANG_TURKISH        "Maç başlıyor"
+
+REFERENCE           MATCHRESUMING
+LANG_TURKISH        "Maç devam ediyor"
+
+REFERENCE           ROUNDDRAW
+LANG_TURKISH        "Raunt berabere"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_TURKISH        "Müttefik görevi tamamlandı"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_TURKISH        "Mihver görevi tamamlandı"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_TURKISH        "Müttefikler yok edildi"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_TURKISH        "Mihver yok edildi"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_TURKISH        "Süre doldu"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_TURKISH        "Patlayıcı kuruldu"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_TURKISH        "Patlayıcı imha edildi"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_TURKISH        "Hedeflerden birine patlayıcı kurarak A veya B hedefini yok et. &&1 puana ulaşan ilk takım kazanır."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_TURKISH        "Hedeflerden birine patlayıcı kurarak A veya B hedefini yok et."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_TURKISH        "A ve B hedeflerini yok edilmeye karşı koru. Hedeflerden birine patlayıcı kurulursa, patlamadan önce imha et. &&1 puana ulaşan ilk takım kazanır."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_TURKISH        "A ve B hedeflerini yok edilmeye karşı koru. Hedeflerden birine patlayıcı kurulursa, patlamadan önce imha et."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_TURKISH        "Müttefikler: Hedeflerden birine patlayıcı kurarak A veya B hedefini yok edin.\n\nMihver: A ve B hedeflerini yok edilmeye karşı koruyun. Hedeflerden birine patlayıcı kurulursa, patlamadan önce imha edin."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_TURKISH        "Müttefikler: A ve B hedeflerini yok edilmeye karşı koruyun. Hedeflerden birine patlayıcı kurulursa, patlamadan önce imha edin.\n\nMihver: Hedeflerden birine patlayıcı kurarak A veya B hedefini yok edin."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_TURKISH        "Müttefikler hedefi elde tuttu"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_TURKISH        "Mihver hedefi elde tuttu."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_TURKISH        "Müttefikler hedefi ele geçirdi"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_TURKISH        "Mihver hedefi ele geçirdi."
+
+REFERENCE           ALLIESWINMATCH
+LANG_TURKISH        "Maçı Müttefikler kazandı!"
+
+REFERENCE           AXISWINMATCH
+LANG_TURKISH        "Maçı Mihver kazandı!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_TURKISH        "Hedef ele geçiriliyor..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_TURKISH        "Düşman hedefi ele geçiriyor!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_TURKISH        "Mihverin elindeki hedefe saldır!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_TURKISH        "Hedefi Mihver saldırısına karşı savun!"
+
+REFERENCE           AXIS_ATTACK
+LANG_TURKISH        "Müttefiklerin elindeki hedefe saldır!"
+
+REFERENCE           AXIS_DEFEND
+LANG_TURKISH        "Hedefi Müttefik saldırısına karşı savun!"
+
+REFERENCE           WAITING_MATCH
+LANG_TURKISH        "Maçın başlaması bekleniyor."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_TURKISH        "Müttefik müfreze liderisin!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_TURKISH        "Mihver müfreze liderisin!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_TURKISH        "Takımının müfreze lideri: %s"
+
+REFERENCE           LEFT_PLAYS
+LANG_TURKISH        "Sol Taktikler"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_TURKISH        "Orta Taktikler"
+
+REFERENCE           RIGHT_PLAYS
+LANG_TURKISH        "Sağ Taktikler"
+
+REFERENCE           ALL_PLAYS
+LANG_TURKISH        "Tüm Taktikler"
+
+REFERENCE           PREV_PLAY
+LANG_TURKISH        "Önceki Taktik"
+
+REFERENCE           NEXT_PLAY
+LANG_TURKISH        "Sonraki Taktik"
+
+REFERENCE           THIS_PLAY
+LANG_TURKISH        "Bu Taktiği Seç"
+
+REFERENCE           EDIT_PLAY
+LANG_TURKISH        "Taktiği Düzenle"
+
+REFERENCE           NEW_PLAY
+LANG_TURKISH        "Yeni Taktik"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_TURKISH        "Yeni Sol Taktik"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_TURKISH        "Yeni Orta Taktik"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_TURKISH        "Yeni Sağ Taktik"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_TURKISH        "Yeni Taktiği İptal Et"
+
+REFERENCE           NEXT_SQUAD
+LANG_TURKISH        "Sonraki Tim"
+
+REFERENCE           PREV_SQUAD
+LANG_TURKISH        "Önceki Tim"
+
+REFERENCE           ADD_SQUAD
+LANG_TURKISH        "Tim Ekle"
+
+REFERENCE           DELETE_SQUAD
+LANG_TURKISH        "Timi Sil"
+
+REFERENCE           DELETE_YES
+LANG_TURKISH        "Silmeyi Onayla"
+
+REFERENCE           DELETE_NO
+LANG_TURKISH        "Silmeyi İptal Et"
+
+REFERENCE           SAVE_PLAY
+LANG_TURKISH        "Taktiği Kaydet"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_TURKISH        "Yol Noktası Koy"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_TURKISH        "1. Hareket Noktası Koy"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_TURKISH        "2. Toplanma Noktası Koy"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_TURKISH        "2. Savunma Noktası Koy"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_TURKISH        "3. Son Noktayı Sil"
+
+REFERENCE           4_PREV_SQUAD
+LANG_TURKISH        "4. Önceki Tim"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_TURKISH        "5. Sonraki Tim"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_TURKISH        "6. Değişiklikleri At"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_TURKISH        "7. Değişiklikleri Kaydet"
+
+REFERENCE           RETURN_EDITOR
+LANG_TURKISH        "Görev Listesine Dön"
+
+REFERENCE           PLAY_TYPE
+LANG_TURKISH        "Taktik Türünü Seç"
+
+REFERENCE           ATTACK_PLAY
+LANG_TURKISH        "Saldırı Taktiği"
+
+REFERENCE           DEFEND_PLAY
+LANG_TURKISH        "Savunma Taktiği"
+
+REFERENCE           TEAM_TYPE
+LANG_TURKISH        "Takım Türünü Seç"
+
+REFERENCE           UPTEAM
+LANG_TURKISH        "Müttefikler"
+
+REFERENCE           DOWNTEAM
+LANG_TURKISH        "Mihver"
+
+REFERENCE           CHOOSE_OBJ
+LANG_TURKISH        "Hedef Seç"
+
+REFERENCE           PREV_OBJ
+LANG_TURKISH        "Önceki Hedef"
+
+REFERENCE           NEXT_OBJ
+LANG_TURKISH        "Sonraki Hedef"
+
+REFERENCE           THIS_OBJ
+LANG_TURKISH        "Bu Hedef"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_TURKISH        "Savunma taktiği bulunamadı"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_TURKISH        "Saldırı taktiği bulunamadı"
+
+REFERENCE           LEFT_SQUAD
+LANG_TURKISH        "Sol Kanat"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_TURKISH        "Cephe Saldırısı"
+
+REFERENCE           RIGHT_SQUAD
+LANG_TURKISH        "Sağ Kanat"
+
+REFERENCE           ONE_SQUAD
+LANG_TURKISH        "Bir Tim"
+
+REFERENCE           TWO_SQUADS
+LANG_TURKISH        "İki Tim"
+
+REFERENCE           THREE_SQUADS
+LANG_TURKISH        "Üç Tim"
+
+REFERENCE           LEFT_MIDDLE
+LANG_TURKISH        "Sol Orta"
+
+REFERENCE           PINCER
+LANG_TURKISH        "Kıskaç"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_TURKISH        "Sağ Orta"
+
+REFERENCE           RALLY_REACHED
+LANG_TURKISH        "Toplanma Noktasına Ulaşıldı"
+
+REFERENCE           DEFEND_AREA
+LANG_TURKISH        "Bu Bölgeyi Savun"
+
+REFERENCE           BACK
+LANG_TURKISH        "Geri"
+
+REFERENCE           CLOSE
+LANG_TURKISH        "Kapat"
+
+REFERENCE           WAITING_RESUME
+LANG_TURKISH        "Oyuncuların Maça Dönmesi Bekleniyor"
+
+REFERENCE           CANT_SWITCH
+LANG_TURKISH        "Raunt Başlayana Kadar Takım Değiştirilemez"
+
+REFERENCE           JOINED_AUTO
+LANG_TURKISH        "%s Görev Başında Bir Time Atanacak"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_TURKISH        "Sonraki Rauntta 1. Time Katılacaksın"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_TURKISH        "Sonraki Rauntta 2. Time Katılacaksın"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_TURKISH        "Sonraki Rauntta Otomatik Olarak Bir Time Atanacaksın"
+
+REFERENCE           JOINED_ONE
+LANG_TURKISH        "%s 1. Time Katıldı"
+
+REFERENCE           JOINED_TWO
+LANG_TURKISH        "%s 2. Time Katıldı"
+
+REFERENCE           RANK_REQUIRED
+LANG_TURKISH        "Bu Silah İçin Gereken Rütbe: %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_TURKISH        "Sesi Aç/Kapat"
+
+REFERENCE           MUTED
+LANG_TURKISH        "Susturuldu"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_TURKISH        "Karargahını kur ve savun."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_TURKISH        "Düşman bayrağını ele geçir."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_TURKISH        "Hedefi yok et."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_TURKISH        "Hedefi savun."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_TURKISH        "Düşmanları yok et."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_TURKISH        "Düşmanı yok et."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_TURKISH        "Düşman bayrağı ele geçirildi!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_TURKISH        "Bayrağınız ele geçirildi"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_TURKISH        "Bayrağınız geri getirildi"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_TURKISH        "Bayrağınız alındı!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_TURKISH        "Düşman bayrağı alındı!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_TURKISH        "Telsizler &&1 saniye içinde çıkacak"
+
+ENDMARKER

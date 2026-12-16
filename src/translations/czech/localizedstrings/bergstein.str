@@ -1,0 +1,27 @@
+// Czech translation of CoD2 bergstein.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_HOUSES
+LANG_CZECH          "Zneškodni nepřátelský odpor v domech."
+
+REFERENCE           OBJ_ASSEMBLE
+LANG_CZECH          "Sejdi se se seržantem Randallem na cestě."
+
+REFERENCE           OBJ_EASTHP
+LANG_CZECH          "Napadni německé postavení na východě."
+
+REFERENCE           OBJ_MORTAR
+LANG_CZECH          "Zneškodni nepřátelské minometné postavení."
+
+REFERENCE           OBJ_LASTHOUSE
+LANG_CZECH          "Vyčisti dům s nepřátelskými silami."
+
+REFERENCE           OBJ_PANZERW
+LANG_CZECH          "Znič panzerwerfer."
+
+REFERENCE           OBJ_CHURCH
+LANG_CZECH          "Obsaď kostel."
+
+ENDMARKER

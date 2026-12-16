@@ -1,0 +1,18 @@
+// Polish translation of CoD2 libya.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOW_TANK_FORMATION
+LANG_POLISH         "Podążaj za formacją czołgów wzdłuż grzbietu."
+
+REFERENCE           DEFEAT_INCOMING_ENEMY
+LANG_POLISH         "Zniszcz zbliżające się czołgi wroga."
+
+REFERENCE           REGROUP_WITH_FRIENDLY
+LANG_POLISH         "Spotkaj się na wschodzie z sojuszniczymi czołgami."
+
+REFERENCE           THE_MACHINE_GUN_ON_YOUR
+LANG_POLISH         "Karabin maszynowy twojego czołgu będzie automatycznie strzelał do nieprzyjaciół na wprost ciebie."
+
+ENDMARKER

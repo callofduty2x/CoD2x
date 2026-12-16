@@ -1,0 +1,27 @@
+// Polish translation of CoD2 88ridge.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DESTROY_FLAK88_POSITIONS
+LANG_POLISH         "Zniszcz pozycje dział Flak 88 na grzbiecie.  [Zostało: &&1]."
+
+REFERENCE           DESTROY_DEFENDING_PANZER
+LANG_POLISH         "Zniszcz czołgi Panzer II.  [Zostało: &&1]."
+
+REFERENCE           FOLLOW_TANK_SQUAD_TO
+LANG_POLISH         "Zajdź pozycje dział z flanki."
+
+REFERENCE           DESTROY_THE_SUPPLY_PILES
+LANG_POLISH         "Zniszcz pozostałe zapasy.  [Zostało: &&1]."
+
+REFERENCE           DESTROY_FLAK88_POSITIONSDONE
+LANG_POLISH         "Zniszcz pozycje dział Flak 88 na grzbiecie."
+
+REFERENCE           DESTROY_DEFENDING_PANZERDONE
+LANG_POLISH         "Zniszcz czołgi Panzer II.  "
+
+REFERENCE           PANZER_TANKS_ARE_HEAVILY
+LANG_POLISH         "Niemieckie czołgi są z przodu mocno opancerzone. Spróbuj trafić je z boku lub z tyłu."
+
+ENDMARKER

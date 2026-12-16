@@ -9,17 +9,15 @@
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_file.h"
+#include "teamcolor.h"
 
 
 #define mouse_offset_x              (((int*)0x0098fda8))
 #define mouse_offset_y              (((int*)0x0098fdb0))
 #define mapName                     (*((char(*)[0x3f])0x0196ffa0))
 #define gameType                    (*((char(*)[0x3f])0x019953b0))
-#define sv_cheats                   (*((dvar_t**)0x00c5c5cc))
 #define demo_isPlaying              (*((int*)0x0064a170))
 #define cg_hudCompassSize           (*((dvar_t**)0x0166bb34))
-#define g_TeamColor_Allies          (*((dvar_t**)0x017d03bc))
-#define g_TeamColor_Axis            (*((dvar_t**)0x01897e1c))
 
 #define radar_width 100
 #define radar_height 100
@@ -312,7 +310,7 @@ void radar_draw()
             UI_DrawText("2. Select current location on the map", INT_MAX, fontNormal, 0, 130, HORIZONTAL_ALIGN_CENTER, VERTICAL_ALIGN_TOP, 0.2f, textColor, TEXT_STYLE_SHADOWED);
             float* color = cg_hudRadarCalibrateState == 1 ? incompletedPointColor : completedPointColor;
             CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point1_X - pointSize/2, y + cg_hudRadarCalibrate_point1_Y - pointSize/2, pointSize, pointSize, horizontalAlign, verticalAlign, 0, color, shaderWhite);
-            CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point1_X - 1, y + cg_hudRadarCalibrate_point1_Y - 1, 2, 2, horizontalAlign, verticalAlign, 0, colRed, shaderWhite);
+            CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point1_X - 1, y + cg_hudRadarCalibrate_point1_Y - 1, 2, 2, horizontalAlign, verticalAlign, 0, colorRed, shaderWhite);
         }
 
         if (cg_hudRadarCalibrateState >= 3) {
@@ -322,7 +320,7 @@ void radar_draw()
             UI_DrawText("4. Select current location on the map", INT_MAX, fontNormal, 0, 150, HORIZONTAL_ALIGN_CENTER, VERTICAL_ALIGN_TOP, 0.2f, textColor, TEXT_STYLE_SHADOWED);
             float* color = cg_hudRadarCalibrateState == 2 ? incompletedPointColor : completedPointColor;
             CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point2_X - pointSize/2, y + cg_hudRadarCalibrate_point2_Y - pointSize/2, pointSize, pointSize, horizontalAlign, verticalAlign, 0, color, shaderWhite);
-            CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point2_X - 1, y + cg_hudRadarCalibrate_point2_Y - 1, 2, 2, horizontalAlign, verticalAlign, 0, colRed, shaderWhite);
+            CG_DrawRotatedPic(x + cg_hudRadarCalibrate_point2_X - 1, y + cg_hudRadarCalibrate_point2_Y - 1, 2, 2, horizontalAlign, verticalAlign, 0, colorRed, shaderWhite);
         }
 
         return;
@@ -362,7 +360,7 @@ void radar_draw()
         compute_coordinates(x, y, w, h, origin, objectiveSize, objectiveSize, rotation, radar_w, radar_h);
 
         CG_DrawRotatedPic(x - w / 2, y - h / 2, w, h, horizontalAlign, verticalAlign, 0, colWhite, shader);       
-        //CG_DrawRotatedPic(x, y, 1, 1, horizontalAlign, verticalAlign, 0, colRed, shaderWhite); // debug
+        //CG_DrawRotatedPic(x, y, 1, 1, horizontalAlign, verticalAlign, 0, colorRed, shaderWhite); // debug
     }
 
 
@@ -433,22 +431,22 @@ void radar_draw()
 		if((
 			cent->currentState.eType == ET_PLAYER && 
 			!(cent->currentState.eFlags & 1) &&
-            !(cent->currentState.eFlags & 0x20000) && // dead and in dead session
+            !(cent->currentState.eFlags & EF_DEAD) && // dead and in dead session
             (cent->currentValid & 1) && // dead and spectator mode
 
 			ci->infoValid == qtrue &&
 			ci->team < TEAM_SPECTATOR)
         ) {
-            // Get color of team based on g_TeamColor_Allies and g_TeamColor_Axis
+            // Get color of team: cg_teamColorAllies / cg_teamColorAxis of the player, else g_TeamColor_Allies / g_TeamColor_Axis
             vec4_t color;
             Vector4Copy(colWhite, color);
             if (ci->team == TEAM_ALLIES) {
-                dvar_t* alliesColor = Dvar_GetDvarByName("g_TeamColor_Allies");
+                dvar_t* alliesColor = teamcolor_getDvar(TEAM_ALLIES);
                 if (alliesColor) Dvar_StringToColor(alliesColor, &color);
                 color[3] = 1; // alpha
                 
             } else if (ci->team == TEAM_AXIS) {
-                dvar_t* axisColor = Dvar_GetDvarByName("g_TeamColor_Axis");
+                dvar_t* axisColor = teamcolor_getDvar(TEAM_AXIS);
                 if (axisColor) Dvar_StringToColor(axisColor, &color);
                 color[3] = 1; // alpha
             }
@@ -493,7 +491,7 @@ void radar_draw()
             if (cg.snap && i == cg.snap->ps.clientNum) {
                 player_arrow_scale = 1.5f;
                 player_circle_scale = 1.2f;
-                player_arrow_color = colYellow;
+                player_arrow_color = colorYellow;
             } 
             // Draw player
             CG_DrawRotatedPic(x - w*player_arrow_scale/2, y - h*player_arrow_scale/2, w*player_arrow_scale, h*player_arrow_scale, horizontalAlign, verticalAlign, 

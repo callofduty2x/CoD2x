@@ -1,0 +1,72 @@
+// Turkish translation of CoD2 script.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_TURKISH        "Sen anavatan hainisin!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_TURKISH        "Dost ateşine müsamaha gösterilmeyecek!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_TURKISH        "Dost ateşine müsamaha gösterilmeyecek!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_TURKISH        "Bir takım arkadaşını vurdun!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_TURKISH        "Pusulandaki yıldız bir sonraki hedefini gösterir"
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_TURKISH        "'Flakpanzer' uçaksavar tanklarını yok et. [Kalan: &&1]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_TURKISH        "Kavşakta Yüzbaşı Foley'e rapor ver."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_TURKISH        "Bu kapı açılamaz. Kapalı kapıları açmayı denemene hiç gerek yok."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_TURKISH        "PATLAYICI KURULDU. GERİ ÇEKİL!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_TURKISH        "Başka bir silahtan cephane almak için ona yaklaş veya ona bak ve KULLAN [&&1] tuşuna bas."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_TURKISH        "Eğilirken daha yavaş hareket edersin."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_TURKISH        "Daha fazla el bombası taşıyamazsın."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_TURKISH        "Birkaç Stielhandgranate aldın."
+
+REFERENCE           GLOWING_MARKER
+LANG_TURKISH        "Alman uçaksavar aracının üzerindeki parlayan işarete bak."
+
+REFERENCE           CLEARBUILDING
+LANG_TURKISH        "İçinde makineli tüfekler olan binayı temizle."
+
+REFERENCE           TAKELEFTFLANK
+LANG_TURKISH        "Sol kanadı al."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_TURKISH        "Geçmek için ATEŞ'e tıkla."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_TURKISH        "Tankları yok etmek için sığınağın arkasındaki Panzerfaust tanksavar silahlarını kullan."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_TURKISH        "Topçu ateşi istemek için telsizcine çok uzaksın."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_TURKISH        "Flak 88 mürettebatlarını yok et."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_TURKISH        "Flak 88 mürettebatlarını yok et. [Kalan: &&1]"
+
+REFERENCE           GRENADE_DEATH
+LANG_TURKISH        "Bir el bombasıyla öldün.\nEl bombası tehlike göstergesine dikkat et."
+
+ENDMARKER

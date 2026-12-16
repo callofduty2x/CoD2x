@@ -25,7 +25,7 @@ All four are 32-bit x86, CoD2 1.3, under `D:/CoD2x-Decompilation/bin/`:
 | `windows/CoD2MP_s.exe.bndb` | Windows client + listen server, base `0x400000` | **Maintained.** Target of `src/mss32` and the Windows half of `src/shared`. No symbols - every name is ours. Register arguments (`@ eax`), many inlined helpers. |
 | `windows/gfx_d3d_mp_x86_s.dll.bndb` | Windows renderer DLL, base `0x10000000` | **Maintained** for what we touch. Reached only through the exe's `gfx_funcs` table (`0x0068a1e8`). |
 | `linux/cod2_lnxded.bndb` | Linux dedicated server, base `0x8048000` | **Maintained.** Target of the Linux half of `src/shared`. Original C symbols for most functions, all arguments on the stack - the easiest place to read a shared function and its argument order. |
-| `mac/Call of Duty 2 Multiplayer 1.3.bndb` | Mac client, base `0x1000` | **Reference only, never patched.** Real C++ symbols with argument types - the best source of names, types and struct names. Static functions have no symbol; the IDA dump `src/other/Call_of_Duty_2_Multiplayer_MAC_1.3.c` (search `Name/*DEFINITION*/`) names some of them. Addresses, registers and SSE code are Mac specific. |
+| `mac/Call of Duty 2 Multiplayer 1.3.bndb` | Mac client, base `0x1000` | **Reference only, never patched.** Real C++ symbols with argument types - the best source of names, types and struct names. Static functions have no symbol. Addresses, registers and SSE code are Mac specific. |
 
 ### Before you start: are the right databases open?
 Call `bn_open_item_list` before the first Binary Ninja step and check the task's needs:
@@ -62,11 +62,12 @@ and variable names. Leave unrelated code alone.
    usually mean an inlined helper or a compiler quirk, not different logic.
 
 3. **Find the real name** (best source first):
-   - Mac symbols (database or IDA dump), then Linux symbols.
+   - Mac database symbols, then Linux database symbols.
    - Quake 3 / Enemy Territory (id-Software/Enemy-Territory, ioq3) and CoD4 - many functions are
      near copies (`Conbuf_AppendText`, `Cmd_TokenizeStringInternal`).
-   - `src/other/CoD2MP_s.c` (old IDA decompile) and `src/other/*.bndb_pseudo_c.txt` - snapshots,
-     the live database wins.
+   - Never the decompile dumps in `src/other` (`CoD2MP_s.c`, `Call_of_Duty_2_Multiplayer_MAC_1.3.c`,
+     `*.bndb_pseudo_c*.txt`) - old snapshots with guessed names; the Binary Ninja databases are the
+     only source, also for a quick lookup of a string or a function.
 
 4. **Set the prototype** (`bn_function_prototype_set`) in Windows **and** Linux, so the decompile
    reads like source:
@@ -109,7 +110,7 @@ An engine name in our code is a promise: original name, original logic.
 | --- | --- | --- |
 | **Reimplemented engine function** | Real name (Mac first, then Quake / ET / CoD4) - `CL_AddDeathMessageText`, not a made-up `CL_AddConsoleText` | Original logic 1:1 - same checks, same order, same loops. Inlined engine helpers become small functions with their real names (`ColorIndex`, `SEH_ReadCharFromString`) and a comment that they are inlined in the Windows build. |
 | **Hook that wraps the original** (call-site `patch_call`, gfx slot) | The engine name of the **hooked function** - `CL_GetServerIPAddress` hooked in `CG_DrawScoreboard`, `I_CleanStr` hooked in `G_Say` | CoD2x block first, then the call of the original. Never glue caller and callee into one name (`CG_DrawScoreboard_CL_GetServerIPAddress`). |
-| **CoD2x helper** (new logic) | Module prefix - `Text_`, `TextStyle_`, `Demo_`, ... | Anything. Never an engine-looking prefix (`Con_`, `CL_`, `CG_`, `R_`, `SV_`, `G_`). A hook that does more than wrap the original puts that logic into a helper. |
+| **CoD2x helper** (new logic) | `<file name>_camelCase` - the lowercase file name, then camelCase: `text_draw`, `text_hasCoD2xCodes` in `text.cpp`, `debug_pipe_replyBegin` in `debug_pipe.cpp`. Also for `static` helpers. Never PascalCase / invented prefixes (`Text_`, `TextStyle_`, `Xray_`, `Renderer_`) and never an engine-looking prefix (`Con_`, `CL_`, `CG_`, `R_`, `SV_`, `G_`). | Anything. A hook that does more than wrap the original puts that logic into a helper. |
 
 If the real name is unknown, use the Binary Ninja name and say so in the header comment; rename in
 both places once the real name is found.
@@ -162,7 +163,8 @@ a module `.cpp`:
 | `src/shared/cod2_dvars.h`, `cod2_cmd.h`, `cod2_net.h`, `cod2_player.h` | dvars, commands, network, player |
 | `src/shared/cod2_shared.h` | `Info_*`, `Q_*` and other shared utilities |
 | `src/shared/cod2_client.h` | `CL_*`, `CG_*`, `Con_*` of the Windows client |
-| `src/mss32/drawing.h` | `UI_*` / drawing (needs `fontHandle_t`, `materialHandle_t`) |
+| `src/mss32/drawing.h` | `UI_*` / drawing (needs `fontHandle_t`, `materialHandle_t`), `CalcScreenPlacement` |
+| `src/shared/cod2_menu.h` | UI menus: display context, `menuDef` / `itemDef` fields (`DISPLAYCONTEXT_*`, `WINDOWDEF_*`, `MENUDEF_*`, `ITEMDEF_*`), menu keys `K_*`, `Menu_*` / `Item_*` / `Display_*` |
 
 Rules for a wrapper:
 - **Exact engine name** and the clean argument list - calling it reads like calling the original.
@@ -244,8 +246,8 @@ when the slot is not ours yet; the original pointer is saved (`text_gfx`) and `_
 static void R_DrawText(const char* text, int maxChars, fontHandle_t* font, ...)
 {
     // CoD2x: text with CoD2x codes is drawn by CoD2x
-    if (Text_HasCoD2xCodes(text)) {
-        Text_Draw(text, maxChars, font, ...);
+    if (text_hasCoD2xCodes(text)) {
+        text_draw(text, maxChars, font, ...);
         return;
     }
     // CoD2x: End
@@ -299,7 +301,13 @@ client predicts - must behave like the connected server, or prediction and the p
   (`BG_PlayerAngles_Win32` reads `ci` from `edi`, `BG_PlayerAngles_Linux` gets it on the stack). Code
   running on both sides of a listen server keeps per-side state (`animation_isServer()`,
   `animation_getIndexForPlayerData`).
-- Not needed for pure client features (HUD, text, console) or server-only code (commands, GSC, network).
+- Client features that change what a player sees or reads **on a server** follow the server too, so older and
+  vanilla servers look like vanilla: new text codes (`$1` would eat "$5 per map"), name rules, x-ray / head info,
+  new data read from entity states. Gate them with `g_cod2x->value.integer >= N` too (it is 0 in the menus,
+  add `clientState < CLIENT_STATE_CONNECTING` if the feature must work there) - see `TEXT_PROTOCOL` in
+  `text.cpp` and `XRAY_PROTOCOL` in `xray.cpp`.
+- Not needed for personal settings that only change how the player's own screen looks (HUD position, film
+  tweaks, console) or server-only code (commands, GSC, network, sv_* gameplay cvars).
 
 ---
 
@@ -308,7 +316,7 @@ client predicts - must behave like the connected server, or prediction and the p
 - [ ] Windows + Linux databases (compared with Mac): real name, clean prototype (`@ reg`, types, argument
       names), callees / globals / used variables named, database saved
 - [ ] Names: engine name only on original logic or a wrapping hook (named after the hooked function);
-      new logic in module-prefixed helpers
+      new logic in `<file name>_camelCase` helpers (`text_draw`, not `Text_Draw`)
 - [ ] Binary Ninja declaration line above every hook; all changes inside `// CoD2x:` ... `// CoD2x: End`
 - [ ] Clean C function + `_Win32` (and `_Linux` if shared) entry point reading registers first
 - [ ] Engine calls through `inline` wrappers in `cod2_*.h` / `drawing.h` (never in a `.cpp`), each with a

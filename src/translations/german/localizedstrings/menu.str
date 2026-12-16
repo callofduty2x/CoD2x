@@ -1,0 +1,2130 @@
+// German translation of CoD2 menu.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_GERMAN         "Verwendung mehrerer Grafikkarten"
+
+REFERENCE           YES
+LANG_GERMAN         "Ja"
+
+REFERENCE           MULTIPLAYER
+LANG_GERMAN         "Mehrspieler"
+
+REFERENCE           QUIT
+LANG_GERMAN         "Ende"
+
+REFERENCE           OPTIONS
+LANG_GERMAN         "Optionen"
+
+REFERENCE           SAVELOADGAME
+LANG_GERMAN         "Spiel laden/speichern"
+
+REFERENCE           LOADGAME
+LANG_GERMAN         "Spiel laden"
+
+REFERENCE           NEWGAME
+LANG_GERMAN         "Neues Spiel"
+
+REFERENCE           RESUMEGAME
+LANG_GERMAN         "Spiel fortsetzen"
+
+REFERENCE           BACKTOGAME
+LANG_GERMAN         "Zurück zum Spiel"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_GERMAN         "Sie sind momentan in einem Spiel"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_GERMAN         "Möchten Sie fortsetzen?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_GERMAN         "Wählen Sie den Schwierigkeitsgrad"
+
+REFERENCE           GREENHORN
+LANG_GERMAN         "Grünschnabel"
+
+REFERENCE           REGULAR
+LANG_GERMAN         "Soldat"
+
+REFERENCE           HARDENED
+LANG_GERMAN         "Söldner"
+
+REFERENCE           BACK
+LANG_GERMAN         "Zurück"
+
+REFERENCE           STARTTRAINING
+LANG_GERMAN         "Training starten?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_GERMAN         "Zum Mehrspieler wechseln?"
+
+REFERENCE           NO
+LANG_GERMAN         "Nein"
+
+REFERENCE           SAVEGAMELIST
+LANG_GERMAN         "Spielstand-Liste"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_GERMAN         "Auto-Spielstände zeigen"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_GERMAN         "Eigene Spielstände zeigen"
+
+REFERENCE           DATE
+LANG_GERMAN         "Datum"
+
+REFERENCE           SAVEAS
+LANG_GERMAN         "Speichern unter:"
+
+REFERENCE           DELETE
+LANG_GERMAN         "Löschen"
+
+REFERENCE           LOAD
+LANG_GERMAN         "Laden"
+
+REFERENCE           SAVE
+LANG_GERMAN         "Speichern"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_GERMAN         "Gewählten Spielstand löschen?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_GERMAN         "Bestehende Datei überschreiben?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_GERMAN         "Sie müssen einen Dateinamen angeben!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_GERMAN         "Möchten Sie das Spiel wirklich beenden?"
+
+REFERENCE           CONTROLS
+LANG_GERMAN         "Steuerung"
+
+REFERENCE           LOOK
+LANG_GERMAN         "Sicht"
+
+REFERENCE           MOVE
+LANG_GERMAN         "Bewegung"
+
+REFERENCE           SHOOT
+LANG_GERMAN         "Schießen"
+
+REFERENCE           SAVE_INTERACT
+LANG_GERMAN         "Speichern/Interaktion"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_GERMAN         "Standardsteuerung"
+
+REFERENCE           GRAPHICS
+LANG_GERMAN         "Grafik"
+
+REFERENCE           PERFORMANCE
+LANG_GERMAN         "Leistung"
+
+REFERENCE           DRIVERINFO
+LANG_GERMAN         "Treiberinfo"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_GERMAN         "Optimale Systemeinstellungen"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_GERMAN         "Zurücksetzen auf Standard-"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_GERMAN         "Dies stellt alle Einstellungen auf"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_GERMAN         "den Standardwert zurück."
+
+REFERENCE           ARE_YOU_SURE
+LANG_GERMAN         "Sind Sie sicher?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_GERMAN         "Die Steuerung wurde auf"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_GERMAN         "den Standard zurückgesetzt."
+
+REFERENCE           CLOSE
+LANG_GERMAN         "Schließen"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_GERMAN         "Optionen - System"
+
+REFERENCE           SET_RECOMMENDED
+LANG_GERMAN         "Empfehlungen verwenden"
+
+REFERENCE           QUALITY
+LANG_GERMAN         "Qualität"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_GERMAN         "Qualität: Empfohlen"
+
+REFERENCE           VIDEO_MODE
+LANG_GERMAN         "Grafikmodus"
+
+REFERENCE           COLOR_DEPTH
+LANG_GERMAN         "Farbtiefe"
+
+REFERENCE           FULLSCREEN
+LANG_GERMAN         "Vollbild"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_GERMAN         "Geometriedetail"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_GERMAN         "Charakter-Texturen"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_GERMAN         "Allgemeine Texturen"
+
+REFERENCE           TEXTURE_FILTER
+LANG_GERMAN         "Texturfilter"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_GERMAN         "Texturqualität"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_GERMAN         "Nvidia-Distanznebel"
+
+REFERENCE           BRIGHTNESS
+LANG_GERMAN         "Helligkeit"
+
+REFERENCE           LANGUAGE
+LANG_GERMAN         "Sprache"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_GERMAN         "Sprachänderung übernehmen"
+
+REFERENCE           APPLY
+LANG_GERMAN         "Übernehmen"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_GERMAN         "Die Einstellungen wurden auf"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_GERMAN         "Optionen - Steuerung"
+
+REFERENCE           LOOK_UP
+LANG_GERMAN         "Nach oben sehen"
+
+REFERENCE           LOOK_DOWN
+LANG_GERMAN         "Nach unten sehen"
+
+REFERENCE           MOUSE_LOOK
+LANG_GERMAN         "Mausblick"
+
+REFERENCE           CENTER_VIEW
+LANG_GERMAN         "Sicht zentrieren"
+
+REFERENCE           FREE_LOOK
+LANG_GERMAN         "Freier Blick"
+
+REFERENCE           INVERT_MOUSE
+LANG_GERMAN         "Maus umkehren"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_GERMAN         "Mausausgleich"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_GERMAN         "Mausempfindlichkeit"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_GERMAN         "Ziele/Punkte zeigen"
+
+REFERENCE           USE
+LANG_GERMAN         "Benutzen"
+
+REFERENCE           QUICK_SAVE
+LANG_GERMAN         "Schnellspeichern"
+
+REFERENCE           QUICK_LOAD
+LANG_GERMAN         "Schnellladen"
+
+REFERENCE           FORWARD
+LANG_GERMAN         "Vorwärts"
+
+REFERENCE           BACKPEDAL
+LANG_GERMAN         "Rückwärts"
+
+REFERENCE           MOVE_LEFT
+LANG_GERMAN         "Nach links"
+
+REFERENCE           MOVE_RIGHT
+LANG_GERMAN         "Nach rechts"
+
+REFERENCE           LEAN_LEFT
+LANG_GERMAN         "Links lehnen"
+
+REFERENCE           LEAN_RIGHT
+LANG_GERMAN         "Rechts lehnen"
+
+REFERENCE           STAND
+LANG_GERMAN         "Aufstehen"
+
+REFERENCE           CROUCH
+LANG_GERMAN         "Ducken"
+
+REFERENCE           PRONE
+LANG_GERMAN         "Hinlegen"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_GERMAN         "Sprung/eine Haltung hoch"
+
+REFERENCE           STANCE_DOWN
+LANG_GERMAN         "Eine Haltung runter"
+
+REFERENCE           STANCE_UP
+LANG_GERMAN         "Eine Haltung hoch"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_GERMAN         "Ducken ein/aus"
+
+REFERENCE           TOGGLE_PRONE
+LANG_GERMAN         "Hinlegen ein/aus"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_GERMAN         "Ducken halten"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_GERMAN         "Hinlegen halten"
+
+REFERENCE           TURN_LEFT
+LANG_GERMAN         "Links drehen"
+
+REFERENCE           TURN_RIGHT
+LANG_GERMAN         "Rechts drehen"
+
+REFERENCE           STRAFE
+LANG_GERMAN         "Seitlich"
+
+REFERENCE           WALL_MARKS
+LANG_GERMAN         "Trefferspuren"
+
+REFERENCE           EJECTING_BRASS
+LANG_GERMAN         "Patronenhülsen"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_GERMAN         "Dynamische Lichter"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_GERMAN         "Geringe Himmelsqualität"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_GERMAN         "Bild-Synchronisation"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_GERMAN         "Nvidia-Nebeltyp"
+
+REFERENCE           ATTACK
+LANG_GERMAN         "Angriff"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_GERMAN         "Zielvorrichtung ein/aus"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_GERMAN         "Zielvorrichtung"
+
+REFERENCE           MELEE_ATTACK
+LANG_GERMAN         "Kolbenschlag"
+
+REFERENCE           RELOAD_WEAPON
+LANG_GERMAN         "Waffe nachladen"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_GERMAN         "Halbautomatik ein/aus"
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_GERMAN         "Erste Waffe wählen"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_GERMAN         "Zweite Waffe wählen"
+
+REFERENCE           SELECT_PISTOL
+LANG_GERMAN         "Pistole wählen"
+
+REFERENCE           SELECT_GRENADE
+LANG_GERMAN         "Granate wählen"
+
+REFERENCE           NEXT_WEAPON
+LANG_GERMAN         "Nächste Waffe"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_GERMAN         "Vorherige Waffe"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_GERMAN         "Letzte benutzte Waffe"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_GERMAN         "Effektlautstärke"
+
+REFERENCE           MUSIC_VOLUME
+LANG_GERMAN         "Musiklautstärke"
+
+REFERENCE           SOUND_QUALITY
+LANG_GERMAN         "Soundqualität"
+
+REFERENCE           SOUND_PROVIDER
+LANG_GERMAN         "Soundmodus"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_GERMAN         "Dies übernimmt die Sound-"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_GERMAN         "einstellungen und kehrt"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_GERMAN         "zum Hauptmenü zurück."
+
+REFERENCE           NOTICE
+LANG_GERMAN         "Hinweis"
+
+REFERENCE           ERROR
+LANG_GERMAN         "Fehler"
+
+REFERENCE           EXIT
+LANG_GERMAN         "Ende"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_GERMAN         "Dies übernimmt die Grafik-"
+
+REFERENCE           RESTART_LEVEL
+LANG_GERMAN         "Level neu starten"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_GERMAN         "Letzten Spielstand laden"
+
+REFERENCE           MAIN_MENU
+LANG_GERMAN         "Hauptmenü"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_GERMAN         "Klicken zum Starten"
+
+REFERENCE           NEXT_LEVEL
+LANG_GERMAN         "Nächster Level"
+
+REFERENCE           THIS_WILL_SET
+LANG_GERMAN         "Dies nimmt die empfohlenen"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_GERMAN         "Grafikeinstellungen vor und"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_GERMAN         "kehrt zum Hauptmenü zurück."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_GERMAN         "Teilnahme Internet-Spiel"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_GERMAN         "Teilnahme LAN-Spiel"
+
+REFERENCE           DISCONNECT
+LANG_GERMAN         "Trennen"
+
+REFERENCE           START_NEW_SERVER
+LANG_GERMAN         "Neuen Server starten"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_GERMAN         "Mehrspieler-Optionen"
+
+REFERENCE           SINGLE_PLAYER
+LANG_GERMAN         "Einzelspieler"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_GERMAN         "Anklicken für Auto-Update"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_GERMAN         "Zum Einzelspieler wechseln?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_GERMAN         "Auto-Update-Patch herunterladen?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_GERMAN         "Installierte Version:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_GERMAN         "Verfügbare Version:"
+
+REFERENCE           CDKEY
+LANG_GERMAN         "CODE"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_GERMAN         "Geben Sie Ihren Code in das Feld unterhalb ein."
+
+REFERENCE           KEY
+LANG_GERMAN         "Code:"
+
+REFERENCE           CANCEL
+LANG_GERMAN         "Abbrechen"
+
+REFERENCE           VERIFY
+LANG_GERMAN         "Überprüfen"
+
+REFERENCE           NEW_FAVORITE
+LANG_GERMAN         "Neuer Favorit"
+
+REFERENCE           IP_ADDRESS
+LANG_GERMAN         "IP-Adresse: "
+
+REFERENCE           FILTER_SERVERS
+LANG_GERMAN         "Server filtern"
+
+REFERENCE           VIEW_EMPTY
+LANG_GERMAN         "Leere zeigen:"
+
+REFERENCE           VIEW_FULL
+LANG_GERMAN         "Volle zeigen:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_GERMAN         "Teambeschuss:  "
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_GERMAN         "Max. Leben zeigen:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_GERMAN         "Turnier zeigen:"
+
+REFERENCE           TYPE
+LANG_GERMAN         "Typ:"
+
+REFERENCE           SERVER
+LANG_GERMAN         "Servername"
+
+REFERENCE           MAP_NAME
+LANG_GERMAN         "Kartenname"
+
+REFERENCE           NUMPLAYERS
+LANG_GERMAN         "Spielerzahl"
+
+REFERENCE           GET_NEW_LIST
+LANG_GERMAN         "Listenabfrage"
+
+REFERENCE           REFRESH_LIST
+LANG_GERMAN         "Liste aktualisieren"
+
+REFERENCE           PASSWORD
+LANG_GERMAN         "Passwort"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_GERMAN         "Zu Favoriten hinzufügen"
+
+REFERENCE           DEL_FAVORITE
+LANG_GERMAN         "Favorit löschen"
+
+REFERENCE           SERVER_INFO
+LANG_GERMAN         "Serverinfo"
+
+REFERENCE           FIND_FRIEND
+LANG_GERMAN         "Freund finden"
+
+REFERENCE           ACCEPT
+LANG_GERMAN         "Annehmen"
+
+REFERENCE           CONNECTION_TYPE
+LANG_GERMAN         "Verbindungstyp:"
+
+REFERENCE           LAUNCH
+LANG_GERMAN         "Starten"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_GERMAN         "MOD-Name zum Starten wählen"
+
+REFERENCE           JOIN_SERVER
+LANG_GERMAN         "Mitspielen"
+
+REFERENCE           CREATE_SERVER
+LANG_GERMAN         "Server erstellen"
+
+REFERENCE           ENTER
+LANG_GERMAN         "Code eingeben"
+
+REFERENCE           SHOW_SCORES
+LANG_GERMAN         "Punkte zeigen:"
+
+REFERENCE           TEAM_CHAT
+LANG_GERMAN         "Team-Chat"
+
+REFERENCE           QUICK_CHAT
+LANG_GERMAN         "Schnell-Chat"
+
+REFERENCE           SHOW_COMPASS
+LANG_GERMAN         "Kompass zeigen:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_GERMAN         "Team-Infos:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_GERMAN         "Chat-Symbol-Zeit:"
+
+REFERENCE           NET_DATA_RATE
+LANG_GERMAN         "Netzwerk-Datenrate:"
+
+REFERENCE           PLAYER_NAME
+LANG_GERMAN         "Spielername"
+
+REFERENCE           REFRESH
+LANG_GERMAN         "Aktualisieren"
+
+REFERENCE           CONTINUE
+LANG_GERMAN         "Fortsetzen"
+
+REFERENCE           HIGHQUALITY
+LANG_GERMAN         "Hohe Qualität"
+
+REFERENCE           FAST
+LANG_GERMAN         "Schnell"
+
+REFERENCE           FASTEST
+LANG_GERMAN         "Schnellste"
+
+REFERENCE           CUSTOM
+LANG_GERMAN         "Benutzerdefiniert"
+
+REFERENCE           INTERACT
+LANG_GERMAN         "Interaktion"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_GERMAN         "Standardsteuerung"
+
+REFERENCE           STANDJUMP
+LANG_GERMAN         "Aufstehen/Sprung"
+
+REFERENCE           GO_TO_CROUCH
+LANG_GERMAN         "Auf Ducken wechseln"
+
+REFERENCE           GO_TO_PRONE
+LANG_GERMAN         "Auf Hinlegen wechseln"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_GERMAN         "Gewähltes Spiel laden?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_GERMAN         "Gewählten Favoriten aus der Liste löschen?"
+
+REFERENCE           VOTE_YES
+LANG_GERMAN         "Mit Ja stimmen"
+
+REFERENCE           VOTE_NO
+LANG_GERMAN         "Mit Nein stimmen"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_GERMAN         "Feuerrate ändern"
+
+REFERENCE           DRAW_HUD
+LANG_GERMAN         "HUD anzeigen"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_GERMAN         "Fadenkreuz anzeigen"
+
+REFERENCE           QUICK_REFRESH
+LANG_GERMAN         "Schnelle Aktualisierung"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_GERMAN         "Qualität dynamischer Lichter"
+
+REFERENCE           SHOW_BLOOD
+LANG_GERMAN         "Blut zeigen"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_GERMAN         "Dies übernimmt die Sprach-"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_GERMAN         "einstellungen und kehrt"
+
+REFERENCE           LOW
+LANG_GERMAN         "Gering"
+
+REFERENCE           HIGH
+LANG_GERMAN         "Hoch"
+
+REFERENCE           ANISOTROPIC
+LANG_GERMAN         "Anisotrop"
+
+REFERENCE           DEFAULT
+LANG_GERMAN         "Standard"
+
+REFERENCE           16BIT
+LANG_GERMAN         "16-Bit"
+
+REFERENCE           32BIT
+LANG_GERMAN         "32-Bit"
+
+REFERENCE           ENGLISH
+LANG_GERMAN         "Englisch"
+
+REFERENCE           FRENCH
+LANG_GERMAN         "Französisch"
+
+REFERENCE           GERMAN
+LANG_GERMAN         "Deutsch"
+
+REFERENCE           ITALIAN
+LANG_GERMAN         "Italienisch"
+
+REFERENCE           SPANISH
+LANG_GERMAN         "Spanisch"
+
+REFERENCE           BRITISH
+LANG_GERMAN         "Britisches Englisch"
+
+REFERENCE           RUSSIAN
+LANG_GERMAN         "Russisch"
+
+REFERENCE           KOREAN
+LANG_GERMAN         "Koreanisch"
+
+REFERENCE           TAIWANESE
+LANG_GERMAN         "Taiwanesisch"
+
+REFERENCE           JAPANESE
+LANG_GERMAN         "Japanisch"
+
+REFERENCE           CHINESE
+LANG_GERMAN         "Chinesisch"
+
+REFERENCE           ON
+LANG_GERMAN         "An"
+
+REFERENCE           OFF
+LANG_GERMAN         "Aus"
+
+REFERENCE           EVERYTHING
+LANG_GERMAN         "Alles"
+
+REFERENCE           MODELS_ONLY
+LANG_GERMAN         "Nur Modelle"
+
+REFERENCE           NONE
+LANG_GERMAN         "Ohne"
+
+REFERENCE           NICEST
+LANG_GERMAN         "Schön"
+
+REFERENCE           NV_RADIAL
+LANG_GERMAN         "NV radial"
+
+REFERENCE           NV_PLANE
+LANG_GERMAN         "NV flach"
+
+REFERENCE           11KHZ__
+LANG_GERMAN         "11 kHz (geringe Qualität, wenig Speicher)"
+
+REFERENCE           22KHZ__
+LANG_GERMAN         "22 kHz (normale Qualität, mittlerer Speicher)"
+
+REFERENCE           44KHZ__
+LANG_GERMAN         "44 kHz (hohe Qualität, viel Speicher)"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_GERMAN         "Spieltyp-Einstellungen"
+
+REFERENCE           SERVER_SETTINGS
+LANG_GERMAN         "Servereinstellungen"
+
+REFERENCE           GAME_TYPE
+LANG_GERMAN         "Spieltyp:  "
+
+REFERENCE           SERVER_NAME
+LANG_GERMAN         "Servername:  "
+
+REFERENCE           DEDICATED
+LANG_GERMAN         "Dediziert:  "
+
+REFERENCE           PURE
+LANG_GERMAN         "Unmodifiziert:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_GERMAN         "Spielerlimit:  "
+
+REFERENCE           MINIMUM_PING
+LANG_GERMAN         "Ping-Minimum:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_GERMAN         "Ping-Maximum:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_GERMAN         "Maximum-Rate:  "
+
+REFERENCE           PASSWORD1
+LANG_GERMAN         "Passwort:  "
+
+REFERENCE           BOTH
+LANG_GERMAN         "Beide"
+
+REFERENCE           288K
+LANG_GERMAN         "<=28,8k"
+
+REFERENCE           336K
+LANG_GERMAN         "33,6k"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_GERMAN         "LAN/Kabel/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_GERMAN         "Punktlimit (Spielerpunkte):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_GERMAN         "Punktlimit (Teampunkte):  "
+
+REFERENCE           TIME_LIMIT
+LANG_GERMAN         "Zeitlimit (Minuten):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_GERMAN         "Einstieg erzwingen:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_GERMAN         "Freundanzeigen:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_GERMAN         "Trägeranzeige:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_GERMAN         "Schonzeit (Sekunden):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_GERMAN         "Rundenlänge (Minuten):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_GERMAN         "Rundenlimit (Runden):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_GERMAN         "Zum Einzelspieler-Call of Duty wechseln?"
+
+REFERENCE           TO_THE_GAME
+LANG_GERMAN         "zum Spiel zurück."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_GERMAN         "Zahl der Gefallenen"
+
+REFERENCE           TINY
+LANG_GERMAN         "Winzig"
+
+REFERENCE           SMALL
+LANG_GERMAN         "Klein"
+
+REFERENCE           MEDIUM
+LANG_GERMAN         "Mittel"
+
+REFERENCE           LARGE
+LANG_GERMAN         "Groß"
+
+REFERENCE           INSANE
+LANG_GERMAN         "Riesig"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_GERMAN         "Die Einstellungen werden"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_GERMAN         "beim Neustart des"
+
+REFERENCE           IS_STARTED
+LANG_GERMAN         "Spiels übernommen."
+
+REFERENCE           JOIN
+LANG_GERMAN         "Mitspielen"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_GERMAN         "Die aktuellen Fortschritte gehen verloren."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_GERMAN         "Demo-Level spielen"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_GERMAN         "Konsole aktivieren"
+
+REFERENCE           SUBTITLES
+LANG_GERMAN         "Untertitel"
+
+REFERENCE           LOD
+LANG_GERMAN         "Detailanpassung:  "
+
+REFERENCE           AGGRESSIVE
+LANG_GERMAN         "Aggressiv"
+
+REFERENCE           JOIN_A_GAME
+LANG_GERMAN         "Mitspielen"
+
+REFERENCE           RESUMEGAME_Q
+LANG_GERMAN         "Spiel fortsetzen?"
+
+REFERENCE           CONNECTION
+LANG_GERMAN         "Verbindung"
+
+REFERENCE           TYPE1
+LANG_GERMAN         "Typ"
+
+REFERENCE           RESET_TO
+LANG_GERMAN         "Zurücksetzen auf"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_GERMAN         "den optimalen Wert."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_GERMAN         "Level neu starten?"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_GERMAN         "Detailstufe:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_GERMAN         "Server zu den Favoriten hinzufügen?"
+
+REFERENCE           REFLECT
+LANG_GERMAN         "Reflektieren"
+
+REFERENCE           SHARED
+LANG_GERMAN         "Geteilt"
+
+REFERENCE           KILLCAM
+LANG_GERMAN         "Abschusskamera:  "
+
+REFERENCE           ALLOW_VOTING
+LANG_GERMAN         "Abstimmung zulassen:  "
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_GERMAN         "Scharfschützeng. zulassen:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_GERMAN         "Panzerfäuste zulassen:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_GERMAN         "FG42 zulassen:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_GERMAN         "Mit Passwort:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_GERMAN         "Ohne Passwort:"
+
+REFERENCE           VIEW_PURE
+LANG_GERMAN         "Unmodifizierte Server:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_GERMAN         "Teambeschuss:"
+
+REFERENCE           VIEW_KILLCAM
+LANG_GERMAN         "Abschusskamera:"
+
+REFERENCE           ALL
+LANG_GERMAN         "Alle"
+
+REFERENCE           MASTER_VOLUME
+LANG_GERMAN         "Gesamtlautstärke"
+
+REFERENCE           MODEL_DETAIL
+LANG_GERMAN         "Modelldetail"
+
+REFERENCE           UNLIMITED
+LANG_GERMAN         "Unbegrenzt"
+
+REFERENCE           POLISH
+LANG_GERMAN         "Bestens"
+
+REFERENCE           SAFE
+LANG_GERMAN         "Sicher"
+
+REFERENCE           SAFE_MODE
+LANG_GERMAN         "Abgesicherter Modus"
+
+REFERENCE           DEDICATEDONLY
+LANG_GERMAN         "Nur dediziert:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_GERMAN         "Auto-Teamausgleich:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_GERMAN         "Feind-Zuschauer zulassen:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_GERMAN         "Freies Zuschauen zulassen:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_GERMAN         "Download zulassen"
+
+REFERENCE           PRESS_START
+LANG_GERMAN         "START drücken"
+
+REFERENCE           PLAYTOUJANE
+LANG_GERMAN         "Toujane spielen"
+
+REFERENCE           SPLIT_SCREEN
+LANG_GERMAN         "Geteilter Bildschirm"
+
+REFERENCE           START_GAME
+LANG_GERMAN         "Spiel starten"
+
+REFERENCE           JOIN_GAME
+LANG_GERMAN         "Spiel beitreten"
+
+REFERENCE           CYCLE_ITEMS
+LANG_GERMAN         "Gegenstand wechseln:"
+
+REFERENCE           USE_ITEM
+LANG_GERMAN         "Gegenstand verwenden:"
+
+REFERENCE           HOLD_BREATH
+LANG_GERMAN         "Atem anhalten"
+
+REFERENCE           MELEE_BREATH
+LANG_GERMAN         "Nahkampf/Atem anhalten"
+
+REFERENCE           VOICECHAT
+LANG_GERMAN         "Sprach-Chat"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_GERMAN         "Aufnahmepegel"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_GERMAN         "Pegelanpassung"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_GERMAN         "Pegelanzeige"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_GERMAN         "Mehrspieler-Optionen"
+
+REFERENCE           VOICE
+LANG_GERMAN         "Sprache"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_GERMAN         "Sprach-Chat"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_GERMAN         "Sprach-Chat:"
+
+REFERENCE           CAMPAIGN
+LANG_GERMAN         "Kampagne"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_GERMAN         "Sichtempfindlichkeit"
+
+REFERENCE           VERY_HIGH
+LANG_GERMAN         "Sehr hoch"
+
+REFERENCE           LOOK_INVERSION
+LANG_GERMAN         "Sichtumkehrung"
+
+REFERENCE           ENABLED
+LANG_GERMAN         "Aktiviert"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_GERMAN         "Aktiviert (Standard)"
+
+REFERENCE           DISABLED
+LANG_GERMAN         "Deaktiviert"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_GERMAN         "Deaktiviert (Standard)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_GERMAN         "Controller-Vibration"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_GERMAN         "Stick-Belegung"
+
+REFERENCE           CLASSIC
+LANG_GERMAN         "Klassisch"
+
+REFERENCE           LEFTY
+LANG_GERMAN         "Linkshänder"
+
+REFERENCE           DIVER
+LANG_GERMAN         "Taucher"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_GERMAN         "Controller-Belegung"
+
+REFERENCE           SOUTHPAW
+LANG_GERMAN         "Linkshänder"
+
+REFERENCE           LEGACY
+LANG_GERMAN         "Vorgänger"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_GERMAN         "Vorgänger - Linkshänder"
+
+REFERENCE           JOIN_GAME1
+LANG_GERMAN         "Spiel beitreten"
+
+REFERENCE           CREATE_GAME
+LANG_GERMAN         "Spiel erstellen"
+
+REFERENCE           SOVIETS
+LANG_GERMAN         "Russen"
+
+REFERENCE           AMERICANS
+LANG_GERMAN         "Amerikaner"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_GERMAN         "Nächste Mission wählen"
+
+REFERENCE           COMPLETED
+LANG_GERMAN         "Abgeschlossen"
+
+REFERENCE           LOCKED
+LANG_GERMAN         "Gesperrt"
+
+REFERENCE           UNLOCK
+LANG_GERMAN         "Freisch."
+
+REFERENCE           RESET
+LANG_GERMAN         "Standard"
+
+REFERENCE           LOAD_MISSION
+LANG_GERMAN         "Mission laden?"
+
+REFERENCE           NOT_STARTED
+LANG_GERMAN         "Nicht gestartet"
+
+REFERENCE           IN_PROGRESS
+LANG_GERMAN         "Läuft"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_GERMAN         "Grünschnabel abgeschlossen"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_GERMAN         "Soldat abgeschlossen"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_GERMAN         "Söldner abgeschlossen"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_GERMAN         "Veteran abgeschlossen"
+
+REFERENCE           ASPECT_RATIO
+LANG_GERMAN         "Bildformat"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_GERMAN         "Texturauflösung"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_GERMAN         "Normal-Map-Auflösung"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_GERMAN         "Specular-Map-Auflösung"
+
+REFERENCE           VERY_LOW
+LANG_GERMAN         "Sehr gering"
+
+REFERENCE           AUTO
+LANG_GERMAN         "Automatisch"
+
+REFERENCE           WIDE_16_9
+LANG_GERMAN         "16:9"
+
+REFERENCE           WIDE_16_10
+LANG_GERMAN         "16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_GERMAN         "Menü konnte nicht gefunden werden!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_GERMAN         "Eine Haltung hoch/Sprung"
+
+REFERENCE           USE_RELOAD
+LANG_GERMAN         "Benutzen/Nachladen"
+
+REFERENCE           SWITCH_WEAPON
+LANG_GERMAN         "Waffe wechseln"
+
+REFERENCE           THROW_GRENADE
+LANG_GERMAN         "Granate werfen"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_GERMAN         "Granatentyp wechseln"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_GERMAN         "Zielvorrichtung"
+
+REFERENCE           FIRE_WEAPON
+LANG_GERMAN         "Waffe feuern"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_GERMAN         "Ziele/Menü"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_GERMAN         "Schwierigkeit ändern"
+
+REFERENCE           RIGHT
+LANG_GERMAN         "Rechts"
+
+REFERENCE           MOVE_FORWARD
+LANG_GERMAN         "Vorwärts"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_GERMAN         "Links/rechts drehen"
+
+REFERENCE           MOVE_BACK
+LANG_GERMAN         "Rückwärts"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_GERMAN         "Seitlich links/rechts"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_GERMAN         "Warten auf weitere Spieler ..."
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_GERMAN         "Spiel beginnt in:"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_GERMAN         "Xbox Live-Lobby"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_GERMAN         "Schnelles Spiel: Standard"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_GERMAN         "Schnelles Spiel, ohne dass Ihr Rang beeinflusst wird"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_GERMAN         "Schnelles Spiel: Rangliste"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_GERMAN         "Schnelles Spiel, wobei Ihr Rang beeinflusst wird"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_GERMAN         "Benutzerdefiniertes Spiel: Standard"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_GERMAN         "Benutzerdefiniertes Spiel, ohne dass Ihr Rang beeinflusst wird"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_GERMAN         "Benutzerdefiniertes Spiel: Rangliste"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_GERMAN         "Benutzerdefiniertes Spiel, wobei Ihr Rang beeinflusst wird"
+
+REFERENCE           TIME_LIMIT1
+LANG_GERMAN         "Zeitlimit"
+
+REFERENCE           2_MINUTES
+LANG_GERMAN         "2 Minuten"
+
+REFERENCE           3_MINUTES
+LANG_GERMAN         "3 Minuten"
+
+REFERENCE           4_MINUTES
+LANG_GERMAN         "4 Minuten"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_GERMAN         "4 Minuten (Standard)"
+
+REFERENCE           5_MINUTES
+LANG_GERMAN         "5 Minuten"
+
+REFERENCE           10_MINUTES
+LANG_GERMAN         "10 Minuten"
+
+REFERENCE           15_MINUTES
+LANG_GERMAN         "15 Minuten"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_GERMAN         "15 Minuten (Standard)"
+
+REFERENCE           30_MINUTES
+LANG_GERMAN         "30 Minuten"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_GERMAN         "30 Minuten (Standard)"
+
+REFERENCE           45_MINUTES
+LANG_GERMAN         "45 Minuten"
+
+REFERENCE           1_HOUR
+LANG_GERMAN         "1 Stunde"
+
+REFERENCE           SCORE_LIMIT
+LANG_GERMAN         "Punktlimit"
+
+REFERENCE           5_POINTS
+LANG_GERMAN         "5 Punkte"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_GERMAN         "5 Punkte (Standard)"
+
+REFERENCE           10_POINTS
+LANG_GERMAN         "10 Punkte"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_GERMAN         "10 Punkte (Standard)"
+
+REFERENCE           15_POINTS
+LANG_GERMAN         "15 Punkte"
+
+REFERENCE           20_POINTS
+LANG_GERMAN         "20 Punkte"
+
+REFERENCE           25_POINTS
+LANG_GERMAN         "25 Punkte"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_GERMAN         "25 Punkte (Standard)"
+
+REFERENCE           30_POINTS
+LANG_GERMAN         "30 Punkte"
+
+REFERENCE           50_POINTS
+LANG_GERMAN         "50 Punkte"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_GERMAN         "50 Punkte (Standard)"
+
+REFERENCE           100_POINTS
+LANG_GERMAN         "100 Punkte"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_GERMAN         "100 Punkte (Standard)"
+
+REFERENCE           200_POINTS
+LANG_GERMAN         "200 Punkte"
+
+REFERENCE           300_POINTS
+LANG_GERMAN         "300 Punkte"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_GERMAN         "300 Punkte (Standard)"
+
+REFERENCE           400_POINTS
+LANG_GERMAN         "400 Punkte"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_GERMAN         "400 Punkte (Standard)"
+
+REFERENCE           450_POINTS
+LANG_GERMAN         "450 Punkte"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_GERMAN         "450 Punkte (Standard)"
+
+REFERENCE           600_POINTS
+LANG_GERMAN         "600 Punkte"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_GERMAN         "600 Punkte (Standard)"
+
+REFERENCE           800_POINTS
+LANG_GERMAN         "800 Punkte"
+
+REFERENCE           1000_POINTS
+LANG_GERMAN         "1000 Punkte"
+
+REFERENCE           SIGN_IN
+LANG_GERMAN         "Anmelden"
+
+REFERENCE           QUICK_OPTIONS
+LANG_GERMAN         "Schnelloptionen"
+
+REFERENCE           5_ROUNDS
+LANG_GERMAN         "5 Runden"
+
+REFERENCE           10_ROUNDS
+LANG_GERMAN         "10 Runden"
+
+REFERENCE           15_ROUNDS
+LANG_GERMAN         "15 Runden"
+
+REFERENCE           20_ROUNDS
+LANG_GERMAN         "20 Runden"
+
+REFERENCE           ROUND_LENGTH1
+LANG_GERMAN         "Rundenlänge"
+
+REFERENCE           ROUND_LIMIT1
+LANG_GERMAN         "Rundenlimit"
+
+REFERENCE           PLAYERS
+LANG_GERMAN         "Spieler"
+
+REFERENCE           MODIFIERS
+LANG_GERMAN         "Modifikatoren"
+
+REFERENCE           MAPS
+LANG_GERMAN         "Karten"
+
+REFERENCE           RANDOM
+LANG_GERMAN         "Zufall"
+
+REFERENCE           BELTOT_FRANCE
+LANG_GERMAN         "Beltot, Frankreich"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_GERMAN         "Brecourt, Frankreich"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_GERMAN         "Burgund, Frankreich"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_GERMAN         "Carentan, Frankreich"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_GERMAN         "Nord-Caen, Frankreich"
+
+REFERENCE           CAEN_FRANCE
+LANG_GERMAN         "Caen, Frankreich"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_GERMAN         "Ste-Mère-Eglise, Frankreich"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_GERMAN         "Matmata, Tunesien"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_GERMAN         "Toujane, Tunesien"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_GERMAN         "El-Alamein, Ägypten"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_GERMAN         "Leningrad, Russland"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_GERMAN         "Moskau, Russland"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_GERMAN         "Stalingrad, Russland"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_GERMAN         "Villers-Bocage, Frankreich"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_GERMAN         "Beltot, Frankreich"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_GERMAN         "Brecourt, Frankreich"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_GERMAN         "Burgund, Frankreich"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_GERMAN         "Carentan, Frankreich"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_GERMAN         "Nord-Caen, Frankreich"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_GERMAN         "Caen, Frankreich"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_GERMAN         "Ste-Mère-Eglise, Frankreich"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_GERMAN         "Matmata, Tunesien"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_GERMAN         "Toujane, Tunesien"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_GERMAN         "El-Alamein, Ägypten"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_GERMAN         "Leningrad, Russland"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_GERMAN         "Moskau, Russland"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_GERMAN         "Stalingrad, Russland"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_GERMAN         "Villers-Bocage, Frankreich"
+
+REFERENCE           GAME_TYPES
+LANG_GERMAN         "Spieltypen"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_GERMAN         "Es wird ein zufälliger Spieltyp ausgewählt."
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_GERMAN         "Sie sind auf sich allein gestellt. Schalten Sie alle anderen aus."
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_GERMAN         "Team-Deathmatch"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_GERMAN         "Die Achsenmächte gegen die Alliierten. Schalten Sie das gegnerische Team aus."
+
+REFERENCE           CTF_DESC
+LANG_GERMAN         "Erobern Sie die feindliche Flagge und verteidigen Sie Ihre. Berühren Sie Ihre eigene Flagge, wenn Sie die feindliche Flagge haben, gilt dies als Eroberung."
+
+REFERENCE           HEADQUARTERS
+LANG_GERMAN         "Hauptquartier"
+
+REFERENCE           HQ_DESC
+LANG_GERMAN         "Die Teams versuchen, als erstes ein Funkgerät aufzustellen und so Punkte zu sammeln. Gelingt dies dem anderen Team, müssen Sie es zerstören."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_GERMAN         "Suchen und Zerstören"
+
+REFERENCE           SD_DESC
+LANG_GERMAN         "Die Alliierten versuchen, von den Achsenmächten besetzte Ziele mit Sprengladungen zu zerstören. Die Achsenmächte müssen alle platzierten Ladungen entschärfen."
+
+REFERENCE           CUSTOM_MATCH
+LANG_GERMAN         "Benutzerdefiniertes Spiel"
+
+REFERENCE           START_GAME_LOBBY
+LANG_GERMAN         "Spiel-Lobby starten"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_GERMAN         "Spieltyp ändern"
+
+REFERENCE           GAME_SETUP
+LANG_GERMAN         "Spiel-Setup"
+
+REFERENCE           LOCATION
+LANG_GERMAN         "Ort:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_GERMAN         "Einstellungen übernehmen?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_GERMAN         "Die Einstellungen werden beim nächsten"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_GERMAN         "Starten des Spiels übernonommen."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_GERMAN         "Der Sprach-Chat wurde deaktiviert, weil "
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_GERMAN         "Ihre Netzwerkeinstellungen"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_GERMAN         "für den Sprach-Chat zu schlecht sind."
+
+REFERENCE           VOICE_CHAT
+LANG_GERMAN         "Sprach-Chat"
+
+REFERENCE           CHANGE_WEAPON
+LANG_GERMAN         "Waffe ändern"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_GERMAN         "Spracheinstellung übernehmen?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_GERMAN         "Der Krieg im Winter"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_GERMAN         "Nahe Moskau, U.D.S.S.R. - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_GERMAN         "Training der Roten Armee"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_GERMAN         "Lernen Sie, für Mütterchen Russland zu kämpfen."
+
+REFERENCE           MISSION_01_02
+LANG_GERMAN         "Demolierung"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_GERMAN         "Wehren Sie den feindlichen Angriff ab und zerstören Sie die befestigte Stellung."
+
+REFERENCE           MISSION_02
+LANG_GERMAN         "Die Schlacht von El-Alamein"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_GERMAN         "Nordägypten - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_GERMAN         "Die Ablenkung"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_GERMAN         "Rücken Sie schnell durch die Gräben vor und überfallen Sie das feindliche Versorgungslager."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_GERMAN         "Die Linie halten"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_GERMAN         "Verteidigen Sie eine kleine Wüstensiedlung auf der britischen Linie südlich von El-Alamein."
+
+REFERENCE           MISSION_02_03_DESC
+LANG_GERMAN         "Helfen Sie den Panzern, die Linie von El-Alamein zu durchbrechen."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_GERMAN         "Das Ende des Anfangs"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_GERMAN         "Nehmen Sie die Stadt El Daba an der Mittelmeerküste ein."
+
+REFERENCE           MISSION_03_TITLE
+LANG_GERMAN         "Nicht einen Schritt zurück!"
+
+REFERENCE           MISSION_03_LOCATION
+LANG_GERMAN         "Stalingrad, U.D.S.S.R. - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_GERMAN         "Telefonkabel-Reparatur"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_GERMAN         "Reparieren Sie die gerissene Telefonleitung und zerstören Sie feindliche Panzer mit Haftbomben."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_GERMAN         "Bahnstation Nr. 1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_GERMAN         "Rücken Sie durch die Pipeline vor und erobern Sie das Bahngelände zurück."
+
+REFERENCE           MISSION_04_TITLE
+LANG_GERMAN         "Festung Stalingrad"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_GERMAN         "Stalingrad, U.D.S.S.R. - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_GERMAN         "Angriff auf die Innenstadt"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_GERMAN         "Erobern Sie eine Reihe von Apartmentblocks in der Stadt zurück und unterstützen Sie einen Angriff auf das feindliche Versorgungslager."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_GERMAN         "Rathaus von Stalingrad"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_GERMAN         "Kämpfen Sie sich durch die Straßen zum Rathaus vor."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_GERMAN         "Genosse Scharfschütze"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_GERMAN         "Benutzen Sie ein Scharfschützengewehr, um das Rathaus zu verteidigen."
+
+REFERENCE           MISSION_05_TITLE
+LANG_GERMAN         "Die Panzergeschwader"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_GERMAN         "Nordost-Libyen - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_GERMAN         "Crusader-Angriff"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_GERMAN         "Greifen Sie in der libyschen Wüste die überlegenen Panzer des Afrikakorps an."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_GERMAN         "88er-Kamm"
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_GERMAN         "Flankieren und zerstören Sie 88mm-Panzerabwehrwaffen auf einem Wüstenkamm in Libyen."
+
+REFERENCE           MISSION_06_TITLE
+LANG_GERMAN         "Das letzte Gefecht"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_GERMAN         "Zentraltunesien - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_GERMAN         "Flucht im Panzerwagen"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_GERMAN         "Ziehen Sie sich in einem eroberten Panzerwagen aus Toujane zurück."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_GERMAN         "Rückeroberung von Toujane"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_GERMAN         "Vertreiben Sie das Afrikakorps aus der Stadt Toujane."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_GERMAN         "Angriff auf Matmata"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_GERMAN         "Sichern Sie die Matmata-Route nach Tunis und schießen Sie feindliche Flugzeuge mit einer Flugabwehrwaffe ab."
+
+REFERENCE           MISSION_07_LOCATION
+LANG_GERMAN         "Normandie, Frankreich - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_GERMAN         "Die Schlacht von Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_GERMAN         "Finden und zerstören Sie die Küstengeschütze und sichern Sie die Bunker des Feindes."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_GERMAN         "Die Verteidigung von Pointe"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_GERMAN         "Schlagen Sie einen großen Gegenangriff bei Pointe du Hoc zurück."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_GERMAN         "Der Silo"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_GERMAN         "Nehmen Sie das Dorf ein, schalten Sie dann als Scharfschütze die feindlichen Mörserteams von der Spitze des Silos beim Gegenangriff aus."
+
+REFERENCE           MISSION_08_TITLE
+LANG_GERMAN         "Die Schlacht um Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_GERMAN         "Normandie, Frankreich - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_GERMAN         "Kriegsgefangene"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_GERMAN         "Kundschaften Sie die Stadt Beltot aus und beschaffen Sie sich einen Laster, um verwundete Amerikaner zu transportieren."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_GERMAN         "Die Kreuzung"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_GERMAN         "Sichern Sie die Kreuzung bei Anctoville und neutralisieren Sie eine deutsche Funkstation."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_GERMAN         "Der Tiger"
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_GERMAN         "Nehmen Sie das Rathaus, die Kirche, die Post und das deutsche Feld-HQ in St. Louet ein."
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_GERMAN         "Die Brigade-Anweisung"
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_GERMAN         "Besetzen Sie ein deutsches Feld-HQ und drängen Sie die feindlichen Gegenangriffe zurück."
+
+REFERENCE           MISSION_09_TITLE
+LANG_GERMAN         "Der Hügel"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_GERMAN         "Hürtgenwald, Deutschland  - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_GERMAN         "Räumen Sie die Stadt am Fuß des Hügels Raum für Raum, Haus für Haus."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_GERMAN         "Die Ranger übernehmen"
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_GERMAN         "Kämpfen Sie sich nach oben vor und schalten Sie die Deutschen auf dem Hügel aus."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_GERMAN         "Die Schlacht um den Hügel"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_GERMAN         "Schlagen Sie mehrere Gegenangriffe auf dem Hügel zurück, bis die Verbündeten eintreffen."
+
+REFERENCE           MISSION_10_TITLE
+LANG_GERMAN         "Die Rheinüberquerung"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_GERMAN         "Vallendar, Deutschland - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_GERMAN         "Der Überquerungspunkt"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_GERMAN         "Nehmen Sie die deutsche Stadt Vallendar ein und sichern Sie einen Überquerungspunkt am Rhein für die Alliierten."
+
+REFERENCE           SELECT_LEVEL
+LANG_GERMAN         "Level wählen"
+
+REFERENCE           BINOCULARS
+LANG_GERMAN         "Fernglas"
+
+REFERENCE           VETERAN_DESC
+LANG_GERMAN         "Sie werden nicht überleben!"
+
+REFERENCE           SKILLED
+LANG_GERMAN         "Kämpfer"
+
+REFERENCE           REGULAR_DESC
+LANG_GERMAN         "Sie werden die deutsche Kriegsmaschinerie"
+
+REFERENCE           SKILLED_DESC
+LANG_GERMAN         "Ihre Kampffähigkeiten"
+
+REFERENCE           HARDENED_DESC
+LANG_GERMAN         "Ihre Fähigkeiten werden strapaziert."
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_GERMAN         "Autozielen bei Zielvorrichtung"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_GERMAN         "Schwierigkeit: Soldat"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_GERMAN         "Schwierigkeit: Kämpfer"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_GERMAN         "Schwierigkeit: Söldner"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_GERMAN         "Schwierigkeit: Veteran"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_GERMAN         "Kämpfer abgeschlossen"
+
+REFERENCE           REGULAR_DESC_2
+LANG_GERMAN         "ohne Schwierigkeiten besiegen."
+
+REFERENCE           SKILLED_DESC_2
+LANG_GERMAN         "werden auf die Probe gestellt."
+
+REFERENCE           HARDENED_DESC_2
+LANG_GERMAN         "Äußersten strapaziert."
+
+REFERENCE           REGULAR_DESC_3
+LANG_GERMAN         "Für alle Spieler, die noch nie"
+
+REFERENCE           REGULAR_DESC_4
+LANG_GERMAN         "derartige Spiele gespielt haben."
+
+REFERENCE           MISSION_SELECT
+LANG_GERMAN         "Missionswahl"
+
+REFERENCE           WEAPON_MENU
+LANG_GERMAN         "Waffenmenü"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_GERMAN         "Anzahl dynamischer Lichter"
+
+REFERENCE           RED
+LANG_GERMAN         "Rot"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_GERMAN         "Fadenkreuz einschalten"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_GERMAN         "Fadenkreuzfarbe"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_GERMAN         "DirectX® 7-Modus erzwingen"
+
+REFERENCE           AUTOMATIC
+LANG_GERMAN         "Automatisch"
+
+REFERENCE           MANUAL
+LANG_GERMAN         "Manuell"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_GERMAN         "Missionsauswahlmenü"
+
+REFERENCE           NEXT_MISSION
+LANG_GERMAN         "Nächste Mission"
+
+REFERENCE           CONTINUE_MISSION
+LANG_GERMAN         "Mission fortsetzen"
+
+REFERENCE           PROFILE_WARNING
+LANG_GERMAN         "Sie sind momentan mit keinem Profil angemeldet. Wenn Sie sich nicht anmelden, können Sie keine Spielfortschritte speichern.\nMöchten Sie fortsetzen?"
+
+REFERENCE           QUIT_WARNING
+LANG_GERMAN         "Möchten Sie das Spiel wirklich beenden?"
+
+REFERENCE           WARNING
+LANG_GERMAN         "Warnung"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_GERMAN         "Capture-Limit:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_GERMAN         "Neustart fortsetzen?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_GERMAN         "Wenn Sie jetzt neu starten,"
+
+REFERENCE           RESTART_TEXT_2
+LANG_GERMAN         "verlieren Sie alle Fortschritte"
+
+REFERENCE           RESTART_TEXT_3
+LANG_GERMAN         "der aktuellen Mission."
+
+REFERENCE           CONTINUE_SAVING
+LANG_GERMAN         "Wirklich speichern?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_GERMAN         "Wenn Sie jetzt speichern,"
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_GERMAN         "verlieren Sie alle Fortschritte"
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_GERMAN         "seit dem letzten Kontrollpunkt."
+
+REFERENCE           CROSSHAIR
+LANG_GERMAN         "Fadenkreuz"
+
+REFERENCE           SCORE_LIMIT1
+LANG_GERMAN         "Punktlimit:"
+
+REFERENCE           TIME_LIMIT2
+LANG_GERMAN         "Zeitlimit:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_GERMAN         "Rundenlimit:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_GERMAN         "Rundenlänge:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_GERMAN         "Reflektierter Schaden"
+
+REFERENCE           SHARED_DAMAGE
+LANG_GERMAN         "Geteilter Schaden"
+
+REFERENCE           SERVER_INFORMATION
+LANG_GERMAN         "Serverinformation"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_GERMAN         "Speichermedium wählen"
+
+REFERENCE           SAVE_ERROR
+LANG_GERMAN         "Kann nicht auf Standardspeichermedium schreiben."
+
+REFERENCE           EXTRA_LOW
+LANG_GERMAN         "Besonders gering"
+
+REFERENCE           RETRY_SAVE
+LANG_GERMAN         "Speichern wiederholen"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_GERMAN         "Ohne speichern beenden"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_GERMAN         "Ohne Speichern fortsetzen"
+
+REFERENCE           FIND_GAME
+LANG_GERMAN         "Spiel suchen"
+
+REFERENCE           SCOREBOARD
+LANG_GERMAN         "Punkteübersicht"
+
+REFERENCE           EASY
+LANG_GERMAN         "Leicht"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_GERMAN         "Schwierigkeit: Leicht"
+
+REFERENCE           COMPLETED_EASY
+LANG_GERMAN         "Leicht abgeschlossen"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_GERMAN         "Cheat freigeschaltet"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_GERMAN         "Noch &&1 Spieler benötigt"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_GERMAN         "Noch 1 Spieler benötigt"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_GERMAN         "Das Spiel beginnt jetzt ..."
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_GERMAN         "Betreten der Spiellobby ..."
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_GERMAN         "Weiche Rauchkanten"
+
+REFERENCE           WORLD_ONLY
+LANG_GERMAN         "Nur Spielwelt"
+
+REFERENCE           PLAYER_SELECT
+LANG_GERMAN         "Spielerwahl"
+
+REFERENCE           NEW
+LANG_GERMAN         "Neu"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_GERMAN         "Neuer Spielername:"
+
+REFERENCE           DELETE_PROFILE
+LANG_GERMAN         "Gewähltes Profil löschen?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_GERMAN         "Ein Profil mit diesem Namen besteht bereits."
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_GERMAN         "Keine freien Profilplätze.\n\nLöschen Sie ein altes Profil."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_GERMAN         "Profilerstellung gescheitert.\n\nDie Festplatte darf nicht voll sein\nund Sie benötigen Schreibrechte.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_GERMAN         "Profillöschung gescheitert.\n\nDateien könnten schreibgeschützt sein\noder Sie haben keine Schreibrechte.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_GERMAN         "Rauchgranate werfen"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_GERMAN         "Splittergranate werfen"
+
+REFERENCE           LOADING_DOTS
+LANG_GERMAN         "Laden ..."
+
+REFERENCE           CONNECTION_COLON
+LANG_GERMAN         "Verbindung:  "
+
+REFERENCE           RANKING
+LANG_GERMAN         "Rang:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_GERMAN         "Wenn Sie jetzt beenden,"
+
+REFERENCE           CONTINUE_QUIT
+LANG_GERMAN         "Spiel beenden?"
+
+REFERENCE           RETURN
+LANG_GERMAN         "Zurück zum Spiel"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_GERMAN         "Ranglistenspiel suchen"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_GERMAN         "Standardspiel suchen"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_GERMAN         "Finden Sie ein Spiel ohne Rangliste, zu dem Sie Freunde einladen können."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_GERMAN         "Finden Sie ein Ranglistenspiel als Herausforderung. Freunde können nicht zu Ranglistenspielen eingeladen werden."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_GERMAN         "Wählen Sie den gewünschten Spieltyp."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_GERMAN         "Extras"
+
+REFERENCE           MELEE_STEADY
+LANG_GERMAN         "Nahkampf/S.-Gewehr ruhig halten"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_GERMAN         "S.-Gewehr ruhig halten"
+
+REFERENCE           GAME_OPTIONS
+LANG_GERMAN         "Spieloptionen"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_GERMAN         "Spielerprofil erstellen"
+
+REFERENCE           ANTIALIASING
+LANG_GERMAN         "Antialiasing"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_GERMAN         "Optimierung für SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_GERMAN         "Klicken zum Fortsetzen"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_GERMAN         "Sie benötigen ein Spielerprofil für Call of Duty 2."
+
+REFERENCE           SELECT_PROFILE
+LANG_GERMAN         "Profil wählen"
+
+REFERENCE           KEY_CODE
+LANG_GERMAN         "Code"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_GERMAN         "Code eingeben"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_GERMAN         "Code im Feld unterhalb eingeben."
+
+REFERENCE           11KHZ
+LANG_GERMAN         "11 kHz (Geringe Qualität)"
+
+REFERENCE           22KHZ
+LANG_GERMAN         "22 kHz (Mittlere Qualität)"
+
+REFERENCE           44KHZ
+LANG_GERMAN         "44 kHz (Hohe Qualität)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_GERMAN         "Profilwechsel während des Spiels nicht möglich"
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_GERMAN         "Laufendes Spiel beenden?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_GERMAN         "Änderungen nur bei aktivem Spieler möglich"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_GERMAN         "Durch das Laden gehen sämtliche Fortschritte in einem Level verloren, den Sie noch nicht beendet haben."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_GERMAN         "Die britische Kampagne wurde im Missionsauswahlbildschirm freigeschaltet!"
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_GERMAN         "Die amerikanische Kampagne wurde im Missionsauswahlbildschirm freigeschaltet!"
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_GERMAN         "Sie haben die britische Kampagne abgeschlossen!"
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_GERMAN         "Sie haben die russische Kampagne abgeschlossen!"
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_GERMAN         "Russische Kampagne abgeschlossen. Amerikanische Kampagne freigeschaltet!"
+
+REFERENCE           CONGRATULATIONS
+LANG_GERMAN         "Herzlichen Glückwunsch"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_GERMAN         "Standard-Spiel finden"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_GERMAN         "Ranglisten-Spiel finden"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_GERMAN         "Einstellungsänderungen bei"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_GERMAN         "laufendem Server nicht möglich."
+
+REFERENCE           SHADOWS
+LANG_GERMAN         "Schatten"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_GERMAN         "Bildwiederholfrequenz"
+
+REFERENCE           CROUCH_PRONE
+LANG_GERMAN         "Ducken/Hinlegen"
+
+REFERENCE           JUMP
+LANG_GERMAN         "Springen"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_GERMAN         "Rendermethode"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_GERMAN         "Sie sollten 'Optimale Systemeinstellungen' wählen. Manuelle Änderungen können zu einer langsameren Geschwindigkeit führen."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_GERMAN         "Das Ändern des Schwierigkeitsgrads startet den Level neu."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_GERMAN         "Spielen Sie zum Spaß gegen Gegner mit ähnlichen Profilen."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_GERMAN         "Spielen Sie Herausforderungen, um Ihren TrueSkill™-Rang zu verbessern."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_GERMAN         "Stürzen Sie sich gleich ins Spiel. Die Spieleinstellungen werden zufällig bestimmt."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_GERMAN         "Finden Sie eine Spielsitzung mit vorher definierten Einstellungen."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_GERMAN         "Spieltyp wählen"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_GERMAN         "Match-Typ wählen"
+
+REFERENCE           PLAYER_MATCH
+LANG_GERMAN         "Mitspieler-Suche"
+
+REFERENCE           RANKED_MATCH
+LANG_GERMAN         "Ranglisten-Spiel"
+
+REFERENCE           QUICK_MATCH
+LANG_GERMAN         "Schnelles Spiel"
+
+REFERENCE           SPECTATOR_MODE
+LANG_GERMAN         "Zuschauermodus"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_GERMAN         "Das Spielerlebnis kann sich während des Online-Spiels ändern."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_GERMAN         "Textureinstellungen"
+
+ENDMARKER

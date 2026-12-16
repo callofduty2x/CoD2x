@@ -1,0 +1,177 @@
+// Russian translation of CoD2 deadquote.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NEVER_IN_THE_FIELD_OF
+LANG_RUSSIAN        "'Никогда еще на поле боя столь многие не были так сильно обязаны столь немногим.' - Уинстон Черчилль"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_RUSSIAN        "'Любая победа не окончательна, любое поражение не фатально: важно лишь мужество продолжить.' - Уинстон Черчилль"
+
+REFERENCE           IN_WAR_THERE_IS_NO_PRIZE
+LANG_RUSSIAN        "'На войне не награждают за второе место.' - генерал Омар Брэдли"
+
+REFERENCE           THERE_NEVER_WAS_A_GOOD_WAR
+LANG_RUSSIAN        "'Не бывает ни хорошей войны, ни плохого мира.' - Бенджамин Франклин"
+
+REFERENCE           IT_IS_FATAL_TO_ENTER
+LANG_RUSSIAN        "'Фатальная ошибка - вступать в войну, не имея воли к победе.' - генерал Дуглас Мак-Артур"
+
+REFERENCE           IN_WAR_YOU_WIN_OR_LOSE
+LANG_RUSSIAN        "'На войне ты либо побеждаешь - либо проигрываешь, либо живешь - либо умираешь, и это решает один миг.' - генерал Дуглас Мак-Артур"
+
+REFERENCE           UNTUTORED_COURAGE_IS
+LANG_RUSSIAN        "'Отвага необученных бессмысленна под 'образованными' пулями.' - Генерал Джордж С. Паттон"
+
+REFERENCE           MAY_GOD_HAVE_MERCY_UPON
+LANG_RUSSIAN        "'Да пощадит Бог моих врагов, ибо у меня для них пощады нет.' - генерал Джордж С. Паттон"
+
+REFERENCE           SO_LONG_AS_THERE_ARE
+LANG_RUSSIAN        "'Пока существуют люди, будут существовать и войны.' - Альберт Эйнштейн"
+
+REFERENCE           IN_MODERN_WAR_YOU_WILL
+LANG_RUSSIAN        "'В современной войне... ты сдохнешь как пес без всякой на то причины.' - Эрнест Хемингуэй"
+
+REFERENCE           THEREFORE_WHOEVER_WISHES
+LANG_RUSSIAN        "'Посему, всякий, кто хочет мира, должен готовиться к войне.' - Вегеций"
+
+REFERENCE           THE_REAL_WAR_WILL_NEVER
+LANG_RUSSIAN        "'Настоящая война никогда не попадет в книги.' - Уолт Уитмен"
+
+REFERENCE           THERES_NO_HONORABLE_WAY
+LANG_RUSSIAN        "'В войне нет ничего хорошего. Кроме ее окончания.' - Авраам Линкольн"
+
+REFERENCE           THE_DEATH_OF_ONE_MAN
+LANG_RUSSIAN        "'Смерть одного человека -- трагедия. Смерть миллионов -- статистика.' - И. В. Сталин"
+
+REFERENCE           DEATH_SOLVES_ALL_PROBLEMS
+LANG_RUSSIAN        "'Смерть решает все проблемы -- нет человека, нет проблемы.' - И. В. Сталин"
+
+REFERENCE           IN_THE_SOVIET_ARMY_IT
+LANG_RUSSIAN        "'В Советской Армии для отступления нужна большая храбрость, чем для наступления.' - И. В. Сталин"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_RUSSIAN        "'Цель войны - не погибнуть самому за свою страну, а заставить вражеского ублюдка сделать это.' - генерал Джордж С. Паттон"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_RUSSIAN        "'Глупо и неправильно оплакивать павших. Нужно благодарить бога за то, что такие люди жили среди нас.' - генерал Джордж С. Паттон"
+
+REFERENCE           NEVER_THINK_THAT_WAR
+LANG_RUSSIAN        "'Война всегда преступление, какой бы необходимой и справедливой она ни была.' - Эрнест Хемингуэй"
+
+REFERENCE           WAR_IS_FEAR_CLOAKED_IN
+LANG_RUSSIAN        "'Война - это страх, прикрытый отвагой.' - генерал Уильям С. Вестморленд"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_RUSSIAN        "'Все войны гражданские, ибо все люди братья.' - Франсуа Фенелон"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_RUSSIAN        "'Я никогда не оправдывал войну, кроме той, что ведется ради мира.' - Улисс С. Грант"
+
+REFERENCE           OLDER_MEN_DECLARE_WAR
+LANG_RUSSIAN        "'Войну начинают старики. А молодые сражаются и умирают.' - Герберт Гувер"
+
+REFERENCE           ONLY_THE_DEAD_HAVE_SEEN
+LANG_RUSSIAN        "'Только мертвые видели конец войны.' - Платон"
+
+REFERENCE           WAR_DOES_NOT_DETERMINE
+LANG_RUSSIAN        "'В войне не выясняется, кто прав. Выясняется, кто остался.' - Бертран Россель"
+
+REFERENCE           DEATH_IS_NOTHING_BUT
+LANG_RUSSIAN        "'Смерть - ничто, но жизнь в поражении и бесславии -- это смерть каждый день.' - Наполеон Бонапарт"
+
+REFERENCE           PATRIOTS_ALWAYS_TALK
+LANG_RUSSIAN        "'Патриоты всегда говорят о готовности погибнуть за свою страну, но не о готовности убивать ради своей страны.' - Бертран Расселл"
+
+REFERENCE           ALL_THAT_IS_NECESSARY
+LANG_RUSSIAN        "'Для победы зла нужно лишь, чтобы добро бездействовало.' - Эдмунд Берк, британский философ и государственный деятель"
+
+REFERENCE           IT_IS_WELL_THAT_WAR_IS
+LANG_RUSSIAN        "'Хорошо, что война столь ужасна, иначе бы мы ее полюбили.' - Роберт Е.Ли"
+
+REFERENCE           A_SOLDIER_WILL_FIGHT
+LANG_RUSSIAN        "'Солдат будет яростно сражаться за цветную тряпку.' - Наполеон Бонапарт"
+
+REFERENCE           HE_WHO_FEARS_BEING_CONQUERED
+LANG_RUSSIAN        "'Тот, кто боится поражения, будет побежден.' - Наполеон Бонапарт"
+
+REFERENCE           YOU_MUST_NOT_FIGHT_TOO
+LANG_RUSSIAN        "'Не сражайтесь с одним врагом слишком часто, иначе вы научите его воевать.' - Наполеон Бонапарт"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_RUSSIAN        "'Настоящие победы - это победы мира, а не войны.' - Ральф Вальдо Эмерсон"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_RUSSIAN        "'Если мы не прикончим войну, война прикончит нас.' - Г. Уэллс"
+
+REFERENCE           FROM_MY_ROTTING_BODY
+LANG_RUSSIAN        "'Из моих останков вырастут цветы, и я буду в них, это и есть вечность.' - Эдвард Мунк"
+
+REFERENCE           HE_WHO_DID_WELL_IN_WAR
+LANG_RUSSIAN        "'Тот, кто выжил в войне, получил право жить в мире.' - Роберт Браунинг"
+
+REFERENCE           MORE_THAN_AN_END_TO_WAR
+LANG_RUSSIAN        "'Мы хотим окончить войну, но еще сильнее хотим, чтобы войны больше не начинались.' - Франклин Д. Рузвельт"
+
+REFERENCE           THERE_IS_NOTHING_SO_LIKELY
+LANG_RUSSIAN        "'Лучший способ обеспечить мир - надежно подготовиться ко встрече с врагом.' - Джордж Вашингтон"
+
+REFERENCE           NEVER_YIELD_TO_FORCE
+LANG_RUSSIAN        "'Никогда не склоняйся перед силой и никогда не склоняйся перед превосходящей мощью врага.' - Уинстон Черчилль"
+
+REFERENCE           WAR_IS_DELIGHTFUL_TO
+LANG_RUSSIAN        "'Война прекрасна лишь для тех, кто не испытал ее.' - Эразм Роттердамский"
+
+REFERENCE           WAR_IS_AS_MUCH_A_PUNISHMENT
+LANG_RUSSIAN        "'Война - суровое наказание как для жертвы, так и для того, кто наказывает.' - Томас Джефферсон"
+
+REFERENCE           WAR_WOULD_END_IF_THE
+LANG_RUSSIAN        "'Если бы мертвые могли вернуться, война бы закончилась.' - Стенли Болдуин"
+
+REFERENCE           YOU_CANT_SAY_CIV
+LANG_RUSSIAN        "'Нельзя сказать, что цивилизация не развивается - в каждой новой войне людей убивают новым способом.' - Уилл Роджерс"
+
+REFERENCE           IN_PEACE_THE_SONS_BURY
+LANG_RUSSIAN        "'В мирное время дети хоронят отцов, в войну отцы хоронят детей.' - Крез"
+
+REFERENCE           WE_MAKE_WAR_THAT_WE_MAY
+LANG_RUSSIAN        "'Мы воюем, чтобы жить в мире.' - Аристотель"
+
+REFERENCE           THE_QUICKEST_WAY_OF_ENDING
+LANG_RUSSIAN        "'Самый быстрый способ закончить войну - это проиграть ее.' - Джордж Оруэлл"
+
+REFERENCE           THE_ONLY_WINNER_IN_THE
+LANG_RUSSIAN        "'Единственный, кто выиграл в войне 1812 года, это Чайковский.' - Соломон Шорт"
+
+REFERENCE           IF_YOU_ARE_GOING_THROUGH
+LANG_RUSSIAN        "'Если ты идешь через ад... не останавливайся.' - Уинстон Черчилль"
+
+REFERENCE           IN_PEACE_AS_A_WISE_MAN
+LANG_RUSSIAN        "'Мудрый человек готовится к войне в мирное время.' - Гораций"
+
+REFERENCE           WAR_IS_CRUEL_AND_YOU
+LANG_RUSSIAN        "'Война жестока, и с этим ничего не поделаешь.' - Уильям Текумсе Шерман"
+
+REFERENCE           IN_WAR_THERE_ARE_NO_UNWOUNDED
+LANG_RUSSIAN        "'В войне нет нераненных.' - Хосе Нароски"
+
+REFERENCE           THE_ESSENCE_OF_WAR_IS
+LANG_RUSSIAN        "'Сущность войны - насилие. Сдержанность в войне - идиотизм.' - Джон Арбутнот Фишер"
+
+REFERENCE           SOLDIERS_USUALLY_WIN
+LANG_RUSSIAN        "'Солдаты выигрывают битвы, а награды за них получают генералы.' - Наполеон Бонапарт"
+
+REFERENCE           I_DONT_KNOW_WHETHER_WAR
+LANG_RUSSIAN        "'Не знаю, война ли промежуток между мирными временами, или мир - лишь передышка между двумя войнами.' - Жорж Клемансо"
+
+REFERENCE           NO_ONE_CAN_GUARANTEE
+LANG_RUSSIAN        "'Успех в войне нельзя гарантировать, его можно только заслужить.' - Уинстон Черчилль"
+
+REFERENCE           THE_MILITARY_DONT_START
+LANG_RUSSIAN        "'Войны начинают не военные. Войны начинают политики.' - генерал Уильям Вестморленд"
+
+REFERENCE           IF_YOU_KNOW_THE_ENEMY
+LANG_RUSSIAN        "'Если ты знаешь врага и знаешь себя, тебе не страшны сотни битв.' - Сунь Цзы"
+
+ENDMARKER

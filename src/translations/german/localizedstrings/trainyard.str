@@ -1,0 +1,33 @@
+// German translation of CoD2 trainyard.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_REGROUP
+LANG_GERMAN         "Treffen Sie sich am Bahngelände mit dem zweiten Trupp."
+
+REFERENCE           OBJ_CAPTUREHQ
+LANG_GERMAN         "Nehmen Sie das feindliche Hauptquartier im Bahngebäude ein."
+
+REFERENCE           OBJ_DEFENDHQ
+LANG_GERMAN         "Verteidigen Sie das Bahngebäude."
+
+REFERENCE           OBJ_DESTROYTANK
+LANG_GERMAN         "Benutzen Sie Ihre Haftbomben, um den feindlichen Panzer zu zerstören."
+
+REFERENCE           OBJ_HARDPOINT1
+LANG_GERMAN         "Räumen Sie die feindlichen Vorratslager."
+
+REFERENCE           OBJ_HARDPOINT2
+LANG_GERMAN         "Eliminieren Sie die vordere feindliche Position."
+
+REFERENCE           OBJ_HARDPOINT3
+LANG_GERMAN         "Eliminieren Sie die feindliche Maschinengewehr-Stellung."
+
+REFERENCE           OBJ_RENDEZVOUS
+LANG_GERMAN         "Stoßen Sie zu Ihren Genossen."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_GERMAN         "Mehrere goldene Markierungen auf dem Kompass bedeuten, dass Sie die Ziele in beliebiger Reihenfolge erfüllen können."
+
+ENDMARKER

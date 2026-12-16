@@ -1,0 +1,27 @@
+// French translation of CoD2 bergstein.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_HOUSES
+LANG_FRENCH         "Eliminez les Allemands retranchés dans les maisons."
+
+REFERENCE           OBJ_ASSEMBLE
+LANG_FRENCH         "Retrouvez le Sergent Randall sur la route."
+
+REFERENCE           OBJ_EASTHP
+LANG_FRENCH         "Emparez-vous de la position fortifiée allemande à l'est."
+
+REFERENCE           OBJ_MORTAR
+LANG_FRENCH         "Eliminez les servants du mortier ennemi."
+
+REFERENCE           OBJ_LASTHOUSE
+LANG_FRENCH         "Eliminez toute résistance dans cette maison."
+
+REFERENCE           OBJ_PANZERW
+LANG_FRENCH         "Neutralisez le Panzerwerfer."
+
+REFERENCE           OBJ_CHURCH
+LANG_FRENCH         "Emparez-vous de l'église."
+
+ENDMARKER

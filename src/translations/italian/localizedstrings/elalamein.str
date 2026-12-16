@@ -1,0 +1,21 @@
+// Italian translation of CoD2 elalamein.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ASSIST_TANKS_SQUADS_IN
+LANG_ITALIAN        "Aiuta i mezzi corazzati britannici ad aprire una breccia nella linea difensiva di El Alamein."
+
+REFERENCE           FOLLOW_THE_TANKS_ACROSS
+LANG_ITALIAN        "Segui i carri armati attraverso la vallata."
+
+REFERENCE           CLEAR_THE_ENEMY_BARRACKS
+LANG_ITALIAN        "Cattura le caserme nemiche."
+
+REFERENCE           MEET_WITH_CAPTAIN_PRICE
+LANG_ITALIAN        "Trova la radio all'interno dell'edificio."
+
+REFERENCE           SECURE_THE_VILLAGE_USING
+LANG_ITALIAN        "Conquista l'avamposto delle comunicazioni nemico."
+
+ENDMARKER

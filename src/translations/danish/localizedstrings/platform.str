@@ -1,0 +1,84 @@
+// Danish translation of CoD2 platform.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOWNEXTPLAYER
+LANG_DANISH         "- Tryk på [&&1] for at følge næste spiller"
+
+REFERENCE           FOLLOWPREVIOUSPLAYER
+LANG_DANISH         "- Tryk på [&&1] for at følge forrige spiller"
+
+REFERENCE           FOLLOWSTOP
+LANG_DANISH         "- Tryk på [&&1] for at stoppe med at følge"
+
+REFERENCE           STANCEHINT_JUMP
+LANG_DANISH         "Tryk på [&&1] for at hoppe"
+
+REFERENCE           STANCEHINT_STAND
+LANG_DANISH         "Tryk på [&&1] for at rejse dig"
+
+REFERENCE           STANCEHINT_CROUCH
+LANG_DANISH         "Tryk på [&&1] for at gå i hug"
+
+REFERENCE           STANCEHINT_PRONE
+LANG_DANISH         "Tryk på [&&1] for at lægge dig ned"
+
+REFERENCE           SWAPWEAPONS
+LANG_DANISH         "Tryk BRUG [&&1] for at bytte til"
+
+REFERENCE           MANTLE
+LANG_DANISH         "Tryk på [&&1] for at  "
+
+REFERENCE           HOLD_BREATH
+LANG_DANISH         "Hold [&&1] nede for at sigte roligt"
+
+REFERENCE           USEFLAK88
+LANG_DANISH         "Tryk BRUG [&&1] for at bruge Flak 88-kanonen"
+
+REFERENCE           PICKUPNEWWEAPON
+LANG_DANISH         "Tryk BRUG [&&1] for at samle op:"
+
+REFERENCE           USEFLAKVIERLING
+LANG_DANISH         "Tryk BRUG [&&1] for at bruge Flak Vierling"
+
+REFERENCE           USEAION30CAL
+LANG_DANISH         "Tryk BRUG [&&1] for at overtage .30 cal"
+
+REFERENCE           USEAIONMG42
+LANG_DANISH         "Tryk BRUG [&&1] for at overtage MG42"
+
+REFERENCE           PRESS_TO_SKIP
+LANG_DANISH         "Tryk BRUG [[{+activate}]] for at springe over"
+
+REFERENCE           PRESS_TO_SPAWN
+LANG_DANISH         "Tryk BRUG [[{+activate}]] for at spawne"
+
+REFERENCE           PRESS_TO_RESPAWN
+LANG_DANISH         "Tryk BRUG [[{+activate}]] for at genopstå"
+
+REFERENCE           HOLD_TO_USE
+LANG_DANISH         "Tryk BRUG [&&1] for at bruge"
+
+REFERENCE           HOLD_TO_DROP
+LANG_DANISH         "Tryk BRUG [&&1] for at smide"
+
+REFERENCE           HOLD_TO_PLANT_EXPLOSIVES
+LANG_DANISH         "Hold BRUG [&&1] for at plantere sprængstof  "
+
+REFERENCE           HOLD_TO_DEFUSE_EXPLOSIVES
+LANG_DANISH         "Hold BRUG [&&1] for at desarmere sprængstof  "
+
+REFERENCE           TANK_BINOCULARS
+LANG_DANISH         "Tryk på [&&1] for at bruge din kikkert til at se fjerne mål."
+
+REFERENCE           HOLD_1_TO_TURN_THE_BASE
+LANG_DANISH         "Hold [&&1] for at dreje kampvognens skrog på linje med tårnet."
+
+REFERENCE           PRESS_1_TO_USE_YOUR_BINOCULARS
+LANG_DANISH         "Tryk på [&&1] for at bruge din kikkert."
+
+REFERENCE           WHILE_LOOKING_THROUGH
+LANG_DANISH         "Tryk BRUG [&&1], mens du kigger gennem kikkerten, for at tilkalde artilleri."
+
+ENDMARKER

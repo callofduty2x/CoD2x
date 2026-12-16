@@ -1,0 +1,177 @@
+// German translation of CoD2 deadquote.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NEVER_IN_THE_FIELD_OF
+LANG_GERMAN         ""Niemals in der Geschichte des Krieges schuldeten so viele Menschen so wenigen so viel Dank." - Winston Churchill"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_GERMAN         ""Der Erfolg ist nicht endgültig, der Fehler nicht fatal: Es ist der Mut zum Weitermachen, auf den es ankommt." - Winston Churchill"
+
+REFERENCE           IN_WAR_THERE_IS_NO_PRIZE
+LANG_GERMAN         ""Im Krieg gibt es keinen Preis für den Zweitplatzierten." - General Omar Bradley"
+
+REFERENCE           THERE_NEVER_WAS_A_GOOD_WAR
+LANG_GERMAN         ""Es gab nie etwas wie einen guten Krieg oder einen schlechten Frieden." - Benjamin Franklin"
+
+REFERENCE           IT_IS_FATAL_TO_ENTER
+LANG_GERMAN         ""Es ist fatal, in einen Krieg zu ziehen ohne den Willen, ihn auch gewinnen zu wollen." - General Douglas MacArthur"
+
+REFERENCE           IN_WAR_YOU_WIN_OR_LOSE
+LANG_GERMAN         ""Im Krieg gewinnt oder verliert man, man lebt oder man stirbt. Und der Unterschied ist meist nur ein Wimpernschlag." - General Douglas MacArthur"
+
+REFERENCE           UNTUTORED_COURAGE_IS
+LANG_GERMAN         ""Untrainierte Tapferkeit ist nutzlos im Angesicht trainierter Kugeln." - General George S. Patton"
+
+REFERENCE           MAY_GOD_HAVE_MERCY_UPON
+LANG_GERMAN         ""Möge Gott Gnade mit meinen Feinden haben, denn ich habe sie nicht." - General George S. Patton"
+
+REFERENCE           SO_LONG_AS_THERE_ARE
+LANG_GERMAN         ""So lange es Menschen gibt, wird es Kriege geben." - Albert Einstein"
+
+REFERENCE           IN_MODERN_WAR_YOU_WILL
+LANG_GERMAN         ""Im modernen Krieg ... krepiert man wie ein Hund und ohne guten Grund." - Ernest Hemingway"
+
+REFERENCE           THEREFORE_WHOEVER_WISHES
+LANG_GERMAN         ""Wer den Frieden will, rüste zum Krieg." - Vegetius"
+
+REFERENCE           THE_REAL_WAR_WILL_NEVER
+LANG_GERMAN         ""Der wirkliche Krieg findet niemals Eingang in die Bücher." - Walt Whitman"
+
+REFERENCE           THERES_NO_HONORABLE_WAY
+LANG_GERMAN         ""Es gibt nichts Gutes am Krieg, von seinem Ende einmal abgesehen." - Abraham Lincoln"
+
+REFERENCE           THE_DEATH_OF_ONE_MAN
+LANG_GERMAN         ""Das große Karthago führte drei Kriege. Nach dem ersten war es noch mächtig. Nach dem zweiten war es noch bewohnbar. Nach dem dritten war es nicht mehr aufzufinden." - Bertolt Brecht"
+
+REFERENCE           DEATH_SOLVES_ALL_PROBLEMS
+LANG_GERMAN         ""Glaubt nicht, ihr hättet Millionen Feinde. Euer einziger Feind heißt - Krieg." - Erich Kästner"
+
+REFERENCE           IN_THE_SOVIET_ARMY_IT
+LANG_GERMAN         ""Der ungerechteste Frieden ist immer noch besser als der gerechteste Krieg." - Cicero"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_GERMAN         ""Das Ziel des Krieges ist es, nicht für das eigene Land zu sterben, sondern den Gegner für seines sterben zu lassen." - General George S. Patton"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_GERMAN         ""Es ist töricht und falsch, die Gestorbenen zu betrauern. Wir sollten lieber Gott danken, dass diese Menschen leben durften." - General George S. Patton"
+
+REFERENCE           NEVER_THINK_THAT_WAR
+LANG_GERMAN         ""Denk niemals, dass der Krieg, egal wie notwendig er ist oder wie gerechtfertigt, kein Verbrechen ist." - Ernest Hemingway"
+
+REFERENCE           WAR_IS_FEAR_CLOAKED_IN
+LANG_GERMAN         ""Der Krieg ist in Furcht getarnte Tapferkeit." - Gen. William C. Westmoreland"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_GERMAN         ""Alle Kriege sind Bürgerkriege, denn alle Menschen sind Brüder" - Francois Fenelon"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_GERMAN         ""Ich war nie für den Krieg, außer als Mittel zum Frieden." - Ulysses S. Grant"
+
+REFERENCE           OLDER_MEN_DECLARE_WAR
+LANG_GERMAN         ""Ältere Menschen erklären den Krieg. Doch es sind die jungen, die kämpfen und sterben müssen." - Herbert Hoover"
+
+REFERENCE           ONLY_THE_DEAD_HAVE_SEEN
+LANG_GERMAN         ""Nur die Toten haben das Ende des Krieges gesehen." - Plato"
+
+REFERENCE           WAR_DOES_NOT_DETERMINE
+LANG_GERMAN         ""Der Krieg entscheidet nicht, wer Recht hatte - nur wer übrig bleibt." - Bertrand Russell"
+
+REFERENCE           DEATH_IS_NOTHING_BUT
+LANG_GERMAN         ""Der Tod ist nichts, doch besiegt und ruhmlos zu leben, heißt täglich zu sterben." - Napoleon Bonaparte"
+
+REFERENCE           PATRIOTS_ALWAYS_TALK
+LANG_GERMAN         ""Patrioten reden nur davon, dass sie für ihr Land sterben, niemals davon, dass sie für ihr Land töten." - Bertrand Russell"
+
+REFERENCE           ALL_THAT_IS_NECESSARY
+LANG_GERMAN         ""Das einzig Nötige, damit das Böse Erfolg haben kann, ist, dass die Guten einfach zusehen." - Edmund Burke, britischer Staatsmann und Philosoph"
+
+REFERENCE           IT_IS_WELL_THAT_WAR_IS
+LANG_GERMAN         ""Es ist gut, dass der Krieg so schrecklich ist, sonst würden wir noch zu viel Gefallen an ihm finden." - Robert E. Lee"
+
+REFERENCE           A_SOLDIER_WILL_FIGHT
+LANG_GERMAN         ""Ein Soldat kämpft lang und schwer, bloß für ein kleines buntes Band." - Napoleon Bonaparte"
+
+REFERENCE           HE_WHO_FEARS_BEING_CONQUERED
+LANG_GERMAN         ""Derjenige, der die Eroberung fürchtet, ist sich der Niederlage gewiss." - Napoleon Bonaparte"
+
+REFERENCE           YOU_MUST_NOT_FIGHT_TOO
+LANG_GERMAN         ""Du darfst nicht zu oft gegen denselben Feind kämpfen, sonst lehrst du ihn noch all deine Kriegskünste." - Napoleon Bonaparte"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_GERMAN         ""Die wahren und lang währenden Siege sind die des Friedens, nicht des Krieges." - Ralph Waldo Emerson"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_GERMAN         ""Wenn wir dem Krieg kein Ende bereiten, wird er uns eines bereiten." - H. G. Wells"
+
+REFERENCE           FROM_MY_ROTTING_BODY
+LANG_GERMAN         ""Aus meinem verwesten Körper sollen Blumen wachsen, dann werde ich in ihnen sein, und das ist die Ewigkeit." - Edvard Munch"
+
+REFERENCE           HE_WHO_DID_WELL_IN_WAR
+LANG_GERMAN         ""Wer sich im Krieg tapfer geschlagen hat, hat sich das Recht verdient, sich auch im Frieden tapfer zu schlagen." - Robert Browning"
+
+REFERENCE           MORE_THAN_AN_END_TO_WAR
+LANG_GERMAN         ""Mehr als das Ende eines Krieges wünschen wir uns ein Ende aller Kriegsanfänge." - Franklin D. Roosevelt"
+
+REFERENCE           THERE_IS_NOTHING_SO_LIKELY
+LANG_GERMAN         ""Es gibt kein besseres Mittel, den Frieden herzustellen, als sich gut auf die Begegnung mit dem Feind vorzubereiten." - George Washington"
+
+REFERENCE           NEVER_YIELD_TO_FORCE
+LANG_GERMAN         ""Niemals der Gewalt ergeben; niemals der offensichtlichen Übermacht des Feindes ergeben." - Winston Churchill"
+
+REFERENCE           WAR_IS_DELIGHTFUL_TO
+LANG_GERMAN         ""Der Krieg ist wunderbar für die, die ihn nicht erlebt haben." - Erasmus"
+
+REFERENCE           WAR_IS_AS_MUCH_A_PUNISHMENT
+LANG_GERMAN         ""Der Krieg ist genauso eine Strafe für den Bestrafer, wie er es für den Leidenden ist." - Thomas Jefferson"
+
+REFERENCE           WAR_WOULD_END_IF_THE
+LANG_GERMAN         ""Der Krieg hätte ein Ende, wenn die Toten wiederkehren würden." - Stanley Baldwin"
+
+REFERENCE           YOU_CANT_SAY_CIV
+LANG_GERMAN         ""Man kann nicht sagen, dass sich Zivilisationen nicht weiterentwickeln - in jedem Krieg werden auf eine andere Weise Leben ausgelöscht." - Will Rogers"
+
+REFERENCE           IN_PEACE_THE_SONS_BURY
+LANG_GERMAN         ""Im Frieden begraben die Söhne ihre Väter; im Krieg begraben Väter ihre Söhne." - Krösus"
+
+REFERENCE           WE_MAKE_WAR_THAT_WE_MAY
+LANG_GERMAN         ""Wir führen Krieg, um in Frieden zu leben." - Aristoteles"
+
+REFERENCE           THE_QUICKEST_WAY_OF_ENDING
+LANG_GERMAN         ""Der schnellste Weg, den Krieg zu beenden, ist ihn zu verlieren." - George Orwell"
+
+REFERENCE           THE_ONLY_WINNER_IN_THE
+LANG_GERMAN         ""Der einzige Gewinner des Krieges von 1812 war Tschaikowsky." - Solomon Short"
+
+REFERENCE           IF_YOU_ARE_GOING_THROUGH
+LANG_GERMAN         ""Wenn du durch die Hölle gehst ... geh weiter." - Winston Churchill"
+
+REFERENCE           IN_PEACE_AS_A_WISE_MAN
+LANG_GERMAN         ""Ein weiser Mann bereitet sich im Frieden für den Krieg." - Horaz"
+
+REFERENCE           WAR_IS_CRUEL_AND_YOU
+LANG_GERMAN         ""Der Krieg ist grausam und das lässt sich nicht verbessern." - William Tecumseh Sherman"
+
+REFERENCE           IN_WAR_THERE_ARE_NO_UNWOUNDED
+LANG_GERMAN         ""Im Krieg gibt es keine unverletzten Soldaten." - Jose Narosky"
+
+REFERENCE           THE_ESSENCE_OF_WAR_IS
+LANG_GERMAN         ""Das Wesentliche des Krieges ist die Gewalt. Mäßigkeit im Krieg ist töricht." - John Arbuthnot Fisher"
+
+REFERENCE           SOLDIERS_USUALLY_WIN
+LANG_GERMAN         ""In der Regel gewinnen Soldaten die Schlachten und Generäle bekommen das Lob für sie." - Napoleon Bonaparte"
+
+REFERENCE           I_DONT_KNOW_WHETHER_WAR
+LANG_GERMAN         ""Ich weiß nicht, ob der Krieg eine Übergangsphase zwischen dem Frieden ist oder der Frieden eine Übergangsphase zwischen Kriegen." - Georges Clemenceau"
+
+REFERENCE           NO_ONE_CAN_GUARANTEE
+LANG_GERMAN         ""Niemand kann den Erfolg im Krieg garantieren, man kann ihn sich nur verdienen." - Winston Churchill"
+
+REFERENCE           THE_MILITARY_DONT_START
+LANG_GERMAN         ""Das Militär beginnt keine Kriege - die Politiker starten sie." - Gen. William Westmoreland"
+
+REFERENCE           IF_YOU_KNOW_THE_ENEMY
+LANG_GERMAN         ""Wenn du den Feind und dich selbst kennst, musst du das Ergebnis von hundert Schlachten nicht fürchten." - Sun Tsu"
+
+ENDMARKER

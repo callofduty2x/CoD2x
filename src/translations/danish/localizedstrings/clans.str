@@ -1,0 +1,48 @@
+// Danish translation of CoD2 clans.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CLANNAME
+LANG_DANISH         "Klannavn:"
+
+REFERENCE           CLANMOTTO
+LANG_DANISH         "Klanmotto:"
+
+REFERENCE           CLANINFO
+LANG_DANISH         "Klanmedlemskab"
+
+REFERENCE           CLANDESCRIPTION
+LANG_DANISH         "Klanbeskrivelse:"
+
+REFERENCE           CLANURL
+LANG_DANISH         "Klan-URL:"
+
+REFERENCE           UPDATECLANINFO
+LANG_DANISH         "Gem data"
+
+REFERENCE           CREATECLAN
+LANG_DANISH         "Opret klan"
+
+REFERENCE           LEAVECLAN
+LANG_DANISH         "Forlad klan"
+
+REFERENCE           VIEWMEMBERS
+LANG_DANISH         "Medlemmer"
+
+REFERENCE           REMOVEMEMBER
+LANG_DANISH         "Fjern medlem"
+
+REFERENCE           TITLE_ADMIN
+LANG_DANISH         "(Leder) &&1"
+
+REFERENCE           MAKE_OFFICER
+LANG_DANISH         "Gør til admin"
+
+REFERENCE           MAKE_ADMIN
+LANG_DANISH         "Gør til leder"
+
+REFERENCE           MAKE_PRIVATE
+LANG_DANISH         "Gør til medlem"
+
+ENDMARKER

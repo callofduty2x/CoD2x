@@ -7,12 +7,15 @@
 #include "../shared/cod2_common.h"
 #include "../shared/common.h"
 #include "../shared/weapons.h"
+#include "../shared/wallbang.h"
 #include "../shared/server.h"
+#include "../shared/player_name.h"
 #include "../shared/dvar.h"
 #include "../shared/game.h"
 #include "../shared/animation.h"
 #include "../shared/gsc.h"
 #include "../shared/match.h"
+#include "../shared/punkbuster.h"
 #include "updater.h"
 #include "exception.h"
 #include "error.h"
@@ -47,6 +50,7 @@ void hook_SV_Init() {
     // Shared & Server
     common_init();
     weapons_init();
+    wallbang_init();
     server_init();
     dvar_init();
     updater_init();
@@ -96,8 +100,10 @@ bool hook_patch() {
 
 
     weapons_patch();
+    wallbang_patch();
     common_patch();
     server_patch();
+    player_name_patch();
     game_patch();
     dvar_patch();
     updater_patch();
@@ -105,6 +111,7 @@ bool hook_patch() {
     gsc_patch();
     match_patch();
     iwd_patch();
+    punkbuster_patch();
 
     return true;
 }

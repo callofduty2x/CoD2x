@@ -1,0 +1,210 @@
+// Russian translation of CoD2 quickmessage.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_RUSSIAN        "Быстрое сообщение"
+
+REFERENCE           1_COMMANDS
+LANG_RUSSIAN        "Приказы"
+
+REFERENCE           2_STATEMENTS
+LANG_RUSSIAN        "Доклады"
+
+REFERENCE           3_RESPONSES
+LANG_RUSSIAN        "Ответы"
+
+REFERENCE           ESC_EXIT
+LANG_RUSSIAN        "Esc. Выход"
+
+REFERENCE           1_FOLLOW_ME
+LANG_RUSSIAN        "За мной!"
+
+REFERENCE           2_MOVE_IN
+LANG_RUSSIAN        "Вперед!"
+
+REFERENCE           3_FALL_BACK
+LANG_RUSSIAN        "Отступаем!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_RUSSIAN        "Огонь на подавление!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_RUSSIAN        "5. Атаковать с левого фланга!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_RUSSIAN        "Атаковать с правого фланга!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_RUSSIAN        "Держать эту позицию!"
+
+REFERENCE           8_REGROUP
+LANG_RUSSIAN        "Перегруппироваться!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_RUSSIAN        "Отряд, атаковать с левого фланга!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_RUSSIAN        "Отряд, атаковать с правого фланга!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_RUSSIAN        "Отряд, держать позицию!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_RUSSIAN        "Отряд, держать строй!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_RUSSIAN        "Вижу врага!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_RUSSIAN        "Враг уничтожен!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_RUSSIAN        "Я на позиции."
+
+REFERENCE           4_AREA_SECURE
+LANG_RUSSIAN        "Здесь все чисто."
+
+REFERENCE           5_GRENADE
+LANG_RUSSIAN        "Граната!"
+
+REFERENCE           6_SNIPER
+LANG_RUSSIAN        "Снайпер!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_RUSSIAN        "Нужно подкрепление!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_RUSSIAN        "Не стрелять!"
+
+REFERENCE           1_YES_SIR
+LANG_RUSSIAN        "Так точно!"
+
+REFERENCE           2_NO_SIR
+LANG_RUSSIAN        "Никак нет!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_RUSSIAN        "3. Выполняю."
+
+REFERENCE           3_ON_MY_WAY
+LANG_RUSSIAN        "Выполняю."
+
+REFERENCE           4_SORRY
+LANG_RUSSIAN        "Прошу прощения."
+
+REFERENCE           5_GREAT_SHOT
+LANG_RUSSIAN        "Отличный выстрел!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_RUSSIAN        "Слишком долго!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_RUSSIAN        "Крыша поехала?"
+
+REFERENCE           FOLLOW_ME
+LANG_RUSSIAN        "За мной!"
+
+REFERENCE           MOVE_IN
+LANG_RUSSIAN        "Вперед!"
+
+REFERENCE           FALL_BACK
+LANG_RUSSIAN        "Назад!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_RUSSIAN        "Огонь на подавление!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_RUSSIAN        "Атаковать с правого фланга!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_RUSSIAN        "Атаковать с левого фланга!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_RUSSIAN        "Держать эту позицию!"
+
+REFERENCE           REGROUP
+LANG_RUSSIAN        "Перегруппироваться!"
+
+REFERENCE           STICK_TOGETHER
+LANG_RUSSIAN        "Держаться вместе!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_RUSSIAN        "Отряд, атаковать с правого фланга!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_RUSSIAN        "Отряд, атаковать с левого фланга!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_RUSSIAN        "Отряд, держать позицию!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_RUSSIAN        "Отряд, держать строй!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_RUSSIAN        "Отряд, держаться группой!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_RUSSIAN        "Вижу врага!"
+
+REFERENCE           ENEMY_DOWN
+LANG_RUSSIAN        "Враг уничтожен!"
+
+REFERENCE           IM_IN_POSITION
+LANG_RUSSIAN        "Я на месте."
+
+REFERENCE           AREA_SECURE
+LANG_RUSSIAN        "Здесь все чисто."
+
+REFERENCE           GRENADE
+LANG_RUSSIAN        "Граната!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_RUSSIAN        "Берегись, граната!"
+
+REFERENCE           SNIPER
+LANG_RUSSIAN        "Снайпер!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_RUSSIAN        "Нужно подкрепление!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_RUSSIAN        "Не стрелять!"
+
+REFERENCE           YES_SIR
+LANG_RUSSIAN        "Так точно!"
+
+REFERENCE           NO_SIR
+LANG_RUSSIAN        "Никак нет!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_RUSSIAN        "Выполняю."
+
+REFERENCE           ON_MY_WAY
+LANG_RUSSIAN        "Выполняю."
+
+REFERENCE           SORRY
+LANG_RUSSIAN        "Прошу прощения."
+
+REFERENCE           GREAT_SHOT
+LANG_RUSSIAN        "Отличный выстрел!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_RUSSIAN        "Почему так долго?"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_RUSSIAN        "Слишком долго!"
+
+REFERENCE           YOURE_CRAZY
+LANG_RUSSIAN        "Мозги набекрень?"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_RUSSIAN        "Крыша поехала?"
+
+REFERENCE           YOURE_NUTS
+LANG_RUSSIAN        "С головой проблемы?"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_RUSSIAN        "Крыша поехала?"
+
+ENDMARKER

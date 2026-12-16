@@ -1,0 +1,24 @@
+// Polish translation of CoD2 eldaba.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_DOCKS1
+LANG_POLISH         "Zlikwiduj obsługę niemieckiej artylerii nabrzeżnej w dokach. [Zostało: &&1]"
+
+REFERENCE           OBJ_DOCKS2
+LANG_POLISH         "Zlikwiduj obsługę niemieckiej artylerii nabrzeżnej w dokach. "
+
+REFERENCE           OBJ_COM
+LANG_POLISH         "Połącz się z flotą za pomocą radia."
+
+REFERENCE           OBJ_HQ
+LANG_POLISH         "Poszukaj raportów w niemieckim sztabie."
+
+REFERENCE           OBJ_PRICE
+LANG_POLISH         "Dołącz do kapitana Price'a w dokach."
+
+REFERENCE           OBJ_HINT
+LANG_POLISH         "Położenie twojego aktualnego celu jest \nzaznaczone na kompasie złotą gwiazdką."
+
+ENDMARKER

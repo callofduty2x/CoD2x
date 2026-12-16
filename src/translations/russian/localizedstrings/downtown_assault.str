@@ -1,0 +1,27 @@
+// Russian translation of CoD2 downtown_assault.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_RUSSIAN        "Захватите жилые дома."
+
+REFERENCE           OBJ_1B
+LANG_RUSSIAN        "Захватите жилые дома. [Осталось: &&1.]"
+
+REFERENCE           OBJ_2
+LANG_RUSSIAN        "Найдите магнитные мины."
+
+REFERENCE           OBJ_3
+LANG_RUSSIAN        "Взорвите танк Panzer II с помощью магнитной мины."
+
+REFERENCE           OBJ_6
+LANG_RUSSIAN        "Помогите уничтожить склад боеприпасов."
+
+REFERENCE           OBJ_7
+LANG_RUSSIAN        "Уничтожьте второй танк магнитной миной."
+
+REFERENCE           OBJ_8
+LANG_RUSSIAN        "Двигайтесь к зданию Горсовета."
+
+ENDMARKER

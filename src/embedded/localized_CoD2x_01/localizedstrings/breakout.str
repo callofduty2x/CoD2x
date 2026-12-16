@@ -1,0 +1,109 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ASSEMBLE_CPT_PRC
+LANG_FRENCH         "Retrouvez le Capitaine Price dans un endroit plus sûr."
+LANG_GERMAN         "Treffen Sie sich mit Cpt. Price an einem sichereren Ort."
+LANG_ITALIAN        "Raggiungi il capitano Price in un posto sicuro."
+LANG_SPANISH        "Reúnete con el capitán Price en un lugar más seguro."
+LANG_RUSSIAN        "Поговорите с капитаном Прайсом в безопасном месте."
+LANG_POLISH         "Spotkaj się z kapitanem Price'em w bezpieczniejszym miejscu."
+LANG_CZECH          "Sejdi se s kapitánem Pricem na bezpečném místě."
+LANG_ENGLISH        "Assemble with Cpt Price at a safer location."
+
+REFERENCE           ELIMINATE_THE_ENEMY_MORTAR
+LANG_FRENCH         "Eliminez les servants des mortiers ennemis. [Il en reste &&1]"
+LANG_GERMAN         "Schalten Sie die deutschen Mörserteams aus [&&1 übrig]."
+LANG_ITALIAN        "Elimina le squadre mortai tedesche. [ancora &&1]"
+LANG_SPANISH        "Elimina los morteros alemanes. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте вражеские минометные расчеты. Осталось: [&&1]."
+LANG_POLISH         "Zlikwiduj obsługę niemieckich moździerzy. [Zostało: &&1]"
+LANG_CZECH          "Zneškodni německá minometná postavení. [zbývá &&1]"
+LANG_ENGLISH        "Eliminate the German mortar teams. [&&1 remaining]"
+
+REFERENCE           CAPTURE_FIELDHQ
+LANG_FRENCH         "Capturez le Q.G. de campagne allemand."
+LANG_GERMAN         "Nehmen Sie das deutsche Feld-HQ ein."
+LANG_ITALIAN        "Conquista il comando da campo tedesco."
+LANG_SPANISH        "Toma el CG de campaña alemán."
+LANG_RUSSIAN        "Захватите немецкий полевой штаб."
+LANG_POLISH         "Zajmij niemiecki sztab polowy."
+LANG_CZECH          "Obsaď německé polní velitelství."
+LANG_ENGLISH        "Capture the German Field HQ."
+
+REFERENCE           REGROUP_CPT_PRC_END
+LANG_FRENCH         "Rejoignez le Capitaine Price."
+LANG_GERMAN         "Treffen Sie sich wieder mit Captain Price."
+LANG_ITALIAN        "Raggiungi il capitano Price."
+LANG_SPANISH        "Reúnete con el capitán Price."
+LANG_RUSSIAN        "Найдите капитана Прайса."
+LANG_POLISH         "Przegrupuj się z kapitanem Price'em."
+LANG_CZECH          "Setkání s kapitánam Pricem."
+LANG_ENGLISH        "Regroup with Captain Price."
+
+REFERENCE           HOLD_HQ
+LANG_FRENCH         "Tenez le Q.G. allemand jusqu'à l'arrivée de la relève."
+LANG_GERMAN         "Halten Sie das deutsche HQ, bis Sie abgelöst werden."
+LANG_ITALIAN        "Difendi il centro di comando tedesco fino al cambio."
+LANG_SPANISH        "Defiende el CG alemán hasta que te releven."
+LANG_RUSSIAN        "Продержитесь в штабе до прибытия подкрепления."
+LANG_POLISH         "Utrzymaj niemiecki sztab do przybycia posiłków."
+LANG_CZECH          "Udrž německé polní velitelství, dokud nepřijdou posily."
+LANG_ENGLISH        "Hold the German HQ until relieved."
+
+REFERENCE           ELIMINATE_TIGER_TANK
+LANG_FRENCH         "Eliminez le char Tigre."
+LANG_GERMAN         "Schalten Sie den Tiger-Panzer aus."
+LANG_ITALIAN        "Elimina il carro Tiger."
+LANG_SPANISH        "Elimina el tanque Tiger."
+LANG_RUSSIAN        "Уничтожьте танк 'Тигр'."
+LANG_POLISH         "Zniszcz tygrysa."
+LANG_CZECH          "Zneškodni tank Tiger."
+LANG_ENGLISH        "Eliminate the Tiger tank."
+
+REFERENCE           REGROUP_CPT_PRC
+LANG_FRENCH         "Rejoignez le Capitaine Price dans la cuisine."
+LANG_GERMAN         "Treffen Sie sich mit Cpt. Price in der Küche."
+LANG_ITALIAN        "Raggiungi il capitano Price nella cucina."
+LANG_SPANISH        "Reúnete con el capitán Price en la cocina."
+LANG_RUSSIAN        "Встретьтесь с капитаном Прайсом на кухне."
+LANG_POLISH         "Przegrupuj się z kapitanem Price'em."
+LANG_CZECH          "Setkání s kapitánem Pricem v kuchyni."
+LANG_ENGLISH        "Regroup with Cpt Price in the kitchen."
+
+REFERENCE           REINFORCEMENTS
+LANG_FRENCH         "Renforts : "
+LANG_GERMAN         "Verstärkungen: "
+LANG_ITALIAN        "Rinforzi: "
+LANG_SPANISH        "Refuerzos: "
+LANG_RUSSIAN        "Подкрепления: "
+LANG_POLISH         "Posiłki:"
+LANG_CZECH          "Posily za: "
+LANG_ENGLISH        "Reinforcements: "
+
+REFERENCE           EXPLOSIVES_PLANTED
+LANG_FRENCH         "Explosifs placés. Mettez-vous à couvert !"
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+LANG_ITALIAN        "Esplosivo piazzato. Allontanati!"
+LANG_SPANISH        "Explosivos colocados. ¡Atrás!"
+LANG_RUSSIAN        "Взрывчатка заложена. Назад!"
+LANG_POLISH         "Ładunki podłożone. Odsuń się!"
+LANG_CZECH          "Nálože umístěny. Stáhni se!"
+LANG_ENGLISH        "Explosives Planted. Stand Back!"
+
+
+ENDMARKER
+
+

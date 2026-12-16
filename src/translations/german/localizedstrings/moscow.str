@@ -1,0 +1,126 @@
+// German translation of CoD2 moscow.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LADDER
+LANG_GERMAN         "Laufen Sie in Richtung der Leiter, um daran hochzuklettern."
+
+REFERENCE           OBJ_HINT
+LANG_GERMAN         "Der Standort Ihres momentanen Ziels wird durch\neinen goldenen Stern auf Ihrem Kompass markiert."
+
+REFERENCE           AXIS_OPTION_MENU1
+LANG_GERMAN         "Steuerung für Blick nach"
+
+REFERENCE           AXIS_OPTION_MENU2
+LANG_GERMAN         "Steuerung wieder zurück"
+
+REFERENCE           AXIS_OPTION_MENU1B
+LANG_GERMAN         "oben und unten umkehren?"
+
+REFERENCE           AXIS_OPTION_MENU2B
+LANG_GERMAN         "auf vorherige Einstellung setzen?"
+
+REFERENCE           SKILL_REC_REG
+LANG_GERMAN         "Empfohlener Schwierigkeitsgrad: Kämpfer"
+
+REFERENCE           SKILL_QUESTION
+LANG_GERMAN         "Möchten Sie die Schwierigkeit jetzt ändern?"
+
+REFERENCE           SKILL_REC_HARD
+LANG_GERMAN         "Empfohlener Schwierigkeitsgrad: Söldner"
+
+REFERENCE           SKILL_REC_VET
+LANG_GERMAN         "Empfohlener Schwierigkeitsgrad: Veteran"
+
+REFERENCE           SKILL_CUR_HARD
+LANG_GERMAN         "Aktueller Schwierigkeitsgrad: Söldner"
+
+REFERENCE           SKILL_CUR_REG
+LANG_GERMAN         "Aktueller Schwierigkeitsgrad: Kämpfer"
+
+REFERENCE           SKILL_CUR_VET
+LANG_GERMAN         "Aktueller Schwierigkeitsgrad: Veteran"
+
+REFERENCE           SKILL_CUR_EASY
+LANG_GERMAN         "Aktueller Schwierigkeitsgrad: Soldat"
+
+REFERENCE           SKILL_REC_EASY
+LANG_GERMAN         "Empfohlener Schwierigkeitsgrad: Soldat"
+
+REFERENCE           STANCE_HINT
+LANG_GERMAN         "Ihre aktuelle Haltung wird neben dem Kompass angezeigt."
+
+REFERENCE           OBJ_GRABGUN
+LANG_GERMAN         "Gehen Sie zum Lager und holen Sie eine Pistole und ein Gewehr."
+
+REFERENCE           OBJ_BEARS
+LANG_GERMAN         "Schießen Sie auf die beiden Teddybären."
+
+REFERENCE           OBJ_SHOOT
+LANG_GERMAN         "Schießen Sie auf die Flaschen und Teller."
+
+REFERENCE           OBJ_TEST
+LANG_GERMAN         "Treffen Sie in 15 Sekunden so viele Helme wie möglich."
+
+REFERENCE           OBJ_MELEE
+LANG_GERMAN         "Greifen Sie die Puppe mit der Waffe an."
+
+REFERENCE           OBJ_POTATO1
+LANG_GERMAN         "Werfen Sie Kartoffeln auf die markierten Ziele [&&1 übrig]."
+
+REFERENCE           OBJ_POTATO2
+LANG_GERMAN         "Werfen Sie Kartoffeln auf die markierten Ziele."
+
+REFERENCE           OBJ_FOLLOW
+LANG_GERMAN         "Folgen Sie dem Kommissar."
+
+REFERENCE           OBJ_ARMORY
+LANG_GERMAN         "Begeben Sie sich zur Waffenkammer."
+
+REFERENCE           OBJ_SMG
+LANG_GERMAN         "Nehmen Sie sich eine Maschinenpistole, Granaten und Rauchgranaten."
+
+REFERENCE           OBJ_LADDER
+LANG_GERMAN         "Klettern Sie die Leiter hoch."
+
+REFERENCE           OBJ_SMOKE1
+LANG_GERMAN         "Werfen Sie eine Rauchgranate, um die Straße sicher zu überqueren."
+
+REFERENCE           OBJ_SMOKE2
+LANG_GERMAN         "Warten Sie, bis der Rauch die Kreuzung bedeckt."
+
+REFERENCE           OBJ_PANZER
+LANG_GERMAN         "Platzieren Sie Ihre Sprengladungen am Panzerwerfer."
+
+REFERENCE           EXPLOSIVES_WARN
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+
+REFERENCE           AXIS_OPTION_MENU1_ALL
+LANG_GERMAN         "Steuerung für das Sehen nach oben und unten umkehren?"
+
+REFERENCE           AXIS_OPTION_MENU2_ALL
+LANG_GERMAN         "Einstellungen beibehalten?"
+
+REFERENCE           MISSION_FAIL_PRISONER
+LANG_GERMAN         "Das Feuern auf Kriegsgefangene wird nicht toleriert."
+
+REFERENCE           GRAB_POTATO
+LANG_GERMAN         "Laufen Sie zu den offenen Kisten und nehmen Sie eine Granate."
+
+REFERENCE           MELEE_APPROACH
+LANG_GERMAN         "Laufen Sie auf die leuchtende Puppe zu."
+
+REFERENCE           SMOKE_PLACEMENT
+LANG_GERMAN         "Werfen Sie eine Rauchgranate auf die Straße, \ndamit man Sie nicht so leicht sieht."
+
+REFERENCE           OBJ_WALK_TABLE
+LANG_GERMAN         "Laufen Sie zum Tisch bei Kommissar Letlev."
+
+REFERENCE           OBJ_GOBACK
+LANG_GERMAN         "Melden Sie sich bei Kommissar Letlev."
+
+REFERENCE           OBJ_SHOOTB
+LANG_GERMAN         "Treffen Sie die Flaschen und Teller mit der Zielvorrichtung."
+
+ENDMARKER

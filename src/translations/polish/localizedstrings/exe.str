@@ -1,0 +1,456 @@
+// Polish translation of CoD2 exe.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_POLISH         "Serwer jest pełen."
+
+REFERENCE           KEYWAIT
+LANG_POLISH         "Oczekiwanie na nowy klawisz. Naciśnij ESCAPE, aby anulować lub BACKSPACE, aby usunąć"
+
+REFERENCE           KEYCHANGE
+LANG_POLISH         "Naciśnij ENTER lub KLIKNIJ, aby zmienić"
+
+REFERENCE           YES
+LANG_POLISH         "Tak"
+
+REFERENCE           NO
+LANG_POLISH         "Nie"
+
+REFERENCE           ALL
+LANG_POLISH         "Wszystkie"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_POLISH         "Oczekiwania na odpowiedź serwera głównego."
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_POLISH         "Pobieranie informacji z serwerów &&1 (ESC, aby anulować)"
+
+REFERENCE           REFRESHTIME
+LANG_POLISH         "Czas odświeżania: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_POLISH         "Klucz wydaje się być poprawny."
+
+REFERENCE           CDKEYINVALID
+LANG_POLISH         "Klucz jest niepoprawny."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_POLISH         "Ostatni zapis został prawdopodobnie usunięty. Wczytaj inny stan z menu wczytywania lub rozpocznij nową grę."
+
+REFERENCE           FAVORITELISTFULL
+LANG_POLISH         "Lista ulubionych jest pełna."
+
+REFERENCE           FAVORITEADDED
+LANG_POLISH         "Dodano serwer do ulubionych."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_POLISH         "Pobieranie uaktualnienia: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_POLISH         "Łączenie z &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_POLISH         "Oczekiwanie na połączenie...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_POLISH         "Oczekiwanie na wyzwanie...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_POLISH         "Oczekiwanie na stan gry..."
+
+REFERENCE           SAYTEAM
+LANG_POLISH         "powiedz_drużynie"
+
+REFERENCE           SAY
+LANG_POLISH         "powiedz"
+
+REFERENCE           GAMESAVED
+LANG_POLISH         "Gra zapisana"
+
+REFERENCE           PLAYERKICKED
+LANG_POLISH         "Gracz wyrzucony."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_POLISH         "Nie można wyrzucić gracza, który jest hostem."
+
+REFERENCE           SERVERKILLED
+LANG_POLISH         "Serwer zabity."
+
+REFERENCE           SERVERQUIT
+LANG_POLISH         "Wyjście z serwera"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_POLISH         "Klient polecił odłączyć go od własnego serwera nasłuchującego."
+
+REFERENCE           ENDOFGAME
+LANG_POLISH         "koniec gry"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_POLISH         "Serwer nie miał CD"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_POLISH         "Ponowne uruchamianie serwera z powodu przeładowania czasowego."
+
+REFERENCE           SERVERRESTARTMISC
+LANG_POLISH         "Ponowne uruchamianie serwera z powodu przeładowania &&1."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_POLISH         "Niepoprawne pobieranie z serwera uaktualnień"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_POLISH         "Nie udało się pobrać &&1 ponieważ autopobieranie jest wyłączone u klienta.\n\nMusisz zdobyć ten plik w innym miejscu, zanim połączysz się z tym serwerem, lub ustawić opcję autopobierania na 'Tak'."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_POLISH         "Nie można automatycznie pobrać pliku &&1 IWD."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_POLISH         "Nie udało się pobrać &&1, ponieważ autopobieranie na serwerze jest wyłączone.\n\nMusisz zdobyć ten plik gdzieś indziej, zanim będziesz mógł połączyć się z tym czystym serwerem."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_POLISH         "Nie udało się pobrać &&1, ponieważ autopobieranie na serwerze jest wyłączone.\n\nUstaw autopobieranie na 'Nie', a będziesz mógł się połączyć, jeśli będziesz miał plik."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_POLISH         "Nie znaleziono na serwerze pliku &&1."
+
+REFERENCE           DISCONNECTED
+LANG_POLISH         "Sesja gry przestała być dostępna"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_POLISH         "Wykryto nieczystego klienta. Odniesienie do złych plików .IWD!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_POLISH         "Zagubiono odpowiednie komendy."
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_POLISH         "Nie można uprawniać czystego klienta!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_POLISH         "Za dużo poleceń dla serwera"
+
+REFERENCE           TIMEDOUT
+LANG_POLISH         "Zakończone"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_POLISH         "Za dużo wiadomości na serwerze"
+
+REFERENCE           LOCAL
+LANG_POLISH         "Lokalny"
+
+REFERENCE           FAVORITES
+LANG_POLISH         "Ulubione"
+
+REFERENCE           NETSOURCE
+LANG_POLISH         "Źródło:     &&1"
+
+REFERENCE           SERVERFILTER
+LANG_POLISH         "Filtr: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_POLISH         "(nie ma zapisanych gier)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_POLISH         "Oczekiwanie na autoryzację klucza CD."
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_POLISH         "Serwer odłączony - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_POLISH         "Serwer odłączony"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_POLISH         "Nie udało się uruchomić systemu dźwięku Miles.\nGra w trybie jednego gracza nie funkcjonuje poprawnie bez dźwięku.\nUpewnij się, że masz zainstalowane najnowsze sterowniki karty dźwiękowej i DirectX."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_POLISH         "Nie udało się wczytać &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_POLISH         "Upewnij się, że Call of Duty jest uruchamiane z właściwego foldera."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_POLISH         "Brak pamięci."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_POLISH         "Dane hunk nie mogły znaleźć &&1 megabajtów."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_POLISH         "Nie udało się wczytać OpenGL. Upewnij się, że masz najnowsze sterowniki ze strony producenta."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_POLISH         "Nie udało się zarejestrować klasy okna. To błąd Microsoft Windows (TM). Możliwe, że musisz ponownie uruchomić komputer."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_POLISH         "Nie udało się stworzyc okna. To błąd Microsoft Windows (TM). Możliwe, że musisz ponownie uruchomić komputer."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_POLISH         "Powinieneś zainstalować najnowsze sterowniki karty graficznej, wcześniej odinstalowując stare. Jeśli już masz najnowsze sterowniki, powinieneś usunąć je całkowicie i zainstalować od nowa. Powinno to usunąć większość problemów. Jeśli gra wciąż nie będzie działać, może to oznaczać, że twoja karta jest zbyt słaba. Więcej informacji znajdziesz w pliku readme, jest tam także lista obsługiwanych kart."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_POLISH         "Twoja karta grafiki nie posiada kilku cech potrzebnych do uruchomienia Call of Duty."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_POLISH         "Odnaleziono multiteksturę OpenGL 1.3, ale nie udało się jej uruchomić."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_POLISH         "Odnaleziono multiteksturę OpenGL 1.3, ale nie obsługuje ona wielu tekstur."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_POLISH         "Znaleziono GL_ARB_multitexture, ale nie udało się go uruchomić."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_POLISH         "Znaleziono GL_ARB_multitexture, ale nie umożliwia to stosowania wielu tekstur."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_POLISH         "Twoja wersja Microsoft Windows(TM) nie obsługuje Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_POLISH         "Odświeżanie nie powiodło się"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_POLISH         "Odczyt z pliku pamiętnika nie powiódł się"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_POLISH         "Zapis do pliku dziennika nie powiódł się"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_POLISH         "Nie znaleziono &&1."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_POLISH         "Nie udało się skonfigurować:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_POLISH         "Plik hunkusage.dat jest uszkodzony."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_POLISH         "Nie udało się stworzyć &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_POLISH         "Zapis do &&1 nie powiódł się."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_POLISH         "Nie można zapisać do hunkusage.dat. Dysk jest pełny."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_POLISH         "Za wiele komend klienta"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_POLISH         "Właściwa komenda została wyłączona."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_POLISH         "Nie otrzymano żądanego polecenia."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_POLISH         "Klucz CD jest niepoprawny.\nWpisz klucz CD w opcjach gry wieloosobowej./Wejdź do menu klucza CD i spróbuj ponownie połączyć się z serwerem."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_POLISH         "Mapa &&1 ma zły numer wersji."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_POLISH         "powinno być"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_POLISH         "Niepoprawny folder gry"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_POLISH         "Kod gry(&&1) nie przeszedł testu czystego serwera"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_POLISH         "Nie udało się uruchomić procesu: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_POLISH         "Nie udało się otworzyć url: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_POLISH         "Awaria serwera"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_POLISH         "Klucz CD jest już używany. Spróbuj połączyć się później."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_POLISH         "Serwer nie jest serwerem demonstracyjnym."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_POLISH         "Serwer jest w innej wersji:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_POLISH         "Brak lub niepoprawne wyzwanie dla adresu."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_POLISH         "Serwer jest przeznaczony wyłącznie dla graczy o dobrym pingu."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_POLISH         "Serwer jest przeznaczony wyłącznie dla graczy o małym pingu."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_POLISH         "Rozłączono z serwerem"
+
+REFERENCE           MONTH_ABV_JANUARY
+LANG_POLISH         "Sty"
+
+REFERENCE           MONTH_ABV_FEBRUARY
+LANG_POLISH         "Lut"
+
+REFERENCE           MONTH_ABV_APRIL
+LANG_POLISH         "Kwi"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_POLISH         "Maj"
+
+REFERENCE           MONTH_ABV_JUN
+LANG_POLISH         "Cze"
+
+REFERENCE           MONTH_ABV_JUNE
+LANG_POLISH         "Cze"
+
+REFERENCE           MONTH_ABV_JULY
+LANG_POLISH         "Lip"
+
+REFERENCE           MONTH_ABV_AUGUST
+LANG_POLISH         "Sie"
+
+REFERENCE           MONTH_ABV_SEPTEMBER
+LANG_POLISH         "Wrz"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_POLISH         "Paź"
+
+REFERENCE           MONTH_ABV_NOVEMBER
+LANG_POLISH         "Lis"
+
+REFERENCE           MONTH_ABV_DECEMBER
+LANG_POLISH         "Gru"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_POLISH         "Gra wieloosobowa COD2"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_POLISH         "Nazwa serwera"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_POLISH         "Adres IP"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_POLISH         "Nazwa gry"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_POLISH         "Typ gry"
+
+REFERENCE           SV_INFO_MAP
+LANG_POLISH         "Mapa"
+
+REFERENCE           SV_INFO_VERSION
+LANG_POLISH         "Wersja"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_POLISH         "Wersja protokołu"
+
+REFERENCE           SV_INFO_NUM
+LANG_POLISH         "numer"
+
+REFERENCE           SV_INFO_SCORE
+LANG_POLISH         "wynik"
+
+REFERENCE           SV_INFO_NAME
+LANG_POLISH         "nazwa"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_POLISH         "Maks. ping"
+
+REFERENCE           SV_INFO_MINPING
+LANG_POLISH         "Minimalny ping"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_POLISH         "Maks. częstotliwość"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_POLISH         "Zabezp. przed zalaniem"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_POLISH         "Zez. na anonimowość"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_POLISH         "Maks. liczba klientów"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_POLISH         "Prywatni klienci"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_POLISH         "Ogień przyjacielski"
+
+REFERENCE           SV_INFO_KILLCAM
+LANG_POLISH         "Kamera pośmiertna"
+
+REFERENCE           BYTES
+LANG_POLISH         "bajtów"
+
+REFERENCE           HOURS
+LANG_POLISH         "godz."
+
+REFERENCE           SECONDS
+LANG_POLISH         "s"
+
+REFERENCE           DOWNLOADING
+LANG_POLISH         "Pobieranie:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_POLISH         "Pozostały czas:"
+
+REFERENCE           TRANS_RATE
+LANG_POLISH         "Szyb. trans:"
+
+REFERENCE           ESTIMATING
+LANG_POLISH         "szacowanie"
+
+REFERENCE           OF
+LANG_POLISH         "z"
+
+REFERENCE           COPIED
+LANG_POLISH         "skopiowano"
+
+REFERENCE           BADSERVERADDRESS
+LANG_POLISH         "Zły adres serwera."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_POLISH         "Zły klucz CD."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_POLISH         "Koniec połączenia z serwerem."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_POLISH         "Zabezpiecz. hasłem"
+
+REFERENCE           FAVORITEINLIST
+LANG_POLISH         "Serwer jest już w ulubionych."
+
+REFERENCE           SV_INFO_PURE
+LANG_POLISH         "Czysty serwer"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_POLISH         "Nazwa serwera jest pusta."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_POLISH         "Adres serwera jest pusty."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_POLISH         "Anty Lag"
+
+REFERENCE           SV_INFO_VOICE
+LANG_POLISH         "Głos"
+
+REFERENCE           TRANSMITERROR
+LANG_POLISH         "Rozłączono z powodu błędu transmisji."
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_POLISH         "Dotarłeś do punktu kontrolnego."
+
+REFERENCE           HOSTUNREACH
+LANG_POLISH         "Host nie odpowiada"
+
+REFERENCE           MATCHENDED
+LANG_POLISH         "Starcie zakończone"
+
+REFERENCE           LOSTCONNECTION
+LANG_POLISH         "Połączenie sieciowe przerwane."
+
+ENDMARKER

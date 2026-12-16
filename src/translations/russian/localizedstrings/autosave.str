@@ -1,0 +1,372 @@
+// Russian translation of CoD2 autosave.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TRAINING
+LANG_RUSSIAN        "Обращение со взрывчаткой"
+
+REFERENCE           PATHFINDER
+LANG_RUSSIAN        "В путь"
+
+REFERENCE           BURNVILLE
+LANG_RUSSIAN        "В доме"
+
+REFERENCE           BURNVILLE2
+LANG_RUSSIAN        "Броневик"
+
+REFERENCE           BURNVILLE3
+LANG_RUSSIAN        "Через дома"
+
+REFERENCE           BURNVILLE4
+LANG_RUSSIAN        "Церковь"
+
+REFERENCE           BURNVILLE5
+LANG_RUSSIAN        "Зенитки"
+
+REFERENCE           BURNVILLE6
+LANG_RUSSIAN        "Последний рывок"
+
+REFERENCE           TRUCKRIDE
+LANG_RUSSIAN        "На грузовике"
+
+REFERENCE           TRUCKRIDE1
+LANG_RUSSIAN        "Мост"
+
+REFERENCE           TRUCKRIDE2
+LANG_RUSSIAN        "Мотоциклы"
+
+REFERENCE           AIRFIELD
+LANG_RUSSIAN        "Аэродром"
+
+REFERENCE           AIRFIELD1
+LANG_RUSSIAN        "Отвлечь противника"
+
+REFERENCE           CARRIDE
+LANG_RUSSIAN        "За заставой"
+
+REFERENCE           CARRIDE1
+LANG_RUSSIAN        "На подходе к городу"
+
+REFERENCE           CARRIDE2
+LANG_RUSSIAN        "Машина захвачена"
+
+REFERENCE           CARRIDE3
+LANG_RUSSIAN        "Отъезд в штаб"
+
+REFERENCE           BRECOURT
+LANG_RUSSIAN        "Заход с фланга"
+
+REFERENCE           BRECOURT1
+LANG_RUSSIAN        "В окопах"
+
+REFERENCE           BRECOURT2
+LANG_RUSSIAN        "Немецкие бункеры"
+
+REFERENCE           BRECOURT3
+LANG_RUSSIAN        "Есть взрывчатка"
+
+REFERENCE           BRECOURT4
+LANG_RUSSIAN        "Немцы отступают"
+
+REFERENCE           CHATEAU
+LANG_RUSSIAN        "Замок"
+
+REFERENCE           POWOUTSKIRTS
+LANG_RUSSIAN        "Наружу"
+
+REFERENCE           PNIGHT
+LANG_RUSSIAN        "После высадки"
+
+REFERENCE           PNIGHT1
+LANG_RUSSIAN        "Укрепление захвачено"
+
+REFERENCE           PNIGHT2
+LANG_RUSSIAN        "Новые приказы"
+
+REFERENCE           PDAY
+LANG_RUSSIAN        "Оборона моста"
+
+REFERENCE           PDAY2
+LANG_RUSSIAN        "Бой у моста"
+
+REFERENCE           PDAY3
+LANG_RUSSIAN        "Остановить танки"
+
+REFERENCE           PDAY4
+LANG_RUSSIAN        "Танк уничтожен"
+
+REFERENCE           PDAY5
+LANG_RUSSIAN        "Танк взорван"
+
+REFERENCE           DAM
+LANG_RUSSIAN        "Дамба"
+
+REFERENCE           DAM2
+LANG_RUSSIAN        "Вход на дамбу"
+
+REFERENCE           DAM3
+LANG_RUSSIAN        "Зал управления"
+
+REFERENCE           DAM4
+LANG_RUSSIAN        "Под турбинами"
+
+REFERENCE           DAM5
+LANG_RUSSIAN        "У подошвы дамбы"
+
+REFERENCE           DAM6
+LANG_RUSSIAN        "Возвращение"
+
+REFERENCE           DAM7
+LANG_RUSSIAN        "Выход из туннеля"
+
+REFERENCE           DAM8
+LANG_RUSSIAN        "Второй лифт"
+
+REFERENCE           DAM9
+LANG_RUSSIAN        "Снова в зал управления"
+
+REFERENCE           DAM10
+LANG_RUSSIAN        "На гребне дамбы"
+
+REFERENCE           SHIP
+LANG_RUSSIAN        "На борт"
+
+REFERENCE           SHIP1
+LANG_RUSSIAN        "Арсенал"
+
+REFERENCE           SHIP2
+LANG_RUSSIAN        "С нижних палуб"
+
+REFERENCE           SHIP3
+LANG_RUSSIAN        "Побег"
+
+REFERENCE           STALINGRAD
+LANG_RUSSIAN        "В лодке"
+
+REFERENCE           REDS
+LANG_RUSSIAN        "Смертельная опасность"
+
+REFERENCE           REDS1
+LANG_RUSSIAN        "Из комнаты в комнату"
+
+REFERENCE           REDS2
+LANG_RUSSIAN        "Снайперское гнездо"
+
+REFERENCE           REDS3
+LANG_RUSSIAN        "На станцию"
+
+REFERENCE           REDS4
+LANG_RUSSIAN        "Руины Сталинграда"
+
+REFERENCE           PAVLOV
+LANG_RUSSIAN        "Вражеский снайпер"
+
+REFERENCE           PAVLOV1
+LANG_RUSSIAN        "У стены"
+
+REFERENCE           PAVLOV2
+LANG_RUSSIAN        "Дом Павлова"
+
+REFERENCE           PAVLOV3
+LANG_RUSSIAN        "Силы на исходе"
+
+REFERENCE           PAVLOV4
+LANG_RUSSIAN        "Остаться в живых"
+
+REFERENCE           FACTORY
+LANG_RUSSIAN        "Вход на завод"
+
+REFERENCE           FACTORY1
+LANG_RUSSIAN        "Над танками"
+
+REFERENCE           FACTORY2
+LANG_RUSSIAN        "У завода"
+
+REFERENCE           RAIL
+LANG_RUSSIAN        "У поездов"
+
+REFERENCE           RAIL1
+LANG_RUSSIAN        "Радиорубка"
+
+REFERENCE           TCOUNTRY
+LANG_RUSSIAN        "Наступление Т-34"
+
+REFERENCE           TCOUNTRY1
+LANG_RUSSIAN        "Наступление Т-34"
+
+REFERENCE           TCOUNTRY2
+LANG_RUSSIAN        "Танки уничтожены"
+
+REFERENCE           TTOWN
+LANG_RUSSIAN        "На подходе к городу"
+
+REFERENCE           TTOWN1
+LANG_RUSSIAN        "На подходе к городу"
+
+REFERENCE           TTOWN2
+LANG_RUSSIAN        "На мосту"
+
+REFERENCE           ROCKET
+LANG_RUSSIAN        "Первая зенитка уничтожена"
+
+REFERENCE           ROCKET1
+LANG_RUSSIAN        "Вторая зенитка уничтожена"
+
+REFERENCE           ROCKET2
+LANG_RUSSIAN        "Колонна уничтожена"
+
+REFERENCE           ROCKET3
+LANG_RUSSIAN        "Ракеты Фау-2 найдены"
+
+REFERENCE           ROCKET4
+LANG_RUSSIAN        "Ракеты Фау-2 заправлены"
+
+REFERENCE           BERLIN
+LANG_RUSSIAN        "Первая зенитка уничтожена"
+
+REFERENCE           BERLIN1
+LANG_RUSSIAN        "Удержать позицию"
+
+REFERENCE           BERLIN2
+LANG_RUSSIAN        "Штурм рейхстага"
+
+REFERENCE           BERLIN3
+LANG_RUSSIAN        "На крышу"
+
+REFERENCE           GAME
+LANG_RUSSIAN        "Начало игры"
+
+REFERENCE           NOGAME
+LANG_RUSSIAN        "Без имени"
+
+REFERENCE           LEVELSTART
+LANG_RUSSIAN        "Начало эпизода"
+
+REFERENCE           BRECOURT5
+LANG_RUSSIAN        "Три зенитки уничтожено"
+
+REFERENCE           BRECOURT6
+LANG_RUSSIAN        "На подходе к поместью"
+
+REFERENCE           TRAININGWEAP
+LANG_RUSSIAN        "Стрелковая подготовка"
+
+REFERENCE           AUTOSAVE
+LANG_RUSSIAN        "Автосохранение"
+
+REFERENCE           BRECOURT7
+LANG_RUSSIAN        "Найден второй пакет документов"
+
+REFERENCE           BRECOURT8
+LANG_RUSSIAN        "Последнее орудие"
+
+REFERENCE           BURNVILLE1
+LANG_RUSSIAN        "Пулеметные точки"
+
+REFERENCE           DAWNVILLE
+LANG_RUSSIAN        "Поиск укрытия"
+
+REFERENCE           DAWNVILLE1
+LANG_RUSSIAN        "За капитаном Фоули"
+
+REFERENCE           DAWNVILLE2
+LANG_RUSSIAN        "Фаустпатроны найдены"
+
+REFERENCE           DAWNVILLE3
+LANG_RUSSIAN        "Оборона церкви"
+
+REFERENCE           DAWNVILLE4
+LANG_RUSSIAN        "Северный подступ"
+
+REFERENCE           DAWNVILLE5
+LANG_RUSSIAN        "Защита северного подступа"
+
+REFERENCE           DAWNVILLE6
+LANG_RUSSIAN        "Отпор"
+
+REFERENCE           DAWNVILLE7
+LANG_RUSSIAN        "К минометам"
+
+REFERENCE           DAWNVILLE8
+LANG_RUSSIAN        "В окопах"
+
+REFERENCE           POWCAMP
+LANG_RUSSIAN        "Возле лагеря"
+
+REFERENCE           POWCAMP1
+LANG_RUSSIAN        "У вышки"
+
+REFERENCE           POWCAMP2
+LANG_RUSSIAN        "Во дворе"
+
+REFERENCE           POWCAMP3
+LANG_RUSSIAN        "На кухне"
+
+REFERENCE           POWCAMP4
+LANG_RUSSIAN        "Сопровождение Инграма"
+
+REFERENCE           POWCAMP5
+LANG_RUSSIAN        "Выход из кухни"
+
+REFERENCE           POWCAMP6
+LANG_RUSSIAN        "Назад к вышке"
+
+REFERENCE           POWCAMP7
+LANG_RUSSIAN        "К грузовику"
+
+REFERENCE           SEWER
+LANG_RUSSIAN        "Вход в зал"
+
+REFERENCE           SEWER1
+LANG_RUSSIAN        "Мимо снайперов"
+
+REFERENCE           SEWER2
+LANG_RUSSIAN        "На нижний уровень"
+
+REFERENCE           SEWER3
+LANG_RUSSIAN        "У командного пункта"
+
+REFERENCE           SEWER4
+LANG_RUSSIAN        "В развалинах"
+
+REFERENCE           SEWER5
+LANG_RUSSIAN        "Конец битвы"
+
+REFERENCE           TRAINSTATION
+LANG_RUSSIAN        "У мостиков"
+
+REFERENCE           TRAINSTATION1
+LANG_RUSSIAN        "Лестница"
+
+REFERENCE           TRAINSTATION2
+LANG_RUSSIAN        "Вход в здание"
+
+REFERENCE           TRAINSTATION3
+LANG_RUSSIAN        "Из окопов"
+
+REFERENCE           HURTGEN
+LANG_RUSSIAN        "Союзники"
+
+REFERENCE           HURTGEN1
+LANG_RUSSIAN        "Поиск документов"
+
+REFERENCE           HURTGEN2
+LANG_RUSSIAN        "Документы найдены"
+
+REFERENCE           STALINGRAD1
+LANG_RUSSIAN        "Пристань"
+
+REFERENCE           STALINGRAD2
+LANG_RUSSIAN        "В бой"
+
+REFERENCE           STALINGRAD3
+LANG_RUSSIAN        "Снайпер идет первым"
+
+REFERENCE           PATHFINDER1
+LANG_RUSSIAN        "Вызов подкрепления"
+
+REFERENCE           PATHFINDER2
+LANG_RUSSIAN        "Прорыв"
+
+ENDMARKER

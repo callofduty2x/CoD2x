@@ -1,0 +1,21 @@
+// Polish translation of CoD2 elalamein.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ASSIST_TANKS_SQUADS_IN
+LANG_POLISH         "Pomóż brytyjskim czołgom w przełamaniu linii pod El Alamein."
+
+REFERENCE           FOLLOW_THE_TANKS_ACROSS
+LANG_POLISH         "Podążaj doliną za czołgami."
+
+REFERENCE           CLEAR_THE_ENEMY_BARRACKS
+LANG_POLISH         "Oczyść nieprzyjacielskie koszary."
+
+REFERENCE           MEET_WITH_CAPTAIN_PRICE
+LANG_POLISH         "Znajdź radio w jednym z budynków."
+
+REFERENCE           SECURE_THE_VILLAGE_USING
+LANG_POLISH         "Zajmij nieprzyjacielski posterunek łączności."
+
+ENDMARKER

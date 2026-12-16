@@ -1,0 +1,138 @@
+// Turkish translation of CoD2 cgame.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_TURKISH        "İzleyiciyken sesli sohbet yapamazsın."
+
+REFERENCE           SPECTATOR
+LANG_TURKISH        "İZLEYİCİ"
+
+REFERENCE           COMPLAINTFILED
+LANG_TURKISH        "Şikayetin kaydedildi"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_TURKISH        "Şikayet reddedildi"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_TURKISH        "Sunucu sahibi şikayet edilemez"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_TURKISH        "Sunucu sahibi seni öldürdü (dost ateşi)"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_TURKISH        "&&1 adlı oyuncu dost ateşi nedeniyle şikayet edilsin mi?"
+
+REFERENCE           PRESSYESNO
+LANG_TURKISH        "EVET için '&&1', HAYIR için '&&2' tuşuna bas"
+
+REFERENCE           VOTE
+LANG_TURKISH        "OYLAMA"
+
+REFERENCE           YES
+LANG_TURKISH        "EVET"
+
+REFERENCE           NO
+LANG_TURKISH        "HAYIR"
+
+REFERENCE           FOLLOWING
+LANG_TURKISH        "izleniyor"
+
+REFERENCE           YOUKILLED
+LANG_TURKISH        "Öldürdüğün: &&1"
+
+REFERENCE           TEAMMATE
+LANG_TURKISH        "TAKIM ARKADAŞI"
+
+REFERENCE           UNKNOWN
+LANG_TURKISH        "bilinmeyen"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_TURKISH        "Görev Hedefleri"
+
+REFERENCE           PAUSED
+LANG_TURKISH        "Duraklatıldı"
+
+REFERENCE           PLAYERRENAMES
+LANG_TURKISH        "yeni adı:"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_TURKISH        "Bağlantı Kesildi"
+
+REFERENCE           SB_PLAYER
+LANG_TURKISH        "&&1 oyuncu"
+
+REFERENCE           SB_PLAYERS
+LANG_TURKISH        "&&1 oyuncu"
+
+REFERENCE           SPECTATORS
+LANG_TURKISH        "İzleyiciler"
+
+REFERENCE           SB_SCORE
+LANG_TURKISH        "Skor"
+
+REFERENCE           SB_DEATHS
+LANG_TURKISH        "Ölüm"
+
+REFERENCE           FOR
+LANG_TURKISH        "için"
+
+REFERENCE           DIED
+LANG_TURKISH        "öldü"
+
+REFERENCE           MELEE
+LANG_TURKISH        "yakın dövüş"
+
+REFERENCE           SUICIDE
+LANG_TURKISH        "intihar"
+
+REFERENCE           FALLING
+LANG_TURKISH        "düşme"
+
+REFERENCE           CRUSH
+LANG_TURKISH        "ezilme"
+
+REFERENCE           DROWN
+LANG_TURKISH        "boğulma"
+
+REFERENCE           SLIME
+LANG_TURKISH        "asit"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_TURKISH        "Sunucunun yeni haritayı yüklemesi bekleniyor"
+
+REFERENCE           HEAD_SHOT
+LANG_TURKISH        "kafadan vuruş"
+
+REFERENCE           PRONE_BLOCKED
+LANG_TURKISH        "Yere Yatılamıyor"
+
+REFERENCE           HEALTH
+LANG_TURKISH        "Sağlık"
+
+REFERENCE           LISTENSERVER
+LANG_TURKISH        "Yerel Sunucu"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_TURKISH        "Bu silahın geçilebilecek ikinci bir modu yok."
+
+REFERENCE           YOUWEREKILLED
+LANG_TURKISH        "Seni öldüren: &&1"
+
+REFERENCE           NOW_SAVING
+LANG_TURKISH        "Kaydediliyor..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_TURKISH        "Kaydet ve çık"
+
+REFERENCE           SAVE_WARNING
+LANG_TURKISH        "Şimdi kaydedersen son kontrol noktasından \nbu yana yaptığın ilerlemeyi kaybedeceksin. \n\nKaydetmeye devam edilsin mi?"
+
+REFERENCE           RESTART_WARNING
+LANG_TURKISH        "Şimdi yeniden başlatırsan bu görevde \nyaptığın tüm ilerlemeyi \nkaybedeceksin\n\nYeniden başlatılsın mı?"
+
+REFERENCE           SAVE_VICTORY
+LANG_TURKISH        "Oyun ilerlemeni kaydetmek ister misin?"
+
+ENDMARKER

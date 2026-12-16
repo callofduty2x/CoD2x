@@ -1,0 +1,4773 @@
+// Italian translation of CoD2 subtitle.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ALAMEIN_BS1_BATTALIONHELP
+LANG_ITALIAN        "Il battaglione ha detto che vi serve aiuto."
+
+REFERENCE           ALAMEIN_BS1_HOUSEISCLEAR
+LANG_ITALIAN        "La casa è sgombra!"
+
+REFERENCE           ALAMEIN_BS1_MACHINEGUNNEST
+LANG_ITALIAN        "Un nido di mitragliatrici!"
+
+REFERENCE           ALAMEIN_BS2_CLEAR
+LANG_ITALIAN        "Sgombra!"
+
+REFERENCE           ALAMEIN_BS2_JERRYWINDOW
+LANG_ITALIAN        "Tedeschi a quella finestra!"
+
+REFERENCE           ALAMEIN_BS2_KNOCKOUTMOTARS
+LANG_ITALIAN        "Annientare le squadre mortai!"
+
+REFERENCE           ALAMEIN_BS3_CLEARHERE
+LANG_ITALIAN        "Qui è libero!"
+
+REFERENCE           ALAMEIN_BS3_KEEPMOVING
+LANG_ITALIAN        "Muoviti!"
+
+REFERENCE           ALAMEIN_BS3_MGONRIDGE
+LANG_ITALIAN        "MG sulla cresta!"
+
+REFERENCE           ALAMEIN_BS3_PANZERTANK
+LANG_ITALIAN        "Panzer!"
+
+REFERENCE           ALAMEIN_BS3_REPLACEMENTS
+LANG_ITALIAN        "Arrivano i rinforzi!"
+
+REFERENCE           ALAMEIN_HQR_BLOODYFINDWORKEND
+LANG_ITALIAN        "(radio) Riceverete nuovi ordini alle 09:00 su questa frequenza. Fino ad allora, gli uomini possono riposarsi. Qui divisione, passo e chiudo."
+
+REFERENCE           ALAMEIN_HQR_BLOODYFINEWORK
+LANG_ITALIAN        "(radio) Ottimo lavoro, sergente Davis! Di questo passo, saremo a Tobruk entro la fine della settimana! "
+
+REFERENCE           ALAMEIN_PRC_ACROSSTHISVALLEY
+LANG_ITALIAN        "Attraversate la valle e scendete nelle trincee in fretta! Usate i carri come scudo."
+
+REFERENCE           ALAMEIN_PRC_AHEADOFTANKS
+LANG_ITALIAN        "Attraversate la valle e scendete nelle trincee in fretta! Usate i carri come scudo."
+
+REFERENCE           ALAMEIN_PRC_CAREFULMINEFIELDS
+LANG_ITALIAN        "Attenzione ai campi minati!"
+
+REFERENCE           ALAMEIN_PRC_CLEARBUILDINGS
+LANG_ITALIAN        "Ripulite quegli edifici! Presto!"
+
+REFERENCE           ALAMEIN_PRC_CLEARHOUSE
+LANG_ITALIAN        "Ripulite la casa!"
+
+REFERENCE           ALAMEIN_PRC_CLEAROUTBARRACKS
+LANG_ITALIAN        "Radunarsi! Dobbiamo ripulire la caserma!"
+
+REFERENCE           ALAMEIN_PRC_CMONBOYS
+LANG_ITALIAN        "Forza, ragazzi!"
+
+REFERENCE           ALAMEIN_PRC_DESTROYLORRY
+LANG_ITALIAN        "Distruggi quel camion!"
+
+REFERENCE           ALAMEIN_PRC_ELIMINATEPOSITION
+LANG_ITALIAN        "Elimina quella postazione anticarro!"
+
+REFERENCE           ALAMEIN_PRC_ENEMYPANZERS
+LANG_ITALIAN        "Panzer nemici sulla cresta!"
+
+REFERENCE           ALAMEIN_PRC_FIREONVEHICLE
+LANG_ITALIAN        "Spara su quel veicolo!"
+
+REFERENCE           ALAMEIN_PRC_GETINTOBUNKER
+LANG_ITALIAN        "Davis! Entra nel bunker e ferma quel cannone!"
+
+REFERENCE           ALAMEIN_PRC_GETTOTRENCHLINE
+LANG_ITALIAN        "Quando avremo raggiunto la linea, scendete nelle trincee e fate tacere quei cannoni anticarro il prima possibile."
+
+REFERENCE           ALAMEIN_PRC_GRENADEMG
+LANG_ITALIAN        "Una granata su quell'MG!"
+
+REFERENCE           ALAMEIN_PRC_GRENADEWINDOW
+LANG_ITALIAN        "Una granata alla finestra!"
+
+REFERENCE           ALAMEIN_PRC_HEREREPLACEMENTS
+LANG_ITALIAN        "Ecco i rinforzi!"
+
+REFERENCE           ALAMEIN_PRC_HOLDFORARTILLERY
+LANG_ITALIAN        "Aspettate il fuoco di sbarramento!"
+
+REFERENCE           ALAMEIN_PRC_HOLDUP
+LANG_ITALIAN        "Fermi! C'è un'altra trincea sulla prossima cresta."
+
+REFERENCE           ALAMEIN_PRC_INCOMINGJERRIES
+LANG_ITALIAN        "Tedeschi in arrivo!"
+
+REFERENCE           ALAMEIN_PRC_INTOTHETUNNEL
+LANG_ITALIAN        "Nella galleria, forza!"
+
+REFERENCE           ALAMEIN_PRC_KNOCKOUTMG
+LANG_ITALIAN        "Annienta quella MG!"
+
+REFERENCE           ALAMEIN_PRC_LETSGO
+LANG_ITALIAN        "Annienta quella MG!"
+
+REFERENCE           ALAMEIN_PRC_LOOKFORSIGNS
+LANG_ITALIAN        "Attenzione ai segnali!"
+
+REFERENCE           ALAMEIN_PRC_MACHINEGUN
+LANG_ITALIAN        "Attenzione! C'è una mitragliatrice!"
+
+REFERENCE           ALAMEIN_PRC_MINEFIELDS
+LANG_ITALIAN        "Occhio ai campi minati!"
+
+REFERENCE           ALAMEIN_PRC_MINESUPAHEAD
+LANG_ITALIAN        "Campi minati di fronte!"
+
+REFERENCE           ALAMEIN_PRC_MORTARS
+LANG_ITALIAN        "Mortai! Avanti! Non vi fermate!"
+
+REFERENCE           ALAMEIN_PRC_MOVE
+LANG_ITALIAN        "Non devono riuscire a puntarvi!"
+
+REFERENCE           ALAMEIN_PRC_NOSTOPPING
+LANG_ITALIAN        "Non fermarti!"
+
+REFERENCE           ALAMEIN_PRC_ONTOTHERALLYPOINT
+LANG_ITALIAN        "Bene! Proseguite verso il punto di raduno."
+
+REFERENCE           ALAMEIN_PRC_ONTOTHEVILLAGE
+LANG_ITALIAN        "Bene! Proseguite verso il villaggio."
+
+REFERENCE           ALAMEIN_PRC_ORDERSTOLEAD
+LANG_ITALIAN        "Bene! Proseguite verso il villaggio."
+
+REFERENCE           ALAMEIN_PRC_PANZERTANK
+LANG_ITALIAN        "Un Panzer! Usate il cannone da campo in quella fossa!"
+
+REFERENCE           ALAMEIN_PRC_PINEAPPLE
+LANG_ITALIAN        "Lancia una granata su quell'MG!"
+
+REFERENCE           ALAMEIN_PRC_PLANTSOMEEXPLOSIVES
+LANG_ITALIAN        "Piazzate gli esplosivi sulla porta di quel bunker."
+
+REFERENCE           ALAMEIN_PRC_RALLYPOINT
+LANG_ITALIAN        "Quegli edifici sono il punto di raduno!"
+
+REFERENCE           ALAMEIN_PRC_SECUREBUILDINGS
+LANG_ITALIAN        "Ripulite gli edifici!"
+
+REFERENCE           ALAMEIN_PRC_SENTYOUGUYS
+LANG_ITALIAN        "E hanno mandato voi?"
+
+REFERENCE           ALAMEIN_PRC_SHOWSOVER
+LANG_ITALIAN        "E hanno mandato voi?"
+
+REFERENCE           ALAMEIN_PRC_SILENCEANTITANKGUN
+LANG_ITALIAN        "Fa' tacere quell'anticarro!"
+
+REFERENCE           ALAMEIN_PRC_SILENCEGUN
+LANG_ITALIAN        "Fa' tacere quel cannone!"
+
+REFERENCE           ALAMEIN_PRC_SIXPERTANK
+LANG_ITALIAN        "Dividetevi in gruppi di sei per carro!"
+
+REFERENCE           ALAMEIN_PRC_SPLITINTOGROUPS
+LANG_ITALIAN        "Dividetevi in gruppi di sei per carro!"
+
+REFERENCE           ALAMEIN_PRC_STAYWITHTANKS
+LANG_ITALIAN        "Andiamo! Restate coi carri."
+
+REFERENCE           ALAMEIN_PRC_STOPYOUREDEAD
+LANG_ITALIAN        "Se ti fermi adesso, sei morto!"
+
+REFERENCE           ALAMEIN_PRC_SUPPRESSLORRY
+LANG_ITALIAN        "Elimina quel camion!"
+
+REFERENCE           ALAMEIN_PRC_TAKEOUTANTITANK
+LANG_ITALIAN        "Distruggi la postazione anticarro!"
+
+REFERENCE           ALAMEIN_PRC_THISISIT
+LANG_ITALIAN        "Ci siamo!"
+
+REFERENCE           ALAMEIN_PRC_THRUTHISTUNNEL
+LANG_ITALIAN        "Davis! Inseguiamo i crucchi in questa galleria. Raggiungeremo i carri dall'altra parte."
+
+REFERENCE           ALAMEIN_PRC_USEANTITANK
+LANG_ITALIAN        "Usate il cannone anticarro!"
+
+REFERENCE           ALAMEIN_PRC_USETANKSCOVER
+LANG_ITALIAN        "Usate i carri come scudo, mentre avanziamo!"
+
+REFERENCE           ALAMEIN_PRC_WAITFORGUNS
+LANG_ITALIAN        "Aspettate i cannoni!"
+
+REFERENCE           ALAMEIN_PRC_WATCHFORMINES
+LANG_ITALIAN        "Occhio alle mine!"
+
+REFERENCE           ALAMEIN_PRC_WELLCOMEON
+LANG_ITALIAN        "Venite, allora."
+
+REFERENCE           ALAMEIN_PRC_WELLDONEBOYS
+LANG_ITALIAN        "Bravi, ragazzi! Avete dato una bella lezione a Rommel."
+
+REFERENCE           ALAMEIN_PRC_WELLDONELADS
+LANG_ITALIAN        "Ben fatto, ragazzi."
+
+REFERENCE           ALAMEIN_PRC_WIRELESSRADIO
+LANG_ITALIAN        "Sergente Davis. Cerca una radio in quegli edifici e contatta il comando: di' ai ragazzi di Monty che abbiamo ripulito il punto di raduno."
+
+REFERENCE           ALAMEIN_PRI_SCHRECKTRENCH1
+LANG_ITALIAN        "Davis! Ci sono dei Panzerschreck nelle trincee! Usali per distruggere i carri!"
+
+REFERENCE           ALAMEIN_PRI_SCHRECKTRENCH2
+LANG_ITALIAN        "Davis! Afferra un Panzerschreck dalle trincee e distruggi quei carri!"
+
+REFERENCE           ALAMEIN_PRI_USEFLAKNORTH1
+LANG_ITALIAN        "Sergente Davis! Vai al cannone Flak a nord e fai fuori quei carri!"
+
+REFERENCE           ALAMEIN_PRI_USEFLAKSOUTH2
+LANG_ITALIAN        "Sergente Davis! Vai al cannone Flak a sud e fai fuori quei carri!"
+
+REFERENCE           BELTOT_BS1_LAUNCHINGCOUNTER
+LANG_ITALIAN        "Ehi! I crucchi stanno lanciando un contrattacco! Dobbiamo scendere e fermarli!"
+
+REFERENCE           BELTOT_BS1_MORTARCREW
+LANG_ITALIAN        "Squadra mortai! Esattamente al centro di quel rudere! Facciamogliela vedere!"
+
+REFERENCE           BELTOT_BS1_SAYWESLOT
+LANG_ITALIAN        "Io dico che dovremmo ucciderli tutti."
+
+REFERENCE           BELTOT_BS1_WHATEVERYOUSAY
+LANG_ITALIAN        "Come desidera, signore..."
+
+REFERENCE           BELTOT_BS3_ACROSSTHESERUINS
+LANG_ITALIAN        "Dobbiamo raggiungere le case al di là delle rovine! Usa le macerie come riparo!"
+
+REFERENCE           BELTOT_GI2_DONTSHOOTPLEASE
+LANG_ITALIAN        "Non sparate, vi prego! Non sparate! Ci sono dei feriti!"
+
+REFERENCE           BELTOT_MCG_ALMOSTGOTBUGGER
+LANG_ITALIAN        "Ci sono quasi... fatto! Porca vacca! Davis, tieni duro! Ora si balla..."
+
+REFERENCE           BELTOT_MCG_ARMORSTOOTHICK
+LANG_ITALIAN        "La corazza è troppo spessa! Colpiscilo ancora!"
+
+REFERENCE           BELTOT_MCG_BLOODYHELL
+LANG_ITALIAN        "Dannazione, un Tiger! Siamo spacciati!"
+
+REFERENCE           BELTOT_MCG_CMONANOTHERONE
+LANG_ITALIAN        "Coraggio! Regala un altro confetto a quel bastardo!"
+
+REFERENCE           BELTOT_MCG_COUNTER
+LANG_ITALIAN        "Davis, i Tedeschi contrattaccano! Apri il fuoco!"
+
+REFERENCE           BELTOT_MCG_DAMNTHISLORRY
+LANG_ITALIAN        "Dannato camion! È tutto incasinato! Muoviti maledizione!"
+
+REFERENCE           BELTOT_MCG_DAVISTAKEOUT
+LANG_ITALIAN        "Davis! Usa i Panzerschreck e fai saltare quel Tiger!"
+
+REFERENCE           BELTOT_MCG_FOLLOW
+LANG_ITALIAN        "Davis, il camion è di qua!"
+
+REFERENCE           BELTOT_MCG_FOLLOW2
+LANG_ITALIAN        "Sergente Davis, il camion è da questa parte!"
+
+REFERENCE           BELTOT_MCG_FOLLOW3
+LANG_ITALIAN        "Davis, dobbiamo arrivare al camion! Seguimi!"
+
+REFERENCE           BELTOT_MCG_FOLLOW4
+LANG_ITALIAN        "Davis, di qua!"
+
+REFERENCE           BELTOT_MCG_FOLLOW5
+LANG_ITALIAN        "Davis, da questa parte!"
+
+REFERENCE           BELTOT_MCG_IDOSIR
+LANG_ITALIAN        "Sissignore."
+
+REFERENCE           BELTOT_MCG_JUMPINBACK
+LANG_ITALIAN        "Forza, Davis! Monta dietro e coprimi!"
+
+REFERENCE           BELTOT_MCG_LOOKSINGOODSHAPE
+LANG_ITALIAN        "Uhm... Sembra in buono stato. I crucchi sono stati così gentili da lasciarci una tanica di carburante!"
+
+REFERENCE           BELTOT_MCG_NOTGONNAFIT
+LANG_ITALIAN        "Non passeremo mai per quel cancello! Devo tornare indietro! Tieniti forte!"
+
+REFERENCE           BELTOT_MCG_PANZERSCHRECK
+LANG_ITALIAN        "Prendi un Panzerschreck e distruggi quel carro!"
+
+REFERENCE           BELTOT_MCG_WEMADEIT
+LANG_ITALIAN        "Non ci credo: ce l'abbiamo fatta! Era un carro dannatamente grosso! Davis, ottimo lavoro! Ti devo un favore. Al diavolo, anche due!"
+
+REFERENCE           BELTOT_MCG_WILLDOSIR
+LANG_ITALIAN        "Sarà fatto. Davis, controlla la tua roba. Potrebbero essercene altri: la guerra non finisce solo perché abbiamo vinto uno scontro."
+
+REFERENCE           BELTOT_MCG_YESSIR
+LANG_ITALIAN        "Sarà fatto. Davis, controlla la tua roba. Potrebbero essercene altri: la guerra non finisce solo perché abbiamo vinto uno scontro."
+
+REFERENCE           BELTOT_PRICE_ALMOSTENVYBLOKES
+LANG_ITALIAN        "Ben fatto, sergente... Sai, Davis, quasi invidio quegli yankee: per quei poveri bastardi la guerra ormai è finita."
+
+REFERENCE           BELTOT_PRICE_ALMOSTENVYJERRIES
+LANG_ITALIAN        "Ben fatto, sergente... Sai, Davis, quasi invidio quegli yankee: per quei poveri bastardi la guerra ormai è finita."
+
+REFERENCE           BELTOT_PRICE_ALRIGHTCHAPS
+LANG_ITALIAN        "Tutto a posto, gente: ecco il camion! Carichiamoli!"
+
+REFERENCE           BELTOT_PRICE_DAVISCLEARSECOND
+LANG_ITALIAN        "Davis, libera il secondo piano! Da lassù dovrebbe essere più semplice colpire i crucchi!"
+
+REFERENCE           BELTOT_PRICE_DOOURPART
+LANG_ITALIAN        "Noi invece taglieremo per il frutteto e terremo impegnati i crucchi. Andiamo!"
+
+REFERENCE           BELTOT_PRICE_DOWNTHISROAD
+LANG_ITALIAN        "Ascoltate! MacGregor guiderà la 2a squadra giù per questa strada e attaccherà sul fianco destro."
+
+REFERENCE           BELTOT_PRICE_GETITWORKING
+LANG_ITALIAN        "Fatelo funzionare e portatelo qui. Sergente Davis, va' con MacGregor. Ci serve un mezzo per trasportare tutti gli yankee."
+
+REFERENCE           BELTOT_PRICE_GETOVERHERE
+LANG_ITALIAN        "MacGregor, vieni qui. Ricordi il camion tedesco che abbiamo superato a est?"
+
+REFERENCE           BELTOT_PRICE_GOWITHMAC
+LANG_ITALIAN        "MacGregor, vieni qui. Ricordi il camion tedesco che abbiamo superato a est?"
+
+REFERENCE           BELTOT_PRICE_HOLDFIRELADS
+LANG_ITALIAN        "Non sparate."
+
+REFERENCE           BELTOT_PRICE_JERRIEBASTARDSDONE
+LANG_ITALIAN        "Non sparate."
+
+REFERENCE           BELTOT_PRICE_MACGREGORANDBOYS
+LANG_ITALIAN        "MacGregor e i suoi facciano fuori quella mitragliatrice o siamo spacciati!"
+
+REFERENCE           BELTOT_PRICE_MACHINEGUNSDOWN
+LANG_ITALIAN        "Mitraglia eliminata! Forza, muoviamoci!"
+
+REFERENCE           BELTOT_PRICE_MG42ONSECONDFLOOR
+LANG_ITALIAN        "Al riparo! C'è una MG42 al secondo piano! Dove diavolo è MacGregor?!?"
+
+REFERENCE           BELTOT_PRICE_MORTARINSIDEBUILDING
+LANG_ITALIAN        "Un mortaio! Tutti dentro quell'edificio!"
+
+REFERENCE           BELTOT_PRICE_TAKEOUTMORTARS
+LANG_ITALIAN        "Dobbiamo sbarazzarci di quei mortai!"
+
+REFERENCE           BELTOT_PRICE_THATSANORDER
+LANG_ITALIAN        "Non sparate! È un ordine!"
+
+REFERENCE           BELTOT_PRICE_THISPLAN
+LANG_ITALIAN        "Non sparate! È un ordine!"
+
+REFERENCE           BERGSTEIN_GR1_JERRIESBY88
+LANG_ITALIAN        "Crucchi vicini all'88!"
+
+REFERENCE           BERGSTEIN_GR1_LOOKOUTMG42
+LANG_ITALIAN        "Occhio! MG42!"
+
+REFERENCE           BERGSTEIN_GR1_YESSIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           BERGSTEIN_GR2_AGAINSTUS
+LANG_ITALIAN        "Usano l'88 contro di noi! "
+
+REFERENCE           BERGSTEIN_GR2_GETDOWNSTAIRS
+LANG_ITALIAN        "Di sotto! Al riparo!"
+
+REFERENCE           BERGSTEIN_GR2_MG42GETBACK
+LANG_ITALIAN        "MG42! Indietro!"
+
+REFERENCE           BERGSTEIN_GR5_CHURCHMORTAR
+LANG_ITALIAN        "Mortaio crucco nel cimitero!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP1
+LANG_ITALIAN        "3a squadra, sparpagliatevi!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP2
+LANG_ITALIAN        "Voglio qui la calibro .30!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP3
+LANG_ITALIAN        "Mettete delle guardie all'incrocio!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP4
+LANG_ITALIAN        "Cercate informazioni sui cadaveri!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP5
+LANG_ITALIAN        "Ripulite i fianchi!"
+
+REFERENCE           BERGSTEIN_RANGER_BACKUP6
+LANG_ITALIAN        "Soldato, ispezioniamo quel blocco stradale. Seguimi!"
+
+REFERENCE           BERGSTEIN_RND_ALRIGHTFELLAS
+LANG_ITALIAN        "Bene, gente! Dobbiamo stare qui ad aspettare gli altri. Attenti ai contrattacchi: la collina a nord è piena di crucchi! Domattina la scaleremo e li spazzeremo via."
+
+REFERENCE           BERGSTEIN_RND_BATTALIONWANTS
+LANG_ITALIAN        "Ascoltate! Il battaglione ci ordina di inchiodare il culo in cima a quella collina entro domani sera. Prima però eliminare i crucchi da questa cittadina."
+
+REFERENCE           BERGSTEIN_RND_DONTSTOP
+LANG_ITALIAN        "Non fermatevi!"
+
+REFERENCE           BERGSTEIN_RND_FIRSTSQUAD
+LANG_ITALIAN        "Prima squadra! Radunarsi al blocco stradale!"
+
+REFERENCE           BERGSTEIN_RND_GOGOGO
+LANG_ITALIAN        "Via! Via! Via!"
+
+REFERENCE           BERGSTEIN_RND_GOODWORK
+LANG_ITALIAN        "Bene! Proseguiamo verso i mortai nemici a nord!"
+
+REFERENCE           BERGSTEIN_RND_GOTTACLEARCHURCH
+LANG_ITALIAN        "Dobbiamo ripulire la chiesa. Taylor, va' in testa!"
+
+REFERENCE           BERGSTEIN_RND_HEADSUP
+LANG_ITALIAN        "All'erta! Crucchi nel cimitero!"
+
+REFERENCE           BERGSTEIN_RND_HOUSECLEARED
+LANG_ITALIAN        "Casa ripulita, andiamo!"
+
+REFERENCE           BERGSTEIN_RND_HOUSEISCLEAR
+LANG_ITALIAN        "Questa casa è a posto, passiamo alla prossima!"
+
+REFERENCE           BERGSTEIN_RND_IWANTMORTARS
+LANG_ITALIAN        "Voglio che distruggiate quei mortai!"
+
+REFERENCE           BERGSTEIN_RND_KEEPMOVING
+LANG_ITALIAN        "Muoviti!"
+
+REFERENCE           BERGSTEIN_RND_LETSGOTAYLOR
+LANG_ITALIAN        "Andiamo, Taylor... muoviti."
+
+REFERENCE           BERGSTEIN_RND_LISTENUP
+LANG_ITALIAN        "Ascoltate! Ripuliamo questa casa."
+
+REFERENCE           BERGSTEIN_RND_MORTARS
+LANG_ITALIAN        "Mortai!"
+
+REFERENCE           BERGSTEIN_RND_NOW
+LANG_ITALIAN        "Ora!"
+
+REFERENCE           BERGSTEIN_RND_OKWECLEARED
+LANG_ITALIAN        "Bene, questa è ripulita!"
+
+REFERENCE           BERGSTEIN_RND_ONMYCOMMAND
+LANG_ITALIAN        "Al mio segnale, abbattete la porta e stendete i crucchi."
+
+REFERENCE           BERGSTEIN_RND_READY
+LANG_ITALIAN        "Pronti?"
+
+REFERENCE           BERGSTEIN_RND_ROADSBLOCKEDOFF
+LANG_ITALIAN        "Va bene. La strada è bloccata, dobbiamo tagliare a est. Andiamo."
+
+REFERENCE           BERGSTEIN_RND_SILENCEMORTARS
+LANG_ITALIAN        "Fermate quei mortai!"
+
+REFERENCE           BERGSTEIN_RND_SQUADMOVEUP
+LANG_ITALIAN        "Muoviamoci, squadra! Bel lavoro, Taylor."
+
+REFERENCE           BERGSTEIN_RND_TAKEOUTMG42
+LANG_ITALIAN        "Taylor, vai lì e neutralizza quel MG42."
+
+REFERENCE           BERGSTEIN_RND_THEYRESHOOTING
+LANG_ITALIAN        "Ci sparano con l'88!"
+
+REFERENCE           BREAKOUT_BRV2_UNDERSTOOD
+LANG_ITALIAN        "(radio) Ricevuto, King 6. Attenti: altre pattuglie nemiche si avvicinano al vostro settore! Copriteci i fianchi dal contrattacco tedesco! Dovete concederci tempo sufficiente a portare in salvo il resto della divisione! Passo e chiudo!"
+
+REFERENCE           BREAKOUT_BS2_IHEARDIT
+LANG_ITALIAN        "Lo Spitfire ha distrutto il loro carro! Era proprio ora, eh, ragazzi?"
+
+REFERENCE           BREAKOUT_BS2_LOOKSRETREATING
+LANG_ITALIAN        "Sembra che si ritirino!"
+
+REFERENCE           BREAKOUT_BS4_ANTITANKWEAPON
+LANG_ITALIAN        "Senza armi anticarro siamo spacciati!"
+
+REFERENCE           BREAKOUT_BS4_COMEBACKANYTIME
+LANG_ITALIAN        "Tornate quando volete, crucchi bastardi! Vi aspettiamo!"
+
+REFERENCE           BREAKOUT_BS4_HOWDOYOULOCK
+LANG_ITALIAN        "Una suora barbuta?!? Come la tieni sotto chiave, una suora barbuta?!?"
+
+REFERENCE           BREAKOUT_FRIENDLIESARRIVED
+LANG_ITALIAN        "Una suora barbuta?!? Come la tieni sotto chiave, una suora barbuta?!?"
+
+REFERENCE           BREAKOUT_LEFTFLANK_WARNING
+LANG_ITALIAN        "Maledizione! Altri Tedeschi si avvicinano da est!"
+
+REFERENCE           BREAKOUT_LEFTFLANK_WARNING2
+LANG_ITALIAN        "I crucchi si avvicinano dal fianco orientale! Ci serve aiuto!"
+
+REFERENCE           BREAKOUT_MCG_ALMOSTGOTIT
+LANG_ITALIAN        "Maledizione! Altri Tedeschi si avvicinano da est!"
+
+REFERENCE           BREAKOUT_MCG_BEARDEDNUN
+LANG_ITALIAN        "Maledizione! Altri Tedeschi si avvicinano da est!"
+
+REFERENCE           BREAKOUT_MCG_BEENHONOR
+LANG_ITALIAN        "Maledizione! Altri Tedeschi si avvicinano da est!"
+
+REFERENCE           BREAKOUT_MCG_GETREADY
+LANG_ITALIAN        "Arriveranno da sud! Trovate una buona posizione e state pronti!"
+
+REFERENCE           BREAKOUT_MCG_HALFTRACKSOUTH
+LANG_ITALIAN        "Semicingolato in arrivo da sud!"
+
+REFERENCE           BREAKOUT_MCG_HEARDITLADS
+LANG_ITALIAN        "Sentito, ragazzi! Assumete le posizioni difensive nella fattoria, presto!"
+
+REFERENCE           BREAKOUT_MCG_HOLDDAMMIT
+LANG_ITALIAN        "Mantenete la posizione, maledizione!"
+
+REFERENCE           BREAKOUT_MCG_INTHEHOUSE
+LANG_ITALIAN        "Sono in casa!"
+
+REFERENCE           BREAKOUT_MCG_JERRIESINCOMING
+LANG_ITALIAN        "Crucchi in arrivo! Diamogli una lezione! Fuoco!"
+
+REFERENCE           BREAKOUT_MCG_MORTARCREWS
+LANG_ITALIAN        "Annientate le squadre mortai!"
+
+REFERENCE           BREAKOUT_MCG_MOVEOUT
+LANG_ITALIAN        "Muoviamoci!"
+
+REFERENCE           BREAKOUT_MCG_SPITFIRE
+LANG_ITALIAN        "Lo Spitfire ha distrutto il loro carro! Era proprio ora, eh, ragazzi?"
+
+REFERENCE           BREAKOUT_MCG_STAYOFF
+LANG_ITALIAN        "Lo Spitfire ha distrutto il loro carro! Era proprio ora, eh, ragazzi?"
+
+REFERENCE           BREAKOUT_MCG_THERE
+LANG_ITALIAN        "Lo Spitfire ha distrutto il loro carro! Era proprio ora, eh, ragazzi?"
+
+REFERENCE           BREAKOUT_MCG_THEYREINSIDE
+LANG_ITALIAN        "Sono entrati!"
+
+REFERENCE           BREAKOUT_MCG_TIGERTANK
+LANG_ITALIAN        "Tiger!"
+
+REFERENCE           BREAKOUT_MCG_UHCAPTAIN
+LANG_ITALIAN        "Tiger!"
+
+REFERENCE           BREAKOUT_MCG_VERYCAREFULLY
+LANG_ITALIAN        "Con molta calma, ragazzi! Ora basta, muoviamoci!"
+
+REFERENCE           BREAKOUT_MCG_WHYDOI
+LANG_ITALIAN        "Con molta calma, ragazzi! Ora basta, muoviamoci!"
+
+REFERENCE           BREAKOUT_PRI_7THARMORED
+LANG_ITALIAN        "Ben fatto, ragazzi! Grazie al nostro lavoro su questo fianco, la 7a Divisione Corazzata ha risolto la situazione. Insomma, qui abbiamo finito: su, leviamo le tende."
+
+REFERENCE           BREAKOUT_PRI_ALRIGHTLADS
+LANG_ITALIAN        "Ben fatto, ragazzi! Grazie al nostro lavoro su questo fianco, la 7a Divisione Corazzata ha risolto la situazione. Insomma, qui abbiamo finito: su, leviamo le tende."
+
+REFERENCE           BREAKOUT_PRI_DESTROYTHATTIGER
+LANG_ITALIAN        "Ben fatto, ragazzi! Grazie al nostro lavoro su questo fianco, la 7a Divisione Corazzata ha risolto la situazione. Insomma, qui abbiamo finito: su, leviamo le tende."
+
+REFERENCE           BREAKOUT_PRI_DIGIN
+LANG_ITALIAN        "Sanno che siamo qui: tenete duro e combattete!"
+
+REFERENCE           BREAKOUT_PRI_DIRECTINGARTILLERY
+LANG_ITALIAN        "Sanno che siamo qui: tenete duro e combattete!"
+
+REFERENCE           BREAKOUT_PRI_EASYSTUFF
+LANG_ITALIAN        "La parte più semplice è passata! Quella grossa fattoria è il fulcro delle difese tedesche in questa zona! Dobbiamo occuparla!"
+
+REFERENCE           BREAKOUT_PRI_EXCELLENTDAVIS
+LANG_ITALIAN        "La parte più semplice è passata! Quella grossa fattoria è il fulcro delle difese tedesche in questa zona! Dobbiamo occuparla!"
+
+REFERENCE           BREAKOUT_PRI_GETITDONE
+LANG_ITALIAN        "La parte più semplice è passata! Quella grossa fattoria è il fulcro delle difese tedesche in questa zona! Dobbiamo occuparla!"
+
+REFERENCE           BREAKOUT_PRI_HALFTRACKFULL
+LANG_ITALIAN        "All'erta! Semicingolato pieno di crucchi!"
+
+REFERENCE           BREAKOUT_PRI_HOLDBLOODYGROUND
+LANG_ITALIAN        "Mantenete la dannata posizione, finché non arrivano i rinforzi! È un ordine!"
+
+REFERENCE           BREAKOUT_PRI_HOLDUPHERELADS
+LANG_ITALIAN        "Fermiamoci qui: dobbiamo trovare quei mortai e distruggerli. MacGregor, apri la porta di quel granaio!"
+
+REFERENCE           BREAKOUT_PRI_HOLDUPLADS
+LANG_ITALIAN        "Fermiamoci qui: dobbiamo trovare quei mortai e distruggerli. MacGregor, apri la porta di quel granaio!"
+
+REFERENCE           BREAKOUT_PRI_KEEPMOVING
+LANG_ITALIAN        "Muovetevi! Non fermatevi!"
+
+REFERENCE           BREAKOUT_PRI_KILLTANK
+LANG_ITALIAN        "Sergente Davis! Aggira il carro da sinistra e mettilo fuori uso! Presto!"
+
+REFERENCE           BREAKOUT_PRI_KILLTANKNAG
+LANG_ITALIAN        "Sergente Davis! Piazza gli esplosivi su quel carro! Vai!"
+
+REFERENCE           BREAKOUT_PRI_LIKEWISEPRIVATE
+LANG_ITALIAN        "Sergente Davis! Piazza gli esplosivi su quel carro! Vai!"
+
+REFERENCE           BREAKOUT_PRI_LORRYOFJERRIES
+LANG_ITALIAN        "Sergente Davis! Piazza gli esplosivi su quel carro! Vai!"
+
+REFERENCE           BREAKOUT_PRI_MACIWANTCHARGERS
+LANG_ITALIAN        "Sergente Davis! Piazza gli esplosivi su quel carro! Vai!"
+
+REFERENCE           BREAKOUT_PRI_MINDTHATHALFTRACK
+LANG_ITALIAN        "Pensate al semicingolato!"
+
+REFERENCE           BREAKOUT_PRI_MINDTHATPANZER
+LANG_ITALIAN        "Pensate al semicingolato!"
+
+REFERENCE           BREAKOUT_PRI_REGROUPLADS
+LANG_ITALIAN        "Raggruppatevi qui, sulla mia posizione! Muoversi!"
+
+REFERENCE           BREAKOUT_PRI_REGROUPONMY
+LANG_ITALIAN        "Raggruppatevi qui, sulla mia posizione! Muoversi!"
+
+REFERENCE           BREAKOUT_PRI_REGROUPOUTBACK
+LANG_ITALIAN        "Bene, andiamo! Raduniamoci!"
+
+REFERENCE           BREAKOUT_PRI_SOMUCHFOREASY
+LANG_ITALIAN        "Bene, andiamo! Raduniamoci!"
+
+REFERENCE           BREAKOUT_PRI_SPREADOUT
+LANG_ITALIAN        "Bene, andiamo! Raduniamoci!"
+
+REFERENCE           BREAKOUT_PRI_TAKECOVERBARN
+LANG_ITALIAN        "Al riparo! Nel granaio, presto!"
+
+REFERENCE           BREAKOUT_PRI_TAKEFIELDHQ
+LANG_ITALIAN        "Ben fatto, ragazzi! Forza, dobbiamo catturare quel comando a nord!"
+
+REFERENCE           BREAKOUT_PRI_TAKENOBJECTIVE
+LANG_ITALIAN        "King 6 a Easy 6: abbiamo preso l'obiettivo, passo!"
+
+REFERENCE           BREAKOUT_PRI_WATCHSTRUCTURES
+LANG_ITALIAN        "King 6 a Easy 6: abbiamo preso l'obiettivo, passo!"
+
+REFERENCE           BREAKOUT_PRI_WEDIDIT
+LANG_ITALIAN        "Ce l'abbiamo fatta! Un capolavoro, ragazzi!"
+
+REFERENCE           BREAKOUT_PRI_WHATISIT
+LANG_ITALIAN        "Ce l'abbiamo fatta! Un capolavoro, ragazzi!"
+
+REFERENCE           BREAKOUT_SMOKEATTACK_WARNING
+LANG_ITALIAN        "Una cortina fumogena! Non sparate se non avete un bersaglio! Ogni proiettile è prezioso!"
+
+REFERENCE           BRITISH_ARTY_BATTERYUNAVAIL
+LANG_ITALIAN        "Batteria non disponibile! Passo!"
+
+REFERENCE           BRITISH_ARTY_CANTFIREONTHAT
+LANG_ITALIAN        "Non possiamo sparargli ! Passo!"
+
+REFERENCE           BRITISH_ARTY_FRIENDLYCLOSE
+LANG_ITALIAN        "È troppo vicino alle posizioni alleate! Passo!"
+
+REFERENCE           BRITISH_ARTY_NOFIREAVAIL
+LANG_ITALIAN        "Colpi terminati. In attesa. Passo."
+
+REFERENCE           BRITISH_ARTY_NOMOREFIRES
+LANG_ITALIAN        "Colpi terminati! Passo!"
+
+REFERENCE           BRITISH_ARTY_NOTPROPERTARGET
+LANG_ITALIAN        "Non è un bersaglio valido! Passo!"
+
+REFERENCE           BRITISH_ARTY_NOTVALIDTARGET
+LANG_ITALIAN        "Quello non è un bersaglio valido! Passo!"
+
+REFERENCE           BRITISH_ARTY_ONTHEWAY
+LANG_ITALIAN        "In marcia, passo."
+
+REFERENCE           BRITISH_ARTY_REQUESTNEW
+LANG_ITALIAN        "Negativo, richiedo un nuovo bersaglio! Passo!"
+
+REFERENCE           BRITISH_ARTY_SHOTOVER
+LANG_ITALIAN        "Fuoco, passo."
+
+REFERENCE           BRITISH_ARTY_STANDBYRELOAD
+LANG_ITALIAN        "In attesa! La batteria sta ricaricando! Passo!"
+
+REFERENCE           BRITISH_ARTY_TOOCLOSE
+LANG_ITALIAN        "Negativo! Sei troppo vicino al bersaglio! Passo!"
+
+REFERENCE           BRITISH_ARTY_WAITFORRELOAD
+LANG_ITALIAN        "In attesa di ricarica, passo!"
+
+REFERENCE           BRITISH_ARTY_YOUREMAD
+LANG_ITALIAN        "Sei pazzo! Ci sono degli alleati  vicino al bersaglio! Passo!"
+
+REFERENCE           CITYHALL_RS2_COUNTERATTACK
+LANG_ITALIAN        "Un contrattacco!"
+
+REFERENCE           CITYHALL_VSK_ATALLCOSTS
+LANG_ITALIAN        "Compagni, il nostro obiettivo finale è il municipio! Dobbiamo occuparlo a tutti i costi!"
+
+REFERENCE           CITYHALL_VSK_ITSOVER
+LANG_ITALIAN        "È finita!"
+
+REFERENCE           CITYHALL_VSK_OPENTHATDOOR
+LANG_ITALIAN        "Vasili, fai saltare la porta."
+
+REFERENCE           CITYHALL_VSK_TAKENIT
+LANG_ITALIAN        "L'abbiamo espugnato! Ben fatto, compagni! Oggi la fortuna ci arride, riposatevi un po'."
+
+REFERENCE           CITYHALL_VSK_THANKGOD
+LANG_ITALIAN        "Grazie a Dio è finita!"
+
+REFERENCE           CITYHALL_VSK_THEYARERETREATING
+LANG_ITALIAN        "Si ritirano!"
+
+REFERENCE           CITYHALL_VSK_THRUDOOR
+LANG_ITALIAN        "Bene, compagni! Passiamo la porta e liberiamo l'edificio."
+
+REFERENCE           CITYHALL_VSK_TOMORROW
+LANG_ITALIAN        "Domani potremmo non essere così fortunati."
+
+REFERENCE           CITYHALL_VSK_WEMUSTHOLD
+LANG_ITALIAN        "Presto, compagni! Dobbiamo resistere! Respingiamo i fascisti!"
+
+REFERENCE           COMMISSAR_CHARGE_ATTACK
+LANG_ITALIAN        "All'attacco! ALL'ATTACCO!"
+
+REFERENCE           COMMISSAR_CHARGE_BETRAYER
+LANG_ITALIAN        "Traditore! Muori!"
+
+REFERENCE           COMMISSAR_CHARGE_CHARGETHOSE
+LANG_ITALIAN        "Idioti! Caricate quelle postazioni nemiche! Andate, presto!"
+
+REFERENCE           COMMISSAR_CHARGE_COWARDS
+LANG_ITALIAN        "I vigliacchi saranno giustiziati per diserzione!"
+
+REFERENCE           COMMISSAR_CHARGE_DESERTERS
+LANG_ITALIAN        "Nessuna pietà per i disertori!"
+
+REFERENCE           COMMISSAR_CHARGE_DIETRAITOR
+LANG_ITALIAN        "Muori, traditore!"
+
+REFERENCE           COMMISSAR_CHARGE_DOG
+LANG_ITALIAN        "Cane traditore!"
+
+REFERENCE           COMMISSAR_CHARGE_FINALWARNING
+LANG_ITALIAN        "Questo è l'ultimo avvertimento!"
+
+REFERENCE           COMMISSAR_CHARGE_KEEPFORWARD
+LANG_ITALIAN        "Continuate ad avanzare!"
+
+REFERENCE           COMMISSAR_CHARGE_KILLFASCISTS
+LANG_ITALIAN        "Uccidete i fascisti! Nessuna pietà!"
+
+REFERENCE           COMMISSAR_CHARGE_MOVECOWARD
+LANG_ITALIAN        "Muoviti, codardo!"
+
+REFERENCE           COMMISSAR_CHARGE_NOFALLINGBACK
+LANG_ITALIAN        "Non tornate indietro! Non ritiratevi!"
+
+REFERENCE           COMMISSAR_CHARGE_READY
+LANG_ITALIAN        "Compagni! Per l'Unione Sovietica e la vostra gloriosa madrepatria! Siate prontiii! "
+
+REFERENCE           COMMISSAR_CHARGE_SHOOTYOU
+LANG_ITALIAN        "Muoviti o ti sparerò io stesso!"
+
+REFERENCE           CROSS_BS1_BEGLADTO
+LANG_ITALIAN        "Ne saremo lieti, capitano!"
+
+REFERENCE           CROSS_BS1_LOOKAMBUSH
+LANG_ITALIAN        "Attenti, è una trappola!"
+
+REFERENCE           CROSS_BS1_PVTWILSON
+LANG_ITALIAN        "Soldato Wilson della compagnia Baker a rapporto."
+
+REFERENCE           CROSS_BS1_THATSGOTHIM
+LANG_ITALIAN        "L'hanno preso!"
+
+REFERENCE           CROSS_BS1_YESSIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           CROSS_BS2_MG42
+LANG_ITALIAN        "MG42 alla finestra!"
+
+REFERENCE           CROSS_BS2_SHOULDRUN
+LANG_ITALIAN        "Dobbiamo fuggire!"
+
+REFERENCE           CROSS_BS3_BLOWUSAWAY
+LANG_ITALIAN        "Quel carro armato ci spazzerà via!"
+
+REFERENCE           CROSS_BS3_FIRSTTIGER
+LANG_ITALIAN        "Tiger in arrivo dalla strada a nord!"
+
+REFERENCE           CROSS_BS3_GONNAKILLUS
+LANG_ITALIAN        "Già! Ci ucciderà tutti!"
+
+REFERENCE           CROSS_BS3_HOUSEISCLEAR
+LANG_ITALIAN        "La casa è pulita!"
+
+REFERENCE           CROSS_BS4_DOWEDO
+LANG_ITALIAN        "Cosa facciamo?!?"
+
+REFERENCE           CROSS_BS4_FALLINGBACK
+LANG_ITALIAN        "Si ritirano! L'incrocio è ancora nostro!"
+
+REFERENCE           CROSS_BS4_GETINBARN
+LANG_ITALIAN        "Davis! Corri al riparo nel granaio! Forza, MUOVITI!"
+
+REFERENCE           CROSS_BS4_RECON
+LANG_ITALIAN        "Attenti, ragazzi! In fondo alla strada c'è un'MG42!"
+
+REFERENCE           CROSS_COUNTERATTACK_WARNING2
+LANG_ITALIAN        "Contrattacco! Nemico in avvicinamento dalla strada!"
+
+REFERENCE           CROSS_COUNTERATTACK_WARNING
+LANG_ITALIAN        "Crucchi in arrivo da ovest!"
+
+REFERENCE           CROSS_PRI_AMBUSHHOUSE
+LANG_ITALIAN        "Sergente Davis! Libera l'edificio dietro di noi! Vai!"
+
+REFERENCE           CROSS_PRI_BARNRADIO
+LANG_ITALIAN        "Sergente Davis! Cerca le radio nemiche nel granaio e mettile fuori uso! "
+
+REFERENCE           CROSS_PRI_CHECKBARN
+LANG_ITALIAN        "Bene. Ora controlliamo il granaio."
+
+REFERENCE           CROSS_PRI_CLEARTHEAREA
+LANG_ITALIAN        "Soldato! Dobbiamo ripulire la zona intorno a questo incrocio e voi ragazzi ci aiuterete."
+
+REFERENCE           CROSS_PRI_COUNTERATTACK
+LANG_ITALIAN        "Prendete le posizioni difensive! Respingeteli fino all'arrivo del convoglio"
+
+REFERENCE           CROSS_PRI_COVERINGFIRE
+LANG_ITALIAN        "Cercate di coprirlo!"
+
+REFERENCE           CROSS_PRI_CROSSROADISOBJECTIVE
+LANG_ITALIAN        "L'obiettivo è l'incrocio davanti a noi."
+
+REFERENCE           CROSS_PRI_DAVISFARMHOUSE
+LANG_ITALIAN        "Davis! Prendi qualche ragazzo e vedi che non ci siano Fritz all'interno."
+
+REFERENCE           CROSS_PRI_DAVISSTRIKE
+LANG_ITALIAN        "Davis! Colpisci attraverso gli edifici a sinistra!"
+
+REFERENCE           CROSS_PRI_ENEMYHALFTRACK
+LANG_ITALIAN        "Semicingolato nemico!"
+
+REFERENCE           CROSS_PRI_FARMHOUSECONTROLS
+LANG_ITALIAN        "Quella fattoria controlla l'incrocio."
+
+REFERENCE           CROSS_PRI_FARMMG42
+LANG_ITALIAN        "Squadra, create una cortina fumogena ed entrate! Occupate la fattoria! Presto! Presto! "
+
+REFERENCE           CROSS_PRI_FINDATWEAPON
+LANG_ITALIAN        "Sergente Davis! Trova un'arma anticarro e fallo saltare in aria! Vai!"
+
+REFERENCE           CROSS_PRI_FLANKBUILDING
+LANG_ITALIAN        "Aggirate l'edificio da sinistra! Eliminate quel dannato affare!"
+
+REFERENCE           CROSS_PRI_FRIENDLYLINES
+LANG_ITALIAN        "D'accordo, ripieghiamo! Restiamo uniti!"
+
+REFERENCE           CROSS_PRI_GETBEHINDSOMETHING
+LANG_ITALIAN        "Trovate un riparo! I corazzati nemici si avvicinano dagli incroci!"
+
+REFERENCE           CROSS_PRI_GODBLESS
+LANG_ITALIAN        "Dio benedica la maledetta RAF!"
+
+REFERENCE           CROSS_PRI_HALFTRACK
+LANG_ITALIAN        "Semicingolato!"
+
+REFERENCE           CROSS_PRI_HALFTRACKKILL
+LANG_ITALIAN        "Soldato, distruggi il semicingolato!"
+
+REFERENCE           CROSS_PRI_INTROBRIEF
+LANG_ITALIAN        "Ascoltate! Abbiamo ricevuto l'ordine di occupare gli incroci del villaggio fino all'arrivo del nostro convoglio. Andiamo!"
+
+REFERENCE           CROSS_PRI_JERRYTRUCK
+LANG_ITALIAN        "Un camion crucco!"
+
+REFERENCE           CROSS_PRI_KEEPQUIET
+LANG_ITALIAN        "Sta' zitto!"
+
+REFERENCE           CROSS_PRI_LISTENUP
+LANG_ITALIAN        "Sta' zitto!"
+
+REFERENCE           CROSS_PRI_MEETCONVOY
+LANG_ITALIAN        "Bene, raduniamoci tutti all'incrocio! Andiamo!"
+
+REFERENCE           CROSS_PRI_OUTRO
+LANG_ITALIAN        "Ben fatto. Ora dobbiamo scortare il convoglio fino alla città più vicina. State in guardia: sono stati rilevati altri mezzi corazzati tedeschi a nord. Muoviamoci!"
+
+REFERENCE           CROSS_PRI_PULLINGOUT
+LANG_ITALIAN        "Ragazzi, ascoltate! Ci ritiriamo!"
+
+REFERENCE           CROSS_PRI_RUNWHENISAY
+LANG_ITALIAN        "Fuggiremo quando lo dirò io, non prima!"
+
+REFERENCE           CROSS_PRI_SHUTIT
+LANG_ITALIAN        "Zitto!"
+
+REFERENCE           CROSS_PRI_SPOTOFLUCK
+LANG_ITALIAN        "Beh, che colpo di fortuna!"
+
+REFERENCE           CROSS_PRI_STAYBACK
+LANG_ITALIAN        "MG42! Indietro!"
+
+REFERENCE           CROSS_PRI_USEMG
+LANG_ITALIAN        "Sergente Davis! Vai alla mitragliatrice tedesca! Presto!"
+
+REFERENCE           CROSS_TIGERTANK
+LANG_ITALIAN        "Il Tiger si avvicina! Al riparo!"
+
+REFERENCE           CROSS_TIGERTANK2
+LANG_ITALIAN        "Dannazione: un Tiger!"
+
+REFERENCE           DECOYTOWN_BRV2_ALMOSTINPLACE
+LANG_ITALIAN        "(radio) King 5, la batteria è quasi in posizione. Attendete!"
+
+REFERENCE           DECOYTOWN_BRV2_BATTERYOCCUPIED
+LANG_ITALIAN        "(radio) Queen 6 a King 5! Negativo! La batteria è impegnata, mantenete le posizioni! Non siete i soli a combattere questa guerra, passo!"
+
+REFERENCE           DECOYTOWN_BRV2_GOAHEADKINGFIVE
+LANG_ITALIAN        "(radio) Qui Queen 6! Parla pure, King 5!"
+
+REFERENCE           DECOYTOWN_BRV2_INLUCK
+LANG_ITALIAN        "(radio) Siete fortunati, King 5! Baker 6 è pronto a sparare e attende coordinate, passo!"
+
+REFERENCE           DECOYTOWN_BRV2_PREVENTKRAUTS
+LANG_ITALIAN        "(radio) Negativo, King 5! I vostri ordini sono di impedire ai crucchi di superare il campo minato! La batteria si sta riposizionando per sparare! Passo e chiudo!"
+
+REFERENCE           DECOYTOWN_BRV2_STILLBUSY
+LANG_ITALIAN        "(radio) Aspettate, King 5. La batteria è ancora impegnata. Siete da soli! Passo e chiudo!"
+
+REFERENCE           DECOYTOWN_BRV2_WORKINGONIT
+LANG_ITALIAN        "(radio) Attendete, King 5! Ci stiamo lavorando! Passo e chiudo!"
+
+REFERENCE           DECOYTOWN_BS1_GOTTHEBASTARDS
+LANG_ITALIAN        "Bastardi in fuga! Non vi fermate!"
+
+REFERENCE           DECOYTOWN_BS1_KRAUTSALREADYHERE
+LANG_ITALIAN        "I crucchi sono già qui! Sarà uno scontro ravvicinato! Tenetevi!"
+
+REFERENCE           DECOYTOWN_BS2_BREAKWESTFLANK
+LANG_ITALIAN        "Cercano di sfondare dal fianco ovest! Andate a fermarli!"
+
+REFERENCE           DECOYTOWN_BS2_ONETANKNORTHWEST
+LANG_ITALIAN        "C'è ancora un carro armato a nordovest!"
+
+REFERENCE           DECOYTOWN_BS2_ONETANKSOUTHWEST
+LANG_ITALIAN        "Qualcuno distrugga il carro a sudovest!"
+
+REFERENCE           DECOYTOWN_BS2_TANKSTOSOUTHWEST
+LANG_ITALIAN        "Carri armati crucchi in arrivo da sudovest!"
+
+REFERENCE           DECOYTOWN_BS2_YESSIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           DECOYTOWN_BS3_DEFENDNORTHFOOT
+LANG_ITALIAN        "Dobbiamo difendere il lato nord a piedi! Andiamo!"
+
+REFERENCE           DECOYTOWN_BS3_FLAKGONE
+LANG_ITALIAN        "Il Flak è andato! Non possiamo fermare il loro corazzato!"
+
+REFERENCE           DECOYTOWN_BS3_NORTHWESTCOMEON
+LANG_ITALIAN        "Dannazione! Altri Tedeschi a nord!"
+
+REFERENCE           DECOYTOWN_BS3_ONETANKSOUTH
+LANG_ITALIAN        "Ancora un carro armato a sud! Distruggetelo!"
+
+REFERENCE           DECOYTOWN_BS3_SWDONTLETTHRU
+LANG_ITALIAN        "Altri crucchi a sudovest! Non lasciateli passare!"
+
+REFERENCE           DECOYTOWN_BS3_TANKSTONORTHWEST
+LANG_ITALIAN        "Panzer a nordovest! Distruggeteli!"
+
+REFERENCE           DECOYTOWN_BS4_CANTCOVERNORTH
+LANG_ITALIAN        "Davis! I cannoni antiaereo non possono respingere le forze in arrivo da nord! Dovremo difendere la zona a piedi!"
+
+REFERENCE           DECOYTOWN_BS4_ONETANKWEST
+LANG_ITALIAN        "Distruggete quel Panzer a ovest!"
+
+REFERENCE           DECOYTOWN_BS4_SOUTHERNAPPROACH
+LANG_ITALIAN        "Tedeschi in avvicinamento da sud!"
+
+REFERENCE           DECOYTOWN_BS4_TANKSTOSOUTH
+LANG_ITALIAN        "Carri nemici a sud!"
+
+REFERENCE           DECOYTOWN_MCG_ALREADYONIT
+LANG_ITALIAN        "Ci sono già, signore!"
+
+REFERENCE           DECOYTOWN_MCG_BOUTBLOODYTIME
+LANG_ITALIAN        "Proprio al momento giusto! Davis, vieni qui!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME
+LANG_ITALIAN        "King 5 a Queen 6! Mi ricevete? Passo!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME2
+LANG_ITALIAN        "King 5 a Queen 6! Rispondete, Queen 6! Passo!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME3
+LANG_ITALIAN        "King 5 a Queen 6! Ci siete, Queen 6? Passo!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME4
+LANG_ITALIAN        "King 5 a Queen 6! Rispondete! Passo!"
+
+REFERENCE           DECOYTOWN_MCG_CANYOUREADME5
+LANG_ITALIAN        "Queen 6, rispondete! King 5 richiede il supporto dell'artiglieria! Non reggeremo a lungo! Passo!"
+
+REFERENCE           DECOYTOWN_MCG_DIDNTHAVETIME
+LANG_ITALIAN        "Queen 6, rispondete! King 5 richiede il supporto dell'artiglieria! Non reggeremo a lungo! Passo!"
+
+REFERENCE           DECOYTOWN_MCG_FORGETFLAK
+LANG_ITALIAN        "Sergente Davis! Dimentica il cannone antiaereo! Si avvicinano dal fianco nord, dobbiamo andare di là!"
+
+REFERENCE           DECOYTOWN_MCG_FULLOFGOODNEWS
+LANG_ITALIAN        "Sergente Davis! Dimentica il cannone antiaereo! Si avvicinano dal fianco nord, dobbiamo andare di là!"
+
+REFERENCE           DECOYTOWN_MCG_LASTOFTHEHUNS
+LANG_ITALIAN        "Pare che sia l'ultimo degli Unni, eh, Davis?"
+
+REFERENCE           DECOYTOWN_MCG_LETJERRIESTHRU
+LANG_ITALIAN        "Queen 6! Se non arriva l'artiglieria, dovremo ritirarci e lasciar passare i Tedeschi! Passo!"
+
+REFERENCE           DECOYTOWN_MCG_NEEDARTILLERYSUPPORT
+LANG_ITALIAN        "Queen 6, ci serve un supporto d'artiglieria! Affrontiamo un corazzato crucco e stanno per sopraffarci, passo!"
+
+REFERENCE           DECOYTOWN_MCG_NOWGOOD
+LANG_ITALIAN        "Queen 6! Non prendetemi per il culo! Sarebbe ora che vi faceste vedere, passo!"
+
+REFERENCE           DECOYTOWN_MCG_QUEENSIX
+LANG_ITALIAN        "King 5 a Queen 6, passo!"
+
+REFERENCE           DECOYTOWN_MCG_RALLYPOINTFOX
+LANG_ITALIAN        "King 5 a Queen 6! Nemici tutto intorno al punto di ritrovo Fox! Richiedo il supporto della batteria, passo!"
+
+REFERENCE           DECOYTOWN_MCG_TELLROMMEL
+LANG_ITALIAN        "Dite a Rommel che siete stati battuti dalla 7a Corazzata!"
+
+REFERENCE           DECOYTOWN_MCG_TIMETOARTY
+LANG_ITALIAN        "King 5 a Queen 6! Quanto ci vuole prima che arrivino i maledetti rinforzi? Passo!"
+
+REFERENCE           DECOYTOWN_MCG_TOWNSOIMPORTANT
+LANG_ITALIAN        "King 5 a Queen 6! Quanto ci vuole prima che arrivino i maledetti rinforzi? Passo!"
+
+REFERENCE           DECOYTOWN_MCG_USEBINOC
+LANG_ITALIAN        "Forza, Davis! Tira fuori quel binocolo e dacci qualche bersaglio!"
+
+REFERENCE           DECOYTOWN_MCG_USEBINOC2
+LANG_ITALIAN        "Davis! La squadra artiglieri sta aspettando! Usa quel dannato binocolo!"
+
+REFERENCE           DECOYTOWN_MCG_WHEREARTY
+LANG_ITALIAN        "Queen 6! Dove diavolo è l'artiglieria, passo!"
+
+REFERENCE           DECOYTOWN_PRI_APPROACHINGWEST
+LANG_ITALIAN        "Crucchi in avvicinamento da ovest!"
+
+REFERENCE           DECOYTOWN_PRI_CHECKSTATUSOFGUN
+LANG_ITALIAN        "MacGregor! Controlla lo stato della batteria!"
+
+REFERENCE           DECOYTOWN_PRI_CHOKEPOINT
+LANG_ITALIAN        "MacGregor! Controlla lo stato della batteria!"
+
+REFERENCE           DECOYTOWN_PRI_DRIVINGOFF
+LANG_ITALIAN        "Guardate: la 7a Divisione Corazzata sta scacciando gli ultimi crucchi. Era ora, eh ragazzi?"
+
+REFERENCE           DECOYTOWN_PRI_ENEMYREINFORCEMENTS
+LANG_ITALIAN        "I rinforzi nemici stanno arrivando da sudovest!"
+
+REFERENCE           DECOYTOWN_PRI_ENEMYTOSOUTH
+LANG_ITALIAN        "Forze nemiche a sud!"
+
+REFERENCE           DECOYTOWN_PRI_FLAKWEST
+LANG_ITALIAN        "Davis! C'è un altro cannone antiaereo a ovest! Raggiungilo, presto!"
+
+REFERENCE           DECOYTOWN_PRI_FLAKWEST2
+LANG_ITALIAN        "Sergente Davis! Vai al cannone Flak a ovest e distruggi il corazzato tedesco!"
+
+REFERENCE           DECOYTOWN_PRI_GETTOFLAK
+LANG_ITALIAN        "Sergente Davis: mettiti ai comandi del cannone antiaereo e ferma quei carri!"
+
+REFERENCE           DECOYTOWN_PRI_GETTOFLAK2
+LANG_ITALIAN        "Davis! Va' al cannone Flak e fa' fuori i carri armati!"
+
+REFERENCE           DECOYTOWN_PRI_JERRYTANKSWEST
+LANG_ITALIAN        "Carri armati crucchi in arrivo da ovest!"
+
+REFERENCE           DECOYTOWN_PRI_KRAUTMGSFIRING
+LANG_ITALIAN        "Soldato Allan! Soldato Carver! Mettetevi a quelle mitragliatrici! Presto!"
+
+REFERENCE           DECOYTOWN_PRI_MOREENEMYARMOR
+LANG_ITALIAN        "Altri carri nemici a nord!"
+
+REFERENCE           DECOYTOWN_PRI_MOREGERMANUNITS
+LANG_ITALIAN        "Altre unità tedesche a sud!"
+
+REFERENCE           DECOYTOWN_PRI_MOREJERRIES
+LANG_ITALIAN        "Altri crucchi in arrivo da sudovest!"
+
+REFERENCE           DECOYTOWN_PRI_REINFORCEMENTSEAST
+LANG_ITALIAN        "I rinforzi stanno arrivando da est! Attenti a dove sparate!"
+
+REFERENCE           DECOYTOWN_PRI_ROOFTOP
+LANG_ITALIAN        "Sergente Davis: va' in cima a uno di quegli edifici con MacGregor e dirigi il fuoco d'artiglieria!"
+
+REFERENCE           DECOYTOWN_PRI_ROOFTOP2
+LANG_ITALIAN        "Davis! Va' sul tetto di uno di quegli edifici e trova dei bersagli per i cannoni! Muoviti!"
+
+REFERENCE           DECOYTOWN_PRI_SOUTHWESTENEMY
+LANG_ITALIAN        "Rinforzi nemici a sudovest!"
+
+REFERENCE           DECOYTOWN_PRI_TAKEUPPOSITIONS
+LANG_ITALIAN        "Prendiamo posizione lungo il perimetro! Andiamo!"
+
+REFERENCE           DECOYTOWN_PRI_TANKSTOWEST
+LANG_ITALIAN        "Distruggete quei Panzer a ovest!"
+
+REFERENCE           DECOYTOWN_PRI_USEBINOC
+LANG_ITALIAN        "Davis! Usa il binocolo e fornisci a MacGregor le coordinate per l'artiglieria!"
+
+REFERENCE           DECOYTOWN_PRI_USEBINOC2
+LANG_ITALIAN        "Sergente Davis! Usa il binocolo per dirigere il fuoco d'artiglieria!"
+
+REFERENCE           DECOYTOWN_PRI_USEBINOC3
+LANG_ITALIAN        "Davis! Tira fuori il binocolo e segnala i bersagli a MacGregor!"
+
+REFERENCE           DECOYTRENCH_BS1_NEEDEDINTOWN
+LANG_ITALIAN        "Signore, la nostra presenza è di nuovo richiesta in città! Ci sono dei carri crucchi in avvicinamento da est!"
+
+REFERENCE           DECOYTRENCH_BS1_YESSIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           DECOYTRENCH_BS2_YESSIRBUNKERDOOR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           DECOYTRENCH_BS4_GETBUNKEROPEN
+LANG_ITALIAN        "Aprite subito la porta di quel bunker!"
+
+REFERENCE           DECOYTRENCH_BS4_LINKUP
+LANG_ITALIAN        "Andiamo, Davis! Dobbiamo raggiungere Price e MacGregor!"
+
+REFERENCE           DECOYTRENCH_BS4_PLANTEXP3
+LANG_ITALIAN        "Davis! Distruggi quell'88 con l'esplosivo!"
+
+REFERENCE           DECOYTRENCH_BS4_PLANTEXP
+LANG_ITALIAN        "Davis! Piazza l'esplosivo su quel cannone antiaereo!"
+
+REFERENCE           DECOYTRENCH_BS4_PLANTEXP2
+LANG_ITALIAN        "Distruggi quel Flak! Usa l'esplosivo!"
+
+REFERENCE           DECOYTRENCH_BS4_SUPPLYDEPOT
+LANG_ITALIAN        "King 6 a Queen 6. Carri nemici stanno lasciando i depositi. Iniziamo l'attacco. Passo e chiudo."
+
+REFERENCE           DECOYTRENCH_BS4_WIPEOUT
+LANG_ITALIAN        "Fatto: i diversivi dovrebbero tenere occupati i Panzer, mentre gli distruggiamo i rifornimenti. Andiamo!"
+
+REFERENCE           DECOYTRENCH_MCG_BUT
+LANG_ITALIAN        "Ma...!"
+
+REFERENCE           DECOYTRENCH_MCG_STUPIDMAPS
+LANG_ITALIAN        "Non c'è tempo per raccogliere delle stupide mappe!"
+
+REFERENCE           DECOYTRENCH_MCG_WEGOTTOMOVE
+LANG_ITALIAN        "Forza, dobbiamo muoverci!"
+
+REFERENCE           DECOYTRENCH_MCG_WHATTHEBLOODYHELL
+LANG_ITALIAN        "Cosa diavolo pensi che stia facendo?"
+
+REFERENCE           DECOYTRENCH_PRI_BLOODYHARDFIGHT
+LANG_ITALIAN        "Ragazzi, sembra che ci attenda una dura battaglia! Soldato, riportaci indietro!"
+
+REFERENCE           DECOYTRENCH_PRI_BUNKERS
+LANG_ITALIAN        "Davis, usa l'esplosivo in questi bunker!"
+
+REFERENCE           DECOYTRENCH_PRI_BUNKERS2
+LANG_ITALIAN        "Davis, sigilla quei bunker!"
+
+REFERENCE           DECOYTRENCH_PRI_CHECKBUNKER
+LANG_ITALIAN        "Davis! Controlla il bunker e cerca informazioni!"
+
+REFERENCE           DECOYTRENCH_PRI_GETINBRENCARRIER
+LANG_ITALIAN        "Davis! MacGregor! Entrate nel trasporto Bren, presto! Qui abbiamo finito!"
+
+REFERENCE           DECOYTRENCH_PRI_GIVEDAVISCOVER
+LANG_ITALIAN        "2a squadra, muovetevi! Forniamo fuoco di copertura al sergente Davis!"
+
+REFERENCE           DECOYTRENCH_PRI_GOODTOSEE
+LANG_ITALIAN        "Davis! È bello rivederti!"
+
+REFERENCE           DECOYTRENCH_PRI_INTHEBUNKER
+LANG_ITALIAN        "Davis, entriamo nel bunker! Cerca qualsiasi documento nemico!"
+
+REFERENCE           DECOYTRENCH_PRI_NOTBADDAVIS
+LANG_ITALIAN        "Bravo, Davis. Ottima scoperta."
+
+REFERENCE           DECOYTRENCH_PRI_SHOOTFUEL
+LANG_ITALIAN        "Davis, spara ai barili di carburante!"
+
+REFERENCE           DECOYTRENCH_PRI_SHOOTFUEL2
+LANG_ITALIAN        "Davis, i barili di carburante! Sparagli!"
+
+REFERENCE           DECOYTRENCH_PRI_SHOOTFUEL3
+LANG_ITALIAN        "Davis, altri barili!"
+
+REFERENCE           DECOYTRENCH_PRI_SHUTITMAC
+LANG_ITALIAN        "Taci, MacGregor!"
+
+REFERENCE           DECOYTRENCH_PRI_KEEPMOUTHSHUT
+LANG_ITALIAN        "Soldato, ti ho detto di chiudere il becco!"
+
+REFERENCE           DECOYTRENCH_PRI_TAKEOUTAMMO
+LANG_ITALIAN        "Davis! Prendi le riserve di carburante e munizioni! Muoviamoci! MacGregor, sorveglia il perimetro!"
+
+REFERENCE           DECOYTRENCH_STOPMG
+LANG_ITALIAN        "Sergente Davis! Fermiamo quelle MG42!"
+
+REFERENCE           DECOYTRENCH_STOPMG2
+LANG_ITALIAN        "Davis, dobbiamo annientare quelle MG42!"
+
+REFERENCE           DECOYTRENCH_CLEARTHOSEBUNKERS
+LANG_ITALIAN        "Assicuratevi che i bunker siano sgombri!"
+
+REFERENCE           DEMOLITION_RS1_ABOUTTOBLOW
+LANG_ITALIAN        "Qui sta per scoppiare tutto! Fuori dall'edificio!"
+
+REFERENCE           DEMOLITION_RS1_BARRICADED
+LANG_ITALIAN        "Maledetti fascisti! Si sono barricati ai piani superiori!"
+
+REFERENCE           DEMOLITION_RS1_COUNTINGONUS
+LANG_ITALIAN        "Restate dove siete! Manterremo le posizioni fino all'arrivo dei rinforzi! La postazione di supporto in Via Solechnaya conta su di noi per fermare i fascisti!"
+
+REFERENCE           DEMOLITION_RS1_DIRTY
+LANG_ITALIAN        "Scappate, maledetti Tedeschi bastardi!"
+
+REFERENCE           DEMOLITION_RS1_DRIVETHEMBACK
+LANG_ITALIAN        "Compagni, inseguiamoli! Cacciamoli via!"
+
+REFERENCE           DEMOLITION_RS1_FALLINGBACK
+LANG_ITALIAN        "Si stanno ritirando!"
+
+REFERENCE           DEMOLITION_RS1_FINALORDERS
+LANG_ITALIAN        "Viktor, va' con Vasili a fare rapporto al maggiore Zubov! Noi ripuliremo la zona per evitare contrattacchi."
+
+REFERENCE           DEMOLITION_RS1_HELPUSOUT
+LANG_ITALIAN        "Vasili, prendi degli esplosivi dai genieri e sistemali dove possano fare dei bei danni!"
+
+REFERENCE           DEMOLITION_RS1_HOWTOSURRENDER
+LANG_ITALIAN        "Glielo chiederò dopo che li avrò spediti all'inferno! Portate qui gli esplosivi!"
+
+REFERENCE           DEMOLITION_RS1_HURRYCOMRADES
+LANG_ITALIAN        "Svelti, compagni!"
+
+REFERENCE           DEMOLITION_RS1_MASSING
+LANG_ITALIAN        "I Tedeschi si preparano a un contrattacco massiccio! State pronti compagni"
+
+REFERENCE           DEMOLITION_RS1_NEGOTIATE
+LANG_ITALIAN        "Compagni, ECCO come si intavolano le trattative coi fascisti!"
+
+REFERENCE           DEMOLITION_RS1_SOIL
+LANG_ITALIAN        "Mangiate la polvere! Questa è terra russa!"
+
+REFERENCE           DEMOLITION_RS1_WAITCLOSE
+LANG_ITALIAN        "Calma, compagini! Aspettate che siano vicini!"
+
+REFERENCE           DEMOLITION_RS3_BORSCHT
+LANG_ITALIAN        "Vicini??? Se si avvicinano ancora, sentiranno il nostro alito alla zuppa di barbabietola!"
+
+REFERENCE           DEMOLITION_RS3_GOTSOMETNT
+LANG_ITALIAN        "Ho del tritolo, qui inizio io!"
+
+REFERENCE           DEMOLITION_RS3_KEEPAFTERTHEM
+LANG_ITALIAN        "Inseguiteli! Non lasciateli fuggire!"
+
+REFERENCE           DEMOLITION_RS3_LETSGOLETSGO
+LANG_ITALIAN        "Andiamo, andiamo!"
+
+REFERENCE           DEMOLITION_RS3_MAINSUPPORTS
+LANG_ITALIAN        "Tieni, compagno! Piazza queste cariche sulle colonne portanti, svelto!"
+
+REFERENCE           DEMOLITION_RS3_OWNBLDG
+LANG_ITALIAN        "Fritz, trova il tuo edificio!"
+
+REFERENCE           DEMOLITION_RS3_TEAMONTHEWAY
+LANG_ITALIAN        "Squadra di demolizione in arrivo!"
+
+REFERENCE           DEMOLITION_RS3_TOOFEW
+LANG_ITALIAN        "Non possiamo restare qui: siamo troppo pochi! Ci annienteranno!"
+
+REFERENCE           DEMOLITION_RS3_WEIGHSATON
+LANG_ITALIAN        "Ah, pesa una tonnellata!"
+
+REFERENCE           DEMOLITION_RS4_ASKSURRENDER
+LANG_ITALIAN        "Non dovremmo chiedergli di arrendersi, compagno?"
+
+REFERENCE           DEMOLITION_RS4_DAMNTIME
+LANG_ITALIAN        "Era ora che vi faceste vivi. Di qua, compagni!"
+
+REFERENCE           DEMOLITION_RS4_ENGINEERS
+LANG_ITALIAN        "Va bene, compagno tenente. Quassù ci servono genieri! Portate gli esplosivi!"
+
+REFERENCE           DEMOLITION_RS4_GETDOWNNN
+LANG_ITALIAN        "Carri sopra di noi! A terra!"
+
+REFERENCE           DEMOLITION_RS4_HERETHEYCOME
+LANG_ITALIAN        "Arrivano! Aprite il fuoco!"
+
+REFERENCE           DEMOLITION_RS4_HOLDLINE
+LANG_ITALIAN        "Difendete la posizione! NON DEVONO PASSARE!"
+
+REFERENCE           DEMOLITION_RS4_MOTHERRUSSIA
+LANG_ITALIAN        "Per la madre Russia!"
+
+REFERENCE           DEMOLITION_RS4_MOVEITRUN
+LANG_ITALIAN        "Avanti! Muoversi!"
+
+REFERENCE           DEMOLITION_RS4_RIGHTAWAYLETSGO
+LANG_ITALIAN        "Va bene, compagno tenente! Vasili, andiamo!"
+
+REFERENCE           DEMOLITION_RS4_SAFEDISTANCE
+LANG_ITALIAN        "Cariche piazzate: andate a distanza di sicurezza!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORMYDOG
+LANG_ITALIAN        "E questo è per il mio cane! Vi piace?!?"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORMYFATHER
+LANG_ITALIAN        "Quello era per mio padre, fascista figlio di puttana!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORMYMOTHER
+LANG_ITALIAN        "Questo è per mia madre!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORMYSISTER
+LANG_ITALIAN        "Questo è per la mia sorellina, macellai!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_FORVALENTINA
+LANG_ITALIAN        "Questo è per Valentina!"
+
+REFERENCE           DOWNTOWNASSAULT_RCS_GOODDAY
+LANG_ITALIAN        "Buongiorno, compagno! Lascia qualcosa anche a me, d'accordo?!?"
+
+REFERENCE           DOWNTOWNASSAULT_RS1_COWARDSRUN
+LANG_ITALIAN        "Buongiorno, compagno! Lascia qualcosa anche a me, d'accordo?!?"
+
+REFERENCE           DOWNTOWNASSAULT_RS2_BUILDINGSECURE
+LANG_ITALIAN        "Da! L'edificio è nostro!"
+
+REFERENCE           DOWNTOWNASSAULT_RS2_PANZER
+LANG_ITALIAN        "Panzer! Al riparo! Tutti al riparo!"
+
+REFERENCE           DOWNTOWNASSAULT_RS3_MOREMEN
+LANG_ITALIAN        "Panzer! Al riparo! Tutti al riparo!"
+
+REFERENCE           DOWNTOWNASSAULT_RS3_PANZERTANK
+LANG_ITALIAN        "Panzer!"
+
+REFERENCE           DOWNTOWNASSAULT_RS3_SECONDFLOORCLEAR
+LANG_ITALIAN        "Il secondo piano è sgombro!"
+
+REFERENCE           DOWNTOWNASSAULT_RS3_THEREFALLINGBACK
+LANG_ITALIAN        "Il secondo piano è sgombro!"
+
+REFERENCE           DOWNTOWNASSAULT_RS4_FIRSTFLOOR
+LANG_ITALIAN        "Il primo piano è libero!"
+
+REFERENCE           DOWNTOWNASSAULT_RS4_OURCOMRADES
+LANG_ITALIAN        "I nostri compagni sono bloccati lassù! Dobbiamo aiutarli!"
+
+REFERENCE           DOWNTOWNASSAULT_RS4_THOSEMEN
+LANG_ITALIAN        "Sono tutti morti! È un suicidio e noi siamo i prossimi!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_BACKINSOVIETHANDS
+LANG_ITALIAN        "Compagni, gli edifici sono nuovamente in mano sovietica! Andiamo a ripulire quell'ufficio! In marcia!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_CITYHALL
+LANG_ITALIAN        "Questa è la via più breve per il municipio, compagni! Di qua, andiamo!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_CLEARAPT1
+LANG_ITALIAN        "Compagni, ripulite l'edificio a destra! Piano dopo piano!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_CLEARAPT2
+LANG_ITALIAN        "Ci sono altri Tedeschi in quell'ufficio, all'angolo nordovest dell'incrocio! Spazzateli via!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT1
+LANG_ITALIAN        "Vasili! Dei compagni cercano di entrare nel deposito munizioni tedesco! Spara sulle posizioni nemiche, così avranno via libera! "
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT2
+LANG_ITALIAN        "Vasili! Sopprimi i Tedeschi nell'edificio a sinistra della strada!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT3
+LANG_ITALIAN        "Vasili, l'edificio a sinistra! Spara attraverso le finestre!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT4
+LANG_ITALIAN        "Continua a incalzare i Tedeschi, così i nostri potranno raggiungere il deposito!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_DEPOT5
+LANG_ITALIAN        "Non vi fermate! Devono raggiungere il deposito!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_FROMTHESIDE
+LANG_ITALIAN        "Vasili, non fare l'eroe! Dobbiamo trovare il modo per attaccare il Panzer di lato!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_GERMANHARDPOINT
+LANG_ITALIAN        "Vasili! Laggiù ci sono dei compagni, che cercano di catturare quel rifugio tedesco! Vai alla mitragliatrice e spara sulle posizioni nemiche, finché i nostri non saranno entrati!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_INTRO
+LANG_ITALIAN        "Compagni! I fascisti hanno rioccupato diversi appartamenti lungo la strada. Il nostro compito è riprenderceli e distruggere il loro deposito di munizioni vicino al municipio. Andiamo!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_KEEPTOGETHER
+LANG_ITALIAN        "Controllati, Pavel! Vasili... Cerca di scoprire se i nostri compagni hanno un'arma anticarro. Noi ti copriamo! Muoviti!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_LETSGO
+LANG_ITALIAN        "Vasili! Andiamo! Useremo le bombe adesive per distruggere il Panzer!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_MOVEIN
+LANG_ITALIAN        "Avanti, compagni! Dobbiamo avvicinarci di più!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_PANZERTANK
+LANG_ITALIAN        "Un Panzer! Vasili, allontanati dalla finestra! Sbrigati!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_PESEANTSLUCK
+LANG_ITALIAN        "Umph. La fortuna del principiante! Ben fatto, Vasili! Ora piazza gli esplosivi sul retro del carro!"
+
+REFERENCE           DOWNTOWNASSAULT_VOLSKY_TAKECOVER
+LANG_ITALIAN        "Vasili! Mettiti al riparo!"
+
+REFERENCE           DOWNTOWNSNIPER_RS1_FIRSTFLOORISCLEAR
+LANG_ITALIAN        "Il primo piano è libero!"
+
+REFERENCE           DOWNTOWNSNIPER_RS1_REINFORCEMENTSCOMING1
+LANG_ITALIAN        "Sono arrivati i rinforzi!"
+
+REFERENCE           DOWNTOWNSNIPER_RS1_REINFORCEMENTSCOMING2
+LANG_ITALIAN        "Stanno arrivando altri rinforzi!"
+
+REFERENCE           DOWNTOWNSNIPER_RS1_WATCHFORSNIPERS
+LANG_ITALIAN        "Compagni! Attenti a cecchi..."
+
+REFERENCE           DOWNTOWNSNIPER_RS4_GIVINGUP
+LANG_ITALIAN        "I fascisti abbandonano il campo! "
+
+REFERENCE           DOWNTOWNSNIPER_RS4_GROUNDFLOORCLEAR
+LANG_ITALIAN        "Il piano terra è sgombro!"
+
+REFERENCE           DOWNTOWNSNIPER_RS4_HERETHEYCOME
+LANG_ITALIAN        "Arrivano! Compagni, mantenete la posizione!"
+
+REFERENCE           DOWNTOWNSNIPER_RS4_HESDEAD
+LANG_ITALIAN        "È morto... Ottimo colpo, compagno."
+
+REFERENCE           DOWNTOWNSNIPER_RS4_REINFORCEMENTSCOMING3
+LANG_ITALIAN        "La 3a squadra è qui per rinforzare la nostra posizione!"
+
+REFERENCE           DOWNTOWNSNIPER_RS4_RUNCOWARDSHAHA
+LANG_ITALIAN        "Fuggite, vigliacchi! Ah! Ah!"
+
+REFERENCE           DOWNTOWNSNIPER_RS4_YESCOMRADE
+LANG_ITALIAN        "Sì, compagno."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_AGAINTHIRDFLOORLEFT
+LANG_ITALIAN        "Ancora: terzo piano, edificio a sinistra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERFOURTHFLOOR
+LANG_ITALIAN        "Un altro, quarto piano, edificio rosso!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERFOURTHFLOORRIGHT
+LANG_ITALIAN        "Un altro! Quarto piano, edificio a destra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERGRAYSNDFLOOR
+LANG_ITALIAN        "Un altro! Edificio grigio, secondo piano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERINSQUARELOUD
+LANG_ITALIAN        "Un'altra MG42 è in piazza!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERMG42LOUD
+LANG_ITALIAN        "Vasili! Un altro mitragliere sta cercando di portarsi nella piazza!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERREDSECONDFLOOR
+LANG_ITALIAN        "Un altro nell'edificio rosso, secondo piano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERTHIRDFLOORLEFT
+LANG_ITALIAN        "Un altro: terzo piano, edificio a sinistra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ANOTHERTHIRDGRAYBLDG
+LANG_ITALIAN        "Un altro! Terzo piano, edificio grigio!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ENEMYHALFTRACKAPP
+LANG_ITALIAN        "Semicingolato nemico in arrivo!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_ENEMYRETREATING
+LANG_ITALIAN        "Compagni, guardate: il nemico si ritira!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_FINDANTITANK
+LANG_ITALIAN        "Vasili! Trova un'arma anticarro e distruggilo!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_FOURTHFLOORGRAY
+LANG_ITALIAN        "Quarto piano, edificio grigio!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_FOURTHFLOORLEFT
+LANG_ITALIAN        "Quarto piano, edificio a sinistra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GERMANSFALLINGBACK
+LANG_ITALIAN        "I Tedeschi si ritirano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GETDOWN
+LANG_ITALIAN        "Abbassati! Via dalla finestra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYBLDGFOURTH
+LANG_ITALIAN        "Edificio grigio, quarto piano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYBLDGFOURTHFLOORLOUD
+LANG_ITALIAN        "MG-42! Edificio grigio, quarto piano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYBLDGMIDDLEFLOORLOUD
+LANG_ITALIAN        "Mitragliere! Edificio grigio, piano centrale!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYBLDGSECONDFLOORLOUD
+LANG_ITALIAN        "Un mitragliere! Edificio grigio, secondo piano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_GRAYSECONDFLOOR
+LANG_ITALIAN        "Edificio grigio! Secondo piano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_LEFTFOURTHFLOOR
+LANG_ITALIAN        "Edificio a sinistra, quarto piano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_LETSMOVEON
+LANG_ITALIAN        "Ben fatto, Vasili. Ora muoviamoci: dobbiamo ancora ripulire il resto del municipio."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_MG42FRONTLINESLOUD
+LANG_ITALIAN        "I Tedeschi spostano un'MG42 in prima linea! Distruggetela, presto!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_MG42MOVINGFRONTLINELOUD
+LANG_ITALIAN        "Un'MG42 si sta portando in prima linea!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_MG42SQUARELOUD
+LANG_ITALIAN        "MG42 nella piazza!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_MOVEWINDOW
+LANG_ITALIAN        "Vasili, cambia finestra: se spari sempre dallo stesso punto, ti farai ammazzare."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_NUMBERSDIDNTCOMEUP
+LANG_ITALIAN        "Bene, intrepido compagno Vasili! Non è ancora giunta la nostra ora. Non ancora..."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_OTHERBUILDING
+LANG_ITALIAN        "L'altro edificio!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_OUTOFTHEWINDOW
+LANG_ITALIAN        "Vasili, sta' giù! Via dalla finestra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_PAVELDOIT
+LANG_ITALIAN        "Pavel... ora!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_PICKUPRIFLE
+LANG_ITALIAN        "Vasili, prendi il fucile di precisione!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_PREPARECOUNTER
+LANG_ITALIAN        "Compagni, l'edificio è sicuro! Assumete le posizioni difensive e prepariamoci per il loro contrattacco!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_QUICKHIDE
+LANG_ITALIAN        "Presto, Vasili! Nasconditi!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_QUICKOUTWINDOW
+LANG_ITALIAN        "Presto! Via dalla finestra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_REDBLDGFOURTHFLOORLOUD
+LANG_ITALIAN        "MG42! Edificio rosso, quarto piano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_REDBLDGLEFT
+LANG_ITALIAN        "Vasili, eccolo: nell'edificio rosso sulla sinistra."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_REDBLDGSECONDFLOOR
+LANG_ITALIAN        "Edificio rosso! Secondo piano!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_REDBUILDINGLEFTLOUD
+LANG_ITALIAN        "Mitragliere! Là, nell'edificio rosso a sinistra."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_SECONDFLOORLEFTBLDG
+LANG_ITALIAN        "Secondo piano, edificio a sinistra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_SECONDFLOORLEFTLOUD
+LANG_ITALIAN        "Un'MG42! Secondo piano, edificio a sinistra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_SECONDFLOORRIGHT
+LANG_ITALIAN        "Secondo piano, edificio a destra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_STARTINGATTACKLOUD
+LANG_ITALIAN        "Iniziano l'attacco!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_THIRDFLOORGRAY
+LANG_ITALIAN        "Ancora! Terzo piano, edificio grigio!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_THIRDFLOORLEFT
+LANG_ITALIAN        "Terzo piano, edificio a sinistra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_THIRDFLOORRIGHT
+LANG_ITALIAN        "Terzo piano, edificio a destra!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_TOPFLOORCLEAR
+LANG_ITALIAN        "L'ultimo piano è vuoto!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_TRYTRICKAGAIN
+LANG_ITALIAN        "L'ultimo piano è vuoto!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_VasiliYGETDOWN
+LANG_ITALIAN        "Vasili! Sta' giù!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_WAITPAVEL
+LANG_ITALIAN        "Bene! Aspetta che Pavel attiri l'attenzione di quel bastardo."
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_WRONG
+LANG_ITALIAN        "Edificio sbagliato!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_WRONGBUILDING
+LANG_ITALIAN        "È l'edificio sbagliato!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_YOUMISSED
+LANG_ITALIAN        "L'hai mancato!"
+
+REFERENCE           DOWNTOWNSNIPER_VOLSKY_YOUMISSEDHIM
+LANG_ITALIAN        "L'hai mancato!"
+
+REFERENCE           DUHOC_ASSAULT_BRA_RADIOSLUGGER
+LANG_ITALIAN        "Slugger. Qui Baker, missione di fuoco uno quattro, passo. Alzo zero zero cinque. Aprite il fuoco!"
+
+REFERENCE           DUHOC_ASSAULT_COF_MOVEOUTBOAT
+LANG_ITALIAN        "Muoviamoci!"
+
+REFERENCE           DUHOC_ASSAULT_GR1_INCOMINGBOAT
+LANG_ITALIAN        "Arrivano!"
+
+REFERENCE           DUHOC_ASSAULT_GR1_TIMETOGO
+LANG_ITALIAN        "Muoviamoci!"
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_GETTINGREPORTS
+LANG_ITALIAN        "Sergente! Alcune truppe tedesche sono ancora rintanate a Pointe! Il comando vuole che le compagnie D, E e F ripuliscano i bunker!"
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_GUNSAREGONE
+LANG_ITALIAN        "Sergente Randall! Qui i cannoni non ci sono! Non sono qui!"
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_GUNSARENTHERE
+LANG_ITALIAN        "I – CANNONI - NON - CI - SONO! I crucchi devono averli portati altrove!"
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_VOMITS
+LANG_ITALIAN        "Senti, Donnie, perché non te ne vai aff... "
+
+REFERENCE           DUHOCASSAULT_BRAEBURN_YESSIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           DUHOCASSAULT_COFFEY_DOGCOMPANY
+LANG_ITALIAN        "Compagnia Dog! Gli uomini sulle spiagge contano su di noi per distruggere i cannoni costieri su quelle scogliere! Siate rapidi, raggiungete la cima e sbrigate il lavoro!"
+
+REFERENCE           DUHOCASSAULT_COXSWAIN_FIREROCKETS
+LANG_ITALIAN        "Razzi in arrivo!"
+
+REFERENCE           DUHOCASSAULT_COXSWAIN_LANDING
+LANG_ITALIAN        "30 secondi allo sbarco! In bocca al lupo!"
+
+REFERENCE           DUHOCASSAULT_GR1_CHARGESSET
+LANG_ITALIAN        "Cariche piazzate! Via dal cancello! Presto!"
+
+REFERENCE           DUHOCASSAULT_GR1_CMONCLIMB
+LANG_ITALIAN        "Forza! Salite! Salite! Fino in cima!"
+
+REFERENCE           DUHOCASSAULT_GR1_EVERYBODYOUT
+LANG_ITALIAN        "Tutti fuori!"
+
+REFERENCE           DUHOCASSAULT_GR1_FINDAROPE
+LANG_ITALIAN        "Soldato! Trova una corda e sali!"
+
+REFERENCE           DUHOCASSAULT_GR1_GATHERWEAPONS
+LANG_ITALIAN        "Radunare armi e munizioni!"
+
+REFERENCE           DUHOCASSAULT_GR2_ONROPES
+LANG_ITALIAN        "Salite sulle corde!"
+
+REFERENCE           DUHOCASSAULT_GR2_PINNEDDOWN
+LANG_ITALIAN        "Siamo bloccati! Dobbiamo muoverci!"
+
+REFERENCE           DUHOCASSAULT_GR2_STAYCLOSE
+LANG_ITALIAN        "Vicini alla scogliera! Non c'è altra via!"
+
+REFERENCE           DUHOCASSAULT_GR3_ALONGTOP
+LANG_ITALIAN        "Occupano tutta la cima! Sparate!"
+
+REFERENCE           DUHOCASSAULT_GR3_COASTALROAD
+LANG_ITALIAN        "Andate alla strada costiera!"
+
+REFERENCE           DUHOCASSAULT_GR3_FIRSTSQUAD
+LANG_ITALIAN        "1a squadra con me!"
+
+REFERENCE           DUHOCASSAULT_GR3_HEADFORCLIFFS
+LANG_ITALIAN        "Dirigiamoci alle scogliere! In marcia!"
+
+REFERENCE           DUHOCASSAULT_GR4_MACHINEGUN
+LANG_ITALIAN        "Una mitragliatrice, in cima alla scogliera!"
+
+REFERENCE           DUHOCASSAULT_GR4_WATCHFORGRENADES
+LANG_ITALIAN        "Occhio alle granate! Occhio alle granate!"
+
+REFERENCE           DUHOCASSAULT_GR5_ROPECROWDED3
+LANG_ITALIAN        "Questa corda è piena! Percorrete la linea e trovatene un'altra!"
+
+REFERENCE           DUHOCASSAULT_GR5_ROPECROWDED
+LANG_ITALIAN        "Questa corda è troppo affollata! Andate alla prossima!"
+
+REFERENCE           DUHOCASSAULT_GR5_ROPECROWDED2
+LANG_ITALIAN        "Qui c'è già abbastanza gente! Andate alla prossima corda! Svelti!"
+
+REFERENCE           DUHOCASSAULT_GR6_MOREMENUPTOP
+LANG_ITALIAN        "Servono altri uomini in cima! Quaggiù ci stanno facendo a pezzi!"
+
+REFERENCE           DUHOCASSAULT_GR6_THISBUNKERSCLEAR
+LANG_ITALIAN        "Bunker pulito, signore!"
+
+REFERENCE           DUHOCASSAULT_GR6_UPTHOSECLIFFS
+LANG_ITALIAN        "Risalite la scogliera o morirete quaggiù!"
+
+REFERENCE           DUHOCASSAULT_GR6_ROADBLOCKUP
+LANG_ITALIAN        "Montiamo il posto di blocco!"
+
+REFERENCE           DUHOCASSAULT_MCC_WHEREAREGUNS
+LANG_ITALIAN        "Avete trovato i cannoni???"
+
+REFERENCE           DUHOCASSAULT_MCCLOSKEY_GONNAPUKE
+LANG_ITALIAN        "Braeburn! Stai per vomitare?"
+
+REFERENCE           DUHOCASSAULT_RANDALL_BAKERONESIX
+LANG_ITALIAN        "Baker 1-6 a Sugar Charlie 6! Pointe du Hoc localizzato: missione compiuta. Ci servono munizioni e rinforzi. Le vittime sono molte. Passo!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_DAMNRIGHT
+LANG_ITALIAN        "Certo che sì! Sennò perché saremmo tornati?!?"
+
+REFERENCE           DUHOCASSAULT_RANDALL_FOUNDDAMNGUNS
+LANG_ITALIAN        "Ecco i cannoni! Vai a sistemarli con le granate incendiarie! Io vedo che non arrivino pattuglie tedesche."
+
+REFERENCE           DUHOCASSAULT_RANDALL_GETGOINGCORPORAL
+LANG_ITALIAN        "Vai, caporale!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_GETTHEHELLOUT
+LANG_ITALIAN        "Taylor, sbrigati e andiamo! Torniamo al punto di ritrovo!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_GETUPSOLDIER
+LANG_ITALIAN        "Su quella corda, soldato!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_GOINGCORPORAL
+LANG_ITALIAN        "Vai, caporale!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_GOMOPUP
+LANG_ITALIAN        "Taylor! Ward! Carter! Diamo una ripulita! Gli altri tengano d'occhio la strada finché non arriva il resto della compagnia!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_HALFTRACKMOVE
+LANG_ITALIAN        "Semicingolato! Curvate sul fianco sinistro! Presto, presto!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_HERETHEYARE
+LANG_ITALIAN        "Taylor! Eccoli!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_ONESOVERHERE
+LANG_ITALIAN        "Io penso a quelli da questa parte!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_OUTTATHERMITE
+LANG_ITALIAN        "Taylor, non ho più granate! Finisci tu il lavoro!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_SITTINGDUCKS
+LANG_ITALIAN        "Va bene, muoviamoci: qui siamo bersagli facili! Dirigetevi al punto di ritrovo e montate un posto di blocco! Io e Taylor cercheremo i cannoni da lì!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_TAKEOUTGUNS
+LANG_ITALIAN        "Taylor! Usa la corda e sali sulla scogliera! Dobbiamo distruggere i cannoni costieri lassù!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_THATROPESOLDIER
+LANG_ITALIAN        "Su quella corda, soldato!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WAITINGAROUND
+LANG_ITALIAN        "Taylor! Che diavolo stai aspettando?"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WATCHTHEROAD
+LANG_ITALIAN        "Braeburn! McCloskey! Ward! Carter! Restate qui a vedere se arrivano i rinforzi tedeschi!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WHAT
+LANG_ITALIAN        "Cosa c'è?"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WHATTHEHELL
+LANG_ITALIAN        "Taylor! Che diavolo stai aspettando?"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WHERESWEAPON
+LANG_ITALIAN        "Dov'è la tua arma? Trovane un'altra e torna qui!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_WILCOOUT
+LANG_ITALIAN        "Ricevuto. Chiudo!"
+
+REFERENCE           DUHOCASSAULT_RANDALL_YOUREWITHME
+LANG_ITALIAN        "Caporale Taylor! Con me!"
+
+REFERENCE           DUHOCASSAULT_WELLS_YOUOKAY
+LANG_ITALIAN        "Ti ho preso, Taylor! Andrà tutto bene, tornerai come prima!"
+
+REFERENCE           DUHOCDEFEND_BRA_ABOUTFIVEMIN
+LANG_ITALIAN        "Circa cinque minuti, signore!"
+
+REFERENCE           DUHOCDEFEND_BRA_IGOTTHROUGH
+LANG_ITALIAN        "Sergente! Ce l'ho fatta! I ragazzi di Omaha Beach sono in marcia! Anche alcuni aviatori arrivano dalla Manica!"
+
+REFERENCE           DUHOCDEFEND_GR1_GERMANSLEFTFLANK
+LANG_ITALIAN        "Tedeschi sul fianco sinistro!"
+
+REFERENCE           DUHOCDEFEND_GR1_GERMANWESTFLANK
+LANG_ITALIAN        "Fanteria tedesca sul fianco ovest!"
+
+REFERENCE           DUHOCDEFEND_GR1_HALFTRACKCOMINGTHRU
+LANG_ITALIAN        "Semicingolato in arrivo!"
+
+REFERENCE           DUHOCDEFEND_GR1_HERETHEYCOME
+LANG_ITALIAN        "Arrivano!"
+
+REFERENCE           DUHOCDEFEND_GR1_HOLDUP
+LANG_ITALIAN        "Fermi!"
+
+REFERENCE           DUHOCDEFEND_GR1_HOLYSMOKES
+LANG_ITALIAN        "Guardate, arrivano... Ci hanno mandato contro un'intera divisione!"
+
+REFERENCE           DUHOCDEFEND_GR1_HOWDOYOULIKE
+LANG_ITALIAN        "Ah, ma guarda un po' chi ha deciso di farsi vedere...!"
+
+REFERENCE           DUHOCDEFEND_GR1_INCOMING
+LANG_ITALIAN        "ARRIVANO!"
+
+REFERENCE           DUHOCDEFEND_GR1_PENETRATIONSOUTH
+LANG_ITALIAN        "Incursione a sud! Semicingolato in arrivo!"
+
+REFERENCE           DUHOCDEFEND_GR1_PUSHINGINSOUTH
+LANG_ITALIAN        "Spingono da sud!"
+
+REFERENCE           DUHOCDEFEND_GR2_FALLBACKPOSITIONS
+LANG_ITALIAN        "Se restiamo qui, siamo morti! Ripiegate e difendete Pointe!"
+
+REFERENCE           DUHOCDEFEND_GR2_FIELDOFFIRE
+LANG_ITALIAN        "Attenti al campo di tiro!"
+
+REFERENCE           DUHOCDEFEND_GR2_GERMANS
+LANG_ITALIAN        "Tedeschi in arrivo a sinistra!"
+
+REFERENCE           DUHOCDEFEND_GR2_HOLDHERE
+LANG_ITALIAN        "Restate qui!"
+
+REFERENCE           DUHOCDEFEND_GR2_PUSHINGSOUTH
+LANG_ITALIAN        "Spingono da sud!"
+
+REFERENCE           DUHOCDEFEND_GR2_TAKECOVER
+LANG_ITALIAN        "AL RIPARO!"
+
+REFERENCE           DUHOCDEFEND_GR2_WESTFLANK
+LANG_ITALIAN        "Fanteria tedesca sul fianco ovest!"
+
+REFERENCE           DUHOCDEFEND_GR3_GERMANTROOPSEAST
+LANG_ITALIAN        "Truppe tedesche in arrivo da est!"
+
+REFERENCE           DUHOCDEFEND_GR3_INFANTRYFROMWEST
+LANG_ITALIAN        "Un contingente di fanteria in arrivo da ovest!"
+
+REFERENCE           DUHOCDEFEND_GR3_KRAUTSSOUTH
+LANG_ITALIAN        "I crucchi arrivano dalla strada a sud!"
+
+REFERENCE           DUHOCDEFEND_GR3_MOVINGFROMEAST
+LANG_ITALIAN        "Nemici in arrivo da est!"
+
+REFERENCE           DUHOCDEFEND_GR3_PULLINGBACK
+LANG_ITALIAN        "Basta così! Ci leviamo dalla strada!"
+
+REFERENCE           DUHOCDEFEND_GR4_GERMANTROOPSEAST
+LANG_ITALIAN        "Truppe tedesche in arrivo da est!"
+
+REFERENCE           DUHOCDEFEND_GR4_GETOUTTATHERE
+LANG_ITALIAN        "Via di lì, dannazione! Ritiratevi alle posizioni difensive!"
+
+REFERENCE           DUHOCDEFEND_GR4_INFANTRYFROMWEST
+LANG_ITALIAN        "Un contingente di fanteria in arrivo da ovest!"
+
+REFERENCE           DUHOCDEFEND_GR4_KRAUTSUPSOUTHROAD
+LANG_ITALIAN        "I crucchi arrivano dalla strada a sud!"
+
+REFERENCE           DUHOCDEFEND_GR5_ACROSSROAD
+LANG_ITALIAN        "Sono in mezzo alla strada! Stanno attraversando!"
+
+REFERENCE           DUHOCDEFEND_GR5_BROKENTHRUABLE
+LANG_ITALIAN        "I crucchi hanno aperto una breccia nel punto di ritrovo Able, a est! Ci stanno aggirando, dobbiamo spostarci!"
+
+REFERENCE           DUHOCDEFEND_GR5_COMINGFROMEAST
+LANG_ITALIAN        "Arrivano da est!"
+
+REFERENCE           DUHOCDEFEND_GR5_HOLDTHELINE
+LANG_ITALIAN        "DIFENDETE LA POSIZIONE!"
+
+REFERENCE           DUHOCDEFEND_GR5_KEEPMOVING
+LANG_ITALIAN        "Muoviti!"
+
+REFERENCE           DUHOCDEFEND_GR5_KRAUTCOMPANY
+LANG_ITALIAN        "Crucchi in movimento a ovest!"
+
+REFERENCE           DUHOCDEFEND_GR5_MORETUNNEL
+LANG_ITALIAN        "Attenti! Altri crucchi arrivano dalla galleria del bunker!"
+
+REFERENCE           DUHOCDEFEND_GR5_THRUTUNNELS
+LANG_ITALIAN        "Arrivano dalla galleria del bunker! Attenti all'ultimo bunker di Pointe!"
+
+REFERENCE           DUHOCDEFEND_GR5_TOOKTHEFARM
+LANG_ITALIAN        "Hanno preso la fattoria! Arrivano da là!"
+
+REFERENCE           DUHOCDEFEND_GR5_WHEREFLYBOYS
+LANG_ITALIAN        "Dove diavolo è l'aviazione?!?"
+
+REFERENCE           DUHOCDEFEND_GR6_COMINGFROMEAST
+LANG_ITALIAN        "Arrivano da est!"
+
+REFERENCE           DUHOCDEFEND_GR6_KRAUTCOMPANY
+LANG_ITALIAN        "Crucchi in movimento a ovest!"
+
+REFERENCE           DUHOCDEFEND_GR9_GERTANKSEAST
+LANG_ITALIAN        "Carri tedeschi in arrivo da est!"
+
+REFERENCE           DUHOCDEFEND_GR9_MOREKRAUTS
+LANG_ITALIAN        "Altri crucchi nella galleria! Qualcuno torni lì e sorvegli il retro!"
+
+REFERENCE           DUHOCDEFEND_GR9_NEXTPHASE
+LANG_ITALIAN        "Andiamo! Tornate alla linea di fase successiva! Presto! Tutti a Charlie!"
+
+REFERENCE           DUHOCDEFEND_GR9_THRUTUNNELSBIG
+LANG_ITALIAN        "Arrivano - dalla - galleria - del - bunker! Il bunker di Pointe! Occhio alle spalle!"
+
+REFERENCE           DUHOCDEFEND_RND_ABLEOVERRUN
+LANG_ITALIAN        "Able è stato sopraffatto! Dobbiamo raddrizzare la linea! Ritirata alla linea di fase Charlie! Presto!"
+
+REFERENCE           DUHOCDEFEND_RND_BEFORE
+LANG_ITALIAN        "Taylor! Riempi di fumo verde quel bunker! Sbrigati, prima che arrivino gli aerei!"
+
+REFERENCE           DUHOCDEFEND_RND_BOMBEVERY
+LANG_ITALIAN        "Caporale Taylor! Riempi di fumo verde il pavimento del bunker! Se non sanno che siamo qui, faranno saltare in aria anche noi!"
+
+REFERENCE           DUHOCDEFEND_RND_CHARLIE
+LANG_ITALIAN        "I crucchi si avvicinano! Monta il fuoco di soppressione e torna alla linea di fase Charlie! VAI! VAI! VAI!"
+
+REFERENCE           DUHOCDEFEND_RND_CHARLIENOW
+LANG_ITALIAN        "Taylor! Torna alla linea di fase Charlie! ORA! Presto!"
+
+REFERENCE           DUHOCDEFEND_RND_COMINGINWHEN
+LANG_ITALIAN        "Ma quando? Braeburn, quanto ci metteranno?!?"
+
+REFERENCE           DUHOCDEFEND_RND_CORPORALTAYLOR
+LANG_ITALIAN        "Caporale Taylor! Muoviti, di qua!"
+
+REFERENCE           DUHOCDEFEND_RND_DOGCOMPANY
+LANG_ITALIAN        "Compagnia Dog! Venite tutti qui!"
+
+REFERENCE           DUHOCDEFEND_RND_DROPBACKORCHARD
+LANG_ITALIAN        "Taylor, anche tu! Torna al frutteto, subito!"
+
+REFERENCE           DUHOCDEFEND_RND_FALLBACKORCHARD
+LANG_ITALIAN        "Tornate tutti al frutteto! Andiamo, andiamo! Ritirata al frutteto!"
+
+REFERENCE           DUHOCDEFEND_RND_FIREPOWER
+LANG_ITALIAN        "Forza, Taylor! Ci serve tutta la potenza di fuoco possibile! La squadra ha bisogno di te!"
+
+REFERENCE           DUHOCDEFEND_RND_GETONMG
+LANG_ITALIAN        "Taylor! Va' alla mitragliatrice! Presto!"
+
+REFERENCE           DUHOCDEFEND_RND_GETOUTFLANKED
+LANG_ITALIAN        "Se restiamo qui, ci aggirano! Torniamo a Pointe!"
+
+REFERENCE           DUHOCDEFEND_RND_GIVESHOUT
+LANG_ITALIAN        "Taylor, questa zona è coperta: torna dall'altra parte. Se i crucchi attaccano di qua, ti facciamo un fischio. "
+
+REFERENCE           DUHOCDEFEND_RND_GOODWORK
+LANG_ITALIAN        "Bel lavoro, Taylor!"
+
+REFERENCE           DUHOCDEFEND_RND_HALFTRACKCOVER
+LANG_ITALIAN        "SEMICINGOLATO! AL RIPARO!"
+
+REFERENCE           DUHOCDEFEND_RND_HOLDTHELINE
+LANG_ITALIAN        "Ranger, difendete la posizione! Continuate a sparare sui crucchi!"
+
+REFERENCE           DUHOCDEFEND_RND_HTWESTCOVER
+LANG_ITALIAN        "Semicingolato crucco a ovest! Al riparo!"
+
+REFERENCE           DUHOCDEFEND_RND_KEEPUPCORP
+LANG_ITALIAN        "Taylor, andiamo! Non fermarti, caporale!"
+
+REFERENCE           DUHOCDEFEND_RND_LASTLINE
+LANG_ITALIAN        "Questa è la nostra ultima - linea - difensiva! Non potremo più ritirarci!"
+
+REFERENCE           DUHOCDEFEND_RND_MGFARMHOUSE
+LANG_ITALIAN        "Caporale Taylor! Raggiungi la mitragliatrice alla finestra della fattoria e copri la nostra ritirata al villaggio!"
+
+REFERENCE           DUHOCDEFEND_RND_MGISINWINDOW
+LANG_ITALIAN        "Taylor! La mitragliatrice è alla finestra della fattoria! Sbrigati!"
+
+REFERENCE           DUHOCDEFEND_RND_MOVINGINSOUTH
+LANG_ITALIAN        "Crucchi in arrivo da sud!"
+
+REFERENCE           DUHOCDEFEND_RND_ONFEET
+LANG_ITALIAN        "Andiamo, soldato: in piedi! Muoversi... Muoversi!"
+
+REFERENCE           DUHOCDEFEND_RND_POPSMOKE
+LANG_ITALIAN        "Taylor! Riempi di fumo verde il pavimento del bunker! Assicurati che l'aviazione sappia che siamo ancora qui!"
+
+REFERENCE           DUHOCDEFEND_RND_RESTLATER
+LANG_ITALIAN        "Ci riposeremo più tardi! Dobbiamo aiutare le compagnie Easy e Fox! Andiamo!"
+
+REFERENCE           DUHOCDEFEND_RND_TAYLORMOVE
+LANG_ITALIAN        "Taylor, muoviti! Se resti qui, sei morto!"
+
+REFERENCE           DUHOCDEFEND_RND_TRYINGRIGHTFLANK
+LANG_ITALIAN        "I crucchi cercano di spostarsi sul fianco destro! Andate a fermarli!"
+
+REFERENCE           DUHOCDEFEND_RND_WATCHTUNNEL
+LANG_ITALIAN        "Ranger, controllate la galleria del bunker là dietro! Non lasciate passare i crucchi!"
+
+REFERENCE           DUHOCDEFEND_RND_WHERESMOKE
+LANG_ITALIAN        "Dannazione, Taylor! Dov'è il fumo verde?!? SBRIGATI!"
+
+REFERENCE           ELDABA_BS1_ITSALLCLEAR
+LANG_ITALIAN        "Raggruppiamoci al porto! Andiamo! Andiamo!"
+
+REFERENCE           ELDABA_BS1_SMOKEINPLACE
+LANG_ITALIAN        "Carica fumogena piazzata! Abbiamo segnalato il bersaglio!"
+
+REFERENCE           ELDABA_BS1_USEASMOKEGRENADE2
+LANG_ITALIAN        "Lanciate una granata fumogena!"
+
+REFERENCE           ELDABA_BS1_USEASMOKEGRENADE
+LANG_ITALIAN        "Qualcuno lanci una granata fumogena! Presto!"
+
+REFERENCE           ELDABA_BS1_USEASMOKEGRENADE3
+LANG_ITALIAN        "Lanciate una granata fumogena!"
+
+REFERENCE           ELDABA_CCY_GETDOWNLADS
+LANG_ITALIAN        "Ragazzi, a terra!"
+
+REFERENCE           ELDABA_HQR_BROADSWORD
+LANG_ITALIAN        "(radio) Broadsword a King 5: bersagli ricevuti. Iniziamo l'attacco. Passo e chiudo."
+
+REFERENCE           ELDABA_MAC_FLANKRIGHT
+LANG_ITALIAN        "Fuoco di supporto! Davis, vai a destra e aggira la mitragliatrice! Vai!"
+
+REFERENCE           ELDABA_MAC_FLANKRIGHT2
+LANG_ITALIAN        "Quell'MG42 è una vera rogna! Aggirala da destra!"
+
+REFERENCE           ELDABA_MAC_FLANKRIGHT3
+LANG_ITALIAN        "Dobbiamo aggirare la mitragliatrice da destra!"
+
+REFERENCE           ELDABA_MAC_DRINKTOTHAT
+LANG_ITALIAN        "Sì, ci brinderò su, signore."
+
+REFERENCE           ELDABA_MAC_GOODWORKDAVIS
+LANG_ITALIAN        "Davis, ottimo lavoro! Ti devo un favore."
+
+REFERENCE           ELDABA_BS3_CLEARHERE
+LANG_ITALIAN        "Area sicura!"
+
+REFERENCE           ELDABA_PRI_CHEERUPLADS
+LANG_ITALIAN        "Che colpo di fortuna! Ottima scoperta, MacGregor! Bene, ascoltate: qui abbiamo finito. Bel lavoro, gente!"
+
+REFERENCE           HILL400_ASSAULT_COF_THINKFAST
+LANG_ITALIAN        "Beh, meglio che ci pensi alla svelta!"
+
+REFERENCE           HILL400_ASSAULT_GR2_COUNTERSOUTH
+LANG_ITALIAN        "Contrattacco a sud!"
+
+REFERENCE           HILL400_ASSAULT_GR5_LETSGOGET
+LANG_ITALIAN        "Andiamo a prendere quei bastardi!"
+
+REFERENCE           HILL400_ASSAULT_GR5_RANGERSLEADWAY
+LANG_ITALIAN        "Ranger, fate strada!"
+
+REFERENCE           HILL400_ASSAULT_GR7_RANGERS
+LANG_ITALIAN        "Ranger, fate strada!"
+
+REFERENCE           HILL400_ASSAULT_GR8_RANGERSLEAD
+LANG_ITALIAN        "Ranger, fate strada!"
+
+REFERENCE           HILL400_ASSAULT_GR9_TOSSINGSMOKE
+LANG_ITALIAN        "Lanciano i fumogeni!"
+
+REFERENCE           HILL400_ASSAULT_MYERS_SHUTUP
+LANG_ITALIAN        "Zitto, zitto! Devo pensarci su!"
+
+REFERENCE           HILL400_ASSAULT_MYERS_STANDDOWNPRIVATE
+LANG_ITALIAN        "Soldato, sta' giù! Mantieni la posizione! "
+
+REFERENCE           HILL400_ASSAULT_MYERS_WAITWAIT
+LANG_ITALIAN        "Fermi! Fermi! Cosa fate???"
+
+REFERENCE           HILL400_ASSAULT_RANGER1_COUNTERATTACK
+LANG_ITALIAN        "Nemico al contrattacco dalla pendice ovest!"
+
+REFERENCE           HILL400_ASSAULT_RANGER1_WAITINGFOR
+LANG_ITALIAN        "Che stiamo aspettando? Se non ci muoviamo, qui ci fanno secchi!"
+
+REFERENCE           HILL400_ASSAULT_RANGER3_COUNTEREAST
+LANG_ITALIAN        "Contrattacco da est! Ci servono altri uomini!"
+
+REFERENCE           HILL400_ASSAULT_RANGER4_KRAUTSNORTHSLOPE
+LANG_ITALIAN        "Crucchi sulla pendice nord!"
+
+REFERENCE           HILL400_ASSAULT_RANGER5_ENEMYNORTH
+LANG_ITALIAN        "Crucchi sulla pendice nord!"
+
+REFERENCE           HILL400_ASSAULT_RND_CHARGESDOIT
+LANG_ITALIAN        "Taylor! Una carica esplosiva, ora!"
+
+REFERENCE           HILL400_ASSAULT_RND_CLEARUP
+LANG_ITALIAN        "Ripulire!"
+
+REFERENCE           HILL400_ASSAULT_RND_CONCEALSMOKE
+LANG_ITALIAN        "Ci serve più riparo! Usate le granate fumogene e alzate una cortina!"
+
+REFERENCE           HILL400_ASSAULT_RND_DCOMPANY
+LANG_ITALIAN        "Compagnia D! Mettete i feriti nel bunker! Raccogliete armi e munizioni! I Tedeschi torneranno! Muovetevi! Ora!"
+
+REFERENCE           HILL400_ASSAULT_RND_GETSATCHELCHARGES
+LANG_ITALIAN        "Taylor! Prepara quelle cariche esplosive! Al mio segnale!"
+
+REFERENCE           HILL400_ASSAULT_RND_GETSMOKE
+LANG_ITALIAN        "Qualcuno lanci una granata fumogena là fuori!"
+
+REFERENCE           HILL400_ASSAULT_RND_GOGOGO
+LANG_ITALIAN        "Muoversi! Via! Via!"
+
+REFERENCE           HILL400_ASSAULT_RND_HOLDRIGHTHERE
+LANG_ITALIAN        "Fermi! Aspettate che ricarichino!"
+
+REFERENCE           HILL400_ASSAULT_RND_KEEPUP4
+LANG_ITALIAN        "Caporale Taylor, va' in cima alla collina! Se ti fermi qui, ti uccideranno!"
+
+REFERENCE           HILL400_ASSAULT_RND_KEEPUP2
+LANG_ITALIAN        "Caporale Taylor, va' con la squadra! Non devono riuscire a puntarci addosso i mortai!"
+
+REFERENCE           HILL400_ASSAULT_RND_KEEPUP3
+LANG_ITALIAN        "Taylor, muoviti! I loro osservatori ci stanno puntando! Se ti fermi, ti colpiranno!"
+
+REFERENCE           HILL400_ASSAULT_RND_KEEPUP
+LANG_ITALIAN        "Taylor! Va' con la squadra! I mortai crucchi ci stanno puntando addosso!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING3
+LANG_ITALIAN        "Un campo minato! Attenzione alle mine!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING6
+LANG_ITALIAN        "Campi minati! State alla larga dalle mine!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING5
+LANG_ITALIAN        "State alla larga dai campi minati!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING4
+LANG_ITALIAN        "Questo dannato posto è pieno di campi minati! Attenzione ai segnali!"
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING
+LANG_ITALIAN        "Attenzione ai campi minati! "
+
+REFERENCE           HILL400_ASSAULT_RND_MINEFIELDWARNING2
+LANG_ITALIAN        "Attenzione ai campi minati! "
+
+REFERENCE           HILL400_ASSAULT_RND_RANGERS
+LANG_ITALIAN        "Ranger! Mantenete la posizione!"
+
+REFERENCE           HILL400_ASSAULT_RND_TAKEDOWNDOOR
+LANG_ITALIAN        "Caporale Taylor! Butta giù la porta! Muoviti!"
+
+REFERENCE           HILL400_ASSAULT_RND_TAYLORSMOKE
+LANG_ITALIAN        "Taylor! Usa le granate fumogene!"
+
+REFERENCE           HILL400_ASSAULT_RND_USESATCHELCHARGE
+LANG_ITALIAN        "Taylor! Usa le cariche sulla porta! Sbrigati!"
+
+REFERENCE           HILL400_ASSAULT_RND_USESMOKE
+LANG_ITALIAN        "Usate le granate fumogene!"
+
+REFERENCE           HILL400_ASSAULT_RND_USEYOURGRENADES
+LANG_ITALIAN        "Usate le granate! Lanciatele nelle trincee!"
+
+REFERENCE           HILL400_ASSAULT_RND_WECANTSITHERE
+LANG_ITALIAN        "Ma che diavolo! Non possiamo restare seduti qui! dobbiamo muoverci, tenente!"
+
+REFERENCE           HILL400_ASSAULT_RND_WHATAREORDERS
+LANG_ITALIAN        "E quali sono i suoi ordini?!? I crucchi ci hanno quasi puntati!"
+
+REFERENCE           HILL400_DEFEND_AIRCRAFT1
+LANG_ITALIAN        "Aerei in arrivo da ovest! È un bombardamento! Al riparo!"
+
+REFERENCE           HILL400_DEFEND_AIRCRAFT2
+LANG_ITALIAN        "Ehi! Guardate le insegne! Sono amici!"
+
+REFERENCE           HILL400_DEFEND_AIRCRAFT3
+LANG_ITALIAN        "Ma che diavolo... P-51 Mustang! Sono dei nostri!"
+
+REFERENCE           HILL400_DEFEND_BARRAGE1
+LANG_ITALIAN        "Fuoco di sbarramento! Al riparo!"
+
+REFERENCE           HILL400_DEFEND_BARRAGE2
+LANG_ITALIAN        "Tutti al riparo! Presto! Al riparo!"
+
+REFERENCE           HILL400_DEFEND_BRA_ADVANCINGFROMSOUTH
+LANG_ITALIAN        "Taylor! Mezzo corazzato nemico in arrivo da sud!"
+
+REFERENCE           HILL400_DEFEND_BRA_DOGTHREE
+LANG_ITALIAN        "Dog 3, qui Dog 5! Avanti!"
+
+REFERENCE           HILL400_DEFEND_BRA_ENEMYWEST
+LANG_ITALIAN        "L'avamposto 3 segnala trasporti nemici a ovest!"
+
+REFERENCE           HILL400_DEFEND_BRA_GOTOWORK
+LANG_ITALIAN        "Al lavoro! Il sergente parla di semicingolati in arrivo da sud!"
+
+REFERENCE           HILL400_DEFEND_BRA_HALFTRACKSEAST
+LANG_ITALIAN        "Taylor! Dobbiamo muoverci! Altri semicingolati a est!"
+
+REFERENCE           HILL400_DEFEND_BRA_HALFTRACKSNORTH
+LANG_ITALIAN        "L'avamposto 4 ha avvistato semicingolati a nord!"
+
+REFERENCE           HILL400_DEFEND_BRA_HALFTRACKSSOUTH
+LANG_ITALIAN        "Caporale! Semicingolati da sud!"
+
+REFERENCE           HILL400_DEFEND_BRA_HALFTRACKSWEST
+LANG_ITALIAN        "L'avamposto 1 rileva un semicingolato a ovest!"
+
+REFERENCE           HILL400_DEFEND_BRA_HEREWEGO
+LANG_ITALIAN        "Ci risiamo!"
+
+REFERENCE           HILL400_DEFEND_BRA_KRAUTSFROMWEST
+LANG_ITALIAN        "Taylor! L'avamposto 3 ha avvistato dei carri in arrivo da ovest!"
+
+REFERENCE           HILL400_DEFEND_BRA_NOTGONNALAST
+LANG_ITALIAN        "Taylor! Non durerai a lungo, là fuori! Trova una trincea!"
+
+REFERENCE           HILL400_DEFEND_BRA_OP2TANKSNORTH
+LANG_ITALIAN        "L'avamposto 2 rileva due carri a nord!"
+
+REFERENCE           HILL400_DEFEND_BRA_ROGEROUT
+LANG_ITALIAN        "Ricevuto! Chiudo!"
+
+REFERENCE           HILL400_DEFEND_BRA_TANKSTOEAST
+LANG_ITALIAN        "Sveglia, Taylor! Ci sono altri carri tedeschi a est!"
+
+REFERENCE           HILL400_DEFEND_BRA_TAYLORTAKECOVER
+LANG_ITALIAN        "Taylor! Al riparo, presto! Così ti farai ammazzare dagli 88!"
+
+REFERENCE           HILL400_DEFEND_BRA_TROOPTRUCKSSOUTH
+LANG_ITALIAN        "Camion di truppe nemiche in arrivo da sud!"
+
+REFERENCE           HILL400_DEFEND_BRA_TRUCKSTOEAST
+LANG_ITALIAN        "Era il sergente! Dice di stare attenti ai camion tedeschi a est!"
+
+REFERENCE           HILL400_DEFEND_BRA_VEHICLESTONORTH
+LANG_ITALIAN        "Taylor! L'avamposto 2 ha rilevato dei veicoli a nord!"
+
+REFERENCE           HILL400_DEFEND_BRAEBURN_MOVEIT
+LANG_ITALIAN        "Taylor, dobbiamo... <esplosione>"
+
+REFERENCE           HILL400_DEFEND_BRAEBURN_TAKECOVER
+LANG_ITALIAN        "Al riparo!"
+
+REFERENCE           HILL400_DEFEND_BRAEBURNDOWN
+LANG_ITALIAN        "Braeburn è a terra!"
+
+REFERENCE           HILL400_DEFEND_BUNKERDEFEND1
+LANG_ITALIAN        "Non lasciateli entrare nel bunker! SI dice che i crucchi non prendano prigionieri!"
+
+REFERENCE           HILL400_DEFEND_BUNKERDEFEND2
+LANG_ITALIAN        "Proteggete il bunker! Non lasciate che arrivino ai feriti!"
+
+REFERENCE           HILL400_DEFEND_COUNTATKANNOUNCE1
+LANG_ITALIAN        "Contrattacco tedesco!"
+
+REFERENCE           HILL400_DEFEND_COUNTATKANNOUNCE2
+LANG_ITALIAN        "Un contrattacco! Squadre mortai nemiche risalgono la collina!"
+
+REFERENCE           HILL400_DEFEND_DEFEATED1
+LANG_ITALIAN        "Sono nel bunker..."
+
+REFERENCE           HILL400_DEFEND_DEFEATED2
+LANG_ITALIAN        "I crucchi ci hanno battuti! Hanno ripreso la collina! Dobbiamo ritirarci!"
+
+REFERENCE           HILL400_DEFEND_DEFEATED3
+LANG_ITALIAN        "I Tedeschi hanno preso il bunker e occupato la collina, non possiamo vincere!"
+
+REFERENCE           HILL400_DEFEND_ENEMYRUSH1
+LANG_ITALIAN        "Stanno caricando! Mantenete le posizioni!"
+
+REFERENCE           HILL400_DEFEND_ENEMYRUSH2
+LANG_ITALIAN        "Stanno caricando! Mantenete le posizioni!"
+
+REFERENCE           HILL400_DEFEND_FALINGBACK2
+LANG_ITALIAN        "Coraggio, facciamoli fuori!"
+
+REFERENCE           HILL400_DEFEND_FALLINGBACK1
+LANG_ITALIAN        "Si stanno ritirando!"
+
+REFERENCE           HILL400_DEFEND_FINALWAVE1
+LANG_ITALIAN        "Eccoli che tornano! Ranger, mantenete le posizioni!"
+
+REFERENCE           HILL400_DEFEND_FINALWAVE2
+LANG_ITALIAN        "Non lasciateli entrare nel bunker!"
+
+REFERENCE           HILL400_DEFEND_FIVEMINUTES1
+LANG_ITALIAN        "Ascoltate! I rinforzi sono in arrivo! Saranno qui fra circa 5 minuti!"
+
+REFERENCE           HILL400_DEFEND_FIVEMINUTES2
+LANG_ITALIAN        "Rinforzi in arrivo fra 5 minuti! Tenete duro!"
+
+REFERENCE           HILL400_DEFEND_GR1_INCOMING
+LANG_ITALIAN        "Arrivano!"
+
+REFERENCE           HILL400_DEFEND_GR1_TANKSTOOCLOSE
+LANG_ITALIAN        "Ragazzi, quei carri si avvicinano troppo!"
+
+REFERENCE           HILL400_DEFEND_GR1_USEENEMYWEAPONS
+LANG_ITALIAN        "Se finite le munizioni, usate le armi nemiche!"
+
+REFERENCE           HILL400_DEFEND_GR2_FINDSOMECOVER
+LANG_ITALIAN        "Trovate un riparo! Al riparo!"
+
+REFERENCE           HILL400_DEFEND_GR2_GETTOYOURFOXHOLES
+LANG_ITALIAN        "Tornate alle buche! Tornate alle buche!"
+
+REFERENCE           HILL400_DEFEND_GR2_THEYREPULLINGBACK
+LANG_ITALIAN        "Si stanno ritirando!"
+
+REFERENCE           HILL400_DEFEND_GR2_THISISITGUYS
+LANG_ITALIAN        "Ragazzi, ci siamo! Fateli fuori! Fateli fuori!"
+
+REFERENCE           HILL400_DEFEND_GR7_GIVINGUPFIGHT
+LANG_ITALIAN        "Ehi! Abbandonano la battaglia!"
+
+REFERENCE           HILL400_DEFEND_GR9_YESSIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           HILL400_DEFEND_HALFTRACK_WEST1
+LANG_ITALIAN        "Un semicingolato va verso la breccia ovest!"
+
+REFERENCE           HILL400_DEFEND_HALFTRACK_WEST2
+LANG_ITALIAN        "Raggiungete la breccia ovest! Semicingolato in arrivo!"
+
+REFERENCE           HILL400_DEFEND_HALFTRACK_WEST3
+LANG_ITALIAN        "Semicingolato - in arrivo - dal - pendio - ovest!"
+
+REFERENCE           HILL400_DEFEND_JUSTFIRSTGROUP
+LANG_ITALIAN        "Quello era solo il primo gruppo! Da un minuto all'altro arriverà la seconda ondata! Ricaricate e raccogliete armi e munizioni!"
+
+REFERENCE           HILL400_DEFEND_MCC_WHERESTHEDOC
+LANG_ITALIAN        "Quello era solo il primo gruppo! Da un minuto all'altro arriverà la seconda ondata! Ricaricate e raccogliete armi e munizioni!"
+
+REFERENCE           HILL400_DEFEND_MCC_WHOAREGUYS
+LANG_ITALIAN        "Chi sono quelli, sergente?"
+
+REFERENCE           HILL400_DEFEND_MOREARTY
+LANG_ITALIAN        "Altra artiglieria crucca! Al riparo!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_EAST
+LANG_ITALIAN        "Un altro mortaio sulla strada a est! Taylor, distruggilo!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_EAST2
+LANG_ITALIAN        "Mortaio sulla strada a est!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTH
+LANG_ITALIAN        "Un'altra squadra mortai sulla strada a nord!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTH2
+LANG_ITALIAN        "Squadra mortai sulla strada a nord!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTHEAST
+LANG_ITALIAN        "Un mortaio a nordest! Ai piedi della collina!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTHEAST2
+LANG_ITALIAN        "Un mortaio si sta sistemando a nordest!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTHWEST2
+LANG_ITALIAN        "Squadra mortai sulla strada a nordovest!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_NORTHWEST
+LANG_ITALIAN        "Squadra mortai a nordovest!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTH
+LANG_ITALIAN        "Mortaio a sud!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTH2
+LANG_ITALIAN        "Un altro mortaio sul pendio a sud!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTHEAST
+LANG_ITALIAN        "Mortaio a sudest!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTHEAST2
+LANG_ITALIAN        "Mortaio a sudest!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTHWEST
+LANG_ITALIAN        "Squadra mortai a sudovest!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_SOUTHWEST2
+LANG_ITALIAN        "Squadra mortai a sudovest!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WARNING
+LANG_ITALIAN        "Taylor! Annienta le squadre mortai sul perimetro o siamo morti! Sbrigati!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WARNING2
+LANG_ITALIAN        "Caporale Taylor! Continua a muoverti lungo il perimetro! Spara a quelle squadre mortai!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WARNING3
+LANG_ITALIAN        "Taylor! Quelle squadre mortai ci uccideranno! Usa il fucile di precisione e annientale!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WEST2
+LANG_ITALIAN        "Squadra mortai sulla strada a ovest!"
+
+REFERENCE           HILL400_DEFEND_MORTAR_WEST
+LANG_ITALIAN        "Un'altra squadra mortai sulla strada a ovest!"
+
+REFERENCE           HILL400_DEFEND_NEXTWAVE1
+LANG_ITALIAN        "Arriva la seconda ondata! Respingeteli!"
+
+REFERENCE           HILL400_DEFEND_NEXTWAVE2
+LANG_ITALIAN        "Restate vicini al bunker!"
+
+REFERENCE           HILL400_DEFEND_NORTHBREACH
+LANG_ITALIAN        "Breccia nel perimetro a nord!"
+
+REFERENCE           HILL400_DEFEND_RND_DOGFIVE
+LANG_ITALIAN        "(radio) Dog 3 a Dog 5, passo."
+
+REFERENCE           HILL400_DEFEND_RND_DONTWASTETIME
+LANG_ITALIAN        "Caporale, non perdere tempo. È un sezione 8. Andiamo, dobbiamo tornare là."
+
+REFERENCE           HILL400_DEFEND_RND_GETBACKHERE
+LANG_ITALIAN        "Tornate qui, nelle buche! Presto! Presto! Via di lì!"
+
+REFERENCE           HILL400_DEFEND_RND_GETTOCOVER
+LANG_ITALIAN        "Tornate qui, nelle buche! Presto! Presto! Via di lì!"
+
+REFERENCE           HILL400_DEFEND_RND_GUARDIANANGELS
+LANG_ITALIAN        "Angeli custodi, McCloskey: P-51 Mustang, e al momento giusto. Ottimo lavoro, ragazzi: ce l'abbiamo fatta."
+
+REFERENCE           HILL400_DEFEND_RND_INTRO1
+LANG_ITALIAN        "Compagnia Dog, ascoltate. Qui siamo rimasti solo noi, tutti gli altri sono morti o feriti."
+
+REFERENCE           HILL400_DEFEND_RND_INTRO2
+LANG_ITALIAN        "Il battaglione ha promesso di darci presto il cambio, ma non sarò tranquillo finché non... (interrotto)"
+
+REFERENCE           HILL400_DEFEND_RND_MORTARTEAMS1
+LANG_ITALIAN        "Taylor! Occupati delle squadre mortai dei crucchi! Tutti gli altri alle loro postazioni, muoversi! "
+
+REFERENCE           HILL400_DEFEND_RND_MORTARTEAMS2
+LANG_ITALIAN        "Non fate entrare i crucchi in questo bunker: è pieno di feriti!"
+
+REFERENCE           HILL400_DEFEND_RND_SECUREDOOR
+LANG_ITALIAN        "Carter! Appena sarà uscita la 1a squadra, chiudi la porta principale."
+
+REFERENCE           HILL400_DEFEND_RND_WOUNDED
+LANG_ITALIAN        "McCloskey, dammi una mano con questi uomini!"
+
+REFERENCE           HILL400_DEFEND_SMOKESCREEN1
+LANG_ITALIAN        "Usano i fumogeni per coprire la loro avanzata! Tutti pronti!"
+
+REFERENCE           HILL400_DEFEND_SMOKESCREEN2
+LANG_ITALIAN        "Non vedo un accidente! Da dove arrivano???"
+
+REFERENCE           HILL400_DEFEND_STAYSHELTER1
+LANG_ITALIAN        "Restate nelle buche! Non è molto, ma è meglio che farvi saltare la testa!"
+
+REFERENCE           HILL400_DEFEND_STAYSHELTER2
+LANG_ITALIAN        "Aspettate che smetta lo sbarramento! Restate al riparo!"
+
+REFERENCE           HILL400_DEFEND_TANKNORTH1
+LANG_ITALIAN        "Un Tiger in arrivo dal pendio nord!"
+
+REFERENCE           HILL400_DEFEND_TANKNORTH2
+LANG_ITALIAN        "Un Tiger in arrivo dal pendio nord!"
+
+REFERENCE           HILL400_DEFEND_TETHER1
+LANG_ITALIAN        "Hanno occupato la collina e si muovono! Caporale Taylor, torna qui!"
+
+REFERENCE           HILL400_DEFEND_TETHER2
+LANG_ITALIAN        "Siamo troppo pochi! Taylor, resta attaccato al bunker!"
+
+REFERENCE           HILL400_DEFEND_TETHER3
+LANG_ITALIAN        "Il bunker è sotto attacco! Trovate il caporale Taylor e portatelo qui!"
+
+REFERENCE           HILL400_DEFEND_TETHER4
+LANG_ITALIAN        "Stiamo perdendo il bunker! Dov'è il caporale Taylor?!?"
+
+REFERENCE           HILL400_DEFEND_TETHER5
+LANG_ITALIAN        "Stanno per prendere il bunker!"
+
+REFERENCE           HILL400_DEFEND_TIGERNORTH1
+LANG_ITALIAN        "Un TIGER! Mezzo corazzato crucco in arrivo dal pendio nord!"
+
+REFERENCE           HILL400_DEFEND_WAVEPREP1
+LANG_ITALIAN        "Non mollate! Saggiano le nostre difese! L'attacco vero sta per arrivare!"
+
+REFERENCE           HILL400_DEFEND_WAVEPREP2
+LANG_ITALIAN        "Raccogliete armi e munizioni! Ricaricate!"
+
+REFERENCE           HILL400_DEFEND_WESTBREACH
+LANG_ITALIAN        "Incursione al fianco ovest! Andate lì e difendetelo! Via! Via! Via!"
+
+REFERENCE           LIBYA_BTC_BAKERFIVEHIT
+LANG_ITALIAN        "(radio) Baker 5 è stato colpito!"
+
+REFERENCE           LIBYA_BTC_BAKERFOURHIT
+LANG_ITALIAN        "(radio) Baker 4 è stato colpito!"
+
+REFERENCE           LIBYA_BTC_BAKERNINEBURNING
+LANG_ITALIAN        "(radio) Baker 9 sta bruciando!"
+
+REFERENCE           LIBYA_BTC_BAKERONEREADY
+LANG_ITALIAN        "(radio) Baker 1, pronto!"
+
+REFERENCE           LIBYA_BTC_BAKERSEVENDOWN
+LANG_ITALIAN        "(radio) Baker 7 è stato colpito!"
+
+REFERENCE           LIBYA_BTC_BAKERTWOHIT
+LANG_ITALIAN        "(radio) Baker 2 è stato colpito!"
+
+REFERENCE           LIBYA_BTC_CIRCLEAROUND
+LANG_ITALIAN        "(radio) Accerchiateli!"
+
+REFERENCE           LIBYA_BTC_GOODEASYFIVE
+LANG_ITALIAN        "(radio) Bel colpo, Easy 5!"
+
+REFERENCE           LIBYA_BTC_GOODFOXSIX
+LANG_ITALIAN        "(radio) Bella mira, Fox 6!"
+
+REFERENCE           LIBYA_BTC_IMHIT
+LANG_ITALIAN        "(radio) Mi hanno colpito!"
+
+REFERENCE           LIBYA_BTC_THERESSOMANY
+LANG_ITALIAN        "(radio) Sono moltissimi!"
+
+REFERENCE           LIBYA_EASYONE_EASYEIGHTBURNING
+LANG_ITALIAN        "(radio) Easy 8 sta bruciando!"
+
+REFERENCE           LIBYA_EASYONE_EASYESEVENBURNING
+LANG_ITALIAN        "(radio) Easy 7 è in fiamme!"
+
+REFERENCE           LIBYA_EASYONE_EASYSIXDOWN
+LANG_ITALIAN        "(radio) Easy 6 è colpito!"
+
+REFERENCE           LIBYA_EASYONE_EASYTHREEHIT
+LANG_ITALIAN        "(radio) Easy 3 è stato colpito!"
+
+REFERENCE           LIBYA_EASYONE_EASYTWOHIT
+LANG_ITALIAN        "(radio) Easy 2 è colpito!"
+
+REFERENCE           LIBYA_EASYONE_GOODSHOTBAKER
+LANG_ITALIAN        "(radio) Bel colpo, Baker 6!"
+
+REFERENCE           LIBYA_EASYONE_GOTHIM
+LANG_ITALIAN        "(radio) Preso!"
+
+REFERENCE           LIBYA_EASYONE_IVEBEENHIT
+LANG_ITALIAN        "(radio) Mi hanno colpito!"
+
+REFERENCE           LIBYA_EASYONE_KILLTHEBASTARDS
+LANG_ITALIAN        "(radio) Fateli fuori!"
+
+REFERENCE           LIBYA_EASYONE_LITTLECLOSER
+LANG_ITALIAN        "(radio) Ancora un po' più vicino..."
+
+REFERENCE           LIBYA_EASYONE_READY
+LANG_ITALIAN        "(radio) Easy 1, pronto!"
+
+REFERENCE           LIBYA_EASYONE_THANKSMATE
+LANG_ITALIAN        "(radio) Grazie, amico!"
+
+REFERENCE           LIBYA_FOXONE_ALMOSTINRANGE
+LANG_ITALIAN        "(radio) Quasi... a... tiro!"
+
+REFERENCE           LIBYA_FOXONE_COMEBACK
+LANG_ITALIAN        "(radio) Fox 3, torna indietro!"
+
+REFERENCE           LIBYA_FOXONE_FIVEHIT
+LANG_ITALIAN        "(radio) Fox 5 colpito!"
+
+REFERENCE           LIBYA_FOXONE_FOURBURNING
+LANG_ITALIAN        "(radio) Fox 4 sta bruciando!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEALRIGHT
+LANG_ITALIAN        "(radio) Fox 3, tutto bene?"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEFIRE
+LANG_ITALIAN        "(radio) Fox 3, apri il fuoco!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEOPENFIRE
+LANG_ITALIAN        "(radio) Fox 3! Welsh! Aprite il fuoco!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEPANZERLEFT
+LANG_ITALIAN        "(radio) Fox 3! Panzer a sinistra!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEPANZERREAR
+LANG_ITALIAN        "(radio) Fox 3! Panzer dietro di te!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEPANZERRIGHT
+LANG_ITALIAN        "(radio) Fox 3! Panzer a destra!"
+
+REFERENCE           LIBYA_FOXONE_FOXTHREEWHY
+LANG_ITALIAN        "(radio) Fox 3, perché non spari?!?"
+
+REFERENCE           LIBYA_FOXONE_GETPOSITION
+LANG_ITALIAN        "(radio) Welsh, mettiti in posizione!"
+
+REFERENCE           LIBYA_FOXONE_GOODSHOTFOXTHREE
+LANG_ITALIAN        "(radio) Bel colpo Fox 3!"
+
+REFERENCE           LIBYA_FOXONE_GOTONE
+LANG_ITALIAN        "(radio) Preso!"
+
+REFERENCE           LIBYA_FOXONE_GOTONEGOTONE
+LANG_ITALIAN        "(radio) Ne ho preso uno! Ne ho preso uno!"
+
+REFERENCE           LIBYA_FOXONE_HOLDFORMATION
+LANG_ITALIAN        "(radio) Fox 3, resta in formazione!"
+
+REFERENCE           LIBYA_FOXONE_KEEPFIRING
+LANG_ITALIAN        "(radio) Fuoco! Continuate a sparare!"
+
+REFERENCE           LIBYA_FOXONE_MAINTAINFORM
+LANG_ITALIAN        "(radio) Fox 3, resta in formazione!"
+
+REFERENCE           LIBYA_FOXONE_NAILEDONE
+LANG_ITALIAN        "(radio) Fuori uno!"
+
+REFERENCE           LIBYA_FOXONE_NICESHOOTING
+LANG_ITALIAN        "(radio) Bel colpo, Welsh."
+
+REFERENCE           LIBYA_FOXONE_NINEHIT
+LANG_ITALIAN        "(radio) Fox 9 colpito!"
+
+REFERENCE           LIBYA_FOXONE_READY
+LANG_ITALIAN        "(radio) Fox 1, pronto!"
+
+REFERENCE           LIBYA_FOXONE_SEVENHIT
+LANG_ITALIAN        "(radio) Fox 7 colpito!"
+
+REFERENCE           LIBYA_FOXONE_STAYCLOSE
+LANG_ITALIAN        "(radio) Fox 3, resta vicino!"
+
+REFERENCE           LIBYA_FOXONE_STAYWITHUS
+LANG_ITALIAN        "(radio) Welsh, resta con noi!"
+
+REFERENCE           LIBYA_FOXONE_THANKSWELSH
+LANG_ITALIAN        "(radio) Grazie, Welsh!"
+
+REFERENCE           LIBYA_FOXONE_THREEGETBACKFORM
+LANG_ITALIAN        "(radio) Fox 3! Dove vai!?! Torna in formazione!"
+
+REFERENCE           LIBYA_FOXONE_THREESTAYFORMATION
+LANG_ITALIAN        "(radio) Fox 3, resta in formazione!"
+
+REFERENCE           LIBYA_FOXONE_TWOISHIT
+LANG_ITALIAN        "(radio) Fox 2 colpito!"
+
+REFERENCE           LIBYA_FOXONE_WELSH
+LANG_ITALIAN        "(radio) Welsh, hai un Panzer a sinistra!"
+
+REFERENCE           LIBYA_FOXONE_WELSHALRIGHT
+LANG_ITALIAN        "(radio) Welsh, stai bene?"
+
+REFERENCE           LIBYA_FOXONE_WELSHJERRYRIGHT
+LANG_ITALIAN        "(radio) Welsh, carro tedesco a destra!"
+
+REFERENCE           LIBYA_FOXONE_WELSHJERRYSIX
+LANG_ITALIAN        "(radio) Welsh, crucco a ore 6!"
+
+REFERENCE           LIBYA_FOXONE_WELSHMATTER
+LANG_ITALIAN        "(radio) Welsh, che problema c'è? Non stai sparando!"
+
+REFERENCE           LIBYA_FOXONE_WELSHOKAY
+LANG_ITALIAN        "(radio) Welsh, tutto a posto?"
+
+REFERENCE           LIBYA_FOXONE_WELSHSTAY
+LANG_ITALIAN        "(radio) Welsh, resta con noi!"
+
+REFERENCE           LIBYA_FOXONE_WEREHIT
+LANG_ITALIAN        "(radio) Ci hanno colpiti!"
+
+REFERENCE           LIBYA_FOXONE_WHEREYOUGOING
+LANG_ITALIAN        "(radio) Fox 3! Dove stai andando!?!"
+
+REFERENCE           LIBYA_TCD_ANOTHERAHEAD
+LANG_ITALIAN        "Un altro dritto davanti a noi!"
+
+REFERENCE           LIBYA_TCD_ANOTHERBEHINDUS
+LANG_ITALIAN        "Un altro alle nostre spalle!"
+
+REFERENCE           LIBYA_TCD_ANOTHERDIRECTFRONT
+LANG_ITALIAN        "Altro attacco frontale!"
+
+REFERENCE           LIBYA_TCD_ANOTHERINFRONT
+LANG_ITALIAN        "Un altro davanti a noi!"
+
+REFERENCE           LIBYA_TCD_ANOTHERONLEFT
+LANG_ITALIAN        "Un altro a sinistra!"
+
+REFERENCE           LIBYA_TCD_ANOTHERONRIGHT
+LANG_ITALIAN        "Un altro a destra!"
+
+REFERENCE           LIBYA_TCD_ANOTHERTOLEFT
+LANG_ITALIAN        "Un altro a sinistra!"
+
+REFERENCE           LIBYA_TCD_ANOTHERTOREAR
+LANG_ITALIAN        "Un altro dietro a noi!"
+
+REFERENCE           LIBYA_TCD_ANOTHERTORIGHT
+LANG_ITALIAN        "Un altro a destra!"
+
+REFERENCE           LIBYA_TCD_CANTDRIVEDIRECTION
+LANG_ITALIAN        "Io di là non ci vado."
+
+REFERENCE           LIBYA_TCD_CANTDRIVEFURTHER
+LANG_ITALIAN        "Io non avanzo più!"
+
+REFERENCE           LIBYA_TCD_CANTGOFURTHER
+LANG_ITALIAN        "Non posso procedere!"
+
+REFERENCE           LIBYA_TCD_DIDNTPENETRATE
+LANG_ITALIAN        "Ci hanno colpiti, ma non perforati!"
+
+REFERENCE           LIBYA_TCD_DONTLETUP
+LANG_ITALIAN        "Non mollate, amici."
+
+REFERENCE           LIBYA_TCD_ENEMYBEHIND
+LANG_ITALIAN        "Carro nemico da dietro!"
+
+REFERENCE           LIBYA_TCD_ENEMYDEADAHEAD
+LANG_ITALIAN        "Carro nemico a ore 12!"
+
+REFERENCE           LIBYA_TCD_ENEMYONLEFT
+LANG_ITALIAN        "Nemico a sinistra!"
+
+REFERENCE           LIBYA_TCD_ENEMYONRIGHT
+LANG_ITALIAN        "Nemico a destra!"
+
+REFERENCE           LIBYA_TCD_ENEMYONSIX
+LANG_ITALIAN        "Carro nemico a ore 6!"
+
+REFERENCE           LIBYA_TCD_ENEMYTANKFRONT
+LANG_ITALIAN        "Carro nemico davanti a noi!"
+
+REFERENCE           LIBYA_TCD_ENEMYTOLEFT
+LANG_ITALIAN        "Nemico sulla sinistra!"
+
+REFERENCE           LIBYA_TCD_ENEMYTORIGHT
+LANG_ITALIAN        "Nemico sulla destra!"
+
+REFERENCE           LIBYA_TCD_FARASIGO
+LANG_ITALIAN        "Più avanti non vado!"
+
+REFERENCE           LIBYA_TCD_FARASIGOSIR
+LANG_ITALIAN        "Più avanti non vado!"
+
+REFERENCE           LIBYA_TCD_FOLLOWLEADTANK
+LANG_ITALIAN        "Signore, dobbiamo seguire il carro guida."
+
+REFERENCE           LIBYA_TCD_FOLLOWTANKSIR
+LANG_ITALIAN        "Seguiamo quel carro!"
+
+REFERENCE           LIBYA_TCD_FOLLOWTHATTANK
+LANG_ITALIAN        "Seguiamo quel carro!"
+
+REFERENCE           LIBYA_TCD_INTHEDUST
+LANG_ITALIAN        "Restiamo nascosti nella polvere."
+
+REFERENCE           LIBYA_TCD_NOTSAFEFAR
+LANG_ITALIAN        "Signore, non è sicuro allontanarsi troppo dagli altri carri."
+
+REFERENCE           LIBYA_TCD_PANZER12OCLOCK
+LANG_ITALIAN        "Panzer a ore 12!"
+
+REFERENCE           LIBYA_TCD_PANZERBEHINDUS
+LANG_ITALIAN        "Panzer alle nostre spalle!"
+
+REFERENCE           LIBYA_TCD_PANZERDEADAHEAD
+LANG_ITALIAN        "Panzer a ore 12!"
+
+REFERENCE           LIBYA_TCD_PANZERFRONT
+LANG_ITALIAN        "Panzer davanti a noi!"
+
+REFERENCE           LIBYA_TCD_PANZERINFRONT
+LANG_ITALIAN        "Panzer davanti a noi!"
+
+REFERENCE           LIBYA_TCD_PANZERONLEFT
+LANG_ITALIAN        "Panzer sulla sinistra!"
+
+REFERENCE           LIBYA_TCD_PANZERONRIGHT
+LANG_ITALIAN        "Panzer sulla destra!"
+
+REFERENCE           LIBYA_TCD_PANZERONSIX
+LANG_ITALIAN        "Panzer a ore 6!"
+
+REFERENCE           LIBYA_TCD_PANZERONTAIL
+LANG_ITALIAN        "Panzer sulla nostra coda!"
+
+REFERENCE           LIBYA_TCD_PANZERREAR
+LANG_ITALIAN        "Panzer dietro di noi!"
+
+REFERENCE           LIBYA_TCD_PANZERTOLEFT
+LANG_ITALIAN        "Panzer a sinistra!"
+
+REFERENCE           LIBYA_TCD_PANZERTORIGHT
+LANG_ITALIAN        "Panzer a destra!"
+
+REFERENCE           LIBYA_TCD_PUTOUTFIRE
+LANG_ITALIAN        "Ci hanno colpiti! Jack, spegni il fuoco!"
+
+REFERENCE           LIBYA_TCD_SAFERAMONGOTHER
+LANG_ITALIAN        "Saremo più al sicuro tra gli altri carri."
+
+REFERENCE           LIBYA_TCD_SIRFARASIGO
+LANG_ITALIAN        "Più avanti non vado!"
+
+REFERENCE           LIBYA_TCD_STAYCONCEALED
+LANG_ITALIAN        "Signore, dovevamo seguire il carro guida e restare nascosti nella polvere."
+
+REFERENCE           LIBYA_TCD_STICKWITHOTHERS
+LANG_ITALIAN        "Dovremmo restare vicino agli altri."
+
+REFERENCE           LIBYA_TCD_TAKEMUCHMORE
+LANG_ITALIAN        "Non possiamo subire altri danni!"
+
+REFERENCE           LIBYA_TCD_TAKINGBEATING
+LANG_ITALIAN        "Ci stanno massacrando!"
+
+REFERENCE           LIBYA_TCD_TAKINGDAMAGE
+LANG_ITALIAN        "Subiamo danni!"
+
+REFERENCE           LIBYA_TCD_TANKDIRECTFRONT
+LANG_ITALIAN        "Carro nemico davanti a noi!"
+
+REFERENCE           LIBYA_TCD_TANKTOREAR
+LANG_ITALIAN        "Carro nemico alle spalle!"
+
+REFERENCE           LIBYA_TCD_WEREHIT
+LANG_ITALIAN        "Ci sparano addosso!"
+
+REFERENCE           LIBYA_TCD_WEVEBEENHIT
+LANG_ITALIAN        "Ci hanno colpito!"
+
+REFERENCE           LIBYA_TCD_WHEREYOUGOING
+LANG_ITALIAN        "Ma dove stai andando?!?"
+
+REFERENCE           LIBYA_TCD_WONTDRIVEDIRECTION
+LANG_ITALIAN        "Di là non ci vado."
+
+REFERENCE           LIBYA_TCD_WONTDRIVEDIRECTIONSIR
+LANG_ITALIAN        "Di là non ci vado."
+
+REFERENCE           LIBYA_TCD_WONTDRIVEFURTHER
+LANG_ITALIAN        "Io non avanzo più!"
+
+REFERENCE           LIBYA_TCD_WONTDRIVEFURTHERSIR
+LANG_ITALIAN        "Io non avanzo più!"
+
+REFERENCE           LIBYA_TCD_WONTGOFURTHER
+LANG_ITALIAN        "Non posso procedere!"
+
+REFERENCE           LIBYA_TCD_WONTGOFURTHERSIR
+LANG_ITALIAN        "Non posso procedere!"
+
+REFERENCE           LIBYA_TCD_WRONGWAY
+LANG_ITALIAN        "È la direzione sbagliata!"
+
+REFERENCE           LIBYA_TCG_ALREADYDEAD
+LANG_ITALIAN        "Signore, quel Panzer è già distrutto."
+
+REFERENCE           LIBYA_TCG_ALREADYDEAD2
+LANG_ITALIAN        "Signore, quel carro è già fuori uso."
+
+REFERENCE           LIBYA_TCG_ALREADYDEAD3
+LANG_ITALIAN        "Signore, quel bersaglio è già stato annientato."
+
+REFERENCE           LIBYA_TCG_ANOTHERBEHIND
+LANG_ITALIAN        "Un altro alle nostre spalle!"
+
+REFERENCE           LIBYA_TCG_ANOTHERONEAHEAD
+LANG_ITALIAN        "Un altro dritto davanti a noi!"
+
+REFERENCE           LIBYA_TCG_ANOTHERONLEFT
+LANG_ITALIAN        "Un altro a sinistra!"
+
+REFERENCE           LIBYA_TCG_ANOTHERONRIGHT
+LANG_ITALIAN        "Un altro a destra!"
+
+REFERENCE           LIBYA_TCG_ANOTHERTOLEFT
+LANG_ITALIAN        "Un altro a sinistra!"
+
+REFERENCE           LIBYA_TCG_ANOTHERTOREAR
+LANG_ITALIAN        "Un altro dietro a noi!"
+
+REFERENCE           LIBYA_TCG_ANOTHERTORIGHT
+LANG_ITALIAN        "Un altro a destra!"
+
+REFERENCE           LIBYA_TCG_ARENTWEFIRING
+LANG_ITALIAN        "Signore! Perché non spariamo?!?"
+
+REFERENCE           LIBYA_TCG_ENEMYBEHINDUS
+LANG_ITALIAN        "Carro nemico da dietro!"
+
+REFERENCE           LIBYA_TCG_ENEMYONRIGHT
+LANG_ITALIAN        "Nemico a destra!"
+
+REFERENCE           LIBYA_TCG_ENEMYONTHELEFT
+LANG_ITALIAN        "Nemico a sinistra!"
+
+REFERENCE           LIBYA_TCG_ENEMYTOLEFT
+LANG_ITALIAN        "Nemico sulla sinistra!"
+
+REFERENCE           LIBYA_TCG_ENEMYTOREAR
+LANG_ITALIAN        "Carro nemico alle spalle!"
+
+REFERENCE           LIBYA_TCG_ENEMYTORIGHT
+LANG_ITALIAN        "Nemico sulla destra!"
+
+REFERENCE           LIBYA_TCG_ENEMYTOSIX
+LANG_ITALIAN        "Carro nemico a ore 6!"
+
+REFERENCE           LIBYA_TCG_GOODSHOOTING
+LANG_ITALIAN        "Bella mira!"
+
+REFERENCE           LIBYA_TCG_GOTDUST
+LANG_ITALIAN        "Comandante, hai della polvere negli occhi?"
+
+REFERENCE           LIBYA_TCG_GOTEM
+LANG_ITALIAN        "Preso!"
+
+REFERENCE           LIBYA_TCG_GOTHIM
+LANG_ITALIAN        "Preso!"
+
+REFERENCE           LIBYA_TCG_GOTHIM2
+LANG_ITALIAN        "Preso!"
+
+REFERENCE           LIBYA_TCG_GOTIM
+LANG_ITALIAN        "Preso!"
+
+REFERENCE           LIBYA_TCG_HITUS
+LANG_ITALIAN        "Quei bastardi ci hanno colpiti!"
+
+REFERENCE           LIBYA_TCG_ILLSEEYOU
+LANG_ITALIAN        "Ci rivediamo all'inferno, bastardi!"
+
+REFERENCE           LIBYA_TCG_INSIGHTS
+LANG_ITALIAN        "Ce l'ho dritto nel mirino."
+
+REFERENCE           LIBYA_TCG_NOTBAD
+LANG_ITALIAN        "Ci hanno colpiti, ma non seriamente!"
+
+REFERENCE           LIBYA_TCG_ONEDOWN
+LANG_ITALIAN        "Fuori uno!"
+
+REFERENCE           LIBYA_TCG_ONTARGET
+LANG_ITALIAN        "Siamo sul bersaglio."
+
+REFERENCE           LIBYA_TCG_PANZER12OCLOCK
+LANG_ITALIAN        "Panzer a ore 12!"
+
+REFERENCE           LIBYA_TCG_PANZERBEHIND
+LANG_ITALIAN        "Panzer alle nostre spalle!"
+
+REFERENCE           LIBYA_TCG_PANZERDEADAHEAD
+LANG_ITALIAN        "Panzer a ore 12!"
+
+REFERENCE           LIBYA_TCG_PANZERINFRONT
+LANG_ITALIAN        "Panzer davanti a noi!"
+
+REFERENCE           LIBYA_TCG_PANZERINRANGE
+LANG_ITALIAN        "Panzer a tiro."
+
+REFERENCE           LIBYA_TCG_PANZERONLEFT
+LANG_ITALIAN        "Panzer sulla sinistra!"
+
+REFERENCE           LIBYA_TCG_PANZERONRIGHT
+LANG_ITALIAN        "Panzer sulla destra!"
+
+REFERENCE           LIBYA_TCG_PANZERONSIX
+LANG_ITALIAN        "Panzer a ore 6!"
+
+REFERENCE           LIBYA_TCG_PANZERONTAIL
+LANG_ITALIAN        "Panzer sulla nostra coda!"
+
+REFERENCE           LIBYA_TCG_PANZERTOLEFT
+LANG_ITALIAN        "Panzer a sinistra!"
+
+REFERENCE           LIBYA_TCG_PANZERTOREAR
+LANG_ITALIAN        "Panzer dietro di noi!"
+
+REFERENCE           LIBYA_TCG_PANZERTORIGHT
+LANG_ITALIAN        "Panzer a destra!"
+
+REFERENCE           LIBYA_TCG_READYTOFIRE
+LANG_ITALIAN        "Pronti a sparare."
+
+REFERENCE           LIBYA_TCG_SONOFA
+LANG_ITALIAN        "Figlio-di-puttana!"
+
+REFERENCE           LIBYA_TCG_TAKETHAT
+LANG_ITALIAN        "Prendete, bastardi!"
+
+REFERENCE           LIBYA_TCG_TANKINRANGE
+LANG_ITALIAN        "Carro nemico a portata!"
+
+REFERENCE           LIBYA_TCG_THATSAMISS
+LANG_ITALIAN        "Mancato!"
+
+REFERENCE           LIBYA_TCG_THATSGOTEM
+LANG_ITALIAN        "L'hanno preso!"
+
+REFERENCE           LIBYA_TCG_WEDIDNTHIT
+LANG_ITALIAN        "Colpo a vuoto!"
+
+REFERENCE           LIBYA_TCG_WEGOTEM
+LANG_ITALIAN        "Sono nostri!"
+
+REFERENCE           LIBYA_TCG_WEMISSED
+LANG_ITALIAN        "L'abbiamo mancato!"
+
+REFERENCE           LIBYA_TCG_WEMISSEDTHEM
+LANG_ITALIAN        "Li abbiamo mancati!"
+
+REFERENCE           LIBYA_TCG_WEREON
+LANG_ITALIAN        "Siamo sul bersaglio."
+
+REFERENCE           LIBYA_TCG_WEREONTARGET
+LANG_ITALIAN        "Siamo sul bersaglio."
+
+REFERENCE           LIBYA_TCG_WERETARGET
+LANG_ITALIAN        "Siamo sul bersaglio."
+
+REFERENCE           LIBYA_TCG_WEVEBEENHIT
+LANG_ITALIAN        "Ci hanno colpito!"
+
+REFERENCE           LIBYA_TCG_YOUMISSED
+LANG_ITALIAN        "L'hai mancato!"
+
+REFERENCE           LIBYA_TGC_ALLUNITSREGROUP
+LANG_ITALIAN        "(radio) A tutte le unità convergere qui."
+
+REFERENCE           LIBYA_TGC_BATTLEISOVER
+LANG_ITALIAN        "Welsh! Basta sparare, la battaglia è finita."
+
+REFERENCE           LIBYA_TGC_CHECKPOINTSUZY
+LANG_ITALIAN        "(radio) Ripeto: radunarsi al checkpoint Suzy."
+
+REFERENCE           LIBYA_TGC_CUTCHATTER
+LANG_ITALIAN        "(radio) Baker 1, basta chiacchiere!"
+
+REFERENCE           LIBYA_TGC_FIREATWILL
+LANG_ITALIAN        "(radio) Fuoco a volontà!"
+
+REFERENCE           LIBYA_TGC_FRITZOUTRANGES
+LANG_ITALIAN        "(radio) I crucchi sono più forti di noi! Dovremo disporci a cuneo e colpirli in fretta e duramente."
+
+REFERENCE           LIBYA_TGC_GETCLOSE
+LANG_ITALIAN        "(radio) Quando saremo vicini, accerchiate i bastardi e colpiteli da dietro!"
+
+REFERENCE           LIBYA_TGC_GROUPREPORTIN
+LANG_ITALIAN        "(radio) Tutti i capigruppo a rapporto."
+
+REFERENCE           LIBYA_TGC_HOLDFIRE
+LANG_ITALIAN        "(radio) Non sparate, finché non siamo a tiro!"
+
+REFERENCE           LIBYA_TGC_KNOWTHEDRILL
+LANG_ITALIAN        "(radio) Sapete cosa fare."
+
+REFERENCE           LIBYA_TGC_LOADAPROUNDS
+LANG_ITALIAN        "(radio) Caricate i proiettili anticarro e avanzate veloci. Buona fortuna!"
+
+REFERENCE           LIBYA_TGC_PAYATTENTION
+LANG_ITALIAN        "(radio) Attenzione! Tedeschi sulla prossima cresta, davanti a noi."
+
+REFERENCE           LIBYA_TGC_REPEATFIRE
+LANG_ITALIAN        "(radio) Ripeto: fuoco a volontà!"
+
+REFERENCE           LIBYA_TGC_ROMMELWALLOPING
+LANG_ITALIAN        "(radio) Ragazzi... Abbiamo dato a Rommel una bastonata che non dimenticherà. Sono orgoglioso di voi."
+
+REFERENCE           LIBYA_TGC_STAYTOGETHER
+LANG_ITALIAN        "(radio) Ragazzi, restate uniti!"
+
+REFERENCE           LIBYA_TGC_WEGOTTHEM
+LANG_ITALIAN        "Ben fatto! Li abbiamo annientati! Troviamoci al punto di raduno 6."
+
+REFERENCE           LIBYA_ZEBRA_EIGHTDOWN
+LANG_ITALIAN        "(radio) Hanno preso Zebra 8!"
+
+REFERENCE           LIBYA_ZEBRA_FIVEISHIT
+LANG_ITALIAN        "(radio) Zebra 5 è colpito!"
+
+REFERENCE           LIBYA_ZEBRA_FOURBURNING
+LANG_ITALIAN        "(radio) Zebra 4 sta bruciando!"
+
+REFERENCE           LIBYA_ZEBRA_GOODONE
+LANG_ITALIAN        "(radio) Molto bene, Fox 3."
+
+REFERENCE           LIBYA_ZEBRA_GOODSHOOTING
+LANG_ITALIAN        "(radio) Bella mira, Fox 1!"
+
+REFERENCE           LIBYA_ZEBRA_NICESHOT
+LANG_ITALIAN        "(radio) Bel colpo, Zebra 2!"
+
+REFERENCE           LIBYA_ZEBRA_READY
+LANG_ITALIAN        "(radio) Zebra 1, pronto!"
+
+REFERENCE           LIBYA_ZEBRA_SEVENDOWN
+LANG_ITALIAN        "(radio) Hanno preso Zebra 7!"
+
+REFERENCE           LIBYA_ZEBRA_TAKINGFIRE
+LANG_ITALIAN        "(radio) Ci stanno sparando!"
+
+REFERENCE           LIBYA_ZEBRA_THANKS
+LANG_ITALIAN        "(radio) Grazie, Fox 3!"
+
+REFERENCE           LIBYA_ZEBRA_THREEHIT
+LANG_ITALIAN        "(radio) Zebra 3 è colpito!"
+
+REFERENCE           LIBYA88_TCG_FF
+LANG_ITALIAN        "(radio) Zebra 3 è colpito!"
+
+REFERENCE           MATMATA_BS2_BADFEELING
+LANG_ITALIAN        "Ho un gran brutto presentimento..."
+
+REFERENCE           MATMATA_BS3_STAYAWAY
+LANG_ITALIAN        "Via dai veicoli!"
+
+REFERENCE           MATMATA_BS3_STAYAWAY2
+LANG_ITALIAN        "State lontani dai veicoli!"
+
+REFERENCE           MATMATA_BS4_ARRIVED
+LANG_ITALIAN        "Sono arrivati i rinforzi!"
+
+REFERENCE           MATMATA_BS4_ONITMATE
+LANG_ITALIAN        "Al cancello ci penso io, voi guardatemi le spalle!"
+
+REFERENCE           MATMATA_BS4_EYESONROAD
+LANG_ITALIAN        "Tienitelo per te, soldato! Tieni gli occhi aperti sulla strada, e basta! Siamo quasi arr..."
+
+REFERENCE           MATMATA_BS4_PZAMBUSH
+LANG_ITALIAN        "Imboscata! Panzerschreck sul tetto! "
+
+REFERENCE           MATMATA_BS4_RETFIRE
+LANG_ITALIAN        "Rispondere al fuoco! Sparate!"
+
+REFERENCE           MATMATA_BS4_STAYAWAY
+LANG_ITALIAN        "State lontani dai veicoli! Cercate le sagome sui tetti!"
+
+REFERENCE           MATMATA_BS4_STOPASKING
+LANG_ITALIAN        "NO! Basta domande, e occhio ai crucchi!  "
+
+REFERENCE           MATMATA_MCG_GATEISOPEN
+LANG_ITALIAN        "Il cancello è aperto! Andiamo!"
+
+REFERENCE           MATMATA_MCG_GATEISOPEN2
+LANG_ITALIAN        "Ragazzi, di qua! Attraversate il cancello, presto!"
+
+REFERENCE           MATMATA_MCG_JERRIESNORTH
+LANG_ITALIAN        "Altri Tedeschi a nord!"
+
+REFERENCE           MATMATA_MCG_JERRIESSOUTH
+LANG_ITALIAN        "Tedeschi a sud!"
+
+REFERENCE           MATMATA_MCG_JERRIESWEST
+LANG_ITALIAN        "Tedeschi a ovest!"
+
+REFERENCE           MATMATA_MCG_JERRYROOF
+LANG_ITALIAN        "Tedesco sul tetto!"
+
+REFERENCE           MATMATA_MCG_OPENGATE
+LANG_ITALIAN        "Dobbiamo attraversare quel cancello!"
+
+REFERENCE           MATMATA_MCG_PLANECHEER
+LANG_ITALIAN        "Bella mira, Davis!"
+
+REFERENCE           MATMATA_MCG_STAYAWAY
+LANG_ITALIAN        "State alla larga dai veicoli!"
+
+REFERENCE           MATMATA_MCG_STAYAWAY2
+LANG_ITALIAN        "Hanno preso di mira il convoglio! Non cercate riparo vicino ai veicoli!"
+
+REFERENCE           MATMATA_MCG_THEREYET
+LANG_ITALIAN        "Signore, siamo arrivati?"
+
+REFERENCE           MATMATA_MCG_TOEAST
+LANG_ITALIAN        "Altri a est!"
+
+REFERENCE           MATMATA_MCG_TONORTH
+LANG_ITALIAN        "Altri a nord!"
+
+REFERENCE           MATMATA_MCG_TOSOUTH
+LANG_ITALIAN        "Altri Tedeschi a sud!"
+
+REFERENCE           MATMATA_MCG_TOWEST
+LANG_ITALIAN        "Altri Tedeschi a ovest!"
+
+REFERENCE           MATMATA_PLANEWARNING
+LANG_ITALIAN        "Aerei in arrivo! Al riparo!"
+
+REFERENCE           MATMATA_PLANEWARNING2
+LANG_ITALIAN        "Bombardano! Al riparo!"
+
+REFERENCE           MATMATA_PLANEWARNING3
+LANG_ITALIAN        "Al riparo! Aerei nemici in avvicinamento rapido!"
+
+REFERENCE           MATMATA_PLANEWARNING4
+LANG_ITALIAN        "Gli aerei tedeschi fanno un altro passaggio! Al riparo!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON
+LANG_ITALIAN        "King 5 a Dog 6! Nemico al punto di ritrovo Baker! Inviate corazzati e fanteria di supporto per ripulire la città, passo!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON2
+LANG_ITALIAN        "King 5 a Dog 6! Mi avete sentito?, passo!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON3
+LANG_ITALIAN        "Dog 6! Dog 6, rispondete!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON4
+LANG_ITALIAN        "King 5 a Dog 6! Rispondete, passo!"
+
+REFERENCE           MATMATA_MCG_RADIOSUMMON5
+LANG_ITALIAN        "King 5 a Dog 6! Ripeto: inviate mezzi corazzati e fanteria di supporto per ripulire la città, passo! Maledizione!"
+
+REFERENCE           MATMATA_PRI_20MM2
+LANG_ITALIAN        "Davis! Sali sul cannone antiaereo e abbatti quegli aerei!"
+
+REFERENCE           MATMATA_PRI_20MM
+LANG_ITALIAN        "Sergente Davis! Usa il cannone antiaereo e fa' fuori quei dannati velivoli!"
+
+REFERENCE           MATMATA_PRI_20MM3
+LANG_ITALIAN        "Sergente Davis! Usa il cannone antiaereo e annienta il loro supporto aereo!"
+
+REFERENCE           MATMATA_PRI_ENDING
+LANG_ITALIAN        "Ben fatto! Perlustrate la zona, cercate informazioni e prendete ciò che resta dei rifornimenti. Pronti a partire fra due ore. Potete andare."
+
+REFERENCE           MATMATA_PRI_JERRIESONNORTHWALL
+LANG_ITALIAN        "Tedesco sul muro a nord!"
+
+REFERENCE           MATMATA_PRI_JERRIESONSOUTHWALL
+LANG_ITALIAN        "Tedesco sul muro a sud!"
+
+REFERENCE           MATMATA_PRI_JERRIESONWESTWALL
+LANG_ITALIAN        "Tedesco sul muro a ovest!"
+
+REFERENCE           MATMATA_PRI_JERRIESTOEAST
+LANG_ITALIAN        "Tedeschi a est!"
+
+REFERENCE           MATMATA_PRI_MOREJERRIES
+LANG_ITALIAN        "Altri Tedeschi a est!"
+
+REFERENCE           MATMATA_PRI_STOWIT
+LANG_ITALIAN        "Altri Tedeschi a est!"
+
+REFERENCE           MCG_ARTY_1
+LANG_ITALIAN        "Uno!"
+
+REFERENCE           MCG_ARTY_2
+LANG_ITALIAN        "Due!"
+
+REFERENCE           MCG_ARTY_3
+LANG_ITALIAN        "Tre!"
+
+REFERENCE           MCG_ARTY_4
+LANG_ITALIAN        "Quattro!"
+
+REFERENCE           MCG_ARTY_5
+LANG_ITALIAN        "Cinque!"
+
+REFERENCE           MCG_ARTY_6
+LANG_ITALIAN        "Sei!"
+
+REFERENCE           MCG_ARTY_7
+LANG_ITALIAN        "Sette!"
+
+REFERENCE           MCG_ARTY_8
+LANG_ITALIAN        "Otto!"
+
+REFERENCE           MCG_ARTY_9
+LANG_ITALIAN        "Nove!"
+
+REFERENCE           MCG_ARTY_BAMPOT
+LANG_ITALIAN        "Ascolta, babbeo: trova un bersaglio decente, va bene?"
+
+REFERENCE           MCG_ARTY_DAFTIE
+LANG_ITALIAN        "Brutto scemo! Cerchi di farci uccidere?!?"
+
+REFERENCE           MCG_ARTY_FIREMISSIONFUSE
+LANG_ITALIAN        "Avanti, aprite il fuoco! Passo!"
+
+REFERENCE           MCG_ARTY_FIREMISSIONTRP
+LANG_ITALIAN        "King 5 a Baker 6! Colpite il bersaglio prestabilito..."
+
+REFERENCE           MCG_ARTY_PROPERTARGET
+LANG_ITALIAN        "Davis! Mi serve un bersaglio valido!"
+
+REFERENCE           MCG_ARTY_REALTARGET
+LANG_ITALIAN        "Dannazione, Davis! Vuoi darmi un bersaglio vero?"
+
+REFERENCE           MOSCOW_COMEHERE2
+LANG_ITALIAN        "Vasili, vieni qui! Non farmi perdere tempo!"
+
+REFERENCE           MOSCOW_COMEHERE3
+LANG_ITALIAN        "Vasili Ivanovich, questo è l'ultimo avvertimento. Vieni qui."
+
+REFERENCE           MOSCOW_COMEHERE
+LANG_ITALIAN        "Vasili, ti ho detto di venire qui!"
+
+REFERENCE           MOSCOW_GUREWICZ_IAM
+LANG_ITALIAN        "(prigioniero che parla in tedesco)"
+
+REFERENCE           MOSCOW_GUREWICZ_IAMCOMMISSAR
+LANG_ITALIAN        "(prigioniero che parla in tedesco)"
+
+REFERENCE           MOSCOW_RS1_ADS
+LANG_ITALIAN        "Vasili, usa il mirino: sarai molto più preciso in questo modo."
+
+REFERENCE           MOSCOW_RS1_ARMORY
+LANG_ITALIAN        "Ascoltate, compagni: a est, nello scantinato di una casa, c'è un'armeria. Andate a fare il pieno di munizioni e rifornimenti. Io resto qui a prendermi cura del nostro ospite. Ricordate ciò che avete appreso! Buona fortuna!"
+
+REFERENCE           MOSCOW_RS1_ARMORY2
+LANG_ITALIAN        "Ascoltate, compagni: a est, nello scantinato di una casa, c'è un'armeria. Andate a fare il pieno di munizioni e rifornimenti. Io resto qui a prendermi cura del nostro ospite. Ricordate ciò che avete appreso! Buona fortuna!"
+
+REFERENCE           MOSCOW_RS1_COMEWITHME
+LANG_ITALIAN        "Vasili! Vieni con me."
+
+REFERENCE           MOSCOW_RS1_DIFFICULTYTEST1
+LANG_ITALIAN        "Basta così, Vasili. Ora vediamo come te la cavi sotto pressione. Hai 15 secondi per sparare agli elmetti... Pronto?"
+
+REFERENCE           MOSCOW_RS1_DIFFICULTYTEST2
+LANG_ITALIAN        "Vai!"
+
+REFERENCE           MOSCOW_RS1_EXPECTTOKILL
+LANG_ITALIAN        "Pensate di poter uccidere i fascisti senza saper sparare? Colpite gli elmetti!"
+
+REFERENCE           MOSCOW_RS1_GERMANHELMETS
+LANG_ITALIAN        "Va bene, basta così. Ora mirate agli elmetti e ricordate: sono elmetti *tedeschi*!"
+
+REFERENCE           MOSCOW_RS1_GOODNOWFIRE
+LANG_ITALIAN        "Bene. Ora spara!"
+
+REFERENCE           MOSCOW_RS1_HITMANNEQUIN
+LANG_ITALIAN        "No, compagno! Colpisci la fantoccio col fucile!"
+
+REFERENCE           MOSCOW_RS1_HITMANNEQUIN3
+LANG_ITALIAN        "No, Vasili! Colpisci il fantoccio col calcio del fucile!"
+
+REFERENCE           MOSCOW_RS1_HITMANNEQUIN2
+LANG_ITALIAN        "Nyet, compagno! Colpisci il fantoccio col calcio del fucile!"
+
+REFERENCE           MOSCOW_RS1_HOWGOODAIM
+LANG_ITALIAN        "Bene, Vasili... Vediamo com'è la tua mira: punta uno dei due orsetti."
+
+REFERENCE           MOSCOW_RS1_IMAGINE
+LANG_ITALIAN        "Siete pronti, compagni? Sparate ai piatti e alle bottiglie! Fate finta che siano il nemico!"
+
+REFERENCE           MOSCOW_RS1_MANNEQUIN
+LANG_ITALIAN        "Compagno, così non va bene. Spara di nuovo a uno dei due orsetti."
+
+REFERENCE           MOSCOW_RS1_MANNEQUINSCOLD
+LANG_ITALIAN        "Vasili! Quell'orso lì!"
+
+REFERENCE           MOSCOW_RS1_MANNEQUINSCOLD2
+LANG_ITALIAN        "Imbecille! Ho detto di mirare all'orso!"
+
+REFERENCE           MOSCOW_RS1_NOBETTER
+LANG_ITALIAN        "Non c'è miglior addestramento, che combattere per la sopravvivenza..."
+
+REFERENCE           MOSCOW_RS1_ONLYPLATES
+LANG_ITALIAN        "Idioti, sono solo dei piatti! I fascisti sul campo di battaglia RISPONDERANNO AL FUOCO! Ricordate di usare il mirino!"
+
+REFERENCE           MOSCOW_RS1_PICKUPGRENADE
+LANG_ITALIAN        "Basta così, compagni. Venite qui e afferrate una granata!"
+
+REFERENCE           MOSCOW_RS1_PICKUPRIFLE
+LANG_ITALIAN        "Compagni, benvenuti all'addestramento di base! Se volete sopravvivere, fate esattamente ciò che vi dico. Ora prendete le armi su quel tavolo."
+
+REFERENCE           MOSCOW_RS1_PICKUPRIFLE_ALTERNATE
+LANG_ITALIAN        "Vasili Ivanovich! Vieni qui e imbraccia il fucile!"
+
+REFERENCE           MOSCOW_RS1_PICKUPVasili
+LANG_ITALIAN        "Vasili Ivanovich! Vieni qui e impugna queste armi!"
+
+REFERENCE           MOSCOW_RS1_RANGEDWEAPONS
+LANG_ITALIAN        "Compagno: pistole e fucili mitragliatori vanno bene a corto raggio, ma per la distanza è molto meglio il fucile."
+
+REFERENCE           MOSCOW_RS1_SHOOTBEARSCOLD
+LANG_ITALIAN        "Non mettere alla prova la mia pazienza. Ho detto di sparare all'orsetto."
+
+REFERENCE           MOSCOW_RS1_SHOOTINGRANGE
+LANG_ITALIAN        "Venite al tiro a segno!"
+
+REFERENCE           MOSCOW_RS1_STARTBASHING
+LANG_ITALIAN        "Bravo, compagno! Ora vieni qui e colpisci questa fantoccio col tuo fucile."
+
+REFERENCE           MOSCOW_RS1_TEDDYBEAR
+LANG_ITALIAN        "Bravo. Ora spara a quell'altro."
+
+REFERENCE           MOSCOW_RS1_THROWCOMP2
+LANG_ITALIAN        "Bel lancio!"
+
+REFERENCE           MOSCOW_RS1_THROWCOMP4
+LANG_ITALIAN        "Non male, non male..."
+
+REFERENCE           MOSCOW_RS1_THROWCOMP3
+LANG_ITALIAN        "Molto bene, compagno!"
+
+REFERENCE           MOSCOW_RS1_THROWCOMP
+LANG_ITALIAN        "Ben fatto!"
+
+REFERENCE           MOSCOW_RS1_THROWDOOR2
+LANG_ITALIAN        "Vasili, lanciane una nella porta!"
+
+REFERENCE           MOSCOW_RS1_THROWDOOR
+LANG_ITALIAN        "La vedi quella porta? Gettane una là dentro!"
+
+REFERENCE           MOSCOW_RS1_THROWPOTATO
+LANG_ITALIAN        "Ora lanciate una patata in ognuna delle zone segnate!"
+
+REFERENCE           MOSCOW_RS1_THROWTUB
+LANG_ITALIAN        "Vasili, prova con la vasca da bagno!"
+
+REFERENCE           MOSCOW_RS1_THROWWINDOW
+LANG_ITALIAN        "Prova a lanciarne una alla finestra del secondo piano!"
+
+REFERENCE           MOSCOW_RS1_THROWWINDOW2
+LANG_ITALIAN        "Vasili, mira alla finestra del 2° piano!"
+
+REFERENCE           MOSCOW_RS1_TOOMANYBOTTLES
+LANG_ITALIAN        "Vedo ancora troppe bottiglie! Raddrizzate la mira: se quelli fossero soldati tedeschi, sareste già morti!"
+
+REFERENCE           MOSCOW_RS1_VALUABLE
+LANG_ITALIAN        "Perché le granate vere costano! A dire il vero, valgono molto più di te!"
+
+REFERENCE           MOSCOW_RS3_CROUCH
+LANG_ITALIAN        "Strisciate in quel buco, presto!"
+
+REFERENCE           MOSCOW_RS3_FIREINTHEHOLE
+LANG_ITALIAN        "Bomba in buca!"
+
+REFERENCE           MOSCOW_RS3_GATE
+LANG_ITALIAN        "Ecco il Panzerwerfer! Dobbiamo riuscire ad aggirare il cancello!"
+
+REFERENCE           MOSCOW_RS3_MORESMOKE
+LANG_ITALIAN        "Vasili! Torna allo scantinato e prendi altre granate fumogene!"
+
+REFERENCE           MOSCOW_RS3_OFCOURSE
+LANG_ITALIAN        "C... certo, compagno commissario! Ho sb...sbagliato!"
+
+REFERENCE           MOSCOW_RS3_OVERWALL
+LANG_ITALIAN        "Su quel muro, presto!"
+
+REFERENCE           MOSCOW_RS3_PICKUPHAND
+LANG_ITALIAN        "Prendi una bomba a mano!"
+
+REFERENCE           MOSCOW_RS3_PICKUPSMOKE
+LANG_ITALIAN        "Compagno! Raccogli una granata fumogena, presto!"
+
+REFERENCE           MOSCOW_RS3_PICKUPSUBGUN
+LANG_ITALIAN        "Vasili, sbrigati! Prendi un fucile mitragliatore!"
+
+REFERENCE           MOSCOW_RS3_POTATOES
+LANG_ITALIAN        "Compagno commissario, queste sono patate... Perché usiamo le patate al posto delle granate???"
+
+REFERENCE           MOSCOW_RS3_SMOKEANDSUB
+LANG_ITALIAN        "Vasili! Prendi una granata fumogena, una bomba a mano e un fucile mitragliatore!"
+
+REFERENCE           MOSCOW_RS3_THEIRFORCES
+LANG_ITALIAN        "Compagno commissario, dice che il nemico si muove... dietro le nostre linee... a sudest..."
+
+REFERENCE           MOSCOW_RS3_THEYHAVEUS
+LANG_ITALIAN        "...e ha il supporto di semicingolati e artiglieria mobile."
+
+REFERENCE           MOSCOW_RS3_THOUGHTTRAINING
+LANG_ITALIAN        "Mio Dio, pensavo fosse solo un addestramento!"
+
+REFERENCE           MOSCOW_RS3_WEAPTABLE
+LANG_ITALIAN        "Le armi sono sul tavolo, compagno."
+
+REFERENCE           MOSCOW_RS3_PICKUPTABLE
+LANG_ITALIAN        "Vasili Ivanovich, prendi le armi dal tavolo."
+
+REFERENCE           MOSCOW_RS3_GOBACKMOVE
+LANG_ITALIAN        "Bene. Ora torna dal commissario. Muoviti!"
+
+REFERENCE           MOSCOW_RS4_COMRADECOMMISSAR
+LANG_ITALIAN        "Compagno commissario! Compagno commissario!"
+
+REFERENCE           MOSCOW_RS4_DONTRUNOUT
+LANG_ITALIAN        "Vasili, Aspetta, non correre... Prima lancia una granata fumogena per nascondere i nostri movimenti!"
+
+REFERENCE           MOSCOW_RS4_GETTOARMORY
+LANG_ITALIAN        "Dobbiamo raggiungere l'armeria! Muoviamoci!"
+
+REFERENCE           MOSCOW_RS4_GOTPRISONER
+LANG_ITALIAN        "Abbiamo un prigioniero, vieni a vedere."
+
+REFERENCE           MOSCOW_RS4_GRABSMG
+LANG_ITALIAN        "Dobbiamo distruggere un po' di Panzerwerfer. Afferrate un fucile mitragliatore e ricordatevi di caricarlo! Controllare sempre che il caricatore sia pieno, prima di iniziare a combattere!"
+
+REFERENCE           MOSCOW_RS4_HALFTRACK
+LANG_ITALIAN        "UN SEMICINGOLATO!"
+
+REFERENCE           MOSCOW_RS4_HOLDPOSITIONS
+LANG_ITALIAN        "Mantenete le posizioni... ancora un altro poco..."
+
+REFERENCE           MOSCOW_RS4_LETSGO
+LANG_ITALIAN        "Bene, ORA! Andiamo!"
+
+REFERENCE           MOSCOW_RS4_PANZERTANK
+LANG_ITALIAN        "UN PANZER!"
+
+REFERENCE           MOSCOW_RS4_PANZERWERFER
+LANG_ITALIAN        "Distruggete il Panzerwerfer!"
+
+REFERENCE           MOSCOW_RS4_PANZERWERFER2
+LANG_ITALIAN        "Vasili! Distruggi quel Panzerwerfer!"
+
+REFERENCE           MOSCOW_RS4_SERIOUSATTACK
+LANG_ITALIAN        "Signore, i Tedeschi si organizzano per colpire a sudest! Sembra una cosa seria!"
+
+REFERENCE           MOSCOW_RS4_TOOCLOSE
+LANG_ITALIAN        "Troppo vicino! Tirala più lontano!"
+
+REFERENCE           MOSCOW_RS4_TOOFAR
+LANG_ITALIAN        "Troppo lontano! Tirala più vicino!"
+
+REFERENCE           MOSCOW_RS4_TOOFARLEFT
+LANG_ITALIAN        "Troppo a sinistra! Tirala più a destra!"
+
+REFERENCE           MOSCOW_RS4_TOOFARRIGHT
+LANG_ITALIAN        "Troppo a destra! Tirala più a sinistra!"
+
+REFERENCE           MOSCOW_RS4_TOONARROW
+LANG_ITALIAN        "La trincea è stretta! In fila indiana! Vasili, tu per primo: noi ti seguiamo!"
+
+REFERENCE           MOSCOW_RS4_UPLADDER
+LANG_ITALIAN        "Compagni, andiamo: su per la scala!"
+
+REFERENCE           MOSCOW_RS4_WAITFORSMOKE
+LANG_ITALIAN        "Aspettate! Aspettate che salga il fumo!"
+
+REFERENCE           MOSCOW_RS4_WHATYOUDOING
+LANG_ITALIAN        "Ma cosa fai? Tirala davanti a quel semicingolato!"
+
+REFERENCE           MOSCOW_TRAITOR2
+LANG_ITALIAN        "Muori, vigliacco!"
+
+REFERENCE           MOSCOW_TRAITOR3
+LANG_ITALIAN        "Uccidetelo!"
+
+REFERENCE           MOSCOW_TRAITOR
+LANG_ITALIAN        "Traditore!"
+
+REFERENCE           MOSCOW_TCM_GUNSCOLD
+LANG_ITALIAN        "Non farmi arrabbiare, compagno..."
+
+REFERENCE           MOSCOW_TCM_MOVEFASTER
+LANG_ITALIAN        "Dovrai essere più veloce di così, compagno. Ti servirà un'arma vera, se vuoi uccidere i fascisti!"
+
+REFERENCE           MOSCOW_TCM_LOOKCOMPASS
+LANG_ITALIAN        "Controlla la bussola. C'è una stella che segnala la posizione del tuo obiettivo corrente."
+
+REFERENCE           MOSCOW_TCM_STOREROOM
+LANG_ITALIAN        "Bene... vai nel deposito e prendi una pistola e un fucile. Muoviti!"
+
+REFERENCE           MOSCOW_TCM_TESTPATIENCE
+LANG_ITALIAN        "Vasili, entra nel magazzino e recupera una pistola e un fucile!"
+
+REFERENCE           MOSCOW_TCM_LASTCHANCE
+LANG_ITALIAN        "Questa è la tua ultima occasione, compagno."
+
+REFERENCE           MOSCOW_TCM_GOODCOMPASS
+LANG_ITALIAN        "Molto bene, compagno. Ricorda sempre di seguire la stella sulla bussola per raggiungere il tuo obiettivo corrente."
+
+REFERENCE           NEWVILLERS_BS1_FIREONWINDOWS
+LANG_ITALIAN        "Spariamo su quelle finestre!"
+
+REFERENCE           NEWVILLERS_BS1_HERETHEYCOME
+LANG_ITALIAN        "Arrivano! Aprite il fuoco!"
+
+REFERENCE           NEWVILLERS_BS1_MOVEUP
+LANG_ITALIAN        "Muoversi, muoversi!"
+
+REFERENCE           NEWVILLERS_BS1_NOENEMIESSIGHTED
+LANG_ITALIAN        "Nessun nemico in vista! Qui è a posto!"
+
+REFERENCE           NEWVILLERS_BS1_TAKEUPPOSITIONS
+LANG_ITALIAN        "Tirate su le posizioni di fuoco in questo edificio! Presto, facciamogliela vedere!"
+
+REFERENCE           NEWVILLERS_BS1_THISBUILDINGCLEAR
+LANG_ITALIAN        "Questo edificio è libero!"
+
+REFERENCE           NEWVILLERS_BS1_TIGERTANKTAKECOVER
+LANG_ITALIAN        "Tiger! Al riparo!"
+
+REFERENCE           NEWVILLERS_BS2_AREASECURE
+LANG_ITALIAN        "Area sicura!"
+
+REFERENCE           NEWVILLERS_BS2_CLEAR
+LANG_ITALIAN        "Qui è a posto! Muoviamoci!"
+
+REFERENCE           NEWVILLERS_BS3_AREASECURE
+LANG_ITALIAN        "Zona sicura! Edificio ripulito!"
+
+REFERENCE           NEWVILLERS_BS3_BOFLEFT
+LANG_ITALIAN        "Fuoco di supporto, a sinistra!"
+
+REFERENCE           NEWVILLERS_BS3_BOFRIGHT
+LANG_ITALIAN        "Fuoco di supporto, a destra!"
+
+REFERENCE           NEWVILLERS_BS3_OKGOGO
+LANG_ITALIAN        "Va bene! Via! Via! Via!"
+
+REFERENCE           NEWVILLERS_BS4_BROKENWALL
+LANG_ITALIAN        "Prendete posizione al muro crollato!"
+
+REFERENCE           NEWVILLERS_BS4_BUILDINGSECURE
+LANG_ITALIAN        "Questo edificio è sicuro!"
+
+REFERENCE           NEWVILLERS_PRI_BASEOFFIRE
+LANG_ITALIAN        "Stabilite il fuoco di supporto da questo edificio! Concentrate i colpi sulla chiesa!"
+
+REFERENCE           NEWVILLERS_PRI_BASEOFFIREWALL
+LANG_ITALIAN        "Squadra, muoviamoci! Attestatevi accanto a quel muro! Davis, trova il modo di aggirarli!"
+
+REFERENCE           NEWVILLERS_PRI_CAPTURECHURCH
+LANG_ITALIAN        "Dobbiamo occupare la chiesa! Restate bassi e attenti alle mitragliatrici!"
+
+REFERENCE           NEWVILLERS_PRI_CLEARHOUSE
+LANG_ITALIAN        "Davis, ripulisci quella casa. Ti copriamo!"
+
+REFERENCE           NEWVILLERS_PRI_CLEARROOMS
+LANG_ITALIAN        "Davis! Libera quelle stanze, presto!"
+
+REFERENCE           NEWVILLERS_PRI_CORNERBUILDING
+LANG_ITALIAN        "Altra fanti rintanati in quell'edificio all'angolo! Annientateli!"
+
+REFERENCE           NEWVILLERS_PRI_COUNTERATTACK
+LANG_ITALIAN        "Non è ancora finita! Formate un perimetro difensivo e preparatevi al contrattacco! Andiamo!"
+
+REFERENCE           NEWVILLERS_PRI_DAVISCHURCH
+LANG_ITALIAN        "Davis, raggiungi la chiesa!"
+
+REFERENCE           NEWVILLERS_PRI_DAVISMOVEUP
+LANG_ITALIAN        "Davis, vai! Ti copriamo noi!"
+
+REFERENCE           NEWVILLERS_PRI_ENEMYCOMMANDPOST
+LANG_ITALIAN        "Il comando nemico è in quella casa! Entrate e ripulite l'edificio!"
+
+REFERENCE           NEWVILLERS_PRI_FIREATHAYCART
+LANG_ITALIAN        "Squadra! Attestatevi dietro questo carretto! "
+
+REFERENCE           NEWVILLERS_PRI_FLAKGUN
+LANG_ITALIAN        "Ottimo lavoro! Più avanti dovrebbe esserci un cannone Flak. Facciamolo fuori!"
+
+REFERENCE           NEWVILLERS_PRI_FLUSHTHEMOUT
+LANG_ITALIAN        "Davis! Spazzali via!"
+
+REFERENCE           NEWVILLERS_PRI_GERMANHQ
+LANG_ITALIAN        "La chiesa è libera! Nelson e Wetley, state di guardia finché arrivano i rinforzi. Tutti gli altri con me: c'è ancora un comando tedesco da catturare! Muoviamoci!"
+
+REFERENCE           NEWVILLERS_PRI_GETBLOODYMOVEON
+LANG_ITALIAN        "Maledizione, Davis! Muoviti!"
+
+REFERENCE           NEWVILLERS_PRI_GETBUILDINGCLEAR
+LANG_ITALIAN        "Griffin, ripulisci quell'edificio! Davis, anche tu! Andate!"
+
+REFERENCE           NEWVILLERS_PRI_GETINTHERE
+LANG_ITALIAN        "Davis, entra mentre noi li attacchiamo!"
+
+REFERENCE           NEWVILLERS_PRI_GETUPTHERE
+LANG_ITALIAN        "Davis! Vai là sopra e spara!"
+
+REFERENCE           NEWVILLERS_PRI_GOGOGO
+LANG_ITALIAN        "Davis, datti una mossa! Vai! Vai! Vai!"
+
+REFERENCE           NEWVILLERS_PRI_GOODWORKMEN
+LANG_ITALIAN        "Bel lavoro, uomini! Muoviamoci!"
+
+REFERENCE           NEWVILLERS_PRI_GOWITHDAVIS2
+LANG_ITALIAN        "Vai lassù con Davis!"
+
+REFERENCE           NEWVILLERS_PRI_GOWITHDAVIS
+LANG_ITALIAN        "Va' con lui!"
+
+REFERENCE           NEWVILLERS_PRI_GOWITHDAVIS3
+LANG_ITALIAN        "Va' col sergente Davis!"
+
+REFERENCE           NEWVILLERS_PRI_GRENADESINWINDOWS
+LANG_ITALIAN        "Davis, butta qualche granata in quelle finestre!"
+
+REFERENCE           NEWVILLERS_PRI_KEEPJERRIESBUSY
+LANG_ITALIAN        "Davis! Taggart! Distraete i Tedeschi! Noi diamo supporto da quella collina!"
+
+REFERENCE           NEWVILLERS_PRI_LETSMOVEUP
+LANG_ITALIAN        "L'edificio è libero! Muoviamoci! Via! Via! Via!"
+
+REFERENCE           NEWVILLERS_PRI_LOWWALL
+LANG_ITALIAN        "Squadra! Radunatevi a quel muretto e sparate contro la chiesa!"
+
+REFERENCE           NEWVILLERS_PRI_MOVEDAVISGO
+LANG_ITALIAN        "Vai, Davis! Muoviti! "
+
+REFERENCE           NEWVILLERS_PRI_MOVEOUT
+LANG_ITALIAN        "Bene, uomini: muoviamoci!"
+
+REFERENCE           NEWVILLERS_PRI_MOVEPOSTOFFICE
+LANG_ITALIAN        "Stuart! Va' all'ufficio postale! Noi ti copriamo!"
+
+REFERENCE           NEWVILLERS_PRI_MOVEUP
+LANG_ITALIAN        "Wembley! Davis! Vi copriamo noi, muovetevi!"
+
+REFERENCE           NEWVILLERS_PRI_MOVEUPALLEY
+LANG_ITALIAN        "Davis, risali il vicolo! Noi ti diamo copertura!"
+
+REFERENCE           NEWVILLERS_PRI_POSTOFFICE
+LANG_ITALIAN        "Il municipio è sicuro. Bradley, Jacobs... Prendete posizione qui, noi raggiungiamo l'ufficio postale."
+
+REFERENCE           NEWVILLERS_PRI_REGROUPTOWNHALL
+LANG_ITALIAN        "Squadra, radunarsi di fronte al municipio! Andiamo!"
+
+REFERENCE           NEWVILLERS_PRI_RETAKETOWN
+LANG_ITALIAN        "Ascoltate! Siete stati bravi, ma i Tedeschi si stanno preparando a riconquistare la città. Dobbiamo essere pronti."
+
+REFERENCE           NEWVILLERS_PRI_SECONDSTORYCLEARED
+LANG_ITALIAN        "Palmer! Davis! Dovete RIPULIRE il secondo piano di quell'edificio!"
+
+REFERENCE           NEWVILLERS_PRI_SECURECHURCH
+LANG_ITALIAN        "Ecco fatto! Un cannone in meno di cui preoccuparsi. Muoviamoci: dobbiamo ripulire la chiesa."
+
+REFERENCE           NEWVILLERS_PRI_SHIFTLEFT
+LANG_ITALIAN        "Fuoco di supporto, A SINISTRA!"
+
+REFERENCE           NEWVILLERS_PRI_SHIFTRIGHT
+LANG_ITALIAN        "Fuoco di supporto, A DESTRA!"
+
+REFERENCE           NEWVILLERS_PRI_SQUADLEADERS
+LANG_ITALIAN        "Capisquadra, fate assumere le posizioni difensive agli uomini e raccogliete armi e munizioni. Rimettiamo in ordine questa città."
+
+REFERENCE           NEWVILLERS_PRI_STORMBUILDING
+LANG_ITALIAN        "Irrompete in quell'edificio! Williams, muoviti!"
+
+REFERENCE           NEWVILLERS_PRI_SUPPRESSINGFIRE
+LANG_ITALIAN        "Squadra, fuoco di soppressione!"
+
+REFERENCE           NEWVILLERS_PRI_THERESTOWNHALL
+LANG_ITALIAN        "1a squadra! Ecco il municipio! Entrate e ripulitelo!"
+
+REFERENCE           RHINE_BLAKE_CONGRATS1
+LANG_ITALIAN        "Ottimo lavoro, ragazzi! Avevamo a che fare con le migliori truppe tedesche e ora stanno chiamando la mamma su e giù per il Reno. "
+
+REFERENCE           RHINE_BLAKE_CONGRATS2
+LANG_ITALIAN        "Sono orgoglioso di prestare servizio con voi: siete tutti ottimi ranger, non c'è dubbio."
+
+REFERENCE           RHINE_BLAKE_OFFICERGENTLEMAN
+LANG_ITALIAN        "Non so se lei sia un gentiluomo, ma che ne direbbe di diventare ufficiale? Le offro una promozione sul campo al grado di tenente. Non è facile trovare dei bravi leader. Che ne dice?"
+
+REFERENCE           RHINE_BLAKE_ONEMORETHING
+LANG_ITALIAN        "Sergente Randall... Un'altra cosa..."
+
+REFERENCE           RHINE_BLAKE_SEETOYOURMEN
+LANG_ITALIAN        "Eh eh eh... Me ne ricorderò, tenente. Torni ai suoi uomini. Può andare."
+
+REFERENCE           RHINE_GR9_NICEPLACE
+LANG_ITALIAN        "Bel posto da visitare, ma non vorrei viverci!"
+
+REFERENCE           RHINE_RND_AMTRAC
+LANG_ITALIAN        "Tutti fuori dal mezzo anfibio! Qui siamo bersagli facili!"
+
+REFERENCE           RHINE_RND_DOINGOOD
+LANG_ITALIAN        "Bene così, caporale! Continua a sparare!"
+
+REFERENCE           RHINE_RND_FALLBACKCOVER
+LANG_ITALIAN        "Ritiratevi e trovate un riparo!"
+
+REFERENCE           RHINE_RND_FELLAS
+LANG_ITALIAN        "Ragazzi, la città è nostra!"
+
+REFERENCE           RHINE_RND_GETOUT
+LANG_ITALIAN        "Caporale Taylor, esci da quel veicolo o sei un uomo morto!"
+
+REFERENCE           RHINE_RND_GUARDDOWN
+LANG_ITALIAN        "Qui è ancora pieno di crucchi! Attenti alle spalle! Non abbassate la guardia! "
+
+REFERENCE           RHINE_RND_HARDWAY
+LANG_ITALIAN        "Va bene! E così i crucchi vogliono giocare pesante! Alzate un po' di fumo là fuori! "
+
+REFERENCE           RHINE_RND_HARDWAY2
+LANG_ITALIAN        "Dobbiamo arrivare lì, far fuori l'artiglieria e assumere il controllo di questo lato del fiume! Massacrateli!"
+
+REFERENCE           RHINE_RND_HONOREDSIR
+LANG_ITALIAN        "Ne sarei onorato, signore. Però ci ritroveremmo a corto di sergenti. Il caporale Taylor potrebbe essere una buona scelta."
+
+REFERENCE           RHINE_RND_HOWTHEHELL1
+LANG_ITALIAN        "Ragazzi... Non so come, ma ce l'abbiamo fatta. I Tedeschi erano cinque volte più di noi, ma li abbiamo fermati.  "
+
+REFERENCE           RHINE_RND_HOWTHEHELL2
+LANG_ITALIAN        "Continuando così, un giorno riusciremo a tornare a casa. Per ora... riposiamoci un po'. Sono orgoglioso di voi: così si fa."
+
+REFERENCE           RHINE_RND_IMMOBILIZE
+LANG_ITALIAN        "Taylor! Avvicinati e immobilizza quei carri! Usa gli esplosivi sui cingoli!"
+
+REFERENCE           RHINE_RND_MINED
+LANG_ITALIAN        "I crucchi hanno minato l'argine! Non possiamo andare avanti!"
+
+REFERENCE           RHINE_RND_ONTHELINE
+LANG_ITALIAN        "Granate fumogene! Ad altezza d'uomo!"
+
+REFERENCE           RHINE_RND_SUPPRESS
+LANG_ITALIAN        "Caporale Taylor! Annienta le difese tedesche col calibro .30!"
+
+REFERENCE           RHINE_RND_THROWSMOKE
+LANG_ITALIAN        "Lanciate le granate fumogene! Alzate una cortina!"
+
+REFERENCE           RHINE_RND_TNT
+LANG_ITALIAN        "Caporale Taylor! Prova ad avvicinare i carri di lato! Usa il tritolo!"
+
+REFERENCE           RHINECROSSING_COF_INCOMING
+LANG_ITALIAN        "Arrivano!"
+
+REFERENCE           RHINECROSSING_GR4_TIGERTANKS
+LANG_ITALIAN        "Abbiamo dei Tiger in avvicinamento! Da dove diavolo sono sbucati?!?"
+
+REFERENCE           RHINECROSSING_MCC_BUGGINOUT
+LANG_ITALIAN        "Sergente, i crucchi se la danno a gambe!"
+
+REFERENCE           RHINECROSSING_MCC_GOTTAFLANKEM
+LANG_ITALIAN        "Aggiriamoli e facciamoli fuori!"
+
+REFERENCE           RHINECROSSING_RND_88TAKEITOUT
+LANG_ITALIAN        "88! Distruggetelo!"
+
+REFERENCE           RHINECROSSING_RND_ASSEMBLERALLY
+LANG_ITALIAN        "Compagnia Dog! Radunatevi al punto di ritrovo! Andiamo!"
+
+REFERENCE           RHINECROSSING_RND_MOVEIN
+LANG_ITALIAN        "Catturate quell'88!"
+
+REFERENCE           RHINECROSSING_RND_THATSLASTONE
+LANG_ITALIAN        "Quello era l'ultimo. Ottimo lavoro, caporale."
+
+REFERENCE           RIDGE88_BTC_BAKERONEREADY
+LANG_ITALIAN        "(radio) Baker 1, pronto!"
+
+REFERENCE           RIDGE88_BTC_HOPETHISWORKS
+LANG_ITALIAN        "(radio) Spero che funzioni!"
+
+REFERENCE           RIDGE88_BTC_IMTAKINGFIRE
+LANG_ITALIAN        "(radio) Mi stanno sparando!"
+
+REFERENCE           RIDGE88_BTC_WHATDIRECTION
+LANG_ITALIAN        "(radio) Fox 1, da quale direzione?"
+
+REFERENCE           RIDGE88_FOX_FOXONEREADY
+LANG_ITALIAN        "(radio) Fox 1, pronto!"
+
+REFERENCE           RIDGE88_FOX_FROMTHEWEST
+LANG_ITALIAN        "(radio) Da ovest!"
+
+REFERENCE           RIDGE88_FOX_NEGATIVESIR
+LANG_ITALIAN        "(radio) Negativo, signore."
+
+REFERENCE           RIDGE88_FOX_PANZERSRIDGE
+LANG_ITALIAN        "(radio) Panzer in arrivo dalla cresta!"
+
+REFERENCE           RIDGE88_FOX_SPOTTEDUS
+LANG_ITALIAN        "(radio) Ci hanno scoperti!"
+
+REFERENCE           RIDGE88_FOX_TAKINGLOSSES
+LANG_ITALIAN        "(radio) Stiamo subendo perdite!"
+
+REFERENCE           RIDGE88_TCD_ANOTHERTRENCH
+LANG_ITALIAN        "Altra trincea: attenzione ai razzi anticarro."
+
+REFERENCE           RIDGE88_TCD_CAREFULTRENCH
+LANG_ITALIAN        "Occhio: trincea nei paraggi."
+
+REFERENCE           RIDGE88_TCD_OFTHATTRENCH
+LANG_ITALIAN        "Occhio a quella trincea, lì vicino."
+
+REFERENCE           RIDGE88_TCD_SLITTRENCH
+LANG_ITALIAN        "Attenzione a quella trincea: potrebbero esserci crucchi con razzi anticarro."
+
+REFERENCE           RIDGE88_TCD_TRENCHNEARBY
+LANG_ITALIAN        "Trincea vicina, signore."
+
+REFERENCE           RIDGE88_TCG_ANOTHERLORRY
+LANG_ITALIAN        "Un altro camion!"
+
+REFERENCE           RIDGE88_TCG_BRILLIANT
+LANG_ITALIAN        "Ottimo!"
+
+REFERENCE           RIDGE88_TCG_EXCELLENT
+LANG_ITALIAN        "Eccellente!"
+
+REFERENCE           RIDGE88_TCG_FF
+LANG_ITALIAN        "Quello è nostro, signore!"
+
+REFERENCE           RIDGE88_TCG_FF2
+LANG_ITALIAN        "È dei nostri!"
+
+REFERENCE           RIDGE88_TCG_FF3
+LANG_ITALIAN        "Quello è un carro alleato, signore!"
+
+REFERENCE           RIDGE88_TCG_GETTINAWAY
+LANG_ITALIAN        "Quel camion sta fuggendo!"
+
+REFERENCE           RIDGE88_TCG_LORRYESCAPE
+LANG_ITALIAN        "Non fate scappare quel camion!"
+
+REFERENCE           RIDGE88_TCG_LOVELY
+LANG_ITALIAN        "Bene!"
+
+REFERENCE           RIDGE88_TCG_MAKINGABREAK
+LANG_ITALIAN        "Quel camion se la sta svignando."
+
+REFERENCE           RIDGE88_TCG_NICEONE
+LANG_ITALIAN        "Niente male!"
+
+REFERENCE           RIDGE88_TGC_ALLREGROUP
+LANG_ITALIAN        "(radio) A tutte le unità: radunarsi!"
+
+REFERENCE           RIDGE88_TGC_ALMOSTINRANGE
+LANG_ITALIAN        "(radio) Quasi... a... tiro!"
+
+REFERENCE           RIDGE88_TGC_COMEBACK
+LANG_ITALIAN        "(radio) Baker 1! Torna indietro!"
+
+REFERENCE           RIDGE88_TGC_EXCELLENT
+LANG_ITALIAN        "(radio) Signori, ottimo lavoro! Assumete le posizioni difensive e radunate i prigionieri."
+
+REFERENCE           RIDGE88_TGC_FIREATWILL
+LANG_ITALIAN        "(radio) Fuoco a volontà! Distruggete i cannoni anticarro."
+
+REFERENCE           RIDGE88_TGC_FOXTHREEHOLD
+LANG_ITALIAN        "(radio) Fox 3! Non sparate, finché non siamo a tiro!"
+
+REFERENCE           RIDGE88_TGC_HAVETARGETS
+LANG_ITALIAN        "(radio) Qualcuno vede bersagli?"
+
+REFERENCE           RIDGE88_TGC_HOLDYOURFIRE
+LANG_ITALIAN        "(radio) Ricordate: mon sparate, finché non siamo a tiro!"
+
+REFERENCE           RIDGE88_TGC_JUSTINTIME
+LANG_ITALIAN        "(radio) Appena in tempo, Zebra 1."
+
+REFERENCE           RIDGE88_TGC_KILLCHATTER
+LANG_ITALIAN        "(radio) Baker 1, basta chiacchiere!"
+
+REFERENCE           RIDGE88_TGC_LOADAPROUNDS
+LANG_ITALIAN        "(radio) Baker e Fox: caricate i proiettili anticarro e avanzate a tutta velocità. Buona fortuna!"
+
+REFERENCE           RIDGE88_TGC_NEARLYTHERE
+LANG_ITALIAN        "(radio) Ci siamo quasi!"
+
+REFERENCE           RIDGE88_TGC_ONEHOLDPOSITION
+LANG_ITALIAN        "(radio) Baker 1! Tieni la posizione!"
+
+REFERENCE           RIDGE88_TGC_ONMYWAY
+LANG_ITALIAN        "(radio) Sto arrivando!"
+
+REFERENCE           RIDGE88_TGC_PAYATTENTIONNOW
+LANG_ITALIAN        "(radio) Attenzione! Abbiamo rilevato un gruppo di cannoni anticarro da 88 lungo la prossima cresta. Il gruppo Zebra degli Sherman li terrà occupati, mentre Fox e Baker li aggireranno colpendoli di lato."
+
+REFERENCE           RIDGE88_TGC_REPEATFIRE
+LANG_ITALIAN        "(radio) Ripeto: fuoco a volontà!"
+
+REFERENCE           RIDGE88_TGC_REPORTIN
+LANG_ITALIAN        "(radio) Tutti i capigruppo a rapporto."
+
+REFERENCE           RIDGE88_TGC_STAYTOGETHER
+LANG_ITALIAN        "(radio) Ragazzi, restate uniti!"
+
+REFERENCE           RIDGE88_TGC_STEADY
+LANG_ITALIAN        "(radio) Calma!"
+
+REFERENCE           RIDGE88_TGC_STEADYFOXONE
+LANG_ITALIAN        "(radio) Calma, Fox 1: Zebra sta arrivando!"
+
+REFERENCE           RIDGE88_TGC_STEADYYY
+LANG_ITALIAN        "(radio) Calma!"
+
+REFERENCE           RIDGE88_TGC_WAITTILINRANGE
+LANG_ITALIAN        "(radio) Fox 3, basta sparare! Aspettate che siano a tiro!"
+
+REFERENCE           RIDGE88_TGC_WHATYOUDOING
+LANG_ITALIAN        "(radio) Ma che fate? Fox 3, smettetela di sparare!"
+
+REFERENCE           RIDGE88_TGC_ZEBRAONE
+LANG_ITALIAN        "(radio) Zebra 1, raggiungici e attaccali immediatamente!"
+
+REFERENCE           RIDGE88_ZEBRA_FIREATWILL
+LANG_ITALIAN        "(radio) Gruppo Zebra, fuoco a volontà."
+
+REFERENCE           RIDGE88_ZEBRA_GIVINGHELL
+LANG_ITALIAN        "(radio) Zebra 1, li facciamo a pezzi!"
+
+REFERENCE           RIDGE88_ZEBRA_NEGATIVETARGETS
+LANG_ITALIAN        "(radio) Nessun bersaglio."
+
+REFERENCE           RIDGE88_ZEBRA_PLEASURESIR
+LANG_ITALIAN        "(radio) È stato un piacere."
+
+REFERENCE           SILOTOWN_BLAKE_CALMDOWN
+LANG_ITALIAN        "(radio) CALMA, Dog 5! Dovete tenere la città fino all'arrivo del cambio! Passo e chiudo."
+
+REFERENCE           SILOTOWN_BLAKE_SHERMANS
+LANG_ITALIAN        "(radio) Baker 6 a Dog 5. Vi ho inviato una coppia di Sherman. Arriveranno fra circa cinque minuti, passo."
+
+REFERENCE           SILOTOWN_BRAEBURN_CANTHEAR
+LANG_ITALIAN        "Cosa?!? Scusa, Doc: non ti sento!"
+
+REFERENCE           SILOTOWN_BRAEBURN_CHICKENS
+LANG_ITALIAN        "Porca vacca, McCloskey! Ma come diavolo sei diventato il mitragliere della compagnia?!? Sparando ai polli?!?"
+
+REFERENCE           SILOTOWN_BRAEBURN_ENEMY11OCLOCK
+LANG_ITALIAN        "Rinforzi nemici a ore 11!"
+
+REFERENCE           SILOTOWN_BRAEBURN_GETBACKHERE
+LANG_ITALIAN        "Taylor, torna qui! Dobbiamo fornire fuoco di supporto al resto della squadra!"
+
+REFERENCE           SILOTOWN_BRAEBURN_GIVINGUP
+LANG_ITALIAN        "Era ora! I crucchi si ritirano! Bravo, Fritz! Continua a correre!"
+
+REFERENCE           SILOTOWN_BRAEBURN_HEADINGFLAKGUN
+LANG_ITALIAN        "Fanteria nemica diretta al cannone Flak!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MG42GAPBYHOUSE
+LANG_ITALIAN        "MG42! Nel varco della siepe vicino alla casa!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MG42GAPLEFT
+LANG_ITALIAN        "MG42! Nel varco della siepe a sinistra!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MG42WINDOW
+LANG_ITALIAN        "MG42 alla finestra!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MGBYFLAKGUN
+LANG_ITALIAN        "MG42 a destra del Flak! Eliminatela!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARBYHOUSE
+LANG_ITALIAN        "Mortaisti vicino alla casa!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTAREASTROAD
+LANG_ITALIAN        "Mortaio vicino alla strada a est!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARFIELDNW
+LANG_ITALIAN        "Squadra mortai tedesca nel campo a nordovest!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARFIELDNW2
+LANG_ITALIAN        "Stanno montando un mortaio nel campo a nordovest!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARFIELDSE
+LANG_ITALIAN        "Squadra mortai tedesca nel campo a sudest!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARGAPHEDGE
+LANG_ITALIAN        "Una squadra mortai! Arriva dal varco nella siepe, a ore 11!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARHTSW
+LANG_ITALIAN        "Mortaisti a sudovest, vicino al semicingolato!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARNE
+LANG_ITALIAN        "Mortaio nemico a nordest! Distruggetelo!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARNNE
+LANG_ITALIAN        "Postazioni di mortai a nord-nordest!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARNORTH
+LANG_ITALIAN        "Mortai nemici a nord!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARNORTHFORK
+LANG_ITALIAN        "Annientate la squadra mortai al bivio a nord!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARSOUTH
+LANG_ITALIAN        "Mortai tedeschi a sud!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARSSEFLAK
+LANG_ITALIAN        "Montano un mortaio vicino al Flak, a sud-sudest! Distruggetelo!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARSW
+LANG_ITALIAN        "Mortaio crucco a sudovest!"
+
+REFERENCE           SILOTOWN_BRAEBURN_MORTARWEST
+LANG_ITALIAN        "Squadra mortai, giù a ovest!"
+
+REFERENCE           SILOTOWN_BRAEBURN_ONITSARGE
+LANG_ITALIAN        "Subito, sergente!"
+
+REFERENCE           SILOTOWN_BRAEBURN_PACKBAGS
+LANG_ITALIAN        "Bella mira, Taylor... Raccogli la tua roba e andiamo."
+
+REFERENCE           SILOTOWN_BRAEBURN_REQUEST
+LANG_ITALIAN        "Dog 5 a Baker 6, obiettivo catturato al punto di ritrovo Echo! La fanteria nemica contrattacca in forze. Richiediamo altri rinforzi, passo!"
+
+REFERENCE           SILOTOWN_BRAEBURN_RESPECT
+LANG_ITALIAN        "Col dovuto rispetto, signore, non credo che dureremo tanto! Passo!"
+
+REFERENCE           SILOTOWN_BRAEBURN_SPARECAN
+LANG_ITALIAN        "Ho anch'io i miei problemi! Dove sono le tue munizioni di riserva?"
+
+REFERENCE           SILOTOWN_BRAEBURN_SQUADGAPHOUSE
+LANG_ITALIAN        "Crucchi nel varco della siepe vicino alla casa!"
+
+REFERENCE           SILOTOWN_BRAEBURN_SQUADWALL
+LANG_ITALIAN        "Squadra nemica vicino al muro a destra!"
+
+REFERENCE           SILOTOWN_BRAEBURN_WHATPLAN
+LANG_ITALIAN        "Qual è il piano, sergente?"
+
+REFERENCE           SILOTOWN_BRAEBURN_WHEREYOUGOING
+LANG_ITALIAN        "Taylor, dove diavolo vai?!? Torna indietro e copri la squadra!"
+
+REFERENCE           SILOTOWN_GR1_HERETHEYCOME
+LANG_ITALIAN        "Arrivano!"
+
+REFERENCE           SILOTOWN_GR1_YESSIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           SILOTOWN_GR2_COUNTERATTACK
+LANG_ITALIAN        "Contrattacco tedesco!"
+
+REFERENCE           SILOTOWN_GR5_CHECKEACHROOM
+LANG_ITALIAN        "Cercate i crucchi in ogni stanza!"
+
+REFERENCE           SILOTOWN_GR5_CHECKOTHERROOMS
+LANG_ITALIAN        "Controllate che le altre stanze siano sicure!"
+
+REFERENCE           SILOTOWN_GR5_MAKESURE
+LANG_ITALIAN        "Assicuratevi che le stanze siano sicure!"
+
+REFERENCE           SILOTOWN_GR5_MAKESUREROOMSCLEAR
+LANG_ITALIAN        "Entrate e assicuratevi che la stanza sia sicura!"
+
+REFERENCE           SILOTOWN_GR5_MAKESURETHEYREDEAD
+LANG_ITALIAN        "Entrate e assicuratevi che siano morti!"
+
+REFERENCE           SILOTOWN_GR5_MOREBUILDINGS
+LANG_ITALIAN        "Non vi fermate! Ci sono altri edifici da ripulire!"
+
+REFERENCE           SILOTOWN_GR5_ONEBYONE
+LANG_ITALIAN        "Ripulite le stanze, una per una!"
+
+REFERENCE           SILOTOWN_GR5_TWOBUILDINGSLEFT
+LANG_ITALIAN        "Ottimo lavoro! Mancano solo due edifici! Forza!"
+
+REFERENCE           SILOTOWN_GR5_USEGRENADES
+LANG_ITALIAN        "Non abbassate la guardia! Usate le granate, prima di muovervi!"
+
+REFERENCE           SILOTOWN_MCCLOSKEY_DOC
+LANG_ITALIAN        "Non abbassate la guardia! Usate le granate, prima di muovervi!"
+
+REFERENCE           SILOTOWN_MCCLOSKEY_DOCSAYS
+LANG_ITALIAN        "Braeburn! Doc dice che hai scordato le munizioni."
+
+REFERENCE           SILOTOWN_MCCLOSKEY_FRIENDLYTANKS
+LANG_ITALIAN        "Ehi! Carri alleati in arrivo da est! Hanno mandato una coppia di Sherman!"
+
+REFERENCE           SILOTOWN_MCCLOSKEY_RUNNINGOUT
+LANG_ITALIAN        "Braeburn! Sono a corto di calibro .30!"
+
+REFERENCE           SILOTOWN_MCCLOSKEY_YOUHADIT
+LANG_ITALIAN        "Pensavo le avessi tu!"
+
+REFERENCE           SILOTOWN_MED_AMMO
+LANG_ITALIAN        "Braeburn! Hai lasciato queste munizioni sulla strada! Se ce l'avessi attaccato, scorderesti anche il culo!"
+
+REFERENCE           SILOTOWN_MED_PVTBRAEBURN
+LANG_ITALIAN        "Soldato Braeburn!"
+
+REFERENCE           SILOTOWN_RND_ALLRIGHTMOVEUP
+LANG_ITALIAN        "Bene! Avanzate e aspettate il segnale."
+
+REFERENCE           SILOTOWN_RND_CLIMBSILO
+LANG_ITALIAN        "Caporale Taylor, sali su quel silos con Braeburn e McCloskey e avvertimi in caso di contrattacco nemico."
+
+REFERENCE           SILOTOWN_RND_EVERYONEELSE
+LANG_ITALIAN        "Gli altri prendano posizione intorno al perimetro e stiano all'erta."
+
+REFERENCE           SILOTOWN_RND_FLANKERSOUT
+LANG_ITALIAN        "Fuori i fiancheggiatori! Andiamo!"
+
+REFERENCE           SILOTOWN_RND_GETTHRU
+LANG_ITALIAN        "Braeburn! Contatta il colonnello Blake e facci arrivare dei rinforzi!"
+
+REFERENCE           SILOTOWN_RND_GETUPHERE
+LANG_ITALIAN        "McCloskey, Braeburn, Taylor! Svegliatevi, dobbiamo ripulire quegli edifici!"
+
+REFERENCE           SILOTOWN_RND_GOODWORK
+LANG_ITALIAN        "Bel lavoro, ragazzi."
+
+REFERENCE           SILOTOWN_RND_KEEPKRAUTSOFF
+LANG_ITALIAN        "Allontanate i crucchi e noi ci muoviamo. "
+
+REFERENCE           SILOTOWN_RND_LASTOFEM
+LANG_ITALIAN        "Bene, penso che quello sia l'ultimo! Venite tutti qui da me!"
+
+REFERENCE           SILOTOWN_RND_MCCLOSKEYDOIT
+LANG_ITALIAN        "McCloskey! Ora!"
+
+REFERENCE           SILOTOWN_RND_GETON88
+LANG_ITALIAN        "Va' all'88 e fa' saltare quel silos!"
+
+REFERENCE           SILOTOWN_RND_NEEDRUNNERS
+LANG_ITALIAN        "Ci serve fuoco di soppressione. Garcia, Hawkins! A sinistra con Rosetti e Jones! Gli altri con me sul fianco destro. "
+
+REFERENCE           SILOTOWN_RND_SCREAMINGMEEMIES
+LANG_ITALIAN        "Abbiamo dei lanciarazzi davanti, ma non riesco a vederli."
+
+REFERENCE           SILOTOWN_RND_SECTORSCOVERED
+LANG_ITALIAN        "Occhio che i vostri settori siano coperti e rivediamoci qui fra un'ora. Liberi."
+
+REFERENCE           SILOTOWN_RND_SPOT88
+LANG_ITALIAN        "Ho visto un 88 oltre siepe. Ci sono almeno due artiglieri e un paio di MG42."
+
+REFERENCE           SILOTOWN_RND_SQUADREGROUP
+LANG_ITALIAN        "Squadra! Tutti qui, presto!"
+
+REFERENCE           SILOTOWN_RND_WANTGRENADES
+LANG_ITALIAN        "Non appena a portata di tiro, seppelliteli di granate. Braeburn, McCloskey e Taylor: voi restate indietro e fornite il fuoco di supporto. "
+
+REFERENCE           SLIDESHOW_BERGSTEIN_1
+LANG_ITALIAN        "7 dicembre 1944. Gli alleati attraversano il confine tra Belgio e Germania, incontrando una strenua resistenza nei pressi della città di Bergstein. "
+
+REFERENCE           SLIDESHOW_BERGSTEIN_2
+LANG_ITALIAN        "La Collina 400 domina la cittadina, offrendo all'artiglieria tedesca un'ottima visuale delle forze alleate per diversi chilometri e in ogni direzione. "
+
+REFERENCE           SLIDESHOW_BERGSTEIN_3
+LANG_ITALIAN        "Il devastante fuoco di sbarramento, proveniente dalla cima della collina, causa numerose perdite alleate. "
+
+REFERENCE           SLIDESHOW_BERGSTEIN_4
+LANG_ITALIAN        "Ora, il 2° battaglione Ranger si prepara a prendere la collina per sottrarla ai Tedeschi..."
+
+REFERENCE           SLIDESHOW_CAEN_1
+LANG_ITALIAN        "11 giugno 1944. Pochi chilometri a est dalle spiagge della Normandia dove sono sbarcati gli Americani, le forze britanniche lottano per la conquistare la città di Caen. "
+
+REFERENCE           SLIDESHOW_CAEN_2
+LANG_ITALIAN        "Qui, devono affrontare la potenza di fuoco superiore dei panzer d'élite, schierati lungo la linea difensiva tedesca. "
+
+REFERENCE           SLIDESHOW_CAEN_3
+LANG_ITALIAN        "Per rompere lo stallo, i Topi del Deserto della 7a Divisione Corazzata vengono inviati attraverso la radura normanna. "
+
+REFERENCE           SLIDESHOW_CAEN_4
+LANG_ITALIAN        "La loro missione è esplorare il fianco occidentale delle difese tedesche e aprire un varco per Caen..."
+
+REFERENCE           SLIDESHOW_EARLYGRAD_1
+LANG_ITALIAN        "Stalingrado, 1942. Dopo aver bombardato la città, riducendola ad un cumulo di macerie, le forze tedesche fronteggiano la tenace resistenza dell'Armata Rossa Sovietica, concentrata nella difesa della città. "
+
+REFERENCE           SLIDESHOW_EARLYGRAD_2
+LANG_ITALIAN        "Nel caos della guerra senza fine, le linee di battaglia si sono dissolte. La città in rovina è stata divisa in presidi separati dalla terra di nessuno."
+
+REFERENCE           SLIDESHOW_EARLYGRAD_3
+LANG_ITALIAN        "Il vantaggio tattico della guerra lampo tedesca e degli attacchi coordinati di fanteria e carri armati viene ostacolato dalle anguste strade cittadine. "
+
+REFERENCE           SLIDESHOW_EARLYGRAD_4
+LANG_ITALIAN        "Minacciate con la pena capitale in caso di ritirata, le truppe sovietiche si preparano al bagno di sangue..."
+
+REFERENCE           SLIDESHOW_LATEGRAD_1
+LANG_ITALIAN        "2 gennaio 1943. Circondata dalle forze sovietiche, la 6a armata tedesca a Stalingrado disperatamente a corto di rinforzi e rifornimenti, continua a cedere. "
+
+REFERENCE           SLIDESHOW_LATEGRAD_2
+LANG_ITALIAN        "Molti soldati tedeschi intrappolati in città, affamati e con poche munizioni, combattono senza tregua, temendo che i Sovietici possano giustiziare coloro che cercano di arrendersi. "
+
+REFERENCE           SLIDESHOW_LATEGRAD_3
+LANG_ITALIAN        "Il combattimento nella città devastata dalle bombe si intensifica, mentre migliaia di Sovietici cercano di riprendersi Stalingrado un isolato alla volta..."
+
+REFERENCE           SLIDESHOW_LIBYA_1
+LANG_ITALIAN        "Libia, 1943. Il carro armato British Crusader entra nel secondo anno di servizio nel deserto nordafricano. "
+
+REFERENCE           SLIDESHOW_LIBYA_2
+LANG_ITALIAN        "Il combattimento pesante nel deserto si rivela una sfida per entrambi i fronti. La sabbia sollevata dai movimenti dei carri e dagli spari dei loro cannoni riduce di molto la visibilità. "
+
+REFERENCE           SLIDESHOW_LIBYA_3
+LANG_ITALIAN        "Anche gli spostamenti sono un problema: il vasto deserto libico offre ben pochi punti di riferimento."
+
+REFERENCE           SLIDESHOW_LIBYA_4
+LANG_ITALIAN        "I British Crusader, i cui cannoni non hanno la gittata della controparte tedesca, sono costretti a usare pesanti cariche ad alta velocità per compensare la scarsa portata. Una strategia pericolosa, che lascia molto a desiderare..."
+
+REFERENCE           SLIDESHOW_RHINE_1
+LANG_ITALIAN        "7 marzo 1945. Per una serie di fortunate coincidenze, un ponte sul Reno viene preso intatto dalla 9a divisione corazzata americana. "
+
+REFERENCE           SLIDESHOW_RHINE_2
+LANG_ITALIAN        "I Tedeschi dispiegano nuove forze di difesa lungo il corso del fiume, nel disperato tentativo di rallentare l'avanzata degli Alleati... "
+
+REFERENCE           SLIDESHOW_RHINE_3
+LANG_ITALIAN        "In seguito, il 24 marzo gli Alleati scatenano un massiccio attacco aereo per assicurare le postazioni ad est del Reno. "
+
+REFERENCE           SLIDESHOW_RHINE_4
+LANG_ITALIAN        "Contemporaneamente, altre forze alleate si dispongono lungo vari punti del fiume per prepararsi a marciare verso il cuore della Germania."
+
+REFERENCE           SLIDESHOW_TUNISIA_1
+LANG_ITALIAN        "Tunisia, 1943. Gli Alleati spingono gli Africa Korps di Rommel verso la Linea Mareth, un cordone difensivo di 35 chilometri nella Tunisia orientale. "
+
+REFERENCE           SLIDESHOW_TUNISIA_2
+LANG_ITALIAN        "Dopo aver perso la base principale per i rifornimenti in Libia nel mese di gennaio, gli Africa Korps si preparano a contenere l'attacco da due fronti: le forze americane da Occidente e le forze britanniche da Oriente. "
+
+REFERENCE           SLIDESHOW_TUNISIA_3
+LANG_ITALIAN        "Nonostante il vantaggio tattico, gli Alleati devono procedere con cautela, poiché la regione favorisce i difensori..."
+
+REFERENCE           TANKHUNT_RRV1_LOUDANDCLEAR
+LANG_ITALIAN        "Compagno Koslov, ti riceviamo forte e chiaro! Ben fatto! Aspetta... attendi un attimo... Rileviamo qualcosa... Dei Panzer si avvicinano al vostro settore! Fate fuori quei bastardi! Buona fortuna, passo e chiudo!"
+
+REFERENCE           TANKHUNT_RS1_ANOTHERROOM
+LANG_ITALIAN        "Altra stanza, altro Tedesco morto!"
+
+REFERENCE           TANKHUNT_RS1_HURRYUP
+LANG_ITALIAN        "Presto, muoviamoci! Dobbiamo far fuori quei carri!"
+
+REFERENCE           TANKHUNT_RS3_CABLEBREACHES
+LANG_ITALIAN        "Devono esserci delle interruzioni nel cavo, lungo la strada. Vasili, torna indietro e riparale. "
+
+REFERENCE           TANKHUNT_RS3_PICKUPBOMBS2
+LANG_ITALIAN        "Vasili, presto! Raccogli le bombe adesive in cima alle casse, vicino al telefono da campo."
+
+REFERENCE           TANKHUNT_RS3_PICKUPBOMBS
+LANG_ITALIAN        "Vasili, prendi le bombe adesive in cima a quelle casse! "
+
+REFERENCE           TANKHUNT_RS3_USEGRENADES
+LANG_ITALIAN        "Usate le granate!"
+
+REFERENCE           TANKHUNT_VOLSKY_PENZENSKAIAST
+LANG_ITALIAN        "Compagni! Di qua! Hanno bisogno di noi allo scalo ferroviario! Andiamo!"
+
+REFERENCE           TANKHUNT_VOLSKY_REPAIRTHEWIRE
+LANG_ITALIAN        "Vasili! Prendi la 2a squadra e ripara il cavo del telefono da campo! Io ripulisco gli edifici con la 1a squadra e ti raggiungo dall'altra parte! Vai!"
+
+REFERENCE           TOUJANE_BS1_BLOODYMG
+LANG_ITALIAN        "Un'altra mitragliatrice!"
+
+REFERENCE           TOUJANE_BS1_BLOWUPTHAT88
+LANG_ITALIAN        "Prendete quell'88!"
+
+REFERENCE           TOUJANE_BS1_GETUPLADDERCHECK
+LANG_ITALIAN        "Davis, MacGregor! Tirate su quella scala e cercate i Tedeschi!"
+
+REFERENCE           TOUJANE_BS1_IMONIT
+LANG_ITALIAN        "Va bene, amico! Vado!"
+
+REFERENCE           TOUJANE_BS1_LOOKOUTTANK
+LANG_ITALIAN        "Attenzione: è un carro armato!"
+
+REFERENCE           TOUJANE_BS1_PANZERSHRECK
+LANG_ITALIAN        "Un Tedesco con un Panzerschreck!"
+
+REFERENCE           TOUJANE_BS1_RIPTHRUTANKS
+LANG_ITALIAN        "Quei cannoni antiaerei faranno a pezzi i nostri carri! Dobbiamo farli saltare o non ne usciremo vivi!"
+
+REFERENCE           TOUJANE_BS1_SMASHINGGOTONE
+LANG_ITALIAN        "Eccellente! Fuori uno!"
+
+REFERENCE           TOUJANE_BS2_88DESTROYIT
+LANG_ITALIAN        "88! Dobbiamo catturarlo!"
+
+REFERENCE           TOUJANE_BS2_ANOTHERTANK
+LANG_ITALIAN        "Un altro! Un altro carro!"
+
+REFERENCE           TOUJANE_BS2_ATLEASTOUTOFDESERT
+LANG_ITALIAN        "Beh, almeno non è in questo dannato deserto."
+
+REFERENCE           TOUJANE_BS2_BASTARDDESTROYED
+LANG_ITALIAN        "Quel bastardo ci ha distrutto il carro!"
+
+REFERENCE           TOUJANE_BS2_BRILLIANT
+LANG_ITALIAN        "Ottimo!"
+
+REFERENCE           TOUJANE_BS2_COMINGTHISWAY
+LANG_ITALIAN        "Tedeschi in arrivo!"
+
+REFERENCE           TOUJANE_BS2_COUNTERATTACK
+LANG_ITALIAN        "Un contrattacco!"
+
+REFERENCE           TOUJANE_BS2_FLAKDEADAHEAD
+LANG_ITALIAN        "Flak 88 a ore 12! Fuori dal carro!"
+
+REFERENCE           TOUJANE_BS2_LUCKYBASTARD
+LANG_ITALIAN        "Bastardo fortunato."
+
+REFERENCE           TOUJANE_BS2_MGNEST
+LANG_ITALIAN        "Un nido di mitragliatrici nemiche!"
+
+REFERENCE           TOUJANE_BS3_COMEOVERHERE
+LANG_ITALIAN        "Da questa parte!"
+
+REFERENCE           TOUJANE_BS3_GORDONBENNETTWHAT
+LANG_ITALIAN        "Gordon, Bennett! Cosa è stato?!?"
+
+REFERENCE           TOUJANE_BS3_HERESTHEPANZERSHRECKS
+LANG_ITALIAN        "Ecco i Panzerschreck!"
+
+REFERENCE           TOUJANE_BS3_MACHINEGUN
+LANG_ITALIAN        "Indietro! Una mitragliatrice!"
+
+REFERENCE           TOUJANE_BS3_PANZERSHRECKSOVERHERE
+LANG_ITALIAN        "I Panzerschreck sono qui!"
+
+REFERENCE           TOUJANE_BS3_THATSGOTONE
+LANG_ITALIAN        "Beccato!"
+
+REFERENCE           TOUJANE_BS3_USEONTANKS
+LANG_ITALIAN        "Usate i Panzerschreck contro i carri!"
+
+REFERENCE           TOUJANE_BS4_88DESTROYIT
+LANG_ITALIAN        "88! Fate fuori gli artiglieri!"
+
+REFERENCE           TOUJANE_BS4_FORWARDOBSERVATION
+LANG_ITALIAN        "Penso che lo utilizzino come avamposto!"
+
+REFERENCE           TOUJANE_BS4_JERRIESINTRUCK
+LANG_ITALIAN        "Camion pieno di Tedeschi in arrivo!"
+
+REFERENCE           TOUJANE_BS4_TRUCKFULLOFFRITZ
+LANG_ITALIAN        "All'erta! C'è un camion pieno di Fritz!"
+
+REFERENCE           TOUJANE_MACGREGOR_ANOTHER88
+LANG_ITALIAN        "C'è un altro 88!"
+
+REFERENCE           TOUJANE_MACGREGOR_BLOODYCRAZYWAR
+LANG_ITALIAN        "Bene, Davis... Siamo sopravvissuti anche a questa, eh amico? Questa guerra è folle."
+
+REFERENCE           TOUJANE_MACGREGOR_CAPTUREIT
+LANG_ITALIAN        "Tom ha ragione! I crucchi usano quell'edificio come punto d'osservazione. Dobbiamo prenderlo."
+
+REFERENCE           TOUJANE_MACGREGOR_COMEWITHME
+LANG_ITALIAN        "Davis, con me! Dobbiamo occupare quella moschea!"
+
+REFERENCE           TOUJANE_MACGREGOR_DAMNGOTHER
+LANG_ITALIAN        "Diavolo, l'hanno fatto fuori!"
+
+REFERENCE           TOUJANE_MACGREGOR_DISABLEFLAKEXPLOSIVES
+LANG_ITALIAN        "Tommy! Usa gli esplosivi per mettere fuori uso il Flak e andiamo!"
+
+REFERENCE           TOUJANE_MACGREGOR_FLANKTHATGO
+LANG_ITALIAN        "Aggirate quell'88! Presto"
+
+REFERENCE           TOUJANE_MACGREGOR_GRENADEIT
+LANG_ITALIAN        "Usa le granate!"
+
+REFERENCE           TOUJANE_MACGREGOR_HURRYLADS
+LANG_ITALIAN        "Su! I nostri carri aspettano che eliminiamo gli 88!"
+
+REFERENCE           TOUJANE_MACGREGOR_IMGOINGIMGOING
+LANG_ITALIAN        "Vado! Vado!"
+
+REFERENCE           TOUJANE_MACGREGOR_INTOTHEMOSQUE
+LANG_ITALIAN        "Nella moschea, di corsa!"
+
+REFERENCE           TOUJANE_MACGREGOR_JERRIESHOLEDUP
+LANG_ITALIAN        "Davis, dei crucchi sono rintanati nella moschea! Andiamo a prenderli!"
+
+REFERENCE           TOUJANE_MACGREGOR_JERRIESONTHEROOF
+LANG_ITALIAN        "Ehi! Guardate là! Crucchi su quel tetto!"
+
+REFERENCE           TOUJANE_MACGREGOR_KEEPMOVING
+LANG_ITALIAN        "Davis! Dobbiamo muoverci! Vieni qui!"
+
+REFERENCE           TOUJANE_MACGREGOR_LOSTHISLEG
+LANG_ITALIAN        "Quel "bastardo fortunato" ha perso una gamba."
+
+REFERENCE           TOUJANE_MACGREGOR_MOSQUEISOURS
+LANG_ITALIAN        "Ecco fatto, niente più crucchi! La moschea è nostra."
+
+REFERENCE           TOUJANE_MACGREGOR_MOUNTEDMACHINEGUN
+LANG_ITALIAN        "Idiota! Usa la mitragliatrice fissa!"
+
+REFERENCE           TOUJANE_MACGREGOR_NORMANSENTHOME
+LANG_ITALIAN        "Hai sentito che hanno mandato a casa Norman?"
+
+REFERENCE           TOUJANE_MACGREGOR_OIOURTANKS
+LANG_ITALIAN        "Ehi! Quelli sono i nostri carri armati!"
+
+REFERENCE           TOUJANE_MACGREGOR_ONTHATMG
+LANG_ITALIAN        "Davis! Mettiti a quella MG e tieni lontano i crucchi!"
+
+REFERENCE           TOUJANE_MACGREGOR_TAKETHOSEPANZERS
+LANG_ITALIAN        "Per distruggere quei Panzer, dobbiamo usare i Panzerschreck che abbiamo trovato!"
+
+REFERENCE           TOUJANE_MACGREGOR_THISWAY
+LANG_ITALIAN        "Davis, di qua!"
+
+REFERENCE           TOUJANE_MACGREGOR_TIMETOREST
+LANG_ITALIAN        "Non c'è tempo per riposare! Ripuliamo la zona! Dobbiamo prepararci ai contrattacchi!"
+
+REFERENCE           TOUJANE_MACGREGOR_USEASMOKEGRENADE
+LANG_ITALIAN        "MG42! Usate una granata fumogena!"
+
+REFERENCE           TOUJANE_MACGREGOR_USETHE42
+LANG_ITALIAN        "Oh! Davis, usa la 42!"
+
+REFERENCE           TOUJANE_MACGREGOR_WITHOUTTANKSUPPORT
+LANG_ITALIAN        "Dovremo finire la missione senza l'aiuto del carro!"
+
+REFERENCE           TOUJANE_MACGREGOR_YOUALRIGHT
+LANG_ITALIAN        "Davis, tutto a posto? Dobbiamo muoverci, vieni qui!"
+
+REFERENCE           TOUJANERIDE_BS4_COVERREAR
+LANG_ITALIAN        "Capitano Price! Pensavo fosse morto, signore! I Tedeschi hanno occupato la città! Il comandante di brigata ci ha ordinato la ritirata immediata!"
+
+REFERENCE           TOUJANERIDE_BS4_LADDERTOREAR
+LANG_ITALIAN        "I crucchi salgono dalla scala sul retro! Fateli fuori!"
+
+REFERENCE           TOUJANERIDE_BS4_LASTTRUCK
+LANG_ITALIAN        "Forza, questo è l'ultimo camion! Dobbiamo uscire! Di qui!"
+
+REFERENCE           TOUJANERIDE_BS4_RALLYTOSOUTH
+LANG_ITALIAN        "A sud! Prosegua pure, signore! Noi le copriamo le spalle!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_BLOODYHELL
+LANG_ITALIAN        "Maledizione, mi si è spento!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_CONTROLSINGERMAN
+LANG_ITALIAN        "Ci sto provando, signore! Ma i comandi sono in tedesco!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_DIDYOUSAYTANK
+LANG_ITALIAN        "Carro? Ha detto carro?"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_DOINMEBEST
+LANG_ITALIAN        "Faccio del mio meglio, signore!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_DONTSEETANK
+LANG_ITALIAN        "Non vedo nessun carro, signore! Non vedo un cavolo, attraverso queste finestrelle! O come cacchio si chiamano!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_EVERYONEDOWN
+LANG_ITALIAN        "Tutti a terra!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_HANGON
+LANG_ITALIAN        "Tenetevi!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_IHOPEYOUKNOW
+LANG_ITALIAN        "Spero che sappia..."
+
+REFERENCE           TOUJANERIDE_MACGREGOR_IMONIT
+LANG_ITALIAN        "Agli ordini, signore!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_PLACELOOKS
+LANG_ITALIAN        "Uh, questo posto è fin troppo familiare, signore."
+
+REFERENCE           TOUJANERIDE_MACGREGOR_LITTLETOOCLOSE
+LANG_ITALIAN        "C'è mancato pochissimo!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_RIGHTSIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_STAYANDFIGHT
+LANG_ITALIAN        "Stronzate! Resteremo a combattere, COME ORDINATO!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_THANKYOUSIR
+LANG_ITALIAN        "Grazie, signore! Mi è stato di grande aiuto! Ora è tutto chiaro!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_THATSDONEIT
+LANG_ITALIAN        "Ecco fatto! Siamo fuori!"
+
+REFERENCE           TOUJANERIDE_MACGREGOR_YESSIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           TOUJANERIDE_MCG_BACKFROMWINDOW
+LANG_ITALIAN        "Sergente Davis! Allontanatevi dalla finestra! Dobbiamo andare! Muovetevi!"
+
+REFERENCE           TOUJANERIDE_MCG_CONSIDERDONE
+LANG_ITALIAN        "Sissignore, lo consideri fatto! Venite, crucchi bastardi! Fatevi sotto!"
+
+REFERENCE           TOUJANERIDE_MCG_PZAHEAD
+LANG_ITALIAN        "Un Panzerschreck! Dritto davanti a noi! "
+
+REFERENCE           TOUJANERIDE_MCG_PZCORNERBLDG
+LANG_ITALIAN        "Un Panzerschreck all'angolo di quell'edificio! "
+
+REFERENCE           TOUJANERIDE_MCG_PZROOFTOPFRONT
+LANG_ITALIAN        "Un Panzerschreck sul tetto, a ore 12!"
+
+REFERENCE           TOUJANERIDE_MCG_PZROOFTOPLEFT
+LANG_ITALIAN        "Un Panzerschreck sul tetto a sinistra!"
+
+REFERENCE           TOUJANERIDE_MCG_PZROOFTOPRIGHT
+LANG_ITALIAN        "Un Panzerschreck sul tetto a destra!"
+
+REFERENCE           TOUJANERIDE_MCG_SMOKETONORTH
+LANG_ITALIAN        "Capitano! Fumo a nord! Hanno fatto una breccia nella nostra retroguardia! Dobbiamo tornare ad aiutare i nostri ragazzi!"
+
+REFERENCE           TOUJANERIDE_MCG_TEACHTHOSE
+LANG_ITALIAN        "I Tedeschi si avvicinano da dietro! Ora darò una bella lezione a quei bastardi!"
+
+REFERENCE           TOUJANERIDE_MCG_TOTALLYOUTNUMBERED
+LANG_ITALIAN        "Andiamo Davis, sono troppi per noi! Se rimaniamo qui, siamo morti! Dannazione, vieni con me!"
+
+REFERENCE           TOUJANERIDE_MCG_WATCHOUTPZ
+LANG_ITALIAN        "Davis, attento ai Panzerschreck! Un solo colpo e siamo morti!"
+
+REFERENCE           TOUJANERIDE_PRI_KEEPMOVINGSOUTH
+LANG_ITALIAN        "Davis, MacGregor! Andiamo! Dirigiamoci a sud, verso il punto di ritrovo!"
+
+REFERENCE           TOUJANERIDE_PRI_MACCOVERTHEREAR
+LANG_ITALIAN        "MacGregor! Copri dietro e uccidi tutti i crucchi che vedi!"
+
+REFERENCE           TOUJANERIDE_PRI_NOTIMEFORTHAT
+LANG_ITALIAN        "Troppo tardi, MacGregor! Dobbiamo arrivare al punto di raduno! Davis, andiamo!"
+
+REFERENCE           TOUJANERIDE_PRI_PUSHINGRALLY
+LANG_ITALIAN        "Proseguiamo verso il punto di ritrovo! Andiamo!"
+
+REFERENCE           TOUJANERIDE_PRI_RALLYJUSTAHEAD
+LANG_ITALIAN        "MacGregor, lascia perdere! Il punto di ritrovo è davanti a noi! Se restiamo qui, ci fanno secchi! Proseguiamo!"
+
+REFERENCE           TOUJANERIDE_PRI_TAKEPOINTLEAD
+LANG_ITALIAN        "Sergente Davis, va' avanti! Facci strada!"
+
+REFERENCE           TOUJANERIDE_PRI_WHERESRALLYPOINT
+LANG_ITALIAN        "Dov'è il punto di raduno?"
+
+REFERENCE           TOUJANERIDE_PRICE_BACKFORTHISTOWN
+LANG_ITALIAN        "Dirigiamoci al punto di raduno della brigata: torneremo più tardi a liberare questa città."
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISAREYOUDEAF
+LANG_ITALIAN        "Davis! Sei sordo?!? Mettiti a quella mitragliatrice!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISGETONMG
+LANG_ITALIAN        "Davis! Vai a quella mitragliatrice, è un ordine!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISHALFTRACK
+LANG_ITALIAN        "Davis! Semicingolato davanti a noi! Fallo fuori!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISISNTDRILL
+LANG_ITALIAN        "Davis! Non è un addestramento! Porta il culo a quella mitragliatrice e copri il tuo settore!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISONPOINT
+LANG_ITALIAN        "Davis, vai in testa! Fiancheggiamo quel bastardo!"
+
+REFERENCE           TOUJANERIDE_PRICE_DAVISTWELVEOCLOCK
+LANG_ITALIAN        "Davis! Fanteria nemica a ore 12! Apri il fuoco!"
+
+REFERENCE           TOUJANERIDE_PRICE_EVERYONEOUTNOW
+LANG_ITALIAN        "Tutti fuori, subito! Dalla porta sul retro! Presto!"
+
+REFERENCE           TOUJANERIDE_PRICE_FLANKARMOREDCAR
+LANG_ITALIAN        "Dobbiamo fiancheggiare quel blindato e distruggerlo! Non c'è altro modo!"
+
+REFERENCE           TOUJANERIDE_PRICE_HESPOTTEDUS
+LANG_ITALIAN        "Maledizione, ci ha visti! Via dalla strada!"
+
+REFERENCE           TOUJANERIDE_PRICE_HOPETHISWORKS
+LANG_ITALIAN        "Speriamo funzioni..."
+
+REFERENCE           TOUJANERIDE_PRICE_ITSADEADEND
+LANG_ITALIAN        "È un vicolo cieco! Fa' inversione! Davis, respingi i crucchi!"
+
+REFERENCE           TOUJANERIDE_PRICE_KEEPITSTEADY
+LANG_ITALIAN        "Continua così, MacGregor."
+
+REFERENCE           TOUJANERIDE_PRICE_LEFTTURNLEFT
+LANG_ITALIAN        "Gira a sinistra!"
+
+REFERENCE           TOUJANERIDE_PRICE_LOOKOUTFORTANK
+LANG_ITALIAN        "MacGregor, attento a quel carro!"
+
+REFERENCE           TOUJANERIDE_PRICE_MACGREGORSRIGHT
+LANG_ITALIAN        "Ben detto. Tenete le posizioni. Coprite le scale."
+
+REFERENCE           TOUJANERIDE_PRICE_MACGREGORWHEEL
+LANG_ITALIAN        "MacGregor, prendi il volante! Davis, vai alla torretta!"
+
+REFERENCE           TOUJANERIDE_PRICE_MAKEALEFT
+LANG_ITALIAN        "GIRA A SINISTRA! ORA!"
+
+REFERENCE           TOUJANERIDE_PRICE_NOTBADSERGEANT
+LANG_ITALIAN        "Non male, sergente!"
+
+REFERENCE           TOUJANERIDE_PRICE_NOW
+LANG_ITALIAN        "ORA!"
+
+REFERENCE           TOUJANERIDE_PRICE_NOWWOULDBEGOOD
+LANG_ITALIAN        "MacGregor, ora sarebbe il momento giusto!"
+
+REFERENCE           TOUJANERIDE_PRICE_OIDAVIS
+LANG_ITALIAN        "Davis! Porta qui il culo!"
+
+REFERENCE           TOUJANERIDE_PRICE_PANZERSHRECKS
+LANG_ITALIAN        "Panzerschreck a ore 12!"
+
+REFERENCE           TOUJANERIDE_PRICE_RIGHTHERE
+LANG_ITALIAN        "Gira a destra, qui."
+
+REFERENCE           TOUJANERIDE_PRICE_SERGEANTDAVIS
+LANG_ITALIAN        "Sergente Davis! Questo è un ordine diretto! Aziona la mitragliatrice, ora!"
+
+REFERENCE           TOUJANERIDE_PRICE_TAKEOUTPANZERSHRECKS
+LANG_ITALIAN        "Davis, fai fuori quei Panzerschreck o siamo spacciati!"
+
+REFERENCE           TOUJANERIDE_PRICE_TIMEFORARUNNER
+LANG_ITALIAN        "È ora di correre! Controllate le munizioni e restiamo uniti!"
+
+REFERENCE           TOUJANERIDE_PRICE_WELLGETITSTARTED
+LANG_ITALIAN        "Allora rimettilo in moto! Davis! Colpisci il carro dietro di noi! Punta ai motori!"
+
+REFERENCE           TOUJANERIDE_PRICE_WHATONEARTH
+LANG_ITALIAN        "MacGregor, ma che diavolo cerchi di fare? Non è difficile: devi solo girare il volante nella direzione in cui vuoi andare!"
+
+REFERENCE           TOUJANERIDE_PRICE_WHATYOUWAITINFOR
+LANG_ITALIAN        "Che diavolo stai aspettando?!? Fai muovere questo macinino, MacGregor!"
+
+REFERENCE           TOUJANERIDE_PRICE_WHEREWESTARTED
+LANG_ITALIAN        "Gira a destra, qui."
+
+REFERENCE           TOUJANERIDE_PRICE_YOUDUNCE
+LANG_ITALIAN        "Idiota! Metti il piede sul pedale e premi!"
+
+REFERENCE           TOUJANERIDE_RADIOVOICE1_ALLRECEIVINGUNITS
+LANG_ITALIAN        "(radio) A tutte le unità, tornate alla linea di fase Victor! Uscite immediatamente dalla città! Ci stanno sopraff..."
+
+REFERENCE           TOUJANERIDE_RADIOVOICE1_OPFIVEJERRIESATTACK
+LANG_ITALIAN        "(radio) Avamposto 5! I Tedeschi attaccano in forze! Tenete duro e attendete ordini!"
+
+REFERENCE           TOUJANERIDE_RADIOVOICE2_OPTHREEUNDERATTACK
+LANG_ITALIAN        "(radio) Qui avamposto 3! Siamo sotto attacco! Simmons è morto! Mandate rinforzi! Ripeto: qui avamposto 3! Qualcuno può... Attenzione!"
+
+REFERENCE           TOUJANERIDE_RADIOVOICE3_THISISOPSIX
+LANG_ITALIAN        "(radio) Qui avamposto 6! C'è qualcuno? Passo! Siamo intrappolati vicino alla moschea! Cosa?!? Sono dentro la moschea! "
+
+REFERENCE           TRAINYARD_RS1_CLEARHERE
+LANG_ITALIAN        "Qui è libero!"
+
+REFERENCE           TRAINYARD_RS1_GOODLUCK
+LANG_ITALIAN        "Buona fortuna, compagni."
+
+REFERENCE           TRAINYARD_RS1_INTHESTATION
+LANG_ITALIAN        "I fascisti sono nella stazione!"
+
+REFERENCE           TRAINYARD_RS2_GERMANS
+LANG_ITALIAN        "Tedeschi nell'edificio!"
+
+REFERENCE           TRAINYARD_RS2_HEADSUP
+LANG_ITALIAN        "All'erta, compagni! Preparatevi per l'attacco nemico!"
+
+REFERENCE           TRAINYARD_RS2_INTHEBUILDING
+LANG_ITALIAN        "Sono nell'edificio!"
+
+REFERENCE           TRAINYARD_RS2_THEYREINSIDE
+LANG_ITALIAN        "Sono entrati!"
+
+REFERENCE           TRAINYARD_RS3_ANYONESEETHEM
+LANG_ITALIAN        "Qualcuno li vede?"
+
+REFERENCE           TRAINYARD_RS3_BACKTOSTATION
+LANG_ITALIAN        "Ben fatto, compagni! Per ora dovrebbe bastare, anche se tra un paio d'ore si rifaranno sicuramente vivi. Torniamo alla stazione, presto!"
+
+REFERENCE           TRAINYARD_RS3_HARDPOINTOBJECTIVE
+LANG_ITALIAN        "Un altro punto caldo nemico a est della stazione! Ripulitelo!"
+
+REFERENCE           TRAINYARD_RS3_LOOKOUT
+LANG_ITALIAN        "Attenti! Hanno aperto una breccia!"
+
+REFERENCE           TRAINYARD_RS3_MGOBJECTIVE
+LANG_ITALIAN        "Mitragliatrice nemica a est! Distruggetela!"
+
+REFERENCE           TRAINYARD_RS3_OKCOMRADE
+LANG_ITALIAN        "Va bene, compagno! Di qua! Andiamo."
+
+REFERENCE           TRAINYARD_RS4_ALLCLEAR
+LANG_ITALIAN        "Tutto libero?"
+
+REFERENCE           TRAINYARD_RS4_ATALLCOSTS
+LANG_ITALIAN        "Fermate il loro contrattacco, a ogni costo! non possiamo perdere di nuovo questa posizione!"
+
+REFERENCE           TRAINYARD_RS4_LETSGOCOMRADES
+LANG_ITALIAN        "Compagni, andiamo! Per la madrepatria!"
+
+REFERENCE           TRAINYARD_RS4_PANZERSE
+LANG_ITALIAN        "Panzer a sudest! "
+
+REFERENCE           TRAINYARD_RS4_STATIONHOUSE
+LANG_ITALIAN        "Compagni, ripulite la stazione! "
+
+REFERENCE           TRAINYARD_RS4_STICKYBOMBS
+LANG_ITALIAN        "Vasili! Usa le bombe adesive per far fuori il carro a sudest!"
+
+REFERENCE           TRAINYARD_RS4_SUPPLYOBJECTIVE
+LANG_ITALIAN        "Magazzino tedesco nell'angolo a nordest dello scalo ferroviario!"
+
+REFERENCE           TRAINYARD_RS4_TANKTOSE
+LANG_ITALIAN        "Vasili! Il carro è a sudest!"
+
+REFERENCE           TRAINYARD_RS5_WHISPERGO
+LANG_ITALIAN        "Bene, compagni. Andiamo, andiamo..."
+
+ENDMARKER

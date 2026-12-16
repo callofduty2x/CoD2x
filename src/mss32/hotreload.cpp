@@ -20,12 +20,15 @@ void hotreload_loadDLL() {
     char newDllPath[MAX_PATH];
     int suffix = 0;
 
-    // Try copying the DLL with a numeric suffix until it succeeds
+    // Try copying the DLL with a numeric suffix until it succeeds (GetLastError is not reset by a success, overwriting
+    // an old copy leaves ERROR_ALREADY_EXISTS in it)
+    BOOL copied;
     do {
         snprintf(newDllPath, MAX_PATH, "mss32_hotreload_%d.dll", suffix++);
-    } while (CopyFileA(APP_MODULE_NAME, newDllPath, FALSE) == FALSE && GetLastError() == ERROR_SHARING_VIOLATION);
+        copied = CopyFileA(APP_MODULE_NAME, newDllPath, FALSE);
+    } while (!copied && GetLastError() == ERROR_SHARING_VIOLATION);
 
-    if (GetLastError() != ERROR_SUCCESS) {
+    if (!copied) {
         SHOW_ERROR_WITH_LAST_ERROR("Failed to copy DLL to new location with suffix");
         hotreload_requested = false;
         return;

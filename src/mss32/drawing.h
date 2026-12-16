@@ -1,19 +1,59 @@
 #ifndef DRAWING_H
 #define DRAWING_H
 
+#include <stdint.h>
+
 #include "../shared/assembly.h"
 #include "../shared/cod2_definitions.h"
+#include "hook.h"
 
 
 typedef void* materialHandle_t;
 typedef void* fontHandle_t;
 
+// Glyph of a font of the renderer (24 bytes, the font file without the header)
+struct fontGlyph_t {
+    uint16_t letter;
+    int8_t x0;          // from the pen to the left of the image
+    int8_t y0;          // from the baseline to the top of the image (negative = above)
+    uint8_t dx;         // advance
+    uint8_t pixelWidth;
+    uint8_t pixelHeight;
+    uint8_t pad;
+    float s0, t0, s1, t1;
+};
+static_assert(sizeof(fontGlyph_t) == 24, "fontGlyph_t");
+
+// Font of the renderer (R_RegisterFont: the font file, its offsets made pointers, the material registered)
+struct font_t { // Font_s, the data of a fontHandle_t
+    const char* fontName;
+    int32_t pixelHeight;
+    int32_t glyphCount;
+    void* material;
+    fontGlyph_t* glyphs;    // 32 - 127 by index (letter - 32), then 1 - 31 and 128.. sorted
+};
+#define FONT_ASCII_GLYPHS 96 // the glyphs 32 - 127 at their index
+
+// Loads "fonts/..." file and its material, or returns the font registered with that name before ("$font", ... are the
+// fonts of the main menu, see R_DuplicateFont). A missing file is a fatal error, at most 16 fonts (the game uses 15 with
+// the duplicates and the dev fonts). Renderer function, copied by the engine into the table gfx_funcs (0x0068a1e8) after
+// the renderer is loaded.
+// 1000bd00 (gfx)    Font_s* R_RegisterFont(char* name, int32_t imageTrack)
+typedef fontHandle_t* (__cdecl *R_RegisterFont_t)(const char* name, int imageTrack);
+#define gfx_funcs_R_RegisterFont        (*((R_RegisterFont_t*)0x0068a2e0))
+
+// Text functions of the renderer in gfx_funcs, in real screen pixels (text.cpp puts the ones of CoD2x there)
+typedef int   (__cdecl *R_TextWidth_t)(const char* text, int maxChars, fontHandle_t* font);
+typedef int   (__cdecl *R_TextHeight_t)(fontHandle_t* font);
+typedef void  (__cdecl *R_DrawText_t)(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style);
+#define gfx_funcs_R_TextWidth           (*((R_TextWidth_t*)0x0068a314))
+#define gfx_funcs_R_TextHeight          (*((R_TextHeight_t*)0x0068a318))
+#define gfx_funcs_R_DrawText            (*((R_DrawText_t*)0x0068a31c))
+
 extern vec4_t colWhite;
 extern vec4_t colBlack;
-extern vec4_t colRed;
 extern vec4_t colGreen;
 extern vec4_t colBlue;
-extern vec4_t colYellow;
 
 #define fontNormal		        *((fontHandle_t**)0x01979120)
 #define fontNormalBold	        *((fontHandle_t**)0x0197911c)
@@ -21,10 +61,11 @@ extern vec4_t colYellow;
 #define fontBig			        *((fontHandle_t**)0x01979110)
 #define fontConsole		        *((fontHandle_t**)0x01979118)
 #define fontExtraBig            *((fontHandle_t**)0x01979124)
+#define bigDevFont              *((fontHandle_t**)0x014eb500)   // cgs.media.bigDevFont, font of the developer texts (CG_DrawBigDevString)
 
 #define shaderWhite             *((materialHandle_t**)0x00966bfc)
 #define shaderConsole           *((materialHandle_t**)0x00966c00)
-#define shaderFontByLanguage    *((materialHandle_t**)0x00966c04)
+#define cls_consoleFont         *((fontHandle_t**)0x00966c04) // console font of the language, CL_InitRenderer
 #define shaderCursor            *((materialHandle_t**)0x00d5290c)
 
 #define shaderObjective                 *((materialHandle_t**)0x014eb4e8)   // yellow star icon
@@ -114,10 +155,20 @@ inline int UI_TextHeight(fontHandle_t* font, float scale) {
 }
 
 /**
+ * Opens the menu of the given type. 0 = no menu: closes all open menus, ends the menu input (KEYCATCH_UI) and
+ * sets cl_paused to 0. 1 = the main menu.
+ * 00538540    int32_t UI_SetActiveMenu(int32_t menu)
+ */
+inline int UI_SetActiveMenu(int menu) {
+    ASM_CALL_RETURN(int, 0x00538540, 1, PUSH(menu))
+}
+
+/**
  * Returns the font for a UI font type (textfont of menu and HUD elements)
  * Fixed fonts: 2 = big, 3 = small, 5 = console. For the other types the font is picked by the scale
  * (converted to real screen pixels) compared with ui_smallFont / ui_bigFont / ui_extraBigFont:
- * small, normal, big or extra big (type 4: small, normal or normal bold)
+ * small, normal, big or extra big (type 4: small, normal or normal bold).
+ * CoD2x makes the cvars 0 (text.cpp text_fontRegisterSizeDvar): always extra big (type 4: normal bold).
  */
 // 00532410    void* UI_GetFontHandle(int32_t fontEnum @ eax, float scale)
 inline fontHandle_t* UI_GetFontHandle(int fontEnum, float scale) {
@@ -143,7 +194,82 @@ inline void CG_DrawRotatedPic(float x, float y, float w, float h, horizontalAlig
 }
 
 
-void drawing_frame();
+
+/**
+ * Renderer: adds the render command 0x0f (RB_StretchPicCmd in the backend) that draws the material stretched over the rectangle in real screen
+ * pixels, with the texture coordinates s1, t1 .. s2, t2 and the color (0..1, stored as bytes). The command is not added when the command list is full.
+ * Called through the renderer function table gfx_funcs (slot 0x0068a294), the renderer DLL is loaded at runtime.
+ */
+// 10021500 (gfx)    void* R_AddCmdDrawStretchPic(float x, float y, float width, float height, float s1, float t1, float s2, float t2, float* colour, int32_t shader)
+inline void R_AddCmdDrawStretchPic(float x, float y, float width, float height, float s1, float t1, float s2, float t2, const float* color, const void* material) {
+    unsigned int address = *(unsigned int*)0x0068a294;
+    ASM_CALL(RETURN_VOID, address, 10, PUSH(x), PUSH(y), PUSH(width), PUSH(height), PUSH(s1), PUSH(t1), PUSH(s2), PUSH(t2), PUSH(color), PUSH(material));
+}
+
+/**
+ * Converts a rectangle of the virtual 640x480 screen into real screen pixels (in place).
+ * The aligns pick the edge the rectangle is relative to and how it is scaled (see horizontalAlign_e / verticalAlign_e).
+ */
+// 0044be80    int32_t CalcScreenPlacement(float* x, float* y, float* w @ eax, float* h @ edx, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx)
+inline void CalcScreenPlacement(float* x, float* y, float* w, float* h, int horzAlign, int vertAlign) {
+    ASM_CALL(RETURN_VOID, 0x0044be80, 2, PUSH(x), PUSH(y), EAX(w), EDX(h), EDI(horzAlign), EBX(vertAlign));
+}
+
+/**
+ * Rectangle in real screen pixels.
+ */
+struct screenRect_t {
+    float x = 0.0f, y = 0.0f, w = 0.0f, h = 0.0f;
+    bool contains(float px, float py) const { return px >= x && px < x + w && py >= y && py < y + h; }
+};
+
+/** Rectangle of the virtual 640x480 screen (placed by the aligns like a menu item) in real screen pixels. */
+inline screenRect_t drawing_screenRect(float x, float y, float w, float h, int horzAlign, int vertAlign) {
+    screenRect_t rect;
+    rect.x = x;
+    rect.y = y;
+    rect.w = w;
+    rect.h = h;
+    CalcScreenPlacement(&rect.x, &rect.y, &rect.w, &rect.h, horzAlign, vertAlign);
+    return rect;
+}
+
+/**
+ * Draws the material stretched over a rectangle of the virtual 640x480 screen, with the texture coordinates s1, t1 .. s2, t2.
+ * The aligns pick the screen edge the rectangle is relative to (see horizontalAlign_e / verticalAlign_e).
+ * Mac: CL_DrawStretchPic(x, y, w, h, horzAlign, vertAlign, s1, t1, s2, t2, color, material). Inlined in the callers in the Windows build
+ * (CalcScreenPlacement + R_AddCmdDrawStretchPic).
+ */
+inline void CL_DrawStretchPic(float x, float y, float w, float h, int horzAlign, int vertAlign, float s1, float t1, float s2, float t2, const float* color, const void* material) {
+    CalcScreenPlacement(&x, &y, &w, &h, horzAlign, vertAlign);
+    R_AddCmdDrawStretchPic(x, y, w, h, s1, t1, s2, t2, color, material);
+}
+
+/**
+ * Draws a developer text (unscaled font) right aligned to the right viewable edge of the screen - the text ends at the edge, there is
+ * no x. y is in units of the 640x480 screen from the top viewable edge. align only moves y: (align & 0xc) == 8 keeps y,
+ * 0xc adds half of the text height, anything else adds the text height. Returns the text height in real pixels.
+ * Mac: CG_DrawDevString(x, y, text, color, align, font, style) - x is not used there either.
+ */
+// 004c2600    int32_t CG_DrawDevString(float y, float* color, int32_t align, int32_t style, char* text @ edi, void* font @ esi)
+inline int CG_DrawDevString(float y, const float* color, int align, int style, const char* text, fontHandle_t* font) {
+    int ret;
+    ASM_CALL(RETURN(ret), 0x004c2600, 4, PUSH(y), PUSH(color), PUSH(align), PUSH(style), EDI(text), ESI(font));
+    return ret;
+}
+
+/**
+ * Draws a white developer text in the big font, see CG_DrawDevString - x is not used, the text is at the right edge.
+ * Mac: CG_DrawBigDevString(float x, float y, char const* text, float alpha, int align). Inlined in the Windows build.
+ */
+inline int CG_DrawBigDevString(float x, float y, const char* text, float alpha, int align) {
+    vec4_t color = { 1.0f, 1.0f, 1.0f, alpha };
+    (void)x;
+    return CG_DrawDevString(y, color, align, 0, text, bigDevFont);
+}
+
+void drawing_getMenuCursor(float* x, float* y);
+
 void drawing_init();
 void drawing_patch();
 

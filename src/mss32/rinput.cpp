@@ -2,6 +2,7 @@
 
 #include "shared.h"
 #include "../shared/cod2_dvars.h"
+#include "../shared/cod2_client.h"
 
 
 dvar_t*             m_rinput;
@@ -24,9 +25,6 @@ long                rinput_inputSamples[SAMPLE_COUNT] = {0};  // Store last 10 m
 int                 rinput_sampleIndex = 0;
 long                rinput_totalInputCount = 0;  // Rolling sum of last 10 updates
 long                rinput_lastTotalCount = 0;  // Tracks total input messages seen so far
-LONGLONG            rinput_frequency = 0;
-
-#define win_hwnd    (*((HWND*)0x00d7713c))
 
 
 
@@ -286,9 +284,8 @@ void rinput_mouse_loop() {
         static LONGLONG lastUpdateTime = 0;
 
         // Get current time
-        LARGE_INTEGER now;
-        QueryPerformanceCounter(&now);
-        long elapsedTime = (now.QuadPart - lastUpdateTime) * 1000 / rinput_frequency;
+        LONGLONG now = qpc_getTicks();
+        long elapsedTime = qpc_ticksToMsec(now - lastUpdateTime);
 
         // Check if 100ms have passed
         if (elapsedTime >= 100) {
@@ -322,7 +319,7 @@ void rinput_mouse_loop() {
                 Dvar_SetInt(m_rinput_hz_max, rinput_totalInputCount);
             }
 
-            lastUpdateTime = now.QuadPart;
+            lastUpdateTime = now;
         }
     }
 }
@@ -341,10 +338,4 @@ void rinput_init() {
 /** Called before the entry point is called. Used to patch the memory. */
 void rinput_patch() {
     InitializeCriticalSection(&rinput_lock);
-
-    // Initialize time measurement
-    LARGE_INTEGER freq, now;
-    QueryPerformanceFrequency(&freq);
-    rinput_frequency = freq.QuadPart;
-    QueryPerformanceCounter(&now);
 }

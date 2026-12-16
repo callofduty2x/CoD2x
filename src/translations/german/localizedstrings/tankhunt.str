@@ -1,0 +1,24 @@
+// German translation of CoD2 tankhunt.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CABLE_OBJECTIVE
+LANG_GERMAN         "Reparieren Sie das Telefonkabel zwischen dem Hauptquartier und dem Außenposten [&&1 übrig]."
+
+REFERENCE           FIELD_PHONE_OBJECTIVE
+LANG_GERMAN         "Benutzen Sie das Feldtelefon, um den Kontakt zum Regiments-Hauptquartier wiederherzustellen."
+
+REFERENCE           GET_STICKY_BOMB_OBJECTIVE
+LANG_GERMAN         "Nehmen Sie die Haftbomben auf."
+
+REFERENCE           TANK_OBJECTIVE
+LANG_GERMAN         "Verfolgen Sie die Panzer II und schalten Sie sie mit Haftbomben aus [&&1 übrig]."
+
+REFERENCE           TANKGRENADESBULLETS
+LANG_GERMAN         "Panzer können nicht durch Granaten oder Kugeln beschädigt werden."
+
+REFERENCE           EXPLOSIVIES_PLANTED
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+
+ENDMARKER

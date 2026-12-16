@@ -1,0 +1,801 @@
+// Croatian translation of CoD2 mp.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ROUNDCAM
+LANG_CROATIAN       "KAMERA RUNDE"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_CROATIAN       "Počinje nova runda..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_CROATIAN       "Pritisni Pucaj za preskakanje"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_CROATIAN       "Pritisni Koristi za preskakanje"
+
+REFERENCE           AMERICAN_FORCES
+LANG_CROATIAN       "Američke snage"
+
+REFERENCE           BRITISH_FORCES
+LANG_CROATIAN       "Britanske snage"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_CROATIAN       "Sovjetske snage"
+
+REFERENCE           GERMAN_FORCES
+LANG_CROATIAN       "Njemačke snage"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_CROATIAN       "M1A1 karabin je zabranjeno oružje."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_CROATIAN       "M1 Garand je zabranjeno oružje."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_CROATIAN       "Thompson je zabranjeno oružje."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_CROATIAN       "BAR je zabranjeno oružje."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_CROATIAN       "Springfield je zabranjeno oružje."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_CROATIAN       "Lee-Enfield je zabranjeno oružje."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_CROATIAN       "Sten je zabranjeno oružje."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_CROATIAN       "Bren puškomitraljez je zabranjeno oružje."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_CROATIAN       "Springfield je zabranjeno oružje."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_CROATIAN       "Mosin-Nagant je zabranjeno oružje."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_CROATIAN       "PPSh je zabranjeno oružje."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_CROATIAN       "Mosin-Nagant s optikom je zabranjeno oružje."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_CROATIAN       "Kar98k je zabranjeno oružje."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_CROATIAN       "MP40 je zabranjeno oružje."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_CROATIAN       "MP44 je zabranjeno oružje."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_CROATIAN       "Kar98k s optikom je zabranjeno oružje."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_CROATIAN       "Panzerfaust je zabranjeno oružje."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_CROATIAN       "Panzerschreck je zabranjeno oružje."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_CROATIAN       "M9 Bazooka je zabranjeno oružje."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_CROATIAN       "Browning .30 Cal je zabranjeno oružje."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_CROATIAN       "M1897 sačmarica je zabranjeno oružje."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_CROATIAN       "M3 Greasegun je zabranjeno oružje."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_CROATIAN       "DP je zabranjeno oružje."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_CROATIAN       "Odabrano je nepoznato oružje."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_CROATIAN       "Pritisni Pucaj za povratak u igru"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_CROATIAN       "Pritisni Koristi za povratak u igru"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_CROATIAN       "Pritisni [[{+activate}]] za ponovno pojavljivanje"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_CROATIAN       "Pritisni [[{+activate}]] za preskakanje"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_CROATIAN       "Pritisni [[{+usereload}]] za ponovno pojavljivanje"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_CROATIAN       "Pritisni [[{+usereload}]] za preskakanje"
+
+REFERENCE           CONNECTED
+LANG_CROATIAN       "&&1 se spojio"
+
+REFERENCE           DISCONNECTED
+LANG_CROATIAN       "&&1 je prekinuo vezu"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_CROATIAN       "Dosegnuto ograničenje bodova."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_CROATIAN       "Dosegnuto ograničenje rundi."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_CROATIAN       "Vrijeme je isteklo."
+
+REFERENCE           ALLIES_WIN
+LANG_CROATIAN       "Saveznici pobjeđuju!"
+
+REFERENCE           AXIS_WIN
+LANG_CROATIAN       "Osovina pobjeđuje!"
+
+REFERENCE           WINS
+LANG_CROATIAN       "Pobjednik: &&1!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_CROATIAN       "Igra je neriješena!"
+
+REFERENCE           JOINED_ALLIES
+LANG_CROATIAN       "&&1 se pridružio Saveznicima"
+
+REFERENCE           JOINED_AXIS
+LANG_CROATIAN       "&&1 se pridružio Osovini"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_CROATIAN       "Pucanje na svoje se neće tolerirati!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_CROATIAN       "Sljedeće runde kao Saveznik dobivaš oružje: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_CROATIAN       "Sljedeće runde kao Saveznik dobivaš oružje: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_CROATIAN       "Sljedeće runde kao vojnik Osovine dobivaš oružje: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_CROATIAN       "Sljedeće runde kao vojnik Osovine dobivaš oružje: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_CROATIAN       "Kod ponovnog pojavljivanja dobivaš oružje: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_CROATIAN       "Kod ponovnog pojavljivanja dobivaš oružje: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_CROATIAN       "Oružje kod sljedećeg pojavljivanja kao Saveznik: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_CROATIAN       "Oružje kod sljedećeg pojavljivanja kao Saveznik: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_CROATIAN       "Oružje kod sljedećeg pojavljivanja za Osovinu: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_CROATIAN       "Oružje kod sljedećeg pojavljivanja za Osovinu: &&1"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_CROATIAN       "Timovi će se automatski izjednačiti sljedeće runde"
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_CROATIAN       "Timovi će se automatski izjednačiti za &&1 s"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_CROATIAN       "Automatsko izjednačavanje timova"
+
+REFERENCE           VOTE_CALLED
+LANG_CROATIAN       "Glasanje:  "
+
+REFERENCE           VOTE_YES
+LANG_CROATIAN       "(F1) Da:  "
+
+REFERENCE           VOTE_NO
+LANG_CROATIAN       "(F2)  Ne:  "
+
+REFERENCE           NEUTRAL
+LANG_CROATIAN       "Neutralno:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_CROATIAN       "Ponovno pokretanje mape"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_CROATIAN       "Sljedeća mapa"
+
+REFERENCE           CALLEDAVOTE
+LANG_CROATIAN       "Igrač &&1 je pokrenuo glasanje."
+
+REFERENCE           VOTECAST
+LANG_CROATIAN       "Glas je zabilježen."
+
+REFERENCE           VOTEPASSED
+LANG_CROATIAN       "Glasanje je prošlo."
+
+REFERENCE           VOTEFAILED
+LANG_CROATIAN       "Glasanje nije prošlo."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_CROATIAN       "Promatrači ne mogu pokrenuti glasanje."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_CROATIAN       "Promatrači ne mogu glasati."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_CROATIAN       "Nema glasanja u tijeku."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_CROATIAN       "Glasanje je već u tijeku."
+
+REFERENCE           MAXVOTESCALLED
+LANG_CROATIAN       "Pokrenuo si najveći dopušteni broj glasanja."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_CROATIAN       "Neispravan način igre."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_CROATIAN       "Neispravan tekst glasanja."
+
+REFERENCE           VOTECOMMANDS
+LANG_CROATIAN       "Naredbe za glasanje: map_restart, map_rotate, map <mapname>, g_gametype <typename>, typemap <typename> <mapname>, kick <player>, clientkick <clientnum>, tempBanUser <player>, tempBanClient <clientNum>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_CROATIAN       "Promjena mape: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_CROATIAN       "Način igre: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_CROATIAN       "Izbaci igrača: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_CROATIAN       "Privremeno zabrani igrača: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_CROATIAN       "Server nema tu mapu."
+
+REFERENCE           PRIVATE
+LANG_CROATIAN       "Vojnik"
+
+REFERENCE           CORPORAL
+LANG_CROATIAN       "Desetnik"
+
+REFERENCE           SERGEANT
+LANG_CROATIAN       "Narednik"
+
+REFERENCE           LIEUTENANT
+LANG_CROATIAN       "Poručnik"
+
+REFERENCE           CAPTAIN
+LANG_CROATIAN       "Kapetan"
+
+REFERENCE           MAJOR
+LANG_CROATIAN       "Bojnik"
+
+REFERENCE           COLONEL
+LANG_CROATIAN       "Pukovnik"
+
+REFERENCE           UNKNOWN
+LANG_CROATIAN       "Nepoznato"
+
+REFERENCE           FIRSTSQUAD
+LANG_CROATIAN       "1. odred"
+
+REFERENCE           SECONDSQUAD
+LANG_CROATIAN       "2. odred"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_CROATIAN       "Najbolji trenuci"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_CROATIAN       "Ubojstvo pištoljem"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_CROATIAN       "Ubojstvo prsa o prsa"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_CROATIAN       "Hitac iz daljine"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_CROATIAN       "Zgnječen!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_CROATIAN       "Pogodak u glavu"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_CROATIAN       "Posljednje ubojstvo"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_CROATIAN       "Višestruko ubojstvo"
+
+REFERENCE           BEACON
+LANG_CROATIAN       "Svjetionik"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_CROATIAN       "Osvoji svjetionik (žuta zvijezda) i odnesi ga do seoskog imanja. (plavi kvadrat)"
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_CROATIAN       "Obrani svjetionik (žuta zvijezda) od Osovine. Ne daj da ga odnesu do seoskog imanja. (plavi kvadrat)"
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_CROATIAN       "Osovina: osvojite svjetionik (žuta zvijezda) i odnesite ga do seoskog imanja. (plavi kvadrat)\nSaveznici: obranite svjetionik (žuta zvijezda) od Osovine. Ne dajte da ga odnesu do seoskog imanja. (plavi kvadrat)"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_CROATIAN       "Prebačen si među Nijemce radi ravnoteže timova"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_CROATIAN       "Prebačen si među Britance radi ravnoteže timova"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_CROATIAN       "Prebačen si među Ruse radi ravnoteže timova"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_CROATIAN       "Prebačen si među Amerikance radi ravnoteže timova"
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_CROATIAN       "Pridruživanje Nijemcima poremetilo bi ravnotežu broja igrača. Pokušaj s timom: &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_CROATIAN       "Pridruživanje Rusima poremetilo bi ravnotežu broja igrača. Pokušaj s Nijemcima."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_CROATIAN       "Pridruživanje Britancima poremetilo bi ravnotežu broja igrača. Pokušaj s Nijemcima."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_CROATIAN       "Pridruživanje Amerikancima poremetilo bi ravnotežu broja igrača. Pokušaj s Nijemcima."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_CROATIAN       "Pridruživanje Nijemcima poremetilo bi ravnotežu broja igrača u timovima."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_CROATIAN       "Pridruživanje timu &&1 poremetilo bi ravnotežu broja igrača. Pokušaj s Nijemcima."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_CROATIAN       "Pridruživanje timu &&1 poremetilo bi ravnotežu broja igrača u timovima."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_CROATIAN       "Osvoji topničku kartu (žuta zvijezda) i odnesi je do drvenih vrata farme. (plavi kvadrat)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_CROATIAN       "Obrani topničku kartu (žuta zvijezda). Ne daj Saveznicima da je odnesu do drvenih vrata farme. (plavi kvadrat)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_CROATIAN       "Saveznici: osvojite topničku kartu (žuta zvijezda) i odnesite je do drvenih vrata farme. (plavi kvadrat)\nOsovina: obranite topničku kartu (žuta zvijezda) i ne dajte Saveznicima da je odnesu do drvenih vrata farme. (plavi kvadrat)"
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_CROATIAN       "Otmi topničku kartu Nijemcima.\nOdnesi je do drvenih vrata farme.\nTopnička karta je žuta zvijezda na tvom kompasu.\nDrvena vrata farme su plavi kvadrat na tvom kompasu."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_CROATIAN       "Obrani topničku kartu od Saveznika.\nNe daj Saveznicima da je odnesu do drvenih vrata farme.\nTopnička karta je žuta zvijezda na tvom kompasu.\nDrvena vrata farme su plavi kvadrat na tvom kompasu."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_CROATIAN       "Ubij ostale igrače."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_CROATIAN       "Ubij igrače Osovine."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_CROATIAN       "Ubij savezničke igrače."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_CROATIAN       "Saveznici: ubijte igrače Osovine.\nOsovina: ubijte savezničke igrače."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_CROATIAN       "Osovina je uništila saveznički stožer"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_CROATIAN       "Saveznici su uništili stožer Osovine"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_CROATIAN       "Saveznici su postavili svoj stožer"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_CROATIAN       "Osovina je postavila svoj stožer"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_CROATIAN       "Osvajaj bodove tako da ukradeš neprijateljsku zastavu i dotakneš svoju zastavu u bazi. Pobjeđuje prvi tim s ovoliko osvajanja: &&1."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_CROATIAN       "Osvajaj bodove tako da ukradeš neprijateljsku zastavu i dotakneš svoju zastavu u bazi."
+
+REFERENCE           OBJ_TEXT
+LANG_CROATIAN       "Osvajaj bodove zauzimanjem i obranom neutralnih stožera 2 minute ili uništavanjem neprijateljskih stožera. Pobjeđuje prvi tim s &&1 bodova."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_CROATIAN       "Osvajaj bodove zauzimanjem i obranom neutralnih stožera 2 minute ili uništavanjem neprijateljskih stožera."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_CROATIAN       "Osvajaj bodove ubijanjem ostalih igrača. Pobjeđuje prvi igrač s &&1 bodova."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_CROATIAN       "Osvajaj bodove ubijanjem ostalih igrača."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_CROATIAN       "Osvajaj bodove ubijanjem neprijateljskih igrača. Pobjeđuje prvi tim s &&1 bodova."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_CROATIAN       "Osvajaj bodove ubijanjem neprijateljskih igrača."
+
+REFERENCE           REINFORCEMENTS
+LANG_CROATIAN       "Pojačanje stiže za &&1 s"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_CROATIAN       "Pojačanje: &&1"
+
+REFERENCE           INSTANT
+LANG_CROATIAN       "odmah"
+
+REFERENCE           SCORED_ALLIES
+LANG_CROATIAN       "Bodovi za Saveznike: &&1!"
+
+REFERENCE           SCORED_AXIS
+LANG_CROATIAN       "Bodovi za Osovinu: &&1!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_CROATIAN       "Postavljanje stožera"
+
+REFERENCE           DESTROYING_HQ
+LANG_CROATIAN       "Uništavanje stožera"
+
+REFERENCE           LOSING_HQ
+LANG_CROATIAN       "Gubimo stožer!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_CROATIAN       "&&1 je držao radio najdulje dopušteno vrijeme: &&2 min &&3 s!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_CROATIAN       "&&1 je uspješno obranio stožer!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_CROATIAN       "&&1 je držao radio najdulje dopušteno vrijeme: &&2 s!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_CROATIAN       "Saveznici su držali radio najdulje dopušteno vrijeme: &&1 min!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_CROATIAN       "Osovina je držala radio najdulje dopušteno vrijeme: &&1 min!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_CROATIAN       "Pojavljivanje za "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_CROATIAN       "Mrtav dok se stožer ne neutralizira"
+
+REFERENCE           MATCHSTARTING
+LANG_CROATIAN       "Meč počinje"
+
+REFERENCE           MATCHRESUMING
+LANG_CROATIAN       "Meč se nastavlja"
+
+REFERENCE           ROUNDDRAW
+LANG_CROATIAN       "Runda neriješena"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_CROATIAN       "Saveznička misija izvršena"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_CROATIAN       "Misija Osovine izvršena"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_CROATIAN       "Saveznici su eliminirani"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_CROATIAN       "Osovina je eliminirana"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_CROATIAN       "Vrijeme je isteklo"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_CROATIAN       "Eksploziv postavljen"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_CROATIAN       "Eksploziv deaktiviran"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_CROATIAN       "Uništi cilj A ili B postavljanjem eksploziva na jednu od lokacija. Pobjeđuje prvi tim s &&1 bodova."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_CROATIAN       "Uništi cilj A ili B postavljanjem eksploziva na jednu od lokacija."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_CROATIAN       "Zaštiti ciljeve A i B od uništenja. Ako je eksploziv postavljen na jednoj od lokacija, deaktiviraj ga prije eksplozije. Pobjeđuje prvi tim s &&1 bodova."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_CROATIAN       "Zaštiti ciljeve A i B od uništenja. Ako je eksploziv postavljen na jednoj od lokacija, deaktiviraj ga prije eksplozije."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_CROATIAN       "Saveznici: uništite cilj A ili B postavljanjem eksploziva na jednu od lokacija.\n\nOsovina: zaštitite ciljeve A i B od uništenja. Ako je eksploziv postavljen na jednoj od lokacija, deaktivirajte ga prije eksplozije."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_CROATIAN       "Saveznici: zaštitite ciljeve A i B od uništenja. Ako je eksploziv postavljen na jednoj od lokacija, deaktivirajte ga prije eksplozije.\n\nOsovina: uništite cilj A ili B postavljanjem eksploziva na jednu od lokacija."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_CROATIAN       "Saveznici su obranili cilj"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_CROATIAN       "Osovina je obranila cilj."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_CROATIAN       "Saveznici su zauzeli cilj"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_CROATIAN       "Osovina je zauzela cilj."
+
+REFERENCE           ALLIESWINMATCH
+LANG_CROATIAN       "Saveznici su pobijedili u meču!"
+
+REFERENCE           AXISWINMATCH
+LANG_CROATIAN       "Osovina je pobijedila u meču!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_CROATIAN       "Zauzimanje cilja..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_CROATIAN       "Neprijatelj zauzima cilj!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_CROATIAN       "Napadni cilj koji drži Osovina!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_CROATIAN       "Obrani cilj od napada Osovine!"
+
+REFERENCE           AXIS_ATTACK
+LANG_CROATIAN       "Napadni cilj koji drže Saveznici!"
+
+REFERENCE           AXIS_DEFEND
+LANG_CROATIAN       "Obrani cilj od napada Saveznika!"
+
+REFERENCE           WAITING_MATCH
+LANG_CROATIAN       "Čekanje početka meča."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_CROATIAN       "Ti si zapovjednik savezničkog voda!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_CROATIAN       "Ti si zapovjednik voda Osovine!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_CROATIAN       "Zapovjednik voda tvog tima: %s"
+
+REFERENCE           LEFT_PLAYS
+LANG_CROATIAN       "Lijeve taktike"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_CROATIAN       "Srednje taktike"
+
+REFERENCE           RIGHT_PLAYS
+LANG_CROATIAN       "Desne taktike"
+
+REFERENCE           ALL_PLAYS
+LANG_CROATIAN       "Sve taktike"
+
+REFERENCE           PREV_PLAY
+LANG_CROATIAN       "Prethodna taktika"
+
+REFERENCE           NEXT_PLAY
+LANG_CROATIAN       "Sljedeća taktika"
+
+REFERENCE           THIS_PLAY
+LANG_CROATIAN       "Odaberi ovu taktiku"
+
+REFERENCE           EDIT_PLAY
+LANG_CROATIAN       "Uredi taktiku"
+
+REFERENCE           NEW_PLAY
+LANG_CROATIAN       "Nova taktika"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_CROATIAN       "Nova lijeva taktika"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_CROATIAN       "Nova srednja taktika"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_CROATIAN       "Nova desna taktika"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_CROATIAN       "Odustani od nove taktike"
+
+REFERENCE           NEXT_SQUAD
+LANG_CROATIAN       "Sljedeći odred"
+
+REFERENCE           PREV_SQUAD
+LANG_CROATIAN       "Prethodni odred"
+
+REFERENCE           ADD_SQUAD
+LANG_CROATIAN       "Dodaj odred"
+
+REFERENCE           DELETE_SQUAD
+LANG_CROATIAN       "Obriši odred"
+
+REFERENCE           DELETE_YES
+LANG_CROATIAN       "Potvrdi brisanje"
+
+REFERENCE           DELETE_NO
+LANG_CROATIAN       "Odustani od brisanja"
+
+REFERENCE           SAVE_PLAY
+LANG_CROATIAN       "Spremi taktiku"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_CROATIAN       "Postavi točke puta"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_CROATIAN       "1. Postavi točku kretanja"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_CROATIAN       "2. Postavi točku okupljanja"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_CROATIAN       "2. Postavi točku obrane"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_CROATIAN       "3. Obriši zadnju točku"
+
+REFERENCE           4_PREV_SQUAD
+LANG_CROATIAN       "4. Prethodni odred"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_CROATIAN       "5. Sljedeći odred"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_CROATIAN       "6. Odbaci promjene taktike"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_CROATIAN       "7. Spremi promjene taktike"
+
+REFERENCE           RETURN_EDITOR
+LANG_CROATIAN       "Nazad na popis misija"
+
+REFERENCE           PLAY_TYPE
+LANG_CROATIAN       "Odaberi vrstu taktike"
+
+REFERENCE           ATTACK_PLAY
+LANG_CROATIAN       "Napadačka taktika"
+
+REFERENCE           DEFEND_PLAY
+LANG_CROATIAN       "Obrambena taktika"
+
+REFERENCE           TEAM_TYPE
+LANG_CROATIAN       "Odaberi vrstu tima"
+
+REFERENCE           UPTEAM
+LANG_CROATIAN       "Saveznici"
+
+REFERENCE           DOWNTEAM
+LANG_CROATIAN       "Osovina"
+
+REFERENCE           CHOOSE_OBJ
+LANG_CROATIAN       "Odaberi cilj"
+
+REFERENCE           PREV_OBJ
+LANG_CROATIAN       "Prethodni cilj"
+
+REFERENCE           NEXT_OBJ
+LANG_CROATIAN       "Sljedeći cilj"
+
+REFERENCE           THIS_OBJ
+LANG_CROATIAN       "Ovaj cilj"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_CROATIAN       "Nema obrambenih taktika"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_CROATIAN       "Nema napadačkih taktika"
+
+REFERENCE           LEFT_SQUAD
+LANG_CROATIAN       "Lijevi bok"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_CROATIAN       "Čeoni napad"
+
+REFERENCE           RIGHT_SQUAD
+LANG_CROATIAN       "Desni bok"
+
+REFERENCE           ONE_SQUAD
+LANG_CROATIAN       "Jedan odred"
+
+REFERENCE           TWO_SQUADS
+LANG_CROATIAN       "Dva odreda"
+
+REFERENCE           THREE_SQUADS
+LANG_CROATIAN       "Tri odreda"
+
+REFERENCE           LEFT_MIDDLE
+LANG_CROATIAN       "Lijevo središte"
+
+REFERENCE           PINCER
+LANG_CROATIAN       "Kliješta"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_CROATIAN       "Desno središte"
+
+REFERENCE           RALLY_REACHED
+LANG_CROATIAN       "Točka okupljanja dosegnuta"
+
+REFERENCE           DEFEND_AREA
+LANG_CROATIAN       "Obrani ovo područje"
+
+REFERENCE           BACK
+LANG_CROATIAN       "Nazad"
+
+REFERENCE           CLOSE
+LANG_CROATIAN       "Zatvori"
+
+REFERENCE           WAITING_RESUME
+LANG_CROATIAN       "Čekanje igrača za nastavak meča"
+
+REFERENCE           CANT_SWITCH
+LANG_CROATIAN       "Ne možeš promijeniti tim dok runda ne počne"
+
+REFERENCE           JOINED_AUTO
+LANG_CROATIAN       "Igrač %s dobit će odred na početku misije"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_CROATIAN       "Sljedeće runde ulaziš u 1. odred"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_CROATIAN       "Sljedeće runde ulaziš u 2. odred"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_CROATIAN       "Sljedeće runde dobit ćeš odred automatski"
+
+REFERENCE           JOINED_ONE
+LANG_CROATIAN       "Igrač %s je ušao u 1. odred"
+
+REFERENCE           JOINED_TWO
+LANG_CROATIAN       "Igrač %s je ušao u 2. odred"
+
+REFERENCE           RANK_REQUIRED
+LANG_CROATIAN       "Za to oružje potreban je čin: %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_CROATIAN       "Utišaj/uključi"
+
+REFERENCE           MUTED
+LANG_CROATIAN       "Utišan"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_CROATIAN       "Postavi i obrani svoj stožer."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_CROATIAN       "Osvoji neprijateljsku zastavu."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_CROATIAN       "Uništi cilj."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_CROATIAN       "Obrani cilj."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_CROATIAN       "Eliminiraj neprijatelje."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_CROATIAN       "Eliminiraj neprijatelja."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_CROATIAN       "Neprijateljska zastava osvojena!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_CROATIAN       "Vaša zastava je osvojena"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_CROATIAN       "Vaša zastava je vraćena"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_CROATIAN       "Vaša zastava je uzeta!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_CROATIAN       "Neprijateljska zastava uzeta!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_CROATIAN       "Radio se pojavljuje za &&1 s"
+
+ENDMARKER

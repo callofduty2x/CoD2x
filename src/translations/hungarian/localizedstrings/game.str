@@ -1,0 +1,264 @@
+// Hungarian translation of CoD2 game.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_HUNGARIAN      "Célpontok frissítve."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_HUNGARIAN      "Célpont teljesítve."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_HUNGARIAN      "Célpont nem teljesült."
+
+REFERENCE           MISSIONFAILED
+LANG_HUNGARIAN      "Küldetés sikertelen"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_HUNGARIAN      "Másfajta gránát felvételéhez a gránátnak kiválasztva kell lennie."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_HUNGARIAN      "Másik pisztoly felvételéhez a pisztolynak kiválasztva kell lennie."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_HUNGARIAN      "Másik elsődleges fegyver felvételéhez egy elsődleges fegyvernek kiválasztva kell lennie."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_HUNGARIAN      "Másfajta füstgránát felvételéhez a füstgránátnak kiválasztva kell lennie."
+
+REFERENCE           PICKUP_AMMO
+LANG_HUNGARIAN      "Lőszer felvéve: &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_HUNGARIAN      "Nem vihetsz több lőszert ehhez: &&1."
+
+REFERENCE           PICKUP_HEALTH
+LANG_HUNGARIAN      "Életerő felvéve: &&1."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_HUNGARIAN      "Nehézség: Zöldfülű"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_HUNGARIAN      "Nehézség: Közkatona"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_HUNGARIAN      "Nehézség: Edzett"
+
+REFERENCE           DIFFICULTY_FU
+LANG_HUNGARIAN      "Nehézség: Veterán"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_HUNGARIAN      "Nehézség: Ismeretlen"
+
+REFERENCE           HEALTH
+LANG_HUNGARIAN      "Életerő"
+
+REFERENCE           LEVELTIME
+LANG_HUNGARIAN      "Pályaidő"
+
+REFERENCE           BADCLIENTSLOT
+LANG_HUNGARIAN      "Hibás kliens slot:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_HUNGARIAN      "A kliens nem aktív: &&1"
+
+REFERENCE           USERNOTONSERVER
+LANG_HUNGARIAN      "A játékos nincs a szerveren: &&1"
+
+REFERENCE           CALLEDAVOTE
+LANG_HUNGARIAN      "&&1 szavazást indított."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_HUNGARIAN      "A kliens nincs a szerveren."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_HUNGARIAN      "Panaszt tettek ellened. (Kirúgásig hátra: &&1)"
+
+REFERENCE           WARNING
+LANG_HUNGARIAN      "FIGYELEM"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_HUNGARIAN      "túl sok panasz miatt kirúgva."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_HUNGARIAN      "Nincs folyamatban szavazás."
+
+REFERENCE           VOTEALREADYCAST
+LANG_HUNGARIAN      "Már szavaztál."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_HUNGARIAN      "Nézőként nem szavazhatsz."
+
+REFERENCE           VOTECAST
+LANG_HUNGARIAN      "Szavazat leadva."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_HUNGARIAN      "A szavazás nincs engedélyezve ezen a szerveren."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_HUNGARIAN      "Már folyamatban van egy szavazás."
+
+REFERENCE           MAXVOTESCALLED
+LANG_HUNGARIAN      "Elérted az indítható szavazások maximális számát."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_HUNGARIAN      "Nézőként nem indíthatsz szavazást."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_HUNGARIAN      "Érvénytelen szavazás."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_HUNGARIAN      "Szavazási parancsok:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_HUNGARIAN      "Érvénytelen játékmód."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_HUNGARIAN      "nextmap nincs beállítva."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_HUNGARIAN      "A csalások nincsenek engedélyezve ezen a szerveren."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_HUNGARIAN      "Ehhez a parancshoz életben kell lenned."
+
+REFERENCE           USAGE
+LANG_HUNGARIAN      "használat"
+
+REFERENCE           CHANGEDTO
+LANG_HUNGARIAN      "erre változott:"
+
+REFERENCE           VOICECHATIGNORED
+LANG_HUNGARIAN      "Hangchat letiltva"
+
+REFERENCE           SPAMPROTECT
+LANG_HUNGARIAN      "Spamvédelem"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_HUNGARIAN      "Tartsd a pozíciód."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_HUNGARIAN      "Tartsuk ezt a pozíciót."
+
+REFERENCE           GC_COMEHERE
+LANG_HUNGARIAN      "Gyere ide."
+
+REFERENCE           GC_COVERME
+LANG_HUNGARIAN      "Fedezz."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_HUNGARIAN      "Őrizd a területet."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_HUNGARIAN      "Keresés és megsemmisítés."
+
+REFERENCE           GC_REPORT
+LANG_HUNGARIAN      "Jelentést."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_HUNGARIAN      "Ismeretlen parancs: &&1"
+
+REFERENCE           GODMODE_ON
+LANG_HUNGARIAN      "godmode BE"
+
+REFERENCE           GODMODE_OFF
+LANG_HUNGARIAN      "godmode KI"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_HUNGARIAN      "demigod mode BE"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_HUNGARIAN      "demigod mode KI"
+
+REFERENCE           NOTARGETON
+LANG_HUNGARIAN      "notarget BE"
+
+REFERENCE           NOTARGETOFF
+LANG_HUNGARIAN      "notarget KI"
+
+REFERENCE           NOCLIPON
+LANG_HUNGARIAN      "noclip BE"
+
+REFERENCE           NOCLIPOFF
+LANG_HUNGARIAN      "noclip KI"
+
+REFERENCE           UFOON
+LANG_HUNGARIAN      "ufomode BE"
+
+REFERENCE           UFOOFF
+LANG_HUNGARIAN      "ufomode KI"
+
+REFERENCE           VOTEFAILED
+LANG_HUNGARIAN      "A szavazás elbukott."
+
+REFERENCE           VOTEPASSED
+LANG_HUNGARIAN      "A szavazás elfogadva."
+
+REFERENCE           ALLIES
+LANG_HUNGARIAN      "Szövetségesek"
+
+REFERENCE           AXIS
+LANG_HUNGARIAN      "Tengelyhatalmak"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_HUNGARIAN      "Lőszer felvéve: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_HUNGARIAN      "Játékmód: "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_HUNGARIAN      "Pálya újraindítása"
+
+REFERENCE           VOTE_MAP
+LANG_HUNGARIAN      "Pálya: "
+
+REFERENCE           VOTE_NEXTMAP
+LANG_HUNGARIAN      "Következő pálya"
+
+REFERENCE           VOTE_KICK
+LANG_HUNGARIAN      "Játékos kirúgása: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_HUNGARIAN      "A mentés elavult vagy sérült."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_HUNGARIAN      "A szavazás nem változtatna a játékmódon vagy a pályán."
+
+REFERENCE           SPECTATOR
+LANG_HUNGARIAN      "Néző"
+
+REFERENCE           DEAD
+LANG_HUNGARIAN      "Halott"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_HUNGARIAN      "Nincs elég szabad lemezterület.\n\nSzabadíts fel legalább 5 MB helyet a játék meghajtóján."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_HUNGARIAN      "Figyelem: hamarosan kirúgnak inaktivitás miatt."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_HUNGARIAN      "Kirúgtak a szerverről inaktivitás miatt."
+
+REFERENCE           INVALIDPASSWORD
+LANG_HUNGARIAN      "Érvénytelen jelszó."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_HUNGARIAN      "A mentési eszköz nem érhető el. Győződj meg róla, hogy van érvényes felhasználói profilod (Xbox Live fiók. Használd a 'Tools' menüt a Xenon Launcherben)."
+
+REFERENCE           GET_TO_COVER
+LANG_HUNGARIAN      "Megsebesültél. Fedezékbe!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_HUNGARIAN      "Call of Duty 2 mentés"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_HUNGARIAN      "A memóriaeszköz nem olvasható. Ellenőrizd, hogy az eszköz megfelelően van-e behelyezve."
+
+REFERENCE           STAND_BLOCKED
+LANG_HUNGARIAN      "Itt nem tudsz felállni"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_HUNGARIAN      "Itt nem tudsz guggolni"
+
+ENDMARKER

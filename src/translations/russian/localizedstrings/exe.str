@@ -1,0 +1,480 @@
+// Russian translation of CoD2 exe.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_RUSSIAN        "Сервер переполнен."
+
+REFERENCE           KEYWAIT
+LANG_RUSSIAN        "Ожидание нового ключа. ESC - отмена, BACKSPACE - удаление."
+
+REFERENCE           KEYCHANGE
+LANG_RUSSIAN        "Для изменения нажмите ENTER или щелкните мышью."
+
+REFERENCE           YES
+LANG_RUSSIAN        "Да"
+
+REFERENCE           NO
+LANG_RUSSIAN        "Нет"
+
+REFERENCE           ALL
+LANG_RUSSIAN        "Все"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_RUSSIAN        "Ожидание ответа от главного сервера."
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_RUSSIAN        "Получение информации, серверов - &&1 (ESC - отмена)."
+
+REFERENCE           REFRESHTIME
+LANG_RUSSIAN        "Время до обновления: &&1."
+
+REFERENCE           CDKEYVALID
+LANG_RUSSIAN        "Ключ диска действителен."
+
+REFERENCE           CDKEYINVALID
+LANG_RUSSIAN        "Недействительный ключ диска."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_RUSSIAN        "Последняя сохраненная игра была удалена. Загрузите другую игру или начните новую."
+
+REFERENCE           FAVORITELISTFULL
+LANG_RUSSIAN        "Список избранных серверов переполнен."
+
+REFERENCE           FAVORITEADDED
+LANG_RUSSIAN        "Сервер добавлен в список избранных."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_RUSSIAN        "Загрузка обновления: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_RUSSIAN        "Подключение к &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_RUSSIAN        "Ожидание подключения... &&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_RUSSIAN        "Ожидание вызова... &&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_RUSSIAN        "Ожидание сведений о состоянии..."
+
+REFERENCE           SAYTEAM
+LANG_RUSSIAN        "сказать_команде"
+
+REFERENCE           SAY
+LANG_RUSSIAN        "сказать"
+
+REFERENCE           GAMESAVED
+LANG_RUSSIAN        "Игра сохранена."
+
+REFERENCE           PLAYERKICKED
+LANG_RUSSIAN        "Игрок исключен."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_RUSSIAN        "Нельзя исключить из игры ее администратора."
+
+REFERENCE           SERVERKILLED
+LANG_RUSSIAN        "Сервер уничтожен."
+
+REFERENCE           SERVERQUIT
+LANG_RUSSIAN        "Выход сервера."
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_RUSSIAN        "Клиент отключился от собственного сервера."
+
+REFERENCE           ENDOFGAME
+LANG_RUSSIAN        "конец игры"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_RUSSIAN        "На сервере отсутствует диск с игрой."
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_RUSSIAN        "Перезапуск сервера из-за рассинхронизации."
+
+REFERENCE           SERVERRESTARTMISC
+LANG_RUSSIAN        "Перезапуск сервера - &&1 (рассинхронизация)."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_RUSSIAN        "Загрузка с сервера обновлений не завершена."
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_RUSSIAN        "Невозможно загрузить файл &&1, так как на компьютере-клиенте отключена автоматическая загрузка.\n\nДля подключения к серверу получите этот файл другим способом или включите функцию автоматической загрузки."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_RUSSIAN        "Невозможно автоматически загрузить IWD-файл &&1."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_RUSSIAN        "Невозможно загрузить файл &&1, так как на сервере отключена автоматическая загрузка.\n\nДля подключения к данному подлинному серверу вам придется получить этот файл другим способом."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_RUSSIAN        "Невозможно загрузить файл &&1, так как на сервере отключена автоматическая загрузка.\n\nОтключите функцию автоматической загрузки и, возможно, вам удастся подключиться (при наличии файла)."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_RUSSIAN        "На сервере не найден файл &&1."
+
+REFERENCE           DISCONNECTED
+LANG_RUSSIAN        "Эта игровая сессия более недоступна"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_RUSSIAN        "Обнаружен клиент, не прошедший проверку подлинности - неверные IWD-файлы!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_RUSSIAN        "Потеряны надежные команды."
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_RUSSIAN        "Не удалось подтвердить подлинность клиента!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_RUSSIAN        "Переполнение буфера команд сервера."
+
+REFERENCE           TIMEDOUT
+LANG_RUSSIAN        "Время истекло"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_RUSSIAN        "Переполнение буфера сообщений сервера."
+
+REFERENCE           LOCAL
+LANG_RUSSIAN        "Локальная сеть"
+
+REFERENCE           INTERNET
+LANG_RUSSIAN        "Интернет"
+
+REFERENCE           FAVORITES
+LANG_RUSSIAN        "Избранные серверы"
+
+REFERENCE           NETSOURCE
+LANG_RUSSIAN        "Источник:     &&1"
+
+REFERENCE           SERVERFILTER
+LANG_RUSSIAN        "Фильтр: &&1."
+
+REFERENCE           NOSAVEGAMES
+LANG_RUSSIAN        "(нет сохраненных игр)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_RUSSIAN        "Ожидание авторизации ключа диска."
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_RUSSIAN        "Сервер отключен - &&1."
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_RUSSIAN        "Сервер отключился."
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_RUSSIAN        "Не удалось инициализировать звуковую систему Miles sound system.\nЗвук необходим для одиночной игры.\nОбновите драйвер звуковой карты и DirectX."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_RUSSIAN        "Не удалось загрузить файл &&1."
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_RUSSIAN        "Убедитесь, что игра запущена из каталога, в который она установлена."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_RUSSIAN        "Недостаточно памяти."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_RUSSIAN        "Не удалось распределить &&1 Мб."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_RUSSIAN        "Не удалось загрузить OpenGL. Убедитесь, что на компьютере установлена последняя версия драйвера видеокарты."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_RUSSIAN        "Не удалось зарегистрировать окно - это ошибка Microsoft Windows(TM). Рекомендуется перезагрузить компьютер."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_RUSSIAN        "Не удалось создать окно - это ошибка Microsoft Windows(TM). Рекомендуется перезагрузить компьютер."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_RUSSIAN        "Проверьте, отвечает ли ваша видеокарта минимальным системным требованиям, а затем обновите ее драйвер. Если это не решит проблему, обратитесь к файлу readme."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_RUSSIAN        "Ваша видеокарта не отвечает минимальным требованиям игры."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_RUSSIAN        "Обнаружена функция мультитекстурирования OpenGL 1.3, но ее инициализация не удалась."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_RUSSIAN        "Обнаружена функция мультитекстурирования OpenGL 1.3, но множественные текстуры не поддерживаются."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_RUSSIAN        "Обнаружена функция мультитекстурирования GL_ARB_multitexture, но ее инициализация не удалась."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_RUSSIAN        "Обнаружена функция мультитекстурирования GL_ARB_multitexture, но множественные текстуры не поддерживаются."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_RUSSIAN        "Ваша версия Microsoft Windows(TM) не поддерживает игру."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_RUSSIAN        "Не удалось инициализировать обновление."
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_RUSSIAN        "Ошибка чтения файла журнала."
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_RUSSIAN        "Ошибка записи в файл журнала."
+
+REFERENCE           ERR_NOT_FOUND
+LANG_RUSSIAN        "Объект &&1 не найден."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_RUSSIAN        "Конфигурация не выполнена:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_RUSSIAN        "Файл hunkusage.dat поврежден."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_RUSSIAN        "Невозможно создать файл &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_RUSSIAN        "Невозможна запись в файл &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_RUSSIAN        "Запись в файл hunkusage.dat невозможно. Проверьте, достаточно ли свободного пространства на диске."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_RUSSIAN        "Переполнение буфера команд компьютера-клиента."
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_RUSSIAN        "Надежная команда вышла из цикла."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_RUSSIAN        "Команда не получена."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_RUSSIAN        "Неверный ключ диска.\nВведите свой ключ диска в меню параметров сетевой игры, а затем повторите попытку."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_RUSSIAN        "Неверная версия карты '&&1'."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_RUSSIAN        "должен быть"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_RUSSIAN        "Указан неверный каталог с игрой."
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_RUSSIAN        "Ошибка &&1. Не пройдена проверка подлинности."
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_RUSSIAN        "Не удалось запустить процесс &&1."
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_RUSSIAN        "Не удалось открыть адрес: &&1."
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_RUSSIAN        "Фатальная ошибка сервера:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_RUSSIAN        "Этот ключ диска уже используется. Повторите попытку через некоторое время."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_RUSSIAN        "Сервер не совместим с демонстрационными версиями."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_RUSSIAN        "Версия сервера отличается:\n&&1."
+
+REFERENCE           BAD_CHALLENGE
+LANG_RUSSIAN        "Отсутствует запрос адреса или неверный запрос."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_RUSSIAN        "Этот сервер предназначен только для игроков с большой задержкой сигнала."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_RUSSIAN        "Этот сервер предназначен только для игроков с малой задержкой сигнала."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_RUSSIAN        "Отключение от сервера"
+
+REFERENCE           MONTH_ABV_JANUARY
+LANG_RUSSIAN        "янв"
+
+REFERENCE           MONTH_ABV_FEBRUARY
+LANG_RUSSIAN        "фев"
+
+REFERENCE           MONTH_ABV_MARCH
+LANG_RUSSIAN        "мар"
+
+REFERENCE           MONTH_ABV_APRIL
+LANG_RUSSIAN        "апр"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_RUSSIAN        "май"
+
+REFERENCE           MONTH_ABV_JUN
+LANG_RUSSIAN        "июн"
+
+REFERENCE           MONTH_ABV_JUNE
+LANG_RUSSIAN        "июн"
+
+REFERENCE           MONTH_ABV_JULY
+LANG_RUSSIAN        "июл"
+
+REFERENCE           MONTH_ABV_AUGUST
+LANG_RUSSIAN        "авг"
+
+REFERENCE           MONTH_ABV_SEPTEMBER
+LANG_RUSSIAN        "сен"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_RUSSIAN        "окт"
+
+REFERENCE           MONTH_ABV_NOVEMBER
+LANG_RUSSIAN        "ноя"
+
+REFERENCE           MONTH_ABV_DECEMBER
+LANG_RUSSIAN        "дек"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_RUSSIAN        "Сетевая игра COD2"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_RUSSIAN        "Имя сервера"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_RUSSIAN        "IP-адрес"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_RUSSIAN        "Название игры"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_RUSSIAN        "Тип игры"
+
+REFERENCE           SV_INFO_MAP
+LANG_RUSSIAN        "Карта"
+
+REFERENCE           SV_INFO_VERSION
+LANG_RUSSIAN        "Версия"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_RUSSIAN        "Версия протокола"
+
+REFERENCE           SV_INFO_NUM
+LANG_RUSSIAN        "номер"
+
+REFERENCE           SV_INFO_SCORE
+LANG_RUSSIAN        "счет"
+
+REFERENCE           SV_INFO_PING
+LANG_RUSSIAN        "пинг"
+
+REFERENCE           SV_INFO_NAME
+LANG_RUSSIAN        "имя"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_RUSSIAN        "Макс. задержка"
+
+REFERENCE           SV_INFO_MINPING
+LANG_RUSSIAN        "Мин. задержка"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_RUSSIAN        "Макс. скорость"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_RUSSIAN        "Защита от перегрузок"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_RUSSIAN        "Подключение анонимов"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_RUSSIAN        "Макс. клиентов"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_RUSSIAN        "Частные клиенты"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_RUSSIAN        "Стрельба по своим"
+
+REFERENCE           SV_INFO_MOD
+LANG_RUSSIAN        "Модификация"
+
+REFERENCE           SV_INFO_KILLCAM
+LANG_RUSSIAN        "Показ гибели"
+
+REFERENCE           GIGABYTE
+LANG_RUSSIAN        "Гб"
+
+REFERENCE           MEGABYTE
+LANG_RUSSIAN        "Мб"
+
+REFERENCE           KILOBYTE
+LANG_RUSSIAN        "Кб"
+
+REFERENCE           BYTES
+LANG_RUSSIAN        "байт"
+
+REFERENCE           HOURS
+LANG_RUSSIAN        "ч"
+
+REFERENCE           MINUTES
+LANG_RUSSIAN        "мин"
+
+REFERENCE           SECONDS
+LANG_RUSSIAN        "сек"
+
+REFERENCE           DOWNLOADING
+LANG_RUSSIAN        "Загрузка:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_RUSSIAN        "Осталось времени:"
+
+REFERENCE           TRANS_RATE
+LANG_RUSSIAN        "Скорость передачи:"
+
+REFERENCE           ESTIMATING
+LANG_RUSSIAN        "примерно"
+
+REFERENCE           OF
+LANG_RUSSIAN        "из"
+
+REFERENCE           COPIED
+LANG_RUSSIAN        "скопировано"
+
+REFERENCE           BADSERVERADDRESS
+LANG_RUSSIAN        "Неверный адрес сервера."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_RUSSIAN        "Неверный ключ диска."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_RUSSIAN        "Время ожидания сервера истекло."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_RUSSIAN        "Пароль"
+
+REFERENCE           FAVORITEINLIST
+LANG_RUSSIAN        "Этот сервер уже занесен в список избранных."
+
+REFERENCE           SV_INFO_PURE
+LANG_RUSSIAN        "Подлинный сервер"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_RUSSIAN        "Пустое имя сервера."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_RUSSIAN        "Пустой адрес сервера."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_RUSSIAN        "Защита от задержек"
+
+REFERENCE           SV_INFO_VOICE
+LANG_RUSSIAN        "Голос"
+
+REFERENCE           TRANSMITERROR
+LANG_RUSSIAN        "Отключение из-за ошибки передачи."
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_RUSSIAN        "Контрольный пункт"
+
+REFERENCE           HOSTUNREACH
+LANG_RUSSIAN        "Администратор не отвечает."
+
+REFERENCE           MATCHENDED
+LANG_RUSSIAN        "Матч окончен"
+
+REFERENCE           LOSTCONNECTION
+LANG_RUSSIAN        "Соединение утеряно"
+
+ENDMARKER

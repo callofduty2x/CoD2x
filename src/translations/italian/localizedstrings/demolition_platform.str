@@ -1,0 +1,12 @@
+// Italian translation of CoD2 demolition_platform.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_HINT_USE_EXPLOSIVES
+LANG_ITALIAN        "Avvicinati al simbolo luminoso dell'esplosivo e premi USA [&&1] per posizionare la carica."
+
+REFERENCE           HINTSTR_BINOCULAR
+LANG_ITALIAN        "Premi [&&1] per guardare col binocolo."
+
+ENDMARKER

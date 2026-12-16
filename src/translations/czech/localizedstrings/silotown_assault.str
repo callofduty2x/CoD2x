@@ -1,0 +1,57 @@
+// Czech translation of CoD2 silotown_assault.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           REINFORCEMENTS
+LANG_CZECH          "Posily za: "
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_CZECH          "Střelba do vlastních vojáků není tolerována!"
+
+REFERENCE           SUPPORT_THE_SQUADS_ADVANCE
+LANG_CZECH          "Podpoř postup oddílu do města."
+
+REFERENCE           CAPTURE_THE_STONE_FARMHOUSE
+LANG_CZECH          "Obsaď kamenný statek na jižním konci města."
+
+REFERENCE           CLEAR_THE_BARN_OF_ENEMY
+LANG_CZECH          "Vyčisti stáj od nepřátelské pěchoty."
+
+REFERENCE           SECURE_THE_POST_OFFICE
+LANG_CZECH          "Zajisti poštu na severním konci města."
+
+REFERENCE           SEIZE_THE_HOUSE_OVERLOOKING
+LANG_CZECH          "Obsaď dům, ze kterého je vidět na rozcestí."
+
+REFERENCE           TAKE_CONTROL_OF_THE_SIGNCOVERED
+LANG_CZECH          "Převezmi kontrolu nad domem s reklamami na hlavní křižovatce."
+
+REFERENCE           CLEAR_THE_GERMAN_FIELD
+LANG_CZECH          "Vyčisti německé polní velitelství v panském sídle."
+
+REFERENCE           REGROUP_WITH_THE_SQUAD
+LANG_CZECH          "Přeskup se s oddílem na křižovatce."
+
+REFERENCE           GET_TO_THE_TOP_OF_THE
+LANG_CZECH          "Vylez nahoru na silo s vojínem Braeburnem a vojínem McCloskeym."
+
+REFERENCE           GET_THE_GERMAN_SNIPER
+LANG_CZECH          "Seber německou odstřelovací pušku na sile."
+
+REFERENCE           WATCH_OUT_FOR_AN_ENEMY
+LANG_CZECH          "Pozor na nepřátelský protiútok."
+
+REFERENCE           SNIPE_THE_ENEMY_MORTAR
+LANG_CZECH          "Zneškodni nepřátelské obsluhy minometů, než nedorazí posily."
+
+REFERENCE           HELP_THE_REINFORCEMENTS
+LANG_CZECH          "Pomoz posilám vyčistit oblast od zbývajících nepřátel."
+
+REFERENCE           DEBRIEF_WITH_SGT_RANDALL
+LANG_CZECH          "Hlas se u seržanta Randalla."
+
+REFERENCE           ELIMINATE_THE_ENEMY_INFANTRY
+LANG_CZECH          "Zneškodni nepřátelskou pěchotu okupující město."
+
+ENDMARKER

@@ -1,0 +1,253 @@
+// CoD2x: Options - Graphics: Display, Filmtweaks, Quality, Textures, Performance. The rows keep the order of the vanilla
+// menu. A row is never hidden by a setting, it is grayed out when it does nothing (_DIM): anisotropy without the
+// anisotropic filter, transparency antialiasing without antialiasing, CPU / GPU sync with r_multiGpu (the renderer turns it
+// off then), the rows the DirectX 7 renderer does not have (shadows, dynamic lights, soft smoke, glow, distortion, sun) and
+// the texture resolutions with the automatic texture quality.
+// Settings that need vid_restart are kept in their ui_ copies (loaded by the tab Graphics: ui_mp/cod2x_graphics.cfg) and
+// applied by Apply, shown after a change on any page of Graphics: the popup of the game (ui_mp/vid_restart.menu) sets them
+// (ui/options_graphics_set.cfg) and restarts the renderer; the display mode is set by Apply itself (r_fullscreen can be
+// changed by CoD2x only, window.cpp). The other rows change their cvar at once.
+
+// The lists of strings are defines: the engine needs their commas, a macro argument can not have them
+#define GRAPHICS_LIST_ASPECT_RATIO dvarStrList { "@MENU_AUTO", "auto", "@MENU_STANDARD", "standard", "@MENU_WIDE_16_10", "wide 16:10", "@MENU_WIDE_16_9", "wide 16:9" }
+#define GRAPHICS_LIST_TRANSPARENCY_AA dvarStrList { "@MENU_OFF", "off", "@COD2X_DITHER", "dither (fast)", "@COD2X_SUPERSAMPLE", "supersample (nice)" }
+#define GRAPHICS_LIST_RENDERER dvarStrList { "@MENU_AUTO", "none", "@MENU_DIRECTX_7", "dx7", "@MENU_DIRECTX_9", "dx9" }
+#define GRAPHICS_LIST_TEXTURE_FILTER dvarStrList { "@MENU_BILINEAR", "bilinear", "@MENU_TRILINEAR", "trilinear", "@MENU_ANISOTROPIC", "anisotropic" }
+#define GRAPHICS_LIST_GPU_SYNC dvarStrList { "@COD2X_ADAPTIVE", "adaptive", "@COD2X_FRAME_START", "beginning", "@COD2X_BEFORE_PRESENT", "beforePresent", "@MENU_OFF", "off" }
+
+#define GRAPHICS_FPSTUNE_COLOR 1 .8 .1 1	// Find Best Settings: yellow
+
+// Apply: a listen server is restarted by its own popup
+#define GRAPHICS_APPLY \
+	OPTIONS_APPLY(exec "setfromdvar r_fullscreen ui_r_fullscreen"; uiScript openMenuOnDvar sv_running 1 vid_restart_popmenu_listen; uiScript openMenuOnDvarNot sv_running 1 vid_restart_popmenu;)
+
+#define GRAPHICS_LIST_LOW_EXTRA dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
+
+// Display
+OPTIONS_SECTION(options_graphics_display, graphics, "0")
+	OPTIONS_TABS_GRAPHICS
+	OPTIONS_ENUM_EX(0, "@MENU_VIDEO_MODE", "ui_r_mode", "r_mode", "@COD2X_DESCRIPTION_VIDEO_MODE", OPTIONS_ACTION_APPLY)
+	OPTIONS_LIST_EX(15, "@COD2X_DISPLAY_MODE", "ui_r_fullscreen", "@COD2X_DESCRIPTION_DISPLAY_MODE", dvarFloatList { "@MENU_FULLSCREEN" 1 "@COD2X_WINDOWED" 0 }, OPTIONS_ACTION_APPLY)
+	OPTIONS_ENUM_DIM_NOT(30, "@MENU_SCREEN_REFRESH_RATE", "ui_r_displayrefresh", "r_displayRefresh", "@COD2X_DESCRIPTION_REFRESH", "ui_r_fullscreen", "0", "@COD2X_REASON_FULLSCREEN", OPTIONS_ACTION_APPLY)
+	OPTIONS_LIST_EX(45, "@MENU_ASPECT_RATIO", "ui_r_aspectratio", "@COD2X_DESCRIPTION_ASPECT", GRAPHICS_LIST_ASPECT_RATIO, OPTIONS_ACTION_APPLY)
+	OPTIONS_LIST_EX(60, "@MENU_ANTIALIASING", "ui_r_aasamples", "@COD2X_DESCRIPTION_AA", dvarFloatList { "@MENU_OFF" 1 "@MENU_2X" 2 "@MENU_4X" 4 }, OPTIONS_ACTION_APPLY)
+	// r_aaAlpha: antialiasing of alpha tested surfaces (foliage, fences), only with multisampling and a driver that has it;
+	// applied at once
+	OPTIONS_LIST_DIM_NOT(75, "@COD2X_TRANSPARENCY_AA", "r_aaAlpha", "@COD2X_DESCRIPTION_AA_ALPHA", GRAPHICS_LIST_TRANSPARENCY_AA, "ui_r_aasamples", "1", "@COD2X_REASON_NEEDS_AA", OPTIONS_NO_KEYWORDS)
+	OPTIONS_LIST_EX(90, "@MENU_RENDERING_METHOD_PREFERENCE", "ui_r_rendererpreference", "@COD2X_DESCRIPTION_RENDERER", GRAPHICS_LIST_RENDERER, OPTIONS_ACTION_APPLY)
+	// Brightness like the vanilla menu, by r_ignorehwgamma: 1 = the gamma is applied by vid_restart (default 1), 0 = at once
+	// (default 1.3)
+	OPTIONS_SLIDER_EX(105, "@MENU_BRIGHTNESS", "r_gamma", 1, 0.5, 3, "@COD2X_DESCRIPTION_GAMMA", dvarTest "r_ignorehwgamma" showDvar { "1" })
+	OPTIONS_SLIDER_EX(105, "@MENU_BRIGHTNESS", "r_gamma", 1.3, 0.5, 3, "@COD2X_DESCRIPTION_GAMMA", dvarTest "r_ignorehwgamma" showDvar { "0" })
+	GRAPHICS_APPLY
+OPTIONS_SECTION_END
+
+// Filmtweaks: color adjustment of the 3D scene (r_filmTweak*), applied at once and saved. The color and the tints are 3
+// numbers 0 - 2 (1 = no change): a color box, a click opens the color picker (its brightness goes up to 2,
+// ownerdraw_color_picker.cpp). The rows are disabled without r_filmTweakEnable. The preview of the HUD shows the scene.
+
+OPTIONS_SECTION(options_graphics_filmtweaks, graphics, "1")
+	OPTIONS_TABS_GRAPHICS
+	OPTIONS_YESNO(0, "@COD2X_ENABLED", "r_filmTweakEnable", "@COD2X_DESCRIPTION_FILMTWEAKS")
+	OPTIONS_SLIDER_DIM(15, "@COD2X_CONTRAST", "r_filmTweakContrast", 1, 0, 2, "@COD2X_DESCRIPTION_FILMTWEAK_CONTRAST", "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
+	OPTIONS_SLIDER_DIM(30, "@MENU_BRIGHTNESS", "r_filmTweakBrightness", 0, -1, 1, "@COD2X_DESCRIPTION_FILMTWEAK_BRIGHTNESS", "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
+	OPTIONS_SLIDER_DIM(45, "@COD2X_GAMMA", "r_filmTweakGamma", 1, 0.5, 2, "@COD2X_DESCRIPTION_FILMTWEAK_GAMMA", "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
+	OPTIONS_SLIDER_DIM(60, "@COD2X_SATURATION", "r_filmTweakSaturation", 1, 0, 2, "@COD2X_DESCRIPTION_FILMTWEAK_SATURATION", "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
+	OPTIONS_SLIDER_DIM(75, "@COD2X_SKY_SATURATION", "r_filmTweakSkySaturation", 1, 0, 2, "@COD2X_DESCRIPTION_FILMTWEAK_SKY_SATURATION", "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
+	OPTIONS_COLOR_DIM(90, "@COD2X_FILMTWEAK_COLOR", "r_filmTweakColor", "@COD2X_DESCRIPTION_FILMTWEAK_COLOR", 1 1 1 1, "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
+	OPTIONS_COLOR_DIM(105, "@COD2X_DARK_TINT", "r_filmTweakDarkTint", "@COD2X_DESCRIPTION_FILMTWEAK_DARK_TINT", 1 1 1 1, "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
+	OPTIONS_COLOR_DIM(120, "@COD2X_LIGHT_TINT", "r_filmTweakLightTint", "@COD2X_DESCRIPTION_FILMTWEAK_LIGHT_TINT", 1 1 1 1, "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
+OPTIONS_SECTION_END
+
+// Quality. Soft smoke is ui_zfeather, set from r_zFeather and r_depthPrepassModels when the page is opened and put back
+// into them when it is closed.
+OPTIONS_SECTION_EX2(options_graphics_quality, graphics, "0",
+	execOnDvarFloatValue r_zfeather 0 "set ui_zfeather 0"; execOnDvarFloatValue r_zfeather 1 "set ui_zfeather 1"; execOnDvarFloatValue r_depthPrepassModels 1 "set ui_zfeather 2";,
+	execOnDvarIntValue ui_zfeather 0 "set r_zfeather 0;set r_depthPrepassModels 0"; execOnDvarIntValue ui_zfeather 1 "set r_zfeather 1;set r_depthPrepassModels 0"; execOnDvarIntValue ui_zfeather 2 "set r_zfeather 1;set r_depthPrepassModels 1";)
+	OPTIONS_TABS_GRAPHICS
+	OPTIONS_LIST_EX(0, "@MENU_TEXTURE_FILTER", "ui_r_texturemode", "@COD2X_DESCRIPTION_TEXTURE_FILTER", GRAPHICS_LIST_TEXTURE_FILTER, OPTIONS_ACTION_APPLY)
+	// r_anisotropy: used by the anisotropic filter only, applied at once
+	OPTIONS_LIST_DIM(15, "@COD2X_ANISOTROPY", "r_anisotropy", "@COD2X_DESCRIPTION_ANISOTROPY", dvarFloatList { "2x" 2 "4x" 4 "8x" 8 "16x" 16 }, "ui_r_texturemode", "anisotropic", "@COD2X_REASON_NEEDS_ANISOTROPIC", OPTIONS_NO_KEYWORDS)
+	OPTIONS_YESNO_DIM_NOT(30, "@MENU_SHADOWS", "ui_sc_enable", "@COD2X_DESCRIPTION_SHADOWS", "r_rendererInUse", "dx7", "@COD2X_REASON_NOT_DX7", OPTIONS_ACTION_APPLY)
+	OPTIONS_LIST_DIM_NOT(45, "@MENU_NUMBER_OF_DYNAMIC_LIGHTS", "r_dlightlimit", "@COD2X_DESCRIPTION_DLIGHTS", dvarFloatList { "@MENU_OFF" 0 "@MENU_LOW" 2 "@MENU_NORMAL" 4 "@MENU_HIGH" 8 }, "r_rendererInUse", "dx7", "@COD2X_REASON_NOT_DX7", OPTIONS_NO_KEYWORDS)
+	OPTIONS_LIST_DIM_NOT(60, "@MENU_ZFEATHER_SMOKE", "ui_zfeather", "@COD2X_DESCRIPTION_SOFT_SMOKE", dvarFloatList { "@MENU_OFF" 0 "@MENU_WORLD_ONLY" 1 "@MENU_EVERYTHING" 2 }, "r_rendererInUse", "dx7", "@COD2X_REASON_NOT_DX7", OPTIONS_NO_KEYWORDS)
+	// Model Detail: r_lodScale reversed (menu_dvar.cpp), 0 = r_lodScale 1, the LODs of the game, 1 = r_lodScale 0, the best
+	// model in every distance - also the players; archived by CoD2x, applied at once
+	OPTIONS_SLIDER(75, "@MENU_MODEL_DETAIL", "1-r_lodScale", 0, 0, 1, "@COD2X_DESCRIPTION_MODEL_DETAIL")
+	// r_glow: the bloom pass over the whole screen; r_distortion: heat and explosion distortion (dx7 has no technique for it);
+	// r_drawSun: the sun and its flare - none of them is drawn by the DirectX 7 renderer
+	OPTIONS_YESNO_DIM_NOT(90, "@COD2X_GLOW", "r_glow", "@COD2X_DESCRIPTION_GLOW", "r_rendererInUse", "dx7", "@COD2X_REASON_NOT_DX7", OPTIONS_NO_KEYWORDS)
+	OPTIONS_YESNO_DIM_NOT(105, "@COD2X_DISTORTION", "r_distortion", "@COD2X_DESCRIPTION_DISTORTION", "r_rendererInUse", "dx7", "@COD2X_REASON_NOT_DX7", OPTIONS_NO_KEYWORDS)
+	OPTIONS_YESNO_DIM_NOT(120, "@COD2X_SUN", "r_drawSun", "@COD2X_DESCRIPTION_SUN", "r_rendererInUse", "dx7", "@COD2X_REASON_NOT_DX7", OPTIONS_NO_KEYWORDS)
+	// How far decals (bullet holes, marks) are moved to the camera - against flickering decals
+	OPTIONS_SLIDER(135, "@COD2X_POLYGON_OFFSET_SCALE", "r_polygonOffsetScale", -1, -4, 4, "@COD2X_DESCRIPTION_POLYGON_OFFSET")
+	OPTIONS_SLIDER(150, "@COD2X_POLYGON_OFFSET_BIAS", "r_polygonOffsetBias", -1, -16, 16, "@COD2X_DESCRIPTION_POLYGON_OFFSET")
+	GRAPHICS_APPLY
+OPTIONS_SECTION_END
+
+// Textures (the vanilla page options_graphics_texture): the resolutions are enabled with Manual
+OPTIONS_SECTION(options_graphics_textures, graphics, "0")
+	OPTIONS_TABS_GRAPHICS
+	OPTIONS_LIST_EX(0, "@MENU_TEXTURE_QUALITY", "ui_r_picmip_manual", "@COD2X_DESCRIPTION_TEXTURE_QUALITY", dvarFloatList { "@MENU_AUTOMATIC" 0 "@MENU_MANUAL" 1 }, OPTIONS_ACTION_APPLY)
+	OPTIONS_LIST_DIM(15, "@MENU_TEXTURE_RESOLUTION", "ui_r_picmip", "@COD2X_DESCRIPTION_TEXTURE_RES", GRAPHICS_LIST_LOW_EXTRA, "ui_r_picmip_manual", "1", "@COD2X_REASON_NEEDS_MANUAL", OPTIONS_ACTION_APPLY)
+	OPTIONS_LIST_DIM(30, "@MENU_NORMAL_MAP_RESOLUTION", "ui_r_picmip_bump", "@COD2X_DESCRIPTION_NORMAL_RES", GRAPHICS_LIST_LOW_EXTRA, "ui_r_picmip_manual", "1", "@COD2X_REASON_NEEDS_MANUAL", OPTIONS_ACTION_APPLY)
+	OPTIONS_LIST_DIM(45, "@MENU_SPECULAR_MAP_RESOLUTION", "ui_r_picmip_spec", "@COD2X_DESCRIPTION_SPECULAR_RES", GRAPHICS_LIST_LOW_EXTRA, "ui_r_picmip_manual", "1", "@COD2X_REASON_NEEDS_MANUAL", OPTIONS_ACTION_APPLY)
+	GRAPHICS_APPLY
+OPTIONS_SECTION_END
+
+// Performance: the FPS, the game process (affinity.cpp, timer.cpp, frame_limiter.cpp - applied at once, fpstune finds the
+// best values), the sync with the GPU and the effects that cost the most
+OPTIONS_SECTION(options_graphics_performance, graphics, "0")
+	OPTIONS_TABS_GRAPHICS
+	// com_maxfps: a competitive server limits it to 125 - 250 (competitive.cpp)
+	OPTIONS_LIST(0, "@COD2X_MAX_FPS", "com_maxfps", "@COD2X_DESCRIPTION_MAX_FPS", dvarFloatList { "60" 60 "85" 85 "100" 100 "125" 125 "250" 250 "333" 333 "500" 500 "1000" 1000 "@MENU_UNLIMITED" 0 })
+	// How the game waits for the next frame: the clock and Sleep(0) of the game, a precise clock, or a precise clock with a sleep
+	OPTIONS_LIST(15, "@COD2X_FRAME_SLEEP_TYPE", "com_frameSleepType", "@COD2X_DESCRIPTION_FRAME_SLEEP", dvarFloatList { "@COD2X_FRAME_SLEEP_GAME" 0 "@COD2X_FRAME_SLEEP_PRECISE" 1 "@COD2X_FRAME_SLEEP_SLEEP" 2 })
+	// The timer of Windows, 1 ms or 0.5 ms: the clock of all waits of the process
+	OPTIONS_LIST(30, "@COD2X_TIMER_RESOLUTION", "com_timerResolution", "@COD2X_DESCRIPTION_TIMER", dvarFloatList { "1 ms" 0 "0.5 ms" 1 })
+	// The priority of the process, 0 = the one it was started with (normal)
+	OPTIONS_LIST(45, "@COD2X_PROCESS_PRIORITY", "com_priority", "@COD2X_DESCRIPTION_PRIORITY", dvarFloatList { "@MENU_NORMAL" 0 "@COD2X_ABOVE_NORMAL" 1 "@MENU_HIGH" 2 })
+	// The processors the game runs on; a choice the computer does not have is taken as all processors
+	OPTIONS_LIST(60, "@COD2X_PROCESSORS", "com_affinity", "@COD2X_DESCRIPTION_PROCESSORS", dvarFloatList { "@COD2X_PROCESSORS_ALL" 0 "@COD2X_PROCESSORS_PERFORMANCE" 1 "@COD2X_PROCESSORS_NO_HT" 2 "@COD2X_PROCESSORS_PERFORMANCE_NO_HT" 3 })
+	OPTIONS_YESNO_EX(75, "@MENU_SYNC_EVERY_FRAME", "ui_r_swapinterval", "@COD2X_DESCRIPTION_VSYNC", OPTIONS_ACTION_APPLY)
+	OPTIONS_YESNO(90, "@MENU_OPTIMIZE_FOR_DUAL_VIDEO_CARDS", "r_multiGpu", "@COD2X_DESCRIPTION_MULTI_GPU")
+	// r_gpuSync: how far the CPU can be ahead of the GPU (input lag against FPS); r_multiGpu turns it off
+	OPTIONS_LIST_DIM_NOT(105, "@COD2X_GPU_SYNC", "r_gpuSync", "@COD2X_DESCRIPTION_GPU_SYNC", GRAPHICS_LIST_GPU_SYNC, "r_multiGpu", "1", "@COD2X_REASON_SLI", OPTIONS_NO_KEYWORDS)
+	OPTIONS_YESNO(120, "@MENU_EJECTING_BRASS", "cg_brass", "@COD2X_DESCRIPTION_BRASS")
+	OPTIONS_YESNO(135, "@MENU_WALL_MARKS", "cg_marks", "@COD2X_DESCRIPTION_MARKS")
+	OPTIONS_YESNO(150, "@MENU_SHOW_BLOOD", "cg_blood", "@COD2X_DESCRIPTION_BLOOD")
+	// Find Best Settings: the command fpstune measures the FPS with every combination of the rows above (timer, frame
+	// sleep type, priority, processors) on a listen server and keeps the best values. It loads a map, so a popup asks first.
+	// Disabled with a mod (fs_game), fpstune refuses to run then. Yellow, its text pulsing (ITEM_TEXTSTYLE_BLINK of the game).
+	OPTIONS_BUTTON_EX(175, "@COD2X_FIND_BEST_SETTINGS", "@COD2X_DESCRIPTION_FPSTUNE", open cod2x_fpstune_confirm;, textstyle ITEM_TEXTSTYLE_BLINK forecolor GRAPHICS_FPSTUNE_COLOR bordercolor GRAPHICS_FPSTUNE_COLOR dvarTest "fs_game" enableDvar { "" })
+	OPTIONS_DISABLED_HOVER(175, "", "@COD2X_DESCRIPTION_FPSTUNE", "@COD2X_REASON_MOD", dvarTest "fs_game" hideDvar { "" })
+	GRAPHICS_APPLY
+OPTIONS_SECTION_END
+
+// Find Best Settings asks first - fpstune loads the map mp_toujane with bots (it leaves a server) and measures for about two
+// minutes; the game must not be touched meanwhile.
+menuDef
+{
+	name cod2x_fpstune_confirm
+	fullscreen 0
+	rect 110 175 420 120
+	focusColor GLOBAL_FOCUSED_COLOR
+	style 1
+	border 1
+	popup
+	onESC
+	{
+		close cod2x_fpstune_confirm;
+	}
+	itemDef
+	{
+		rect 0 0 420 120
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .5 .5 .5 .5
+		forecolor 1 1 1 1
+		backcolor 0 0 0 .9
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		rect 2 2 416 22
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .1 .1 .1 .2
+		forecolor 1 1 1 1
+		backcolor 1 1 .3 .3
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@COD2X_FIND_BEST_SETTINGS"
+		style 0
+		textscale .3
+		textstyle 3
+		rect 210 19 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@COD2X_FPSTUNE_CONFIRM_1"
+		style 0
+		textscale .25
+		textstyle 3
+		rect 210 48 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@COD2X_FPSTUNE_CONFIRM_2"
+		style 0
+		textscale .25
+		textstyle 3
+		rect 210 64 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name fpstuneconfirm_yes
+		text "@MENU_YES"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 120 88 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor fpstuneconfirm_yes backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor fpstuneconfirm_yes backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; close cod2x_fpstune_confirm; exec "fpstune"; }
+	}
+	itemDef
+	{
+		name fpstuneconfirm_no
+		text "@MENU_NO"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 230 88 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor fpstuneconfirm_no backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor fpstuneconfirm_no backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; close cod2x_fpstune_confirm; }
+	}
+}

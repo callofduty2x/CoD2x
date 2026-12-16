@@ -53,6 +53,45 @@ void gsc_player_playerGetHWID(scr_entref_t ref) {
 }
 
 /**
+ * Get the language of the texts of a player: a game language ("english", "french", "german", "italian", "spanish",
+ * "british", "russian", "polish", "korean", "taiwanese", "japanese", "chinese", "thai", "leet", "czech") or a CoD2x text
+ * language ("hungarian", "portuguese", "croatian", "turkish", "dutch", "slovenian", "danish").
+ * Sent by CoD2x clients in the userinfo (cl_language). Undefined for bots and clients without CoD2x.
+ * Localized strings (&"MOD_STRING") are translated by the client itself, use this for plain strings only.
+ */
+void gsc_player_getLanguage(scr_entref_t ref) {
+	int id = ref.entnum;
+
+	if ( id >= MAX_CLIENTS )
+	{
+		Scr_Error(va("entity %d is not a player", id));
+		Scr_AddUndefined();
+		return;
+	}
+
+	client_t *client = &svs_clients[id];
+
+	const char* language = Info_ValueForKey(client->userinfo, "cl_language");
+
+	// Only a short lowercase name, the client can send anything
+	size_t len = strlen(language);
+	bool valid = len > 0 && len < 16;
+	for (size_t i = 0; valid && i < len; i++) {
+		if (language[i] < 'a' || language[i] > 'z')
+			valid = false;
+	}
+
+	if (!valid)
+	{
+		Scr_AddUndefined();
+		return;
+	}
+
+	Scr_AddString(language);
+}
+
+
+/**
  * Get the CDKey hash of a player.
  * The CDKey hash is a 32 character long string sent by the client during connection.
  * It is the MD5 hash of the CDKey.
@@ -161,10 +200,25 @@ void gsc_player_isUsingTurret(scr_entref_t ref) {
 
 	gentity_t* ent = &g_entities[id];
 
-	if (ent->s.eFlags & ENTITY_FLAG_MG)
+	if (ent->s.eFlags & EF_TURRET_ACTIVE)
 		Scr_AddBool(true);
 	else
 		Scr_AddBool(false);
+}
+
+
+/**
+ * Returns the text without color and style codes, e.g. a player name shown outside the scoreboard.
+ * Removes "^1", "^^11", "$1", "&1", "@1", "$*", "@+", "&_", ... (see strip_text_codes)
+ *   name = stripColorCodes(player.name); // "^1Eyza&2!" -> "Eyza!"
+ */
+void gsc_player_stripColorCodes() {
+	const char* text = Scr_GetString(0);
+
+	char clean[1024];
+	strip_text_codes(text, clean, sizeof(clean));
+
+	Scr_AddString(clean);
 }
 
 
@@ -234,19 +288,4 @@ void gsc_player_frame() {
 		if (client->state >= CS_CONNECTED)
 			SV_DropClient(client, gsc_player_kickReasons[i]);
 	}
-}
-
-
-/**
- * Returns the text without color and style codes, e.g. a player name shown outside the scoreboard.
- * Removes "^1", "^^11", "$1", "#1", "@1", "$$11", "$*", "@+", "#_", ... (see strip_text_codes)
- *   name = stripColorCodes(player.name); // "^1Eyza$$22!" -> "Eyza!"
- */
-void gsc_player_stripColorCodes() {
-	const char* text = Scr_GetString(0);
-
-	char clean[1024];
-	strip_text_codes(text, clean, sizeof(clean));
-
-	Scr_AddString(clean);
 }

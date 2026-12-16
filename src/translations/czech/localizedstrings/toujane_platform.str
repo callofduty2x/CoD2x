@@ -1,0 +1,15 @@
+// Czech translation of CoD2 toujane_platform.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           PANZERSCHRECK_PICKUP_HINT
+LANG_CZECH          "Pro sebrání panzerschrecku stiskni POUŽÍT [&&1]"
+
+REFERENCE           HINT_OBJECTIVES
+LANG_CZECH          "Pro kontrolu svých úkolů drž klávesu [[{+scores}]]."
+
+REFERENCE           HINT_UNBOUND
+LANG_CZECH          "[&&1] není přiřazená klávesa."
+
+ENDMARKER

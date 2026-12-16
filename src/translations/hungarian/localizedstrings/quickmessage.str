@@ -1,0 +1,210 @@
+// Hungarian translation of CoD2 quickmessage.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_HUNGARIAN      "Gyorsüzenet"
+
+REFERENCE           1_COMMANDS
+LANG_HUNGARIAN      "1. Parancsok"
+
+REFERENCE           2_STATEMENTS
+LANG_HUNGARIAN      "2. Jelentések"
+
+REFERENCE           3_RESPONSES
+LANG_HUNGARIAN      "3. Válaszok"
+
+REFERENCE           ESC_EXIT
+LANG_HUNGARIAN      "Esc. Kilépés"
+
+REFERENCE           1_FOLLOW_ME
+LANG_HUNGARIAN      "1. Utánam!"
+
+REFERENCE           2_MOVE_IN
+LANG_HUNGARIAN      "2. Előre!"
+
+REFERENCE           3_FALL_BACK
+LANG_HUNGARIAN      "3. Vissza!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_HUNGARIAN      "4. Lefogó tűz!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_HUNGARIAN      "5. Támadás a bal szárnyon!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_HUNGARIAN      "6. Támadás a jobb szárnyon!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_HUNGARIAN      "7. Tartsátok az állást!"
+
+REFERENCE           8_REGROUP
+LANG_HUNGARIAN      "8. Gyülekező!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_HUNGARIAN      "5. Osztag, támadás a bal szárnyon!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_HUNGARIAN      "6. Osztag, támadás a jobb szárnyon!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_HUNGARIAN      "7. Osztag, tartsátok az állást!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_HUNGARIAN      "8. Osztag, gyülekező!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_HUNGARIAN      "1. Ellenséget látok!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_HUNGARIAN      "2. Ellenség kilőve!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_HUNGARIAN      "3. Állásban vagyok."
+
+REFERENCE           4_AREA_SECURE
+LANG_HUNGARIAN      "4. Terület biztosítva!"
+
+REFERENCE           5_GRENADE
+LANG_HUNGARIAN      "5. Gránát!"
+
+REFERENCE           6_SNIPER
+LANG_HUNGARIAN      "6. Mesterlövész!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_HUNGARIAN      "7. Erősítés kell!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_HUNGARIAN      "8. Tüzet szüntess!"
+
+REFERENCE           1_YES_SIR
+LANG_HUNGARIAN      "1. Igenis, uram!"
+
+REFERENCE           2_NO_SIR
+LANG_HUNGARIAN      "2. Nem, uram!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_HUNGARIAN      "3. Úton vagyok."
+
+REFERENCE           3_ON_MY_WAY
+LANG_HUNGARIAN      "3. Megyek."
+
+REFERENCE           4_SORRY
+LANG_HUNGARIAN      "4. Bocs."
+
+REFERENCE           5_GREAT_SHOT
+LANG_HUNGARIAN      "5. Szép lövés!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_HUNGARIAN      "6. Na végre!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_HUNGARIAN      "7. Megőrültél?"
+
+REFERENCE           FOLLOW_ME
+LANG_HUNGARIAN      "Utánam!"
+
+REFERENCE           MOVE_IN
+LANG_HUNGARIAN      "Előre!"
+
+REFERENCE           FALL_BACK
+LANG_HUNGARIAN      "Vissza!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_HUNGARIAN      "Lefogó tűz!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_HUNGARIAN      "Támadás a jobb szárnyon!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_HUNGARIAN      "Támadás a bal szárnyon!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_HUNGARIAN      "Tartsátok az állást!"
+
+REFERENCE           REGROUP
+LANG_HUNGARIAN      "Gyülekező!"
+
+REFERENCE           STICK_TOGETHER
+LANG_HUNGARIAN      "Maradjatok együtt!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_HUNGARIAN      "Osztag, támadás a jobb szárnyon!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_HUNGARIAN      "Osztag, támadás a bal szárnyon!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_HUNGARIAN      "Osztag, tartsátok az állást!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_HUNGARIAN      "Osztag, gyülekező!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_HUNGARIAN      "Osztag, maradjatok együtt!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_HUNGARIAN      "Ellenséget látok!"
+
+REFERENCE           ENEMY_DOWN
+LANG_HUNGARIAN      "Ellenség kilőve!"
+
+REFERENCE           IM_IN_POSITION
+LANG_HUNGARIAN      "Állásban vagyok."
+
+REFERENCE           AREA_SECURE
+LANG_HUNGARIAN      "Terület biztosítva!"
+
+REFERENCE           GRENADE
+LANG_HUNGARIAN      "Gránát!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_HUNGARIAN      "Ellenséges gránát!"
+
+REFERENCE           SNIPER
+LANG_HUNGARIAN      "Mesterlövész!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_HUNGARIAN      "Erősítés kell!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_HUNGARIAN      "Tüzet szüntess!"
+
+REFERENCE           YES_SIR
+LANG_HUNGARIAN      "Igenis, uram!"
+
+REFERENCE           NO_SIR
+LANG_HUNGARIAN      "Nem, uram!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_HUNGARIAN      "Úton vagyok."
+
+REFERENCE           ON_MY_WAY
+LANG_HUNGARIAN      "Megyek."
+
+REFERENCE           SORRY
+LANG_HUNGARIAN      "Bocs."
+
+REFERENCE           GREAT_SHOT
+LANG_HUNGARIAN      "Szép lövés!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_HUNGARIAN      "Hát te aztán ráértél!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_HUNGARIAN      "Na végre!"
+
+REFERENCE           YOURE_CRAZY
+LANG_HUNGARIAN      "Te megőrültél!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_HUNGARIAN      "Elment az eszed?"
+
+REFERENCE           YOURE_NUTS
+LANG_HUNGARIAN      "Teljesen dilis vagy!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_HUNGARIAN      "Megőrültél?"
+
+ENDMARKER

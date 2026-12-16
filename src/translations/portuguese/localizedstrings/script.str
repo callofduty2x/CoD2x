@@ -1,0 +1,72 @@
+// Brazilian Portuguese translation of CoD2 script.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_PORTUGUESE     "Você é um traidor da pátria!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_PORTUGUESE     "Fogo amigo não será tolerado!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_PORTUGUESE     "Fogo amigo não será tolerado!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_PORTUGUESE     "Você atirou em um companheiro de time!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_PORTUGUESE     "A estrela na sua bússola marca o próximo objetivo"
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_PORTUGUESE     "Destrua os tanques antiaéreos 'Flakpanzer'. [restantes: &&1]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_PORTUGUESE     "Apresente-se ao Capitão Foley no cruzamento."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_PORTUGUESE     "Esta porta não pode ser aberta. Você nunca precisa tentar abrir portas fechadas."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_PORTUGUESE     "EXPLOSIVOS PLANTADOS. AFASTE-SE!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_PORTUGUESE     "Para pegar munição de outra arma, chegue perto dela ou olhe para ela e pressione USAR [&&1]."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_PORTUGUESE     "Você se move mais devagar enquanto está inclinado."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_PORTUGUESE     "Você não pode carregar mais granadas."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_PORTUGUESE     "Você pegou algumas Stielhandgranates."
+
+REFERENCE           GLOWING_MARKER
+LANG_PORTUGUESE     "Procure o marcador brilhante no veículo antiaéreo alemão."
+
+REFERENCE           CLEARBUILDING
+LANG_PORTUGUESE     "Limpe o prédio com as metralhadoras."
+
+REFERENCE           TAKELEFTFLANK
+LANG_PORTUGUESE     "Tome o flanco esquerdo."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_PORTUGUESE     "Clique em ATIRAR para pular."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_PORTUGUESE     "Use as armas antitanque Panzerfaust atrás do bunker para destruir os tanques."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_PORTUGUESE     "Você está longe demais do operador de rádio para usar a artilharia."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_PORTUGUESE     "Elimine as equipes dos Flak 88."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_PORTUGUESE     "Elimine as equipes dos Flak 88. [restantes: &&1]"
+
+REFERENCE           GRENADE_DEATH
+LANG_PORTUGUESE     "Você foi morto por uma granada.\nFique atento ao indicador de perigo de granada."
+
+ENDMARKER

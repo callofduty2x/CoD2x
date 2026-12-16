@@ -1,0 +1,9 @@
+// Czech translation of CoD2 beltot_platform.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TRUCK_CLIMB_HINT
+LANG_CZECH          "Abys vylezl na korbu náklaďáku, stiskni POUŽÍT [&&1]."
+
+ENDMARKER

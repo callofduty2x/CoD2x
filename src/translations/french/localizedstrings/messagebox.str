@@ -1,0 +1,42 @@
+// French translation of CoD2 messagebox.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LOW_DESKTOP_COLOR_DEPTH
+LANG_FRENCH         "Qualité couleur faible"
+
+REFERENCE           IT_IS_HIGHLY_UNLIKELY
+LANG_FRENCH         "Il est très peu probable qu'un affichage correct de la fenêtre puisse être initialisé avec les couleurs actuelles. Sélectionnez 'OK' pour essayer tout de même. Cliquez sur 'Annuler' si vous souhaitez quitter."
+
+REFERENCE           LOW_MEMORY
+LANG_FRENCH         "Mémoire faible"
+
+REFERENCE           IT_LOOKS_LIKE_YOU_ARE
+LANG_FRENCH         "Votre mémoire virtuelle semble faible. Cela peut provoquer un ralentissement du jeu, voire son arrêt complet. Il est vivement recommandé de fermer toutes les applications avant de lancer Call of Duty. Voulez tout de même lancer Call of Duty ?"
+
+REFERENCE           RECOMMENDED_SETTINGS
+LANG_FRENCH         "Paramètres recommandés mis à jour"
+
+REFERENCE           THE_RECOMMENDED_SETTINGS
+LANG_FRENCH         "Les paramètres recommandés ont été mis à jour depuis la dernière utilisation de Call of Duty. Voulez-vous que le programme se configure automatiquement en fonction des nouveaux paramètres ? Cette option est recommandée pour la plupart des utilisateurs. Les paramètres systèmes seront modifiés mais les commandes resteront identiques."
+
+REFERENCE           HARDWARE_CHANGE_DETECTED
+LANG_FRENCH         "Changement de matériel détecté."
+
+REFERENCE           YOUR_COMPUTER_APPEARS
+LANG_FRENCH         "Votre système a changé depuis la dernière utilisation de Call of Duty. Voulez-vous que le programme se configure automatiquement en fonction du nouveau matériel ? Cette option est recommandée pour la plupart des utilisateurs. Les paramètres systèmes seront modifiés mais les commandes resteront identiques."
+
+REFERENCE           FILE_WRITE_ERROR
+LANG_FRENCH         "Erreur lors de l'écriture du fichier."
+
+REFERENCE           CALL_OF_DUTY_COULDNT
+LANG_FRENCH         "Ecriture de fichier impossible. Le disque dur est peut-être plein."
+
+REFERENCE           IMPROPER_QUIT_DETECTED
+LANG_FRENCH         "Sortie de jeu incorrecte détectée."
+
+REFERENCE           IT_APPEARS_THAT_CALL
+LANG_FRENCH         "Call of Duty ne semble pas avoir été quitté correctement. Voulez-vous démarrer le jeu en mode Sans échec ? Il est conseillé d'opter pour ce choix. Cela affectera vos réglages systèmes, mais non vos commandes."
+
+ENDMARKER

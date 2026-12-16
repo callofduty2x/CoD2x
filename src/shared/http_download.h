@@ -72,33 +72,11 @@ class HttpDownload {
         state = Running;
     }
 
-    // The Location header can be absolute, relative to the scheme, to the host or to the current path
-    static std::string resolveRedirect(const std::string& url, const std::string& location) {
-        // "://" in the query of a relative location does not make it absolute
-        size_t scheme = location.find("://");
-        if (scheme != std::string::npos && location.find_first_of("/?#") == scheme + 1)
-            return location;
-
-        size_t hostStart = url.find("://") + 3;
-        size_t pathStart = url.find_first_of("/?#", hostStart);
-        if (pathStart == std::string::npos)
-            pathStart = url.size();
-
-        if (location.compare(0, 2, "//") == 0)
-            return url.substr(0, hostStart - 2) + location;
-
-        if (!location.empty() && location[0] == '/')
-            return url.substr(0, pathStart) + location;
-
-        size_t pathEnd = url.rfind('/', url.find_first_of("?#", pathStart));
-        if (pathEnd < hostStart)
-            return url.substr(0, pathStart) + "/" + location;
-        return url.substr(0, pathEnd + 1) + location;
-    }
-
     static bool hasMagic(const std::string& path, const char* magic) {
         char buffer[16] = {0};
         size_t length = strlen(magic);
+        if (length > sizeof(buffer))
+            return false;
 
         FILE* f = fopen(path.c_str(), "rb");
         if (!f)
@@ -170,10 +148,13 @@ class HttpDownload {
             std::string redirect;
             fetch(url, f, &redirect);
 
-            if (redirect.empty())
+            if (redirect.empty()) {
                 done = true;
-            else
-                url = resolveRedirect(url, redirect);
+            } else {
+                url = HttpClient::resolve_redirect(url, redirect);
+                if (url.empty())
+                    error = "Invalid redirect";     // only a fragment
+            }
         }
         if (fclose(f) != 0 && error.empty())
             error = "Failed to write the file";

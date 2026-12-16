@@ -1,0 +1,113 @@
+// CoD2x: popup of the Options menu: the color picker of the color boxes.
+
+// CoD2x: Color picker, a popup opened by a color box (ownerdraw 503) for its cvar (ownerdraw_color_picker.cpp). The cvar is
+// set at once while picking; OK keeps it, Cancel and ESC set the value it had when the popup was opened.
+menuDef
+{
+	name cod2x_color_picker
+	fullscreen 0
+	rect 170 128 300 224
+	focusColor GLOBAL_FOCUSED_COLOR
+	style 1
+	border 1
+	popup
+	onESC
+	{
+		exec "colorpicker_cancel";
+		close cod2x_color_picker;
+	}
+	// Window
+	itemDef
+	{
+		rect 0 0 300 224
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .5 .5 .5 .5
+		forecolor 1 1 1 1
+		backcolor 0 0 0 .9
+		visible 1
+		decoration
+	}
+	// Title bar
+	itemDef
+	{
+		rect 2 2 296 22
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .1 .1 .1 .2
+		forecolor 1 1 1 1
+		backcolor 1 1 .3 .3
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@COD2X_PICK_COLOR"
+		style 0
+		textscale .3
+		textstyle 3
+		rect 150 19 0 0
+		textalign 1
+		textalignx 0
+		textaligny 0
+		textfont UI_FONT_NORMAL
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	// The picker: square, hue, opacity (a color with alpha) and the color with the value of the cvar (textscale of the value)
+	itemDef
+	{
+		ownerdraw 504 // UI_OWNERDRAW_COD2X_COLOR_PICKER
+		rect 14 34 272 150
+		textscale .25
+		forecolor 1 1 1 1
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name colorpicker_ok
+		text "@MENU_OK"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 70 194 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor colorpicker_ok backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor colorpicker_ok backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; close cod2x_color_picker; }
+	}
+	itemDef
+	{
+		name colorpicker_cancel
+		text "@MENU_CANCEL"
+		type ITEM_TYPE_BUTTON
+		textscale .3
+		style UI_BUTTON_STYLE
+		textstyle UI_BUTTON_TEXT_STYLE
+		rect 160 194 70 20
+		textalign 1
+		textalignx 35
+		textaligny 15
+		textfont UI_FONT_NORMAL
+		forecolor UI_BUTTON_TEXT_COLOR
+		backcolor UI_BUTTON_BACK_COLOR
+		border UI_BUTTON_BORDER
+		bordercolor UI_BUTTON_BORDER_COLOR
+		visible 1
+		mouseEnter { setitemcolor colorpicker_cancel backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
+		mouseExit { setitemcolor colorpicker_cancel backcolor UI_BUTTON_BACK_COLOR }
+		action { play "mouse_click"; exec "colorpicker_cancel"; close cod2x_color_picker; }
+	}
+}
+// CoD2x: End

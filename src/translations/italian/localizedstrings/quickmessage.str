@@ -1,0 +1,210 @@
+// Italian translation of CoD2 quickmessage.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_ITALIAN        "Messaggio rapido"
+
+REFERENCE           1_COMMANDS
+LANG_ITALIAN        "1. Comandi"
+
+REFERENCE           2_STATEMENTS
+LANG_ITALIAN        "2. Affermazioni"
+
+REFERENCE           3_RESPONSES
+LANG_ITALIAN        "3. Risposte"
+
+REFERENCE           ESC_EXIT
+LANG_ITALIAN        "Esc. Esci"
+
+REFERENCE           1_FOLLOW_ME
+LANG_ITALIAN        "1. Seguitemi!"
+
+REFERENCE           2_MOVE_IN
+LANG_ITALIAN        "2. Avanti!"
+
+REFERENCE           3_FALL_BACK
+LANG_ITALIAN        "3. Ritirata!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_ITALIAN        "4. Fuoco di soppressione!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_ITALIAN        "5. Attacco sul fianco sinistro!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_ITALIAN        "6. Attacco sul fianco destro!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_ITALIAN        "7. Tenere la posizione!"
+
+REFERENCE           8_REGROUP
+LANG_ITALIAN        "8. Radunarsi!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_ITALIAN        "5. Squadra, attacco sul fianco sinistro!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_ITALIAN        "6. Squadra, attacco sul fianco destro!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_ITALIAN        "7. Squadra, difendete questa posizione!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_ITALIAN        "8. Squadra, adunata!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_ITALIAN        "1. Nemico avvistato!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_ITALIAN        "2. Nemico a terra!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_ITALIAN        "3. Sono in posizione."
+
+REFERENCE           4_AREA_SECURE
+LANG_ITALIAN        "4. Area sicura!"
+
+REFERENCE           5_GRENADE
+LANG_ITALIAN        "5. Granata!"
+
+REFERENCE           6_SNIPER
+LANG_ITALIAN        "6. Cecchino!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_ITALIAN        "7. Servono rinforzi!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_ITALIAN        "8. Non sparate!"
+
+REFERENCE           1_YES_SIR
+LANG_ITALIAN        "1. Sissignore!"
+
+REFERENCE           2_NO_SIR
+LANG_ITALIAN        "2. No, signore!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_ITALIAN        "3. Sto arrivando!"
+
+REFERENCE           3_ON_MY_WAY
+LANG_ITALIAN        "3. Vado subito."
+
+REFERENCE           4_SORRY
+LANG_ITALIAN        "4. Mi spiace."
+
+REFERENCE           5_GREAT_SHOT
+LANG_ITALIAN        "5. Che colpo!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_ITALIAN        "6. Ci è voluto parecchio!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_ITALIAN        "7. Sei pazzo?"
+
+REFERENCE           FOLLOW_ME
+LANG_ITALIAN        "Seguitemi!"
+
+REFERENCE           MOVE_IN
+LANG_ITALIAN        "Avanti!"
+
+REFERENCE           FALL_BACK
+LANG_ITALIAN        "Ritirata!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_ITALIAN        "Fuoco di soppressione!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_ITALIAN        "Attacco sul fianco destro!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_ITALIAN        "Attacco sul fianco sinistro!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_ITALIAN        "Tenere la posizione!"
+
+REFERENCE           REGROUP
+LANG_ITALIAN        "Radunarsi!"
+
+REFERENCE           STICK_TOGETHER
+LANG_ITALIAN        "Restate uniti!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_ITALIAN        "Squadra, attacco sul fianco destro!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_ITALIAN        "Squadra, attacco sul fianco sinistro!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_ITALIAN        "Squadra, difendete questa posizione!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_ITALIAN        "Squadra, adunata!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_ITALIAN        "Squadra, restate uniti!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_ITALIAN        "Nemico avvistato!"
+
+REFERENCE           ENEMY_DOWN
+LANG_ITALIAN        "Nemico a terra!"
+
+REFERENCE           IM_IN_POSITION
+LANG_ITALIAN        "Sono in posizione."
+
+REFERENCE           AREA_SECURE
+LANG_ITALIAN        "Area sicura!"
+
+REFERENCE           GRENADE
+LANG_ITALIAN        "Granata!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_ITALIAN        "Granata nemica!"
+
+REFERENCE           SNIPER
+LANG_ITALIAN        "Cecchino!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_ITALIAN        "Servono rinforzi!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_ITALIAN        "Non sparate!"
+
+REFERENCE           YES_SIR
+LANG_ITALIAN        "Sissignore!"
+
+REFERENCE           NO_SIR
+LANG_ITALIAN        "No, signore!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_ITALIAN        "Sto arrivando!"
+
+REFERENCE           ON_MY_WAY
+LANG_ITALIAN        "Vado subito."
+
+REFERENCE           SORRY
+LANG_ITALIAN        "Mi spiace."
+
+REFERENCE           GREAT_SHOT
+LANG_ITALIAN        "Che colpo!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_ITALIAN        "Ti ci è voluto parecchio!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_ITALIAN        "Ci è voluto parecchio!"
+
+REFERENCE           YOURE_CRAZY
+LANG_ITALIAN        "Sei pazzo!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_ITALIAN        "Sei completamente pazzo?"
+
+REFERENCE           YOURE_NUTS
+LANG_ITALIAN        "Sei impazzito!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_ITALIAN        "Sei pazzo?"
+
+ENDMARKER

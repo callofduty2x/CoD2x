@@ -3,15 +3,16 @@
 #include <windows.h>
 
 #include "shared.h"
+#include "chat.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/animation.h"
+#include "../shared/game.h"
 
 
 
 #define clientState                   (*((clientState_e*)0x00609fe0))
-#define sv_cheats                     (*((dvar_t**)0x00c5c5cc))
 #define cg_thirdperson                (*((dvar_t**)0x014b5bdc))
 #define cg_thirdPersonAngle           (*((dvar_t**)0x0166e024))
 #define cg_thirdPersonRange           (*((dvar_t**)0x0166baa0))
@@ -19,8 +20,6 @@
 dvar_t* cg_thirdPersonMode;
 dvar_t* cl_hideServerIp;
 bool cgame_hideServerIp = false; // cl_hideServerIp or sv_hideServerIp of the connected server, updated every frame
-
-extern dvar_t* g_cod2x;
 
 int cgame_clientStateLast = -1;
 bool cgame_demoPlayingLast = false;
@@ -57,6 +56,55 @@ void Cmd_Increase_Decrease() {
     }
 }
 
+/**
+ * echo <text> - prints the text to the console and, when in game, to the game messages (only for this player).
+ * $(name) is replaced by the value of the dvar, bool dvars as "on" / "off", an unknown dvar as "?", so a menu or
+ * bind can report a change:
+ *   toggle cg_fov; echo ^3FOV is now ^1$(cg_fov)
+ * The arguments are joined by one space (the tokenizer drops the original spacing).
+ */
+void cgame_cmdEcho() {
+    char text[1024] = "";
+    for (int i = 1; i < Cmd_Argc(); i++) {
+        if (i > 1) strncat(text, " ", sizeof(text) - strlen(text) - 1);
+        strncat(text, Cmd_Argv(i), sizeof(text) - strlen(text) - 1);
+    }
+
+    char out[1024];
+    size_t len = 0;
+    for (const char* p = text; *p && len < sizeof(out) - 1; ) {
+        const char* end = (p[0] == '$' && p[1] == '(') ? strchr(p + 2, ')') : NULL;
+        if (end == NULL) {
+            out[len++] = *p++;
+            continue;
+        }
+
+        char name[64];
+        size_t nameLen = end - (p + 2);
+        if (nameLen >= sizeof(name)) nameLen = sizeof(name) - 1;
+        memcpy(name, p + 2, nameLen);
+        name[nameLen] = '\0';
+
+        dvar_t* dvar = Dvar_GetDvarByName(name);
+        const char* value = "";
+        if (dvar == NULL)
+            value = "?";
+        else if (dvar->type == DVAR_TYPE_BOOL)
+            value = dvar->value.boolean ? "on" : "off";
+        else
+            value = Dvar_ValueToString(dvar, dvar->value);
+
+        len += snprintf(out + len, sizeof(out) - len, "%s", value);
+        if (len > sizeof(out) - 1) len = sizeof(out) - 1;
+        p = end + 1;
+    }
+    out[len] = '\0';
+
+    Com_Printf("%s\n", out);
+    if (clientState == CLIENT_STATE_ACTIVE)
+        CG_GameMessage(out);
+}
+
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void cgame_init() {
 
@@ -67,12 +115,13 @@ void cgame_init() {
     cg_thirdPersonMode = Dvar_RegisterInt("cg_thirdPersonMode", 0, 0, 1, (enum dvarFlags_e)(DVAR_CHEAT | DVAR_CHANGEABLE_RESET));
 
     // Hide IP addresses for streaming - the server address on the scoreboard and IP addresses in all drawn texts
-    // (console, menus, the connect command while typing), see Text_HideIpAddresses in text.cpp.
+    // (console, menus, the connect command while typing), see text_hideIpAddresses in text.cpp.
     // The server can enforce the same with sv_hideServerIp while the client is connected, no matter this setting.
     cl_hideServerIp = Dvar_RegisterBool("cl_hideServerIp", false, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
     Cmd_AddCommand("increase", Cmd_Increase_Decrease);
     Cmd_AddCommand("decrease", Cmd_Increase_Decrease);
+    Cmd_AddCommand("echo", cgame_cmdEcho);
 }
 
 
@@ -111,6 +160,9 @@ void cgame_frame() {
 
         // Fix animation time from crouch to stand since version 1.4.3.x
         animation_changeFix(g_cod2x->value.integer >= 3);
+
+        // A name with '%' is sent again since version 1.4.7.x, as the percent sign the server takes
+        chat_serverChanged();
     }
 
 
@@ -152,10 +204,6 @@ void CG_RegisterItems() {
 }
 
 
-
-void CG_TraceCapsule(trace_t *result, const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int skipNumber, int mask) {
-    ASM_CALL(RETURN_VOID, 0x004de690, 7, PUSH(result), PUSH(start), PUSH(mins), PUSH(maxs), PUSH(end), PUSH(skipNumber), PUSH(mask));
-}
 
 void CG_OffsetThirdPersonView( void ) {
 

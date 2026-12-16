@@ -1,0 +1,138 @@
+// Czech translation of CoD2 cgame.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_CZECH          "Není možné hlasově komunikovat jako divák."
+
+REFERENCE           SPECTATOR
+LANG_CZECH          "DIVÁK"
+
+REFERENCE           COMPLAINTFILED
+LANG_CZECH          "Tvoje stížnost byla zaznamenána"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_CZECH          "Stížnost zamítnuta"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_CZECH          "Hostitel serveru si nemůže stěžovat na"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_CZECH          "Dle hostitele serveru jsi byl zabijákem spoluhráčů"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_CZECH          "Podat stížnost proti hráči &&1 za týmové zabíjení?"
+
+REFERENCE           PRESSYESNO
+LANG_CZECH          "Pro ANO stiskni '&&1, pro NE '&&2'"
+
+REFERENCE           VOTE
+LANG_CZECH          "HLASOVÁNÍ "
+
+REFERENCE           YES
+LANG_CZECH          "ANO"
+
+REFERENCE           NO
+LANG_CZECH          "NE"
+
+REFERENCE           FOLLOWING
+LANG_CZECH          "Sleduješ hráče"
+
+REFERENCE           YOUKILLED
+LANG_CZECH          "Zabil jsi hráče &&1"
+
+REFERENCE           TEAMMATE
+LANG_CZECH          "SPOLUHRÁČ"
+
+REFERENCE           UNKNOWN
+LANG_CZECH          "neznámý"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_CZECH          "Úkoly mise"
+
+REFERENCE           PAUSED
+LANG_CZECH          "Pozastaveno"
+
+REFERENCE           PLAYERRENAMES
+LANG_CZECH          "se přejmenoval na"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_CZECH          "Připojení přerušeno"
+
+REFERENCE           SB_PLAYER
+LANG_CZECH          "&&1 hráč"
+
+REFERENCE           SB_PLAYERS
+LANG_CZECH          "&&1"
+
+REFERENCE           SPECTATORS
+LANG_CZECH          "Diváci"
+
+REFERENCE           SB_SCORE
+LANG_CZECH          "Skóre"
+
+REFERENCE           SB_DEATHS
+LANG_CZECH          "Úmrtí"
+
+REFERENCE           SB_PING
+LANG_CZECH          "Odezva"
+
+REFERENCE           FOR
+LANG_CZECH          "pro"
+
+REFERENCE           DIED
+LANG_CZECH          "zemřel"
+
+REFERENCE           MELEE
+LANG_CZECH          "rvačka"
+
+REFERENCE           SUICIDE
+LANG_CZECH          "sebevražda"
+
+REFERENCE           FALLING
+LANG_CZECH          "pád"
+
+REFERENCE           CRUSH
+LANG_CZECH          "rozdrcen"
+
+REFERENCE           DROWN
+LANG_CZECH          "utopen"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_CZECH          "Čekání na server, než načte novou mapu"
+
+REFERENCE           HEAD_SHOT
+LANG_CZECH          "střelba do hlavy"
+
+REFERENCE           PRONE_BLOCKED
+LANG_CZECH          "Není možné si lehnout"
+
+REFERENCE           HEALTH
+LANG_CZECH          "Zdraví"
+
+REFERENCE           LISTENSERVER
+LANG_CZECH          "Server naslouchá"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_CZECH          "Tuto zbraň nelze přepnout na alternativní režim střelby."
+
+REFERENCE           YOUWEREKILLED
+LANG_CZECH          "Byl jsi zabit hráčem &&1"
+
+REFERENCE           NOW_SAVING
+LANG_CZECH          "Ukládání ..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_CZECH          "Uložit a odejít"
+
+REFERENCE           SAVE_WARNING
+LANG_CZECH          "Pokud hru nyní uložíš, přijdeš o veškerý postup,\nkterého jsi dosáhl od posledního kontrolního bodu.\n\nPokračovat v uložení?"
+
+REFERENCE           RESTART_WARNING
+LANG_CZECH          "Pokud budeš hru restartovat, přijdeš o\nveškerý postup, kterého jsi dosáhl\nv této misi.\n\nPokračovat v restartu?"
+
+REFERENCE           SAVE_VICTORY
+LANG_CZECH          "Přeješ si nyní uložit vlastní pozici ve hře?"
+
+ENDMARKER

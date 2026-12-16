@@ -1,0 +1,267 @@
+// Turkish translation of CoD2 game.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_TURKISH        "Hedefler güncellendi."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_TURKISH        "Hedef tamamlandı."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_TURKISH        "Hedef başarısız."
+
+REFERENCE           MISSIONFAILED
+LANG_TURKISH        "Görev Başarısız"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_TURKISH        "Farklı türde el bombası almak için el bombaların seçili olmalı."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_TURKISH        "Farklı bir tabanca almak için tabancan seçili olmalı."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_TURKISH        "Farklı bir ana silah almak için bir ana silahın seçili olmalı."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_TURKISH        "Farklı türde sis bombası almak için sis bombaların seçili olmalı."
+
+REFERENCE           PICKUP_AMMO
+LANG_TURKISH        "Cephane alındı: &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_TURKISH        "Daha fazla cephane taşıyamazsın: &&1"
+
+REFERENCE           PICKUP_HEALTH
+LANG_TURKISH        "&&1 sağlık alındı."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_TURKISH        "Zorluk: Acemi"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_TURKISH        "Zorluk: Asker"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_TURKISH        "Zorluk: Tecrübeli"
+
+REFERENCE           DIFFICULTY_FU
+LANG_TURKISH        "Zorluk: Kıdemli"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_TURKISH        "Zorluk: Bilinmiyor"
+
+REFERENCE           HEALTH
+LANG_TURKISH        "Sağlık"
+
+REFERENCE           LEVELTIME
+LANG_TURKISH        "Bölüm Süresi"
+
+REFERENCE           BADCLIENTSLOT
+LANG_TURKISH        "Hatalı istemci yuvası:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_TURKISH        "İstemci etkin değil: &&1"
+
+REFERENCE           USERNOTONSERVER
+LANG_TURKISH        "Kullanıcı sunucuda değil: &&1"
+
+REFERENCE           CALLEDAVOTE
+LANG_TURKISH        "&&1 bir oylama başlattı."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_TURKISH        "İstemci sunucuda değil."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_TURKISH        "Hakkında şikayet yapıldı. (Atılmana kalan: &&1)"
+
+REFERENCE           WARNING
+LANG_TURKISH        "UYARI"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_TURKISH        "çok fazla şikayet nedeniyle atıldı."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_TURKISH        "Devam eden bir oylama yok."
+
+REFERENCE           VOTEALREADYCAST
+LANG_TURKISH        "Zaten oy verdin."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_TURKISH        "İzleyiciyken oy veremezsin."
+
+REFERENCE           VOTECAST
+LANG_TURKISH        "Oy verildi."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_TURKISH        "Bu sunucuda oylama etkin değil."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_TURKISH        "Zaten devam eden bir oylama var."
+
+REFERENCE           MAXVOTESCALLED
+LANG_TURKISH        "Başlatabileceğin en fazla oylama sayısına ulaştın."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_TURKISH        "İzleyiciyken oylama başlatamazsın."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_TURKISH        "Geçersiz oylama komutu."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_TURKISH        "Oylama komutları:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_TURKISH        "Geçersiz oyun modu."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_TURKISH        "nextmap ayarlanmamış."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_TURKISH        "Bu sunucuda hileler etkin değil."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_TURKISH        "Bu komutu kullanmak için hayatta olmalısın."
+
+REFERENCE           USAGE
+LANG_TURKISH        "kullanım"
+
+REFERENCE           CHANGEDTO
+LANG_TURKISH        "değiştirildi:"
+
+REFERENCE           SERVER
+LANG_TURKISH        "Sunucu"
+
+REFERENCE           VOICECHATIGNORED
+LANG_TURKISH        "Sesli sohbet yok sayıldı"
+
+REFERENCE           SPAMPROTECT
+LANG_TURKISH        "Spam Koruması"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_TURKISH        "Yerinde kal."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_TURKISH        "Bu mevziyi tut."
+
+REFERENCE           GC_COMEHERE
+LANG_TURKISH        "Buraya gel."
+
+REFERENCE           GC_COVERME
+LANG_TURKISH        "Beni koru."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_TURKISH        "Burayı koru."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_TURKISH        "Ara ve yok et."
+
+REFERENCE           GC_REPORT
+LANG_TURKISH        "Rapor ver."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_TURKISH        "Bilinmeyen komut: &&1"
+
+REFERENCE           GODMODE_ON
+LANG_TURKISH        "godmode AÇIK"
+
+REFERENCE           GODMODE_OFF
+LANG_TURKISH        "godmode KAPALI"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_TURKISH        "demigod mode AÇIK"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_TURKISH        "demigod mode KAPALI"
+
+REFERENCE           NOTARGETON
+LANG_TURKISH        "notarget AÇIK"
+
+REFERENCE           NOTARGETOFF
+LANG_TURKISH        "notarget KAPALI"
+
+REFERENCE           NOCLIPON
+LANG_TURKISH        "noclip AÇIK"
+
+REFERENCE           NOCLIPOFF
+LANG_TURKISH        "noclip KAPALI"
+
+REFERENCE           UFOON
+LANG_TURKISH        "ufomode AÇIK"
+
+REFERENCE           UFOOFF
+LANG_TURKISH        "ufomode KAPALI"
+
+REFERENCE           VOTEFAILED
+LANG_TURKISH        "Oylama reddedildi."
+
+REFERENCE           VOTEPASSED
+LANG_TURKISH        "Oylama kabul edildi."
+
+REFERENCE           ALLIES
+LANG_TURKISH        "Müttefikler"
+
+REFERENCE           AXIS
+LANG_TURKISH        "Mihver"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_TURKISH        "Cephane alındı: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_TURKISH        "Oyun Modu: "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_TURKISH        "Haritayı Yeniden Başlat"
+
+REFERENCE           VOTE_MAP
+LANG_TURKISH        "Harita: "
+
+REFERENCE           VOTE_NEXTMAP
+LANG_TURKISH        "Sonraki Harita"
+
+REFERENCE           VOTE_KICK
+LANG_TURKISH        "Oyuncuyu At: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_TURKISH        "Kayıtlı oyun eski veya bozuk."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_TURKISH        "Oylama oyun modunu veya haritayı değiştirmez."
+
+REFERENCE           SPECTATOR
+LANG_TURKISH        "İzleyici"
+
+REFERENCE           DEAD
+LANG_TURKISH        "Ölü"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_TURKISH        "Yetersiz boş disk alanı.\n\nLütfen oyunun bulunduğu sürücüde en az 5 MB boş alan aç."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_TURKISH        "Uyarı: Hareketsizlik nedeniyle atılmak üzeresin."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_TURKISH        "Hareketsizlik nedeniyle sunucudan atıldın."
+
+REFERENCE           INVALIDPASSWORD
+LANG_TURKISH        "Geçersiz Şifre."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_TURKISH        "Kayıt cihazına erişilemiyor. Lütfen geçerli bir Kullanıcı Profilin olduğundan emin ol (Xbox Live hesabı. Xenon Launcher'da 'Tools' bölümünü kullan)."
+
+REFERENCE           GET_TO_COVER
+LANG_TURKISH        "Yaralandın. Siper al!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_TURKISH        "Call of Duty 2 Kayıtlı Oyun"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_TURKISH        "Bellek cihazından okunamıyor. Lütfen cihazın doğru takıldığını kontrol et."
+
+REFERENCE           STAND_BLOCKED
+LANG_TURKISH        "Burada Ayağa Kalkılamaz"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_TURKISH        "Burada Çömelinemez"
+
+ENDMARKER

@@ -1,0 +1,210 @@
+// Spanish translation of CoD2 quickmessage.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_SPANISH        "Mensaje rápido"
+
+REFERENCE           1_COMMANDS
+LANG_SPANISH        "1. Órdenes"
+
+REFERENCE           2_STATEMENTS
+LANG_SPANISH        "2. Comunicados"
+
+REFERENCE           3_RESPONSES
+LANG_SPANISH        "3. Respuestas"
+
+REFERENCE           ESC_EXIT
+LANG_SPANISH        "Esc. Salir"
+
+REFERENCE           1_FOLLOW_ME
+LANG_SPANISH        "1. ¡Seguidme!"
+
+REFERENCE           2_MOVE_IN
+LANG_SPANISH        "2. ¡Avanzad!"
+
+REFERENCE           3_FALL_BACK
+LANG_SPANISH        "3. ¡Retirada!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_SPANISH        "4. ¡Fuego de contención!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_SPANISH        "5. ¡Atacad el flanco izquierdo!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_SPANISH        "6. ¡Atacad el flanco derecho!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_SPANISH        "7. ¡Mantén esta posición!"
+
+REFERENCE           8_REGROUP
+LANG_SPANISH        "8. ¡Reagrupaos!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_SPANISH        "5. ¡Pelotón, atacad el flanco izquierdo!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_SPANISH        "6. ¡Pelotón, atacad el flanco derecho!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_SPANISH        "7. ¡Pelotón, mantened esta posición!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_SPANISH        "8. ¡Pelotón, reagrupaos!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_SPANISH        "1. ¡Enemigo avistado!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_SPANISH        "2. ¡Enemigo abatido!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_SPANISH        "3. Estoy en posición."
+
+REFERENCE           4_AREA_SECURE
+LANG_SPANISH        "4. ¡Zona asegurada!"
+
+REFERENCE           5_GRENADE
+LANG_SPANISH        "5. ¡Granada!"
+
+REFERENCE           6_SNIPER
+LANG_SPANISH        "6. ¡Francotirador!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_SPANISH        "7. ¡Necesito refuerzos!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_SPANISH        "8. ¡Alto el fuego!"
+
+REFERENCE           1_YES_SIR
+LANG_SPANISH        "1. ¡Sí, señor!"
+
+REFERENCE           2_NO_SIR
+LANG_SPANISH        "2. ¡No, señor!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_SPANISH        "3. Estoy en camino."
+
+REFERENCE           3_ON_MY_WAY
+LANG_SPANISH        "3. Estoy en camino."
+
+REFERENCE           4_SORRY
+LANG_SPANISH        "4. Lo siento."
+
+REFERENCE           5_GREAT_SHOT
+LANG_SPANISH        "5. ¡Gran tiro!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_SPANISH        "6. ¡Sí que has tardado!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_SPANISH        "7. ¿Estás loco?"
+
+REFERENCE           FOLLOW_ME
+LANG_SPANISH        "¡Sígueme!"
+
+REFERENCE           MOVE_IN
+LANG_SPANISH        "¡Avanzad!"
+
+REFERENCE           FALL_BACK
+LANG_SPANISH        "¡Retirada!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_SPANISH        "¡Fuego de contención!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_SPANISH        "¡Atacad el flanco derecho!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_SPANISH        "¡Atacad el flanco izquierdo!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_SPANISH        "¡Mantén esta posición!"
+
+REFERENCE           REGROUP
+LANG_SPANISH        "¡Reagrupaos!"
+
+REFERENCE           STICK_TOGETHER
+LANG_SPANISH        "¡No se separen!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_SPANISH        "¡Pelotón, atacad el flanco derecho!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_SPANISH        "¡Pelotón, atacad el flanco izquierdo!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_SPANISH        "¡Pelotón, mantened esta posición!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_SPANISH        "¡Pelotón, reagrupaos!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_SPANISH        "¡Pelotón, permaneced juntos!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_SPANISH        "¡Enemigo avistado!"
+
+REFERENCE           ENEMY_DOWN
+LANG_SPANISH        "¡Enemigo abatido!"
+
+REFERENCE           IM_IN_POSITION
+LANG_SPANISH        "Estoy en posición."
+
+REFERENCE           AREA_SECURE
+LANG_SPANISH        "¡Zona asegurada!"
+
+REFERENCE           GRENADE
+LANG_SPANISH        "¡Granada!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_SPANISH        "¡Granada enemiga!"
+
+REFERENCE           SNIPER
+LANG_SPANISH        "¡Francotirador!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_SPANISH        "¡Necesito refuerzos!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_SPANISH        "¡Alto el fuego!"
+
+REFERENCE           YES_SIR
+LANG_SPANISH        "¡Sí, señor!"
+
+REFERENCE           NO_SIR
+LANG_SPANISH        "¡No, señor!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_SPANISH        "Estoy en camino."
+
+REFERENCE           ON_MY_WAY
+LANG_SPANISH        "Estoy en camino."
+
+REFERENCE           SORRY
+LANG_SPANISH        "Lo siento."
+
+REFERENCE           GREAT_SHOT
+LANG_SPANISH        "¡Gran tiro!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_SPANISH        "¡Cuánto has tardado!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_SPANISH        "¡Sí que has tardado!"
+
+REFERENCE           YOURE_CRAZY
+LANG_SPANISH        "¡Estás loco!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_SPANISH        "¿Has perdido la cabeza?"
+
+REFERENCE           YOURE_NUTS
+LANG_SPANISH        "¡Estás chiflado!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_SPANISH        "¿Estás loco?"
+
+ENDMARKER

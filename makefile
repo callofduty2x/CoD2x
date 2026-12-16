@@ -25,11 +25,11 @@ VERSION_MINOR = 4
 # Should be increased only if the changed functionalities that affect both server and client
 # Newer client can connect older server
 # Older client can not connect newer server
-VERSION_PROTOCOL = 6
+VERSION_PROTOCOL = 7
 
 # CoD2x patch version
 # Should be increased when new version is released and the changes are backward compatible
-VERSION_PATCH = 9
+VERSION_PATCH = 1
 
 # CoD2x test version (e.g. -test.1)
 VERSION_TEST = -test.1
@@ -46,6 +46,13 @@ print-version:
 	@echo $(VERSION)
 
 
+# The Windows recipes are cmd commands (del, move, >nul, \ in paths). Run from Git Bash, make would use its sh:
+# the build would go to "buildwin-Debug" and ">nul" would create a file "nul" in the repo.
+ifeq ($(OS),Windows_NT)
+SHELL := cmd.exe
+endif
+
+
 # ========================================================================================================
 # Directories and Files
 # ========================================================================================================
@@ -60,7 +67,7 @@ endif
 CMAKE = cmake
 
 # Windows settings
-WIN_BUILD_DIR = build\win-$(BUILD_TYPE)
+WIN_BUILD_DIR = build/win-$(BUILD_TYPE)
 WIN_GAME_DIR  = bin\windows
 WIN_GENERATOR = "Ninja"
 WIN_TARGET    = mss32
@@ -256,11 +263,13 @@ ZIP_EXEC = 7za.exe
 
 # IWD number, increase for each new IWD created
 IWD_NUM ?= 01
+# IWD series: iw_CoD2x_ (client assets) or localized_CoD2x_ (the language IWD: make zip_iwd IWD_PREFIX=localized_CoD2x_ IWD_NUM=01)
+IWD_PREFIX ?= iw_CoD2x_
 
-IWD_DIR = src/embedded/iw_CoD2x_$(IWD_NUM)
-IWD_FILE = iw_CoD2x_$(IWD_NUM).iwd
+IWD_DIR = src/embedded/$(IWD_PREFIX)$(IWD_NUM)
+IWD_FILE = $(IWD_PREFIX)$(IWD_NUM).iwd
 
 zip_iwd:
 	@echo Zipping files from $(IWD_DIR) into $(IWD_FILE) ...
-	@cd $(IWD_DIR) && if exist "..\$(IWD_FILE)" del "..\$(IWD_FILE)" && $(ZIP_EXEC) a -tzip "..\$(IWD_FILE)" *
+	@cd $(IWD_DIR) && (if exist "..\$(IWD_FILE)" del "..\$(IWD_FILE)") && $(ZIP_EXEC) a -tzip "..\$(IWD_FILE)" *
 	@echo Done: $(IWD_FILE)

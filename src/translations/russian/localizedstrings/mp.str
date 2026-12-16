@@ -1,0 +1,816 @@
+// Russian translation of CoD2 mp.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           KILLCAM
+LANG_RUSSIAN        "ПОКАЗ ГИБЕЛИ"
+
+REFERENCE           ROUNDCAM
+LANG_RUSSIAN        "Общ. камера"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_RUSSIAN        "Начало нового раунда..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_RUSSIAN        "Чтобы пропустить игру, нажмите клавишу атаки."
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_RUSSIAN        "Чтобы пропустить игру, нажмите клавишу использования."
+
+REFERENCE           AMERICAN_FORCES
+LANG_RUSSIAN        "Американцы"
+
+REFERENCE           BRITISH_FORCES
+LANG_RUSSIAN        "Британцы"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_RUSSIAN        "Русские"
+
+REFERENCE           GERMAN_FORCES
+LANG_RUSSIAN        "Немцы"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_RUSSIAN        "Карабин М1А1 - запрещенное оружие."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_RUSSIAN        "Винтовка М1 'Гаранд' - запрещенное оружие."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_RUSSIAN        "Автомат Томпсона - запрещенное оружие."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_RUSSIAN        "Винтовка BAR - запрещенное оружие."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_RUSSIAN        "Винтовка 'Спрингфилд' - запрещенное оружие."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_RUSSIAN        "Винтовка 'Ли-Энфильд' - запрещенное оружие."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_RUSSIAN        "Пистолет-пулемет 'Стен' - запрещенное оружие."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_RUSSIAN        "Пулемет 'Брен' - запрещенное оружие."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_RUSSIAN        "Винтовка 'Спрингфилд' - запрещенное оружие."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_RUSSIAN        "Винтовка Мосина - запрещенное оружие."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_RUSSIAN        "ППШ - запрещенное оружие."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_RUSSIAN        "Винтовка Мосина - запрещенное оружие."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_RUSSIAN        "Карабин Kar98k - запрещенное оружие."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_RUSSIAN        "Автомат MP-40 - запрещенное оружие."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_RUSSIAN        "Автомат MP-44 - запрещенное оружие."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_RUSSIAN        "Карабин Kar98k - запрещенное оружие."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_RUSSIAN        "Фаустпатрон - запрещенное оружие."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_RUSSIAN        "'Панцершрек' - запрещенное оружие."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_RUSSIAN        "Базука M9 - запрещенное оружие."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_RUSSIAN        "Пулемет Браунинга - запрещенное оружие."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_RUSSIAN        "Помповое ружье M1897 - запрещенное оружие."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_RUSSIAN        "Автомат М3 - запрещенное оружие."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_RUSSIAN        "Ручной пулемет Дегтярева - запрещенное оружие."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_RUSSIAN        "Выбрано неизвестное оружие."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_RUSSIAN        "Чтобы возродиться, нажмите клавишу атаки."
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_RUSSIAN        "Чтобы возродиться, нажмите клавишу использования."
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_RUSSIAN        "Чтобы возродиться, нажмите [[{+activate}]]."
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_RUSSIAN        "Чтобы пропустить игру, нажмите [[{+activate}]]."
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_RUSSIAN        "Чтобы возродиться, нажмите [[{+usereload}]]."
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_RUSSIAN        "Чтобы пропустить игру, нажмите [[{+usereload}]]."
+
+REFERENCE           CONNECTED
+LANG_RUSSIAN        "Игрок &&1 подключен."
+
+REFERENCE           DISCONNECTED
+LANG_RUSSIAN        "Игрок &&1 отключен."
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_RUSSIAN        "Достигнут макс. счет."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_RUSSIAN        "Сыграно заданное число раундов."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_RUSSIAN        "Время истекло."
+
+REFERENCE           ALLIES_WIN
+LANG_RUSSIAN        "Союзники победили!"
+
+REFERENCE           AXIS_WIN
+LANG_RUSSIAN        "Силы Оси победили!"
+
+REFERENCE           WINS
+LANG_RUSSIAN        "&&1 - победитель!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_RUSSIAN        "Ничья!"
+
+REFERENCE           JOINED_ALLIES
+LANG_RUSSIAN        "Игрок &&1 сражается на стороне Союзников."
+
+REFERENCE           JOINED_AXIS
+LANG_RUSSIAN        "Игрок &&1 сражается на стороне сил Оси."
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_RUSSIAN        "Не стреляйте в своих!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_RUSSIAN        "Вы возродитесь среди Союзников в следующем раунде, у вас будет &&1."
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_RUSSIAN        "Вы возродитесь среди Союзников в следующем раунде, у вас будет &&1."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_RUSSIAN        "Вы возродитесь среди бойцов Оси в следующем раунде, у вас будет &&1."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_RUSSIAN        "Вы возродитесь среди бойцов Оси в следующем раунде, у вас будет &&1."
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_RUSSIAN        "Вы возродитесь и присоединитесь к команде (&&1)."
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_RUSSIAN        "Вы возродитесь и присоединитесь к команде (&&1)."
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_RUSSIAN        "Когда вы возродитесь среди Союзников, у вас будет &&1."
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_RUSSIAN        "Когда вы возродитесь среди Союзников, у вас будет &&1."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_RUSSIAN        "Когда вы возродитесь среди бойцов Оси, у вас будет &&1."
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_RUSSIAN        "Когда вы возродитесь среди бойцов Оси, у вас будет &&1."
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_RUSSIAN        "В следующем раунде команды будут уравнены по числу бойцов."
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_RUSSIAN        "Через &&1 сек. команды будут уравнены по числу бойцов."
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_RUSSIAN        "Автораспределение по командам"
+
+REFERENCE           VOTE_CALLED
+LANG_RUSSIAN        "Голосование:  "
+
+REFERENCE           VOTE_YES
+LANG_RUSSIAN        "(F1)  Да:  "
+
+REFERENCE           VOTE_NO
+LANG_RUSSIAN        "(F2) Нет:  "
+
+REFERENCE           NEUTRAL
+LANG_RUSSIAN        "Воздержалось:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_RUSSIAN        "Перезагрузка карты"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_RUSSIAN        "Следующая карта"
+
+REFERENCE           PERCENT
+LANG_RUSSIAN        "- &&1%"
+
+REFERENCE           CALLEDAVOTE
+LANG_RUSSIAN        "&&1 предложил голосование."
+
+REFERENCE           VOTECAST
+LANG_RUSSIAN        "Голосование завершено."
+
+REFERENCE           VOTEPASSED
+LANG_RUSSIAN        "Голосование прошло."
+
+REFERENCE           VOTEFAILED
+LANG_RUSSIAN        "Голосование не удалось."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_RUSSIAN        "Зрители не могут организовывать голосование."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_RUSSIAN        "Зрители не могут участвовать в голосовании."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_RUSSIAN        "В данный момент голосование не проводится."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_RUSSIAN        "Голосование уже идет."
+
+REFERENCE           MAXVOTESCALLED
+LANG_RUSSIAN        "Вы набрали максимальное количество голосов."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_RUSSIAN        "Неверный тип игры."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_RUSSIAN        "Неверное голосование."
+
+REFERENCE           VOTECOMMANDS
+LANG_RUSSIAN        "Команды голосования: map_restart, map_rotate, map <mapname>, g_gametype <typename>, typemap <typename> <mapname>, kick <player>, clientkick <clientnum>, tempBanUser <player>, tempBanClient <clientNum>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_RUSSIAN        "Смена карты: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_RUSSIAN        "Тип игры: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_RUSSIAN        "Исключить игрока: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_RUSSIAN        "Временно запретить доступ: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_RUSSIAN        "Этой карты на сервере нет."
+
+REFERENCE           PRIVATE
+LANG_RUSSIAN        "Рядовой"
+
+REFERENCE           CORPORAL
+LANG_RUSSIAN        "Капрал"
+
+REFERENCE           SERGEANT
+LANG_RUSSIAN        "Сержант"
+
+REFERENCE           LIEUTENANT
+LANG_RUSSIAN        "Лейтенант"
+
+REFERENCE           CAPTAIN
+LANG_RUSSIAN        "Капитан"
+
+REFERENCE           MAJOR
+LANG_RUSSIAN        "Майор"
+
+REFERENCE           COLONEL
+LANG_RUSSIAN        "Полковник"
+
+REFERENCE           GENERAL
+LANG_RUSSIAN        "Генерал"
+
+REFERENCE           UNKNOWN
+LANG_RUSSIAN        "Неизвестно"
+
+REFERENCE           X2
+LANG_RUSSIAN        "X2"
+
+REFERENCE           X3
+LANG_RUSSIAN        "X3"
+
+REFERENCE           FIRSTSQUAD
+LANG_RUSSIAN        "Отряд 1"
+
+REFERENCE           SECONDSQUAD
+LANG_RUSSIAN        "Отряд 2"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_RUSSIAN        "Яркий момент"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_RUSSIAN        "Враг убит из пистолета"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_RUSSIAN        "Враг убит в рукопашной"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_RUSSIAN        "Выстрел с расстояния"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_RUSSIAN        "Решающий удар!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_RUSSIAN        "Выстрел в голову"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_RUSSIAN        "Последний выстрел"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_RUSSIAN        "Убито сразу несколько врагов"
+
+REFERENCE           BEACON
+LANG_RUSSIAN        "Маяк"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_RUSSIAN        "Захватите маяк (желтая звезда) и доставьте его в поместье (синий квадрат)."
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_RUSSIAN        "Защищайте маяк (желтая звезда) и не дайте силам Оси доставить его в поместье (синий квадрат)."
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_RUSSIAN        "Силы Оси: захватите маяк (желтая звезда) и доставьте его в поместье (синий квадрат).\nСоюзники: защищайте маяк (желтая звезда) и не дайте силам Оси доставить его в поместье (синий квадрат)."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_RUSSIAN        "Вы перешли в команду немцев для равенства сил."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_RUSSIAN        "Вы перешли в команду британцев для равенства сил."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_RUSSIAN        "Вы перешли в команду русских для равенства сил."
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_RUSSIAN        "Вы перешли в команду американцев для равенства сил."
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_RUSSIAN        "Присоединение к команде немцев сделает бой неравным. Присоединитесь к другой команде (&&1)."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_RUSSIAN        "Присоединение к команде русских сделает бой неравным. Присоединитесь к команде немцев."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_RUSSIAN        "Присоединение к команде британцев сделает бой неравным. Присоединитесь к команде немцев."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_RUSSIAN        "Присоединение к команде американцев сделает бой неравным. Присоединитесь к команде немцев."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_RUSSIAN        "Присоединение к команде немцев сделает бой неравным."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_RUSSIAN        "Присоединение к другой команде (&&1) сделает бой неравным. Присоединитесь к команде немцев."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_RUSSIAN        "Присоединение к другой команде (&&1) сделает бой неравным."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_RUSSIAN        "Захватите карту (желтая звезда) и доставьте ее к воротам фермы (синий квадрат)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_RUSSIAN        "Защитите карту (желтая звезда) и не дайте Союзникам доставить ее к воротам фермы (синий квадрат)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_RUSSIAN        "Союзники: захватите карту (желтая звезда) и доставьте ее к воротам фермы (синий квадрат).\nБойцы Оси: защитите карту (желтая звезда) и не дайте Союзникам доставить ее к воротам фермы (синий квадрат)."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_RUSSIAN        "Захватите карту, находящуюся у немцев.\nДоставьте ее к воротам фермы.\nНа компасе местонахождение карты отмечено желтой звездой.\nВорота фермы отмечены синим квадратом."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_RUSSIAN        "Защитите карту от Союзников.\nНе дайте Союзникам доставить ее к воротам фермы.\nНа компасе местонахождение карты отмечено желтой звездой.\nВорота фермы отмечены синим квадратом."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_RUSSIAN        "Уничтожьте других бойцов."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_RUSSIAN        "Уничтожьте бойцов Оси."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_RUSSIAN        "Уничтожьте бойцов Союзников."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_RUSSIAN        "Союзники: уничтожьте бойцов Оси.\nСилы Оси: уничтожьте бойцов Союзников."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_RUSSIAN        "Бойцы Оси уничтожили штаб Союзников"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_RUSSIAN        "Союзники уничтожили штаб Оси"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_RUSSIAN        "Союзники захватили штаб"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_RUSSIAN        "Войска Оси захватили штаб"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_RUSSIAN        "Захватите вражеский флаг, принесите его на свою базу и коснитесь им своего флага. Победное количество флагов: &&1."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_RUSSIAN        "Заслужите очки, похитив вражеский флаг и коснувшись им своего флага на своей базе."
+
+REFERENCE           OBJ_TEXT
+LANG_RUSSIAN        "Очки начисляются за уничтожение вражеских штабов, а также за захват и удержание нейтральных штабов в течение 2 минут. Для победы команда должна набрать &&1 очков."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_RUSSIAN        "Очки начисляются за уничтожение вражеских штабов, а также за захват и удержание нейтральных штабов в течение 2 минут."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_RUSSIAN        "Вы получаете очки за уничтожение других игроков. Первый игрок, получивший &&1 очков выиграет."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_RUSSIAN        "Заработайте очки уничтожением других игроков."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_RUSSIAN        "Вы получаете очки за уничтожение других игроков. Первая комамнда, получившая &&1 очков выиграет."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_RUSSIAN        "Заработайте очки уничтожением врагов."
+
+REFERENCE           REINFORCEMENTS
+LANG_RUSSIAN        "Подкрепления: &&1 сек."
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_RUSSIAN        "Подкрепление: &&1."
+
+REFERENCE           INSTANT
+LANG_RUSSIAN        "немедленно"
+
+REFERENCE           SCORED_ALLIES
+LANG_RUSSIAN        "Союзники: &&1!"
+
+REFERENCE           SCORED_AXIS
+LANG_RUSSIAN        "Силы Оси: &&1!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_RUSSIAN        "Организуем штаб"
+
+REFERENCE           DESTROYING_HQ
+LANG_RUSSIAN        "Уничтожаем штаб"
+
+REFERENCE           LOSING_HQ
+LANG_RUSSIAN        "Потеря штаба!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_RUSSIAN        "Макс. время удержания радиопередатчика (&&1): &&2 мин. &&3 сек."
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_RUSSIAN        "&&1 удержали штаб!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_RUSSIAN        "Макс. время удержания радиопередатчика (&&1): &&2 сек."
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_RUSSIAN        "Макс. время удержания радиопередатчика (Союзники): &&1 мин."
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_RUSSIAN        "Макс. время удержания радиопередатчика (бойцы Оси): &&1 мин."
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_RUSSIAN        "Возродиться "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_RUSSIAN        "Для возрождения нужен штаб."
+
+REFERENCE           MATCHSTARTING
+LANG_RUSSIAN        "Начало игры"
+
+REFERENCE           MATCHRESUMING
+LANG_RUSSIAN        "Продолжение игры"
+
+REFERENCE           ROUNDDRAW
+LANG_RUSSIAN        "Ничья"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_RUSSIAN        "Союзники выполнили задание."
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_RUSSIAN        "Силы Оси выполнили задание."
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_RUSSIAN        "Союзники уничтожены."
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_RUSSIAN        "Силы Оси уничтожены."
+
+REFERENCE           TIMEHASEXPIRED
+LANG_RUSSIAN        "Время вышло."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_RUSSIAN        "Взрывчатка установлена."
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_RUSSIAN        "Взрывчатка обезврежена."
+
+REFERENCE           OBJ_ATTACKERS
+LANG_RUSSIAN        "Уничтожьте объект А или Б при помощи взрывчатки. Для победы команда должна набрать &&1 очков."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_RUSSIAN        "Уничтожьте объект А или В, заложив взрывчатку."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_RUSSIAN        "Защитите объекты А и Б. Если противник заминирует объект, вы должны немедленно обезвредить взрывчатку. Для победы команда должна набрать &&1 очков."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_RUSSIAN        "Защитите объекты А и Б от уничтожения. Если взрывчатка все же будет заложена, обезвредьте ее до взрыва."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_RUSSIAN        "Союзники: уничтожьте объект А или Б при помощи взрывчатки.\n\nБойцы Оси: защитите объекты А и Б. Если противник заминирует объект, немедленно разминируйте его."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_RUSSIAN        "Союзники: защитите объекты А и Б. Если противник заминирует объект, немедленно разминируйте его.\n\nБойцы Оси: уничтожьте объект А или Б при помощи взрывчатки."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_RUSSIAN        "Союзники удержали объект."
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_RUSSIAN        "Силы Оси удержали объект."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_RUSSIAN        "Союзники захватили объект."
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_RUSSIAN        "Силы Оси захватили объект."
+
+REFERENCE           ALLIESWINMATCH
+LANG_RUSSIAN        "Союзники победили!"
+
+REFERENCE           AXISWINMATCH
+LANG_RUSSIAN        "Силы Оси победили!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_RUSSIAN        "Захват объекта..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_RUSSIAN        "Враг пытается захватить объект!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_RUSSIAN        "Атакуйте объект, удерживаемый силами Оси!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_RUSSIAN        "Защищайте объект от сил Оси!"
+
+REFERENCE           AXIS_ATTACK
+LANG_RUSSIAN        "Атакуйте объект, удерживаемый силами Союзников!"
+
+REFERENCE           AXIS_DEFEND
+LANG_RUSSIAN        "Защищайте объект от Союзников."
+
+REFERENCE           WAITING_MATCH
+LANG_RUSSIAN        "Ожидание начала игры."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_RUSSIAN        "Вы - командир отряда Союзников!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_RUSSIAN        "Вы - командир отряда Оси!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_RUSSIAN        "%s - командир вашего отряда."
+
+REFERENCE           LEFT_PLAYS
+LANG_RUSSIAN        "Лев. игры"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_RUSSIAN        "Ср. игры"
+
+REFERENCE           RIGHT_PLAYS
+LANG_RUSSIAN        "Прав. игры"
+
+REFERENCE           ALL_PLAYS
+LANG_RUSSIAN        "Все игры"
+
+REFERENCE           PREV_PLAY
+LANG_RUSSIAN        "Предыдущая игра"
+
+REFERENCE           NEXT_PLAY
+LANG_RUSSIAN        "Следующая игра"
+
+REFERENCE           THIS_PLAY
+LANG_RUSSIAN        "Выбрать эту игру"
+
+REFERENCE           EDIT_PLAY
+LANG_RUSSIAN        "Редактировать игру"
+
+REFERENCE           NEW_PLAY
+LANG_RUSSIAN        "Новая игра"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_RUSSIAN        "Нов. лев. игра"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_RUSSIAN        "Нов. ср. игра"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_RUSSIAN        "Нов. прав. игра"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_RUSSIAN        "Отменить новую игру"
+
+REFERENCE           NEXT_SQUAD
+LANG_RUSSIAN        "Следующий отряд"
+
+REFERENCE           PREV_SQUAD
+LANG_RUSSIAN        "Предыдущий отряд"
+
+REFERENCE           ADD_SQUAD
+LANG_RUSSIAN        "Добавить отряд"
+
+REFERENCE           DELETE_SQUAD
+LANG_RUSSIAN        "Удалить отряд"
+
+REFERENCE           DELETE_YES
+LANG_RUSSIAN        "Подтвердить удаление"
+
+REFERENCE           DELETE_NO
+LANG_RUSSIAN        "Отменить удаление"
+
+REFERENCE           SAVE_PLAY
+LANG_RUSSIAN        "Сохранить игру"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_RUSSIAN        "Задайте маршрут"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_RUSSIAN        "Укажите позицию для передислокации."
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_RUSSIAN        "Укажите позицию для сбора."
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_RUSSIAN        "Укажите позицию для обороны."
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_RUSSIAN        "Удалите последнюю позицию."
+
+REFERENCE           4_PREV_SQUAD
+LANG_RUSSIAN        "Предыдущий отряд."
+
+REFERENCE           5_NEXT_SQUAD
+LANG_RUSSIAN        "Следующий отряд."
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_RUSSIAN        "Отменить изменения в игре."
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_RUSSIAN        "Сохранить изменения в игре."
+
+REFERENCE           RETURN_EDITOR
+LANG_RUSSIAN        "Вернуться к списку заданий."
+
+REFERENCE           PLAY_TYPE
+LANG_RUSSIAN        "Выберите тип игры"
+
+REFERENCE           ATTACK_PLAY
+LANG_RUSSIAN        "Игра (атака)"
+
+REFERENCE           DEFEND_PLAY
+LANG_RUSSIAN        "Игра (оборона)"
+
+REFERENCE           TEAM_TYPE
+LANG_RUSSIAN        "Выберите тип команды"
+
+REFERENCE           UPTEAM
+LANG_RUSSIAN        "Союзники"
+
+REFERENCE           DOWNTEAM
+LANG_RUSSIAN        "Страны Оси"
+
+REFERENCE           CHOOSE_OBJ
+LANG_RUSSIAN        "Выберите цель"
+
+REFERENCE           PREV_OBJ
+LANG_RUSSIAN        "Предыдущая цель"
+
+REFERENCE           NEXT_OBJ
+LANG_RUSSIAN        "Следующая цель"
+
+REFERENCE           THIS_OBJ
+LANG_RUSSIAN        "Эта цель"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_RUSSIAN        "Нет игр с нападением"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_RUSSIAN        "Нет игр с обороной"
+
+REFERENCE           LEFT_SQUAD
+LANG_RUSSIAN        "Левый фланг"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_RUSSIAN        "Лобовая атака"
+
+REFERENCE           RIGHT_SQUAD
+LANG_RUSSIAN        "Правый фланг"
+
+REFERENCE           ONE_SQUAD
+LANG_RUSSIAN        "Один отряд"
+
+REFERENCE           TWO_SQUADS
+LANG_RUSSIAN        "Два отряда"
+
+REFERENCE           THREE_SQUADS
+LANG_RUSSIAN        "Три отряда"
+
+REFERENCE           LEFT_MIDDLE
+LANG_RUSSIAN        "Левый в центре"
+
+REFERENCE           PINCER
+LANG_RUSSIAN        "Щипцы"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_RUSSIAN        "Правый средний"
+
+REFERENCE           RALLY_REACHED
+LANG_RUSSIAN        "Точка сбора достигнута."
+
+REFERENCE           DEFEND_AREA
+LANG_RUSSIAN        "Защищайте эту позицию"
+
+REFERENCE           BACK
+LANG_RUSSIAN        "Назад"
+
+REFERENCE           CLOSE
+LANG_RUSSIAN        "Закрыть"
+
+REFERENCE           WAITING_RESUME
+LANG_RUSSIAN        "Ожидание игроков для продолжения игры"
+
+REFERENCE           CANT_SWITCH
+LANG_RUSSIAN        "Команду нельзя сменить до начала раунда."
+
+REFERENCE           JOINED_AUTO
+LANG_RUSSIAN        "Игрок %s встанет во главе отряда в начале игры."
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_RUSSIAN        "В следующем раунде вы присоединитесь к отряду 1."
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_RUSSIAN        "В следующем раунде вы присоединитесь к отряду 1."
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_RUSSIAN        "В следующем раунде вы автоматически встанете во главе отряда."
+
+REFERENCE           JOINED_ONE
+LANG_RUSSIAN        "Игрок %s сражается в составе первого отряда."
+
+REFERENCE           JOINED_TWO
+LANG_RUSSIAN        "Игрок %s сражается в составе второго отряда."
+
+REFERENCE           RANK_REQUIRED
+LANG_RUSSIAN        "Требуемый рейтинг для этого оружия: %s."
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_RUSSIAN        "Пригл. вкл./выкл."
+
+REFERENCE           MUTED
+LANG_RUSSIAN        "Приглушен"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_RUSSIAN        "Захватите штаб и защитите его."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_RUSSIAN        "Захватите вражеский флаг."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_RUSSIAN        "Уничтожьте объект."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_RUSSIAN        "Защитите объект."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_RUSSIAN        "Уничтожьте противника."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_RUSSIAN        "Уничтожьте противника."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_RUSSIAN        "Вражеский флаг завачен!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_RUSSIAN        "Ваш флаг захвачен"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_RUSSIAN        "Ваш флаг возвращен"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_RUSSIAN        "Ваш флаг взят!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_RUSSIAN        "Вражеский флаг взят!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_RUSSIAN        "Рация снова возникает через &&1 секунд"
+
+ENDMARKER

@@ -1,0 +1,169 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_FRENCH         "Ralliez la ligne de défense de la rue Solechnaya."
+LANG_GERMAN         "Stoßen Sie zur Verteidigungslinie in der Solechnaya-Straße vor."
+LANG_ITALIAN        "Raggiungi la linea difensiva presso via Solechnaya."
+LANG_SPANISH        "Reúnete con la línea de defensa de la calle Solechnaya."
+LANG_RUSSIAN        "Найдите на Солнечной улице обороняющихся бойцов."
+LANG_POLISH         "Dotrzyj do pozycji obronnych na stacji Sołecznaja."
+LANG_CZECH          "Setkej se s obrannou linií na ulici Solechnaya."
+LANG_ENGLISH        "Rendezvous with the defensive line at Solechnaya St."
+
+REFERENCE           OBJ_2
+LANG_FRENCH         "Repoussez l'assaut allemand."
+LANG_GERMAN         "Drängen Sie den deutschen Angriff zurück."
+LANG_ITALIAN        "Respingi l'attacco tedesco."
+LANG_SPANISH        "Repele el ataque alemán."
+LANG_RUSSIAN        "Отразите немецкую атаку."
+LANG_POLISH         "Odeprzyj niemieckie natarcie."
+LANG_CZECH          "Odraz německý útok."
+LANG_ENGLISH        "Repulse the German attack."
+
+REFERENCE           OBJ_3
+LANG_FRENCH         "Emparez-vous de la position fortifiée allemande de l'autre côté du croisement."
+LANG_GERMAN         "Beseitigen Sie die deutsche Stellung auf der anderen Seite der Kreuzung."
+LANG_ITALIAN        "Neutralizza la postazione tedesca dall'altra parte dell'intersezione."
+LANG_SPANISH        "Despeja el punto fuerte alemán del otro extremo de la intersección."
+LANG_RUSSIAN        "Подавите немецкую огневую точку на дальней стороне перекрестка."
+LANG_POLISH         "Oczyść punkty niemieckiego oporu na skrzyżowaniu."
+LANG_CZECH          "Vyčisti německé stanoviště na protější straně."
+LANG_ENGLISH        "Clear out the German hardpoint on the far side of the intersection."
+
+REFERENCE           OBJ_4
+LANG_FRENCH         "Présentez-vous au lieutenant Leonov."
+LANG_GERMAN         "Erstatten Sie Lt. Leonov Bericht."
+LANG_ITALIAN        "Fai rapporto al tenente Leonov."
+LANG_SPANISH        "Preséntate ante el teniente Leonov."
+LANG_RUSSIAN        "Доложите лейтенанту Леонову."
+LANG_POLISH         "Zamelduj się u porucznika Leonowa."
+LANG_CZECH          "Ohlas se poručíku Leonovi."
+LANG_ENGLISH        "Report to Lt. Leonov."
+
+REFERENCE           OBJ_5
+LANG_FRENCH         "Demandez à l'ingénieur de vous confier des explosifs."
+LANG_GERMAN         "Holen Sie sich Sprengladungen vom Pionier."
+LANG_ITALIAN        "Fatti consegnare gli esplosivi dall'ingegnere."
+LANG_SPANISH        "Obtén explosivos del ingeniero."
+LANG_RUSSIAN        "Возьмите взрывчатку у сапера."
+LANG_POLISH         "Weź ładunki od sapera."
+LANG_CZECH          "Získej od ženistů nálože ."
+LANG_ENGLISH        "Obtain explosives from the engineer."
+
+REFERENCE           OBJ_6A
+LANG_FRENCH         "Posez des explosifs dans tout le bâtiment. "
+LANG_GERMAN         "Platzieren Sie Sprengladungen im Gebäude."
+LANG_ITALIAN        "Piazza gli esplosivi per tutto l'edificio."
+LANG_SPANISH        "Coloca explosivos por todo el edificio."
+LANG_RUSSIAN        "Заложите взрывчатку в здании. "
+LANG_POLISH         "Podłóż ładunki w budynku. "
+LANG_CZECH          "Umísti nálože v budovách."
+LANG_ENGLISH        "Plant explosives throughout the building."
+
+REFERENCE           OBJ_6
+LANG_FRENCH         "Posez des explosifs dans tout le bâtiment. [Il en reste &&1]"
+LANG_GERMAN         "Platzieren Sie Sprengladungen im Gebäude [&&1 übrig]."
+LANG_ITALIAN        "Piazza gli esplosivi per tutto l'edificio. [ancora &&1]"
+LANG_SPANISH        "Coloca explosivos por todo el edificio. [&&1 restantes]"
+LANG_RUSSIAN        "Заложите взрывчатку в здании. [Осталось: &&1.]"
+LANG_POLISH         "Podłóż ładunki w budynku. [Pozostało: &&1]"
+LANG_CZECH          "Umísti nálože v budovách. [zbývá &&1]"
+LANG_ENGLISH        "Plant explosives throughout the building. [&&1 remaining]"
+
+REFERENCE           OBJ_7
+LANG_FRENCH         "Mettez-vous à distance de sécurité."
+LANG_GERMAN         "Gehen Sie auf Sicherheitsabstand."
+LANG_ITALIAN        "Allontanati a una distanza di sicurezza."
+LANG_SPANISH        "Ponte a una distancia segura."
+LANG_RUSSIAN        "Отойдите на безопасное расстояние."
+LANG_POLISH         "Odejdź na bezpieczną odległość."
+LANG_CZECH          "Skryj se v bezpečné vzdálenosti."
+LANG_ENGLISH        "Get to a safe distance."
+
+REFERENCE           OBJ_HINT_COMMISSAR
+LANG_FRENCH         "Votre objectif est indiqué par une étoile jaune sur la boussole."
+LANG_GERMAN         "Ihr Ziel wird durch den goldenen Stern auf dem Kompass angezeigt."
+LANG_ITALIAN        "Il tuo obiettivo è indicato da una stella gialla sulla bussola."
+LANG_SPANISH        "Tu objetivo aparece indicado mediante una estrella amarilla en la brújula."
+LANG_RUSSIAN        "Ваша цель обозначена желтой звездой на компасе."
+LANG_POLISH         "Twój cel pokazuje żółta gwiazdka na kompasie."
+LANG_CZECH          "Tvůj úkol je označen žlutou hvězdou na kompasu."
+LANG_ENGLISH        "Your objective is indicated by the yellow star on the compass."
+
+REFERENCE           OBJ_HINT_GET_EXPLOSIVES
+LANG_FRENCH         "Obtenez des explosifs d'un homme du Génie en suivant l'étoile jaune sur la boussole."
+LANG_GERMAN         "Holen Sie von einem Pionier Ladungen, indem Sie zum goldenen Stern auf dem Kompass laufen."
+LANG_ITALIAN        "Prendi l'esplosivo da un geniere. Segui semplicemente la stella gialla sulla bussola."
+LANG_SPANISH        "Consigue los explosivos de un ingeniero siguiendo la estrella amarilla de la brújula."
+LANG_RUSSIAN        "Возьмите взрывчатку и сапера, его положение обозначено на компасе желтой звездой."
+LANG_POLISH         "Weź ładunki od sapera, podążając w kierunku żółtej gwiazdki na kompasie."
+LANG_CZECH          "Získej výbušniny od ženistů, označuje je žlutá hvězda na kompasu."
+LANG_ENGLISH        "Get the explosives from an engineer, by following the yellow star on the compass."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES
+LANG_FRENCH         "Placez les explosif sur votre objectif, indiqué par une étoile jaune sur la boussole."
+LANG_GERMAN         "Platzieren Sie die Ladungen bei Ihrem Ziel, den goldenen Sternen auf dem Kompass."
+LANG_ITALIAN        "Posiziona l'esplosivo sull'obiettivo, la stella gialla sulla bussola."
+LANG_SPANISH        "Coloca los explosivos en tu objetivo, las estrellas amarillas de la brújula."
+LANG_RUSSIAN        "Заложите заряды в точке, обозначенной желтой звездой на вашем компасе."
+LANG_POLISH         "Podłóż ładunki pod cel, żółte gwiazdki na kompasie."
+LANG_CZECH          "Umísti výbušniny dle zadaných úkolů - žluté hvězdy na kompase."
+LANG_ENGLISH        "Plant the explosives at your objective, the yellow stars on the compass."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_PLURAL
+LANG_FRENCH         "Les explosifs ne sont pas votre objectif. Les étoiles jaunes sur la boussole vous indique vos objectifs."
+LANG_GERMAN         "Diese Ladung ist nicht Ihr Ziel. Die goldenen Sterne zeigen Ihre Ziele an."
+LANG_ITALIAN        "Questi esplosivi non sono il tuo obiettivo. Raggiungi le stelle gialle sulla bussola."
+LANG_SPANISH        "Esos explosivos no son tu objetivo. Las estrellas amarillas de la brújula señalan tu objetivo."
+LANG_RUSSIAN        "Эта взрывчатка - не ваша цель. Ваши цели обозначены желтыми звездами на вашем компасе."
+LANG_POLISH         "Te ładunki nie są twoim celem. Twój cel wskazują żółte gwiazdki na kompasie."
+LANG_CZECH          "Tyto výbušniny nejsou tvým úkolem. Žlutá hvězda na kompasu označuje tvůj úkol."
+LANG_ENGLISH        "These explosives are not your objective. The yellow stars on the compass indicate your objective."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_SINGULAR
+LANG_FRENCH         "Les explosifs ne sont pas votre objectif. L'étoile jaune sur la boussole vous indique votre objectif."
+LANG_GERMAN         "Diese Ladung ist nicht Ihr Ziel. Der goldene Stern zeigt Ihr Ziel an."
+LANG_ITALIAN        "Questi esplosivi non sono il tuo obiettivo. Raggiungi la stella gialla sulla bussola."
+LANG_SPANISH        "Esos explosivos no son tu objetivo. La estrella amarilla de la brújula señala tu objetivo."
+LANG_RUSSIAN        "Эта взрывчатка - не ваша цель. Ваша цель обозначена желтой звездой на вашем компасе."
+LANG_POLISH         "Te ładunki nie są twoim celem. Twój cel wskazują żółte gwiazdki na kompasie."
+LANG_CZECH          "Tyto výbušniny nejsou tvým úkolem. Žlutá hvězda na kompasu označuje tvoje úkoly."
+LANG_ENGLISH        "These explosives are not your objective. The yellow star on the compass indicates your objective."
+
+REFERENCE           OBJ_HINT_HEIGHT_BELOW
+LANG_FRENCH         "Votre objectif peut parfois se trouver à l'étage sous l'étoile."
+LANG_GERMAN         "Manchmal befindet sich ein Ziel auch auf der Etage darunter."
+LANG_ITALIAN        "Ogni tanto l'obiettivo può essere al piano inferiore della stella."
+LANG_SPANISH        "A veces tu objetivo puede encontrarse una planta por debajo de la estrella."
+LANG_RUSSIAN        "Иногда ваша цель расположена на этаже ниже звезды."
+LANG_POLISH         "Czasem cel znajduje się na piętrze, pod gwiazdką."
+LANG_CZECH          "Někdy se tvé úkoly nacházejí v podzemí - tam, kde jsou označeny hvězdou."
+LANG_ENGLISH        "Sometimes your objective is located on the floor below the star."
+
+REFERENCE           OBJ_HINT_HEIGHT_ABOVE
+LANG_FRENCH         "Votre objectif peut parfois se trouver à l'étage au-dessus de l'étoile."
+LANG_GERMAN         "Manchmal befindet sich ein Ziel auch auf der Etage darüber."
+LANG_ITALIAN        "Ogni tanto l'obiettivo può essere al piano superiore della stella."
+LANG_SPANISH        "A veces tu objetivo puede encontrarse una planta por encima de la estrella."
+LANG_RUSSIAN        "Иногда ваша цель расположена на этаже выше звезды."
+LANG_POLISH         "Czasem cel znajduje się na piętrze, ponad gwiazdką."
+LANG_CZECH          "Někdy se tvé úkoly nacházejí v patře - tam, kde jsou označeny hvězdou."
+LANG_ENGLISH        "Sometimes your objective is located on the floor above the star."
+
+
+ENDMARKER
+
+

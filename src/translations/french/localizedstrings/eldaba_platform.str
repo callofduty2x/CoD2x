@@ -1,0 +1,30 @@
+// French translation of CoD2 eldaba_platform.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           HINTSTR_USERADIO
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour contacter la flotte par radio."
+
+REFERENCE           HINTSTR_DOCUMENTS
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour prendre les documents."
+
+REFERENCE           OBJ_DOCKS1
+LANG_FRENCH         "Eliminez les servants de l'artillerie navale allemande sur les quais. [Il en reste &&1]"
+
+REFERENCE           OBJ_DOCKS2
+LANG_FRENCH         "Eliminez les servants de l'artillerie navale allemande sur les quais."
+
+REFERENCE           OBJ_COM
+LANG_FRENCH         "Donnez le signal à la flotte depuis la station radio."
+
+REFERENCE           OBJ_HQ
+LANG_FRENCH         "Fouillez le Q.G. allemand à la recherche de dépêches imprimées."
+
+REFERENCE           OBJ_PRICE
+LANG_FRENCH         "Ralliez les quais pour faire votre rapport au Capitaine Price."
+
+REFERENCE           OBJ_HINT
+LANG_FRENCH         "L'étoile jaune sur votre boussole indique \nvotre objectif actuel."
+
+ENDMARKER

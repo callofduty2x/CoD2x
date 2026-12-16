@@ -1,0 +1,72 @@
+// Slovenian translation of CoD2 script.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_SLOVENIAN      "Izdal si domovino!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_SLOVENIAN      "Streljanja na lastne vojake ne bomo dopuščali!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_SLOVENIAN      "Streljanja na lastne vojake ne bomo dopuščali!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_SLOVENIAN      "Ustrelil si soigralca!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_SLOVENIAN      "Zvezda na kompasu označuje tvoj naslednji cilj"
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_SLOVENIAN      "Uniči protiletalske tanke Flakpanzer. [preostalo: &&1]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_SLOVENIAN      "Poročaj stotniku Foleyju na križišču."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_SLOVENIAN      "Teh vrat ni mogoče odpreti. Zaprtih vrat ti nikoli ni treba odpirati."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_SLOVENIAN      "EKSPLOZIV POSTAVLJEN. UMAKNI SE!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_SLOVENIAN      "Če želiš pobrati strelivo iz drugega orožja, stopi blizu njega ali ga poglej in pritisni UPORABI [&&1]."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_SLOVENIAN      "Med nagibanjem se premikaš počasneje."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_SLOVENIAN      "Več granat ne moreš nositi."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_SLOVENIAN      "Pobral si nekaj granat Stielhandgranate."
+
+REFERENCE           GLOWING_MARKER
+LANG_SLOVENIAN      "Poišči svetlečo oznako na nemškem protiletalskem vozilu."
+
+REFERENCE           CLEARBUILDING
+LANG_SLOVENIAN      "Očisti stavbo z mitraljezi."
+
+REFERENCE           TAKELEFTFLANK
+LANG_SLOVENIAN      "Zavzemi levi bok."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_SLOVENIAN      "Klikni STRELJAJ za preskok."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_SLOVENIAN      "Uporabi protitankovsko orožje Panzerfaust za bunkerjem in uniči tanke."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_SLOVENIAN      "Predaleč si od radiotelegrafista, da bi lahko klical topništvo."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_SLOVENIAN      "Odstrani posadke topov Flak 88."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_SLOVENIAN      "Odstrani posadke topov Flak 88. [preostalo: &&1]"
+
+REFERENCE           GRENADE_DEATH
+LANG_SLOVENIAN      "Ubila te je granata.\nPazi na kazalnik nevarnosti granate."
+
+ENDMARKER

@@ -1,0 +1,330 @@
+// Dutch translation of CoD2 mpui.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MAIN_MENU
+LANG_DUTCH          "Hoofdmenu"
+
+REFERENCE           WEAPON
+LANG_DUTCH          "Wapen"
+
+REFERENCE           VIEW_MAP
+LANG_DUTCH          "Map bekijken"
+
+REFERENCE           CALL_VOTE
+LANG_DUTCH          "Stemming starten"
+
+REFERENCE           AUTOASSIGN
+LANG_DUTCH          "Automatisch"
+
+REFERENCE           AMERICAN
+LANG_DUTCH          "Amerikanen"
+
+REFERENCE           BRITISH
+LANG_DUTCH          "Britten"
+
+REFERENCE           RUSSIAN
+LANG_DUTCH          "Russen"
+
+REFERENCE           GERMAN
+LANG_DUTCH          "Duitsers"
+
+REFERENCE           SPECTATE
+LANG_DUTCH          "Toekijken"
+
+REFERENCE           M1A1_CARBINE
+LANG_DUTCH          "M1A1-karabijn"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_DUTCH          "Lee-Enfield met kijker"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_DUTCH          "Mosin-Nagant met kijker"
+
+REFERENCE           SCOPED_KAR98K
+LANG_DUTCH          "Kar98k met kijker"
+
+REFERENCE           1_AMERICAN
+LANG_DUTCH          "1. Amerikanen"
+
+REFERENCE           2_AMERICAN
+LANG_DUTCH          "2. Amerikanen"
+
+REFERENCE           1_BRITISH
+LANG_DUTCH          "1. Britten"
+
+REFERENCE           2_BRITISH
+LANG_DUTCH          "2. Britten"
+
+REFERENCE           1_RUSSIAN
+LANG_DUTCH          "1. Russen"
+
+REFERENCE           2_RUSSIAN
+LANG_DUTCH          "2. Russen"
+
+REFERENCE           2_GERMAN
+LANG_DUTCH          "2. Duitsers"
+
+REFERENCE           3_GERMAN
+LANG_DUTCH          "3. Duitsers"
+
+REFERENCE           1_AUTOASSIGN
+LANG_DUTCH          "1. Automatisch"
+
+REFERENCE           2_AUTOASSIGN
+LANG_DUTCH          "2. Automatisch"
+
+REFERENCE           3_AUTOASSIGN
+LANG_DUTCH          "3. Automatisch"
+
+REFERENCE           2_SPECTATE
+LANG_DUTCH          "2. Toekijken"
+
+REFERENCE           4_SPECTATE
+LANG_DUTCH          "4. Toekijken"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_DUTCH          "1. M1A1-karabijn"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_DUTCH          "2. M1A1-karabijn"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_DUTCH          "3. M1A1-karabijn"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_DUTCH          "5. M1A1-karabijn"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_DUTCH          "4. Lee-Enfield met kijker"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_DUTCH          "3. Mosin-Nagant met kijker"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_DUTCH          "4. Mosin-Nagant met kijker"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_DUTCH          "7. Mosin-Nagant met kijker"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_DUTCH          "4. Kar98k met kijker"
+
+REFERENCE           CHANGE_MAP
+LANG_DUTCH          "Map wijzigen"
+
+REFERENCE           3_CHANGE_MAP
+LANG_DUTCH          "3. Map wijzigen"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_DUTCH          "Spelmodus/map wijzigen"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_DUTCH          "4. Spelmodus/map wijzigen"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_DUTCH          "Spelmodus wijzigen"
+
+REFERENCE           KICK_PLAYER
+LANG_DUTCH          "Speler kicken"
+
+REFERENCE           5_KICK_PLAYER
+LANG_DUTCH          "5. Speler kicken"
+
+REFERENCE           OK
+LANG_DUTCH          "OK"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_DUTCH          "Precisie:\nSchade:\nMobiliteit:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_DUTCH          "De M1A1-karabijn is een licht en nauwkeurig semi-automatisch geweer. Het mist de stopkracht van grotere geweren, maar dankzij het compacte formaat ben je mobieler."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_DUTCH          "De M1 Garand is een krachtig en nauwkeurig semi-automatisch geweer. Het grootste nadeel is dat de en-bloc-clip niet snel kan worden herladen als hij half leeg is."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_DUTCH          "De Thompson is dodelijk op korte afstand en vuurt de krachtige .45 ACP-patroon af. Hij is berucht onnauwkeurig buiten korte afstand, maar compenseert dat met een hoge vuursnelheid."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_DUTCH          "De Browning Automatic Rifle is een ondersteuningswapen voor de squad, bedoeld om nauwkeurig onderdrukkingsvuur op vijandelijke posities te leggen. Hij is het meest effectief als je ligt."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_DUTCH          "Dit is een sluipschuttersgeweer met een kijker met 4x zoom. Het werkt het best als je ligt. Als grendelgeweer heeft het een lage vuursnelheid en wordt het patroon voor patroon herladen."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_DUTCH          "Het Lee-Enfield is een krachtig grendelgeweer dat effectief is op lange afstand. Het bevat tot tien patronen, geladen met twee laadstrips van 5 patronen."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_DUTCH          "De Sten Mark 2 is een 9mm-machinepistool, effectief voor het zuiveren van kamers en loopgraven. Door het lage gewicht en compacte formaat ben je zeer mobiel."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_DUTCH          "De Bren is een uitstekend machinegeweer ter ondersteuning van de squad. Door het grote formaat ben je minder mobiel, maar liggend vuurt hij nauwkeurig automatisch vuur af."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_DUTCH          "Het Mosin-Nagant is een grendelgeweer dat zeer nauwkeurig en krachtig vuurt op lange afstand. De lage vuursnelheid is echter een nadeel in gevechten op korte afstand."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_DUTCH          "Het PPSh41-machinepistool bevat 71 Sovjet-pistoolpatronen en heeft een zeer hoge vuursnelheid. Het is niet effectief op lange afstand en vuurt een relatief zwakke patroon af."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_DUTCH          "Het Mosin-Nagant met kijker is de sluipschuttersversie van het Mosin-Nagant, met een kijker met 4x zoom."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_DUTCH          "Het Kar98k is het standaardgeweer van de Duitse infanterie. Het is nauwkeurig en dodelijk op lange afstand, maar heeft door het grendelmechanisme een lage vuursnelheid."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_DUTCH          "Het MP40-machinepistool is een effectief wapen om kamers te zuiveren. De loop komt relatief weinig omhoog, zelfs bij lange volautomatische salvo's."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_DUTCH          "De MP44 is een aanvalsgeweer dat een unieke 'korte' geweerpatroon afvuurt. Van dichtbij werkt hij als machinepistool, op grotere afstand als geweer."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_DUTCH          "Deze Kar98k-variant gebruikt de ZF-41-kijker. Door de sterke zoom is het beeld het stabielst als je ligt. Door de positie van de kijker wordt patroon voor patroon herladen."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_DUTCH          "De Springfield M1903 is een sluipschuttersgeweer met een kijker met 4x zoom. Als grendelgeweer heeft hij een lage vuursnelheid en wordt hij patroon voor patroon herladen. Hij werkt het best als je ligt."
+
+REFERENCE           TEMPORARY_BAN
+LANG_DUTCH          "Tijdelijke ban"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_DUTCH          "Speler tijdelijk bannen"
+
+REFERENCE           NEXT_MAP
+LANG_DUTCH          "Volgende map"
+
+REFERENCE           2_NEXT_MAP
+LANG_DUTCH          "2. Volgende map"
+
+REFERENCE           NEWREF
+LANG_DUTCH          "Willekeurig"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_DUTCH          "Spelmodus/map wijzigen"
+
+REFERENCE           ON
+LANG_DUTCH          "Aan"
+
+REFERENCE           OFF
+LANG_DUTCH          "Uit"
+
+REFERENCE           REFLECT
+LANG_DUTCH          "Terugkaatsen"
+
+REFERENCE           ENABLE_VOTING
+LANG_DUTCH          "Stemmen inschakelen"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_DUTCH          "Limiet herverbinden"
+
+REFERENCE           RESTART_MAP
+LANG_DUTCH          "Map herstarten"
+
+REFERENCE           1_RESTART_MAP
+LANG_DUTCH          "1. Map herstarten"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_DUTCH          "Wapen als Amerikaan"
+
+REFERENCE           GERMAN_WEAPON
+LANG_DUTCH          "Wapen als Duitser"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_DUTCH          "Wapen als Rus"
+
+REFERENCE           BRITISH_WEAPON
+LANG_DUTCH          "Wapen als Brit"
+
+REFERENCE           PLAYERSUSING
+LANG_DUTCH          "Spelers met dit wapen:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_DUTCH          "Klik om door te gaan"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_DUTCH          "Druk op (A) om door te gaan"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_DUTCH          "Je moet PunkBuster op de client inschakelen om te verbinden met een server met PunkBuster.\nPunkBuster inschakelen en verbinden?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_DUTCH          "Je moet PunkBuster op de client inschakelen voordat je een niet-dedicated server start.\nPunkBuster inschakelen en starten?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_DUTCH          "1. Wapen wisselen"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_DUTCH          "2. Team wisselen"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_DUTCH          "3. Spelers dempen"
+
+REFERENCE           4_CALL_VOTE
+LANG_DUTCH          "4. Stemming starten"
+
+REFERENCE           5_LEAVE_GAME
+LANG_DUTCH          "5. Spel verlaten"
+
+REFERENCE           CHANGE_WEAPON
+LANG_DUTCH          "Wapen wisselen"
+
+REFERENCE           CHANGE_TEAM
+LANG_DUTCH          "Team wisselen"
+
+REFERENCE           LEAVE_GAME
+LANG_DUTCH          "Spel verlaten"
+
+REFERENCE           LEAVE_GAME1
+LANG_DUTCH          "Spel verlaten?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_DUTCH          "Stickindeling:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_DUTCH          "Knopindeling:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_DUTCH          "Kijkgevoeligheid:"
+
+REFERENCE           LOOK_INVERSION
+LANG_DUTCH          "Kijken omkeren:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_DUTCH          "Controllertrilling:"
+
+REFERENCE           END_GAME
+LANG_DUTCH          "Spel beëindigen"
+
+REFERENCE           END_GAME1
+LANG_DUTCH          "Spel beëindigen?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_DUTCH          "Russische wapens"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_DUTCH          "Duitse wapens"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_DUTCH          "Britse wapens"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_DUTCH          "Amerikaanse wapens"
+
+REFERENCE           1_YES
+LANG_DUTCH          "1. Ja"
+
+REFERENCE           2_NO
+LANG_DUTCH          "2. Nee"
+
+REFERENCE           MUTE_PLAYERS
+LANG_DUTCH          "Spelers dempen"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_DUTCH          "Voicechat inschakelen"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_DUTCH          "Voicechat uitschakelen"
+
+ENDMARKER

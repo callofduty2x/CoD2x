@@ -1,0 +1,33 @@
+// Polish translation of CoD2 trainyard.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_REGROUP
+LANG_POLISH         "Dołącz do drugiej drużyny na stacji."
+
+REFERENCE           OBJ_CAPTUREHQ
+LANG_POLISH         "Zajmij sztab wroga w budynku dworca."
+
+REFERENCE           OBJ_DEFENDHQ
+LANG_POLISH         "Broń budynku dworca."
+
+REFERENCE           OBJ_DESTROYTANK
+LANG_POLISH         "Użyj lepkich bomb do zniszczenia czołgu."
+
+REFERENCE           OBJ_HARDPOINT1
+LANG_POLISH         "Oczyść prawdopodobne magazyny nieprzyjaciela."
+
+REFERENCE           OBJ_HARDPOINT2
+LANG_POLISH         "Zlikwiduj wysunięte pozycje wroga."
+
+REFERENCE           OBJ_HARDPOINT3
+LANG_POLISH         "Zlikwiduj stanowisko karabinu maszynowego."
+
+REFERENCE           OBJ_RENDEZVOUS
+LANG_POLISH         "Dołącz do swoich towarzyszy."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_POLISH         "Wiele złotych gwiazdek na kompasie oznacza, że możesz wybrać kolejność realizacji zadań. "
+
+ENDMARKER

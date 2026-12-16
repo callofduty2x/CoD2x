@@ -1,0 +1,84 @@
+// Polish translation of CoD2 platform.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOWNEXTPLAYER
+LANG_POLISH         "- Naciśnij [&&1], aby podążać za następnym graczem"
+
+REFERENCE           FOLLOWPREVIOUSPLAYER
+LANG_POLISH         "- Naciśnij [&&1], aby podążać za poprzednim graczem"
+
+REFERENCE           FOLLOWSTOP
+LANG_POLISH         "Naciśnij [&&1], aby zatrzymać śledzenie"
+
+REFERENCE           STANCEHINT_JUMP
+LANG_POLISH         "Naciśnij [&&1], aby skoczyć"
+
+REFERENCE           STANCEHINT_STAND
+LANG_POLISH         "Naciśnij [&&1], aby wstać"
+
+REFERENCE           STANCEHINT_CROUCH
+LANG_POLISH         "Naciśnij [&&1], aby kucnąć"
+
+REFERENCE           STANCEHINT_PRONE
+LANG_POLISH         "Naciśnij [&&1], aby się położyć"
+
+REFERENCE           SWAPWEAPONS
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby zamienić na"
+
+REFERENCE           MANTLE
+LANG_POLISH         "Naciśnij [&&1], aby"
+
+REFERENCE           HOLD_BREATH
+LANG_POLISH         "Przytrzymaj [&&1], aby ustawić"
+
+REFERENCE           USEFLAK88
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby obsługiwać działko Flak 88"
+
+REFERENCE           PICKUPNEWWEAPON
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby podnieść"
+
+REFERENCE           USEFLAKVIERLING
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby użyć działka Flakvierling"
+
+REFERENCE           USEAION30CAL
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby obsługiwać kaem kalibru .30 cala"
+
+REFERENCE           USEAIONMG42
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby obsługiwać MG42"
+
+REFERENCE           PRESS_TO_SKIP
+LANG_POLISH         "Naciśnij UŻYJ [[{+activate}]], aby pominąć"
+
+REFERENCE           PRESS_TO_SPAWN
+LANG_POLISH         "Naciśnij UŻYJ [[{+activate}]], aby się odrodzić"
+
+REFERENCE           PRESS_TO_RESPAWN
+LANG_POLISH         "Naciśnij UŻYJ [[{+activate}]], aby się odrodzić"
+
+REFERENCE           HOLD_TO_USE
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby użyć"
+
+REFERENCE           HOLD_TO_DROP
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby upuścić"
+
+REFERENCE           HOLD_TO_PLANT_EXPLOSIVES
+LANG_POLISH         "Przytrzymaj UŻYJ [&&1], aby podłożyć ładunek"
+
+REFERENCE           HOLD_TO_DEFUSE_EXPLOSIVES
+LANG_POLISH         "Przytrzymaj UŻYJ [&&1], aby rozbroić ładunki"
+
+REFERENCE           TANK_BINOCULARS
+LANG_POLISH         "Naciśnij [&&1], aby użyć lornetki do obserwacji odległych celów"
+
+REFERENCE           HOLD_1_TO_TURN_THE_BASE
+LANG_POLISH         "Przytrzymaj [&&1], aby kadłub czołgu zrównał się z wieżą."
+
+REFERENCE           PRESS_1_TO_USE_YOUR_BINOCULARS
+LANG_POLISH         "Naciśnij [&&1], aby użyć lornetki"
+
+REFERENCE           WHILE_LOOKING_THROUGH
+LANG_POLISH         "Patrząc przez lornetkę naciśnij UŻYJ[&&1], aby wezwać artylerię."
+
+ENDMARKER

@@ -1,0 +1,108 @@
+// Croatian translation of CoD2 weapon.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SUPPORTGUNNER
+LANG_CROATIAN       "Mitraljezac"
+
+REFERENCE           BREN
+LANG_CROATIAN       "Bren puškomitraljez"
+
+REFERENCE           RIFLEMAN
+LANG_CROATIAN       "Strijelac"
+
+REFERENCE           M1A1CARBINE
+LANG_CROATIAN       "M1A1 karabin"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_CROATIAN       "Mosin-Nagant s optikom"
+
+REFERENCE           SNIPER
+LANG_CROATIAN       "Snajperist"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_CROATIAN       "Strojničar"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_CROATIAN       "Mosin-Nagant municija"
+
+REFERENCE           ARMYENGINEER
+LANG_CROATIAN       "Inženjerac"
+
+REFERENCE           FASTAUTO
+LANG_CROATIAN       "Brza paljba"
+
+REFERENCE           SLOWAUTO
+LANG_CROATIAN       "Spora paljba"
+
+REFERENCE           FULLAUTO
+LANG_CROATIAN       "Rafal"
+
+REFERENCE           SEMIAUTO
+LANG_CROATIAN       "Poluautomatski"
+
+REFERENCE           M2FRAGGRENADE
+LANG_CROATIAN       "M2 rasprskavajuća granata"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_CROATIAN       "MK1 rasprskavajuća granata"
+
+REFERENCE           RUSSIANGRENADE
+LANG_CROATIAN       "RGD-33 granata s drškom"
+
+REFERENCE           SCOPEDKAR98K
+LANG_CROATIAN       "Kar98k s optikom"
+
+REFERENCE           HOLDPIN
+LANG_CROATIAN       "Drži osigurač"
+
+REFERENCE           COOKOFF
+LANG_CROATIAN       "Osigurač izvučen"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_CROATIAN       "Bolničar"
+
+REFERENCE           FRAGGRENADE
+LANG_CROATIAN       "Granata"
+
+REFERENCE           SMOKEGRENADE
+LANG_CROATIAN       "Dimna"
+
+REFERENCE           SHOTGUN
+LANG_CROATIAN       "M1897 sačmarica"
+
+REFERENCE           BINOCULARS
+LANG_CROATIAN       "Dalekozor"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_CROATIAN       "Lee-Enfield s optikom"
+
+REFERENCE           SCOPEDG43
+LANG_CROATIAN       "Gewehr 43 s optikom"
+
+REFERENCE           DEFAULTWEAPON
+LANG_CROATIAN       "Zadano oružje"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_CROATIAN       "AN-M8 dimna granata"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_CROATIAN       "No.77 WP dimna granata"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_CROATIAN       "RGD-1 dimna granata"
+
+REFERENCE           POTATO
+LANG_CROATIAN       "Krumpir"
+
+REFERENCE           NO_AMMO
+LANG_CROATIAN       "Nema municije"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_CROATIAN       "Nema više granata"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_CROATIAN       "Nema više dimnih granata"
+
+ENDMARKER

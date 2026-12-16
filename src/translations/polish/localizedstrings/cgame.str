@@ -1,0 +1,138 @@
+// Polish translation of CoD2 cgame.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_POLISH         "Nie można rozmawiać się będąc widzem."
+
+REFERENCE           SPECTATOR
+LANG_POLISH         "WIDZ"
+
+REFERENCE           COMPLAINTFILED
+LANG_POLISH         "Twoja skarga została przekazana"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_POLISH         "Skarga oddalona"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_POLISH         "Nie można złożyć skargi na hosta serwera"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_POLISH         "Zabił cię host serwera"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_POLISH         "Złożyć skargę na: &&1 za zabijanie sojuszników?"
+
+REFERENCE           PRESSYESNO
+LANG_POLISH         "Naciśnij '&&1' na TAK lub '&&2' na NIE"
+
+REFERENCE           VOTE
+LANG_POLISH         "GŁOSOWANIE"
+
+REFERENCE           YES
+LANG_POLISH         "TAK"
+
+REFERENCE           NO
+LANG_POLISH         "NIE"
+
+REFERENCE           FOLLOWING
+LANG_POLISH         "w ślad za"
+
+REFERENCE           YOUKILLED
+LANG_POLISH         "Zabiłeś: &&1"
+
+REFERENCE           TEAMMATE
+LANG_POLISH         "CZŁONEK DRUŻYNY"
+
+REFERENCE           UNKNOWN
+LANG_POLISH         "nieznany"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_POLISH         "Cele misji"
+
+REFERENCE           PAUSED
+LANG_POLISH         "Pauza"
+
+REFERENCE           PLAYERRENAMES
+LANG_POLISH         "zmieniono nazwę na:"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_POLISH         "Połączenie przerwane"
+
+REFERENCE           SB_PLAYER
+LANG_POLISH         "&&1 gracz"
+
+REFERENCE           SB_PLAYERS
+LANG_POLISH         "&&1 graczy"
+
+REFERENCE           SPECTATORS
+LANG_POLISH         "Widzowie"
+
+REFERENCE           SB_SCORE
+LANG_POLISH         "Wynik"
+
+REFERENCE           SB_DEATHS
+LANG_POLISH         "Zabici"
+
+REFERENCE           FOR
+LANG_POLISH         "za"
+
+REFERENCE           DIED
+LANG_POLISH         "zginął"
+
+REFERENCE           MELEE
+LANG_POLISH         "walka wręcz"
+
+REFERENCE           SUICIDE
+LANG_POLISH         "samobójstwo"
+
+REFERENCE           FALLING
+LANG_POLISH         "upadek"
+
+REFERENCE           CRUSH
+LANG_POLISH         "zgnieciony"
+
+REFERENCE           DROWN
+LANG_POLISH         "utonął"
+
+REFERENCE           SLIME
+LANG_POLISH         "szlam"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_POLISH         "Oczekiwanie na wczytanie mapy na serwer"
+
+REFERENCE           HEAD_SHOT
+LANG_POLISH         "strzał w głowę"
+
+REFERENCE           PRONE_BLOCKED
+LANG_POLISH         "Czołganie zablokowane"
+
+REFERENCE           HEALTH
+LANG_POLISH         "Zdrowie"
+
+REFERENCE           LISTENSERVER
+LANG_POLISH         "Serwer nasłuchujący"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_POLISH         "Ta broń nie ma trybu alternatywnego."
+
+REFERENCE           YOUWEREKILLED
+LANG_POLISH         "Zabity przez: &&1"
+
+REFERENCE           NOW_SAVING
+LANG_POLISH         "Zapisywanie..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_POLISH         "Zapisz i wyjdź"
+
+REFERENCE           SAVE_WARNING
+LANG_POLISH         "Jeśli teraz dokonasz zapisu, stracisz cały postęp \nod ostatniego punktu kontrolnego. \n\nKontynuować zapis?"
+
+REFERENCE           RESTART_WARNING
+LANG_POLISH         "Jeśli teraz zaczniesz od nowa, stracisz \nwszystko, czego już dokonałeś\nw tej misji.\n\nKontynuować?"
+
+REFERENCE           SAVE_VICTORY
+LANG_POLISH         "Chcesz zapisać swoje postępy?"
+
+ENDMARKER

@@ -26,9 +26,13 @@
 #define PMF_BACKWARDS_RUN 		0x80
 #define PMF_SLIDING 			0x200
 #define PMF_MELEE 				0x2000
+#define PMF_BINOCULARS 			0x20000		// looking through the binoculars
 #define PMF_JUMPING 			0x80000
 #define PMF_SPECTATING 			0x1000000
 #define PMF_DISABLEWEAPON 		0x4000000
+
+// pm_type
+#define PM_INTERMISSION 		5
 
 // Player Z offset in 1st person in different stances
 #define PLAYER_STAND_HEIGHT 60
@@ -203,6 +207,24 @@ typedef struct playerState
 	hudElemState hud;
 } playerState_t;
 static_assert((sizeof(playerState_t) == 0x26a8));
+static_assert(offsetof(playerState_t, weaponslots) == 0x554);
+
+enum sessionState_t
+{
+	SESS_STATE_PLAYING,
+	SESS_STATE_DEAD,
+	SESS_STATE_SPECTATOR,
+	SESS_STATE_INTERMISSION
+};
+
+// Game client (gentity_t::client), only the known start: the playerState, the session follows it (ClientEndFrame)
+typedef struct gclient_s
+{
+	playerState_t ps;
+	sessionState_t sessionState;
+} gclient_t;
+static_assert(offsetof(gclient_t, ps) == 0);
+static_assert(offsetof(gclient_t, sessionState) == 0x26a8);
 
 
 
@@ -475,6 +497,18 @@ struct scr_animtree_t
 {
 	struct XAnim_s *anims;
 };
+
+// A sound alias (a row of the soundaliases files), only the fields CoD2x uses. The size is the stride of the aliases of a
+// list in Com_PickSoundAliasFromList (0042e6b0).
+struct snd_alias_t
+{
+	const char *aliasName;          // 0x00
+	char field_04[0x10];
+	float volMin;                   // 0x14 the start volume is random between volMin and volMax (0044d510)
+	float volMax;                   // 0x18
+	char field_1c[0x28];
+};
+static_assert((sizeof(snd_alias_t) == 0x44));
 
 typedef struct snd_alias_list_s
 {

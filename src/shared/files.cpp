@@ -18,7 +18,7 @@
 
 
 #if COD2X_WIN32
-    FileLock file_lockFolder(const std::string& dirPath, const char* name) {
+    FileLock files_lockFolder(const std::string& dirPath, const char* name) {
         // Mutex name can't contain backslashes, use hash of the folder path
         uint32_t hash = 2166136261u;
         for (char c : dirPath) {
@@ -39,13 +39,13 @@
         return (FileLock)mutex;
     }
 
-    void file_unlockFolder(FileLock lock) {
+    void files_unlockFolder(FileLock lock) {
         ReleaseMutex((HANDLE)lock);
         CloseHandle((HANDLE)lock);
     }
 #endif
 #if COD2X_LINUX
-    FileLock file_lockFolder(const std::string& dirPath, const char* name) {
+    FileLock files_lockFolder(const std::string& dirPath, const char* name) {
         (void)name; // each feature locks its own folder
 
         int fd = open(dirPath.c_str(), O_RDONLY);
@@ -59,13 +59,13 @@
         return fd;
     }
 
-    void file_unlockFolder(FileLock lock) {
+    void files_unlockFolder(FileLock lock) {
         close((int)lock); // also releases the lock
     }
 #endif
 
 
-std::string file_getStamp(const char* path) {
+std::string files_getStamp(const char* path) {
     struct stat st;
     if (stat(path, &st) != 0)
         return "";
@@ -73,7 +73,7 @@ std::string file_getStamp(const char* path) {
 }
 
 
-void file_removeOld(const char* directory, const char* prefix, const char* suffix, int maxAgeSeconds) {
+void files_removeOld(const char* directory, const char* prefix, const char* suffix, int maxAgeSeconds) {
     DIR* dir = opendir(directory);
     if (!dir)
         return;
@@ -95,4 +95,21 @@ void file_removeOld(const char* directory, const char* prefix, const char* suffi
             remove(path.c_str());
     }
     closedir(dir);
+}
+
+
+bool files_read(const char* path, size_t maxSize, std::string* out) {
+    out->clear();
+
+    FILE* file = fopen(path, "rb");
+    if (!file)
+        return false;
+
+    char buffer[4096];
+    size_t read;
+    while ((read = fread(buffer, 1, sizeof(buffer), file)) > 0 && out->size() <= maxSize)
+        out->append(buffer, read);
+    bool ok = !ferror(file) && out->size() <= maxSize;
+    fclose(file);
+    return ok;
 }

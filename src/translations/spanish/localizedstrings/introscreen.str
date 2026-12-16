@@ -1,0 +1,309 @@
+// Spanish translation of CoD2 introscreen.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MOSCOW_TITLE
+LANG_SPANISH        ""Instrucción del Ejército rojo""
+
+REFERENCE           MOSCOW_PLACE
+LANG_SPANISH        "U.R.S.S."
+
+REFERENCE           MOSCOW_DATE
+LANG_SPANISH        "17 de diciembre de 1941"
+
+REFERENCE           MOSCOW_INFO
+LANG_SPANISH        "32 kilómetros al oeste de Moscú"
+
+REFERENCE           DECOYTRENCHES_TITLE
+LANG_SPANISH        ""Asalto de distracción""
+
+REFERENCE           DECOYTRENCHES_PLACE
+LANG_SPANISH        "Norte de Egipto"
+
+REFERENCE           DECOYTRENCHES_DATE
+LANG_SPANISH        "29 de octubre de 1942"
+
+REFERENCE           DECOYTRENCHES_INFO
+LANG_SPANISH        "40 kilómetros al sur de El Alamein"
+
+REFERENCE           DECOYTOWN_TITLE
+LANG_SPANISH        ""Defender las líneas""
+
+REFERENCE           DECOYTOWN_PLACE
+LANG_SPANISH        "Norte de Egipto"
+
+REFERENCE           DECOYTOWN_DATE
+LANG_SPANISH        "29 de octubre de 1942"
+
+REFERENCE           DECOYTOWN_INFO
+LANG_SPANISH        "48 kilómetros al sur de El Alamein"
+
+REFERENCE           ELALAMEIN_TITLE
+LANG_SPANISH        ""Operación Sobrecarga""
+
+REFERENCE           ELALAMEIN_PLACE
+LANG_SPANISH        "Norte de Egipto"
+
+REFERENCE           ELALAMEIN_DATE
+LANG_SPANISH        "3 de noviembre de 1942"
+
+REFERENCE           ELALAMEIN_INFO
+LANG_SPANISH        "Cerca de la línea de El Alamein"
+
+REFERENCE           ELDABA_TITLE
+LANG_SPANISH        ""El fin del principio""
+
+REFERENCE           ELDABA_PLACE
+LANG_SPANISH        "El Daba, Egipto"
+
+REFERENCE           ELDABA_DATE
+LANG_SPANISH        "6 de noviembre de 1942"
+
+REFERENCE           ELDABA_INFO
+LANG_SPANISH        "Cerca de la costa mediterránea"
+
+REFERENCE           DEMOLITION_TITLE
+LANG_SPANISH        ""Demolición""
+
+REFERENCE           DEMOLITION_PLACE
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+
+REFERENCE           DEMOLITION_DATE
+LANG_SPANISH        "2 de diciembre de 1942"
+
+REFERENCE           DEMOLITION_INFO
+LANG_SPANISH        "Tres manzanas al norte de la calle Solechnaya"
+
+REFERENCE           TANKHUNT_INFO
+LANG_SPANISH        "13:00 horas"
+
+REFERENCE           TANKHUNT_TITLE
+LANG_SPANISH        ""Repara el cable""
+
+REFERENCE           TANKHUNT_PLACE
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+
+REFERENCE           TANKHUNT_DATE
+LANG_SPANISH        "8 de diciembre de 1942"
+
+REFERENCE           TRAINYARD_TITLE
+LANG_SPANISH        ""El conducto""
+
+REFERENCE           TRAINYARD_PLACE
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+
+REFERENCE           TRAINYARD_DATE
+LANG_SPANISH        "8 de diciembre de 1942"
+
+REFERENCE           TRAINYARD_INFO
+LANG_SPANISH        "200 metros al este de la estación de ferrocarril Nº1"
+
+REFERENCE           DOWNTOWN_ASSAULT_TITLE
+LANG_SPANISH        ""Asalto al centro""
+
+REFERENCE           DOWNTOWN_ASSAULT_PLACE
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+
+REFERENCE           DOWNTOWN_ASSAULT_DATE
+LANG_SPANISH        "15 de enero de 1943"
+
+REFERENCE           DOWNTOWN_ASSAULT_INFO
+LANG_SPANISH        "15:00 horas"
+
+REFERENCE           CITYHALL_TITLE
+LANG_SPANISH        ""El ayuntamiento""
+
+REFERENCE           CITYHALL_PLACE
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+
+REFERENCE           CITYHALL_DATE
+LANG_SPANISH        "15 de enero de 1943"
+
+REFERENCE           CITYHALL_INFO
+LANG_SPANISH        "14:20 horas"
+
+REFERENCE           DOWNTOWN_SNIPER_TITLE
+LANG_SPANISH        ""Camarada francotirador""
+
+REFERENCE           DOWNTOWN_SNIPER_PLACE
+LANG_SPANISH        "Stalingrado, U.R.S.S."
+
+REFERENCE           DOWNTOWN_SNIPER_DATE
+LANG_SPANISH        "15 de enero de 1943"
+
+REFERENCE           DOWNTOWN_SNIPER_INFO
+LANG_SPANISH        "16:30 horas"
+
+REFERENCE           TOUJANE_RIDE_TITLE
+LANG_SPANISH        ""Superados en número y armamento""
+
+REFERENCE           TOUJANE_RIDE_PLACE
+LANG_SPANISH        "Toujane, Túnez"
+
+REFERENCE           TOUJANE_RIDE_DATE
+LANG_SPANISH        "10 de marzo de 1943"
+
+REFERENCE           TOUJANE_RIDE_INFO
+LANG_SPANISH        "18:00 horas"
+
+REFERENCE           TOUJANE_TITLE
+LANG_SPANISH        ""Recuperando terreno perdido""
+
+REFERENCE           TOUJANE_PLACE
+LANG_SPANISH        "Toujane, Túnez"
+
+REFERENCE           TOUJANE_DATE
+LANG_SPANISH        "11 de marzo de 1943"
+
+REFERENCE           TOUJANE_INFO
+LANG_SPANISH        "11:00 horas"
+
+REFERENCE           MATMATA_TITLE
+LANG_SPANISH        ""Asalto a Matmata""
+
+REFERENCE           MATMATA_PLACE
+LANG_SPANISH        "Matmata, Túnez"
+
+REFERENCE           MATMATA_DATE
+LANG_SPANISH        "30 de marzo de 1943"
+
+REFERENCE           LIBYA_TITLE
+LANG_SPANISH        ""Carga de Crusader""
+
+REFERENCE           LIBYA_PLACE
+LANG_SPANISH        "Noroeste de Libia"
+
+REFERENCE           LIBYA_DATE
+LANG_SPANISH        "15 de enero de 1943"
+
+REFERENCE           LIBYA_INFO
+LANG_SPANISH        "257 kilómetros al sureste de Trípoli"
+
+REFERENCE           88RIDGE_TITLE
+LANG_SPANISH        ""Cresta 88""
+
+REFERENCE           88RIDGE_PLACE
+LANG_SPANISH        "Noroeste de Libia"
+
+REFERENCE           88RIDGE_DATE
+LANG_SPANISH        "18 de enero de 1943"
+
+REFERENCE           88RIDGE_INFO
+LANG_SPANISH        "104 kilómetros al sureste de Trípoli"
+
+REFERENCE           DUHOC_ASSAULT_TITLE
+LANG_SPANISH        ""La batalla de Pointe du Hoc""
+
+REFERENCE           DUHOC_ASSAULT_PLACE
+LANG_SPANISH        "Normandía, Francia"
+
+REFERENCE           DUHOC_ASSAULT_DATE
+LANG_SPANISH        "6 de junio de 1944"
+
+REFERENCE           DUHOC_ASSAULT_INFO
+LANG_SPANISH        "5 kilómetros al oeste de la playa de Omaha"
+
+REFERENCE           DUHOC_DEFEND_TITLE
+LANG_SPANISH        ""¿Retirada? Estamos avanzando en otra dirección""
+
+REFERENCE           DUHOC_DEFEND_PLACE
+LANG_SPANISH        "Normandía, Francia"
+
+REFERENCE           DUHOC_DEFEND_DATE
+LANG_SPANISH        "7 de junio de 1944"
+
+REFERENCE           SILOTOWN_ASSAULT_TITLE
+LANG_SPANISH        ""El silo""
+
+REFERENCE           SILOTOWN_ASSAULT_PLACE
+LANG_SPANISH        "Beaumont-Hague, Francia"
+
+REFERENCE           SILOTOWN_ASSAULT_DATE
+LANG_SPANISH        "14 de julio de 1944"
+
+REFERENCE           BELTOT_TITLE
+LANG_SPANISH        ""Prisioneros de guerra""
+
+REFERENCE           BELTOT_PLACE
+LANG_SPANISH        "Beltot, Francia"
+
+REFERENCE           BELTOT_DATE
+LANG_SPANISH        "11 de junio de 1944"
+
+REFERENCE           BELTOT_INFO
+LANG_SPANISH        "29 kilómetros al este de Caen"
+
+REFERENCE           CROSSROADS_TITLE
+LANG_SPANISH        ""El cruce""
+
+REFERENCE           CROSSROADS_PLACE
+LANG_SPANISH        "Anctoville, Francia"
+
+REFERENCE           CROSSROADS_DATE
+LANG_SPANISH        "12 de junio de 1944"
+
+REFERENCE           CROSSROADS_INFO
+LANG_SPANISH        "27 kilómetros al este de Caen"
+
+REFERENCE           NEWVILLERS_TITLE
+LANG_SPANISH        ""El Tiger""
+
+REFERENCE           NEWVILLERS_PLACE
+LANG_SPANISH        "St. Louet, Francia"
+
+REFERENCE           NEWVILLERS_DATE
+LANG_SPANISH        "12 de junio de 1944"
+
+REFERENCE           NEWVILLERS_INFO
+LANG_SPANISH        "24 kilómetros al este de Caen"
+
+REFERENCE           BREAKOUT_TITLE
+LANG_SPANISH        ""La carga de la brigada""
+
+REFERENCE           BREAKOUT_PLACE
+LANG_SPANISH        "Amaye sur Seulles, Francia"
+
+REFERENCE           BREAKOUT_DATE
+LANG_SPANISH        "14 de junio de 1944"
+
+REFERENCE           BERGSTEIN_TITLE
+LANG_SPANISH        ""Cerca de la Colina 400""
+
+REFERENCE           BERGSTEIN_PLACE
+LANG_SPANISH        "Bergstein, Alemania"
+
+REFERENCE           BERGSTEIN_DATE
+LANG_SPANISH        "6 de diciembre de 1944"
+
+REFERENCE           HILL400_ASSAULT_TITLE
+LANG_SPANISH        ""Los ranger siempre en cabeza""
+
+REFERENCE           HILL400_ASSAULT_PLACE
+LANG_SPANISH        "Bergstein, Alemania"
+
+REFERENCE           HILL400_ASSAULT_DATE
+LANG_SPANISH        "7 de diciembre de 1944"
+
+REFERENCE           HILL400_ASSAULT_INFO
+LANG_SPANISH        "Al pie de la Colina 400"
+
+REFERENCE           HILL400_DEFEND_TITLE
+LANG_SPANISH        ""La batalla de la Colina 400""
+
+REFERENCE           HILL400_DEFEND_PLACE
+LANG_SPANISH        "Bergstein, Alemania"
+
+REFERENCE           HILL400_DEFEND_DATE
+LANG_SPANISH        "8 de diciembre de 1944"
+
+REFERENCE           RHINE_TITLE
+LANG_SPANISH        ""Cruzando el Rin""
+
+REFERENCE           RHINE_PLACE
+LANG_SPANISH        "Wallendar, Alemania"
+
+REFERENCE           RHINE_DATE
+LANG_SPANISH        "24 de marzo de 1945"
+
+ENDMARKER

@@ -1,0 +1,2154 @@
+// French translation of CoD2 menu.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_FRENCH         "Utiliser plusieurs cartes graphiques"
+
+REFERENCE           YES
+LANG_FRENCH         "Oui"
+
+REFERENCE           MULTIPLAYER
+LANG_FRENCH         "Multijoueur"
+
+REFERENCE           QUIT
+LANG_FRENCH         "Quitter"
+
+REFERENCE           SAVELOADGAME
+LANG_FRENCH         "Sauvegarder/charger"
+
+REFERENCE           LOADGAME
+LANG_FRENCH         "Charger partie"
+
+REFERENCE           NEWGAME
+LANG_FRENCH         "Nouvelle partie"
+
+REFERENCE           TRAINING
+LANG_FRENCH         "Entraînement"
+
+REFERENCE           RESUMEGAME
+LANG_FRENCH         "Reprendre"
+
+REFERENCE           BACKTOGAME
+LANG_FRENCH         "Retour au jeu"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_FRENCH         "Vous êtes en cours de partie"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_FRENCH         "Voulez-vous continuer ?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_FRENCH         "Choisissez votre niveau"
+
+REFERENCE           GREENHORN
+LANG_FRENCH         "Bleu"
+
+REFERENCE           REGULAR
+LANG_FRENCH         "2nde classe"
+
+REFERENCE           HARDENED
+LANG_FRENCH         "Commando"
+
+REFERENCE           VETERAN
+LANG_FRENCH         "Vétéran"
+
+REFERENCE           BACK
+LANG_FRENCH         "Retour"
+
+REFERENCE           STARTTRAINING
+LANG_FRENCH         "Commencer l'entraînement ?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_FRENCH         "Passer en mode Multijoueur ?"
+
+REFERENCE           NO
+LANG_FRENCH         "Non"
+
+REFERENCE           SAVEGAMELIST
+LANG_FRENCH         "Liste des sauvegardes"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_FRENCH         "Afficher sauvegardes automatiques :"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_FRENCH         "Afficher sauvegardes manuelles :"
+
+REFERENCE           NAME
+LANG_FRENCH         "Nom"
+
+REFERENCE           SAVEAS
+LANG_FRENCH         "Sauvegarder sous :"
+
+REFERENCE           DELETE
+LANG_FRENCH         "Supprimer"
+
+REFERENCE           LOAD
+LANG_FRENCH         "Charger"
+
+REFERENCE           SAVE
+LANG_FRENCH         "Sauvegarder"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_FRENCH         "Supprimer la sauvegarde sélectionnée ?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_FRENCH         "Ecraser le fichier existant ?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_FRENCH         "Vous devez préciser un nom de fichier !"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_FRENCH         "Voulez-vous vraiment quitter ?"
+
+REFERENCE           CONTROLS
+LANG_FRENCH         "Commandes"
+
+REFERENCE           LOOK
+LANG_FRENCH         "Regarder"
+
+REFERENCE           MOVE
+LANG_FRENCH         "Se déplacer"
+
+REFERENCE           SHOOT
+LANG_FRENCH         "Tirer"
+
+REFERENCE           SAVE_INTERACT
+LANG_FRENCH         "Sauvegarder/interagir"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_FRENCH         "Commandes par défaut"
+
+REFERENCE           SYSTEM
+LANG_FRENCH         "Système"
+
+REFERENCE           GRAPHICS
+LANG_FRENCH         "Graphismes"
+
+REFERENCE           SOUND
+LANG_FRENCH         "Son"
+
+REFERENCE           DRIVERINFO
+LANG_FRENCH         "Infos pilote"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_FRENCH         "Paramètres système optimaux"
+
+REFERENCE           CREDITS
+LANG_FRENCH         "Crédits"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_FRENCH         "Rétablir les paramètres par défaut"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_FRENCH         "Chaque paramètre va être rétabli"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_FRENCH         "à sa valeur par défaut."
+
+REFERENCE           ARE_YOU_SURE
+LANG_FRENCH         "Vraiment ?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_FRENCH         "Les commandes sont définies"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_FRENCH         "à la valeur initiale par défaut."
+
+REFERENCE           CLOSE
+LANG_FRENCH         "Fermer"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_FRENCH         "Options : système"
+
+REFERENCE           SET_RECOMMENDED
+LANG_FRENCH         "Définir comme recommandé"
+
+REFERENCE           QUALITY
+LANG_FRENCH         "Qualité"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_FRENCH         "Qualité : recommandée"
+
+REFERENCE           VIDEO_MODE
+LANG_FRENCH         "Mode graphique"
+
+REFERENCE           COLOR_DEPTH
+LANG_FRENCH         "Qualité couleurs"
+
+REFERENCE           FULLSCREEN
+LANG_FRENCH         "Plein écran"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_FRENCH         "Détails géométriques"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_FRENCH         "Textures personnages"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_FRENCH         "Textures générales"
+
+REFERENCE           TEXTURE_FILTER
+LANG_FRENCH         "Filtre textures"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_FRENCH         "Qualité textures"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_FRENCH         "Brouillard de distance Nvidia"
+
+REFERENCE           BRIGHTNESS
+LANG_FRENCH         "Luminosité"
+
+REFERENCE           LANGUAGE
+LANG_FRENCH         "Langue"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_FRENCH         "Appliquer le changement de langue"
+
+REFERENCE           APPLY
+LANG_FRENCH         "Appliquer"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_FRENCH         "Les paramètres sont définis"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_FRENCH         "Options : commandes"
+
+REFERENCE           LOOK_UP
+LANG_FRENCH         "Regarder vers le haut"
+
+REFERENCE           LOOK_DOWN
+LANG_FRENCH         "Regarder vers le bas"
+
+REFERENCE           MOUSE_LOOK
+LANG_FRENCH         "Vue souris"
+
+REFERENCE           CENTER_VIEW
+LANG_FRENCH         "Centrer caméra"
+
+REFERENCE           FREE_LOOK
+LANG_FRENCH         "Vue libre"
+
+REFERENCE           INVERT_MOUSE
+LANG_FRENCH         "Inverser souris"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_FRENCH         "Souris fluide"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_FRENCH         "Sensibilité souris"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_FRENCH         "Afficher objectifs/scores"
+
+REFERENCE           USE
+LANG_FRENCH         "Utiliser"
+
+REFERENCE           QUICK_SAVE
+LANG_FRENCH         "Sauvegarde rapide"
+
+REFERENCE           QUICK_LOAD
+LANG_FRENCH         "Chargement rapide"
+
+REFERENCE           SCREENSHOT
+LANG_FRENCH         "Capture d'écran"
+
+REFERENCE           FORWARD
+LANG_FRENCH         "Avancer"
+
+REFERENCE           BACKPEDAL
+LANG_FRENCH         "Marche arrière"
+
+REFERENCE           MOVE_LEFT
+LANG_FRENCH         "Aller à gauche"
+
+REFERENCE           MOVE_RIGHT
+LANG_FRENCH         "Aller à droite"
+
+REFERENCE           LEAN_LEFT
+LANG_FRENCH         "Se pencher à gauche"
+
+REFERENCE           LEAN_RIGHT
+LANG_FRENCH         "Se pencher à droite"
+
+REFERENCE           STAND
+LANG_FRENCH         "Debout"
+
+REFERENCE           CROUCH
+LANG_FRENCH         "S'accroupir"
+
+REFERENCE           PRONE
+LANG_FRENCH         "Allongé"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_FRENCH         "Sauter /se relever"
+
+REFERENCE           STANCE_DOWN
+LANG_FRENCH         "Baisser la position"
+
+REFERENCE           STANCE_UP
+LANG_FRENCH         "Relever la position"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_FRENCH         "Passer en position accroupie"
+
+REFERENCE           TOGGLE_PRONE
+LANG_FRENCH         "Passer en position allongée"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_FRENCH         "Maintenir la commande S'accroupir"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_FRENCH         "Maintenir la commande Se coucher"
+
+REFERENCE           TURN_LEFT
+LANG_FRENCH         "Tourner à gauche"
+
+REFERENCE           TURN_RIGHT
+LANG_FRENCH         "Tourner à droite"
+
+REFERENCE           STRAFE
+LANG_FRENCH         "Pas latéral"
+
+REFERENCE           WALL_MARKS
+LANG_FRENCH         "Impacts muraux"
+
+REFERENCE           EJECTING_BRASS
+LANG_FRENCH         "Ejection des douilles"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_FRENCH         "Eclairage dynamique"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_FRENCH         "Ciel basse qualité"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_FRENCH         "Synchro. à chaque image"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_FRENCH         "Type de brouillard Nvidia"
+
+REFERENCE           ATTACK
+LANG_FRENCH         "Attaquer"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_FRENCH         "Passer en mode Visée"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_FRENCH         "Regarder dans le viseur"
+
+REFERENCE           MELEE_ATTACK
+LANG_FRENCH         "Attaque au contact"
+
+REFERENCE           RELOAD_WEAPON
+LANG_FRENCH         "Recharger arme"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_FRENCH         "Passer en tir semi-automatique"
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_FRENCH         "Choisir arme principale"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_FRENCH         "Choisir arme secondaire"
+
+REFERENCE           SELECT_PISTOL
+LANG_FRENCH         "Choisir pistolet"
+
+REFERENCE           SELECT_GRENADE
+LANG_FRENCH         "Choisir grenade"
+
+REFERENCE           NEXT_WEAPON
+LANG_FRENCH         "Arme suivante"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_FRENCH         "Arme précédente"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_FRENCH         "Dernière arme utilisée"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_FRENCH         "Volume effets "
+
+REFERENCE           MUSIC_VOLUME
+LANG_FRENCH         "Volume musique"
+
+REFERENCE           SOUND_QUALITY
+LANG_FRENCH         "Qualité son"
+
+REFERENCE           SOUND_PROVIDER
+LANG_FRENCH         "Source son"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_FRENCH         "Ceci appliquera le son"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_FRENCH         "paramètres et retour"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_FRENCH         "au menu principal."
+
+REFERENCE           NOTICE
+LANG_FRENCH         "Message"
+
+REFERENCE           ERROR
+LANG_FRENCH         "Erreur "
+
+REFERENCE           EXIT
+LANG_FRENCH         "Quitter"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_FRENCH         "Ceci appliquera les graphismes"
+
+REFERENCE           RESTART_LEVEL
+LANG_FRENCH         "Recommencer niveau"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_FRENCH         "Charger dernière sauvegarde"
+
+REFERENCE           MAIN_MENU
+LANG_FRENCH         "Menu principal"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_FRENCH         "Cliquez pour lancer la mission"
+
+REFERENCE           NEXT_LEVEL
+LANG_FRENCH         "Niveau suivant"
+
+REFERENCE           THIS_WILL_SET
+LANG_FRENCH         "Ceci définira"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_FRENCH         "Paramètres graphiques recommandés"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_FRENCH         "et revenir au menu principal."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_FRENCH         "Rejoindre une partie Internet"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_FRENCH         "Rejoindre une partie LAN"
+
+REFERENCE           DISCONNECT
+LANG_FRENCH         "Déconnecter"
+
+REFERENCE           START_NEW_SERVER
+LANG_FRENCH         "Lancer nouveau serveur"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_FRENCH         "Options multijoueur"
+
+REFERENCE           MODSWITHCOLON
+LANG_FRENCH         "Mods :"
+
+REFERENCE           SINGLE_PLAYER
+LANG_FRENCH         "Solo"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_FRENCH         "Cliquez pour mettre à jour automatiquement"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_FRENCH         "Passer en mode Solo ?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_FRENCH         "Télécharger le patch de M.A.J. automatique ?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_FRENCH         "Version installée :"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_FRENCH         "Version disponible :"
+
+REFERENCE           CDKEY
+LANG_FRENCH         "NUMERO DE SERIE"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_FRENCH         "Saisissez le numéro de série dans le champ ci-dessous."
+
+REFERENCE           KEY
+LANG_FRENCH         "Clé :"
+
+REFERENCE           CANCEL
+LANG_FRENCH         "Annuler"
+
+REFERENCE           VERIFY
+LANG_FRENCH         "Vérifier"
+
+REFERENCE           NEW_FAVORITE
+LANG_FRENCH         "Nouveau favori"
+
+REFERENCE           NAME1
+LANG_FRENCH         "Nom :"
+
+REFERENCE           IP_ADDRESS
+LANG_FRENCH         "Adresse IP :"
+
+REFERENCE           FILTER_SERVERS
+LANG_FRENCH         "Filtres serveurs"
+
+REFERENCE           VIEW_EMPTY
+LANG_FRENCH         "Voir vides :"
+
+REFERENCE           VIEW_FULL
+LANG_FRENCH         "Voir pleins :"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_FRENCH         "Tir ami :"
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_FRENCH         "Afficher vies max :"
+
+REFERENCE           SHOW_TOURNEY
+LANG_FRENCH         "Afficher tournoi :"
+
+REFERENCE           TYPE
+LANG_FRENCH         "Type :"
+
+REFERENCE           SERVER
+LANG_FRENCH         "Nom serveur"
+
+REFERENCE           MAP_NAME
+LANG_FRENCH         "Nom carte"
+
+REFERENCE           NUMPLAYERS
+LANG_FRENCH         "Joueurs"
+
+REFERENCE           GET_NEW_LIST
+LANG_FRENCH         "Obtenir nouvelle liste"
+
+REFERENCE           REFRESH_LIST
+LANG_FRENCH         "Actualiser liste"
+
+REFERENCE           PASSWORD
+LANG_FRENCH         "Mot de passe"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_FRENCH         "Ajouter aux favoris"
+
+REFERENCE           DEL_FAVORITE
+LANG_FRENCH         "Suppr. favori"
+
+REFERENCE           SERVER_INFO
+LANG_FRENCH         "Infos serveur"
+
+REFERENCE           FIND_FRIEND
+LANG_FRENCH         "Trouver ami"
+
+REFERENCE           ACCEPT
+LANG_FRENCH         "Accepter"
+
+REFERENCE           CONNECTION_TYPE
+LANG_FRENCH         "Type de connexion : "
+
+REFERENCE           LAUNCH
+LANG_FRENCH         "Lancer"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_FRENCH         "Sélectionner le nom du MOD à lancer"
+
+REFERENCE           JOIN_SERVER
+LANG_FRENCH         "Rejoindre "
+
+REFERENCE           CREATE_SERVER
+LANG_FRENCH         "Créer serveur"
+
+REFERENCE           ENTER
+LANG_FRENCH         "Saisir le numéro de série"
+
+REFERENCE           SHOW_SCORES
+LANG_FRENCH         "Afficher scores :"
+
+REFERENCE           CHAT
+LANG_FRENCH         "Chat "
+
+REFERENCE           TEAM_CHAT
+LANG_FRENCH         "Chat en équipe"
+
+REFERENCE           QUICK_CHAT
+LANG_FRENCH         "Chat rapide"
+
+REFERENCE           SHOW_COMPASS
+LANG_FRENCH         "Afficher boussole :"
+
+REFERENCE           TEAM_OVERLAY
+LANG_FRENCH         "Composition équipe :"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_FRENCH         "Icone de temps chat :"
+
+REFERENCE           NET_DATA_RATE
+LANG_FRENCH         "Taux de données Internet :"
+
+REFERENCE           PLAYER_NAME
+LANG_FRENCH         "Nom joueur"
+
+REFERENCE           REFRESH
+LANG_FRENCH         "Actualiser"
+
+REFERENCE           CONTINUE
+LANG_FRENCH         "Continuer"
+
+REFERENCE           HIGHQUALITY
+LANG_FRENCH         "Haute qualité"
+
+REFERENCE           FAST
+LANG_FRENCH         "Rapide"
+
+REFERENCE           FASTEST
+LANG_FRENCH         "Plus rapide"
+
+REFERENCE           CUSTOM
+LANG_FRENCH         "Personnaliser"
+
+REFERENCE           INTERACT
+LANG_FRENCH         "Interagir"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_FRENCH         "Définir commandes par défaut"
+
+REFERENCE           STANDJUMP
+LANG_FRENCH         "Debout/sauter"
+
+REFERENCE           GO_TO_CROUCH
+LANG_FRENCH         "Se baisser"
+
+REFERENCE           GO_TO_PRONE
+LANG_FRENCH         "S'allonger"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_FRENCH         "Charger la sauvegarde sélectionnée ?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_FRENCH         "Supprimer le favori sélectionné ?"
+
+REFERENCE           VOTE_YES
+LANG_FRENCH         "Voter oui"
+
+REFERENCE           VOTE_NO
+LANG_FRENCH         "Voter non"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_FRENCH         "Changer cadence de tir :"
+
+REFERENCE           DRAW_HUD
+LANG_FRENCH         "Afficher l'ATH"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_FRENCH         "Réticule"
+
+REFERENCE           QUICK_REFRESH
+LANG_FRENCH         "Actualisation rapide"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_FRENCH         "Qualité éclairages dynamiques environnement"
+
+REFERENCE           SHOW_BLOOD
+LANG_FRENCH         "Afficher sang"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_FRENCH         "Ceci appliquera"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_FRENCH         "Changer la langue et reprendre"
+
+REFERENCE           LOW
+LANG_FRENCH         "Faible"
+
+REFERENCE           HIGH
+LANG_FRENCH         "Elevé"
+
+REFERENCE           BILINEAR
+LANG_FRENCH         "Bilinéaire"
+
+REFERENCE           TRILINEAR
+LANG_FRENCH         "Trilinéaire"
+
+REFERENCE           ANISOTROPIC
+LANG_FRENCH         "Anisotropique"
+
+REFERENCE           DEFAULT
+LANG_FRENCH         "Par défaut"
+
+REFERENCE           16BIT
+LANG_FRENCH         "16 bits"
+
+REFERENCE           32BIT
+LANG_FRENCH         "32 bits"
+
+REFERENCE           ENGLISH
+LANG_FRENCH         "Anglais"
+
+REFERENCE           FRENCH
+LANG_FRENCH         "Français"
+
+REFERENCE           GERMAN
+LANG_FRENCH         "Allemand"
+
+REFERENCE           ITALIAN
+LANG_FRENCH         "Italien"
+
+REFERENCE           SPANISH
+LANG_FRENCH         "Espagnol"
+
+REFERENCE           BRITISH
+LANG_FRENCH         "Britanniques"
+
+REFERENCE           RUSSIAN
+LANG_FRENCH         "Russe"
+
+REFERENCE           KOREAN
+LANG_FRENCH         "Coréen"
+
+REFERENCE           TAIWANESE
+LANG_FRENCH         "Taïwanais"
+
+REFERENCE           JAPANESE
+LANG_FRENCH         "Japonais"
+
+REFERENCE           CHINESE
+LANG_FRENCH         "Chinois"
+
+REFERENCE           THAI
+LANG_FRENCH         "Thaï"
+
+REFERENCE           ON
+LANG_FRENCH         "Avec"
+
+REFERENCE           OFF
+LANG_FRENCH         "Sans"
+
+REFERENCE           EVERYTHING
+LANG_FRENCH         "Tout"
+
+REFERENCE           MODELS_ONLY
+LANG_FRENCH         "Personnages uniquement"
+
+REFERENCE           NONE
+LANG_FRENCH         "Aucun"
+
+REFERENCE           NICEST
+LANG_FRENCH         "Meilleur"
+
+REFERENCE           11KHZ__
+LANG_FRENCH         "11 KHz (qualité réduite, moins de mémoire)"
+
+REFERENCE           22KHZ__
+LANG_FRENCH         "22 KHz (qualité normale, mémoire normale)"
+
+REFERENCE           44KHZ__
+LANG_FRENCH         "44 KHz (qualité haute, mémoire importante)"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_FRENCH         "Paramètres type de partie"
+
+REFERENCE           SERVER_SETTINGS
+LANG_FRENCH         "Paramètres serveur"
+
+REFERENCE           GAME_TYPE
+LANG_FRENCH         "Type de partie :"
+
+REFERENCE           SERVER_NAME
+LANG_FRENCH         "Nom serveur :"
+
+REFERENCE           DEDICATED
+LANG_FRENCH         "Dédié :"
+
+REFERENCE           PURE
+LANG_FRENCH         "Pur :"
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_FRENCH         "Joueurs maxi :"
+
+REFERENCE           MINIMUM_PING
+LANG_FRENCH         "Ping mini :"
+
+REFERENCE           MAXIMUM_PING
+LANG_FRENCH         "Ping maxi :"
+
+REFERENCE           MAXIMUM_RATE
+LANG_FRENCH         "Taux maxi :"
+
+REFERENCE           PASSWORD1
+LANG_FRENCH         "Mot de passe :"
+
+REFERENCE           BOTH
+LANG_FRENCH         "Les deux"
+
+REFERENCE           288K
+LANG_FRENCH         "<=28,8k"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_FRENCH         "LAN / Câble / xDSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_FRENCH         "Limite de score (points joueur) :"
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_FRENCH         "Limite de score (points équipe) :"
+
+REFERENCE           TIME_LIMIT
+LANG_FRENCH         "Limite de temps (minutes) :"
+
+REFERENCE           FORCE_RESPAWNING
+LANG_FRENCH         "Forcer réapparition :"
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_FRENCH         "Indicateurs amis : "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_FRENCH         "Indicateurs transports :"
+
+REFERENCE           GRACE_PERIOD
+LANG_FRENCH         "Temps de répit (secondes) :"
+
+REFERENCE           ROUND_LENGTH
+LANG_FRENCH         "Durée de la manche (minutes) :"
+
+REFERENCE           ROUND_LIMIT
+LANG_FRENCH         "Limite de manches (manches) :"
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_FRENCH         "Jouer à Call of Duty en mode Solo ?"
+
+REFERENCE           TO_THE_GAME
+LANG_FRENCH         "à la partie."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_FRENCH         "Nombre de cadavres"
+
+REFERENCE           TINY
+LANG_FRENCH         "Minimal"
+
+REFERENCE           SMALL
+LANG_FRENCH         "Faible"
+
+REFERENCE           MEDIUM
+LANG_FRENCH         "Normal"
+
+REFERENCE           LARGE
+LANG_FRENCH         "Elevé"
+
+REFERENCE           INSANE
+LANG_FRENCH         "Dément"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_FRENCH         "Les paramètres vont être appliqués"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_FRENCH         "la prochaine fois que le jeu"
+
+REFERENCE           IS_STARTED
+LANG_FRENCH         "a commencé."
+
+REFERENCE           JOIN
+LANG_FRENCH         "Rejoindre"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_FRENCH         "La progression actuelle sera perdue."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_FRENCH         "Lancer le niveau de démo"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_FRENCH         "Activer console"
+
+REFERENCE           SUBTITLES
+LANG_FRENCH         "Sous-titres"
+
+REFERENCE           LOD
+LANG_FRENCH         "Niv. détail :"
+
+REFERENCE           AGGRESSIVE
+LANG_FRENCH         "Agressif"
+
+REFERENCE           JOIN_A_GAME
+LANG_FRENCH         "Rejoindre une partie"
+
+REFERENCE           RESUMEGAME_Q
+LANG_FRENCH         "Reprendre ?"
+
+REFERENCE           CONNECTION
+LANG_FRENCH         "Connexion"
+
+REFERENCE           RESET_TO
+LANG_FRENCH         "Rétablir"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_FRENCH         "à sa valeur optimale."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_FRENCH         "Recommencer niveau ?"
+
+REFERENCE           START
+LANG_FRENCH         "Jouer"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_FRENCH         "Niveau de détail :"
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_FRENCH         "Ajouter le serveur choisi à vos favoris ?"
+
+REFERENCE           REFLECT
+LANG_FRENCH         "Renvoyés"
+
+REFERENCE           SHARED
+LANG_FRENCH         "Partagés"
+
+REFERENCE           KILLCAM
+LANG_FRENCH         "Killcam :  "
+
+REFERENCE           ALLOW_VOTING
+LANG_FRENCH         "Autoriser le vote :"
+
+REFERENCE           AUTO_UPDATE
+LANG_FRENCH         "Mise à jour automatique"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_FRENCH         "Autoriser les fusils de précision :"
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_FRENCH         "Autoriser les panzerfausts :"
+
+REFERENCE           ALLOW_FG42S
+LANG_FRENCH         "Autoriser les FG42 :"
+
+REFERENCE           VIEW_PASSWORD
+LANG_FRENCH         "Avec mot de passe :"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_FRENCH         "Sans mot de passe :"
+
+REFERENCE           VIEW_PURE
+LANG_FRENCH         "Purs uniquement :"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_FRENCH         "Tir ami :"
+
+REFERENCE           VIEW_KILLCAM
+LANG_FRENCH         "Killcam :  "
+
+REFERENCE           ALL
+LANG_FRENCH         "Tous"
+
+REFERENCE           MASTER_VOLUME
+LANG_FRENCH         "Volume général"
+
+REFERENCE           MODEL_DETAIL
+LANG_FRENCH         "Détail modèles"
+
+REFERENCE           UNLIMITED
+LANG_FRENCH         "Illimité"
+
+REFERENCE           POLISH
+LANG_FRENCH         "Polonais"
+
+REFERENCE           SAFE
+LANG_FRENCH         "Sans échec"
+
+REFERENCE           SAFE_MODE
+LANG_FRENCH         "Mode Sans échec"
+
+REFERENCE           DEDICATEDONLY
+LANG_FRENCH         "Dédiés uniquement :"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_FRENCH         "Equilibre auto des équipes :"
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_FRENCH         "Autoriser à observer l'ennemi :"
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_FRENCH         "Autoriser les spectateurs libres :"
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_FRENCH         "Autoriser le téléchargement"
+
+REFERENCE           PRESS_START
+LANG_FRENCH         "Appuyer sur START"
+
+REFERENCE           PLAYTOUJANE
+LANG_FRENCH         "Lancer Toujane"
+
+REFERENCE           SPLIT_SCREEN
+LANG_FRENCH         "Ecran scindé"
+
+REFERENCE           START_GAME
+LANG_FRENCH         "Lancer partie"
+
+REFERENCE           JOIN_GAME
+LANG_FRENCH         "Rejoindre une partie"
+
+REFERENCE           CYCLE_ITEMS
+LANG_FRENCH         "Parcourir :"
+
+REFERENCE           USE_ITEM
+LANG_FRENCH         "Utiliser objet :"
+
+REFERENCE           HOLD_BREATH
+LANG_FRENCH         "Retenir son souffle"
+
+REFERENCE           MELEE_BREATH
+LANG_FRENCH         "Contact/retenir son souffle"
+
+REFERENCE           VOICECHAT
+LANG_FRENCH         "Chat vocal"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_FRENCH         "Volume enregistrement"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_FRENCH         "Réglage volume"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_FRENCH         "Indicateur volume"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_FRENCH         "Options multijoueur"
+
+REFERENCE           VOICE
+LANG_FRENCH         "Voix"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_FRENCH         "Chat vocal"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_FRENCH         "Chat vocal :"
+
+REFERENCE           CAMPAIGN
+LANG_FRENCH         "Campagne"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_FRENCH         "Sensibilité vue"
+
+REFERENCE           VERY_HIGH
+LANG_FRENCH         "Très élevée"
+
+REFERENCE           LOOK_INVERSION
+LANG_FRENCH         "Inverser vue"
+
+REFERENCE           ENABLED
+LANG_FRENCH         "Avec"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_FRENCH         "Avec (par défaut)"
+
+REFERENCE           DISABLED
+LANG_FRENCH         "Sans"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_FRENCH         "Sans (par défaut)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_FRENCH         "Vibrations manette"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_FRENCH         "Config. stick analogique"
+
+REFERENCE           CLASSIC
+LANG_FRENCH         "Classique"
+
+REFERENCE           LEFTY
+LANG_FRENCH         "Gaucher"
+
+REFERENCE           FINEST_HOUR
+LANG_FRENCH         "Le jour de gloire"
+
+REFERENCE           DIVER
+LANG_FRENCH         "Plongeur"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_FRENCH         "Config. commandes"
+
+REFERENCE           SOUTHPAW
+LANG_FRENCH         "Gaucher"
+
+REFERENCE           LEGACY
+LANG_FRENCH         "Gaucher"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_FRENCH         "Gaucher"
+
+REFERENCE           SYSTEM_LINK
+LANG_FRENCH         "Jeu multiconsole"
+
+REFERENCE           JOIN_GAME1
+LANG_FRENCH         "Rejoindre"
+
+REFERENCE           CREATE_GAME
+LANG_FRENCH         "Créer partie"
+
+REFERENCE           SOVIETS
+LANG_FRENCH         "Soviétiques"
+
+REFERENCE           AMERICANS
+LANG_FRENCH         "Américains"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_FRENCH         "Choisir mission suivante"
+
+REFERENCE           COMPLETED
+LANG_FRENCH         "Terminé"
+
+REFERENCE           LOCKED
+LANG_FRENCH         "Verrouillé"
+
+REFERENCE           UNLOCK
+LANG_FRENCH         "Déverrouiller"
+
+REFERENCE           RESET
+LANG_FRENCH         "Réinitialiser"
+
+REFERENCE           LOAD_MISSION
+LANG_FRENCH         "Charger mission ?"
+
+REFERENCE           STATUS
+LANG_FRENCH         "Etat :"
+
+REFERENCE           NOT_STARTED
+LANG_FRENCH         "En attente"
+
+REFERENCE           IN_PROGRESS
+LANG_FRENCH         "En cours"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_FRENCH         "Terminé (bleu)"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_FRENCH         "Terminé (2nde classe)"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_FRENCH         "Terminé (commando)"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_FRENCH         "Terminé (vétéran)"
+
+REFERENCE           ASPECT_RATIO
+LANG_FRENCH         "Format d'écran"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_FRENCH         "Résolution textures"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_FRENCH         "Résolution carte des normales"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_FRENCH         "Résolution carte spéculaire"
+
+REFERENCE           VERY_LOW
+LANG_FRENCH         "Très basse"
+
+REFERENCE           WIDE_16_9
+LANG_FRENCH         "Large 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_FRENCH         "Large 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_FRENCH         "Menu introuvable !"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_FRENCH         "Se relever/sauter"
+
+REFERENCE           USE_RELOAD
+LANG_FRENCH         "Utiliser/recharger"
+
+REFERENCE           SWITCH_WEAPON
+LANG_FRENCH         "Changer arme"
+
+REFERENCE           THROW_GRENADE
+LANG_FRENCH         "Lancer grenade"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_FRENCH         "Changer type de grenade"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_FRENCH         "Regarder dans le viseur"
+
+REFERENCE           FIRE_WEAPON
+LANG_FRENCH         "Tirer"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_FRENCH         "Objectifs/menu"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_FRENCH         "Modifier difficulté"
+
+REFERENCE           RIGHT
+LANG_FRENCH         "Droite"
+
+REFERENCE           MOVE_FORWARD
+LANG_FRENCH         "Avancer"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_FRENCH         "Pivoter gauche/droite"
+
+REFERENCE           MOVE_BACK
+LANG_FRENCH         "Reculer"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_FRENCH         "Pas latéral gauche/droite"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_FRENCH         "En attente de joueurs supplémentaires..."
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_FRENCH         "La partie commence dans :"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_FRENCH         "Accueil Xbox Live"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_FRENCH         "Partie rapide : standard"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_FRENCH         "Jouer une partie rapide qui n'affectera pas votre classement"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_FRENCH         "Partie rapide : classement"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_FRENCH         "Jouer une confrontation rapide qui affectera votre classement"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_FRENCH         "Partie perso : standard"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_FRENCH         "Jouer une partie perso qui n'affectera pas votre classement"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_FRENCH         "Partie perso : classement"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_FRENCH         "Jouer une partie perso qui affectera votre classement"
+
+REFERENCE           TIME_LIMIT1
+LANG_FRENCH         "Limite de temps"
+
+REFERENCE           2_MINUTES
+LANG_FRENCH         "2 minutes"
+
+REFERENCE           3_MINUTES
+LANG_FRENCH         "3 minutes"
+
+REFERENCE           4_MINUTES
+LANG_FRENCH         "4 minutes"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_FRENCH         "4 minutes (par défaut)"
+
+REFERENCE           5_MINUTES
+LANG_FRENCH         "5 minutes"
+
+REFERENCE           10_MINUTES
+LANG_FRENCH         "10 minutes"
+
+REFERENCE           15_MINUTES
+LANG_FRENCH         "15 minutes"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_FRENCH         "15 minutes (par défaut)"
+
+REFERENCE           30_MINUTES
+LANG_FRENCH         "30 minutes"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_FRENCH         "30 minutes (par défaut)"
+
+REFERENCE           45_MINUTES
+LANG_FRENCH         "45 minutes"
+
+REFERENCE           1_HOUR
+LANG_FRENCH         "1 heure"
+
+REFERENCE           SCORE_LIMIT
+LANG_FRENCH         "Limite de score"
+
+REFERENCE           5_POINTS
+LANG_FRENCH         "5 points"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_FRENCH         "5 points (par défaut)"
+
+REFERENCE           10_POINTS
+LANG_FRENCH         "10 points"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_FRENCH         "10 points (par défaut)"
+
+REFERENCE           15_POINTS
+LANG_FRENCH         "15 points"
+
+REFERENCE           20_POINTS
+LANG_FRENCH         "20 points"
+
+REFERENCE           25_POINTS
+LANG_FRENCH         "25 points"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_FRENCH         "25 points (par défaut)"
+
+REFERENCE           30_POINTS
+LANG_FRENCH         "30 points"
+
+REFERENCE           50_POINTS
+LANG_FRENCH         "50 points"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_FRENCH         "50 points (par défaut)"
+
+REFERENCE           100_POINTS
+LANG_FRENCH         "100 points"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_FRENCH         "100 points (par défaut)"
+
+REFERENCE           200_POINTS
+LANG_FRENCH         "200 points"
+
+REFERENCE           300_POINTS
+LANG_FRENCH         "300 points"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_FRENCH         "300 opints (par défaut)"
+
+REFERENCE           400_POINTS
+LANG_FRENCH         "400 points"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_FRENCH         "400 points (par défaut)"
+
+REFERENCE           450_POINTS
+LANG_FRENCH         "450 points"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_FRENCH         "450 points (par défaut)"
+
+REFERENCE           600_POINTS
+LANG_FRENCH         "600 points"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_FRENCH         "600 points (par défaut)"
+
+REFERENCE           800_POINTS
+LANG_FRENCH         "800 opints"
+
+REFERENCE           1000_POINTS
+LANG_FRENCH         "1000 points"
+
+REFERENCE           SIGN_IN
+LANG_FRENCH         "Se connecter"
+
+REFERENCE           QUICK_OPTIONS
+LANG_FRENCH         "Options rapides"
+
+REFERENCE           5_ROUNDS
+LANG_FRENCH         "5 manches"
+
+REFERENCE           10_ROUNDS
+LANG_FRENCH         "10 manches"
+
+REFERENCE           15_ROUNDS
+LANG_FRENCH         "15 manches"
+
+REFERENCE           20_ROUNDS
+LANG_FRENCH         "20 manches"
+
+REFERENCE           ROUND_LENGTH1
+LANG_FRENCH         "Durée manche"
+
+REFERENCE           ROUND_LIMIT1
+LANG_FRENCH         "Limite de manches"
+
+REFERENCE           PLAYERS
+LANG_FRENCH         "Joueurs"
+
+REFERENCE           MODIFIERS
+LANG_FRENCH         "Modificateurs"
+
+REFERENCE           MAPS
+LANG_FRENCH         "Cartes"
+
+REFERENCE           RANDOM
+LANG_FRENCH         "Aléatoire"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_FRENCH         "Bourgogne, France"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_FRENCH         "Nord de Caen, France"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_FRENCH         "Sainte Mère Eglise, France"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_FRENCH         "Matmata, Tunisie"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_FRENCH         "Toujane, Tunisie"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_FRENCH         "El Alamein, Egypte"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_FRENCH         "Leningrad, Russie"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_FRENCH         "Moscou, Russie"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_FRENCH         "Stalingrad, Russie"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_FRENCH         "Bourgogne, France"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_FRENCH         "Nord de Caen, France"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_FRENCH         "Sainte Mère Eglise, France"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_FRENCH         "Matmata, Tunisie"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_FRENCH         "Toujane, Tunisie"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_FRENCH         "El Alamein, Egypte"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_FRENCH         "Leningrad, Russie"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_FRENCH         "Moscou, Russie"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_FRENCH         "Stalingrad, Russie"
+
+REFERENCE           GAME_TYPES
+LANG_FRENCH         "Types de partie"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_FRENCH         "Un type de partie va être choisi aléatoirement."
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_FRENCH         "Vous jouez seul ! Eliminez tous les autres !"
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_FRENCH         "Deathmatch en équipe"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_FRENCH         "Axe contre Alliés. Eliminez l'équipe ennemie."
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_FRENCH         "Capture du drapeau"
+
+REFERENCE           CTF_DESC
+LANG_FRENCH         "Emparez-vous du drapeau ennemi tout en défendant le vôtre. Une capture est validée lorsque vous touchez votre drapeau en tenant celui de vos ennemis."
+
+REFERENCE           HEADQUARTERS
+LANG_FRENCH         "Q.G."
+
+REFERENCE           HQ_DESC
+LANG_FRENCH         "Les équipes s'affrontent pour installer un radio et la protéger afin de gagner des points. Si l'équipe ennemie installe un radio, vous devez la détruire."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_FRENCH         "Recherche et destruction"
+
+REFERENCE           SD_DESC
+LANG_FRENCH         "Les Alliés tentent de détruire les objectifs tenus par les forces de l'Axe en y posant des explosifs. Les joueurs de l'Axe doivent désamorcer les explosifs qui ont pu être placés."
+
+REFERENCE           CUSTOM_MATCH
+LANG_FRENCH         "Partie perso"
+
+REFERENCE           START_GAME_LOBBY
+LANG_FRENCH         "Lancer lobby"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_FRENCH         "Changer type de partie"
+
+REFERENCE           GAME_SETUP
+LANG_FRENCH         "Config. jeu"
+
+REFERENCE           LOCATION
+LANG_FRENCH         "Lieu :"
+
+REFERENCE           APPLY_SETTINGS
+LANG_FRENCH         "Appliquer ?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_FRENCH         "Les paramètres seront appliqués la prochaine fois"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_FRENCH         "le jeu est lancé."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_FRENCH         "Le chat vocal va être désactivé parce que"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_FRENCH         "vos paramètres réseau"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_FRENCH         "sont trop faibles pour le chat vocal."
+
+REFERENCE           VOICE_CHAT
+LANG_FRENCH         "Chat vocal"
+
+REFERENCE           CHANGE_WEAPON
+LANG_FRENCH         "Changer arme"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_FRENCH         "Utiliser cette langue ?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_FRENCH         "La Guerre hivernale"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_FRENCH         "Près de Moscou, URSS, 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_FRENCH         "Entraînement de l'Armée Rouge"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_FRENCH         "Apprenez à vous battre pour la Mère-Patrie."
+
+REFERENCE           MISSION_01_02
+LANG_FRENCH         "Démolition"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_FRENCH         "Repoussez l'assaut ennemi et détruisez leur position renforcée."
+
+REFERENCE           MISSION_02
+LANG_FRENCH         "La bataille d'El Alamein"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_FRENCH         "Nord de l'Egypte, 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_FRENCH         "Le raid de diversion"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_FRENCH         "Prenez les tranchées d'assaut et attaquez le dépôt de ravitaillement ennemi."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_FRENCH         "Il faut tenir le front"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_FRENCH         "Défendez un petit village dans le désert sur la ligne de front britannique au sud d'El Alamein."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_FRENCH         "Opération Charge Surpuissante"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_FRENCH         "Soutenez vos chars dans leur tentative de percée du front d'El Alamein."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_FRENCH         "La fin du commencement"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_FRENCH         "Capturez la petite ville d'El Daba sur la côte méditerranéenne."
+
+REFERENCE           MISSION_03_TITLE
+LANG_FRENCH         ""Ne reculez pas d'un seul pas !""
+
+REFERENCE           MISSION_03_LOCATION
+LANG_FRENCH         "Stalingrad, URSS, 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_FRENCH         "Renouer le fil"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_FRENCH         "Réparez la ligne téléphonique de campagne coupée et détruisez les chars ennemis avec des charges adhésives."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_FRENCH         "Gare ferroviaire N°1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_FRENCH         "Infiltrez-vous par le pipeline et reprenez le dépôt ferroviaire."
+
+REFERENCE           MISSION_04_TITLE
+LANG_FRENCH         "Stalingrad, une vraie forteresse"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_FRENCH         "Stalingrad, URSS, 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_FRENCH         "A l'assaut du centre-ville"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_FRENCH         "Reprenez plusieurs pâtés d'immeubles résidentiels dans la ville, puis soutenez une attaque contre le dépôt de ravitaillement ennemi."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_FRENCH         "Hôtel de ville de Stalingrad"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_FRENCH         "Frayez-vous un chemin jusqu'à l'hôtel de ville."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_FRENCH         "Camarade Tireur d'élite"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_FRENCH         "Utilisez un fusil à lunette pour aidez les défenseurs de l'hôtel de ville."
+
+REFERENCE           MISSION_05_TITLE
+LANG_FRENCH         "Les pelotons de chars"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_FRENCH         "Nord-est de la Libye, 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_FRENCH         "La charge des Crusaders"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_FRENCH         "Affrontez les chars plus sophistiqués de l'Afrika Korps dans le désert de Libye."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_FRENCH         ""La Crête des 88""
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_FRENCH         "Contournez puis détruisez les canons antichars de 88 postés sur une crête dans le désert de Libye."
+
+REFERENCE           MISSION_06_TITLE
+LANG_FRENCH         "Le baroud d'honneur de Rommel"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_FRENCH         "Centre de la Tunisie, 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_FRENCH         "Le repli en véhicule blindé"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_FRENCH         "Retirez-vous de Toujane dans un véhicule blindé capturé."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_FRENCH         "La reconquête de Toujane"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_FRENCH         "Chassez l'Afrika Korps de la ville de Toujane."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_FRENCH         "L'assaut de Matmata"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_FRENCH         "Assurez-vous du contrôle de la route de Matmata vers Tunis et abattez tous les avions ennemis avec un canon antiaérien. "
+
+REFERENCE           MISSION_07_TITLE
+LANG_FRENCH         "Jour J"
+
+REFERENCE           MISSION_07_LOCATION
+LANG_FRENCH         "Normandie, France, 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_FRENCH         "La prise de la Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_FRENCH         "Localisez et détruisez les batteries côtières puis emparez-vous des bunkers ennemis."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_FRENCH         "La défense de la Pointe du Hoc"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_FRENCH         "Repoussez une contre-attaque majeure à la Pointe du Hoc."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_FRENCH         "Le silo"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_FRENCH         "Prenez le village, puis éliminez au fusil à lunette les servants des mortiers ennemis depuis le sommet du silo en ruine pendant la contre-attaque."
+
+REFERENCE           MISSION_08_TITLE
+LANG_FRENCH         "La bataille de Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_FRENCH         "Normandie, France, 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_FRENCH         "Prisonniers de guerre"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_FRENCH         "Partez en reconnaissance dans la ville de Beltot et trouvez un camion pour transporter les blessés américains."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_FRENCH         "Les carrefours"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_FRENCH         "Prenez le contrôle des carrefours d'Anctoville et capturez la station télégraphique allemande."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_FRENCH         ""Le Tigre""
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_FRENCH         "Emparez-vous de l'hôtel de ville, de l'église, du bureau de poste et du Q.G. de campagne allemand dans le village de St Louet."
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_FRENCH         ""La Brigade""
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_FRENCH         "Capturez le QG de campagne allemand et repoussez les contre-attaques ennemies."
+
+REFERENCE           MISSION_09_TITLE
+LANG_FRENCH         "Colline 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_FRENCH         "Forêt de Hurtgen, Allemagne, 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_FRENCH         "Fouillez la petite ville au pied de la Colline 400 maison par maison, pièce par pièce."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_FRENCH         ""Les Rangers ouvrent la voie""
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_FRENCH         "Parvenez au sommet et éliminez les troupes allemandes qui tiennent la colline."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_FRENCH         "La bataille de la Colline 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_FRENCH         "Repoussez les diverses contre-attaques ennemies sur la colline 400 jusqu'à l'arrivée des forces alliées."
+
+REFERENCE           MISSION_10_TITLE
+LANG_FRENCH         "La traversée du Rhin"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_FRENCH         "Wallendar, Allemagne, 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_FRENCH         "Le point de passage"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_FRENCH         "Emparez-vous de la ville allemande de Wallendar et assurez-vous du contrôle d'un point de passage sur le Rhin pour les Alliés."
+
+REFERENCE           SELECT_LEVEL
+LANG_FRENCH         "Choisir niveau"
+
+REFERENCE           BINOCULARS
+LANG_FRENCH         "Jumelles"
+
+REFERENCE           VETERAN_DESC
+LANG_FRENCH         "Vous ne survivrez pas."
+
+REFERENCE           SKILLED
+LANG_FRENCH         "Aguerri"
+
+REFERENCE           REGULAR_DESC
+LANG_FRENCH         "Vous anéantirez la machine de"
+
+REFERENCE           SKILLED_DESC
+LANG_FRENCH         "Vos compétences seront"
+
+REFERENCE           HARDENED_DESC
+LANG_FRENCH         "Vous allez en baver."
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_FRENCH         "Visée auto en regardant dans le viseur "
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_FRENCH         "Difficulté : 2nde classe"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_FRENCH         "Difficulté : aguerri"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_FRENCH         "Difficulté : commando"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_FRENCH         "Difficulté : vétéran"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_FRENCH         "Compétence obtenue"
+
+REFERENCE           REGULAR_DESC_2
+LANG_FRENCH         "guerre allemande sans difficulté."
+
+REFERENCE           SKILLED_DESC_2
+LANG_FRENCH         "mises à l'épreuve."
+
+REFERENCE           HARDENED_DESC_2
+LANG_FRENCH         "mises à rude épreuve."
+
+REFERENCE           REGULAR_DESC_3
+LANG_FRENCH         "Pour les joueurs encore novices"
+
+REFERENCE           REGULAR_DESC_4
+LANG_FRENCH         "dans les jeux d'action en vue subjective."
+
+REFERENCE           MISSION_SELECT
+LANG_FRENCH         "Choix de la mission"
+
+REFERENCE           USA_NAME
+LANG_FRENCH         "Caporal Bill Taylor"
+
+REFERENCE           BRIT_NAME
+LANG_FRENCH         "Sergent John Davis"
+
+REFERENCE           BRIT_NAME_2
+LANG_FRENCH         "Commandant David Welsh, "Fox Three""
+
+REFERENCE           USSR_NAME
+LANG_FRENCH         "2nde classe Vassili Ivanovich Koslov"
+
+REFERENCE           WEAPON_MENU
+LANG_FRENCH         "Menu Armes"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_FRENCH         "Eclairage dynamique"
+
+REFERENCE           RED
+LANG_FRENCH         "Rouge"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_FRENCH         "Activer réticule"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_FRENCH         "Couleur réticule"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_FRENCH         "Forcer mode DirectX® 7"
+
+REFERENCE           AUTOMATIC
+LANG_FRENCH         "Automatique"
+
+REFERENCE           MANUAL
+LANG_FRENCH         "Manuel"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_FRENCH         "Menu Choix de la mission"
+
+REFERENCE           NEXT_MISSION
+LANG_FRENCH         "Mission suivante"
+
+REFERENCE           CONTINUE_MISSION
+LANG_FRENCH         "Continuer mission"
+
+REFERENCE           PROFILE_WARNING
+LANG_FRENCH         "Vous n'êtes pas connecté à un profil.\nSi vous ne vous connectez pas, vous ne pourrez pas\nsauvegarder votre progression.\nContinuer ?"
+
+REFERENCE           QUIT_WARNING
+LANG_FRENCH         "Voulez-vous vraiment quitter ?"
+
+REFERENCE           WARNING
+LANG_FRENCH         "Avertissement"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_FRENCH         "Limite de capture :"
+
+REFERENCE           CONTINUE_RESTART
+LANG_FRENCH         "Relancer ?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_FRENCH         "Si vous recommencez maintenant, vous perdrez"
+
+REFERENCE           RESTART_TEXT_2
+LANG_FRENCH         "toute votre progression dans"
+
+REFERENCE           RESTART_TEXT_3
+LANG_FRENCH         "cette mission."
+
+REFERENCE           CONTINUE_SAVING
+LANG_FRENCH         "Sauvegarder ?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_FRENCH         "Si vous sauvegardez maintenant,"
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_FRENCH         "vous perdrez toute votre progression"
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_FRENCH         "depuis le dernier point de passage."
+
+REFERENCE           CROSSHAIR
+LANG_FRENCH         "Réticule"
+
+REFERENCE           SCORE_LIMIT1
+LANG_FRENCH         "Limite de score :"
+
+REFERENCE           TIME_LIMIT2
+LANG_FRENCH         "Limite de temps :"
+
+REFERENCE           ROUND_LIMIT2
+LANG_FRENCH         "Limite manches :"
+
+REFERENCE           ROUND_LENGTH2
+LANG_FRENCH         "Durée manche :"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_FRENCH         "Dégâts réfléchis"
+
+REFERENCE           SHARED_DAMAGE
+LANG_FRENCH         "Dégâts partagés"
+
+REFERENCE           SERVER_INFORMATION
+LANG_FRENCH         "Information serveur"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_FRENCH         "Choisir périphérique de sauvegarde"
+
+REFERENCE           SAVE_ERROR
+LANG_FRENCH         "Echec de l'écriture sur le périphérique de sauvegarde par défaut."
+
+REFERENCE           EXTRA_LOW
+LANG_FRENCH         "Très faible"
+
+REFERENCE           RETRY_SAVE
+LANG_FRENCH         "Réessayer de sauvegarder"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_FRENCH         "Quitter sans sauvegarder"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_FRENCH         "Reprendre sans sauvegarder"
+
+REFERENCE           FIND_GAME
+LANG_FRENCH         "Trouver partie"
+
+REFERENCE           SCOREBOARD
+LANG_FRENCH         "Classement"
+
+REFERENCE           EASY
+LANG_FRENCH         "Bleu"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_FRENCH         "Difficulté : bleu"
+
+REFERENCE           COMPLETED_EASY
+LANG_FRENCH         "Terminé (bleu)"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_FRENCH         "Code débloqué"
+
+REFERENCE           HOST_NAME
+LANG_FRENCH         "Héberger"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_FRENCH         "Plus de &&1 joueurs nécessaires"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_FRENCH         "Plus d'1 joueur nécessaire"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_FRENCH         "La partie est sur le point de commencer."
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_FRENCH         "Connexion au salon de jeu"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_FRENCH         "Adoucir la fumée"
+
+REFERENCE           WORLD_ONLY
+LANG_FRENCH         "Monde uniquement"
+
+REFERENCE           PLAYER_SELECT
+LANG_FRENCH         "Sélection du joueur"
+
+REFERENCE           NEW
+LANG_FRENCH         "Nouveau"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_FRENCH         "Nouveau nom de joueur :"
+
+REFERENCE           DELETE_PROFILE
+LANG_FRENCH         "Supprimer le profil sélectionné ?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_FRENCH         "Un profil portant ce nom existe déjà."
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_FRENCH         "Aucun emplacement de profil libre.\n\nSupprimez un profil existant."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_FRENCH         "Echec de la création du profil.\n\nAssurez-vous que le disque n'est pas plein et\nque vous disposez des droits d'écriture.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_FRENCH         "Echec de la suppression du profil.\n\nCertains fichiers sont peut-être en lecture seule,\nou vous ne disposez peut-être pas des droits d'écriture.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_FRENCH         "Lancer grenade fumigène"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_FRENCH         "Lancer grenade à fragmentation"
+
+REFERENCE           LOADING_DOTS
+LANG_FRENCH         "Chargement..."
+
+REFERENCE           CONNECTION_COLON
+LANG_FRENCH         "Connexion :"
+
+REFERENCE           RANKING
+LANG_FRENCH         "Classement :"
+
+REFERENCE           QUIT_TEXT_1
+LANG_FRENCH         "Si vous quittez maintenant, vous perdrez"
+
+REFERENCE           CONTINUE_QUIT
+LANG_FRENCH         "Quitter ?"
+
+REFERENCE           RETURN
+LANG_FRENCH         "Retour à la partie"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_FRENCH         "Chercher partie classée"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_FRENCH         "Chercher partie normale"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_FRENCH         "Cherchez une partie non classé à laquelle vous pouvez inviter vos amis."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_FRENCH         "Cherchez une partie classée pour vous mesurer aux autres joueurs. Il est impossible d'inviter des amis aux parties classées."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_FRENCH         "Sélectionner un type de partie"
+
+REFERENCE           SPECIAL_FEATURES
+LANG_FRENCH         "Bonus"
+
+REFERENCE           MELEE_STEADY
+LANG_FRENCH         "Contact/retenir son souffle "
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_FRENCH         "Stabiliser fusil de précision"
+
+REFERENCE           GAME_OPTIONS
+LANG_FRENCH         "Options de jeu"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_FRENCH         "Créer un profil"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_FRENCH         "Optimiser pour SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_FRENCH         "Cliquez pour continuer"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_FRENCH         "Un profil de joueur est requis pour jouer à Call of Duty 2."
+
+REFERENCE           SELECT_PROFILE
+LANG_FRENCH         "Choix du profil"
+
+REFERENCE           KEY_CODE
+LANG_FRENCH         "Numéro de série"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_FRENCH         "Saisir le numéro de série"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_FRENCH         "Saisissez votre numéro de série dans le champ ci-dessous."
+
+REFERENCE           11KHZ
+LANG_FRENCH         "11 KHz (qualité réduite) "
+
+REFERENCE           22KHZ
+LANG_FRENCH         "22 KHz (qualité moyenne)"
+
+REFERENCE           44KHZ
+LANG_FRENCH         "44 KHz (qualité haute)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_FRENCH         "Impossible de changer de profil en plein jeu."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_FRENCH         "Quitter la partie ?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_FRENCH         "Impossible de changer les paramètres en étant mort."
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_FRENCH         "Vous perdrez toute progression dans le niveau en cours en chargeant un nouveau niveau."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_FRENCH         "La campagne britannique est débloquée dans le menu Choix de la mission ! "
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_FRENCH         "La campagne américaine est débloquée dans le menu Choix de la mission !"
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_FRENCH         "La campagne britannique est achevée ! "
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_FRENCH         "La campagne russe est achevée !"
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_FRENCH         "La campagne russe est achevée ! La campagne américaine est débloquée dans le menu Choix de la mission !"
+
+REFERENCE           CONGRATULATIONS
+LANG_FRENCH         "Félicitations"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_FRENCH         "Trouver partie standard"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_FRENCH         "Trouver partie classée"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_FRENCH         "Modification des paramètres impossible"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_FRENCH         "en exécutant un serveur."
+
+REFERENCE           SHADOWS
+LANG_FRENCH         "Ombres"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_FRENCH         "Taux de rafraîchissement"
+
+REFERENCE           EXTRAS
+LANG_FRENCH         "Bonus"
+
+REFERENCE           CROUCH_PRONE
+LANG_FRENCH         "S'accroupir/s'allonger"
+
+REFERENCE           JUMP
+LANG_FRENCH         "Sauter"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_FRENCH         "Préférence mode de rendu"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_FRENCH         "Nous vous recommandons d'utiliser "Paramètres système optimaux". Les changements manuels de ces paramètres peuvent entraîner une basse des performances."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_FRENCH         "Changer la difficulté relancera le niveau en cours. "
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_FRENCH         "Jouez avec des personnes qui partagent des profils similaires au vôtre."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_FRENCH         "Lancez-vous dans des combats acharnés pour améliorer vos classements TrueSkill™."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_FRENCH         "Lancez-vous rapidement dans une partie. Les paramètres de jeu sont définis aléatoirement."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_FRENCH         "Trouvez une session avec les paramètres de jeu de votre choix."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_FRENCH         "Choisissez un type de jeu"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_FRENCH         "Choisissez un type de partie"
+
+REFERENCE           PLAYER_MATCH
+LANG_FRENCH         "Partie joueur"
+
+REFERENCE           RANKED_MATCH
+LANG_FRENCH         "Partie avec classement"
+
+REFERENCE           QUICK_MATCH
+LANG_FRENCH         "Partie rapide"
+
+REFERENCE           SPECTATOR_MODE
+LANG_FRENCH         "Mode Spectateur"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_FRENCH         "L'expérience de jeu peut changer lors des parties en ligne."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_FRENCH         "Paramètres des textures"
+
+ENDMARKER

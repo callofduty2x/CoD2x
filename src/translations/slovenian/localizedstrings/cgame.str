@@ -1,0 +1,138 @@
+// Slovenian translation of CoD2 cgame.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_SLOVENIAN      "Kot gledalec ne moreš uporabljati glasovnega klepeta."
+
+REFERENCE           SPECTATOR
+LANG_SLOVENIAN      "GLEDALEC"
+
+REFERENCE           COMPLAINTFILED
+LANG_SLOVENIAN      "Tvoja pritožba je bila vložena"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_SLOVENIAN      "Pritožba zavrnjena"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_SLOVENIAN      "Proti gostitelju strežnika se ne moreš pritožiti"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_SLOVENIAN      "Gostitelj strežnika te je ubil, čeprav si njegov soigralec"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_SLOVENIAN      "Vložiš pritožbo zaradi ubijanja soigralcev? Igralec: &&1"
+
+REFERENCE           PRESSYESNO
+LANG_SLOVENIAN      "DA: '&&1', NE: '&&2'"
+
+REFERENCE           VOTE
+LANG_SLOVENIAN      "GLASOVANJE"
+
+REFERENCE           YES
+LANG_SLOVENIAN      "DA"
+
+REFERENCE           NO
+LANG_SLOVENIAN      "NE"
+
+REFERENCE           FOLLOWING
+LANG_SLOVENIAN      "spremljaš"
+
+REFERENCE           YOUKILLED
+LANG_SLOVENIAN      "Ubil si: &&1"
+
+REFERENCE           TEAMMATE
+LANG_SLOVENIAN      "SOIGRALEC"
+
+REFERENCE           UNKNOWN
+LANG_SLOVENIAN      "neznano"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_SLOVENIAN      "Cilji misije"
+
+REFERENCE           PAUSED
+LANG_SLOVENIAN      "Premor"
+
+REFERENCE           PLAYERRENAMES
+LANG_SLOVENIAN      "novo ime:"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_SLOVENIAN      "Povezava prekinjena"
+
+REFERENCE           SB_PLAYER
+LANG_SLOVENIAN      "&&1 igralec"
+
+REFERENCE           SB_PLAYERS
+LANG_SLOVENIAN      "Igralcev: &&1"
+
+REFERENCE           SPECTATORS
+LANG_SLOVENIAN      "Gledalci"
+
+REFERENCE           SB_SCORE
+LANG_SLOVENIAN      "Točke"
+
+REFERENCE           SB_DEATHS
+LANG_SLOVENIAN      "Smrti"
+
+REFERENCE           FOR
+LANG_SLOVENIAN      "za:"
+
+REFERENCE           DIED
+LANG_SLOVENIAN      "je umrl"
+
+REFERENCE           MELEE
+LANG_SLOVENIAN      "udarec"
+
+REFERENCE           SUICIDE
+LANG_SLOVENIAN      "samomor"
+
+REFERENCE           FALLING
+LANG_SLOVENIAN      "padec"
+
+REFERENCE           CRUSH
+LANG_SLOVENIAN      "zmečkanje"
+
+REFERENCE           DROWN
+LANG_SLOVENIAN      "utopitev"
+
+REFERENCE           SLIME
+LANG_SLOVENIAN      "sluz"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_SLOVENIAN      "Čakam, da strežnik naloži novo mapo"
+
+REFERENCE           HEAD_SHOT
+LANG_SLOVENIAN      "strel v glavo"
+
+REFERENCE           PRONE_BLOCKED
+LANG_SLOVENIAN      "Tu ne moreš leči"
+
+REFERENCE           HEALTH
+LANG_SLOVENIAN      "Zdravje"
+
+REFERENCE           LISTENSERVER
+LANG_SLOVENIAN      "Lokalni strežnik"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_SLOVENIAN      "To orožje nima drugega načina streljanja."
+
+REFERENCE           YOUWEREKILLED
+LANG_SLOVENIAN      "Ubil te je: &&1"
+
+REFERENCE           NOW_SAVING
+LANG_SLOVENIAN      "Shranjujem..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_SLOVENIAN      "Shrani in končaj"
+
+REFERENCE           SAVE_WARNING
+LANG_SLOVENIAN      "Če zdaj shraniš, izgubiš ves napredek \nod zadnje kontrolne točke. \n\nNadaljujem s shranjevanjem?"
+
+REFERENCE           RESTART_WARNING
+LANG_SLOVENIAN      "Če zdaj začneš znova, izgubiš \nves napredek, ki si ga dosegel \nv tej misiji\n\nNadaljujem s ponovnim začetkom?"
+
+REFERENCE           SAVE_VICTORY
+LANG_SLOVENIAN      "Želiš shraniti napredek v igri?"
+
+ENDMARKER

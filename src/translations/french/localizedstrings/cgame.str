@@ -1,0 +1,129 @@
+// French translation of CoD2 cgame.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_FRENCH         "Les spectateurs ne peuvent pas participer au chat vocal."
+
+REFERENCE           SPECTATOR
+LANG_FRENCH         "SPECTATEUR"
+
+REFERENCE           COMPLAINTFILED
+LANG_FRENCH         "Votre plainte a été classée"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_FRENCH         "Plainte rejetée"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_FRENCH         "Vous ne pouvez pas vous plaindre de l'hôte du serveur"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_FRENCH         "Vous avez été tué par l'hôte du serveur, votre coéquipier"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_FRENCH         "Plainte contre &&1 pour avoir abattu des coéquipiers ?"
+
+REFERENCE           PRESSYESNO
+LANG_FRENCH         "Appuyez sur '&&1' pour OUI ou sur '&&2' pour NON"
+
+REFERENCE           YES
+LANG_FRENCH         "OUI"
+
+REFERENCE           NO
+LANG_FRENCH         "NON"
+
+REFERENCE           FOLLOWING
+LANG_FRENCH         "suit"
+
+REFERENCE           YOUKILLED
+LANG_FRENCH         "Vous avez tué &&1"
+
+REFERENCE           TEAMMATE
+LANG_FRENCH         "COEQUIPIER"
+
+REFERENCE           UNKNOWN
+LANG_FRENCH         "inconnu"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_FRENCH         "Objectifs de mission"
+
+REFERENCE           PAUSED
+LANG_FRENCH         "Pause"
+
+REFERENCE           PLAYERRENAMES
+LANG_FRENCH         "renommé en"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_FRENCH         "Connexion interrompue"
+
+REFERENCE           SB_PLAYER
+LANG_FRENCH         "&&1 joueur"
+
+REFERENCE           SB_PLAYERS
+LANG_FRENCH         "&&1 joueurs"
+
+REFERENCE           SPECTATORS
+LANG_FRENCH         "spectateurs"
+
+REFERENCE           SB_DEATHS
+LANG_FRENCH         "Morts"
+
+REFERENCE           FOR
+LANG_FRENCH         "pour"
+
+REFERENCE           DIED
+LANG_FRENCH         "est mort"
+
+REFERENCE           MELEE
+LANG_FRENCH         "mêlée"
+
+REFERENCE           FALLING
+LANG_FRENCH         "tombe"
+
+REFERENCE           CRUSH
+LANG_FRENCH         "est écrasé"
+
+REFERENCE           DROWN
+LANG_FRENCH         "s'est noyé"
+
+REFERENCE           SLIME
+LANG_FRENCH         "vase"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_FRENCH         "En attente du chargement d'une nouvelle carte par le serveur"
+
+REFERENCE           HEAD_SHOT
+LANG_FRENCH         "tir en pleine tête"
+
+REFERENCE           PRONE_BLOCKED
+LANG_FRENCH         "Position allongée bloquée"
+
+REFERENCE           HEALTH
+LANG_FRENCH         "Santé "
+
+REFERENCE           LISTENSERVER
+LANG_FRENCH         "Serveur d'écoute"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_FRENCH         "Cette arme ne dispose pas d'un mode secondaire."
+
+REFERENCE           YOUWEREKILLED
+LANG_FRENCH         "Tué par &&1"
+
+REFERENCE           NOW_SAVING
+LANG_FRENCH         "Sauvegarde en cours"
+
+REFERENCE           CONTINUE_SAVING
+LANG_FRENCH         "Sauvegarder et quitter"
+
+REFERENCE           SAVE_WARNING
+LANG_FRENCH         "Si vous sauvegardez maintenant, vous perdrez \ntoute votre progression \ndepuis le dernier point de contrôle.\n\nSauvegarder ?"
+
+REFERENCE           RESTART_WARNING
+LANG_FRENCH         "Si vous relancez maintenant, vous perdrez \ntoute votre progression \ndans cette mission.\n\nRelancer ?"
+
+REFERENCE           SAVE_VICTORY
+LANG_FRENCH         "Sauvegarder la progression ?"
+
+ENDMARKER

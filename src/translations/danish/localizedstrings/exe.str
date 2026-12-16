@@ -1,0 +1,414 @@
+// Danish translation of CoD2 exe.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_DANISH         "Serveren er fuld."
+
+REFERENCE           KEYWAIT
+LANG_DANISH         "Venter på ny tast. Tryk ESCAPE for at annullere eller BACKSPACE for at rydde"
+
+REFERENCE           KEYCHANGE
+LANG_DANISH         "Tryk ENTER eller KLIK for at ændre"
+
+REFERENCE           YES
+LANG_DANISH         "Ja"
+
+REFERENCE           NO
+LANG_DANISH         "Nej"
+
+REFERENCE           ALL
+LANG_DANISH         "Alle"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_DANISH         "Venter på svar fra masterserveren"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_DANISH         "Henter info for &&1 servere (ESC for at annullere)"
+
+REFERENCE           REFRESHTIME
+LANG_DANISH         "Opdateringstid: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_DANISH         "Nøglekoden ser ud til at være gyldig."
+
+REFERENCE           CDKEYINVALID
+LANG_DANISH         "Nøglekoden ser ikke ud til at være gyldig."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_DANISH         "Det sidst gemte spil ser ud til at være slettet. Indlæs et andet gemt spil fra menuen Indlæs spil, eller start et nyt spil."
+
+REFERENCE           FAVORITELISTFULL
+LANG_DANISH         "Favoritlisten er fuld."
+
+REFERENCE           FAVORITEADDED
+LANG_DANISH         "Favoritserver tilføjet."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_DANISH         "Downloader opdatering: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_DANISH         "Forbinder til &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_DANISH         "Venter på forbindelse...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_DANISH         "Venter på challenge...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_DANISH         "Venter på spiltilstand..."
+
+REFERENCE           SAYTEAM
+LANG_DANISH         "Holdchat"
+
+REFERENCE           SAY
+LANG_DANISH         "Chat"
+
+REFERENCE           GAMESAVED
+LANG_DANISH         "Spil gemt"
+
+REFERENCE           PLAYERKICKED
+LANG_DANISH         "Spiller smidt ud."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_DANISH         "Værten kan ikke smides ud."
+
+REFERENCE           SERVERKILLED
+LANG_DANISH         "Serveren lukket ned."
+
+REFERENCE           SERVERQUIT
+LANG_DANISH         "Serveren lukkede"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_DANISH         "Klienten blev bedt om at afbryde fra sin egen listen-server."
+
+REFERENCE           ENDOFGAME
+LANG_DANISH         "spillet er slut"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_DANISH         "Serveren havde ikke cd'en"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_DANISH         "Genstarter serveren, fordi tiden løb over"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_DANISH         "Genstarter serveren, fordi &&1 løb over."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_DANISH         "Ugyldig download fra opdateringsserveren"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_DANISH         "Kunne ikke downloade &&1, fordi automatisk download er deaktiveret på klienten.\n\nDu skal skaffe filen et andet sted, før du kan forbinde til denne server, eller sætte automatisk download til Ja i dine indstillinger."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_DANISH         "Kan ikke automatisk downloade spillets IWD-fil &&1."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_DANISH         "Kunne ikke downloade &&1, fordi automatisk download er deaktiveret på serveren.\n\nDu skal skaffe filen et andet sted, før du kan forbinde til denne pure-server."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_DANISH         "Kunne ikke downloade &&1, fordi automatisk download er deaktiveret på serveren.\n\nSæt automatisk download til Nej i dine indstillinger, så kan du måske forbinde, hvis du har filen."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_DANISH         "Filen &&1 blev ikke fundet på serveren til automatisk download."
+
+REFERENCE           DISCONNECTED
+LANG_DANISH         "Spilsessionen er ikke længere tilgængelig"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_DANISH         "Uren klient fundet. Ugyldige .IWD-filer refereret!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_DANISH         "Mistede pålidelige kommandoer"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_DANISH         "Kan ikke validere pure-klient!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_DANISH         "Overløb af serverkommandoer"
+
+REFERENCE           TIMEDOUT
+LANG_DANISH         "Timeout"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_DANISH         "Overløb af serverbeskeder"
+
+REFERENCE           LOCAL
+LANG_DANISH         "Lokal"
+
+REFERENCE           FAVORITES
+LANG_DANISH         "Favoritter"
+
+REFERENCE           NETSOURCE
+LANG_DANISH         "Kilde:     &&1"
+
+REFERENCE           SERVERFILTER
+LANG_DANISH         "Filter: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_DANISH         "(ingen gemte spil)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_DANISH         "Venter på godkendelse af nøglekode"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_DANISH         "Serveren afbrudt - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_DANISH         "Serveren afbrudt"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_DANISH         "Miles-lydsystemet kunne ikke startes.\nSingleplayer-spillet fungerer ikke korrekt uden lyd.\nSørg for, at du har de nyeste drivere til dit lydkort og DirectX installeret."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_DANISH         "Kunne ikke indlæse &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_DANISH         "Sørg for, at Call of Duty køres fra den rigtige mappe."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_DANISH         "Ikke mere hukommelse."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_DANISH         "Hunk-data kunne ikke allokere &&1 MB."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_DANISH         "Kunne ikke indlæse OpenGL.  Sørg for, at du har de nyeste drivere til dit grafikkort fra producentens hjemmeside."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_DANISH         "Kunne ikke registrere en vinduesklasse. Dette er en fejl i Microsoft Windows(TM). Du skal måske genstarte."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_DANISH         "Kunne ikke oprette et vindue. Dette er en fejl i Microsoft Windows(TM). Du skal måske genstarte."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_DANISH         "Du bør installere de nyeste drivere til dit grafikkort og sørge for at afinstallere de gamle drivere først.  Hvis du allerede har de nyeste drivere, bør du afinstallere driverne helt og derefter installere dem igen.  Det løser de fleste problemer.  Hvis spillet stadig ikke virker, mangler dit grafikkort måske de nødvendige minimumsfunktioner.  Se readme-filen for mere information, herunder en liste over understøttede grafikkort."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_DANISH         "Dit grafikkort ser ud til at mangle en eller flere funktioner, der kræves for at køre Call of Duty."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_DANISH         "OpenGL 1.3 multitexture fundet, men den kunne ikke startes."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_DANISH         "OpenGL 1.3 multitexture fundet, men den tillader ikke flere teksturer."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_DANISH         "GL_ARB_multitexture fundet, men den kunne ikke startes."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_DANISH         "GL_ARB_multitexture fundet, men den tillader ikke flere teksturer."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_DANISH         "Din version af Microsoft Windows(TM) understøtter ikke Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_DANISH         "Kunne ikke starte renderer"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_DANISH         "Fejl ved læsning fra journalfil"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_DANISH         "Fejl ved skrivning til journalfil"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_DANISH         "&&1 blev ikke fundet."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_DANISH         "Kunne ikke konfigurere:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_DANISH         "Filen hunkusage.dat er beskadiget."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_DANISH         "Kan ikke oprette &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_DANISH         "Kan ikke skrive til &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_DANISH         "Kan ikke skrive til hunkusage.dat, kontrollér om disken er fuld."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_DANISH         "Overløb af klientkommandoer"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_DANISH         "En pålidelig kommando blev skubbet ud."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_DANISH         "Anmodede om en kommando, der ikke er modtaget."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_DANISH         "Nøglekoden er ikke gyldig.\nIndtast din nøglekode i menuen Multiplayer-indstillinger/Indtast nøglekode, og prøv derefter at forbinde til serveren igen."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_DANISH         "Banen &&1 har det forkerte versionsnummer."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_DANISH         "burde være"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_DANISH         "Ugyldig spilmappe"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_DANISH         "Spilkoden (&&1) bestod ikke pure-server-kontrollen"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_DANISH         "Kunne ikke starte proces: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_DANISH         "Kunne ikke åbne url: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_DANISH         "Serveren gik ned med fatal fejl:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_DANISH         "Nøglekoden er i brug. Prøv at forbinde igen senere."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_DANISH         "Serveren er ikke en demoserver."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_DANISH         "Serveren har en anden version:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_DANISH         "Ingen eller ugyldig challenge for adressen."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_DANISH         "Serveren er kun for spillere med høj ping."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_DANISH         "Serveren er kun for spillere med lav ping."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_DANISH         "Afbrudt fra serveren"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_DANISH         "Maj"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_DANISH         "Okt"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_DANISH         "COD2 Multiplayer"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_DANISH         "Servernavn"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_DANISH         "IP-adresse"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_DANISH         "Spilnavn"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_DANISH         "Spiltype"
+
+REFERENCE           SV_INFO_MAP
+LANG_DANISH         "Bane"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_DANISH         "Protokolversion"
+
+REFERENCE           SV_INFO_NUM
+LANG_DANISH         "nr."
+
+REFERENCE           SV_INFO_SCORE
+LANG_DANISH         "point"
+
+REFERENCE           SV_INFO_NAME
+LANG_DANISH         "navn"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_DANISH         "Maks. ping"
+
+REFERENCE           SV_INFO_MINPING
+LANG_DANISH         "Min. ping"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_DANISH         "Maks. rate"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_DANISH         "Flood-beskyttelse"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_DANISH         "Tillad anonyme"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_DANISH         "Maks. klienter"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_DANISH         "Private klienter"
+
+REFERENCE           BYTES
+LANG_DANISH         "byte"
+
+REFERENCE           HOURS
+LANG_DANISH         "t"
+
+REFERENCE           SECONDS
+LANG_DANISH         "sek"
+
+REFERENCE           DOWNLOADING
+LANG_DANISH         "Downloader:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_DANISH         "Anslået tid tilbage:"
+
+REFERENCE           TRANS_RATE
+LANG_DANISH         "Overførselshastighed:"
+
+REFERENCE           ESTIMATING
+LANG_DANISH         "beregner"
+
+REFERENCE           OF
+LANG_DANISH         "af"
+
+REFERENCE           COPIED
+LANG_DANISH         "kopieret"
+
+REFERENCE           BADSERVERADDRESS
+LANG_DANISH         "Ugyldig serveradresse."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_DANISH         "Ugyldig nøglekode."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_DANISH         "Forbindelsen til serveren fik timeout."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_DANISH         "Adgangskodebeskyttet"
+
+REFERENCE           FAVORITEINLIST
+LANG_DANISH         "Denne server er allerede en favoritserver."
+
+REFERENCE           SV_INFO_PURE
+LANG_DANISH         "Pure-server"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_DANISH         "Servernavnet er tomt."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_DANISH         "Serveradressen er tom."
+
+REFERENCE           SV_INFO_VOICE
+LANG_DANISH         "Stemme"
+
+REFERENCE           TRANSMITERROR
+LANG_DANISH         "Afbrudt på grund af overførselsfejl"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_DANISH         "Checkpoint nået"
+
+REFERENCE           HOSTUNREACH
+LANG_DANISH         "Værten svarer ikke"
+
+REFERENCE           MATCHENDED
+LANG_DANISH         "Kampen er slut"
+
+REFERENCE           LOSTCONNECTION
+LANG_DANISH         "Netværksforbindelsen mistet"
+
+ENDMARKER

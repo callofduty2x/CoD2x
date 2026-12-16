@@ -16,12 +16,10 @@
 #include "gsc_http.h"
 #include "gsc_websocket.h"
 #include "match.h"
-#if COD2X_WIN32
-#include "../mss32/updater.h"
-#endif
-#if COD2X_LINUX
-#include "../linux/updater.h"
-#endif
+#include "playerinfo.h"
+#include "iwd.h"
+#include "game.h"
+#include "updater_server.h"
 
 #define originalAuthorizeServerUrl 				((const char*)(ADDR(0x005a3c90, 0x08149afb)))
 
@@ -39,8 +37,6 @@ int 		nextIPTime = 0;
 dvar_t*		g_competitive;
 dvar_t*		sv_hideServerIp;
 bool		server_ignoreMapChangeThisFrame = false;
-
-extern dvar_t* g_cod2x;
 
 
 
@@ -359,64 +355,6 @@ void SV_UserinfoChanged_Win32() {
 	ASM( movr, cl, "esi" );
 	SV_UserinfoChanged(cl);
 }
-
-
-// 0044a8d0    void I_CleanStr(char* string @ eax)
-// Hooked only in G_Say, for the player name in front of a chat message. Vanilla I_CleanStr removes
-// single "^1" codes, but a double "^^11" turns into "^1" and colors the name.
-void I_CleanStr(char* name)
-{
-    // CoD2x: player names are colored only on the scoreboard - all codes are removed, also the double
-    // ones and the extended colors and styles, so the name shows in the team color for every player
-    strip_text_codes(name, name, strlen(name) + 1);
-    // CoD2x: End
-
-    // Call the original function
-    ASM_CALL(RETURN_VOID, ADDR(0x0044a8d0, 0x080b7e54), WL(0, 1), WL(EAX, PUSH)(name));
-}
-
-// 0044a8d0    void I_CleanStr(char* string @ eax)
-void I_CleanStr_Win32() {
-    char* name;
-    ASM( movr, name, "eax" );
-    I_CleanStr(name);
-}
-
-
-// The player name of a player entity in the arguments of iprintln, iprintlnbold, setText, ... in Scr_ConstructMessageString:
-// va("%s^7", name)
-char* Scr_ConstructMessageString_va(const char* format, const char* name)
-{
-    // CoD2x: player names are colored only on the scoreboard
-    char cleanName[64];
-    strip_text_codes(name, cleanName, sizeof(cleanName));
-    // CoD2x: End
-
-    return va(format, cleanName);
-}
-
-
-// The message about a dropped player (timed out, kicked, ...) sent to all players in SV_DropClient:
-// SV_SendServerCommand(NULL, SV_CMD_CAN_IGNORE, "%c \"\x15%s^7 %s%s\"", 'e', name, "\x14" or "", reason)
-void SV_DropClient_SendServerCommand(client_t* cl, int type, const char* format, int cmd, const char* name, const char* separator, const char* reason)
-{
-    // CoD2x: player names are colored only on the scoreboard
-    char cleanName[64];
-    strip_text_codes(name, cleanName, sizeof(cleanName));
-    // CoD2x: End
-
-    SV_GameSendServerCommand(-1, type, va(format, cmd, cleanName, separator, reason)); // the same as SV_SendServerCommand(NULL, ...)
-}
-
-// 0045a670    void SV_SendServerCommand(struct client_s* cl @ eax, int32_t type, char const* fmt, ...)
-void SV_DropClient_SendServerCommand_Win32(int type, const char* format, int cmd, const char* name, const char* separator, const char* reason)
-{
-    client_t* cl;
-    ASM( movr, cl, "eax" );
-    SV_DropClient_SendServerCommand(cl, type, format, cmd, name, separator, reason);
-}
-
-
 
 
 void server_unbanAll_command() {
@@ -1042,12 +980,7 @@ void SV_ConnectionlessPacket( netaddr_s from, msg_t *msg )
 	// CoD2x: Auto-Updater
     else if (Q_stricmp(c, "updateResponse") == 0)
     {
-		#if COD2X_WIN32
-		updater_updatePacketResponse(from);
-		#endif
-		#if COD2X_LINUX
-		updater_updatePacketResponse(from);
-		#endif
+		updater_server_updatePacketResponse(from);
     }
 	// CoD2x: Master server getIp
 	else if (Q_stricmp(c, "getIpResponse") == 0)
@@ -1196,7 +1129,6 @@ bool server_beforeMapChangeOrRestart(bool isShutdown, sv_map_change_source_e sou
 	bool bComplete = !level_savePersist;  // set from GSC when calling exitLevel() or map_restart()
 
 	if (!gsc_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;	// must be called first, because mod can block the map change/restart
-	if (!gsc_match_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;
 	if (!gsc_http_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;
 	if (!gsc_websocket_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;
 	if (!match_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;
@@ -1213,7 +1145,16 @@ void cmd_map() {
 	cmd_map_called = true;
 	bool sv_cheats = Dvar_GetDvarByName("sv_cheats")->value.boolean;
 
+	#if COD2X_WIN32
+		// Listen server: load its IWD files before the map is checked
+		iwd_beforeMapCommand();
+	#endif
+
 	ASM_CALL(RETURN_VOID, ADDR(0x00451b60, 0x0808bd46), 0);
+
+	#if COD2X_WIN32
+		iwd_afterMapCommand();
+	#endif
 
 	// Flag is still true, it means SV_SpawnServer was not called (dues to missing map, other error)
 	/*if (cmd_map_called == true) {
@@ -1293,11 +1234,29 @@ void SV_Shutdown(const char* error) {
 
 
 
+// A kicked bot goes to CS_ZOMBIE like a player, but SV_CheckTimeouts skips test clients, so it is never freed. Its slot
+// stays taken until the map changes and addtestclient (needs a CS_FREE slot) fails after a few spawns and kicks.
+// Bots do not need the zombie time (it lets a real client get the disconnect message): the slot is freed at once.
+// SV_DirectConnect clears the whole client_t, so the next client in the slot is not a test client.
+static void server_freeKickedBots() {
+	for (int i = 0; i < sv_maxclients->value.integer; i++) {
+		client_t* cl = &svs_clients[i];
+		if (cl->bIsTestClient && cl->state == CS_ZOMBIE)
+			cl->state = CS_FREE;
+	}
+}
+
 void G_RunFrame(int time) {
+	// Kicked bots free their slot (before the game frame, a script may add a bot in it)
+	server_freeKickedBots();
+
     // Call the original function
     ASM_CALL(RETURN_VOID, ADDR(0x004fd1b0, 0x0810a13a), WL(0, 1), WL(EAX, PUSH)(time));
 
 	server_ignoreMapChangeThisFrame = false;
+
+	// Health, weapons and grenades of all players into their entity states, for CoD2x clients (x-ray health fill) and demos
+	playerinfo_serverFrame();
 
 	// Update rate limiter statistics (request count and unique IPs in last second)
 	SVC_UpdateRateLimiterStats();
@@ -1394,14 +1353,6 @@ void server_patch()
 
     // Remove the Com_DPrintf("SV_DirectConnect()\n") call - now its being done in SV_DirectConnect
     patch_nop(ADDR(0x00453c87, 0x0808e2f7), 5);
-
-    // Allow black (^0) in player names - ClientCleanName removed it, so "^0Name" showed in the default color
-    patch_byte(ADDR(0x004fe056, 0x080f8ba2), 0xeb); // from '7503 jne' (Linux '7505 jne') to 'eb jmp'
-
-    // Player names without color codes - they are colored only on the scoreboard
-    patch_call(ADDR(0x00502883, 0x080ff799), (unsigned int)WL(I_CleanStr_Win32, I_CleanStr)); // G_Say
-    patch_call(ADDR(0x0050486d, 0x0811084b), (unsigned int)Scr_ConstructMessageString_va); // Scr_ConstructMessageString
-    patch_call(ADDR(0x0045488b, 0x0808f197), (unsigned int)WL(SV_DropClient_SendServerCommand_Win32, SV_DropClient_SendServerCommand)); // SV_DropClient
 
     // Hook the SV_ConnectionlessPacket function
     patch_call(ADDR(0x0045bbc2, 0x08096126), (unsigned int)SV_ConnectionlessPacket);

@@ -1,0 +1,21 @@
+// Spanish translation of CoD2 beltot.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVE_SECURE
+LANG_SPANISH        "Asegura el pueblo de Beltot."
+
+REFERENCE           OBJECTIVE_ELIMINATE
+LANG_SPANISH        "Elimina los morteros enemigos. [&&1 restantes]"
+
+REFERENCE           OBJECTIVE_JOINUP
+LANG_SPANISH        "Reúnete con el capitán Price en la parte posterior del edificio."
+
+REFERENCE           OBJECTIVE_BRING_TRUCK
+LANG_SPANISH        "Lleva el camión alemán de vuelta para ayudar a transportar a los prisioneros."
+
+REFERENCE           MISSIONFAIL_KILLPOW
+LANG_SPANISH        "Hacer daño a los prisioneros de guerra es inadmisible."
+
+ENDMARKER

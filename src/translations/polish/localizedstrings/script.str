@@ -1,0 +1,72 @@
+// Polish translation of CoD2 script.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_POLISH         "Jesteście zdrajcą ojczyzny!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_POLISH         "Przyjacielski ogień nie będzie tolerowany!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_POLISH         "Przyjacielski ogień nie będzie tolerowany!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_POLISH         "Postrzeliłeś kolegę!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_POLISH         "Gwiazdka na kompasie wskazuje kolejny cel"
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_POLISH         "Zniszcz wozy plot. Flakpanazer [Zostało: &&1]."
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_POLISH         "Dołącz do kapitana Foleya na skrzyżowaniu."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_POLISH         "Tych drzwi nie da się otworzyć. Nie musisz próbować otwierać zamkniętych drzwi."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_POLISH         "ŁADUNKI PODŁOŻONE. COFNIJ SIĘ!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_POLISH         "Aby wziąć amunicję od innej broni, przejdź obok niej lub spójrz na nią i naciśnij UŻYJ [&&1]."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_POLISH         "Gdy się pochylasz, poruszasz się wolniej."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_POLISH         "Nie możesz nieść więcej granatów."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_POLISH         "Wziąłeś Stielhandgranate."
+
+REFERENCE           GLOWING_MARKER
+LANG_POLISH         "Poszukaj migającego znacznika na niemieckim pojeździe przeciwlotniczym."
+
+REFERENCE           CLEARBUILDING
+LANG_POLISH         "Oczyść budynek z gniazdami karabinów maszynowych."
+
+REFERENCE           TAKELEFTFLANK
+LANG_POLISH         "Weź lewą flankę."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_POLISH         "Naciśnij STRZAŁ, aby pominąć."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_POLISH         "Zniszcz czołgi używając pancerfaustów znajdujących się za bunkrem."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_POLISH         "Jesteś za daleko od radiooperatora i nie możesz wezwać artylerii."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_POLISH         "Wyeliminuj załogi działek Flak 88."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_POLISH         "Wyeliminuj załogi działek Flak 88. [Zostało: &&1]"
+
+REFERENCE           GRENADE_DEATH
+LANG_POLISH         "Zginąłeś od granatu.\nUważaj na wskaźnik zagrożenia granatem."
+
+ENDMARKER

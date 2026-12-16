@@ -1,0 +1,126 @@
+// Polish translation of CoD2 moscow.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LADDER
+LANG_POLISH         "Podejdź do drabiny, aby się po niej wspiąć."
+
+REFERENCE           OBJ_HINT
+LANG_POLISH         "Położenie twojego aktualnego celu jest \nzaznaczone na kompasie złotą gwiazdką."
+
+REFERENCE           AXIS_OPTION_MENU1
+LANG_POLISH         "Odwrócić sterowanie"
+
+REFERENCE           AXIS_OPTION_MENU2
+LANG_POLISH         "Zmienić sterowanie"
+
+REFERENCE           AXIS_OPTION_MENU1B
+LANG_POLISH         "patrzeniem góra/dół?"
+
+REFERENCE           AXIS_OPTION_MENU2B
+LANG_POLISH         "na poprzednie?"
+
+REFERENCE           SKILL_REC_REG
+LANG_POLISH         "Zalecany p. trudności: Doświadczony"
+
+REFERENCE           SKILL_QUESTION
+LANG_POLISH         "Chcesz zmienić poziom trudności?"
+
+REFERENCE           SKILL_REC_HARD
+LANG_POLISH         "Zalecany p. trudności: Zaprawiony w boju"
+
+REFERENCE           SKILL_REC_VET
+LANG_POLISH         "Zalecany p. trudności: Weteran"
+
+REFERENCE           SKILL_CUR_HARD
+LANG_POLISH         "Aktualny p. trudności: Zaprawiony w boju"
+
+REFERENCE           SKILL_CUR_REG
+LANG_POLISH         "Aktualny p. trudności: Doświadczony"
+
+REFERENCE           SKILL_CUR_VET
+LANG_POLISH         "Aktualny p. trudności: Weteran"
+
+REFERENCE           SKILL_CUR_EASY
+LANG_POLISH         "Aktualny p. trudności: Normalny"
+
+REFERENCE           SKILL_REC_EASY
+LANG_POLISH         "Zalecany p. trudności: Normalny"
+
+REFERENCE           STANCE_HINT
+LANG_POLISH         "Twoja aktualna postawa jest pokazana obok kompasu."
+
+REFERENCE           OBJ_GRABGUN
+LANG_POLISH         "Idź do magazynu i weź karabin i pistolet."
+
+REFERENCE           OBJ_BEARS
+LANG_POLISH         "Zestrzel dwa misie."
+
+REFERENCE           OBJ_SHOOT
+LANG_POLISH         "Strzelaj do butelek i talerzy."
+
+REFERENCE           OBJ_TEST
+LANG_POLISH         "Zestrzel jak najwięcej hełmów w 15 sekund."
+
+REFERENCE           OBJ_MELEE
+LANG_POLISH         "Zaatakuj manekina wręcz za pomocą karabinu."
+
+REFERENCE           OBJ_POTATO1
+LANG_POLISH         "Rzucaj ziemniakami we wskazane cele. [Zostało: &&1]"
+
+REFERENCE           OBJ_POTATO2
+LANG_POLISH         "Rzucaj ziemniakami we wskazane cele. "
+
+REFERENCE           OBJ_FOLLOW
+LANG_POLISH         "Idź za komisarzem."
+
+REFERENCE           OBJ_ARMORY
+LANG_POLISH         "Dostań się do zbrojowni."
+
+REFERENCE           OBJ_SMG
+LANG_POLISH         "Weź pistolet maszynowy oraz granaty odłamkowe i dymne."
+
+REFERENCE           OBJ_LADDER
+LANG_POLISH         "Wejdź po drabinie."
+
+REFERENCE           OBJ_SMOKE1
+LANG_POLISH         "Rzuć granat dymny, aby bezpiecznie przejść przez ulicę."
+
+REFERENCE           OBJ_SMOKE2
+LANG_POLISH         "Poczekaj, aż dym wypełni skrzyżowanie."
+
+REFERENCE           OBJ_PANZER
+LANG_POLISH         "Podłóż ładunki pod wyrzutnię Panzerwerfer."
+
+REFERENCE           EXPLOSIVES_WARN
+LANG_POLISH         "Ładunek podłożony. Odsuń się!"
+
+REFERENCE           AXIS_OPTION_MENU1_ALL
+LANG_POLISH         "Odwrócić sterowanie patrzenia góra/dół?"
+
+REFERENCE           AXIS_OPTION_MENU2_ALL
+LANG_POLISH         "Ustawić takie sterowanie?"
+
+REFERENCE           MISSION_FAIL_PRISONER
+LANG_POLISH         "Zabijanie jeńców wojennych nie będzie tolerowane."
+
+REFERENCE           GRAB_POTATO
+LANG_POLISH         "Podejdź do otwartych skrzyń i weź ziemniaka."
+
+REFERENCE           MELEE_APPROACH
+LANG_POLISH         "Podejdź do podświetlonego manekina."
+
+REFERENCE           SMOKE_PLACEMENT
+LANG_POLISH         "Rzuć granat dymny na \nulicę, aby ukryć swój ruch."
+
+REFERENCE           OBJ_WALK_TABLE
+LANG_POLISH         "Podejdź do stołu koło komisarza Letlewa."
+
+REFERENCE           OBJ_GOBACK
+LANG_POLISH         "Zamelduj się u komisarza Letlewa."
+
+REFERENCE           OBJ_SHOOTB
+LANG_POLISH         "Strzelaj do butelek i talerzy celując przez przyrządy."
+
+ENDMARKER

@@ -1,0 +1,297 @@
+// French translation of CoD2 introscreen.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MOSCOW_TITLE
+LANG_FRENCH         ""L'entraînement de l'Armée Rouge""
+
+REFERENCE           MOSCOW_PLACE
+LANG_FRENCH         "URSS"
+
+REFERENCE           MOSCOW_DATE
+LANG_FRENCH         "17 décembre 1941"
+
+REFERENCE           MOSCOW_INFO
+LANG_FRENCH         "30 kilomètres à l'ouest de Moscou"
+
+REFERENCE           DECOYTRENCHES_TITLE
+LANG_FRENCH         ""Raid de diversion""
+
+REFERENCE           DECOYTRENCHES_PLACE
+LANG_FRENCH         "Egypte du nord"
+
+REFERENCE           DECOYTRENCHES_DATE
+LANG_FRENCH         "29 octobre 1942"
+
+REFERENCE           DECOYTRENCHES_INFO
+LANG_FRENCH         "40 kilomètres au sud d'El Alamein"
+
+REFERENCE           DECOYTOWN_TITLE
+LANG_FRENCH         ""Tenir le front""
+
+REFERENCE           DECOYTOWN_PLACE
+LANG_FRENCH         "Egypte du nord"
+
+REFERENCE           DECOYTOWN_DATE
+LANG_FRENCH         "29 octobre 1942"
+
+REFERENCE           DECOYTOWN_INFO
+LANG_FRENCH         "50 kilomètres au sud d'El Alamein"
+
+REFERENCE           ELALAMEIN_TITLE
+LANG_FRENCH         ""Opération Charge Surpuissante""
+
+REFERENCE           ELALAMEIN_PLACE
+LANG_FRENCH         "Egypte du nord"
+
+REFERENCE           ELALAMEIN_DATE
+LANG_FRENCH         "3 novembre 1942"
+
+REFERENCE           ELALAMEIN_INFO
+LANG_FRENCH         "Non loin du front d'El Alamein"
+
+REFERENCE           ELDABA_TITLE
+LANG_FRENCH         ""La fin du commencement""
+
+REFERENCE           ELDABA_PLACE
+LANG_FRENCH         "El Daba, Egypte"
+
+REFERENCE           ELDABA_DATE
+LANG_FRENCH         "6 novembre 1942"
+
+REFERENCE           ELDABA_INFO
+LANG_FRENCH         "Près de la côte méditerranéenne"
+
+REFERENCE           DEMOLITION_TITLE
+LANG_FRENCH         ""Démolition""
+
+REFERENCE           DEMOLITION_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+
+REFERENCE           DEMOLITION_DATE
+LANG_FRENCH         "2 décembre 1942"
+
+REFERENCE           DEMOLITION_INFO
+LANG_FRENCH         "Trois pâtés de maisons au nord de la rue Solechnaya"
+
+REFERENCE           TANKHUNT_INFO
+LANG_FRENCH         "13h00"
+
+REFERENCE           TANKHUNT_TITLE
+LANG_FRENCH         ""Renouer le fil""
+
+REFERENCE           TANKHUNT_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+
+REFERENCE           TANKHUNT_DATE
+LANG_FRENCH         "8 décembre 1942"
+
+REFERENCE           TRAINYARD_TITLE
+LANG_FRENCH         ""Le pipeline""
+
+REFERENCE           TRAINYARD_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+
+REFERENCE           TRAINYARD_DATE
+LANG_FRENCH         "8 décembre 1942"
+
+REFERENCE           TRAINYARD_INFO
+LANG_FRENCH         "200 mètres à l'est de la Gare ferroviaire N°1"
+
+REFERENCE           DOWNTOWN_ASSAULT_TITLE
+LANG_FRENCH         ""A l'assaut du centre-ville""
+
+REFERENCE           DOWNTOWN_ASSAULT_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+
+REFERENCE           DOWNTOWN_ASSAULT_DATE
+LANG_FRENCH         "15 janvier 1943"
+
+REFERENCE           DOWNTOWN_ASSAULT_INFO
+LANG_FRENCH         "15h00"
+
+REFERENCE           CITYHALL_TITLE
+LANG_FRENCH         ""Hôtel de ville""
+
+REFERENCE           CITYHALL_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+
+REFERENCE           CITYHALL_DATE
+LANG_FRENCH         "15 janvier 1943"
+
+REFERENCE           CITYHALL_INFO
+LANG_FRENCH         "14h20"
+
+REFERENCE           DOWNTOWN_SNIPER_TITLE
+LANG_FRENCH         ""Camarade tireur d'élite""
+
+REFERENCE           DOWNTOWN_SNIPER_PLACE
+LANG_FRENCH         "Stalingrad, URSS"
+
+REFERENCE           DOWNTOWN_SNIPER_DATE
+LANG_FRENCH         "15 janvier 1943"
+
+REFERENCE           DOWNTOWN_SNIPER_INFO
+LANG_FRENCH         "16h30"
+
+REFERENCE           TOUJANE_RIDE_TITLE
+LANG_FRENCH         ""Inférieur en nombre et en puissance de feu""
+
+REFERENCE           TOUJANE_RIDE_PLACE
+LANG_FRENCH         "Toujane, Tunisie"
+
+REFERENCE           TOUJANE_RIDE_DATE
+LANG_FRENCH         "10 mars 1943"
+
+REFERENCE           TOUJANE_RIDE_INFO
+LANG_FRENCH         "18h00"
+
+REFERENCE           TOUJANE_TITLE
+LANG_FRENCH         ""Reprendre le terrain perdu""
+
+REFERENCE           TOUJANE_PLACE
+LANG_FRENCH         "Toujane, Tunisie"
+
+REFERENCE           TOUJANE_DATE
+LANG_FRENCH         "11 mars 1943"
+
+REFERENCE           TOUJANE_INFO
+LANG_FRENCH         "11h00"
+
+REFERENCE           MATMATA_TITLE
+LANG_FRENCH         ""Assaut contre Matmata""
+
+REFERENCE           MATMATA_PLACE
+LANG_FRENCH         "Matmata, Tunisie"
+
+REFERENCE           MATMATA_DATE
+LANG_FRENCH         "30 mars 1943"
+
+REFERENCE           LIBYA_TITLE
+LANG_FRENCH         ""La charge des Crusaders""
+
+REFERENCE           LIBYA_PLACE
+LANG_FRENCH         "Nord-ouest de la Libye"
+
+REFERENCE           LIBYA_DATE
+LANG_FRENCH         "15 janvier 1943"
+
+REFERENCE           LIBYA_INFO
+LANG_FRENCH         "260 kilomètres au sud-est de Tripoli"
+
+REFERENCE           88RIDGE_TITLE
+LANG_FRENCH         ""La Crête des 88""
+
+REFERENCE           88RIDGE_PLACE
+LANG_FRENCH         "Nord-ouest de la Libye"
+
+REFERENCE           88RIDGE_DATE
+LANG_FRENCH         "18 janvier 1943"
+
+REFERENCE           88RIDGE_INFO
+LANG_FRENCH         "100 kilomètres au sud-est de Tripoli"
+
+REFERENCE           DUHOC_ASSAULT_TITLE
+LANG_FRENCH         ""La prise de la Pointe du Hoc""
+
+REFERENCE           DUHOC_ASSAULT_PLACE
+LANG_FRENCH         "Normandie, France"
+
+REFERENCE           DUHOC_ASSAULT_DATE
+LANG_FRENCH         "6 juin 1944"
+
+REFERENCE           DUHOC_ASSAULT_INFO
+LANG_FRENCH         "5 kilomètres à l'ouest d'Omaha Beach"
+
+REFERENCE           DUHOC_DEFEND_TITLE
+LANG_FRENCH         ""Retraite ? Plutôt une progression dans une autre direction""
+
+REFERENCE           DUHOC_DEFEND_PLACE
+LANG_FRENCH         "Normandie, France"
+
+REFERENCE           DUHOC_DEFEND_DATE
+LANG_FRENCH         "7 juin 1944"
+
+REFERENCE           SILOTOWN_ASSAULT_TITLE
+LANG_FRENCH         ""Le silo""
+
+REFERENCE           SILOTOWN_ASSAULT_DATE
+LANG_FRENCH         "14 juillet 1944"
+
+REFERENCE           BELTOT_TITLE
+LANG_FRENCH         ""Prisonniers de guerre""
+
+REFERENCE           BELTOT_DATE
+LANG_FRENCH         "11 juin 1944"
+
+REFERENCE           BELTOT_INFO
+LANG_FRENCH         "30 kilomètres à l'est de Caen"
+
+REFERENCE           CROSSROADS_TITLE
+LANG_FRENCH         ""Les carrefours""
+
+REFERENCE           CROSSROADS_DATE
+LANG_FRENCH         "12 juin 1944"
+
+REFERENCE           CROSSROADS_INFO
+LANG_FRENCH         "27 kilomètres de Caen"
+
+REFERENCE           NEWVILLERS_TITLE
+LANG_FRENCH         ""Le Tigre""
+
+REFERENCE           NEWVILLERS_PLACE
+LANG_FRENCH         "St Louet, France"
+
+REFERENCE           NEWVILLERS_DATE
+LANG_FRENCH         "12 juin 1944"
+
+REFERENCE           NEWVILLERS_INFO
+LANG_FRENCH         "25 kilomètres à l'est de Caen"
+
+REFERENCE           BREAKOUT_TITLE
+LANG_FRENCH         ""La Brigade""
+
+REFERENCE           BREAKOUT_DATE
+LANG_FRENCH         "14 juin 1944"
+
+REFERENCE           BERGSTEIN_TITLE
+LANG_FRENCH         ""Vers la colline 400""
+
+REFERENCE           BERGSTEIN_PLACE
+LANG_FRENCH         "Bergstein, Allemagne"
+
+REFERENCE           BERGSTEIN_DATE
+LANG_FRENCH         "6 décembre 1944"
+
+REFERENCE           HILL400_ASSAULT_TITLE
+LANG_FRENCH         ""Les Rangers ouvrent la voie""
+
+REFERENCE           HILL400_ASSAULT_PLACE
+LANG_FRENCH         "Bergstein, Allemagne"
+
+REFERENCE           HILL400_ASSAULT_DATE
+LANG_FRENCH         "7 décembre 1944"
+
+REFERENCE           HILL400_ASSAULT_INFO
+LANG_FRENCH         "Au pied de la colline 400"
+
+REFERENCE           HILL400_DEFEND_TITLE
+LANG_FRENCH         ""La bataille de la colline 400""
+
+REFERENCE           HILL400_DEFEND_PLACE
+LANG_FRENCH         "Bergstein, Allemagne"
+
+REFERENCE           HILL400_DEFEND_DATE
+LANG_FRENCH         "8 décembre 1944"
+
+REFERENCE           RHINE_TITLE
+LANG_FRENCH         ""La traversée du Rhin""
+
+REFERENCE           RHINE_PLACE
+LANG_FRENCH         "Wallendar, Allemagne"
+
+REFERENCE           RHINE_DATE
+LANG_FRENCH         "24 mars 1945"
+
+ENDMARKER

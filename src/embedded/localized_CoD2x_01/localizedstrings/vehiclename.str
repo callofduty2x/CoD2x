@@ -1,0 +1,77 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CRUSADER_TANK
+LANG_FRENCH         "Char Crusader"
+LANG_GERMAN         "Crusader-Panzer"
+LANG_ITALIAN        "Carro Crusader"
+LANG_SPANISH        "Tanque Crusader"
+LANG_RUSSIAN        "танк 'Крусейдер'"
+LANG_POLISH         "Czołg Crusader"
+LANG_CZECH          "Tank Crusader"
+LANG_HUNGARIAN      "Crusader harckocsi"
+LANG_PORTUGUESE     "Tanque Crusader"
+LANG_CROATIAN       "Tenk Crusader"
+LANG_TURKISH        "Crusader Tankı"
+LANG_DUTCH          "Crusader-tank"
+LANG_SLOVENIAN      "Tank Crusader"
+LANG_DANISH         "Crusader-kampvogn"
+LANG_ENGLISH        "Crusader Tank"
+
+REFERENCE           BUFFALO
+LANG_GERMAN         "Büffel"
+LANG_RUSSIAN        "Амфибия"
+LANG_POLISH         "Bawół"
+LANG_CZECH          "LVT2 Buffalo"
+LANG_ENGLISH        "Buffalo"
+
+REFERENCE           SHERMAN_TANK
+LANG_FRENCH         "Char Sherman"
+LANG_GERMAN         "Sherman-Panzer"
+LANG_ITALIAN        "Carro Sherman"
+LANG_SPANISH        "Tanque Sherman"
+LANG_RUSSIAN        "танк 'Шерман'"
+LANG_POLISH         "Czołg Sherman"
+LANG_CZECH          "Tank Sherman"
+LANG_HUNGARIAN      "Sherman harckocsi"
+LANG_PORTUGUESE     "Tanque Sherman"
+LANG_CROATIAN       "Tenk Sherman"
+LANG_TURKISH        "Sherman Tankı"
+LANG_DUTCH          "Sherman-tank"
+LANG_SLOVENIAN      "Tank Sherman"
+LANG_DANISH         "Sherman-kampvogn"
+LANG_ENGLISH        "Sherman Tank"
+
+REFERENCE           ARMORED_CAR
+LANG_FRENCH         "Véhicule blindé"
+LANG_GERMAN         "Panzerwagen"
+LANG_ITALIAN        "Blindato"
+LANG_SPANISH        "Coche blindado"
+LANG_RUSSIAN        "Броневик"
+LANG_POLISH         "Transporter opancerzony"
+LANG_CZECH          "Obrněné vozidlo"
+LANG_HUNGARIAN      "Páncélautó"
+LANG_PORTUGUESE     "Carro blindado"
+LANG_CROATIAN       "Oklopno vozilo"
+LANG_TURKISH        "Zırhlı Araç"
+LANG_DUTCH          "Pantserwagen"
+LANG_SLOVENIAN      "Oklepno vozilo"
+LANG_DANISH         "Panservogn"
+LANG_ENGLISH        "Armored Car"
+
+
+ENDMARKER
+
+

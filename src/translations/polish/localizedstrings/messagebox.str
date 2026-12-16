@@ -1,0 +1,42 @@
+// Polish translation of CoD2 messagebox.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LOW_DESKTOP_COLOR_DEPTH
+LANG_POLISH         "Niska głębia kolorów pulpitu"
+
+REFERENCE           IT_IS_HIGHLY_UNLIKELY
+LANG_POLISH         "Prawdopodobnie nie da się uruchomić poprawnego wyświetlania w oknie przy obecnych ustawieniach głębi wyświetlania pulpitu. Wybierz 'OK', aby mimo to spróbować. Naciśnij 'Anuluj', jeśli chcesz wyjść."
+
+REFERENCE           LOW_MEMORY
+LANG_POLISH         "Mało pamięci"
+
+REFERENCE           IT_LOOKS_LIKE_YOU_ARE
+LANG_POLISH         "Zdaje się, że masz mało pamięci wirtualnej. Może to spowodować powolne działanie gry lub jej zatrzymanie. Zaleca się zamknięcie części programów przed uruchomieniem Call of Duty. Czy mimo to chcesz uruchomić Call of Duty?"
+
+REFERENCE           RECOMMENDED_SETTINGS
+LANG_POLISH         "Uaktualniono zalecane ustawienia"
+
+REFERENCE           THE_RECOMMENDED_SETTINGS
+LANG_POLISH         "Zalecane ustawienia były uaktualnione od czasu ostatniego uruchomienia Call of Duty. Czy chcesz, aby gra automatycznie się do nich dostosowała? Zalecamy to większości użytkownikom. Zmieni to ustawienia systemu, ale nie sterowanie."
+
+REFERENCE           HARDWARE_CHANGE_DETECTED
+LANG_POLISH         "Wykryto zmianę sprzętu"
+
+REFERENCE           YOUR_COMPUTER_APPEARS
+LANG_POLISH         "Twój komputer zmienił się od czasu ostatniego uruchomienia Call of Duty. Czychcesz, aby gra automatycznie się do nich dostosowała? Zalecane dla większości użytkowników. Zmieni to ustawienia systemu, ale nie sterowanie."
+
+REFERENCE           FILE_WRITE_ERROR
+LANG_POLISH         "Błąd zapisu pliku"
+
+REFERENCE           CALL_OF_DUTY_COULDNT
+LANG_POLISH         "Call of Duty nie mogło zapisać pliku. Twardy dysk jest prawdopodobnie zapełniony."
+
+REFERENCE           IMPROPER_QUIT_DETECTED
+LANG_POLISH         "Wykryto niepoprawne wyjście"
+
+REFERENCE           IT_APPEARS_THAT_CALL
+LANG_POLISH         "Zdaje się, że Call of Duty zostało niepoprawnie zamknięte w czasie ostatniej gry. Chcesz uruchomić grę w trybie bezpiecznym? Zalecane dla większości użytkowników. Zmienią się ustawienia systemu, ale nie sterowanie."
+
+ENDMARKER

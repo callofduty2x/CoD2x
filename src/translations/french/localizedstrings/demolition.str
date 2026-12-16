@@ -1,0 +1,51 @@
+// French translation of CoD2 demolition.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_FRENCH         "Ralliez la ligne de défense de la rue Solechnaya."
+
+REFERENCE           OBJ_2
+LANG_FRENCH         "Repoussez l'assaut allemand."
+
+REFERENCE           OBJ_3
+LANG_FRENCH         "Emparez-vous de la position fortifiée allemande de l'autre côté du croisement."
+
+REFERENCE           OBJ_4
+LANG_FRENCH         "Présentez-vous au lieutenant Leonov."
+
+REFERENCE           OBJ_5
+LANG_FRENCH         "Demandez à l'ingénieur de vous confier des explosifs."
+
+REFERENCE           OBJ_6A
+LANG_FRENCH         "Posez des explosifs dans tout le bâtiment. "
+
+REFERENCE           OBJ_6
+LANG_FRENCH         "Posez des explosifs dans tout le bâtiment. [Il en reste &&1]"
+
+REFERENCE           OBJ_7
+LANG_FRENCH         "Mettez-vous à distance de sécurité."
+
+REFERENCE           OBJ_HINT_COMMISSAR
+LANG_FRENCH         "Votre objectif est indiqué par une étoile jaune sur la boussole."
+
+REFERENCE           OBJ_HINT_GET_EXPLOSIVES
+LANG_FRENCH         "Obtenez des explosifs d'un homme du Génie en suivant l'étoile jaune sur la boussole."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES
+LANG_FRENCH         "Placez les explosif sur votre objectif, indiqué par une étoile jaune sur la boussole."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_PLURAL
+LANG_FRENCH         "Les explosifs ne sont pas votre objectif. Les étoiles jaunes sur la boussole vous indique vos objectifs."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_SINGULAR
+LANG_FRENCH         "Les explosifs ne sont pas votre objectif. L'étoile jaune sur la boussole vous indique votre objectif."
+
+REFERENCE           OBJ_HINT_HEIGHT_BELOW
+LANG_FRENCH         "Votre objectif peut parfois se trouver à l'étage sous l'étoile."
+
+REFERENCE           OBJ_HINT_HEIGHT_ABOVE
+LANG_FRENCH         "Votre objectif peut parfois se trouver à l'étage au-dessus de l'étoile."
+
+ENDMARKER

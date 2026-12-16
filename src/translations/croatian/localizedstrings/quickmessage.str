@@ -1,0 +1,210 @@
+// Croatian translation of CoD2 quickmessage.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_CROATIAN       "Brza poruka"
+
+REFERENCE           1_COMMANDS
+LANG_CROATIAN       "1. Naredbe"
+
+REFERENCE           2_STATEMENTS
+LANG_CROATIAN       "2. Izjave"
+
+REFERENCE           3_RESPONSES
+LANG_CROATIAN       "3. Odgovori"
+
+REFERENCE           ESC_EXIT
+LANG_CROATIAN       "Esc. Izlaz"
+
+REFERENCE           1_FOLLOW_ME
+LANG_CROATIAN       "1. Za mnom!"
+
+REFERENCE           2_MOVE_IN
+LANG_CROATIAN       "2. Naprijed!"
+
+REFERENCE           3_FALL_BACK
+LANG_CROATIAN       "3. Povlačenje!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_CROATIAN       "4. Zaštitna vatra!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_CROATIAN       "5. Napad na lijevi bok!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_CROATIAN       "6. Napad na desni bok!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_CROATIAN       "7. Držite ovaj položaj!"
+
+REFERENCE           8_REGROUP
+LANG_CROATIAN       "8. Pregrupirajte se!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_CROATIAN       "5. Odrede, napad na lijevi bok!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_CROATIAN       "6. Odrede, napad na desni bok!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_CROATIAN       "7. Odrede, držite ovaj položaj!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_CROATIAN       "8. Odrede, pregrupirajte se!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_CROATIAN       "1. Neprijatelj uočen!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_CROATIAN       "2. Neprijatelj pao!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_CROATIAN       "3. Na položaju sam."
+
+REFERENCE           4_AREA_SECURE
+LANG_CROATIAN       "4. Područje osigurano!"
+
+REFERENCE           5_GRENADE
+LANG_CROATIAN       "5. Granata!"
+
+REFERENCE           6_SNIPER
+LANG_CROATIAN       "6. Snajper!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_CROATIAN       "7. Trebamo pojačanje!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_CROATIAN       "8. Ne pucajte!"
+
+REFERENCE           1_YES_SIR
+LANG_CROATIAN       "1. Razumijem!"
+
+REFERENCE           2_NO_SIR
+LANG_CROATIAN       "2. Negativno!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_CROATIAN       "3. Na putu sam."
+
+REFERENCE           3_ON_MY_WAY
+LANG_CROATIAN       "3. Stižem."
+
+REFERENCE           4_SORRY
+LANG_CROATIAN       "4. Oprosti."
+
+REFERENCE           5_GREAT_SHOT
+LANG_CROATIAN       "5. Odličan pogodak!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_CROATIAN       "6. Baš je dugo trajalo!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_CROATIAN       "7. Jesi li lud?"
+
+REFERENCE           FOLLOW_ME
+LANG_CROATIAN       "Za mnom!"
+
+REFERENCE           MOVE_IN
+LANG_CROATIAN       "Naprijed!"
+
+REFERENCE           FALL_BACK
+LANG_CROATIAN       "Povlačenje!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_CROATIAN       "Zaštitna vatra!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_CROATIAN       "Napad na desni bok!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_CROATIAN       "Napad na lijevi bok!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_CROATIAN       "Držite ovaj položaj!"
+
+REFERENCE           REGROUP
+LANG_CROATIAN       "Pregrupirajte se!"
+
+REFERENCE           STICK_TOGETHER
+LANG_CROATIAN       "Držite se zajedno!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_CROATIAN       "Odrede, napad na desni bok!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_CROATIAN       "Odrede, napad na lijevi bok!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_CROATIAN       "Odrede, držite ovaj položaj!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_CROATIAN       "Odrede, pregrupirajte se!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_CROATIAN       "Odrede, držite se zajedno!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_CROATIAN       "Neprijatelj uočen!"
+
+REFERENCE           ENEMY_DOWN
+LANG_CROATIAN       "Neprijatelj pao!"
+
+REFERENCE           IM_IN_POSITION
+LANG_CROATIAN       "Na položaju sam."
+
+REFERENCE           AREA_SECURE
+LANG_CROATIAN       "Područje osigurano!"
+
+REFERENCE           GRENADE
+LANG_CROATIAN       "Granata!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_CROATIAN       "Neprijateljska granata!"
+
+REFERENCE           SNIPER
+LANG_CROATIAN       "Snajper!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_CROATIAN       "Trebamo pojačanje!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_CROATIAN       "Ne pucajte!"
+
+REFERENCE           YES_SIR
+LANG_CROATIAN       "Razumijem!"
+
+REFERENCE           NO_SIR
+LANG_CROATIAN       "Negativno!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_CROATIAN       "Na putu sam."
+
+REFERENCE           ON_MY_WAY
+LANG_CROATIAN       "Stižem."
+
+REFERENCE           SORRY
+LANG_CROATIAN       "Oprosti."
+
+REFERENCE           GREAT_SHOT
+LANG_CROATIAN       "Odličan pogodak!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_CROATIAN       "Baš si se dugo zadržao!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_CROATIAN       "Baš je dugo trajalo!"
+
+REFERENCE           YOURE_CRAZY
+LANG_CROATIAN       "Lud si!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_CROATIAN       "Jesi li poludio?"
+
+REFERENCE           YOURE_NUTS
+LANG_CROATIAN       "Ti si skroz lud!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_CROATIAN       "Jesi li lud?"
+
+ENDMARKER

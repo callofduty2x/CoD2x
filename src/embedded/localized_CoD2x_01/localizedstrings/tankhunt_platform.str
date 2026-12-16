@@ -1,0 +1,59 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           "Strings used in Tankhunt go in this file."
+
+REFERENCE           PLANT_STICKY_BOMB
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour placer la charge adhésive."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um die Haftbombe zu platzieren."
+LANG_ITALIAN        "Premi USA [&&1] per piazzare la bomba adesiva."
+LANG_SPANISH        "Mantén pulsado USAR [&&1] para colocar la bomba adhesiva."
+LANG_RUSSIAN        "Чтобы установить магнитную мину, нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1]."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby podłożyć lepką bombę."
+LANG_CZECH          "Pro upevnění nálože stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to plant the sticky bomb."
+
+REFERENCE           REPAIR_CABLE
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour réparer le câble."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um das Kabel zu reparieren."
+LANG_ITALIAN        "Premi USA [&&1] per riparare il cavo."
+LANG_SPANISH        "Pulsa USAR [&&1] para reparar el cable."
+LANG_RUSSIAN        "Чтобы отремонтировать кабель, нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1]."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby naprawić kabel."
+LANG_CZECH          "Pro opravení kabelu stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to repair the cable."
+
+REFERENCE           USE_FIELD_PHONE
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour utiliser le téléphone de campagne."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um das Feldtelefon zu benutzen."
+LANG_ITALIAN        "Premi USA [&&1] per usare il telefono da campo."
+LANG_SPANISH        "Pulsa USAR [&&1] para usar el teléfono de campaña."
+LANG_RUSSIAN        "Чтобы воспользоваться полевым телефоном, нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1]."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby skorzystać z telefonu polowego."
+LANG_CZECH          "Pro použití polního telefonu stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to use the field phone."
+
+REFERENCE           PICK_UP_STICKY_BOMBS
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour ramasser les charges adhésives."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um die Haftbomben aufzunehmen."
+LANG_ITALIAN        "Premi USA [&&1] per raccogliere le bombe adesive."
+LANG_SPANISH        "Pulsa USAR [&&1] para recoger las bombas adhesivas."
+LANG_RUSSIAN        "Чтобы подобрать магнитные мины, нажмите клавишу ИСПОЛЬЗОВАНИЯ [&&1]."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby wziąć lepkie bomby."
+LANG_CZECH          "Pro zvednutí nálože stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to pick up the sticky bombs."
+
+
+ENDMARKER
+
+

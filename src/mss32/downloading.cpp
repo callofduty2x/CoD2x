@@ -183,7 +183,8 @@ static void downloading_askServer() {
 
     // Call the original function
     const char* localName = cl_downloadLocalName;
-    ASM_CALL(RETURN_VOID, 0x0040dde0, 1, EAX(localName), PUSH(downloading_remoteName));
+    const char* remoteName = downloading_remoteName;
+    ASM_CALL(RETURN_VOID, 0x0040dde0, 1, EAX(localName), PUSH(remoteName));
 }
 
 

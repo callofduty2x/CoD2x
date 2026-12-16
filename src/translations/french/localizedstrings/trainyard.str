@@ -1,0 +1,33 @@
+// French translation of CoD2 trainyard.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_REGROUP
+LANG_FRENCH         "Rejoignez la seconde section au dépôt ferroviaire."
+
+REFERENCE           OBJ_CAPTUREHQ
+LANG_FRENCH         "Capturez le Q.G. ennemi dans le bâtiment principal de la gare."
+
+REFERENCE           OBJ_DEFENDHQ
+LANG_FRENCH         "Défendez le bâtiment principal de la gare."
+
+REFERENCE           OBJ_DESTROYTANK
+LANG_FRENCH         "Utilisez vos charges adhésives pour détruire le char allemand."
+
+REFERENCE           OBJ_HARDPOINT1
+LANG_FRENCH         "Nettoyez les dépôts ennemis."
+
+REFERENCE           OBJ_HARDPOINT2
+LANG_FRENCH         "Détruisez la position ennemie avancée."
+
+REFERENCE           OBJ_HARDPOINT3
+LANG_FRENCH         "Détruisez le nid de mitrailleuse ennemi."
+
+REFERENCE           OBJ_RENDEZVOUS
+LANG_FRENCH         "Rejoignez vos camarades."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_FRENCH         "Plusieurs étoiles dorées sur la boussole indiquent que vous pouvez choisir l'itinéraire que vous suivrez pour atteindre ces objectifs."
+
+ENDMARKER

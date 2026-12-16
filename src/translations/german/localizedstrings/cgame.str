@@ -1,0 +1,138 @@
+// German translation of CoD2 cgame.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_GERMAN         "Zuschauer können den Sprach-Chat nicht benutzen."
+
+REFERENCE           SPECTATOR
+LANG_GERMAN         "ZUSCHAUER"
+
+REFERENCE           COMPLAINTFILED
+LANG_GERMAN         "Ihre Beschwerde wurde registriert."
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_GERMAN         "Beschwerde abgelehnt."
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_GERMAN         "Über den Host kann man sich nicht beschweren."
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_GERMAN         "Team-Abschuss vom Server-Host."
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_GERMAN         "Beschwerde gegen &&1 wegen Team-Abschuss eingereicht?"
+
+REFERENCE           PRESSYESNO
+LANG_GERMAN         "Drücken Sie '&&1' für JA oder '&&2' für NEIN."
+
+REFERENCE           VOTE
+LANG_GERMAN         "ABSTIMMEN"
+
+REFERENCE           YES
+LANG_GERMAN         "JA"
+
+REFERENCE           NO
+LANG_GERMAN         "NEIN"
+
+REFERENCE           FOLLOWING
+LANG_GERMAN         "Folgen"
+
+REFERENCE           YOUKILLED
+LANG_GERMAN         "Sie schalteten &&1 aus"
+
+REFERENCE           TEAMMATE
+LANG_GERMAN         "TEAMMITGLIED"
+
+REFERENCE           UNKNOWN
+LANG_GERMAN         "unbekannt"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_GERMAN         "Missionsziele"
+
+REFERENCE           PAUSED
+LANG_GERMAN         "Pause"
+
+REFERENCE           PLAYERRENAMES
+LANG_GERMAN         "nannte sich um in"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_GERMAN         "Verbindung unterbrochen"
+
+REFERENCE           SB_PLAYER
+LANG_GERMAN         "&&1 Spieler"
+
+REFERENCE           SB_PLAYERS
+LANG_GERMAN         "&&1 Spieler"
+
+REFERENCE           SPECTATORS
+LANG_GERMAN         "Zuschauer"
+
+REFERENCE           SB_SCORE
+LANG_GERMAN         "Punkte"
+
+REFERENCE           SB_DEATHS
+LANG_GERMAN         "Tode"
+
+REFERENCE           FOR
+LANG_GERMAN         "für"
+
+REFERENCE           DIED
+LANG_GERMAN         "starb"
+
+REFERENCE           MELEE
+LANG_GERMAN         "Nahkampf"
+
+REFERENCE           SUICIDE
+LANG_GERMAN         "Selbstmord"
+
+REFERENCE           FALLING
+LANG_GERMAN         "Sturz"
+
+REFERENCE           CRUSH
+LANG_GERMAN         "Zerquetscht"
+
+REFERENCE           DROWN
+LANG_GERMAN         "Ertrunken"
+
+REFERENCE           SLIME
+LANG_GERMAN         "Schlamm"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_GERMAN         "Warten auf Laden der Serverkarte"
+
+REFERENCE           HEAD_SHOT
+LANG_GERMAN         "Volltreffer"
+
+REFERENCE           PRONE_BLOCKED
+LANG_GERMAN         "Hinlegen blockiert"
+
+REFERENCE           HEALTH
+LANG_GERMAN         "Gesundheit"
+
+REFERENCE           LISTENSERVER
+LANG_GERMAN         "Datenserver"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_GERMAN         "Diese Waffe hat keinen alternativen Feuermodus."
+
+REFERENCE           YOUWEREKILLED
+LANG_GERMAN         "Getötet von &&1."
+
+REFERENCE           NOW_SAVING
+LANG_GERMAN         "Speichern ..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_GERMAN         "Speichern und verlassen"
+
+REFERENCE           SAVE_WARNING
+LANG_GERMAN         "Wenn Sie jetzt speichern, verlieren Sie alle\nFortschritte seit dem letzten Kontrollpunkt.\n\nDennoch speichern?"
+
+REFERENCE           RESTART_WARNING
+LANG_GERMAN         "Wenn Sie jetzt neu starten, verlieren\nSie alle Fortschritte in dieser\nMission.\n\nDennoch neu starten?"
+
+REFERENCE           SAVE_VICTORY
+LANG_GERMAN         "Möchten Sie das laufende Spiel speichern?"
+
+ENDMARKER

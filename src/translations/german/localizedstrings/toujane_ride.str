@@ -1,0 +1,18 @@
+// German translation of CoD2 toujane_ride.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_DEFEND
+LANG_GERMAN         "Halten Sie die deutsche Offensive auf, während die Brigade sich aus Toujane zurückzieht [&&1% abgeschlossen]."
+
+REFERENCE           OBJ_DEFEND_DONE
+LANG_GERMAN         "Halten Sie die deutsche Offensive auf, während sich die Brigade aus Toujane zurückzieht."
+
+REFERENCE           OBJ_ARMOREDCAR
+LANG_GERMAN         "Kämpfen Sie sich zum Panzerwagen vor und nehmen Sie die Schützenposition ein."
+
+REFERENCE           OBJ_ESCAPE
+LANG_GERMAN         "Entkommen Sie aus Toujane."
+
+ENDMARKER

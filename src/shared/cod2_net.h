@@ -4,6 +4,7 @@
 #include "shared.h"
 #include "assembly.h"
 #include "cod2_common.h"
+#include "cod2_definitions.h"   // byte
 
 
 enum netadrtype_e

@@ -1,0 +1,261 @@
+// Dutch translation of CoD2 game.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_DUTCH          "Doelen bijgewerkt."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_DUTCH          "Doel voltooid."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_DUTCH          "Doel mislukt."
+
+REFERENCE           MISSIONFAILED
+LANG_DUTCH          "Missie mislukt"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_DUTCH          "Je moet je granaten geselecteerd hebben om een ander type granaat op te pakken."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_DUTCH          "Je moet je pistool geselecteerd hebben om een ander pistool op te pakken."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_DUTCH          "Je moet een primair wapen geselecteerd hebben om een ander primair wapen op te pakken."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_DUTCH          "Je moet je rookgranaten geselecteerd hebben om een ander type rookgranaat op te pakken."
+
+REFERENCE           PICKUP_AMMO
+LANG_DUTCH          "Munitie opgepakt voor de &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_DUTCH          "Je kunt niet meer &&1-munitie dragen."
+
+REFERENCE           PICKUP_HEALTH
+LANG_DUTCH          "&&1 gezondheid opgepakt."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_DUTCH          "Moeilijkheid: Groentje"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_DUTCH          "Moeilijkheid: Soldaat"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_DUTCH          "Moeilijkheid: Gehard"
+
+REFERENCE           DIFFICULTY_FU
+LANG_DUTCH          "Moeilijkheid: Veteraan"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_DUTCH          "Moeilijkheid: Onbekend"
+
+REFERENCE           HEALTH
+LANG_DUTCH          "Gezondheid"
+
+REFERENCE           LEVELTIME
+LANG_DUTCH          "Leveltijd"
+
+REFERENCE           BADCLIENTSLOT
+LANG_DUTCH          "Ongeldig clientslot:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_DUTCH          "Client &&1 is niet actief"
+
+REFERENCE           USERNOTONSERVER
+LANG_DUTCH          "Speler &&1 is niet op de server."
+
+REFERENCE           CALLEDAVOTE
+LANG_DUTCH          "&&1 heeft een stemming gestart."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_DUTCH          "Client niet op de server."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_DUTCH          "Er is een klacht tegen je ingediend. (&&1 tot je gekickt wordt)"
+
+REFERENCE           WARNING
+LANG_DUTCH          "WAARSCHUWING"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_DUTCH          "gekickt na te veel klachten."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_DUTCH          "Er loopt geen stemming."
+
+REFERENCE           VOTEALREADYCAST
+LANG_DUTCH          "Je hebt al gestemd."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_DUTCH          "Toeschouwers mogen niet stemmen."
+
+REFERENCE           VOTECAST
+LANG_DUTCH          "Stem uitgebracht."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_DUTCH          "Stemmen is niet ingeschakeld op deze server."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_DUTCH          "Er loopt al een stemming."
+
+REFERENCE           MAXVOTESCALLED
+LANG_DUTCH          "Je hebt het maximale aantal stemmingen gestart."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_DUTCH          "Toeschouwers mogen geen stemming starten."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_DUTCH          "Ongeldige stemming."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_DUTCH          "Stemcommando's zijn:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_DUTCH          "Ongeldige spelmodus."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_DUTCH          "nextmap niet ingesteld."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_DUTCH          "Cheats zijn niet ingeschakeld op deze server."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_DUTCH          "Je moet in leven zijn om dit commando te gebruiken."
+
+REFERENCE           USAGE
+LANG_DUTCH          "gebruik"
+
+REFERENCE           CHANGEDTO
+LANG_DUTCH          "veranderd in"
+
+REFERENCE           VOICECHATIGNORED
+LANG_DUTCH          "Voicechat genegeerd"
+
+REFERENCE           SPAMPROTECT
+LANG_DUTCH          "Spambeveiliging"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_DUTCH          "Houd je positie."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_DUTCH          "Houd deze positie."
+
+REFERENCE           GC_COMEHERE
+LANG_DUTCH          "Kom hier."
+
+REFERENCE           GC_COVERME
+LANG_DUTCH          "Dek me."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_DUTCH          "Bewaak deze locatie."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_DUTCH          "Zoek en vernietig."
+
+REFERENCE           GC_REPORT
+LANG_DUTCH          "Rapporteer."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_DUTCH          "Onbekend commando &&1"
+
+REFERENCE           GODMODE_ON
+LANG_DUTCH          "godmode AAN"
+
+REFERENCE           GODMODE_OFF
+LANG_DUTCH          "godmode UIT"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_DUTCH          "demigod mode AAN"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_DUTCH          "demigod mode UIT"
+
+REFERENCE           NOTARGETON
+LANG_DUTCH          "notarget AAN"
+
+REFERENCE           NOTARGETOFF
+LANG_DUTCH          "notarget UIT"
+
+REFERENCE           NOCLIPON
+LANG_DUTCH          "noclip AAN"
+
+REFERENCE           NOCLIPOFF
+LANG_DUTCH          "noclip UIT"
+
+REFERENCE           UFOON
+LANG_DUTCH          "ufomode AAN"
+
+REFERENCE           UFOOFF
+LANG_DUTCH          "ufomode UIT"
+
+REFERENCE           VOTEFAILED
+LANG_DUTCH          "Stemming mislukt."
+
+REFERENCE           VOTEPASSED
+LANG_DUTCH          "Stemming aangenomen."
+
+REFERENCE           ALLIES
+LANG_DUTCH          "Geallieerden"
+
+REFERENCE           AXIS
+LANG_DUTCH          "Asmogendheden"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_DUTCH          "&&1-munitie opgepakt"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_DUTCH          "Spelmodus: "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_DUTCH          "Map herstarten"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_DUTCH          "Volgende map"
+
+REFERENCE           VOTE_KICK
+LANG_DUTCH          "Speler kicken: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_DUTCH          "Opgeslagen spel is verouderd of beschadigd."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_DUTCH          "De stemming zou spelmodus of map niet veranderen."
+
+REFERENCE           SPECTATOR
+LANG_DUTCH          "Toeschouwer"
+
+REFERENCE           DEAD
+LANG_DUTCH          "Dood"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_DUTCH          "Onvoldoende vrije schijfruimte.\n\nMaak minstens 5 MB vrij op de schijf van het spel."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_DUTCH          "Waarschuwing: je wordt zo gekickt wegens inactiviteit."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_DUTCH          "Gekickt van de server wegens inactiviteit."
+
+REFERENCE           INVALIDPASSWORD
+LANG_DUTCH          "Ongeldig wachtwoord."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_DUTCH          "Geen toegang tot het opslagapparaat. Zorg dat je een geldig gebruikersprofiel hebt (Xbox Live-account. Gebruik 'Tools' in de Xenon Launcher)."
+
+REFERENCE           GET_TO_COVER
+LANG_DUTCH          "Je bent gewond. Zoek dekking!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_DUTCH          "Call of Duty 2 opgeslagen spel"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_DUTCH          "Kan niet lezen van het geheugenapparaat. Controleer of het apparaat goed is aangesloten."
+
+REFERENCE           STAND_BLOCKED
+LANG_DUTCH          "Je kunt hier niet staan"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_DUTCH          "Je kunt hier niet hurken"
+
+ENDMARKER

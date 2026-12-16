@@ -1,17 +1,22 @@
 #include "drawing.h"
 
+#include <float.h>
+
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "demo.h"
+#include "error.h"
+#include "fpstune.h"
+#include "lagometer.h"
 #include "radar.h"
+#include "teamcolor.h"
+#include "window.h"
 #include "shared.h"
 
 vec4_t colWhite			    = { 1, 1, 1, 1 };
 vec4_t colBlack			    = { 0, 0, 0, 1 };
-vec4_t colRed			    = { 1, 0, 0, 1 };
 vec4_t colGreen			    = { 0, 1, 0, 1 };
 vec4_t colBlue			    = { 0, 0, 1, 1 };
-vec4_t colYellow		    = { 1, 1, 0, 1 };
 
 
 dvar_t* cg_drawSpectatedPlayerName = NULL;
@@ -19,6 +24,7 @@ dvar_t* cg_drawCompass = NULL;
 dvar_t* cg_hudCompassOffsetX = NULL;
 dvar_t* cg_hudCompassOffsetY = NULL;
 dvar_t* cg_debugBullets = NULL;
+
 
 
 /**
@@ -61,7 +67,7 @@ void CG_DrawPlayerCompass(void* shader, vec4_t* color) {
 
 /** Drawing of the objectives on the compass. */
 void CG_DrawPlayerCompassObjectives(compass_hud_data* data, vec4_t* color) {
-    
+
     if (!cg_drawCompass->value.boolean)
         return;
 
@@ -75,11 +81,33 @@ void CG_DrawPlayerCompassObjectives(compass_hud_data* data, vec4_t* color) {
 void CG_DrawCompassFriendlies(compass_hud_data* data, vec4_t* color) {
     if (!cg_drawCompass->value.boolean)
         return;
-    
+
     data->x += cg_hudCompassOffsetX->value.decimal;
     data->y += cg_hudCompassOffsetY->value.decimal;
 
     ASM_CALL(RETURN_VOID, 0x004dafe0, 2, PUSH(data), PUSH(color));
+}
+
+// 004c2300    void CG_DrawRotatedPicPhysical(float x, float y, float w, float h, float rotation, float* color, void* material)
+static void CG_DrawRotatedPicPhysical(float x, float y, float w, float h, float rotation, float* color, void* material)
+{
+    // CoD2x: Arrow of a teammate in its player color, drawn with a white copy of the arrow (objective_friendly is green).
+    // Hooked only for the friendly arrow in CG_DrawCompassFriendlies (004db83a). The client of the arrow is the loop counter of the caller,
+    // a local next to the color it passes: color = &[esp+0x80] (004db818), client = [esp+0x50] (004db36e). The loop also keeps a pointer
+    // into the compass entries of the clients, [esp+0x58] = 0x151a65c + client * 0x1c - when both locals do not agree, the call did
+    // not come from that loop (the arrow keeps its usual color).
+    int clientNum = *(int*)((char*)color - 0x30);
+    uintptr_t entry = *(uintptr_t*)((char*)color - 0x28);
+    vec4_t playerColor;
+    if (entry == 0x0151a65c + (uintptr_t)clientNum * 0x1c && teamcolor_getPlayerColor(clientNum, playerColor)) {
+        playerColor[3] = color[3];
+        color = playerColor;
+        material = CG_RegisterMaterialNoMip("compass_friendly_w", MATERIAL_TYPE_DEFAULT);
+    }
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x004c2300, 7, PUSH(x), PUSH(y), PUSH(w), PUSH(h), PUSH(rotation), PUSH(color), PUSH(material));
 }
 
 /** Draws the background for the compass. */
@@ -96,11 +124,6 @@ void __cdecl CG_DrawPlayerCompassBack(void* shader, vec4_t* color) {
 }
 
 
-void CG_DrawCrosshairNames() {
-    ASM_CALL(RETURN_VOID, 0x004c97c0);
-}
-
-
 void CG_BulletHitEvent() {
     int32_t clientNum;
     int32_t sourceEntityNum;
@@ -114,13 +137,13 @@ void CG_BulletHitEvent() {
     if (cg_debugBullets->value.boolean) {
         Com_Printf("CG_BulletHitEvent called: clientNum=%d, sourceEntityNum=%d, end=(%.2f, %.2f, %.2f)\n", clientNum, sourceEntityNum, (*end)[0], (*end)[1], (*end)[2]);
 
-        CL_AddDebugCrossPoint(*end, 3, colRed, 1000, 0, 0);
+        CL_AddDebugCrossPoint(*end, 3, colorRed, 1000, 0, 0);
 
         vec3_t start;
         int result = CG_CalcMuzzlePoint(start, clientNum, sourceEntityNum);
 
         if (result) {
-            CL_AddDebugLine(start, *end, colYellow, 1000, 0, 0);
+            CL_AddDebugLine(start, *end, colorYellow, 1000, 0, 0);
         }
     }
     // CoD2x: End
@@ -131,7 +154,9 @@ void CG_BulletHitEvent() {
 
 // Help web page removed, fixed crash when getting translations
 void Sys_DirectXFatalError() {
-    MessageBoxA(NULL, "DirectX(R) encountered an unrecoverable error.", "DirectX Error", MB_OK | MB_ICONERROR);
+    // CoD2x: reported, freeze detection stopped while the box is shown
+    error_fatalMessageBox(NULL, "DirectX(R) encountered an unrecoverable error.", "DirectX Error", MB_OK | MB_ICONERROR);
+    // CoD2x: End
     ExitProcess(-1);
 }
 
@@ -142,6 +167,8 @@ void drawing_end(int num) {
     //UI_DrawText("CoD2x Mod", INT_MAX, fontNormal, 10.0f, 50.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, 1.0f, colWhite, TEXT_STYLE_NORMAL);
 
     demo_drawing();
+    lagometer_record_draw();    // bar of the recording (command "lagometer"), in the game and in the menus, over the HUD
+    fpstune_draw();             // state of the tuning (command "fpstune")
 
     uint32_t addr = *(uint32_t*)0x0068a2b8;
     ASM_CALL(RETURN_VOID, addr, 1, PUSH(num));
@@ -149,16 +176,26 @@ void drawing_end(int num) {
 
 
 
-/** Called every frame on frame start. */
-void drawing_frame() {
+/** Cursor of the UI menus in real screen pixels, with the precision of a pixel (window_getMenuCursor). */
+void drawing_getMenuCursor(float* x, float* y)
+{
+    // The cursor is drawn with the fullscreen aligns (UI_Refresh)
+    float w = 0.0f, h = 0.0f;
+    window_getMenuCursor(x, y);
+    CalcScreenPlacement(x, y, &w, &h, HORIZONTAL_ALIGN_FULLSCREEN, VERTICAL_ALIGN_FULLSCREEN);
 }
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void drawing_init() {
     cg_drawSpectatedPlayerName = Dvar_RegisterBool("cg_drawSpectatedPlayerName", true, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
-    cg_drawCompass = Dvar_RegisterBool("cg_drawCompass", true, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
-    cg_hudCompassOffsetX = Dvar_RegisterFloat("cg_hudCompassOffsetX", 0.0f, -640.0f, 640.0f, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
-    cg_hudCompassOffsetY = Dvar_RegisterFloat("cg_hudCompassOffsetY", 0.0f, -480.0f, 480.0f, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    // Saved to the config: settings of the player (options menu, HUD)
+    cg_drawCompass = Dvar_RegisterBool("cg_drawCompass", true, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    cg_hudCompassOffsetX = Dvar_RegisterFloat("cg_hudCompassOffsetX", 0.0f, -640.0f, 640.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    cg_hudCompassOffsetY = Dvar_RegisterFloat("cg_hudCompassOffsetY", 0.0f, -480.0f, 480.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    // cg_hudCompassSize has a slider: registered like cgame does (CG_RegisterDvars), so it is a number also out of a match.
+    // The sliders and their values work only with float cvars - the value next to a slider of an integer cvar crashes the
+    // game (it reads the number as a text), a text of the config has no value.
+    Dvar_RegisterFloat("cg_hudCompassSize", 1.0f, 0.0f, FLT_MAX, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
     cg_debugBullets = Dvar_RegisterBool("cg_debugBullets", false, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET | DVAR_CHEAT));
 }
@@ -171,8 +208,7 @@ void drawing_patch() {
     patch_call(0x004c6884, (unsigned int)CG_DrawPlayerCompassBack);
     patch_call(0x004c6898, (unsigned int)CG_DrawPlayerCompassObjectives);
     patch_call(0x004c68e8, (unsigned int)CG_DrawCompassFriendlies);
-    patch_call(0x004cbd36, (unsigned int)CG_DrawCrosshairNames);
-    patch_call(0x004cbd6b, (unsigned int)CG_DrawCrosshairNames);
+    patch_call(0x004db83a, (unsigned int)CG_DrawRotatedPicPhysical);    // 004db83a  call CG_DrawRotatedPicPhysical   (friendly arrow in CG_DrawCompassFriendlies)
 
     patch_call(0x004d7bce, (unsigned int)CG_BulletHitEvent);
 
@@ -186,5 +222,4 @@ void drawing_patch() {
     // Patch end view func
     patch_call(0x00414a8c, (unsigned int)drawing_end);
     patch_nop(0x00414a8c + 5, 1); // Nop rest of the call function, because its calling through pointer
-
 }

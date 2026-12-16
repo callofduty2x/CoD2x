@@ -1,0 +1,384 @@
+// Polish translation of CoD2 mpui.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_POLISH         "Deathmatch drużynowy"
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_POLISH         "Zdobycie flagi"
+
+REFERENCE           HEADQUARTERS
+LANG_POLISH         "Sztab"
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_POLISH         "Znajdź i zniszcz"
+
+REFERENCE           SQUADWARFARE
+LANG_POLISH         "Walka drużynowa"
+
+REFERENCE           MAIN_MENU
+LANG_POLISH         "Menu główne"
+
+REFERENCE           TEAM
+LANG_POLISH         "Drużyna"
+
+REFERENCE           WEAPON
+LANG_POLISH         "Broń"
+
+REFERENCE           VIEW_MAP
+LANG_POLISH         "Pokaż mapę"
+
+REFERENCE           CALL_VOTE
+LANG_POLISH         "Wezwij do głosowania"
+
+REFERENCE           AUTOASSIGN
+LANG_POLISH         "Automatyczne przydzielanie"
+
+REFERENCE           AMERICAN
+LANG_POLISH         "Amerykanin"
+
+REFERENCE           BRITISH
+LANG_POLISH         "Brytyjczyk"
+
+REFERENCE           RUSSIAN
+LANG_POLISH         "Rosjanin"
+
+REFERENCE           GERMAN
+LANG_POLISH         "Niemiec"
+
+REFERENCE           SPECTATE
+LANG_POLISH         "Widz"
+
+REFERENCE           M1A1_CARBINE
+LANG_POLISH         "Karabinek M1A1  "
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_POLISH         "Lee-Enfield z lunetą"
+
+REFERENCE           BREN_LMG
+LANG_POLISH         "LKM Bren "
+
+REFERENCE           PPSH
+LANG_POLISH         "PPSz"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_POLISH         "Mosin-Nagant z lunetą  "
+
+REFERENCE           SCOPED_KAR98K
+LANG_POLISH         "Kar98k z lunetą  "
+
+REFERENCE           GREASEGUN
+LANG_POLISH         "M3A1 Grease Gun"
+
+REFERENCE           SHOTGUN
+LANG_POLISH         "M1897"
+
+REFERENCE           TOKAREV_SVT40
+LANG_POLISH         "Tokariew SWT-40"
+
+REFERENCE           1_AMERICAN
+LANG_POLISH         "1. Amerykanin"
+
+REFERENCE           2_AMERICAN
+LANG_POLISH         "2. Amerykanin"
+
+REFERENCE           1_BRITISH
+LANG_POLISH         "1. Brytyjczyk"
+
+REFERENCE           2_BRITISH
+LANG_POLISH         "2. Brytyjczyk"
+
+REFERENCE           1_RUSSIAN
+LANG_POLISH         "1. Rosjanin"
+
+REFERENCE           2_RUSSIAN
+LANG_POLISH         "2. Rosjanin"
+
+REFERENCE           2_GERMAN
+LANG_POLISH         "2. Niemiec"
+
+REFERENCE           3_GERMAN
+LANG_POLISH         "3. Niemiec"
+
+REFERENCE           1_AUTOASSIGN
+LANG_POLISH         "1. Automatyczne przydzielanie"
+
+REFERENCE           2_AUTOASSIGN
+LANG_POLISH         "1. Automatyczne przydzielanie"
+
+REFERENCE           3_AUTOASSIGN
+LANG_POLISH         "1. Automatyczne przydzielanie"
+
+REFERENCE           2_SPECTATE
+LANG_POLISH         "2. Widz"
+
+REFERENCE           4_SPECTATE
+LANG_POLISH         "4. Widz"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_POLISH         "1. Karabinek M1A1"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_POLISH         "2. Karabinek M1A1"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_POLISH         "3. Karabinek M1A1"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_POLISH         "5. Karabinek M1A1"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_POLISH         "4. Lee-Enfield z lunetą"
+
+REFERENCE           7_BREN_LMG
+LANG_POLISH         "7. LKM Bren "
+
+REFERENCE           3_BREN_LMG
+LANG_POLISH         "3. LKM Bren"
+
+REFERENCE           2_PPSH
+LANG_POLISH         "2. PPSz"
+
+REFERENCE           6_PPSH
+LANG_POLISH         "6. PPSz"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_POLISH         "3. Mosin-Nagant z lunetą"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_POLISH         "4. Mosin-Nagant z lunetą"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_POLISH         "7. Mosin-Nagant z lunetą"
+
+REFERENCE           3_TOKAREV_SVT40
+LANG_POLISH         "3. Tokariew SWT-40"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_POLISH         "4. Kar98k z lunetą"
+
+REFERENCE           1_GREASEGUN
+LANG_POLISH         "1. Pistolet maszynowy M3"
+
+REFERENCE           5_SHOTGUN
+LANG_POLISH         "5. Strzelba M1897"
+
+REFERENCE           CHANGE_MAP
+LANG_POLISH         "Zmiana mapy"
+
+REFERENCE           3_CHANGE_MAP
+LANG_POLISH         "3. Zmiana mapy"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_POLISH         "Zmiana rodzaju gry/mapy"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_POLISH         "4. Zmiana rodzaju gry/mapy"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_POLISH         "Zmiana typu gry"
+
+REFERENCE           KICK_PLAYER
+LANG_POLISH         "Wyrzuć gracza"
+
+REFERENCE           5_KICK_PLAYER
+LANG_POLISH         "5. Wyrzucenie gracza"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_POLISH         "Celność:\nObrażenia:\nMobilność:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_POLISH         "Karabinek M1A1 to lekki i celny karabin półautomatyczny. Brak mu mocy uderzeniowej innych karabinów, ale jego niewielkie rozmiary sprawiają, że jest łatwy do przenoszenia."
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_POLISH         "M1 Garand to potężny i celny karabin półautomatyczny. Jego główna wada to brak możliwości szybkiego przeładowania przed wyczerpaniem magazynka."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_POLISH         "Thompson jest zabójczy na małe odległości, strzela potężną amunicją .45 cala. Na większe odległości jest bardzo niecelny, ale nadrabia to sporą szybkostrzelnością."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_POLISH         "Automatyczny karabin Browninga (BAR - Browning Automatic Rifle) to broń wsparcia drużyny, używana do przykrywania celnym ogniem pozycji wroga. Najskuteczniej strzela się z niego leżąc."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_POLISH         "To karabin snajperski z lunetą o czterokrotnym powiększeniu. Najlepiej strzelać z niego leżąc. Jak każdy karabin powtarzalny ma niewielką szybkostrzelność."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_POLISH         "Lee-Enfield to karabin powtarzalny o dużej sile rażenia i dalekim zasięgu. Dwurzędowy magazynek mieści 10 nabojów."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_POLISH         "Sten Mark 2 to pistolet maszynowy 9 mm, skuteczny w czyszczeniu pomieszczeń i okopów. Jego niewielka masa i rozmiary sprawiają, że jest łatwy do przenoszenia."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_POLISH         "Bren to znakomity karabin maszynowy, służący jako wsparcie drużyny. Jego rozmiary ograniczają mobilność, ale z pozycji leżącej pozwala prowadzić celny ogień automatyczny."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_POLISH         "Mosin-Nagant to karabin powtarzalny, niezwykle celny nawet na większe odległości. Jego niska szybkostrzelność powoduje, że jest nieprzydatny w walce na małe odległości."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_POLISH         "Pistolet maszynowy PPSz41 mieści w magazynku 71 rosyjskich nabojów pistoletowych i ma bardzo dużą szybkostrzelność. Jest nieskuteczny na większe odległości. Strzela dość słabymi pociskami."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_POLISH         "Mosin-Nagant z lunetą to snajperska odmiana Mosina-Naganta, wyposażona w lunetę o czterokrotnym powiększeniu."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_POLISH         "Kar98k to standardowy karabin niemieckiej piechoty. Jest celny i zabójczy na daleki zasięg. Jego wadą jest długi czas przeładowania."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_POLISH         "Pistolet maszynowy MP40 to skuteczna broń do czyszczenia pomieszczeń. Nawet przy strzelaniu długimi seriami podbicie broni jest znikome."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_POLISH         "MP44 to karabin szturmowy strzelający unikalnym, krótkim pociskiem karabinowym. Na niewielkie odległości można stosować go jak pistolet maszynowy, a na dalsze może działać jak karabin."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_POLISH         "Ten wariant Kar98k jest wyposażony w lunetę ZF-41. Ze względu na duże przybliżenie najlepiej używać go leżąc. Umiejscowienie lunety zmusza do ładowania jednego naboju na raz."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_POLISH         "Springfield M1903 to karabin snajperski wyposażony w lunetę o czterokrotnym powiększeniu. Jak każdy karabin powtarzalny, ma małą szybkostrzelność. Najlepiej strzelać z niego leżąc."
+
+REFERENCE           TEMPORARY_BAN
+LANG_POLISH         "Czasowe zablokowanie "
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_POLISH         "Czasowe zablokowanie gracza"
+
+REFERENCE           NEXT_MAP
+LANG_POLISH         "Następna mapa"
+
+REFERENCE           2_NEXT_MAP
+LANG_POLISH         "2. Następna mapa"
+
+REFERENCE           NEWREF
+LANG_POLISH         "Losowa"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_POLISH         "Zmiana typu gry/mapy"
+
+REFERENCE           ON
+LANG_POLISH         "Wł."
+
+REFERENCE           OFF
+LANG_POLISH         "Wyłączone"
+
+REFERENCE           REFLECT
+LANG_POLISH         "Odbicie"
+
+REFERENCE           ENABLE_VOTING
+LANG_POLISH         "Włącz głosowanie"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_POLISH         "Limit ponownych połączeń"
+
+REFERENCE           RESTART_MAP
+LANG_POLISH         "Ponowne uruchomienie mapy"
+
+REFERENCE           1_RESTART_MAP
+LANG_POLISH         "1. Ponowne uruchomienie mapy"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_POLISH         "Broń Amerykanina"
+
+REFERENCE           GERMAN_WEAPON
+LANG_POLISH         "Broń Niemca"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_POLISH         "Broń Rosjanina"
+
+REFERENCE           BRITISH_WEAPON
+LANG_POLISH         "Broń Brytyjczyka"
+
+REFERENCE           PLAYERSUSING
+LANG_POLISH         "Gracze korzystający:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_POLISH         "Kliknij, aby kontynuować"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_POLISH         "Naciśnij (A), aby kontynuować"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_POLISH         "Musisz włączyć PunkBuster u klienta, aby połączyć się z serwerem z włączonym PunkBuster.\nWłączyć PunkBuster i połączyć?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_POLISH         "Musisz włączyć PunkBuster u klienta, aby uruchomić niededykowany serwer.\nWłączyć PunkBuster i uruchomić?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_POLISH         "1. Zmiana broni"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_POLISH         "2. Zmiana drużyny"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_POLISH         "3. Wycisz graczy"
+
+REFERENCE           4_CALL_VOTE
+LANG_POLISH         "4. Zarządzenie głosowania"
+
+REFERENCE           5_LEAVE_GAME
+LANG_POLISH         "5. Wyjdź z gry"
+
+REFERENCE           CHANGE_WEAPON
+LANG_POLISH         "Zmiana broni"
+
+REFERENCE           CHANGE_TEAM
+LANG_POLISH         "Zmiana drużyny"
+
+REFERENCE           LEAVE_GAME
+LANG_POLISH         "Wyjdź z gry"
+
+REFERENCE           LEAVE_GAME1
+LANG_POLISH         "Wyjść z gry?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_POLISH         "Domyślne rozłożenie:"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_POLISH         "Rozłożenie klawiszy:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_POLISH         "Czułość rozglądania się:"
+
+REFERENCE           LOOK_INVERSION
+LANG_POLISH         "Odwrócenie rozglądania się:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_POLISH         "Wibracje kontrolera"
+
+REFERENCE           END_GAME
+LANG_POLISH         "Zakończ grę"
+
+REFERENCE           END_GAME1
+LANG_POLISH         "Zakończyć grę?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_POLISH         "Radziecka broń"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_POLISH         "Niemiecka broń"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_POLISH         "Brytyjska broń"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_POLISH         "Amerykańska broń"
+
+REFERENCE           TEAMS
+LANG_POLISH         "Drużyny"
+
+REFERENCE           1_YES
+LANG_POLISH         "1. Tak"
+
+REFERENCE           2_NO
+LANG_POLISH         "2. Nie"
+
+REFERENCE           MUTE_PLAYERS
+LANG_POLISH         "Wycisz graczy"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_POLISH         "Wł. czat głosowy"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_POLISH         "Wył. czat głosowy"
+
+ENDMARKER

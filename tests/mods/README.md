@@ -5,7 +5,12 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 
 | Mod | Tests |
 |---|---|
+| `test_gsc` | GSC functions without a client: values passed between the scripts and CoD2x, player methods on a bot (automated, dedicated server) |
 | `test_killfeed` | the killfeed: extended GSC `obituary` with icons, `cg_gameMessage*` cvars |
+| `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
+| `test_language` | translations per player (`.str` with all languages), GSC `getLanguage()`, font sets `cl_fontStyle` |
+| `test_playercolors` | player colors of a match: teammates' names over the head and compass arrows in their match color (automated) |
+| `test_teammates_preview` | not a test: the screenshots of the preview of Options - Interface - Teammates - `python tests/test_teammates_preview.py` places the camera and a british bot behind the corner of a wall on mp_toujane without fog and effects (3/4 of it seen, `--measure` finds the place again), takes the x-ray variants in 5 grays right one after the other with the game time stopped (the preview interpolates each channel of the x-ray color between them, checked against other colors) and writes `ui_mp/cod2x_teammates_preview.bmp` and `src/mss32/ownerdraw_teammates_preview_scene.h` |
 
 ## Run
 
@@ -60,6 +65,34 @@ The gametype uses zPAM's systems - copy `initTestSystems()` and the `main()` of 
 
 `println` prints only with `developer_script 1`; `logPrint` writes to `games_mp.log` always.
 
+## Automated runners
+
+A test mod that checks itself gets a runner `tests/test_<name>.py` (not inside the mod folder - everything there is
+zipped into the IWD). It uses `tests/testlib.py`: `Session` selects the mod, backs up the profile config, optionally
+starts the local match server, starts the debug game (or a dedicated server) and talks to it through the control pipe
+(`tools/game_pipe.py`), and at the end quits the game and restores the config; `check`, `request`, `wait_log`,
+`screenshot` and `match_control` do the rest. Model: `tests/test_match.py`.
+
+A test with a match uses the local match server `tools/match_server/match_server.py` (port 28999): the predefined
+match data are `tools/match_server/matches/<id>.json` (`5v5`: two maps, two teams of 5 + 1 substitute with the logins
+`tc-a1` .. `tc-a6`, `tc-b1` .. `tc-b6`), created with `match create "http://127.0.0.1:28999/match/<id>"`. Its control
+API lets a test serve other match data, answer with errors or late, and read what the game uploaded (`match_control`).
+The same server works for manual testing; the uploads of the game are printed and saved (see its `--help`).
+
+## test_gsc
+
+The GSC functions of CoD2x that need no client, on a dedicated server, run automatically:
+
+```
+python tests/test_gsc.py           exit 0 = passed, 1 = a check failed, 2 = the server crashed
+```
+
+The gametype runs its checks once the map starts and writes `CHECK PASS|FAIL <text>` and `TESTS DONE ...`; the runner
+reports them. It checks that values pass between the scripts and CoD2x unchanged (the debug functions `test_return*`
+for each type, `test_getAll` with every parameter type and a function that CoD2x runs), `stripColorCodes`, and the
+player methods on a bot (`test_playerGetName`, `getIp`, `getHWID`, `getCDKeyHash`, `getAuthorizationStatus`,
+`getViewOrigin`, `getStance`, `isUsingTurret`). Logs: `bin/windows/mods/test/gsc_results/`.
+
 ## test_killfeed
 
 Gametype `test_killfeed`. You spawn right away with a scoped kar98k, M1 Garand and grenades. Six bots are added
@@ -113,3 +146,66 @@ cg_gameMessageOffsetY -100
 cg_gameMessageWidth 20                          the victim goes to the next line
 name "^1Very^2Long^3Player^4Name^5With^6Colors"  long names with "e16" (scr_test_case e16)
 ```
+
+## test_match
+
+The match system (`src/shared/match.cpp`, GSC functions in `gsc_match.cpp`) on a dedicated server, run automatically:
+
+```
+python tests/test_match.py           exit 0 = passed, 1 = a check failed, 2 = the server crashed
+python tests/test_match.py --keep    the server stays running at the end
+```
+
+The runner starts the local match server with a token and a dedicated server with the mod (no map: the first
+`match create` loads it), then creates matches through the control pipe and checks the console, the GSC results and
+what the match server received:
+
+- `match create` errors: unknown match (404), missing token (401), invalid match data (the error is uploaded), no
+  match server, a match server slower than the 5 s timeout
+- the match `5v5`: first map, `sv_hideServerIp` from the data, `matchGetData` of every value, a second create refused
+- bots with match logins (`test_playerSetUserinfo`): `matchPlayerIsAllowed`, `matchPlayerGetData` in team 1, team 2,
+  with an unknown login and without one
+- `matchSetData` / `matchPlayerSetData` / `matchUploadData` (the uploaded JSON, the error callback when the match server
+  answers 500), `matchClearData`
+- `matchRedownloadData`: a player added to the match data, a changed match id / map rotation refused
+- a map change keeps the match and its data; `matchCancel(reason)`, `match cancel` and `matchFinish`
+
+The gametype runs the GSC match functions on command: the runner sets `scr_test_cmd` to `<seq> <command> <args>`, the
+gametype writes `RESULT <seq> <key>=<value>` lines and `DONE <seq>` (commands: see `test_match.gsc`). It also logs zPAM's events, e.g. CoD2x's `CodeCallback_StopGameType`
+before a map change (`EVENT onStopGameType ... source=fast_restart activated=1`). Logs and uploads:
+`bin/windows/mods/test/match_results/`.
+
+## test_language
+
+Hud elements and messages with localized strings from `localizedstrings/test_language.str` (english, french, german,
+czech, polish, russian in one file), plain strings chosen on the server with `getLanguage()`, font samples.
+
+- The `.str` file is UTF-8. CoD2x converts it to the code page of the fonts of the player when it is loaded (cp1252
+  western, cp1250 czech / polish, cp1251 russian, ...), the game itself has no Unicode.
+- `loc_language` (the engine language) needs the localized IWDs of the language in `main` (`localized_<language>_iw*.iwd`),
+  a language without them falls back to the language of the install.
+- The texts of the languages and the CoD4 fonts are in the CoD2x language IWD (`main/localized_CoD2x_01.iwd`). Run it with
+  `+set loc_textLanguage czech`, `french`, `russian`, `hungarian`, ... In the game `F5` = `cl_fontStyle cod4`, `F6` = fonts of the game, `F7` = `cl_fontStyle arial`.
+
+## test_playercolors
+
+Gametype `test_playercolors`, run automatically by the debug game's control pipe (`tools/game_pipe.py`):
+
+```
+python tests/test_playercolors.py           exit 0 = passed, 1 = a check failed, 2 = the game crashed
+python tests/test_playercolors.py --keep    the game stays open at the end
+```
+
+The runner starts the local match server (`tools/match_server`, match `5v5`), the game creates
+the match (`match create`) and logs you in as the first player of team 1. Six allies bots (five logged in, one not) and
+three axis bots get their `match_login` with the debug GSC method `test_playerSetUserinfo`. The bots stand on the allies' search and
+destroy spawnpoints (`mp_sd_spawn_attacker`), each with another weapon, and face the camera spot: a place in front of them,
+found with traces, from which all of them are in the view. Names and weapon icons are on over the head
+(`cg_headWeaponIconAlive 2` in the cfg). Scenes (`scr_test_scene`): `alive` (you at the camera spot), `dead` (you follow a
+teammate standing at the camera spot), `spectator` (free look from the camera spot), then the second map of the match and
+`nomatch` after `match cancel`.
+
+For each scene the gametype writes the expected color of every player (`EXPECT <scene> <map> <name> <color> <login>`) and
+the runner compares it with what the client received (the `color` column of the pipe command `players`), checks that every
+login keeps its color on the second map, and saves a screenshot with `debug_screenshot` (the back buffer - works with the
+window in the background). Screenshots and logs: `bin/windows/mods/test/playercolors_results/`.

@@ -1,0 +1,24 @@
+// Russian translation of CoD2 eldaba.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_DOCKS1
+LANG_RUSSIAN        "Уничтожьте расчеты немецких береговых орудий в доках. [&&1 осталось]"
+
+REFERENCE           OBJ_DOCKS2
+LANG_RUSSIAN        "Уничтожьте расчеты немецких береговых орудий."
+
+REFERENCE           OBJ_COM
+LANG_RUSSIAN        "Дайте сигнал кораблям при помощи радиопередатчика."
+
+REFERENCE           OBJ_HQ
+LANG_RUSSIAN        "Найдите документы в немецком штабе"
+
+REFERENCE           OBJ_PRICE
+LANG_RUSSIAN        "Найдите капитана Прайса на пристани."
+
+REFERENCE           OBJ_HINT
+LANG_RUSSIAN        "Ваша текущая цель обозначена \nна компасе желтой звездой."
+
+ENDMARKER

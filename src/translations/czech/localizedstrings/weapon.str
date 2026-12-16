@@ -1,0 +1,114 @@
+// Czech translation of CoD2 weapon.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           30CAL
+LANG_CZECH          "Kalibr .30"
+
+REFERENCE           SUPPORTGUNNER
+LANG_CZECH          "Podpůrný střelec"
+
+REFERENCE           COLT45
+LANG_CZECH          "Kolt .45"
+
+REFERENCE           RIFLEMAN
+LANG_CZECH          "Střelec"
+
+REFERENCE           M1A1CARBINE
+LANG_CZECH          "Karabina M1A1"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_CZECH          "Mosin-Nagant s optikou"
+
+REFERENCE           SNIPER
+LANG_CZECH          "Odstřelovač"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_CZECH          "Samopalník"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_CZECH          "Náboje do Mosin Nagant"
+
+REFERENCE           ARMYENGINEER
+LANG_CZECH          "Ženista"
+
+REFERENCE           FASTAUTO
+LANG_CZECH          "Rychlý automat"
+
+REFERENCE           SLOWAUTO
+LANG_CZECH          "Pomalý automat"
+
+REFERENCE           FULLAUTO
+LANG_CZECH          "Automat"
+
+REFERENCE           SEMIAUTO
+LANG_CZECH          "Poloautomat"
+
+REFERENCE           M2FRAGGRENADE
+LANG_CZECH          "Granát M2"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_CZECH          "Granát MK1"
+
+REFERENCE           RUSSIANGRENADE
+LANG_CZECH          "RGD-33"
+
+REFERENCE           GERMANGRENADE
+LANG_CZECH          "Granát"
+
+REFERENCE           SCOPEDKAR98K
+LANG_CZECH          "Kar98k s optikou"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_CZECH          "Zdravotník"
+
+REFERENCE           FRAGGRENADE
+LANG_CZECH          "Granát"
+
+REFERENCE           SMOKEGRENADE
+LANG_CZECH          "Dýmov."
+
+REFERENCE           BINOCULARS
+LANG_CZECH          "Dalekohled"
+
+REFERENCE           GREASEGUN
+LANG_CZECH          "M3A1 Grease Gun"
+
+REFERENCE           WEBLEY
+LANG_CZECH          "Kolt Webley"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_CZECH          "Lee-Enfield s optikou"
+
+REFERENCE           SCOPEDG43
+LANG_CZECH          "Gewehr 43 s optikou"
+
+REFERENCE           DEFAULTWEAPON
+LANG_CZECH          "Standardní zbraň"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_CZECH          "Dýmovnice AN-M8"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_CZECH          "Dýmovnice č.77 WP"
+
+REFERENCE           NEBELHANDGRANATE
+LANG_CZECH          "Granát"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_CZECH          "Dýmovnice RGD-1"
+
+REFERENCE           POTATO
+LANG_CZECH          "Brambora"
+
+REFERENCE           NO_AMMO
+LANG_CZECH          "Už nemáš náboje"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_CZECH          "Už nemáš další granáty"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_CZECH          "Už nemáš další dýmovnice"
+
+ENDMARKER

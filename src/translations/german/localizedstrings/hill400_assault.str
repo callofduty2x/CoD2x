@@ -1,0 +1,24 @@
+// German translation of CoD2 hill400_assault.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           BREACH_CLEAR_BUNKERS
+LANG_GERMAN         "Stoßen Sie in die Bunker auf dem Hügel vor und sichern Sie sie [&&1 übrig]."
+
+REFERENCE           ELIMINATE_THE_ENEMY_MORTAR
+LANG_GERMAN         "Schalten Sie die Mörserteams oben auf dem Hügel aus [&&1 übrig]."
+
+REFERENCE           ELIMINATE_PANZERWERFER
+LANG_GERMAN         "Schalten Sie die Panzerwerfer aus [&&1 übrig]."
+
+REFERENCE           SECURE_HILL
+LANG_GERMAN         "Sichern Sie die Spitze des Hügels."
+
+REFERENCE           EXPLOSIVES_PLANTED
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_GERMAN         "Teambeschuss ist nicht gestattet!"
+
+ENDMARKER

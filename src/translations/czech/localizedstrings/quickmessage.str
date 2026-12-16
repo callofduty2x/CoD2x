@@ -1,0 +1,210 @@
+// Czech translation of CoD2 quickmessage.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_CZECH          "Rychlá zpráva"
+
+REFERENCE           1_COMMANDS
+LANG_CZECH          "1. Příkazy"
+
+REFERENCE           2_STATEMENTS
+LANG_CZECH          "2. Sdělení"
+
+REFERENCE           3_RESPONSES
+LANG_CZECH          "3. Odpovědi"
+
+REFERENCE           ESC_EXIT
+LANG_CZECH          "Esc. Zavřít"
+
+REFERENCE           1_FOLLOW_ME
+LANG_CZECH          "1. Za mnou!"
+
+REFERENCE           2_MOVE_IN
+LANG_CZECH          "2. Pohyb!"
+
+REFERENCE           3_FALL_BACK
+LANG_CZECH          "3. Zpátky!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_CZECH          "4. Umlčující palba!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_CZECH          "5. Útok na levé křídlo!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_CZECH          "6. Útok na pravé křídlo!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_CZECH          "7. Držte pozice!"
+
+REFERENCE           8_REGROUP
+LANG_CZECH          "8. Přeskupit!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_CZECH          "5. Oddíle, útok na levé křídlo!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_CZECH          "6. Oddíle, útok na pravé křídlo!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_CZECH          "7. Oddíle, držte tuto pozici!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_CZECH          "8. Oddíle, přeskupit!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_CZECH          "1. Spatřen nepřítel!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_CZECH          "2. Nepřítel zastřelen!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_CZECH          "3. Jsem na místě."
+
+REFERENCE           4_AREA_SECURE
+LANG_CZECH          "4. Oblast zajištěna!"
+
+REFERENCE           5_GRENADE
+LANG_CZECH          "5. Granát!"
+
+REFERENCE           6_SNIPER
+LANG_CZECH          "6. Odstřelovač!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_CZECH          "7. Potřebuji posily!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_CZECH          "8. Nestřílet!"
+
+REFERENCE           1_YES_SIR
+LANG_CZECH          "1. Ano, pane!"
+
+REFERENCE           2_NO_SIR
+LANG_CZECH          "2. Ne, pane!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_CZECH          "3. Už jdu."
+
+REFERENCE           3_ON_MY_WAY
+LANG_CZECH          "3. Už jdu."
+
+REFERENCE           4_SORRY
+LANG_CZECH          "4. Promiň."
+
+REFERENCE           5_GREAT_SHOT
+LANG_CZECH          "5. Skvělý zásah!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_CZECH          "6. Trvalo ti to dlouho!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_CZECH          "7. Zbláznil ses?"
+
+REFERENCE           FOLLOW_ME
+LANG_CZECH          "Za mnou!"
+
+REFERENCE           MOVE_IN
+LANG_CZECH          "Pohyb!"
+
+REFERENCE           FALL_BACK
+LANG_CZECH          "Zpátky!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_CZECH          "Umlčující palba!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_CZECH          "Útok na pravé křídlo!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_CZECH          "Útok na levé křídlo!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_CZECH          "Držte pozice!"
+
+REFERENCE           REGROUP
+LANG_CZECH          "Přeskupit!"
+
+REFERENCE           STICK_TOGETHER
+LANG_CZECH          "Držte se u sebe!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_CZECH          "Oddíle, útok na pravé křídlo!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_CZECH          "Oddíle, útok na levé křídlo!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_CZECH          "Oddíle, držte tuto pozici!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_CZECH          "Oddíle, přeskupit!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_CZECH          "Oddíle, držte se u sebe!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_CZECH          "Spatřen nepřítel!"
+
+REFERENCE           ENEMY_DOWN
+LANG_CZECH          "Nepřítel zastřelen!"
+
+REFERENCE           IM_IN_POSITION
+LANG_CZECH          "Jsem na místě."
+
+REFERENCE           AREA_SECURE
+LANG_CZECH          "Oblast zajištěna!"
+
+REFERENCE           GRENADE
+LANG_CZECH          "Granát!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_CZECH          "Nepřátelský granát!"
+
+REFERENCE           SNIPER
+LANG_CZECH          "Odstřelovač!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_CZECH          "Potřebuji posily!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_CZECH          "Nestřílet!"
+
+REFERENCE           YES_SIR
+LANG_CZECH          "Ano, pane!"
+
+REFERENCE           NO_SIR
+LANG_CZECH          "Ne, pane!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_CZECH          "Už jdu."
+
+REFERENCE           ON_MY_WAY
+LANG_CZECH          "Už jdu."
+
+REFERENCE           SORRY
+LANG_CZECH          "Promiň."
+
+REFERENCE           GREAT_SHOT
+LANG_CZECH          "Skvělý zásah!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_CZECH          "Trvalo ti to dlouho!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_CZECH          "Trvalo to dlouho!"
+
+REFERENCE           YOURE_CRAZY
+LANG_CZECH          "Jsi blázen!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_CZECH          "Přišel jsi o rozum?"
+
+REFERENCE           YOURE_NUTS
+LANG_CZECH          "Jsi se zbláznil!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_CZECH          "Jsi blázen?"
+
+ENDMARKER

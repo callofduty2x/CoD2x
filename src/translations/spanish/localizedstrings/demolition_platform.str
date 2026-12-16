@@ -1,0 +1,12 @@
+// Spanish translation of CoD2 demolition_platform.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_HINT_USE_EXPLOSIVES
+LANG_SPANISH        "Acércate a los marcadores luminosos de explosivos y pulsa USAR [&&1] para colocar los explosivos."
+
+REFERENCE           HINTSTR_BINOCULAR
+LANG_SPANISH        "Pulsa [&&1] para mirar por los prismáticos."
+
+ENDMARKER

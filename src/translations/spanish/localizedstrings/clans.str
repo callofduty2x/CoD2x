@@ -1,0 +1,51 @@
+// Spanish translation of CoD2 clans.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CLANNAME
+LANG_SPANISH        "Nombre del clan:"
+
+REFERENCE           CLANMOTTO
+LANG_SPANISH        "Lema del clan:"
+
+REFERENCE           CLANINFO
+LANG_SPANISH        "Miembros del clan"
+
+REFERENCE           CLANDESCRIPTION
+LANG_SPANISH        "Descripción del clan:"
+
+REFERENCE           CLANURL
+LANG_SPANISH        "URL del clan:"
+
+REFERENCE           UPDATECLANINFO
+LANG_SPANISH        "Guardar datos"
+
+REFERENCE           CREATECLAN
+LANG_SPANISH        "Crear clan"
+
+REFERENCE           LEAVECLAN
+LANG_SPANISH        "Abandonar clan"
+
+REFERENCE           VIEWMEMBERS
+LANG_SPANISH        "Miembros"
+
+REFERENCE           REMOVEMEMBER
+LANG_SPANISH        "Eliminar miembro"
+
+REFERENCE           TITLE_ADMIN
+LANG_SPANISH        "(Jefe) &&1"
+
+REFERENCE           TITLE_OFFICER
+LANG_SPANISH        "(Administrador) &&1"
+
+REFERENCE           MAKE_OFFICER
+LANG_SPANISH        "Nombrar administrador"
+
+REFERENCE           MAKE_ADMIN
+LANG_SPANISH        "Nombrar jefe"
+
+REFERENCE           MAKE_PRIVATE
+LANG_SPANISH        "Nombrar miembro"
+
+ENDMARKER

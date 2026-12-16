@@ -1,0 +1,2178 @@
+// Czech translation of CoD2 menu.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_CZECH          "Použití více grafických karet"
+
+REFERENCE           YES
+LANG_CZECH          "Ano"
+
+REFERENCE           MULTIPLAYER
+LANG_CZECH          "Hra více hráčů"
+
+REFERENCE           QUIT
+LANG_CZECH          "Konec"
+
+REFERENCE           OPTIONS
+LANG_CZECH          "Volby"
+
+REFERENCE           SAVELOADGAME
+LANG_CZECH          "Uložit/Načíst hru"
+
+REFERENCE           LOADGAME
+LANG_CZECH          "Načíst hru"
+
+REFERENCE           NEWGAME
+LANG_CZECH          "Nová hra"
+
+REFERENCE           TRAINING
+LANG_CZECH          "Trénink"
+
+REFERENCE           RESUMEGAME
+LANG_CZECH          "Pokračovat ve hře"
+
+REFERENCE           BACKTOGAME
+LANG_CZECH          "Zpět do hry"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_CZECH          "Již jsi ve hře"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_CZECH          "Přeješ si pokračovat"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_CZECH          "Vyber si úroveň obtížnosti"
+
+REFERENCE           GREENHORN
+LANG_CZECH          "Zelenáč"
+
+REFERENCE           REGULAR
+LANG_CZECH          "Voják"
+
+REFERENCE           HARDENED
+LANG_CZECH          "Zkušenější"
+
+REFERENCE           VETERAN
+LANG_CZECH          "Veterán"
+
+REFERENCE           BACK
+LANG_CZECH          "Zpět"
+
+REFERENCE           STARTTRAINING
+LANG_CZECH          "Začít trénink?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_CZECH          "Přepnout do režimu hry více hráčů?"
+
+REFERENCE           NO
+LANG_CZECH          "Ne"
+
+REFERENCE           SAVEGAMELIST
+LANG_CZECH          "Seznam uložených her"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_CZECH          "Zobrazit automaticky uložené hry"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_CZECH          "Zobrazit vlastní uložené hry"
+
+REFERENCE           NAME
+LANG_CZECH          "Název"
+
+REFERENCE           DATE
+LANG_CZECH          "Datum"
+
+REFERENCE           SAVEAS
+LANG_CZECH          "Uložit jako:"
+
+REFERENCE           DELETE
+LANG_CZECH          "Smazat"
+
+REFERENCE           LOAD
+LANG_CZECH          "Načíst"
+
+REFERENCE           SAVE
+LANG_CZECH          "Uložit"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_CZECH          "Smazat vybranou uloženou hru?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_CZECH          "Přepsat již existující soubor?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_CZECH          "Musíš zadat jméno souboru!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_CZECH          "Jsi si jistý, že chceš skončit?"
+
+REFERENCE           CONTROLS
+LANG_CZECH          "Ovládání"
+
+REFERENCE           LOOK
+LANG_CZECH          "Pohled"
+
+REFERENCE           MOVE
+LANG_CZECH          "Pohyb"
+
+REFERENCE           SHOOT
+LANG_CZECH          "Střelba"
+
+REFERENCE           SAVE_INTERACT
+LANG_CZECH          "Uložit/Interaktivita"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_CZECH          "Výchozí ovládání"
+
+REFERENCE           SYSTEM
+LANG_CZECH          "Systém"
+
+REFERENCE           GRAPHICS
+LANG_CZECH          "Grafika"
+
+REFERENCE           SOUND
+LANG_CZECH          "Zvuk"
+
+REFERENCE           PERFORMANCE
+LANG_CZECH          "Výkon"
+
+REFERENCE           DRIVERINFO
+LANG_CZECH          "Informace o ovladači"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_CZECH          "Optimální nastavení systému"
+
+REFERENCE           CREDITS
+LANG_CZECH          "Autoři"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_CZECH          "Obnovit na výchozí"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_CZECH          "Každé nastavení bude obnoveno"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_CZECH          "na výchozí hodnotu."
+
+REFERENCE           ARE_YOU_SURE
+LANG_CZECH          "Jsi si jist?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_CZECH          "Ovládání je nastaveno"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_CZECH          "na výchozí hodnoty."
+
+REFERENCE           CLOSE
+LANG_CZECH          "Zavřít"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_CZECH          "Možnosti - systém"
+
+REFERENCE           SET_RECOMMENDED
+LANG_CZECH          "Nastavit doporučené"
+
+REFERENCE           QUALITY
+LANG_CZECH          "Kvalita"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_CZECH          "Kvalita: doporučeno"
+
+REFERENCE           VIDEO_MODE
+LANG_CZECH          "Rozlišení obrazu"
+
+REFERENCE           COLOR_DEPTH
+LANG_CZECH          "Barevná hloubka"
+
+REFERENCE           FULLSCREEN
+LANG_CZECH          "Celá obrazovka"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_CZECH          "Geometrické detaily"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_CZECH          "Textury osob"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_CZECH          "Všeobecné textury"
+
+REFERENCE           TEXTURE_FILTER
+LANG_CZECH          "Filtrování textur"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_CZECH          "Kvalita textur"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_CZECH          "Nvidia mlha"
+
+REFERENCE           BRIGHTNESS
+LANG_CZECH          "Jas"
+
+REFERENCE           LANGUAGE
+LANG_CZECH          "Jazyk"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_CZECH          "Použít změnu jazyka"
+
+REFERENCE           APPLY
+LANG_CZECH          "Použít"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_CZECH          "Nastavení bylo obnoveno"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_CZECH          "Možnosti - ovládání"
+
+REFERENCE           LOOK_UP
+LANG_CZECH          "Pohled nahoru"
+
+REFERENCE           LOOK_DOWN
+LANG_CZECH          "Pohled dolů"
+
+REFERENCE           MOUSE_LOOK
+LANG_CZECH          "Rozhlížení myší"
+
+REFERENCE           CENTER_VIEW
+LANG_CZECH          "Vycentrování pohledu"
+
+REFERENCE           FREE_LOOK
+LANG_CZECH          "Volný pohled"
+
+REFERENCE           INVERT_MOUSE
+LANG_CZECH          "Obrácený pohyb myši"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_CZECH          "Vyhlazování myši"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_CZECH          "Citlivost myši"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_CZECH          "Zobrazit úkoly/skóre"
+
+REFERENCE           USE
+LANG_CZECH          "Použít"
+
+REFERENCE           QUICK_SAVE
+LANG_CZECH          "Rychle uložit"
+
+REFERENCE           QUICK_LOAD
+LANG_CZECH          "Rychle načíst"
+
+REFERENCE           SCREENSHOT
+LANG_CZECH          "Snímek obrazovky"
+
+REFERENCE           FORWARD
+LANG_CZECH          "Pohyb dopředu"
+
+REFERENCE           BACKPEDAL
+LANG_CZECH          "Pohyb dozadu"
+
+REFERENCE           MOVE_LEFT
+LANG_CZECH          "Pohyb vlevo"
+
+REFERENCE           MOVE_RIGHT
+LANG_CZECH          "Pohyb vpravo"
+
+REFERENCE           LEAN_LEFT
+LANG_CZECH          "Náklon vlevo"
+
+REFERENCE           LEAN_RIGHT
+LANG_CZECH          "Náklon vpravo"
+
+REFERENCE           STAND
+LANG_CZECH          "Postavit se"
+
+REFERENCE           CROUCH
+LANG_CZECH          "Přikrčit se"
+
+REFERENCE           PRONE
+LANG_CZECH          "Lehnout si"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_CZECH          "Skok/Postavit se"
+
+REFERENCE           STANCE_DOWN
+LANG_CZECH          "Snížit postoj"
+
+REFERENCE           STANCE_UP
+LANG_CZECH          "Zvýšit postoj"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_CZECH          "Přepínání přikrčení"
+
+REFERENCE           TOGGLE_PRONE
+LANG_CZECH          "Přepínání ležení"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_CZECH          "Chůze přikrčeně"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_CZECH          "Pohyb plížením"
+
+REFERENCE           TURN_LEFT
+LANG_CZECH          "Otočit vlevo"
+
+REFERENCE           TURN_RIGHT
+LANG_CZECH          "Otočit vpravo"
+
+REFERENCE           STRAFE
+LANG_CZECH          "Úkrok"
+
+REFERENCE           WALL_MARKS
+LANG_CZECH          "Stopy po zásazích"
+
+REFERENCE           EJECTING_BRASS
+LANG_CZECH          "Vyhazování nábojnic"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_CZECH          "Dynamická světla"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_CZECH          "Obloha v nízké kvalitě"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_CZECH          "Synchronizace každého snímku"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_CZECH          "Typ Nvidia mlhy"
+
+REFERENCE           ATTACK
+LANG_CZECH          "Střelba ze zbraně"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_CZECH          "Přepínání do/ze zamíření"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_CZECH          "Zamíření"
+
+REFERENCE           MELEE_ATTACK
+LANG_CZECH          "Pažba"
+
+REFERENCE           RELOAD_WEAPON
+LANG_CZECH          "Přebití zbraně"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_CZECH          "Přepnutí na poloautomat"
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_CZECH          "První zbraň"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_CZECH          "Druhá zbraň"
+
+REFERENCE           SELECT_PISTOL
+LANG_CZECH          "Pistole"
+
+REFERENCE           SELECT_GRENADE
+LANG_CZECH          "Granát"
+
+REFERENCE           NEXT_WEAPON
+LANG_CZECH          "Další zbraň"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_CZECH          "Předchozí zbraň"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_CZECH          "Poslední použitá zbraň"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_CZECH          "Hlasitost efektů"
+
+REFERENCE           MUSIC_VOLUME
+LANG_CZECH          "Hlasitost hudby"
+
+REFERENCE           SOUND_QUALITY
+LANG_CZECH          "Kvalita zvuku"
+
+REFERENCE           SOUND_PROVIDER
+LANG_CZECH          "Zpracování zvuku"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_CZECH          "Tímto použiješ zvukové"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_CZECH          "nastavení a vrátíš se"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_CZECH          "do hlavní nabídky."
+
+REFERENCE           NOTICE
+LANG_CZECH          "Oznámení"
+
+REFERENCE           ERROR
+LANG_CZECH          "Chyba"
+
+REFERENCE           EXIT
+LANG_CZECH          "Konec"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_CZECH          "Tímto použiješ obrazové"
+
+REFERENCE           RESTART_LEVEL
+LANG_CZECH          "Restartovat úroveň"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_CZECH          "Načíst poslední uloženou hru"
+
+REFERENCE           MAIN_MENU
+LANG_CZECH          "Hlavní nabídka"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_CZECH          "Klikni pro spuštění mise"
+
+REFERENCE           NEXT_LEVEL
+LANG_CZECH          "Další úroveň"
+
+REFERENCE           THIS_WILL_SET
+LANG_CZECH          "Bude nastaveno"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_CZECH          "doporučené nastavení obrazu"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_CZECH          "a budeš navrácen do hlavní nabídky."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_CZECH          "Připojit k internetové hře"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_CZECH          "Připojit k síťové hře"
+
+REFERENCE           DISCONNECT
+LANG_CZECH          "Odpojit"
+
+REFERENCE           START_NEW_SERVER
+LANG_CZECH          "Spustit nový server"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_CZECH          "Možnosti hry více hráčů"
+
+REFERENCE           MODS
+LANG_CZECH          "Módy"
+
+REFERENCE           MODSWITHCOLON
+LANG_CZECH          "Módy:"
+
+REFERENCE           SINGLE_PLAYER
+LANG_CZECH          "Jeden hráč"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_CZECH          "Klikni pro automatickou aktualizaci"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_CZECH          "Přepnout do hry pro jednoho hráče?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_CZECH          "Automaticky stáhnout aktualizaci?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_CZECH          "Nainstalovaná verze:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_CZECH          "Dostupná verze:"
+
+REFERENCE           CDKEY
+LANG_CZECH          "Klíč"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_CZECH          "Do pole zadej svůj šifrovací klíč."
+
+REFERENCE           KEY
+LANG_CZECH          "Klíč:"
+
+REFERENCE           CANCEL
+LANG_CZECH          "Storno"
+
+REFERENCE           VERIFY
+LANG_CZECH          "Ověřit"
+
+REFERENCE           NEW_FAVORITE
+LANG_CZECH          "Nový oblíbený"
+
+REFERENCE           NAME1
+LANG_CZECH          "Název: "
+
+REFERENCE           IP_ADDRESS
+LANG_CZECH          "IP adresa: "
+
+REFERENCE           FILTER_SERVERS
+LANG_CZECH          "Filtr serverů"
+
+REFERENCE           VIEW_EMPTY
+LANG_CZECH          "Zobrazit prázdné:"
+
+REFERENCE           VIEW_FULL
+LANG_CZECH          "Zobrazit plné:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_CZECH          "Střelba do spoluhráčů:  "
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_CZECH          "Zobrazit maximální životy:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_CZECH          "Zobrazit turnaj:"
+
+REFERENCE           TYPE
+LANG_CZECH          "Typ:"
+
+REFERENCE           SERVER
+LANG_CZECH          "Název serveru"
+
+REFERENCE           MAP_NAME
+LANG_CZECH          "Název mapy"
+
+REFERENCE           NUMPLAYERS
+LANG_CZECH          "#Hráčů"
+
+REFERENCE           PING
+LANG_CZECH          "Odezva"
+
+REFERENCE           GET_NEW_LIST
+LANG_CZECH          "Získat nový seznam"
+
+REFERENCE           REFRESH_LIST
+LANG_CZECH          "Obnovit seznam"
+
+REFERENCE           PASSWORD
+LANG_CZECH          "Heslo"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_CZECH          "Přidat do oblíbených"
+
+REFERENCE           DEL_FAVORITE
+LANG_CZECH          "Smazat oblíbený"
+
+REFERENCE           SERVER_INFO
+LANG_CZECH          "Informace o serveru"
+
+REFERENCE           FIND_FRIEND
+LANG_CZECH          "Najít přítele"
+
+REFERENCE           ACCEPT
+LANG_CZECH          "Akceptovat"
+
+REFERENCE           CONNECTION_TYPE
+LANG_CZECH          "Typ připojení:"
+
+REFERENCE           LAUNCH
+LANG_CZECH          "Spustit"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_CZECH          "Pro spuštění vyber název módu"
+
+REFERENCE           JOIN_SERVER
+LANG_CZECH          "Připojit k serveru"
+
+REFERENCE           CREATE_SERVER
+LANG_CZECH          "Vytvořit server"
+
+REFERENCE           ENTER
+LANG_CZECH          "Zadat CD klíč"
+
+REFERENCE           SHOW_SCORES
+LANG_CZECH          "Zobrazit skóre:"
+
+REFERENCE           TEAM_CHAT
+LANG_CZECH          "Týmový chat"
+
+REFERENCE           QUICK_CHAT
+LANG_CZECH          "Rychlý chat"
+
+REFERENCE           SHOW_COMPASS
+LANG_CZECH          "Zobrazit kompas:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_CZECH          "Panel týmu:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_CZECH          "Čas ikony chatu:"
+
+REFERENCE           NET_DATA_RATE
+LANG_CZECH          "Rychlost sítě:"
+
+REFERENCE           PLAYER_NAME
+LANG_CZECH          "Jméno hráče"
+
+REFERENCE           REFRESH
+LANG_CZECH          "Obnovit"
+
+REFERENCE           CONTINUE
+LANG_CZECH          "Pokračovat"
+
+REFERENCE           HIGHQUALITY
+LANG_CZECH          "Vysoká kvalita"
+
+REFERENCE           NORMAL
+LANG_CZECH          "Normální"
+
+REFERENCE           FAST
+LANG_CZECH          "Rychle"
+
+REFERENCE           FASTEST
+LANG_CZECH          "Nejrychleji"
+
+REFERENCE           CUSTOM
+LANG_CZECH          "Přizpůsobit"
+
+REFERENCE           INTERACT
+LANG_CZECH          "Interakce"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_CZECH          "Nastavit výchozí ovládání"
+
+REFERENCE           STANDJUMP
+LANG_CZECH          "Postavit/Skok"
+
+REFERENCE           GO_TO_CROUCH
+LANG_CZECH          "Přikrčit"
+
+REFERENCE           GO_TO_PRONE
+LANG_CZECH          "Zalehnout"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_CZECH          "Načíst vybranou hru?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_CZECH          "Smazat vybraný oblíbený server ze seznamu?"
+
+REFERENCE           VOTE_YES
+LANG_CZECH          "Hlasovat Ano"
+
+REFERENCE           VOTE_NO
+LANG_CZECH          "Hlasovat Ne"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_CZECH          "Změnit rychlost střelby"
+
+REFERENCE           DRAW_HUD
+LANG_CZECH          "Zobrazit HUD"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_CZECH          "Zobrazit zaměřovací kříž"
+
+REFERENCE           QUICK_REFRESH
+LANG_CZECH          "Rychle obnovit"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_CZECH          "Kvalita dynamického osvětlení okolí"
+
+REFERENCE           SHOW_BLOOD
+LANG_CZECH          "Zobrazovat krev"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_CZECH          "Bude použita"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_CZECH          "změna jazyka a návrat"
+
+REFERENCE           LOW
+LANG_CZECH          "Nízké"
+
+REFERENCE           HIGH
+LANG_CZECH          "Vysoké"
+
+REFERENCE           BILINEAR
+LANG_CZECH          "Bilineární"
+
+REFERENCE           TRILINEAR
+LANG_CZECH          "Trilineární"
+
+REFERENCE           ANISOTROPIC
+LANG_CZECH          "Anizotropní"
+
+REFERENCE           DEFAULT
+LANG_CZECH          "Výchozí"
+
+REFERENCE           16BIT
+LANG_CZECH          "16 bitů"
+
+REFERENCE           32BIT
+LANG_CZECH          "32 bitů"
+
+REFERENCE           ENGLISH
+LANG_CZECH          "angličtina (mezinárodní)"
+
+REFERENCE           FRENCH
+LANG_CZECH          "francouzština"
+
+REFERENCE           GERMAN
+LANG_CZECH          "němčina"
+
+REFERENCE           ITALIAN
+LANG_CZECH          "italština"
+
+REFERENCE           SPANISH
+LANG_CZECH          "španělština"
+
+REFERENCE           BRITISH
+LANG_CZECH          "angličtina (britská)"
+
+REFERENCE           RUSSIAN
+LANG_CZECH          "ruština"
+
+REFERENCE           KOREAN
+LANG_CZECH          "korejština"
+
+REFERENCE           TAIWANESE
+LANG_CZECH          "tchajwanština"
+
+REFERENCE           JAPANESE
+LANG_CZECH          "japonština"
+
+REFERENCE           CHINESE
+LANG_CZECH          "čínština"
+
+REFERENCE           THAI
+LANG_CZECH          "thajština"
+
+REFERENCE           ON
+LANG_CZECH          "Zapnuto"
+
+REFERENCE           OFF
+LANG_CZECH          "Vypnuto"
+
+REFERENCE           EVERYTHING
+LANG_CZECH          "Vše"
+
+REFERENCE           MODELS_ONLY
+LANG_CZECH          "Jen modely"
+
+REFERENCE           NONE
+LANG_CZECH          "Nic"
+
+REFERENCE           NICEST
+LANG_CZECH          "Hezčí"
+
+REFERENCE           11KHZ__
+LANG_CZECH          "11kHz (nízká kvalita, málo paměti)"
+
+REFERENCE           22KHZ__
+LANG_CZECH          "22kHz (normální kvalita, střední paměť)"
+
+REFERENCE           44KHZ__
+LANG_CZECH          "44kHz (vysoká kvalita, velká paměť)"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_CZECH          "Nastavení typu hry"
+
+REFERENCE           SERVER_SETTINGS
+LANG_CZECH          "Nastavení serveru"
+
+REFERENCE           GAME_TYPE
+LANG_CZECH          "Typ hry:  "
+
+REFERENCE           SERVER_NAME
+LANG_CZECH          "Název serveru:  "
+
+REFERENCE           DEDICATED
+LANG_CZECH          "Vyhrazený:  "
+
+REFERENCE           PURE
+LANG_CZECH          "Čistý:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_CZECH          "Max. hráčů:  "
+
+REFERENCE           MINIMUM_PING
+LANG_CZECH          "Min. odezva:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_CZECH          "Max. odezva:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_CZECH          "Max. rychlost:  "
+
+REFERENCE           PASSWORD1
+LANG_CZECH          "Heslo:  "
+
+REFERENCE           BOTH
+LANG_CZECH          "Obojí"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_CZECH          "LAN/Kabel/DSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_CZECH          "Limit skóre (body hráče):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_CZECH          "Limit skóre (body týmu):  "
+
+REFERENCE           TIME_LIMIT
+LANG_CZECH          "Časový limit (minuty):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_CZECH          "Vynucený respawn:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_CZECH          "Ukazatel spoluhráčů:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_CZECH          "Ukazatel nesoucího:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_CZECH          "Doba odkladu (sekundy):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_CZECH          "Délka kola (minuty):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_CZECH          "Počet kol (kola):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_CZECH          "Přejít do režimu jednoho hráče?"
+
+REFERENCE           TO_THE_GAME
+LANG_CZECH          "do hry."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_CZECH          "Počet mrtvol"
+
+REFERENCE           TINY
+LANG_CZECH          "Velmi málo"
+
+REFERENCE           SMALL
+LANG_CZECH          "Málo"
+
+REFERENCE           MEDIUM
+LANG_CZECH          "Normálně"
+
+REFERENCE           LARGE
+LANG_CZECH          "Spousta"
+
+REFERENCE           INSANE
+LANG_CZECH          "Enormní"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_CZECH          "Nastavení bude použito,"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_CZECH          "jakmile bude znovu"
+
+REFERENCE           IS_STARTED
+LANG_CZECH          "spuštěna hra."
+
+REFERENCE           JOIN
+LANG_CZECH          "Připojit"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_CZECH          "Veškerý dosažený postup ve hře bude ztracen."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_CZECH          "Hrát demonstrační úroveň"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_CZECH          "Povolit konzoli"
+
+REFERENCE           SUBTITLES
+LANG_CZECH          "Titulky"
+
+REFERENCE           AGGRESSIVE
+LANG_CZECH          "Agresivní"
+
+REFERENCE           JOIN_A_GAME
+LANG_CZECH          "Přidat se ke hře"
+
+REFERENCE           RESUMEGAME_Q
+LANG_CZECH          "Pokračovat ve hře?"
+
+REFERENCE           CONNECTION
+LANG_CZECH          "Připojení"
+
+REFERENCE           TYPE1
+LANG_CZECH          "Typ"
+
+REFERENCE           RESET_TO
+LANG_CZECH          "Obnovit"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_CZECH          "na optimální hodnotu."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_CZECH          "Restartovat úroveň?"
+
+REFERENCE           START
+LANG_CZECH          "Spustit"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_CZECH          "Úroveň detailů:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_CZECH          "Přidat vybraný server k oblíbeným?"
+
+REFERENCE           REFLECT
+LANG_CZECH          "Odražená"
+
+REFERENCE           SHARED
+LANG_CZECH          "Sdílená"
+
+REFERENCE           ALLOW_VOTING
+LANG_CZECH          "Povolit hlasování:  "
+
+REFERENCE           AUTO_UPDATE
+LANG_CZECH          "Automatická aktualizace"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_CZECH          "Povolit odstřelovací pušky:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_CZECH          "Povolit pancéřovky:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_CZECH          "Povolit kulomety FG42:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_CZECH          "S heslem:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_CZECH          "Bez hesla:"
+
+REFERENCE           VIEW_PURE
+LANG_CZECH          "Jen čisté servery:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_CZECH          "Střelba do spoluhráčů:"
+
+REFERENCE           VIEW_KILLCAM
+LANG_CZECH          "Killcam: "
+
+REFERENCE           ALL
+LANG_CZECH          "Vše"
+
+REFERENCE           MASTER_VOLUME
+LANG_CZECH          "Celková hlasitost"
+
+REFERENCE           MODEL_DETAIL
+LANG_CZECH          "Detaily modelů"
+
+REFERENCE           MINIMUM
+LANG_CZECH          "Minimální"
+
+REFERENCE           UNLIMITED
+LANG_CZECH          "Neomezeně"
+
+REFERENCE           MAXIMUM
+LANG_CZECH          "Maximální"
+
+REFERENCE           POLISH
+LANG_CZECH          "polština"
+
+REFERENCE           SAFE
+LANG_CZECH          "Bezpečný"
+
+REFERENCE           SAFE_MODE
+LANG_CZECH          "Bezpečný režim"
+
+REFERENCE           DEDICATEDONLY
+LANG_CZECH          "Jen vyhrazené:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_CZECH          "Automatické vyvážení týmů:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_CZECH          "Povolit sledování nepřátel:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_CZECH          "Povolit volné sledování:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_CZECH          "Povolit stahování"
+
+REFERENCE           PRESS_START
+LANG_CZECH          "Stiskni START"
+
+REFERENCE           PLAYTOUJANE
+LANG_CZECH          "Hrát Toujane"
+
+REFERENCE           SPLIT_SCREEN
+LANG_CZECH          "Rozdělit obrazovku"
+
+REFERENCE           START_GAME
+LANG_CZECH          "Začít hru"
+
+REFERENCE           JOIN_GAME
+LANG_CZECH          "Přidat se ke hře"
+
+REFERENCE           CYCLE_ITEMS
+LANG_CZECH          "Rotace položek:  "
+
+REFERENCE           USE_ITEM
+LANG_CZECH          "Použít položku:  "
+
+REFERENCE           HOLD_BREATH
+LANG_CZECH          "Zadržet dech"
+
+REFERENCE           MELEE_BREATH
+LANG_CZECH          "Pažba/Zadržet dech"
+
+REFERENCE           VOICECHAT
+LANG_CZECH          "Hlasový chat"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_CZECH          "Úroveň záznamu"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_CZECH          "Nastavení úrovně"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_CZECH          "Indikátor úrovně"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_CZECH          "Možnosti pro režim Více hráčů"
+
+REFERENCE           VOICE
+LANG_CZECH          "Hlas"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_CZECH          "Hlasový chat"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_CZECH          "Hlasový chat:"
+
+REFERENCE           CAMPAIGN
+LANG_CZECH          "Kampaň"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_CZECH          "Citlivost pohledu"
+
+REFERENCE           VERY_HIGH
+LANG_CZECH          "Velmi vysoká"
+
+REFERENCE           LOOK_INVERSION
+LANG_CZECH          "Obrácený pohled"
+
+REFERENCE           ENABLED
+LANG_CZECH          "Povolit"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_CZECH          "Povolit (výchozí)"
+
+REFERENCE           DISABLED
+LANG_CZECH          "Zakázat"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_CZECH          "Zakázat (výchozí)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_CZECH          "Vibrace ovladače"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_CZECH          "Návrh ovládání"
+
+REFERENCE           CLASSIC
+LANG_CZECH          "Klasicky"
+
+REFERENCE           LEFTY
+LANG_CZECH          "Levák"
+
+REFERENCE           DIVER
+LANG_CZECH          "Potápěč"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_CZECH          "Rozvržení tlačítek"
+
+REFERENCE           SOUTHPAW
+LANG_CZECH          "Levák"
+
+REFERENCE           LEGACY
+LANG_CZECH          "Odkaz"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_CZECH          "Rozený levák"
+
+REFERENCE           SYSTEM_LINK
+LANG_CZECH          "Systémový link"
+
+REFERENCE           JOIN_GAME1
+LANG_CZECH          "Přidat se ke hře"
+
+REFERENCE           CREATE_GAME
+LANG_CZECH          "Vytvořit hru"
+
+REFERENCE           SOVIETS
+LANG_CZECH          "Sověti"
+
+REFERENCE           AMERICANS
+LANG_CZECH          "Američané"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_CZECH          "Výběr mise"
+
+REFERENCE           COMPLETED
+LANG_CZECH          "Dokončeno"
+
+REFERENCE           LOCKED
+LANG_CZECH          "Uzamknuto"
+
+REFERENCE           UNLOCK
+LANG_CZECH          "Odemknout"
+
+REFERENCE           RESET
+LANG_CZECH          "Resetovat"
+
+REFERENCE           LOAD_MISSION
+LANG_CZECH          "Načíst misi?"
+
+REFERENCE           STATUS
+LANG_CZECH          "Stav:"
+
+REFERENCE           NOT_STARTED
+LANG_CZECH          "Nespuštěno"
+
+REFERENCE           IN_PROGRESS
+LANG_CZECH          "Hraje se"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_CZECH          "Zelenáč dokončen"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_CZECH          "Voják dokončen"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_CZECH          "Zkušenější dokončen"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_CZECH          "Veterán dokončen"
+
+REFERENCE           ASPECT_RATIO
+LANG_CZECH          "Poměr stran"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_CZECH          "Rozlišení textur"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_CZECH          "Rozlišení normálových map"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_CZECH          "Rozlišení map odlesků"
+
+REFERENCE           VERY_LOW
+LANG_CZECH          "Velmi nízké"
+
+REFERENCE           AUTO
+LANG_CZECH          "Automaticky"
+
+REFERENCE           STANDARD
+LANG_CZECH          "Standardní"
+
+REFERENCE           WIDE_16_9
+LANG_CZECH          "Širokoúhlé 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_CZECH          "Širokoúhlé 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_CZECH          "Nabídka nebyla nalezena!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_CZECH          "Postavit/Skočit"
+
+REFERENCE           USE_RELOAD
+LANG_CZECH          "Použít/Přebít"
+
+REFERENCE           SWITCH_WEAPON
+LANG_CZECH          "Přepnout na další zbraň"
+
+REFERENCE           THROW_GRENADE
+LANG_CZECH          "Hodit granát"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_CZECH          "Změnit typ granátů"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_CZECH          "Zamíření"
+
+REFERENCE           FIRE_WEAPON
+LANG_CZECH          "Střelba ze zbraně"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_CZECH          "Úkoly/Nabídka"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_CZECH          "Změnit obtížnost"
+
+REFERENCE           RIGHT
+LANG_CZECH          "Doprava"
+
+REFERENCE           MOVE_FORWARD
+LANG_CZECH          "Dopředu"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_CZECH          "Rotace doleva/doprava"
+
+REFERENCE           MOVE_BACK
+LANG_CZECH          "Dozadu"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_CZECH          "Úkrok vlevo/vpravo"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_CZECH          "Čekáni na další hráče"
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_CZECH          "Hra začíná za:"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_CZECH          "Rychlá hra: standardně"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_CZECH          "Hrát rychlou hru, která nebude mít vliv na tvoje hodnocení"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_CZECH          "Rychlá hra: hodnocený"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_CZECH          "Hrát rychlou hru, která bude mít vliv na tvoje hodnocení"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_CZECH          "Uživatelská hra: standardně"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_CZECH          "Hrát rychlou hru, která nebude mít vliv na tvoje hodnocení"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_CZECH          "Uživatelská hra: hodnocená"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_CZECH          "Hrát rychlou hru, která bude mít vliv na tvoje hodnocení"
+
+REFERENCE           TIME_LIMIT1
+LANG_CZECH          "Časový limit"
+
+REFERENCE           2_MINUTES
+LANG_CZECH          "2 minuty"
+
+REFERENCE           3_MINUTES
+LANG_CZECH          "3 minuty"
+
+REFERENCE           4_MINUTES
+LANG_CZECH          "4 minuty"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_CZECH          "4 minuty (výchozí)"
+
+REFERENCE           5_MINUTES
+LANG_CZECH          "5 minut"
+
+REFERENCE           10_MINUTES
+LANG_CZECH          "10 minut"
+
+REFERENCE           15_MINUTES
+LANG_CZECH          "15 minut"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_CZECH          "15 minut (výchozí)"
+
+REFERENCE           30_MINUTES
+LANG_CZECH          "30 minut"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_CZECH          "30 minut (výchozí)"
+
+REFERENCE           45_MINUTES
+LANG_CZECH          "45 minut"
+
+REFERENCE           1_HOUR
+LANG_CZECH          "1 hodina"
+
+REFERENCE           SCORE_LIMIT
+LANG_CZECH          "Limit skóre"
+
+REFERENCE           5_POINTS
+LANG_CZECH          "5 bodů"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_CZECH          "5 bodů (výchozí)"
+
+REFERENCE           10_POINTS
+LANG_CZECH          "10 bodů"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_CZECH          "10 bodů (výchozí)"
+
+REFERENCE           15_POINTS
+LANG_CZECH          "15 bodů"
+
+REFERENCE           20_POINTS
+LANG_CZECH          "20 bodů"
+
+REFERENCE           25_POINTS
+LANG_CZECH          "25 bodů"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_CZECH          "25 bodů (výchozí)"
+
+REFERENCE           30_POINTS
+LANG_CZECH          "30 bodů"
+
+REFERENCE           50_POINTS
+LANG_CZECH          "50 bodů"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_CZECH          "50 bodů (výchozí)"
+
+REFERENCE           100_POINTS
+LANG_CZECH          "100 bodů"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_CZECH          "100 bodů (výchozí)"
+
+REFERENCE           200_POINTS
+LANG_CZECH          "200 bodů"
+
+REFERENCE           300_POINTS
+LANG_CZECH          "300 bodů"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_CZECH          "300 bodů (výchozí)"
+
+REFERENCE           400_POINTS
+LANG_CZECH          "400 bodů"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_CZECH          "400 bodů (výchozí)"
+
+REFERENCE           450_POINTS
+LANG_CZECH          "450 bodů"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_CZECH          "450 bodů (výchozí)"
+
+REFERENCE           600_POINTS
+LANG_CZECH          "600 bodů"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_CZECH          "600 bodů (výchozí)"
+
+REFERENCE           800_POINTS
+LANG_CZECH          "800 bodů"
+
+REFERENCE           1000_POINTS
+LANG_CZECH          "1000 bodů"
+
+REFERENCE           SIGN_IN
+LANG_CZECH          "Zapsat se"
+
+REFERENCE           QUICK_OPTIONS
+LANG_CZECH          "Rychlé možnosti"
+
+REFERENCE           5_ROUNDS
+LANG_CZECH          "5 kol"
+
+REFERENCE           10_ROUNDS
+LANG_CZECH          "10 kol"
+
+REFERENCE           15_ROUNDS
+LANG_CZECH          "15 kol"
+
+REFERENCE           20_ROUNDS
+LANG_CZECH          "20 kol"
+
+REFERENCE           ROUND_LENGTH1
+LANG_CZECH          "Délka kola"
+
+REFERENCE           ROUND_LIMIT1
+LANG_CZECH          "Limit kol"
+
+REFERENCE           PLAYERS
+LANG_CZECH          "Hráči"
+
+REFERENCE           MODIFIERS
+LANG_CZECH          "Modifikátory"
+
+REFERENCE           MAPS
+LANG_CZECH          "Mapy"
+
+REFERENCE           RANDOM
+LANG_CZECH          "Náhodně"
+
+REFERENCE           BELTOT_FRANCE
+LANG_CZECH          "Beltot, Francie"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_CZECH          "Brecourt, Francie"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_CZECH          "Burgundy, Francie"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_CZECH          "Carentan, Francie"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_CZECH          "Severní Caen, Francie"
+
+REFERENCE           CAEN_FRANCE
+LANG_CZECH          "Caen, Francie"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_CZECH          "St. Mere Eglise, Francie"
+
+REFERENCE           MATMATA_TUNISIA
+LANG_CZECH          "Matmata, Tunisko"
+
+REFERENCE           TOUJANE_TUNISIA
+LANG_CZECH          "Toujane, Tunisko"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_CZECH          "Leningrad, Rusko"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_CZECH          "Moskva, Rusko"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_CZECH          "Stalingrad, Rusko"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_CZECH          "Villers-Bocage, Francie"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_CZECH          "Beltot, Francie"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_CZECH          "Brecourt, Francie"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_CZECH          "Burgundy, Francie"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_CZECH          "Carentan, Francie"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_CZECH          "Severní Caen, Francie"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_CZECH          "Caen, Francie"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_CZECH          "St. Mere Eglise, Francie"
+
+REFERENCE           MATMATA_TUNISIA_MP
+LANG_CZECH          "Matmata, Tunis"
+
+REFERENCE           TOUJANE_TUNISIA_MP
+LANG_CZECH          "Toujane, Tunis"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_CZECH          "Leningrad, Rusko"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_CZECH          "Moskva, Rusko"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_CZECH          "Stalingrad, Rusko"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_CZECH          "Villers-Bocage, Francie"
+
+REFERENCE           GAME_TYPES
+LANG_CZECH          "Typy hry"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_CZECH          "Typ hry bude vybrán náhodně."
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_CZECH          "Jsi sám.  Zneškodni ostatní."
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_CZECH          "Osa versus Spojenci.  Zneškodni nepřátelský tým."
+
+REFERENCE           CTF_DESC
+LANG_CZECH          "Získej nepřátelskou vlajku, zatímco bráníš svoji.  Doneseš-li nepřátelskou vlajku ke své, získáš bod."
+
+REFERENCE           HQ_DESC
+LANG_CZECH          "Soupeření týmů o zprovoznění a obranu vysílačky na body.  Pokud nepřátelský tým zprovozní vysílačku, musíš ji zneškodnit."
+
+REFERENCE           SD_DESC
+LANG_CZECH          "Spojenci se pomocí náloží pokoušejí zničit objekty v držení Osy.  A Osa tohle nesmí připustit."
+
+REFERENCE           CUSTOM_MATCH
+LANG_CZECH          "Uživatelská hra"
+
+REFERENCE           START_GAME_LOBBY
+LANG_CZECH          "Spustit herní lobby"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_CZECH          "Změnit typ hry"
+
+REFERENCE           GAME_SETUP
+LANG_CZECH          "Nastavení hry"
+
+REFERENCE           LOCATION
+LANG_CZECH          "Umístění:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_CZECH          "Použít nastavení?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_CZECH          "Nastavení bude použito při příštím"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_CZECH          "spuštění hry."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_CZECH          "Hlasový chat bude zakázán, neboť"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_CZECH          "parametry sítě nejsou"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_CZECH          "dostatečné pro hlasový chat."
+
+REFERENCE           VOICE_CHAT
+LANG_CZECH          "Hlasový chat"
+
+REFERENCE           CHANGE_WEAPON
+LANG_CZECH          "Změnit zbraň"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_CZECH          "Použít nastavení jazyka?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_CZECH          "Zimní válka"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_CZECH          "Poblíž Moskvy, S.S.S.R. - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_CZECH          "Trénink Rudé armády"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_CZECH          "Nauč se, jak bojovat za matičku Rus."
+
+REFERENCE           MISSION_01_02
+LANG_CZECH          "Demolice"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_CZECH          "Odraz nepřátelský útok a znič jejich stanoviště."
+
+REFERENCE           MISSION_02
+LANG_CZECH          "Bitva o El Alamein"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_CZECH          "Severní Egypt - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_CZECH          "Diverzní nájezd"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_CZECH          "Obsaď zákopy a zaútoč na nepřátelský sklad zásob."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_CZECH          "Udržení linie"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_CZECH          "Ubraň malou pouštní vesnici na britské linii jižně od El Alameinu."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_CZECH          "Operace Overload"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_CZECH          "Asistuj našim tankům při prolomení linie u Alameinu."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_CZECH          "Konec začátku"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_CZECH          "Obsaďte město El Daba na středomořském pobřeží."
+
+REFERENCE           MISSION_03_TITLE
+LANG_CZECH          ""Ani o krok zpět!""
+
+REFERENCE           MISSION_03_LOCATION
+LANG_CZECH          "Stalingrad, S.S.S.R. - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_CZECH          "Oprava vedení"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_CZECH          "Oprav několik polních telefonních drátů a znič náložemi nepřátelské tanky."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_CZECH          "Železniční stanice č.1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_CZECH          "Infiltruj na nádraží skrz potrubí a převezmi nad ním kontrolu."
+
+REFERENCE           MISSION_04_TITLE
+LANG_CZECH          "Pevnost Stalingrad"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_CZECH          "Stalingrad, S.S.S.R. - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_CZECH          "Útok na centrum"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_CZECH          "Převezmi kontrolu nad několika obydlenými bloky ve městě a podpoř útok na sklad zásob nepřítele."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_CZECH          "Radnice města Stalingrad"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_CZECH          "Prostřílej se ulicemi k radnici."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_CZECH          "Soudruh odstřelovač"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_CZECH          "Na podporu obrany radnice použij odstřelovačskou pušku."
+
+REFERENCE           MISSION_05_TITLE
+LANG_CZECH          "Tanková brigáda"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_CZECH          "Severovýchodní Libye - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_CZECH          "Útok Crusaderů"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_CZECH          "Zaútoč na výkonnější tanky Afrika Korpsu v Libyjské poušti."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_CZECH          ""Hřeben 88""
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_CZECH          "Obejdi a znič 88mm protitankové kanóny na hřebenu v Libyi."
+
+REFERENCE           MISSION_06_TITLE
+LANG_CZECH          "Poslední pozice Rommela"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_CZECH          "Centrální Tunisko - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_CZECH          "Únik obrněného vozidla"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_CZECH          "Dostaň se z Toujane v nepřátelském obrněném vozidle."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_CZECH          "Znovuobsazení Toujane"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_CZECH          "Vytlačte Afrika Korps z města Toujane."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_CZECH          "Útok na město Matmata"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_CZECH          "Zajisti cestu z Matmaty do Tunisu a sestřel nepřátelská letadla za použití protileteckého kanónu."
+
+REFERENCE           MISSION_07_TITLE
+LANG_CZECH          "Den-D"
+
+REFERENCE           MISSION_07_LOCATION
+LANG_CZECH          "Normandie, Francie - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_CZECH          "Bitva u Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_CZECH          "Najdi a znič pobřežní zbraně a vyčisti bunkry od nepřítele."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_CZECH          "Obrana Pointe"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_CZECH          "Odraz hlavní protiútok na Pointe du Hoc."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_CZECH          "Silo"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_CZECH          "Během protiútoku obsaď vesnici a pak zneškodni nepřátelskou obsluhu minometů z vrchu zničeného sila."
+
+REFERENCE           MISSION_08_TITLE
+LANG_CZECH          "Bitva o Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_CZECH          "Normandie, Francie - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_CZECH          "Váleční zajatci"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_CZECH          "Prozkoumej město Beltot a získej náklaďák pro transport zraněných Američanů."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_CZECH          "Křižovatky"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_CZECH          "Zajisti křižovatku u Anctoville a neutralizuj německou rádiovou stanici."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_CZECH          "Tiger"
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_CZECH          "Obsaď radnici, kostel, poštu a německé polní velitelství ve městě St.Louet."
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_CZECH          ""Brigáda""
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_CZECH          "Obsaď německé polní velitelství a odraz nepřátelský protiútok."
+
+REFERENCE           MISSION_09_TITLE
+LANG_CZECH          "Kóta 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_CZECH          "Les Hurtgen, Německo  - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_CZECH          "Vyčisti město na úpatí kopce, místnost po místnosti, dům po domu."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_CZECH          "Rangeři jdou v čele"
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_CZECH          "Probojuj se až na vrchol kopce a zneškodni veškeré německé síly, na které narazíš."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_CZECH          "Bitva o kótu 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_CZECH          "Odrazte několik protiútoků na vrchol kopce, dokud nedorazí spojenecké posily."
+
+REFERENCE           MISSION_10_TITLE
+LANG_CZECH          "Překročení Rýna"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_CZECH          "Wallendar, Německo - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_CZECH          "Místo překročení"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_CZECH          "Obsaď německé město Wallendar a zajisti místo překročení pro spojence na řece Rýn."
+
+REFERENCE           SELECT_LEVEL
+LANG_CZECH          "Výběr úrovně"
+
+REFERENCE           BINOCULARS
+LANG_CZECH          "Dalekohled"
+
+REFERENCE           VETERAN_DESC
+LANG_CZECH          "Nepřežiješ."
+
+REFERENCE           SKILLED
+LANG_CZECH          "Zkušený"
+
+REFERENCE           REGULAR_DESC
+LANG_CZECH          "Německý válečný stroj"
+
+REFERENCE           SKILLED_DESC
+LANG_CZECH          "Tvoje schopnosti v boji"
+
+REFERENCE           HARDENED_DESC
+LANG_CZECH          "Svoji zkušenost můžeš plně využít."
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_CZECH          "Automatické zamíření při míření"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_CZECH          "Obtížnost: voják"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_CZECH          "Obtížnost: zkušený"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_CZECH          "Obtížnost: drsňák"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_CZECH          "Obtížnost: veterán"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_CZECH          "Zcela zkušený"
+
+REFERENCE           REGULAR_DESC_2
+LANG_CZECH          "se ti povede bez problémů rozdrtit."
+
+REFERENCE           SKILLED_DESC_2
+LANG_CZECH          "bude otestována."
+
+REFERENCE           HARDENED_DESC_2
+LANG_CZECH          "do bodu, kdy se zlomíš."
+
+REFERENCE           REGULAR_DESC_3
+LANG_CZECH          "Pro hráče, kteří jsou nováčky"
+
+REFERENCE           REGULAR_DESC_4
+LANG_CZECH          "v žánru stříleček s pohledem z první osoby."
+
+REFERENCE           MISSION_SELECT
+LANG_CZECH          "Vybrat misi"
+
+REFERENCE           USA_NAME
+LANG_CZECH          "Desátník Bill Taylor"
+
+REFERENCE           BRIT_NAME
+LANG_CZECH          "Seržant John Davis"
+
+REFERENCE           BRIT_NAME_2
+LANG_CZECH          "Velitel David Welsh, Fox tři"
+
+REFERENCE           USSR_NAME
+LANG_CZECH          "Vojín Vasilij Ivanovič Kozlov"
+
+REFERENCE           WEAPON_MENU
+LANG_CZECH          "Nabídka zbraní"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_CZECH          "Počet dynamických světel"
+
+REFERENCE           RED
+LANG_CZECH          "červená"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_CZECH          "Zobrazit zaměřovač"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_CZECH          "Barva zaměřovače"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_CZECH          "Vynutit si režim DirectX® 7"
+
+REFERENCE           AUTOMATIC
+LANG_CZECH          "Automaticky"
+
+REFERENCE           MANUAL
+LANG_CZECH          "Manuálně"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_CZECH          "Nabídka výběru misí"
+
+REFERENCE           NEXT_MISSION
+LANG_CZECH          "Další mise"
+
+REFERENCE           CONTINUE_MISSION
+LANG_CZECH          "Pokračovat v misi"
+
+REFERENCE           PROFILE_WARNING
+LANG_CZECH          "Nepřihlásil jsi se ke svému profilu.\nPokud se nepřihlásíš, nebudeš schopen\nuložit svůj postup ve hře. \nPřeješ si pokračovat?"
+
+REFERENCE           QUIT_WARNING
+LANG_CZECH          "Jsi si jist, že chceš odejít?"
+
+REFERENCE           WARNING
+LANG_CZECH          "Upozornění"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_CZECH          "Limit ukořistění:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_CZECH          "Pokračovat v restartu?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_CZECH          "Pokud budeš nyní restartovat, přijdeš"
+
+REFERENCE           RESTART_TEXT_3
+LANG_CZECH          "v této misi."
+
+REFERENCE           CONTINUE_SAVING
+LANG_CZECH          "Pokračovat při uložení?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_CZECH          "Pokud budeš nyní ukládat,"
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_CZECH          "přijdeš o všechno, čeho jsi dosáhl"
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_CZECH          "od posledního kontrolního bodu."
+
+REFERENCE           CROSSHAIR
+LANG_CZECH          "Zaměřovač"
+
+REFERENCE           SCORE_LIMIT1
+LANG_CZECH          "Limit skóre:"
+
+REFERENCE           TIME_LIMIT2
+LANG_CZECH          "Časový limit:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_CZECH          "Limit kol:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_CZECH          "Délka kola:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_CZECH          "Reflexní zranění"
+
+REFERENCE           SHARED_DAMAGE
+LANG_CZECH          "Sdílené zranění"
+
+REFERENCE           SERVER_INFORMATION
+LANG_CZECH          "informace o serveru"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_CZECH          "Vyber zařízení pro uložení"
+
+REFERENCE           SAVE_ERROR
+LANG_CZECH          "Není možné zapisovat do standardního zařízení pro ukládání."
+
+REFERENCE           EXTRA_LOW
+LANG_CZECH          "Extra nízké"
+
+REFERENCE           RETRY_SAVE
+LANG_CZECH          "Znovu uložit"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_CZECH          "Ukončit bez uložení"
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_CZECH          "Pokračovat bez uložení."
+
+REFERENCE           FIND_GAME
+LANG_CZECH          "najít hru"
+
+REFERENCE           SCOREBOARD
+LANG_CZECH          "Tabulka skóre"
+
+REFERENCE           EASY
+LANG_CZECH          "Jednoduchá"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_CZECH          "Obtížnost: jednoduchá"
+
+REFERENCE           COMPLETED_EASY
+LANG_CZECH          "Jednoduchá obtížnost dokončena"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_CZECH          "Cheaty odemknuty"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_CZECH          "Do hry je potřeba ještě &&1 hráč(i)(ů)"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_CZECH          "Do hry je potřeba ještě jeden hráč"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_CZECH          "Hra může začít"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_CZECH          "Připojování do herní lobby"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_CZECH          "Jemnější okraje kouře"
+
+REFERENCE           WORLD_ONLY
+LANG_CZECH          "Jen svět"
+
+REFERENCE           PLAYER_SELECT
+LANG_CZECH          "Výběr hráče"
+
+REFERENCE           NEW
+LANG_CZECH          "Nový"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_CZECH          "Nové jméno hráče"
+
+REFERENCE           DELETE_PROFILE
+LANG_CZECH          "Smazat vybraný profil?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_CZECH          "Profil se stejným názvem již existuje"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_CZECH          "Nejsou volná místa pro profily.\n\nNejdříve odstraň některý ze starších profilů."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_CZECH          "Vytvoření profilu bylo neúspěšné.\n\nUjisti se, že disk není plný a\nmáš oprávnění pro zápis na disk.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_CZECH          "Smazání profilu nebylo úspěšné.\n\nMožná se v něm nacházejí soubory s vlastností - Jen pro čtení,\nnebo nemáš oprávnění pro zápis na disk.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_CZECH          "Hod dýmovnicí"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_CZECH          "Hod granátem"
+
+REFERENCE           LOADING_DOTS
+LANG_CZECH          "Načítání ..."
+
+REFERENCE           CONNECTION_COLON
+LANG_CZECH          "Připojení:  "
+
+REFERENCE           RANKING
+LANG_CZECH          "Hodnocený:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_CZECH          "Pokud nyní odejdeš, přijdeš o "
+
+REFERENCE           CONTINUE_QUIT
+LANG_CZECH          "Ukončit hru?"
+
+REFERENCE           RETURN
+LANG_CZECH          "Vrátit se do hry"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_CZECH          "Najít hodnocenou hru"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_CZECH          "Najít standardní hru"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_CZECH          "Najít nehodnocenou hru, do které můžeš pozvat přátele."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_CZECH          "Najít hodnocenou hru pro soutěžní hraní. Přátelé nebudou pozváni k hodnocené hře."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_CZECH          "Vyber si typ hry."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_CZECH          "Speciální vlastnosti"
+
+REFERENCE           MELEE_STEADY
+LANG_CZECH          "Pažba/Zadržení dechu"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_CZECH          "Zadržení dechu"
+
+REFERENCE           GAME_OPTIONS
+LANG_CZECH          "Možnosti hry"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_CZECH          "Vytvořit profil hráče"
+
+REFERENCE           ANTIALIASING
+LANG_CZECH          "Vyhlazování hran"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_CZECH          "Optimalizace pro SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_CZECH          "Klikni pro pokračování"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_CZECH          "Abys mohl hrát Call of Duty 2, potřebuješ profil."
+
+REFERENCE           SELECT_PROFILE
+LANG_CZECH          "Profily"
+
+REFERENCE           KEY_CODE
+LANG_CZECH          "Kód"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_CZECH          "Vložit kód"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_CZECH          "Do pole zadej svůj klíč."
+
+REFERENCE           11KHZ
+LANG_CZECH          "11kHz (nízká kvalita)"
+
+REFERENCE           22KHZ
+LANG_CZECH          "22kHz (střední kvalita)"
+
+REFERENCE           44KHZ
+LANG_CZECH          "44kHz (vysoká kvalita)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_CZECH          "Při hře nemůžeš přepnout na jiný profil."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_CZECH          "Ukončit současnou hru?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_CZECH          "Jako mrtvý nemůžeš měnit nastavení"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_CZECH          "Načtení jiné hry způsobí ztrátu tvého postupu ve hře, kterou jsi ještě nedokončil."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_CZECH          "V nabídce výběru misí byla zpřístupněna Britská kampaň."
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_CZECH          "V nabídce výběru misí byla zpřístupněna Americká kampaň."
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_CZECH          "Dokončil jsi Britskou kampaň."
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_CZECH          "Dokončil jsi Ruskou kampaň."
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_CZECH          "Dokončil jsi Ruskou kampaň. V nabídce výběru misí byla zpřístupněna Americká kampaň."
+
+REFERENCE           CONGRATULATIONS
+LANG_CZECH          "Gratulujeme"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_CZECH          "Najít standardní hru"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_CZECH          "Najít hodnocenou hru"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_CZECH          "Není možné změnit nastavení,"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_CZECH          "když je server spuštěn."
+
+REFERENCE           SHADOWS
+LANG_CZECH          "Stíny"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_CZECH          "Obnovovací frekvence"
+
+REFERENCE           EXTRAS
+LANG_CZECH          "Extra"
+
+REFERENCE           CROUCH_PRONE
+LANG_CZECH          "Poklek/Leh"
+
+REFERENCE           JUMP
+LANG_CZECH          "Skok"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_CZECH          "Preferovaná metoda vykreslování"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_CZECH          "Doporučujeme použít "Optimální nastavení systému."  Manuální změna nastavení může vést ke snížení výkonu."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_CZECH          "Změna obtížnosti zrestartuje současnou hru."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_CZECH          "Hraj pro zábavu s lidmi, kteří mají podobné profily."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_CZECH          "Zúčastňuj se soutěžních her pro vylepšení svého hodnocení v TrueSkill™."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_CZECH          "Rychle se připoj. Nastavení hry je náhodné."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_CZECH          "Najdi si hru podle svých požadavků."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_CZECH          "Vyber si typ hry"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_CZECH          "Vyber si typ hry"
+
+REFERENCE           PLAYER_MATCH
+LANG_CZECH          "Hra se soupeřem"
+
+REFERENCE           RANKED_MATCH
+LANG_CZECH          "Hodnocená hra"
+
+REFERENCE           QUICK_MATCH
+LANG_CZECH          "Rychlá hra"
+
+REFERENCE           SPECTATOR_MODE
+LANG_CZECH          "Režim diváka"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_CZECH          "Herní zkušenosti se mohou při online hraní měnit."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_CZECH          "Nastavení textur"
+
+ENDMARKER

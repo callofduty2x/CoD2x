@@ -1,0 +1,267 @@
+// Russian translation of CoD2 game.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_RUSSIAN        "Новое задание."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_RUSSIAN        "Задание выполнено."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_RUSSIAN        "Задание провалено."
+
+REFERENCE           MISSIONFAILED
+LANG_RUSSIAN        "Задание провалено"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_RUSSIAN        "Чтобы подобрать новые гранаты, выберите уже имеющиеся."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_RUSSIAN        "Чтобы подобрать новый пистолет, выберите уже имеющийся."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_RUSSIAN        "Чтобы подобрать новое основное оружие, выберите уже имеющееся."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_RUSSIAN        "Чтобы подобрать новые дымовые шашки, выберите уже имеющиеся."
+
+REFERENCE           PICKUP_AMMO
+LANG_RUSSIAN        "Боеприпасы (&&1)."
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_RUSSIAN        "Полный боекомплект (&&1)."
+
+REFERENCE           PICKUP_HEALTH
+LANG_RUSSIAN        "Аптечка (&&1)."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_RUSSIAN        "Сложность: новобранец"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_RUSSIAN        "Сложность: молодой"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_RUSSIAN        "Сложность: опытный"
+
+REFERENCE           DIFFICULTY_FU
+LANG_RUSSIAN        "Сложность: ветеран"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_RUSSIAN        "Сложность: неизвестна"
+
+REFERENCE           HEALTH
+LANG_RUSSIAN        "Здоровье"
+
+REFERENCE           LEVELTIME
+LANG_RUSSIAN        "Время (уровень)"
+
+REFERENCE           BADCLIENTSLOT
+LANG_RUSSIAN        "Неработающий клиент:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_RUSSIAN        "Клиент &&1 неактивен."
+
+REFERENCE           USERNOTONSERVER
+LANG_RUSSIAN        "Игрок &&1 не подключен к серверу."
+
+REFERENCE           CALLEDAVOTE
+LANG_RUSSIAN        "&&1 предложил голосование."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_RUSSIAN        "Клиент не подключен к серверу."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_RUSSIAN        "На вас поступила жалоба. Жалоб до исключения: &&1."
+
+REFERENCE           WARNING
+LANG_RUSSIAN        "ВНИМАНИЕ"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_RUSSIAN        "отключен (превышен лимит жалоб)"
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_RUSSIAN        "В данный момент голосование не проводится."
+
+REFERENCE           VOTEALREADYCAST
+LANG_RUSSIAN        "Голосование уже объявлено."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_RUSSIAN        "Зрители не могут участвовать в голосовании."
+
+REFERENCE           VOTECAST
+LANG_RUSSIAN        "Голосование завершено."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_RUSSIAN        "Сервер не поддерживает возможность голосования."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_RUSSIAN        "Голосование уже идет."
+
+REFERENCE           MAXVOTESCALLED
+LANG_RUSSIAN        "Вы набрали максимальное количество голосов."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_RUSSIAN        "Зрители не могут организовывать голосование."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_RUSSIAN        "Неверное голосование."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_RUSSIAN        "Команды голосования:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_RUSSIAN        "Неверный тип игры."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_RUSSIAN        "Не задана следующая карта."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_RUSSIAN        "На этом сервере запрещена нечестная игра."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_RUSSIAN        "Эту команду не может использовать убитый игрок."
+
+REFERENCE           USAGE
+LANG_RUSSIAN        "использование"
+
+REFERENCE           CHANGEDTO
+LANG_RUSSIAN        "изменено на"
+
+REFERENCE           SERVER
+LANG_RUSSIAN        "Сервер"
+
+REFERENCE           VOICECHATIGNORED
+LANG_RUSSIAN        "Голосовое общение игнорируется."
+
+REFERENCE           SPAMPROTECT
+LANG_RUSSIAN        "Защита от спама"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_RUSSIAN        "Держать свою позицию!"
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_RUSSIAN        "Держать эту позицию!"
+
+REFERENCE           GC_COMEHERE
+LANG_RUSSIAN        "Ко мне!"
+
+REFERENCE           GC_COVERME
+LANG_RUSSIAN        "Прикрыть меня!"
+
+REFERENCE           GC_GUARDLOCATION
+LANG_RUSSIAN        "Охранять позицию!"
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_RUSSIAN        "Найти и уничтожить!"
+
+REFERENCE           GC_REPORT
+LANG_RUSSIAN        "Доложить обстановку!"
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_RUSSIAN        "Неизвестная команда (&&1)."
+
+REFERENCE           GODMODE_ON
+LANG_RUSSIAN        "Режим godmode ВКЛ."
+
+REFERENCE           GODMODE_OFF
+LANG_RUSSIAN        "Режим godmode ВЫКЛ."
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_RUSSIAN        "Режим demigod ВКЛ."
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_RUSSIAN        "Режим demigod ВЫКЛ."
+
+REFERENCE           NOTARGETON
+LANG_RUSSIAN        "Режим notarget ВКЛ."
+
+REFERENCE           NOTARGETOFF
+LANG_RUSSIAN        "Режим notarget ВЫКЛ."
+
+REFERENCE           NOCLIPON
+LANG_RUSSIAN        "Режим noclip ВКЛ."
+
+REFERENCE           NOCLIPOFF
+LANG_RUSSIAN        "Режим noclip ВЫКЛ."
+
+REFERENCE           UFOON
+LANG_RUSSIAN        "Режим ufomode ВКЛ."
+
+REFERENCE           UFOOFF
+LANG_RUSSIAN        "Режим ufomode ВЫКЛ."
+
+REFERENCE           VOTEFAILED
+LANG_RUSSIAN        "Голосование не удалось."
+
+REFERENCE           VOTEPASSED
+LANG_RUSSIAN        "Голосование прошло."
+
+REFERENCE           ALLIES
+LANG_RUSSIAN        "Союзники"
+
+REFERENCE           AXIS
+LANG_RUSSIAN        "Страны Оси"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_RUSSIAN        "Боеприпасы (&&1)."
+
+REFERENCE           VOTE_GAMETYPE
+LANG_RUSSIAN        "Тип игры: &&1"
+
+REFERENCE           VOTE_MAPRESTART
+LANG_RUSSIAN        "Перезагрузка карты"
+
+REFERENCE           VOTE_MAP
+LANG_RUSSIAN        "Карта: &&1"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_RUSSIAN        "Следующая карта"
+
+REFERENCE           VOTE_KICK
+LANG_RUSSIAN        "Исключить игрока: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_RUSSIAN        "Файл сохраненной игры устарел или поврежден."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_RUSSIAN        "Путем голосования нельзя изменить тип игры или карту."
+
+REFERENCE           SPECTATOR
+LANG_RUSSIAN        "Зритель"
+
+REFERENCE           DEAD
+LANG_RUSSIAN        "Погиб"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_RUSSIAN        "Недостаточно места на диске с установленной игрой.\n\nОсвободите не менее 5 Мб."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_RUSSIAN        "Внимание: из-за бездействия вы будете отключены!"
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_RUSSIAN        "Отключение от сервера из-за бездействия."
+
+REFERENCE           INVALIDPASSWORD
+LANG_RUSSIAN        "Неверный пароль."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_RUSSIAN        "Невозможно получить доступ к устройству записи. Убедитесь, что установлен действительный Профиль пользователя (Xbox live acount - Используйте 'Tools' в системе Xenon Launcher)."
+
+REFERENCE           GET_TO_COVER
+LANG_RUSSIAN        "Вы ранены. В укрытие!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_RUSSIAN        "Сохраненная игра"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_RUSSIAN        "Невозможно чтение с устройства памяти. Убедитесь, что устройство вставлено правильно."
+
+REFERENCE           STAND_BLOCKED
+LANG_RUSSIAN        "Здесь нельзя стоять"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_RUSSIAN        "Здесь невозможно ползти"
+
+ENDMARKER

@@ -1,0 +1,372 @@
+// Italian translation of CoD2 autosave.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TRAINING
+LANG_ITALIAN        "Addestramento con l'esplosivo"
+
+REFERENCE           PATHFINDER
+LANG_ITALIAN        "Pronti alla partenza"
+
+REFERENCE           BURNVILLE
+LANG_ITALIAN        "Nella casa"
+
+REFERENCE           BURNVILLE2
+LANG_ITALIAN        "Il semicingolato"
+
+REFERENCE           BURNVILLE3
+LANG_ITALIAN        "Attraversare le case"
+
+REFERENCE           BURNVILLE4
+LANG_ITALIAN        "Chiesa"
+
+REFERENCE           BURNVILLE5
+LANG_ITALIAN        "Attacco Flak"
+
+REFERENCE           BURNVILLE6
+LANG_ITALIAN        "La corsa finale"
+
+REFERENCE           TRUCKRIDE
+LANG_ITALIAN        "Percorso in camion"
+
+REFERENCE           TRUCKRIDE1
+LANG_ITALIAN        "Ponte"
+
+REFERENCE           TRUCKRIDE2
+LANG_ITALIAN        "Motociclette"
+
+REFERENCE           AIRFIELD
+LANG_ITALIAN        "Aeroporto"
+
+REFERENCE           AIRFIELD1
+LANG_ITALIAN        "Diversivo"
+
+REFERENCE           CARRIDE
+LANG_ITALIAN        "Oltre il blocco stradale"
+
+REFERENCE           CARRIDE1
+LANG_ITALIAN        "Ingresso in città"
+
+REFERENCE           CARRIDE2
+LANG_ITALIAN        "Liberazione di Kubelwagen"
+
+REFERENCE           CARRIDE3
+LANG_ITALIAN        "Fuga da Kubelwagen al comando"
+
+REFERENCE           BRECOURT
+LANG_ITALIAN        "Fianco destro"
+
+REFERENCE           BRECOURT1
+LANG_ITALIAN        "Nelle trincee"
+
+REFERENCE           BRECOURT2
+LANG_ITALIAN        "Bunker tedeschi"
+
+REFERENCE           BRECOURT3
+LANG_ITALIAN        "Hai preso gli esplosivi"
+
+REFERENCE           BRECOURT4
+LANG_ITALIAN        "Ritirata dei tedeschi"
+
+REFERENCE           CHATEAU
+LANG_ITALIAN        "Castello"
+
+REFERENCE           POWOUTSKIRTS
+LANG_ITALIAN        "Uscita"
+
+REFERENCE           PNIGHT
+LANG_ITALIAN        "Dopo l'atterraggio"
+
+REFERENCE           PNIGHT1
+LANG_ITALIAN        "Bunker conquistato"
+
+REFERENCE           PNIGHT2
+LANG_ITALIAN        "Nuovi ordini"
+
+REFERENCE           PDAY
+LANG_ITALIAN        "Difesa del ponte"
+
+REFERENCE           PDAY2
+LANG_ITALIAN        "Schermaglia al ponte"
+
+REFERENCE           PDAY3
+LANG_ITALIAN        "Fermare i carri"
+
+REFERENCE           PDAY4
+LANG_ITALIAN        "Carro distrutto"
+
+REFERENCE           PDAY5
+LANG_ITALIAN        "Carro eliminato"
+
+REFERENCE           DAM
+LANG_ITALIAN        "Sulla diga"
+
+REFERENCE           DAM2
+LANG_ITALIAN        "Ingresso nella diga"
+
+REFERENCE           DAM3
+LANG_ITALIAN        "La sala comandi"
+
+REFERENCE           DAM4
+LANG_ITALIAN        "Sotto le turbine"
+
+REFERENCE           DAM5
+LANG_ITALIAN        "Alla base della diga"
+
+REFERENCE           DAM6
+LANG_ITALIAN        "Inizio del ritorno"
+
+REFERENCE           DAM7
+LANG_ITALIAN        "Fine del lungo tunnel"
+
+REFERENCE           DAM8
+LANG_ITALIAN        "Al secondo ascensore"
+
+REFERENCE           DAM9
+LANG_ITALIAN        "Ritorna alla sala comandi"
+
+REFERENCE           DAM10
+LANG_ITALIAN        "Ritorna sulla sommità della diga"
+
+REFERENCE           SHIP
+LANG_ITALIAN        "Benvenuto a bordo"
+
+REFERENCE           SHIP1
+LANG_ITALIAN        "L'armeria"
+
+REFERENCE           SHIP2
+LANG_ITALIAN        "Abbandonare i moli inferiori"
+
+REFERENCE           SHIP3
+LANG_ITALIAN        "Fuga"
+
+REFERENCE           STALINGRAD
+LANG_ITALIAN        "Sulla barca"
+
+REFERENCE           REDS
+LANG_ITALIAN        "Attacco suicida"
+
+REFERENCE           REDS1
+LANG_ITALIAN        "Di stanza in stanza"
+
+REFERENCE           REDS2
+LANG_ITALIAN        "Postazione da cecchino"
+
+REFERENCE           REDS3
+LANG_ITALIAN        "Alla stazione ferroviaria"
+
+REFERENCE           REDS4
+LANG_ITALIAN        "Rovine di Stalingrado"
+
+REFERENCE           PAVLOV
+LANG_ITALIAN        "Adescamento cecchino"
+
+REFERENCE           PAVLOV1
+LANG_ITALIAN        "Al muro"
+
+REFERENCE           PAVLOV2
+LANG_ITALIAN        "Assalto alla casa di Pavlov"
+
+REFERENCE           PAVLOV3
+LANG_ITALIAN        "Difesa finale"
+
+REFERENCE           PAVLOV4
+LANG_ITALIAN        "Sopravvivere"
+
+REFERENCE           FACTORY
+LANG_ITALIAN        "Ingresso nella fabbrica"
+
+REFERENCE           FACTORY1
+LANG_ITALIAN        "Sopra i carri"
+
+REFERENCE           FACTORY2
+LANG_ITALIAN        "All'esterno della fabbrica"
+
+REFERENCE           RAIL
+LANG_ITALIAN        "Vicino ai treni"
+
+REFERENCE           RAIL1
+LANG_ITALIAN        "Sala radio"
+
+REFERENCE           TCOUNTRY
+LANG_ITALIAN        "Assalto T34"
+
+REFERENCE           TCOUNTRY1
+LANG_ITALIAN        "Assalto T34"
+
+REFERENCE           TCOUNTRY2
+LANG_ITALIAN        "Carri distrutti"
+
+REFERENCE           TTOWN
+LANG_ITALIAN        "Ingresso in città"
+
+REFERENCE           TTOWN1
+LANG_ITALIAN        "Ingresso in città"
+
+REFERENCE           TTOWN2
+LANG_ITALIAN        "Al cavalcavia"
+
+REFERENCE           ROCKET
+LANG_ITALIAN        "Primo cannone AA distrutto"
+
+REFERENCE           ROCKET1
+LANG_ITALIAN        "Secondo cannone AA distrutto"
+
+REFERENCE           ROCKET2
+LANG_ITALIAN        "Convoglio distrutto"
+
+REFERENCE           ROCKET3
+LANG_ITALIAN        "Trovati i razzi V2"
+
+REFERENCE           ROCKET4
+LANG_ITALIAN        "Razzi V2 riforniti"
+
+REFERENCE           BERLIN
+LANG_ITALIAN        "Primo Flak 88 distrutto"
+
+REFERENCE           BERLIN1
+LANG_ITALIAN        "Difendi la posizione"
+
+REFERENCE           BERLIN2
+LANG_ITALIAN        "Assalto al Reichstag"
+
+REFERENCE           BERLIN3
+LANG_ITALIAN        "Al tetto"
+
+REFERENCE           GAME
+LANG_ITALIAN        "Avvio salvataggio automatico"
+
+REFERENCE           NOGAME
+LANG_ITALIAN        "Nessun nome specificato"
+
+REFERENCE           LEVELSTART
+LANG_ITALIAN        "Avvia"
+
+REFERENCE           BRECOURT5
+LANG_ITALIAN        "3 Flak distrutti"
+
+REFERENCE           BRECOURT6
+LANG_ITALIAN        "Avvicinamento al maniero"
+
+REFERENCE           TRAININGWEAP
+LANG_ITALIAN        "Addestramento con le armi"
+
+REFERENCE           AUTOSAVE
+LANG_ITALIAN        "salvataggio automatico"
+
+REFERENCE           BRECOURT7
+LANG_ITALIAN        "Secondo documento recuperato"
+
+REFERENCE           BRECOURT8
+LANG_ITALIAN        "L'ultimo cannone"
+
+REFERENCE           BURNVILLE1
+LANG_ITALIAN        "Eliminazione degli MG42"
+
+REFERENCE           DAWNVILLE
+LANG_ITALIAN        "Ricerca di un rifugio sicuro"
+
+REFERENCE           DAWNVILLE1
+LANG_ITALIAN        "Seguendo Foley"
+
+REFERENCE           DAWNVILLE2
+LANG_ITALIAN        "Panzerfaust recuperati"
+
+REFERENCE           DAWNVILLE3
+LANG_ITALIAN        "Difesa della chiesa"
+
+REFERENCE           DAWNVILLE4
+LANG_ITALIAN        "Alla via d'accesso settentrionale"
+
+REFERENCE           DAWNVILLE5
+LANG_ITALIAN        "Difesa della via d'accesso"
+
+REFERENCE           DAWNVILLE6
+LANG_ITALIAN        "Respingere il nemico"
+
+REFERENCE           DAWNVILLE7
+LANG_ITALIAN        "Verso le squadre mortai"
+
+REFERENCE           DAWNVILLE8
+LANG_ITALIAN        "Nelle trincee"
+
+REFERENCE           POWCAMP
+LANG_ITALIAN        "Ingresso nel campo"
+
+REFERENCE           POWCAMP1
+LANG_ITALIAN        "Avvicinamento alla torre"
+
+REFERENCE           POWCAMP2
+LANG_ITALIAN        "Ingresso nell'area comune"
+
+REFERENCE           POWCAMP3
+LANG_ITALIAN        "Ingresso nella cucina"
+
+REFERENCE           POWCAMP4
+LANG_ITALIAN        "Scortando Ingram"
+
+REFERENCE           POWCAMP5
+LANG_ITALIAN        "Uscita dalla cucina"
+
+REFERENCE           POWCAMP6
+LANG_ITALIAN        "Ritorno alla torre"
+
+REFERENCE           POWCAMP7
+LANG_ITALIAN        "Ritorno al camion"
+
+REFERENCE           SEWER
+LANG_ITALIAN        "Ingresso nella hall"
+
+REFERENCE           SEWER1
+LANG_ITALIAN        "Oltre i cecchini"
+
+REFERENCE           SEWER2
+LANG_ITALIAN        "Ingresso nel livello inferiore"
+
+REFERENCE           SEWER3
+LANG_ITALIAN        "Avvicinamento al blocco"
+
+REFERENCE           SEWER4
+LANG_ITALIAN        "Sezione post-bombardamento"
+
+REFERENCE           SEWER5
+LANG_ITALIAN        "Fine battaglia"
+
+REFERENCE           TRAINSTATION
+LANG_ITALIAN        "Avvicinamento alle passerelle"
+
+REFERENCE           TRAINSTATION1
+LANG_ITALIAN        "Tromba delle scale"
+
+REFERENCE           TRAINSTATION2
+LANG_ITALIAN        "Ingresso nell'edificio"
+
+REFERENCE           TRAINSTATION3
+LANG_ITALIAN        "Uscita dalle trincee"
+
+REFERENCE           HURTGEN
+LANG_ITALIAN        "Ritorno dagli alleati"
+
+REFERENCE           HURTGEN1
+LANG_ITALIAN        "Recupero documenti"
+
+REFERENCE           HURTGEN2
+LANG_ITALIAN        "Documenti ottenuti"
+
+REFERENCE           STALINGRAD1
+LANG_ITALIAN        "Moli di Stalingrado"
+
+REFERENCE           STALINGRAD2
+LANG_ITALIAN        "In battaglia"
+
+REFERENCE           STALINGRAD3
+LANG_ITALIAN        "Il cecchino"
+
+REFERENCE           PATHFINDER1
+LANG_ITALIAN        "Chiamare la cavalleria"
+
+REFERENCE           PATHFINDER2
+LANG_ITALIAN        "Sfondare l'opposizione"
+
+ENDMARKER

@@ -5,6 +5,40 @@
 #include "../shared/cod2_common.h"
 #include "../shared/error.h"
 
+
+static long long qpc_queryFrequency() {
+    LARGE_INTEGER frequency;
+    QueryPerformanceFrequency(&frequency);
+    return frequency.QuadPart;
+}
+
+// Read when the DLL is loaded: the clock of frame_limiter.cpp is read also by other threads of the game, a value set
+// later could be read half written (64 bit on 32 bit)
+static const long long qpc_frequency = qpc_queryFrequency();
+
+long long qpc_getTicks() {
+    LARGE_INTEGER now;
+    QueryPerformanceCounter(&now);
+    return now.QuadPart;
+}
+
+long long qpc_getFrequency() {
+    return qpc_frequency;
+}
+
+long long qpc_ticksToMsec(long long ticks) {
+    return ticks * 1000 / qpc_frequency;
+}
+
+long long qpc_ticksToUsec(long long ticks) {
+    return ticks * 1000000 / qpc_frequency;
+}
+
+double qpc_ticksToMsecPrecise(long long ticks) {
+    return (double)ticks * 1000.0 / (double)qpc_frequency;
+}
+
+
 void getErrorMessage(DWORD errorCode, char* buffer, size_t bufferSize) {
     // Temporary buffer for the system error message
     char messageBuffer[256] = {0};

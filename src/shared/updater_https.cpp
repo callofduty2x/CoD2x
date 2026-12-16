@@ -12,10 +12,16 @@
 #include "shared.h"        // WL
 #include "version.h"       // APP_VERSION
 #include "logger.h"        // logger_add (thread-safe)
+#include "files.h"
 
 
-// Endpoint that receives the JSON update-check request and returns a JSON response.
-#define UPDATE_HTTPS_URL "https://master.cod2x.me/api/updater/check"
+#define UPDATE_HTTPS_MAX_CONTENT_ITEMS 16    // events / announcements read from the response
+#define UPDATE_HTTPS_MAX_CHANGES 200         // lines of the change list read from the response
+
+#define UPDATE_HTTPS_TEST_FILE_MAX_SIZE (256 * 1024)  // UpdaterHttpsRequest::testResponseFile
+
+#define UPDATE_HTTPS_IMAGE_TIMEOUT_MS   3000            // UpdaterHttpsRequest::downloadImages, all pictures together
+#define UPDATE_HTTPS_IMAGE_MAX_SIZE     (2560 * 1024)   // like a picture of the menu (ownerdraw_web_image.cpp)
 
 // How often a running dedicated server checks for updates, with a random delay so servers
 // sharing a folder or started at the same time don't check together.
@@ -59,7 +65,26 @@ static bool updater_https_parseZpam(const char* body, ZpamManifest* out) {
     return true;
 }
 
-// Parse the JSON response body into 'out'. Returns false if the required field is missing.
+static void updater_https_parseContentList(const char* body, const char* name, std::vector<UpdaterContentItem>* out) {
+    for (int i = 0; i < UPDATE_HTTPS_MAX_CONTENT_ITEMS; i++) {
+        std::string path = std::string("$.") + name + "[" + std::to_string(i) + "]";
+        if (mg_json_get_tok(mg_str(body), path.c_str()).buf == NULL)
+            break;
+
+        UpdaterContentItem item;
+        item.title = json_get_string(body, (path + ".title").c_str());
+        item.body = json_get_string(body, (path + ".body").c_str());
+        item.url = json_get_string(body, (path + ".url").c_str());
+        item.imageUrl = json_get_string(body, (path + ".imageUrl").c_str());
+        item.startsAt = json_get_string(body, (path + ".startsAt").c_str());
+        item.endsAt = json_get_string(body, (path + ".endsAt").c_str());
+        item.publishedAt = json_get_string(body, (path + ".publishedAt").c_str());
+        if (!item.title.empty() || !item.body.empty())
+            out->push_back(item);
+    }
+}
+
+// Parse the JSON response body into 'out'. Returns false if a required field is missing or wrong.
 static bool updater_https_parseResponse(const char* body, UpdaterHttpsResult* out) {
     if (!body || !out)
         return false;
@@ -86,6 +111,14 @@ static bool updater_https_parseResponse(const char* body, UpdaterHttpsResult* ou
     if (!updater_https_parseZpam(body, &out->zpam))
         out->zpam = ZpamManifest();
 
+    // Optional, shown in the update dialog of the client
+    if (out->available != 0)
+        json_get_str_array(body, "$.update.changeList", &out->changeList, UPDATE_HTTPS_MAX_CHANGES);
+
+    // Optional, content for the main menu of the client
+    updater_https_parseContentList(body, "events", &out->events);
+    updater_https_parseContentList(body, "announcements", &out->announcements);
+
     return true;
 }
 
@@ -100,6 +133,36 @@ static void updater_https_jsonAddString(std::string& json, const char* name, con
     json += ",\"";
     json += name;
     json += "\":\"" + json_escape_string(value) + "\"";
+}
+
+
+// Downloads the pictures of the content into UpdaterContentItem::imageData, all at once, so the main menu shows them
+// together with the text. A picture that is not downloaded in time, redirected or failed stays empty - the menu
+// downloads it itself when it shows it.
+static void updater_https_downloadImages(HttpClient& client, UpdaterHttpsResult* result) {
+    std::vector<UpdaterContentItem*> items;
+    for (UpdaterContentItem& item : result->events)
+        items.push_back(&item);
+    for (UpdaterContentItem& item : result->announcements)
+        items.push_back(&item);
+
+    int count = 0;
+    for (UpdaterContentItem* item : items) {
+        if (!HttpClient::is_valid_url(item->imageUrl.c_str()))
+            continue;
+        count++;
+        client.get(item->imageUrl.c_str(),
+            [item](const HttpClient::Response& res) {
+                if (res.status == 200 && res.body.size() <= UPDATE_HTTPS_IMAGE_MAX_SIZE)
+                    item->imageData = res.body;
+            },
+            [item](const std::string& err) {
+                logger_add("[UPDATER-HTTPS] Picture '%s' not downloaded: %s", item->imageUrl.c_str(), err.c_str());
+            },
+            UPDATE_HTTPS_IMAGE_TIMEOUT_MS);
+    }
+    if (count > 0)
+        client.poll_max(UPDATE_HTTPS_IMAGE_TIMEOUT_MS + 500);
 }
 
 
@@ -132,14 +195,34 @@ bool updater_https_checkForUpdate(const UpdaterHttpsRequest& request) {
 
     // Run the whole round-trip on a background thread so the caller is never blocked.
     bool periodic = request.periodic;
-    std::thread([json, periodic]() {
-
+    bool downloadImages = request.downloadImages;
+    std::string testResponseFile = request.testResponseFile;
+    std::thread([json, periodic, downloadImages, testResponseFile]() {
         UpdaterHttpsResult result;
         result.error = "No response";
 
+        // Test: the file is the response, the master server is not asked
+        if (!testResponseFile.empty()) {
+            std::string body;
+            if (!files_read(testResponseFile.c_str(), UPDATE_HTTPS_TEST_FILE_MAX_SIZE, &body)) {
+                result.error = "Test response file not found";
+            } else if (!updater_https_parseResponse(body.c_str(), &result)) {
+                result = UpdaterHttpsResult();
+                result.error = "Invalid test response file";
+            } else {
+                result.ok = true;
+            }
+            logger_add("[UPDATER-HTTPS] Test response file '%s': %s", testResponseFile.c_str(), result.ok ? "used" : result.error.c_str());
+
+            result.periodic = periodic;
+            updater_https_setResult(result);
+            updater_https_inProgress = false;
+            return;
+        }
+
         HttpClient client;
         client.postJson(
-            UPDATE_HTTPS_URL,
+            SERVER_UPDATE_HTTPS_URL,
             json.c_str(),
             [&result](const HttpClient::Response& res) {
                 if (res.status < 200 || res.status >= 300) {
@@ -168,6 +251,9 @@ bool updater_https_checkForUpdate(const UpdaterHttpsRequest& request) {
 
         // Drive the client until the request completes (connection closed) or times out.
         client.poll_max(7000);
+
+        if (result.ok && downloadImages)
+            updater_https_downloadImages(client, &result);
 
         result.periodic = periodic;
         updater_https_setResult(result);

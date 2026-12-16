@@ -1,0 +1,48 @@
+// German translation of CoD2 decoytown.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE
+LANG_GERMAN         "Verteidigen Sie die Südseite der Stadt."
+
+REFERENCE           DEFEND_THE_WEST_SIDE
+LANG_GERMAN         "Verteidigen Sie die Westseite der Stadt."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST
+LANG_GERMAN         "Verteidigen Sie die Südwestseite der Stadt."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE
+LANG_GERMAN         "Verteidigen Sie die Nordseite der Stadt."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1
+LANG_GERMAN         "Verteidigen Sie die Südseite der Stadt mit Artillerie [&&1 übrig]."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1
+LANG_GERMAN         "Verteidigen Sie die Nordseite der Stadt mit Artillerie [&&1 übrig]."
+
+REFERENCE           DEFEND_THE_WEST_SIDE1
+LANG_GERMAN         "Verteidigen Sie die Westseite der Stadt mit Artillerie [&&1 übrig]."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1
+LANG_GERMAN         "Verteidigen Sie die Südwestseite der Stadt mit Artillerie [&&1 übrig]."
+
+REFERENCE           GET_A_BETTER_VANTAGE
+LANG_GERMAN         "Verschaffen Sie sich eine Position mit mehr Überblick auf dem Dach."
+
+REFERENCE           TANKS_CAN_NOT_BE_HURT
+LANG_GERMAN         "Panzer können nicht durch Granaten oder Kugeln beschädigt werden."
+
+REFERENCE           FAILED_TO_DEFEND_THE
+LANG_GERMAN         "Die Deutschen sind durch das Zentrum der Stadt gebrochen. Mission gescheitert."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1DONE
+LANG_GERMAN         "Verteidigen Sie die Südseite der Stadt mit Artillerie."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1DONE
+LANG_GERMAN         "Verteidigen Sie die Nordseite der Stadt mit Artillerie."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1DONE
+LANG_GERMAN         "Verteidigen Sie die Südwestseite der Stadt mit Artillerie."
+
+ENDMARKER
