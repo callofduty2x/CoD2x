@@ -828,6 +828,8 @@ struct ExceptionHandoffArgs {
 };
 static ExceptionHandoffArgs exception_handoffArgs;
 
+#define EXCEPTION_HANDOFF_STACK  (1024 * 1024)
+
 static DWORD WINAPI exception_handoffThread(LPVOID lpParam) {
     ExceptionHandoffArgs* args = (ExceptionHandoffArgs*)lpParam;
     exception_handler(&args->exPtrs);
@@ -862,7 +864,9 @@ static LONG WINAPI exception_vectoredHandler(EXCEPTION_POINTERS* pExceptionInfo)
     args->exPtrs.ExceptionRecord = &args->exRecord;
     args->exPtrs.ContextRecord   = &args->exContext;
 
-    HANDLE hCrash = CreateThread(NULL, 0, exception_handoffThread, args, 0, NULL);
+    // The whole crash handler runs on this thread (minidump, stack walk, report, dialog, sending): it gets 1 MB of stack,
+    // the default size (0) would be only the 64 KB of the PE header of CoD2MP_s.exe.
+    HANDLE hCrash = CreateThread(NULL, EXCEPTION_HANDOFF_STACK, exception_handoffThread, args, STACK_SIZE_PARAM_IS_A_RESERVATION, NULL);
     if (hCrash) {
         CloseHandle(hCrash);
         // Suspend the faulting thread so the crash handler can safely read its stack.
