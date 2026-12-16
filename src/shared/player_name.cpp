@@ -128,7 +128,8 @@ void player_name_clean(const char* name, char* out, int outSize, bool cod2xRules
         vanilla[length++] = *p++;
     }
     vanilla[length] = '\0';
-    ASM_CALL(RETURN_VOID, 0x004fe010, 1, EAX(out), EDX(vanilla), PUSH(outSize));
+    const char* in = vanilla;
+    ASM_CALL(RETURN_VOID, 0x004fe010, 1, EAX(out), EDX(in), PUSH(outSize));
 }
 #endif
 

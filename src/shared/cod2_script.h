@@ -98,7 +98,8 @@ inline void Scr_AddExecEntThreadNum(int entnum, int classnum, int handle, unsign
 }
 
 
-inline void Scr_FreeThread(unsigned short thread_id)
+// The engine uses all 32 bits of thread_id, so it must not be a 16-bit variable (ASM_CALL always loads 4 bytes)
+inline void Scr_FreeThread(unsigned int thread_id)
 {
 	ASM_CALL(RETURN_VOID, ADDR(0x00479660, 0x080841D6), WL(0, 1), WL(EAX, PUSH)(thread_id));
 }
