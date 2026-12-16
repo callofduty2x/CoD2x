@@ -4,24 +4,27 @@
  * A digit after a prefix is always a color, a symbol picks the style of the prefix, '-' ends it:
  *   ^0 .. ^9       vanilla colors (^7 = default color, ^8 = allies, ^9 = axis team color)
  *   $0 .. $9       dark shade of a color family
- *   #0 .. #9       light shade
+ *   &0 .. &9       light shade
  *   @0 .. @9       deep shade
  *                  families: 0 brown, 1 red, 2 green, 3 yellow, 4 blue, 5 cyan, 6 pink, 7 grey, 8 orange, 9 violet
  *   $* $-          animation: rainbow on / off
  *   @+ @= @-       font: bold / console (mono) / default
- *   #_ #-          background: on / off; the current color becomes a semi-transparent bar under the
- *                  characters and the text goes back to the color it had before ("@4#_Name" = navy bar
- *                  with the default color, "^8E^1#_Y" in a chat line = red bar with the allies color)
+ *   &_ &-          background: on / off; the current color becomes a semi-transparent bar under the
+ *                  characters and the text goes back to the color it had before ("@4&_Name" = navy bar
+ *                  with the default color, "^8E^1&_Y" in a chat line = red bar with the allies color)
  *   ^7             also ends the rainbow, the font and the background
  *
  * Player names are colored only on the scoreboard. Everywhere else - killfeed, chat, name over the player,
  * "You killed ...", "Following ...", game messages - all codes are removed from the name (strip_text_codes),
- * so it shows in the team or default color. A double code ("^^11", "$$11", ...) works like the single one
- * on the scoreboard, older names made for the killfeed keep their colors there.
+ * so it shows in the team or default color. A vanilla double color ("^^11") works like the single one
+ * on the scoreboard, older names made for the killfeed keep their colors there. The CoD2x codes have no double form.
  * To show a code as text, put another code between its characters: "$^75" shows "$5".
+ * A name can not have "&&1" (a '&' right before a light color): "&&" with a digit is a parameter of a localized
+ * message ("&&1 killed &&2"), the server removes one '&' (ClientCleanName in player_name.cpp).
  * All of this is used in the menus and on servers since 1.4.7.x (TEXT_PROTOCOL). On older and vanilla servers only "^0" .. "^9"
  * are codes and names are shown like vanilla, so their texts look as they were made ("Rank #1", "$5 per map").
- * ('%' can not be a prefix, the network layer turns every '%' into '.' in MSG_ReadString.)
+ * ('%' can not be a prefix: every '%' of a reliable command - the userinfo of a client, the commands of the server -
+ * is turned into '.' in MSG_WriteReliableCommandToBuffer, so a text from the network is never a printf format.)
  *
  * Implementation:
  *   - renderer      R_TextWidth, R_DrawText, R_AddCmdDrawTextWithCursor, R_ConsoleTextWidth and
@@ -33,7 +36,7 @@
  *                   CG_Obituary, CG_DrawFollow and the rename message strip the codes from the name
  *   - chat          CG_AddToTeamChat keeps the codes of the message, CG_DrawChatMessages colors the background
  *   - server        G_Say, Scr_ConstructMessageString (iprintln, ...) and SV_DropClient strip the codes
- *                   from player names (see server.cpp)
+ *                   from player names (see player_name.cpp)
  */
 
 #include "text.h"
@@ -62,7 +65,7 @@ extern bool cgame_hideServerIp;
 // Protocol of the server that introduced the CoD2x codes and name rules (1.4.7.x)
 #define TEXT_PROTOCOL 7
 
-// The CoD2x codes ($N #N @N, styles) and name rules (names without codes, "^^11" on the scoreboard) are used in the menus
+// The CoD2x codes ($N &N @N, styles) and name rules (names without codes, "^^11" on the scoreboard) are used in the menus
 // and on servers since TEXT_PROTOCOL (g_cod2x). Texts of older servers were not made for them ("Rank #1", "$5 per map"),
 // so there only the vanilla "^N" colors are read and names are cleaned like vanilla. Updated every frame in text_frame.
 static bool text_cod2xCodes = true;
@@ -147,7 +150,7 @@ static inline int ColorIndex(char c) {
 // ======================================================================================================
 
 // Extended colors: the prefix picks the shade, the digit picks the color family.
-// Each one is kept as one code character: $0-$9 -> 'a'-'j', #0-#9 -> 'k'-'t', @0-@9 -> 'A'-'J'.
+// Each one is kept as one code character: $0-$9 -> 'a'-'j', &0-&9 -> 'k'-'t', @0-@9 -> 'A'-'J'.
 static const float text_extendedColors[30][3] = {
     // $0..$9 dark
     { 0.25f, 0.13f, 0.07f }, // $0 espresso
@@ -160,17 +163,17 @@ static const float text_extendedColors[30][3] = {
     { 0.30f, 0.30f, 0.30f }, // $7 dark grey
     { 0.60f, 0.25f, 0.05f }, // $8 rust
     { 0.25f, 0.10f, 0.50f }, // $9 indigo
-    // #0..#9 light
-    { 0.80f, 0.62f, 0.42f }, // #0 tan
-    { 1.00f, 0.50f, 0.45f }, // #1 coral
-    { 0.65f, 0.95f, 0.20f }, // #2 lime
-    { 1.00f, 0.95f, 0.65f }, // #3 cream
-    { 0.45f, 0.70f, 1.00f }, // #4 sky
-    { 0.70f, 0.95f, 1.00f }, // #5 ice
-    { 1.00f, 0.65f, 0.85f }, // #6 rose
-    { 0.80f, 0.80f, 0.80f }, // #7 light grey
-    { 1.00f, 0.75f, 0.55f }, // #8 peach
-    { 0.75f, 0.65f, 1.00f }, // #9 lavender
+    // &0..&9 light
+    { 0.80f, 0.62f, 0.42f }, // &0 tan
+    { 1.00f, 0.50f, 0.45f }, // &1 coral
+    { 0.65f, 0.95f, 0.20f }, // &2 lime
+    { 1.00f, 0.95f, 0.65f }, // &3 cream
+    { 0.45f, 0.70f, 1.00f }, // &4 sky
+    { 0.70f, 0.95f, 1.00f }, // &5 ice
+    { 1.00f, 0.65f, 0.85f }, // &6 rose
+    { 0.80f, 0.80f, 0.80f }, // &7 light grey
+    { 1.00f, 0.75f, 0.55f }, // &8 peach
+    { 0.75f, 0.65f, 1.00f }, // &9 lavender
     // @0..@9 deep
     { 0.55f, 0.30f, 0.12f }, // @0 chocolate
     { 0.80f, 0.05f, 0.20f }, // @1 crimson
@@ -184,7 +187,7 @@ static const float text_extendedColors[30][3] = {
     { 0.55f, 0.15f, 0.95f }, // @9 violet
 };
 
-static const char text_extendedPrefixes[3] = { '$', '#', '@' };
+static const char text_extendedPrefixes[3] = { '$', '&', '@' };
 
 // Index 0..29 into text_extendedColors of an extended code character, or -1.
 static int text_extendedIndex(char code)
@@ -214,8 +217,8 @@ static const struct {
     { '@', '+', '+' }, // bold font
     { '@', '=', '=' }, // console (mono) font
     { '@', '-', '-' }, // default font
-    { '#', '_', '_' }, // background on
-    { '#', '-', '.' }, // background off
+    { '&', '_', '_' }, // background on
+    { '&', '-', '.' }, // background off
 };
 
 // Code character of the style code "<prefix><symbol>", or 0.
@@ -239,10 +242,8 @@ static bool text_isStyleCode(char code)
 
 // Code at p. Returns its length (0 = no code, the character is shown as it is) and the code character:
 //   ^0 .. ^9         vanilla color                               2 chars, code '0'..'9'
-//   $N #N @N         extended color                              2 chars, code 'a'..'t', 'A'..'J'
+//   $N &N @N         extended color                              2 chars, code 'a'..'t', 'A'..'J'
 //   $* $- @+ ...     style, see text_styleCodes                  2 chars
-//   $$NN ##NN @@NN   double extended color, the same as $N ...   4 chars
-//   $$** @@++ ...    double style                                4 chars
 // (A vanilla double color "^^11" is not one code: "^" + "^1" + "1", see text_resolveDoubleColors.)
 static int text_parseCode(const char* p, char* code)
 {
@@ -256,33 +257,25 @@ static int text_parseCode(const char* p, char* code)
         return 2;
     }
 
-    // Older server: '$', '#' and '@' are plain characters, like vanilla
+    // Older server: '$', '&' and '@' are plain characters, like vanilla
     if (!text_cod2xCodes)
         return 0;
 
     int shade;
     if (p[0] == '$')
         shade = 0;
-    else if (p[0] == '#')
+    else if (p[0] == '&')
         shade = 1;
     else if (p[0] == '@')
         shade = 2;
     else
         return 0;
 
-    if (p[1] == p[0] && p[2] >= '0' && p[2] <= '9' && p[3] >= '0' && p[3] <= '9') {
-        *code = text_extendedCode(shade * 10 + (p[3] - '0'));
-        return 4;
-    }
     if (p[1] >= '0' && p[1] <= '9') {
         *code = text_extendedCode(shade * 10 + (p[1] - '0'));
         return 2;
     }
 
-    if (p[1] == p[0] && p[2] && p[3] == p[2] && text_styleCode(p[0], p[2])) {
-        *code = text_styleCode(p[0], p[2]);
-        return 4;
-    }
     if (text_styleCode(p[0], p[1])) {
         *code = text_styleCode(p[0], p[1]);
         return 2;
@@ -422,7 +415,7 @@ static dvar_t* text_fontRegisterSizeDvar(const char* name, float value, float mi
 // Current color, rainbow, font and background while a text is drawn
 struct textStyle_t {
     float color[4];
-    float previousColor[4]; // the color before the last color code, the text goes back to it with "#_"
+    float previousColor[4]; // the color before the last color code, the text goes back to it with "&_"
     bool rainbow;
     int font; // textFont_e
     bool background;
@@ -438,7 +431,7 @@ static void text_styleInit(textStyle_t* style, const float* baseColor)
     style->background = false;
 }
 
-// Sets a new text color, the current one is kept for "#_"
+// Sets a new text color, the current one is kept for "&_"
 static void text_styleSetColor(textStyle_t* style, const float* color)
 {
     Vector4Copy(style->color, style->previousColor);
@@ -456,7 +449,7 @@ static void text_styleApplyCode(textStyle_t* style, char code, const float* base
         case '-': style->font = TEXT_FONT_DEFAULT; break;
         case '_':
             // The current color becomes the background, the text goes back to the color it had before
-            // (in a chat line "^8Name^1#_..." the allies team color, in a name "@4#_Name" the default color)
+            // (in a chat line "^8Name^1&_..." the allies team color, in a name "@4&_Name" the default color)
             style->background = true;
             Vector4Copy(style->color, style->backgroundColor);
             style->backgroundColor[3] = baseColor[3] * 0.5f;
@@ -765,8 +758,8 @@ static bool text_maskIpAddresses(char* text, int len)
 
     char prev = ' '; // character before text[i], a code counts as a separator
     for (int i = 0; i < len; ) {
-        // Color and style codes ("^1", "$1", "#1", "@1") are not part of an address
-        if ((text[i] == '^' || text[i] == '$' || text[i] == '#' || text[i] == '@') && i + 1 < len) {
+        // Color and style codes ("^1", "$1", "&1", "@1") are not part of an address
+        if ((text[i] == '^' || text[i] == '$' || text[i] == '&' || text[i] == '@') && i + 1 < len) {
             i += 2;
             prev = ' ';
             continue;
@@ -1746,7 +1739,7 @@ void CG_DrawGameMessages()
 
 // Removes the codes from the player name of a chat line, so the name shows in the team color.
 // G_Say builds the line as team color ("^8" / "^9") + cleaned name + "^7: " + message; a CoD2x server
-// removes all codes from the name, servers without it leave the double codes ("^^11" -> "^1", "$$11").
+// removes all codes from the name, servers without it leave the double colors ("^^11" -> "^1").
 // The leading team color and the message are kept.
 static void text_stripChatNameCodes(char* line)
 {
@@ -1823,7 +1816,7 @@ static int text_chatCodesWrite(const chatCodes_t* codes, char* out)
     if (codes->background[0]) {
         out[len++] = codes->background[0];
         out[len++] = codes->background[1];
-        out[len++] = '#';
+        out[len++] = '&';
         out[len++] = '_';
     }
     if (!codes->background[0] || codes->color[0] != '^' || codes->color[1] != '7') {
@@ -2195,6 +2188,12 @@ static void text_hookRenderer()
 void text_setLiteral(bool literal)
 {
     text_literal = literal;
+}
+
+/** True if the CoD2x codes and name rules are used: in the menus and on a server since 1.4.7.x, see text_cod2xCodes. */
+bool text_usesCoD2xCodes()
+{
+    return text_cod2xCodes;
 }
 
 /** cg_hudChatPosition: the left bottom of the chat in units of the 640x480 screen. */

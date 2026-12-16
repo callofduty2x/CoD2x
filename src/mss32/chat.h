@@ -7,6 +7,8 @@ bool chat_isUtf8Server();
 // unchanged. The result is valid until the next call.
 const char* chat_convertMessage(const char* text);
 
+// The server of the client changed (g_cod2x)
+void chat_serverChanged();
 void chat_patch();
 
 #endif

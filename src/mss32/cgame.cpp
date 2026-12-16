@@ -3,6 +3,7 @@
 #include <windows.h>
 
 #include "shared.h"
+#include "chat.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_cmd.h"
@@ -159,6 +160,9 @@ void cgame_frame() {
 
         // Fix animation time from crouch to stand since version 1.4.3.x
         animation_changeFix(g_cod2x->value.integer >= 3);
+
+        // A name with '%' is sent again since version 1.4.7.x, as the percent sign the server takes
+        chat_serverChanged();
     }
 
 

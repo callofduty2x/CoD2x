@@ -137,7 +137,8 @@ menuDef
 		decoration
 	}
 
-	// Player Name (preview 3): the name as the scoreboard shows it
+	// Player Name (preview 3): the name as the scoreboard shows it (ownerdraw 408, ownerdraw_name_preview.cpp - the name
+	// goes through the rules of the server first)
 	itemDef
 	{
 		name options_name_preview
@@ -169,7 +170,7 @@ menuDef
 	itemDef
 	{
 		name options_name_preview
-		type ITEM_TYPE_TEXT
+		ownerdraw 408 // UI_OWNERDRAW_COD2X_NAME_PREVIEW
 		dvar "ui_name"
 		rect 390 104 232 12
 		textstyle OPTIONS_ITEM_TEXT_STYLE

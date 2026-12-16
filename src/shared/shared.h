@@ -89,6 +89,11 @@ int version_compare(const char *v1, const char *v2, bool* firstIsPrerelease = nu
 void escape_string(char* buffer, size_t bufferSize, const void* data, size_t length);
 void strip_text_codes(const char* text, char* out, size_t size);
 void shared_cleanPlayerName(char* name);
+int shared_readUtf8(const uint8_t* p, uint32_t* codePoint);
+bool shared_isCutUtf8(const uint8_t* p);
+bool shared_isUtf8(const char* text);
+bool shared_replacePercentSigns(const char* text, char* out, size_t size);
+void shared_removeCutUtf8(char* text);
 uint16_t crc16_ccitt(const uint8_t* data, size_t length);
 int base64_encode(const uint8_t* input, size_t len, char* output, size_t out_size);
 int base64_decode(const char* input, uint8_t* output, size_t out_size);

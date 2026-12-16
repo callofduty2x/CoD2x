@@ -5,11 +5,15 @@
  *     the players with the UTF-8 texts draw them as they are, the others (asian, thai) get them in their code page
  *   - older and vanilla servers: sent in the code page of the texts like vanilla (a character the code page does not
  *     have becomes the nearest one: ť -> t, Cyrillic -> Latin) - their players would see the UTF-8 bytes
+ *
+ * The percent sign: the engine sends every '%' of a command as '.'. On the servers with the UTF-8 chat a '%' of the name
+ * and of a chat message is sent as the fullwidth percent sign (shared_replacePercentSigns), drawn as '%'.
  */
 
 #include "chat.h"
 
 #include <windows.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "shared.h"
@@ -40,7 +44,7 @@ static bool chat_utf8ToCodePage(const char* text, char* out, int size, bool stop
     const uint8_t* p = (const uint8_t*)text;
     while (*p && len < size - 1) {
         uint32_t c;
-        int seqLen = *p >= 0x80 ? charset_readUtf8(p, &c) : 0;
+        int seqLen = *p >= 0x80 ? shared_readUtf8(p, &c) : 0;
         if (seqLen) {
             int n = charset_fromUnicode(c, codePage, out + len, size - 1 - len);
             if (n < 0)
@@ -53,7 +57,7 @@ static bool chat_utf8ToCodePage(const char* text, char* out, int size, bool stop
             len += n;
             p += seqLen;
             changed = true;
-        } else if (stopAtCut && *p >= 0x80 && charset_isCutUtf8(p)) {
+        } else if (stopAtCut && *p >= 0x80 && shared_isCutUtf8(p)) {
             changed = true; // the rest of a character the server cut
             break;
         } else {
@@ -99,7 +103,7 @@ static bool chat_normalizeUtf8(const char* cmd, char* out, int size)
         const char* end = *p == ':' ? strchr(p + 1, ':') : NULL;
         uint32_t shortcode = end ? charset_findShortcode(p + 1, (int)(end - p - 1)) : 0;
         uint32_t c;
-        int seqLen = (uint8_t)*p >= 0x80 ? charset_readUtf8((const uint8_t*)p, &c) : 0;
+        int seqLen = (uint8_t)*p >= 0x80 ? shared_readUtf8((const uint8_t*)p, &c) : 0;
         if (shortcode) {
             int n = charset_writeUtf8(shortcode, out + len, size - 1 - len);
             if (n == 0)
@@ -166,25 +170,64 @@ static void CL_AddReliableCommand(const char* cmd)
     ASM_CALL(RETURN_VOID, 0x0040c000, 1, PUSH(cmd));
 }
 
+// The userinfo or chat command with every '%' as the fullwidth percent sign into out (shared_replacePercentSigns), false
+// if it stays as it is: another command, no '%', a text that is not UTF-8, the longer command does not fit, or an older /
+// vanilla server - it gets the '.' of the engine, its players would see the 3 bytes.
+static bool chat_replacePercentSigns(const char* cmd, char* out, int size)
+{
+    if (!chat_isUtf8Server())
+        return false;
+    if (!chat_isChatCommand(cmd))
+        return _strnicmp(cmd, "userinfo ", 9) == 0 && shared_replacePercentSigns(cmd, out, size);
+
+    // say typed into the console or from a bind has no quotes (say gg 100%): the server reads a byte 0x80+ out of quotes
+    // as a space, so the text gets them like the chat field sends it
+    char quoted[CHAT_MAX_COMMAND];
+    const char* text = strchr(cmd, ' ') + 1;
+    if (!strchr(text, '"')) {
+        if (snprintf(quoted, sizeof(quoted), "%.*s\"%s\"", (int)(text - cmd), cmd, text) >= (int)sizeof(quoted))
+            return false;
+        cmd = quoted;
+    }
+    return shared_replacePercentSigns(cmd, out, size);
+}
+
+// 00444940    void MSG_WriteReliableCommandToBuffer(char* pszCommand @ eax, char* pszBuffer, int32_t iBufferSize @ ebx)
+// Hooked in CL_AddReliableCommand: every command the client sends to the server. Copies the command into the buffer of
+// the reliable commands, every '%' as '.' (the text is never a printf format on the server).
+static void MSG_WriteReliableCommandToBuffer(const char* pszCommand, char* pszBuffer, int iBufferSize)
+{
+    // CoD2x: '%' in the name (userinfo) and in a chat message is sent as the fullwidth percent sign, drawn as '%'
+    char percent[CHAT_MAX_COMMAND];
+    if (chat_replacePercentSigns(pszCommand, percent, sizeof(percent)))
+        pszCommand = percent;
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x00444940, 1, EAX(pszCommand), PUSH(pszBuffer), EBX(iBufferSize));
+}
+
+static void MSG_WriteReliableCommandToBuffer_Win32(char* pszBuffer)
+{
+    const char* pszCommand;
+    int iBufferSize;
+    ASM( movr, pszCommand, "eax" );
+    ASM( movr, iBufferSize, "ebx" );
+    MSG_WriteReliableCommandToBuffer(pszCommand, pszBuffer, iBufferSize);
+}
+
+/** The server of the client changed (g_cod2x): a name with '%' is sent again, while connecting it was sent with the '.'
+ *  of the engine - the server was not known yet. */
+void chat_serverChanged()
+{
+    if (chat_isUtf8Server() && strchr(Dvar_GetString("name"), '%'))
+        cvar_modifiedFlags |= DVAR_USERINFO; // CL_CheckUserinfo sends the userinfo
+}
 
 
 // ======================================================================================================
 // Receiving
 // ======================================================================================================
-
-// True if every byte above ASCII is a part of a UTF-8 sequence (the last one may be cut by the server)
-static bool chat_isUtf8(const char* text)
-{
-    const uint8_t* p = (const uint8_t*)text;
-    while (*p) {
-        uint32_t c;
-        int len = *p >= 0x80 ? charset_readUtf8(p, &c) : 1;
-        if (!len)
-            return charset_isCutUtf8(p);
-        p += len;
-    }
-    return true;
-}
 
 /** Chat message from the server in the code page of the texts (UTF-8 of CoD2x players converted), returns text if
  *  unchanged. The result is valid until the next call. */
@@ -196,7 +239,7 @@ const char* chat_convertMessage(const char* text)
         return text;
     // A message with bytes that are not UTF-8 is in the code page (a vanilla player, a name in the userinfo): the double
     // byte characters of the asian code pages can look like UTF-8 sequences
-    if (!chat_isUtf8(text))
+    if (!shared_isUtf8(text))
         return text;
     return chat_utf8ToCodePage(text, converted, sizeof(converted), true) ? converted : text;
 }
@@ -211,4 +254,5 @@ void chat_patch()
 {
     patch_call(0x0040ae57, (unsigned int)CL_AddReliableCommand); // Message_Key - the chat field
     patch_jump(0x0040cf2c, (unsigned int)CL_AddReliableCommand); // CL_ForwardCommandToServer - tail call
+    patch_call(0x0040c047, (unsigned int)MSG_WriteReliableCommandToBuffer_Win32); // CL_AddReliableCommand
 }

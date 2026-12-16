@@ -67,6 +67,7 @@
 #include "../shared/iwd.h"
 #include "../shared/common.h"
 #include "../shared/server.h"
+#include "../shared/player_name.h"
 #include "../shared/dvar.h"
 #include "../shared/game.h"
 #include "../shared/animation.h"
@@ -456,6 +457,7 @@ bool hook_patch() {
     // Patch server side
     common_patch();
     server_patch();
+    player_name_patch();
     game_patch();
     dvar_patch();
     animation_patch();

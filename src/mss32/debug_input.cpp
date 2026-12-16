@@ -622,7 +622,7 @@ static void debug_input_cmdType() {
     int length = 0;
     for (const uint8_t* p = (const uint8_t*)text; *p && length <= DEBUG_INPUT_MAX_TYPE; ) {
         uint32_t c = *p;
-        int seqLen = c >= 0x80 ? charset_readUtf8(p, &c) : 1;
+        int seqLen = c >= 0x80 ? shared_readUtf8(p, &c) : 1;
         if (!seqLen) { // not UTF-8
             c = '?';
             seqLen = 1;

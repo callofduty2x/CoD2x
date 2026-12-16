@@ -98,12 +98,12 @@ OPTIONS_SECTION_EX2(options_game_name, game, "3", exec "setfromdvar ui_name name
 
 	OPTIONS_NAME_CODE(30, "@COD2X_NAME_COLORS", " ^0^$-0 ^1^$-1 ^2^$-2 ^3^$-3 ^4^$-4 ^5^$-5 ^6^$-6 ^7^$-7 ^8^$-8 ^9^$-9^7")
 	OPTIONS_NAME_CODE(45, "@COD2X_NAME_COLORS_DARK", " $0$@-0 $1$@-1 $2$@-2 $3$@-3 $4$@-4 $5$@-5 $6$@-6 $7$@-7 $8$@-8 $9$@-9^7")
-	OPTIONS_NAME_CODE(60, "@COD2X_NAME_COLORS_LIGHT", " #0#@-0 #1#@-1 #2#@-2 #3#@-3 #4#@-4 #5#@-5 #6#@-6 #7#@-7 #8#@-8 #9#@-9^7")
+	OPTIONS_NAME_CODE(60, "@COD2X_NAME_COLORS_LIGHT", " &0&@-0 &1&@-1 &2&@-2 &3&@-3 &4&@-4 &5&@-5 &6&@-6 &7&@-7 &8&@-8 &9&@-9^7")
 	OPTIONS_NAME_CODE(75, "@COD2X_NAME_COLORS_DEEP", " @0@$-0 @1@$-1 @2@$-2 @3@$-3 @4@$-4 @5@$-5 @6@$-6 @7@$-7 @8@$-8 @9@$-9^7")
 	OPTIONS_NAME_CODE(90, "@COD2X_NAME_RAINBOW", " $@-*   $*Player 1$-   $@--")
 	OPTIONS_NAME_CODE(105, "@COD2X_NAME_BOLD", " @$-+   @+Player 1@-   @$--")
 	OPTIONS_NAME_CODE(120, "@COD2X_NAME_MONO", " @$-=   @=Player 1@-   @$--")
-	OPTIONS_NAME_CODE(135, "@COD2X_NAME_BACKGROUND", " #@-_   @4#_Player 1#-^7   #@--")
+	OPTIONS_NAME_CODE(135, "@COD2X_NAME_BACKGROUND", " &@-_   @4&_Player 1&-^7   &@--")
 	OPTIONS_TEXT(165, "@COD2X_NAME_HINT")
 	OPTIONS_TEXT(180, "@COD2X_NAME_HINT_END")
 OPTIONS_SECTION_END

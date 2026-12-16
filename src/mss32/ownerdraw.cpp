@@ -10,6 +10,7 @@
  *   ownerdraw 405   Preview of the console colors in the options menu        ownerdraw_console_preview.cpp
  *   ownerdraw 406   Information about the row under the cursor in the options ownerdraw_options_info.cpp
  *   ownerdraw 407   Preview of the teammates settings in the options menu    ownerdraw_teammates_preview.cpp
+ *   ownerdraw 408   Preview of the player name in the options menu           ownerdraw_name_preview.cpp
  *
  * 501 ..: universal items, also for the menus of mods (they take their content from the dvar of the item)
  *   ownerdraw 501   Markdown text, scrolled, with links                      ownerdraw_text_md.cpp
@@ -33,6 +34,7 @@
 #include "ownerdraw_color_picker.h"
 #include "ownerdraw_console_preview.h"
 #include "ownerdraw_hud_preview.h"
+#include "ownerdraw_name_preview.h"
 #include "ownerdraw_options_info.h"
 #include "ownerdraw_release_notes.h"
 #include "ownerdraw_reset.h"
@@ -81,6 +83,7 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
         case UI_OWNERDRAW_COD2X_CONSOLE_PREVIEW: ownerdraw_console_preview_draw(draw); return;
         case UI_OWNERDRAW_COD2X_OPTIONS_INFO:   ownerdraw_options_info_draw(draw); return;
         case UI_OWNERDRAW_COD2X_TEAMMATES_PREVIEW: ownerdraw_teammates_preview_draw(draw); return;
+        case UI_OWNERDRAW_COD2X_NAME_PREVIEW:   ownerdraw_name_preview_draw(draw); return;
         case UI_OWNERDRAW_COD2X_TEXT_MD:        ownerdraw_text_md_itemDraw(draw); return;
         case UI_OWNERDRAW_COD2X_WEB_IMAGE:      ownerdraw_web_image_draw(draw); return;
         case UI_OWNERDRAW_COD2X_COLOR_BOX:      ownerdraw_color_picker_drawBox(draw); return;

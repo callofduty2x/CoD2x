@@ -8,13 +8,8 @@ bool charset_isUtf8();
 // True if the texts of a language with the code page are UTF-8
 bool charset_isUtf8CodePage(unsigned int codePage);
 
-// Length of the UTF-8 sequence at p (2 .. 4) and its code point, 0 if p is not a complete UTF-8 sequence of a
-// non-ASCII character (a byte of another code page)
-int charset_readUtf8(const uint8_t* p, uint32_t* codePoint);
 // Length of the UTF-8 sequence at text (2 - 4), 1 if it is not one (ASCII or a byte of a code page)
 int charset_getUtf8Length(const char* text);
-// True if the byte at p starts a UTF-8 sequence that the end of the text cut
-bool charset_isCutUtf8(const uint8_t* p);
 // UTF-8 of the code point into out, returns the count of bytes, 0 if it does not fit into size
 int charset_writeUtf8(uint32_t c, char* out, int size);
 // The character in the code page into out (no terminating zero), the nearest one if the code page does not have it.

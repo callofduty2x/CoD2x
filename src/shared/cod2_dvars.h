@@ -10,6 +10,10 @@
 #define net_lanauthorize (*((dvar_s**)( ADDR(0x00c8fb14, 0x081fa514) )))
 #define showpackets (*((dvar_s**)( ADDR(0x00c84ae8, 0x081fa500) )))
 #define dvars_count (*((int*)( ADDR(0x00c5c584, 0x085abe08) )))
+#if COD2X_WIN32
+    // Flags of the dvars changed since they were cleared (DVAR_USERINFO: CL_CheckUserinfo sends the userinfo to the server)
+    #define cvar_modifiedFlags (*((int32_t*)0x00c5c580))
+#endif
 
 
 enum dvarFlags_e : uint16_t

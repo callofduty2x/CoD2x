@@ -9,6 +9,7 @@
 #include "../shared/weapons.h"
 #include "../shared/wallbang.h"
 #include "../shared/server.h"
+#include "../shared/player_name.h"
 #include "../shared/dvar.h"
 #include "../shared/game.h"
 #include "../shared/animation.h"
@@ -102,6 +103,7 @@ bool hook_patch() {
     wallbang_patch();
     common_patch();
     server_patch();
+    player_name_patch();
     game_patch();
     dvar_patch();
     updater_patch();

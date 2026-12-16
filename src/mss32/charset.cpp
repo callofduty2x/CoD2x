@@ -130,6 +130,7 @@ static const char* charset_transliterateSymbol(wchar_t c)
         case 0x2020: case 0x2021: return "+";                                                 // † ‡
         case 0x2022: return "*";                                                              // •
         case 0x2030: return "%";                                                              // ‰
+        case 0xFF05: return "%";                                                              // ％ the '%' of a chat message (shared_replacePercentSigns)
         case 0x20AC: return "EUR";                                                            // €
         case 0x2122: return "TM";                                                             // ™
         case 0x2116: return "No";                                                             // №
@@ -217,46 +218,6 @@ int charset_fromUnicode(uint32_t codePoint, unsigned int codePage, char* out, in
     return len;
 }
 
-// Length of the UTF-8 sequence a lead byte starts (2 .. 4), 0 if it is not a lead byte
-static int charset_getLeadLength(uint8_t b)
-{
-    return (b >= 0xC2 && b <= 0xDF) ? 2 : (b >= 0xE0 && b <= 0xEF) ? 3 : (b >= 0xF0 && b <= 0xF4) ? 4 : 0;
-}
-
-/** Length of the UTF-8 sequence at p (2 .. 4) and its code point, 0 if p is not a complete UTF-8 sequence of a
- *  non-ASCII character (a byte of another code page) */
-int charset_readUtf8(const uint8_t* p, uint32_t* codePoint)
-{
-    int len = charset_getLeadLength(p[0]);
-    if (!len)
-        return 0;
-    uint32_t value = p[0] & (len == 2 ? 0x1F : len == 3 ? 0x0F : 0x07);
-    for (int i = 1; i < len; i++) {
-        if ((p[i] & 0xC0) != 0x80)
-            return 0;
-        value = (value << 6) | (p[i] & 0x3F);
-    }
-    // Overlong forms and surrogates are not UTF-8
-    if ((len == 3 && value < 0x800) || (len == 4 && (value < 0x10000 || value > 0x10FFFF)) || (value >= 0xD800 && value <= 0xDFFF))
-        return 0;
-
-    *codePoint = value;
-    return len;
-}
-
-/** True if the byte at p starts a UTF-8 sequence that the end of the text cut (the server cuts long messages) */
-bool charset_isCutUtf8(const uint8_t* p)
-{
-    int len = charset_getLeadLength(p[0]);
-    for (int i = 1; i < len; i++) {
-        if (p[i] == 0)
-            return true;
-        if ((p[i] & 0xC0) != 0x80)
-            return false;
-    }
-    return false;
-}
-
 /** UTF-8 of the code point into out, returns the count of bytes, 0 if it does not fit into size */
 int charset_writeUtf8(uint32_t c, char* out, int size)
 {
@@ -277,7 +238,7 @@ int charset_writeUtf8(uint32_t c, char* out, int size)
 int charset_getUtf8Length(const char* text)
 {
     uint32_t c;
-    int len = (uint8_t)text[0] >= 0x80 ? charset_readUtf8((const uint8_t*)text, &c) : 0;
+    int len = (uint8_t)text[0] >= 0x80 ? shared_readUtf8((const uint8_t*)text, &c) : 0;
     return len ? len : 1;
 }
 
@@ -346,6 +307,9 @@ uint32_t charset_findShortcode(const char* name, int len)
 // letter without the accent (ὶ -> ι, ờ -> o), else '?'
 static uint32_t charset_getFontLetter(uint32_t c)
 {
+    // The fullwidth percent sign is the '%' of a name or a chat message (shared_replacePercentSigns)
+    if (c == 0xFF05)
+        return '%';
     int index = charset_findExtra(c);
     if (index >= 0)
         return CHARSET_EXTRA_LETTER + index;
@@ -400,7 +364,7 @@ static int charset_decodeUnicodeFontLetter(const char* text, uint32_t* letter)
 {
     const uint8_t* s = (const uint8_t*)text;
     uint32_t c;
-    int len = s[0] >= 0x80 ? charset_readUtf8(s, &c) : 0;
+    int len = s[0] >= 0x80 ? shared_readUtf8(s, &c) : 0;
     if (len)
         *letter = len == 2 ? ((uint32_t)s[0] << 8) | s[1] : charset_getFontLetter(c);
     return len;
