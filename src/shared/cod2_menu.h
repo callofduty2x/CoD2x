@@ -73,10 +73,12 @@ struct itemDef_t {
     const char* dvar;               // 0x2c0 name of the dvar, "dvar"
     char field_2c4[0xc];
     int32_t dvarFlags;              // 0x2d0 CVAR_* conditions of the item
-    char field_2d4[0x8];
-    int32_t cursorPos;              // 0x2dc cursor of an edit field (bytes)
+    char field_2d4[0x4];
+    float special;                  // 0x2d8 "feeder" of a list box
+    int32_t cursorPos;              // 0x2dc cursor of an edit field (bytes), selected row of a list box
     void* typeData;                 // 0x2e0 data of the item type (list box, edit field, ...)
-    char field_2e4[0xc];
+    char field_2e4[0x8];
+    void* listBoxData;              // 0x2ec data of a list box (listBoxDef_t)
 };                                  // 0x2f0
 
 // Edit field of an item (the typeData of an edit field item, Item_GetEditFieldDef)
@@ -86,6 +88,17 @@ struct editFieldDef_t {
     char field_14[0x4];
     int32_t maxPaintChars;          // 0x18 "maxPaintChars", bytes drawn from paintOffset, 0 = all
     int32_t paintOffset;            // 0x1c the first byte drawn
+};                                  // the end is not known
+
+// List box of an item (itemDef_t::listBoxData)
+struct listBoxDef_t {
+    char field_0[0x40];
+    int32_t numColumns;             // 0x40 "columns"
+    struct {
+        int32_t pos;                // left side in the list
+        int32_t width;
+        int32_t maxChars;           // characters drawn
+    } columnInfo[16];               // 0x44
 };                                  // the end is not known
 
 // Item types (itemDef_t::type) of ui/menudef.h CoD2x uses
@@ -133,6 +146,8 @@ static_assert(offsetof(itemDef_t, dvar) == 0x2c0, "itemDef_t::dvar");
 static_assert(offsetof(itemDef_t, dvarFlags) == 0x2d0, "itemDef_t::dvarFlags");
 static_assert(offsetof(itemDef_t, cursorPos) == 0x2dc, "itemDef_t::cursorPos");
 static_assert(offsetof(itemDef_t, typeData) == 0x2e0, "itemDef_t::typeData");
+static_assert(offsetof(itemDef_t, listBoxData) == 0x2ec, "itemDef_t::listBoxData");
+static_assert(offsetof(listBoxDef_t, columnInfo) == 0x44, "listBoxDef_t::columnInfo");
 static_assert(sizeof(itemDef_t) == 0x2f0, "itemDef_t");
 static_assert(offsetof(editFieldDef_t, maxChars) == 0x10, "editFieldDef_t::maxChars");
 static_assert(offsetof(editFieldDef_t, maxPaintChars) == 0x18, "editFieldDef_t::maxPaintChars");

@@ -5,6 +5,7 @@
 #include "cod2_entity.h"
 #include "cod2_player.h"
 #include "cod2_weapon.h"
+#include "cod2_net.h"
 
 #define cg         			(*((cg_t *)0x014ee080))
 #define cg_entities         (*((centity_t (*)[1024])0x015E2A80))
@@ -562,18 +563,29 @@ static_assert(sizeof(lagometer_t) == 0x608, "sizeof(lagometer_t)");
 
 // A server in the lists of the server browser (serverInfo_t of Quake 3), only the fields CoD2x knows are named
 struct serverInfo_t {
-    char field_00[0x2a];            // 0x00 address, number of players, flags, pings
-    char hostName[32];              // 0x2a
+    netaddr_s adr;                  // 0x00
+    uint8_t netType;                // 0x14
+    uint8_t clients;                // 0x15 players with bots
+    uint8_t maxClients;             // 0x16
+    char field_17[0x11];            // 0x17 flags, limits of the ping
+    int16_t ping;                   // 0x28 0 or less if the server did not answer
+    char hostName[32];              // 0x2a the first 31 bytes, see server_browser.cpp
     char mapName[32];               // 0x4a "mp_toujane"
     char game[24];                  // 0x6a fs_game
     char gameType[18];              // 0x82
 };
+static_assert(offsetof(serverInfo_t, ping) == 0x28, "serverInfo_t::ping");
 static_assert(offsetof(serverInfo_t, hostName) == 0x2a, "serverInfo_t::hostName");
 static_assert(offsetof(serverInfo_t, mapName) == 0x4a, "serverInfo_t::mapName");
 static_assert(offsetof(serverInfo_t, gameType) == 0x82, "serverInfo_t::gameType");
 static_assert(sizeof(serverInfo_t) == 0x94, "sizeof(serverInfo_t)");
 
 #define ui_netSource                (*((dvar_t**)0x0196ffec))           // list of the server browser: 0 = local, 1 = internet, 2 = favorites
+#define ui_displayServers           ((int32_t*)0x019800dc)              // servers the server browser shows: their indexes in the list
+#define ui_numDisplayServers        (*((int32_t*)0x0199395c))
+#define ui_serverSortKey            (*((int32_t*)0x019800c8))           // column the list is sorted by
+#define ui_serverSortDir            (*((int32_t*)0x019800cc))           // 0 = ascending, 1 = descending
+#define ui_currentServer            (*((int32_t*)0x019800d8))           // selected row of the list
 
 // Returns the server with the index num from the list source (values of ui_netSource), NULL if the index or the list is
 // not valid.

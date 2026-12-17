@@ -4,6 +4,7 @@
 #include <string>
 
 #include "shared.h"
+#include "server_browser.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_net.h"
 #include "../shared/cod2_shared.h"
@@ -86,7 +87,13 @@ void CL_ServerInfoPacket(netaddr_s from, msg_t *msg, int time) {
         return;
     }
 
+    // The original function reads strings of the message too, into the same static buffer as str
+    std::string info = str;
+
     ASM_CALL(RETURN_VOID, 0x004b34e0, 7, PUSH_STRUCT(from, 5), PUSH(msg), PUSH(time));
+
+    // After the original function, it adds a new local server to the list
+    server_browser_infoResponse(from, info.c_str());
 }
 
 

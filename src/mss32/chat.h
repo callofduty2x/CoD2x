@@ -7,6 +7,10 @@ bool chat_isUtf8Server();
 // unchanged. The result is valid until the next call.
 const char* chat_convertMessage(const char* text);
 
+// UTF-8 text into out in the code page of the texts (a byte that is not UTF-8 is in the code page already), true if
+// something changed. stopAtCut: a character the end of the text cut (the server cuts long messages) is left out.
+bool chat_utf8ToCodePage(const char* text, char* out, int size, bool stopAtCut);
+
 // The server of the client changed (g_cod2x)
 void chat_serverChanged();
 void chat_patch();

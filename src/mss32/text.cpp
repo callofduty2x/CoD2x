@@ -611,7 +611,7 @@ static void text_draw(const char* text, int maxChars, fontHandle_t* font, float 
         char code;
         int codeLen = text_parseCode(p, &code);
         if (!codeLen && *p != '\n' && *p != '\r') {
-            ++p;
+            p += charset_isUtf8() ? charset_getUtf8Length(p) : 1;
             --charsLeft;
             continue;
         }
@@ -667,9 +667,12 @@ static int text_width(const char* text, int maxChars, fontHandle_t* font)
 
         float fontScale;
         fontHandle_t* charFont = text_fontGet(textStyle.font, font, &fontScale);
-        char c[2] = { *p, '\0' };
+        // A UTF-8 character has 2 - 4 bytes
+        int charLen = charset_isUtf8() ? charset_getUtf8Length(p) : 1;
+        char c[5] = { 0 };
+        memcpy(c, p, charLen);
         width += (float)text_gfx.R_TextWidth(c, 1, charFont) * fontScale;
-        ++p;
+        p += charLen;
         --charsLeft;
     }
 

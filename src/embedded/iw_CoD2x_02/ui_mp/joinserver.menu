@@ -372,7 +372,7 @@ itemDef {
 		{
 			name serverColumn
 			group grpColumn
-			rect 50 80 240 335
+			rect 50 80 226 335
 			style WINDOW_STYLE_FILLED
 			border 1
 			backcolor 0 0 0 0
@@ -386,7 +386,7 @@ itemDef {
 		{
 			name mapColumn
 			group grpColumn
-			rect 289 80 120 335
+			rect 275 80 120 335
 			style WINDOW_STYLE_FILLED
 			border 1
 			backcolor 0 0 0 0
@@ -400,7 +400,7 @@ itemDef {
 		{
 			name playerColumn
 			group grpColumn
-			rect 407 80 56 335 
+			rect 393 80 70 335 
 			style WINDOW_STYLE_FILLED
 			border 1
 			backcolor 0 0 0 0
@@ -525,9 +525,9 @@ itemDef {
 			//	numcols		xpos	xwidth	textlen
 			columns	11		2		20		20
 							20		18		10
-							41		238		22        
-							284		119		25  
-							398		64		10 
+							41		224		255		// CoD2x: the name is cut to the width (server_browser.cpp)
+							270		113		64
+							384		64		20		// CoD2x: wider, "8 (12) / 64" with bots
 							452		25		10
 							487		14		14
 							511		19		10
@@ -636,7 +636,7 @@ itemDef {
 			border 1
 			bordercolor .1 .1 .1 .25	
 //			rect 20 130 265 15
-			rect 50 65 238 15
+			rect 50 65 224 15
 			textalign 0
 			textalignx 2		// center
 			textaligny 10
@@ -666,7 +666,7 @@ itemDef {
 			textfont	UI_FONT_NORMAL
 			style WINDOW_STYLE_FILLED	
 //			rect 284 130 115 15
-			rect 289 65 118 15
+			rect 275 65 118 15
 			textalign 0
 			textalignx 2		// center
 			textaligny 10
@@ -698,7 +698,7 @@ itemDef {
 			style WINDOW_STYLE_FILLED	
 			textfont	UI_FONT_NORMAL
 //			rect 398 130 75 15
-			rect 408 65 53 15 // 10
+			rect 394 65 67 15 // 10
 			textalign 0
 			textalignx 2		// center
 			textaligny 10

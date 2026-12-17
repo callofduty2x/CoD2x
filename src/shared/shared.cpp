@@ -163,16 +163,12 @@ void escape_string(char* buffer, size_t bufferSize, const void* data, size_t len
 
 
 /**
- * Removes all color and style codes from text (player names are shown without them everywhere but the scoreboard):
+ * Length of the color or style code at p, 0 if there is none:
  *   - vanilla "^1" and double "^^11" (a run of carets with up to the same number of digits)
  *   - CoD2x extended colors "$1" "&1" "@1" and styles "$*" "$-" "@+" "@=" "@-" "&_" "&-"
- * A caret or prefix not followed by a code stays as text ("Ca$h", "^_^", "Tom&Jerry").
- * Writes at most size - 1 characters to out, out can be the same buffer as text.
+ * A caret or prefix not followed by a code is text ("Ca$h", "^_^", "Tom&Jerry").
  */
-void strip_text_codes(const char* text, char* out, size_t size) {
-    if (size == 0)
-        return;
-
+int shared_getTextCodeLength(const char* p) {
     auto isStyle = [](char prefix, char c) {
         return (prefix == '$' && (c == '*' || c == '-')) ||
                (prefix == '@' && (c == '+' || c == '=' || c == '-')) ||
@@ -180,27 +176,35 @@ void strip_text_codes(const char* text, char* out, size_t size) {
     };
     auto isDigit = [](char c) { return c >= '0' && c <= '9'; };
 
+    if (p[0] == '^') {
+        int carets = 0;
+        while (p[carets] == '^')
+            carets++;
+        int digits = 0;
+        while (digits < carets && isDigit(p[carets + digits]))
+            digits++;
+        return digits > 0 ? carets + digits : 0;
+    }
+    if (p[0] == '$' || p[0] == '&' || p[0] == '@')
+        return isDigit(p[1]) || isStyle(p[0], p[1]) ? 2 : 0;
+    return 0;
+}
+
+/**
+ * Removes all color and style codes from text (player names are shown without them everywhere but the scoreboard), see
+ * shared_getTextCodeLength. Writes at most size - 1 characters to out, out can be the same buffer as text.
+ */
+void strip_text_codes(const char* text, char* out, size_t size) {
+    if (size == 0)
+        return;
+
     size_t len = 0;
     for (const char* p = text; *p && len < size - 1; ) {
-        if (p[0] == '^') {
-            int carets = 0;
-            while (p[carets] == '^')
-                carets++;
-            int digits = 0;
-            while (digits < carets && isDigit(p[carets + digits]))
-                digits++;
-            if (digits > 0) {
-                p += carets + digits;
-                continue;
-            }
-        }
-        else if (p[0] == '$' || p[0] == '&' || p[0] == '@') {
-            if (isDigit(p[1]) || isStyle(p[0], p[1])) {
-                p += 2;
-                continue;
-            }
-        }
-        out[len++] = *p++;
+        int codeLen = shared_getTextCodeLength(p);
+        if (codeLen)
+            p += codeLen;
+        else
+            out[len++] = *p++;
     }
     out[len] = '\0';
 }

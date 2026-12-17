@@ -161,6 +161,8 @@ It focuses on fixing bugs and adding new features to the game.
   - the server enforces the same with `sv_hideServerIp` while the client is connected, no matter the client setting
 - Search field in the server browser (menu Join Server) - shows only servers with the text in the hostname or the map name (`mp_farmhouse` or `Beltot`), the list updates while typing, upper / lower case and color codes are ignored
   - cvar `ui_browserFilterText` holds the search text
+- Server names in the server browser are shown whole, as much as fits into the column (vanilla cuts them to 19 bytes, color codes included), in the right letters for UTF-8, Cyrillic and Central European names
+- Bots are counted separately in the server browser, like on [master.cod2x.me](https://master.cod2x.me/): `8 (12) / 64` is 8 players and 12 bots; the list is sorted by the players without the bots
 - New commands `/increase` and `/decrease` to increase or decrease the value of a cvar
 - Reversed function for third person, added new cvar `cg_thirdPersonMode 1` that rotates directly around player without collision with the world
 - Stable FPS - settings of the game process (saved in the config, also in the menu Graphics -> Performance)

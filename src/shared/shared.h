@@ -87,6 +87,7 @@
 
 int version_compare(const char *v1, const char *v2, bool* firstIsPrerelease = nullptr, bool* secondIsPrerelease = nullptr);
 void escape_string(char* buffer, size_t bufferSize, const void* data, size_t length);
+int shared_getTextCodeLength(const char* p);
 void strip_text_codes(const char* text, char* out, size_t size);
 void shared_cleanPlayerName(char* name);
 int shared_readUtf8(const uint8_t* p, uint32_t* codePoint);
