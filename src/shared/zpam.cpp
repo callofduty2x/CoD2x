@@ -201,10 +201,11 @@ static std::string zpam_hashFile(const std::string& path) {
     mg_sha256_ctx sha;
     mg_sha256_init(&sha);
 
-    unsigned char buffer[65536];
+    // On the heap: this runs on a background thread, the whole stack of a thread is only 64 KB in CoD2MP_s.exe
+    std::vector<unsigned char> buffer(65536);
     size_t length;
-    while ((length = fread(buffer, 1, sizeof(buffer), f)) > 0) {
-        mg_sha256_update(&sha, buffer, length);
+    while ((length = fread(buffer.data(), 1, buffer.size(), f)) > 0) {
+        mg_sha256_update(&sha, buffer.data(), length);
     }
     fclose(f);
 
