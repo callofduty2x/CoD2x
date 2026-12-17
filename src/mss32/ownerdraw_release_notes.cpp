@@ -148,8 +148,10 @@ static void ownerdraw_release_notes_download()
     if (load.loading || ticks_ms() < load.nextTime)
         return;
 
-    if (!load.client)
+    if (!load.client) {
         load.client = new HttpClient();
+        load.client->verifyTls = true;
+    }
     load.loading = true;
     if (!load.loaded)
         ownerdraw_text_md_setText(&ownerdraw_release_notes_versions, "*Loading the release notes...*");

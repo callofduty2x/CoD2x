@@ -221,6 +221,7 @@ bool updater_https_checkForUpdate(const UpdaterHttpsRequest& request) {
         }
 
         HttpClient client;
+        client.verifyTls = true;
         client.postJson(
             SERVER_UPDATE_HTTPS_URL,
             json.c_str(),

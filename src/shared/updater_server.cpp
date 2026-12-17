@@ -182,6 +182,18 @@ static void updater_server_processDownload() {
 }
 
 
+// True for a url of cod2x.me. Compared as a text up to the first slash of the path, so a user name, a port, upper case
+// or a longer host name is refused.
+static bool updater_server_isOwnUrl(const char* url) {
+    if (!HttpClient::is_valid_url(url))
+        return false;
+    for (const char* prefix : { "https://cod2x.me/", "http://cod2x.me/" }) {
+        if (strncmp(url, prefix, strlen(prefix)) == 0)
+            return true;
+    }
+    return false;
+}
+
 // This function is called when the game receives a response from the Auto-Update server
 // Original func: 0x0040ef9c CL_UpdateInfoPacket()
 void updater_server_updatePacketResponse(struct netaddr_s addr)
@@ -199,7 +211,15 @@ void updater_server_updatePacketResponse(struct netaddr_s addr)
         return;
     }
 
-    updater_processResponse(atol(Cmd_Argv(1)), Cmd_Argv(2), Cmd_Argv(3));
+    // Anybody can send this packet with a false address of the sender, a valid certificate of the host in the url
+    // says nothing then. Ignored like no response.
+    int updateAvailable = atol(Cmd_Argv(1));
+    if (updateAvailable && !updater_server_isOwnUrl(Cmd_Argv(2))) {
+        Com_Printf("Auto-Updater: Update refused, the UDP response has a url outside of cod2x.me: '%s'\n", Cmd_Argv(2));
+        return;
+    }
+
+    updater_processResponse(updateAvailable, Cmd_Argv(2), Cmd_Argv(3));
 }
 
 

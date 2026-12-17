@@ -267,6 +267,7 @@ static std::string language_share_buildManifest(const languageShareInfo_t& info,
 // Synchronous POST, returns the HTTP status (0 = failed)
 static int language_share_post(const std::string& url, const std::string& body, bool isJson, std::string& response) {
     HttpClient client;
+    client.verifyTls = true;
     int status = 0;
     auto onDone = [&](const HttpClient::Response& res) { status = res.status; response = res.body; };
     auto onError = [&](const std::string& err) { logger_add("[LANGUAGE] %s: %s", url.c_str(), err.c_str()); };

@@ -2,6 +2,7 @@
 #define HTTP_CLIENT_H
 
 #include "mongoose/mongoose.h"
+#include "http_tls.h"
 #include <functional>
 #include <string>
 #include <map>
@@ -44,6 +45,11 @@ class HttpClient {
     // when the host resolves to an address of a local network, see is_public_address. Check the url itself with
     // is_public_url before.
     bool publicOnly = false;
+
+    // https: the certificate of the server has to be valid (http_tls.h), for requests to the CoD2x servers and for
+    // everything that is installed. Off for urls set by admins, scripts and mods, their servers can have a
+    // self-signed certificate.
+    bool verifyTls = false;
 
 
     HttpClient() {
@@ -151,6 +157,7 @@ class HttpClient {
         ctx->method = "GET";
         ctx->isDownload = true;
         ctx->publicOnly = publicOnly;
+        ctx->verifyTls = verifyTls;
         // Combine global headers
         ctx->headers.clear();
         for (const auto& h : this->headers) {
@@ -205,6 +212,7 @@ class HttpClient {
         ctx->url = url ? url : "";
         ctx->method = "POST";
         ctx->isUpload = true;
+        ctx->verifyTls = verifyTls;
         ctx->upload_total = content_length;
         ctx->upload_sent = 0;
         ctx->upload_bandwidth_limit = bandwidth_limit;
@@ -310,6 +318,7 @@ class HttpClient {
         ctx->onDone = std::move(onDone);
         ctx->onError = std::move(onError);
         ctx->publicOnly = publicOnly;
+        ctx->verifyTls = verifyTls;
 
         if (timeout_ms <= 0)
             connect_timeout_ms = 0;
@@ -482,6 +491,7 @@ class HttpClient {
         bool error_occurred = false;          // Track if an error has occurred
         bool finished = false;                // Track if request is finished
         bool publicOnly = false;              // Refuse a host of a local network
+        bool verifyTls = false;               // Refuse an invalid certificate
 
         // Download-specific fields
         DownloadCallback onDownload;
@@ -735,11 +745,8 @@ class HttpClient {
             const char* uri = mg_url_uri(ctx->url.c_str());
             const size_t body_len = ctx->data.size();
 
-            if (c->is_tls) {
-                struct mg_tls_opts opts = {};
-                opts.name = host;
-                mg_tls_init(c, &opts);
-            }
+            if (c->is_tls)
+                http_tls_init(c, host, ctx->verifyTls);
 
             std::string requestStr;
             requestStr.reserve(256 + ctx->headers.size());
@@ -896,7 +903,10 @@ class HttpClient {
 
         else if (ev == MG_EV_ERROR) {
             // Forward error through centralized reporter
-            report_error(c, ctx, ev_data ? std::string((char*)ev_data) : std::string(""));
+            std::string error = ctx->verifyTls ? http_tls_getCertificateError(c) : std::string();
+            if (error.empty() && ev_data)
+                error = (char*)ev_data;
+            report_error(c, ctx, error);
         }
 
         else if (ev == MG_EV_CLOSE) {

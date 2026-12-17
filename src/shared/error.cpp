@@ -36,6 +36,7 @@ static void error_post(const std::string& json, int waitMs, std::shared_ptr<std:
 
     std::thread([json, sent, delivered]() {
         HttpClient client;
+        client.verifyTls = true;
         client.postJson(
             ERROR_ENDPOINT_URL,
             json.c_str(),

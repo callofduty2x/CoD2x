@@ -16,6 +16,9 @@
  * download() blocks. start() runs it on a background thread: read the state until it is not Running, then join().
  *
  * magic: the file must start with these bytes, for hosts returning a html page with status 200 (NULL = any file)
+ *
+ * The file is downloaded only over https from a host with a valid certificate, also after a redirect. A http url is
+ * asked over https. start() with verify = false takes any url and certificate, for files of a game server.
  */
 class HttpDownload {
   public:
@@ -23,12 +26,14 @@ class HttpDownload {
 
     bool download(const std::string& url, const std::string& path, const char* magic) {
         reset();
+        verifyTls = true;
         return run(url, path, magic);
     }
 
-    void start(const std::string& url, const std::string& path, const char* magic) {
+    void start(const std::string& url, const std::string& path, const char* magic, bool verify = true) {
         cancel();
         reset();
+        verifyTls = verify;
         thread = new std::thread(&HttpDownload::run, this, url, path, magic);
     }
 
@@ -68,6 +73,7 @@ class HttpDownload {
     std::atomic<size_t> total{0};
     std::atomic<bool> interrupted{false};
     std::string error;
+    bool verifyTls = true;  // only changed while the thread does not run
 
     void reset() {
         cancelled = false;
@@ -99,6 +105,7 @@ class HttpDownload {
 
         // Must be the last local, it can still call the callbacks when it is destroyed
         HttpClient client;
+        client.verifyTls = verifyTls;
         client.headers.push_back("User-Agent: CoD2x");
         client.onRedirect = [&](const std::string& location) {
             *redirect = location;
@@ -153,6 +160,10 @@ class HttpDownload {
 
         bool done = false;
         for (int i = 0; i <= HTTP_DOWNLOAD_MAX_REDIRECTS && !done && error.empty(); i++) {
+            // Without TLS there is no certificate, anybody on the way could change the file
+            if (verifyTls && !mg_url_is_ssl(url.c_str()))
+                url.replace(0, url.find("://"), "https");
+
             std::string redirect;
             fetch(url, f, &redirect);
 

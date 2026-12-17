@@ -106,7 +106,8 @@ int DL_BeginDownload(char* localName, const char* remoteName) {
         FS_CreatePath(localName);
 
         snprintf(legacyHacks->downloadName, sizeof(legacyHacks->downloadName), "%s", remoteName);
-        downloading_https.start(remoteName, localName, "PK");
+        // A redirect of the game server can lead to a host with a self-signed certificate, our url can not
+        downloading_https.start(remoteName, localName, "PK", !downloading_url.empty());
         dl_running = 1;
         return 1;
     }
