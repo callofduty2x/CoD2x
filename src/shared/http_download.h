@@ -56,16 +56,22 @@ class HttpDownload {
     // The size matches Content-Length. Without Content-Length a cut connection also ends as Finished.
     bool isComplete() const { return total > 0 && downloaded == total; }
 
+    // Failed because the connection was lost in the middle of the file, a new download can succeed. False for every
+    // other error (HTTP status, no connection, timeout, file can not be written, cancelled).
+    bool isInterrupted() const { return interrupted; }
+
   private:
     std::thread* thread = NULL;
     std::atomic<State> state{Idle};
     std::atomic<bool> cancelled{false};
     std::atomic<size_t> downloaded{0};
     std::atomic<size_t> total{0};
+    std::atomic<bool> interrupted{false};
     std::string error;
 
     void reset() {
         cancelled = false;
+        interrupted = false;
         downloaded = 0;
         total = 0;
         error.clear();
@@ -114,8 +120,10 @@ class HttpDownload {
             },
             [&](const std::string& message) {
                 // Stopping the client below also reports the closed connection, the first error is the real one
-                if (error.empty())
+                if (error.empty()) {
                     error = message;
+                    interrupted = downloaded < total;   // total is known once a part of the file was received
+                }
                 running = false;
             },
             0, 0    // a big file can take very long, the stall check below is the timeout

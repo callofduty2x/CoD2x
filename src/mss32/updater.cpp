@@ -64,7 +64,7 @@ static void updater_showForceUpdateDialog() {
 static bool updater_downloadDll(const char *url, const char *downloadPath, char *errorBuffer, size_t errorBufferSize) {
     HttpDownload download;
     for (int retry = 0; ; retry++) {
-        if (!download.download(url, downloadPath, "MZ")) {
+        if (!download.download(url, downloadPath, "MZ") && !download.isInterrupted()) {
             snprintf(errorBuffer, errorBufferSize, "Failed to download '%s': %s.", url, download.getError().c_str());
             return false;
         }
