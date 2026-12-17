@@ -9,6 +9,7 @@
 #include <signal.h>
 #include <stdexcept>
 #include <dbghelp.h>
+#include <tlhelp32.h>
 #include <string>
 #include <vector>
 #include <algorithm>
@@ -383,13 +384,18 @@ struct MiniDumpThreadArgs {
     DWORD threadId;
     bool fullMemory;
     const char* path;
+    DWORD timeout;
+    HANDLE hDumpThread;
+    DWORD guardThreadId;
     bool ok;
 };
 
 // Small dump: global variables (data sections) only of the game modules. The data sections of all modules
 // would add tens of MB of driver data (nvgpucomp32.dll alone has 50 MB).
 static BOOL CALLBACK exception_miniDumpCallback(PVOID param, const PMINIDUMP_CALLBACK_INPUT input, PMINIDUMP_CALLBACK_OUTPUT output) {
-    (void)param;
+    // A thread left out of the dump is not suspended, so the guard thread can watch the timeout
+    if (input && input->CallbackType == IncludeThreadCallback)
+        return input->IncludeThread.ThreadId != ((MiniDumpThreadArgs*)param)->guardThreadId;
     if (!input || !output || input->CallbackType != ModuleCallback || !(output->ModuleWriteFlags & ModuleWriteDataSeg))
         return TRUE;
 
@@ -412,7 +418,7 @@ static DWORD WINAPI exception_miniDumpThread(LPVOID param) {
 
     MINIDUMP_CALLBACK_INFORMATION callback;
     callback.CallbackRoutine = exception_miniDumpCallback;
-    callback.CallbackParam = NULL;
+    callback.CallbackParam = args;
 
     // Small dump: stacks + memory referenced from them + globals of all modules (CoD2 keeps its whole state in globals)
     MINIDUMP_TYPE types[2];
@@ -430,7 +436,7 @@ static DWORD WINAPI exception_miniDumpThread(LPVOID param) {
         if (hFile == INVALID_HANDLE_VALUE)
             return 0;
         args->ok = MiniDumpWriteDump(GetCurrentProcess(), GetCurrentProcessId(), hFile, types[i],
-                                     args->pEx ? &mdei : NULL, NULL, args->fullMemory ? NULL : &callback) != FALSE;
+                                     args->pEx ? &mdei : NULL, NULL, &callback) != FALSE;
         CloseHandle(hFile);
     }
     if (!args->ok)
@@ -438,10 +444,54 @@ static DWORD WINAPI exception_miniDumpThread(LPVOID param) {
     return 0;
 }
 
+// Resumes the threads that a hung MiniDumpWriteDump left suspended. Threads that are not suspended are not affected.
+static void exception_miniDumpResumeThreads() {
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+    if (snap == INVALID_HANDLE_VALUE)
+        return;
+    THREADENTRY32 entry = {};
+    entry.dwSize = sizeof(entry);
+    for (BOOL more = Thread32First(snap, &entry); more; more = Thread32Next(snap, &entry)) {
+        if (entry.th32OwnerProcessID != GetCurrentProcessId() || entry.th32ThreadID == GetCurrentThreadId())
+            continue;
+        HANDLE hThread = OpenThread(THREAD_SUSPEND_RESUME, FALSE, entry.th32ThreadID);
+        if (hThread) {
+            ResumeThread(hThread);
+            CloseHandle(hThread);
+        }
+    }
+    CloseHandle(snap);
+}
+
+// MiniDumpWriteDump suspends all other threads, also the one waiting in exception_createMiniDump, so its timeout can not
+// fire while the dump hangs. Only this thread keeps running (exception_miniDumpCallback).
+// No heap allocations here, a suspended thread may own the heap lock.
+static DWORD WINAPI exception_miniDumpGuardThread(LPVOID param) {
+    MiniDumpThreadArgs* args = (MiniDumpThreadArgs*)param;
+
+    // The dump starts only now, when this thread surely runs
+    args->guardThreadId = GetCurrentThreadId();
+    ResumeThread(args->hDumpThread);
+    if (WaitForSingleObject(args->hDumpThread, args->timeout) == WAIT_OBJECT_0)
+        return 0;
+
+    // The dump usually waits for a lock of a suspended thread: let that thread release it, so the dump can finish.
+    // Ending the dump thread first would crash the owner of the lock (the list of waiting threads is on their stacks).
+    exception_miniDumpResumeThreads();
+    if (WaitForSingleObject(args->hDumpThread, 5000) == WAIT_OBJECT_0)
+        return 0;
+
+    TerminateThread(args->hDumpThread, 1);
+    WaitForSingleObject(args->hDumpThread, 1000);
+    args->ok = false;
+    exception_miniDumpResumeThreads(); // it could have suspended more threads meanwhile
+    return 0;
+}
+
 /**
  * Writes a minidump into the game folder: "CoD2MP_s.exe.<kind>.<time>.dmp" (or ".full.dmp").
  * The dump is written from a helper thread (fresh stack, the dump of the faulting thread is not disturbed)
- * with a timeout, so a deadlock inside DbgHelp can not hang the crash handler forever.
+ * with a timeout (guard thread), so a deadlock inside DbgHelp can not hang the crash handler forever.
  * threadId is the faulting thread (pExceptionInfo belongs to it), 0 = current thread.
  */
 bool exception_createMiniDump(EXCEPTION_POINTERS* pExceptionInfo, DWORD threadId, bool fullMemory, const char* kind, char* pathOut, size_t pathOutSize) {
@@ -454,16 +504,30 @@ bool exception_createMiniDump(EXCEPTION_POINTERS* pExceptionInfo, DWORD threadId
     char path[MAX_PATH * 2];
     exception_buildFilePath(path, sizeof(path), kind, st, fullMemory ? ".full.dmp" : ".dmp");
 
-    MiniDumpThreadArgs args = { pExceptionInfo, threadId ? threadId : GetCurrentThreadId(), fullMemory, path, false };
+    MiniDumpThreadArgs args = { pExceptionInfo, threadId ? threadId : GetCurrentThreadId(), fullMemory, path,
+                                (DWORD)(fullMemory ? 180000 : 30000), NULL, 0, false };
 
-    HANDLE hThread = CreateThread(NULL, 0, exception_miniDumpThread, &args, 0, NULL);
+    HANDLE hThread = CreateThread(NULL, 0, exception_miniDumpThread, &args, CREATE_SUSPENDED, NULL);
     if (hThread) {
-        DWORD wait = WaitForSingleObject(hThread, fullMemory ? 180000 : 30000);
+        args.hDumpThread = hThread;
+        HANDLE hGuard = CreateThread(NULL, 0, exception_miniDumpGuardThread, &args, 0, NULL);
+        if (!hGuard)
+            ResumeThread(hThread);
+
+        // The guard thread ends after the dump thread. If it runs, it handles the timeout, so give it time for that.
+        // It does not run if new threads can not start (the crashed thread owns the loader lock).
+        DWORD wait = WaitForSingleObject(hGuard ? hGuard : hThread, args.timeout);
+        if (wait != WAIT_OBJECT_0 && args.guardThreadId)
+            wait = WaitForSingleObject(hGuard, 10000);
         if (wait != WAIT_OBJECT_0) {
-            // The thread still uses 'args' on our stack; it is never safe to return while it runs
+            // The threads still use 'args' on our stack; it is never safe to return while they run
+            if (hGuard)
+                TerminateThread(hGuard, 1);
             TerminateThread(hThread, 1);
             args.ok = false;
         }
+        if (hGuard)
+            CloseHandle(hGuard);
         CloseHandle(hThread);
     } else {
         exception_miniDumpThread(&args);
