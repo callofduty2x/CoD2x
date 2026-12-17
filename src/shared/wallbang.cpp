@@ -368,8 +368,8 @@ void wallbang_penetrate(gentity_t* source, gentity_t* attacker, const float* sta
 
         float depth = baseDepth * sv_wallbang_surface[surfType]->value.decimal; // max thickness of this material
 
-        // Weapon clip is placed by the mapper to stop bullets
-        if (depth <= 0 || (face->contents & CONTENTS_CLIPSHOT)) {
+        // Weapon clip is placed by the mapper to stop bullets, sky can touch the back of the wall
+        if (depth <= 0 || (face->contents & CONTENTS_CLIPSHOT) || (face->surfaceFlags & SURF_SKY)) {
             wallbang_debugPrint(attacker, "%s | ^1not penetrable^7 | contents 0x%x flags 0x%x", surfName, face->contents, face->surfaceFlags);
             wallbang_debugPoint(entry, wallbang_colStop);
             return;
