@@ -51,8 +51,14 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
                 continue;
             }
 
+            // The game crashed, it is not a freeze
+            exception_waitIfCrashed();
+
             // Save and send the stacks of the main and render thread while the game is still frozen
             exception_reportFreeze("Main thread did not finish a frame (freeze watchdog)", currentTime - freeze_lastHeartbeat);
+
+            // It crashed while the report was being sent
+            exception_waitIfCrashed();
 
             // Message box asking if to ignore the freeze or create dump file and exit
             int result = MessageBox(NULL,
@@ -135,6 +141,9 @@ void sub_004624a0()
         return;
 
     if (wait == WAIT_TIMEOUT) {
+        // The render thread does not respond because the game crashed (its crash dialog is open), it is not a freeze
+        exception_waitIfCrashed();
+
         // Save and send the stacks of the main and render thread while the main thread is still stuck
         exception_reportFreeze("Main thread timed out waiting for the render thread", 4000);
 

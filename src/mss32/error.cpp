@@ -6,6 +6,7 @@
 
 #include "shared.h"
 #include "console.h"
+#include "exception.h"
 #include "freeze.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/error.h"
@@ -39,6 +40,7 @@ ErrorPlatformInfo error_getPlatformInfo() {
  */
 int error_fatalMessageBox(HWND hWnd, LPCSTR lpText, LPCSTR lpCaption, UINT uType) {
 
+    exception_waitIfCrashed(); // only the crash dialog is shown
     freeze_errorDialogShown();
     error_reportFatal(lpText);
 

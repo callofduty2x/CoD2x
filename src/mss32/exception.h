@@ -11,6 +11,7 @@
 
 bool exception_createMiniDump(EXCEPTION_POINTERS* pExceptionInfo, DWORD threadId, bool fullMemory, const char* kind, char* pathOut, size_t pathOutSize);
 void exception_reportFreeze(const char* reason, DWORD frozenMs);
+void exception_waitIfCrashed();
 
 void exception_patch();
 void exception_init();

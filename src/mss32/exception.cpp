@@ -926,6 +926,32 @@ static void exception_abortSignalHandler(int sig) {
 }
 
 
+/**
+ * Called before an error message box is shown. When another thread crashed, only its crash dialog may be visible: this
+ * function then never returns, the process ends with the crash dialog. Returns at once when there is no crash.
+ */
+void exception_waitIfCrashed() {
+    // exception_handoffCaught is set first when the crash is handed off to a new thread (stack overflow)
+    if (!exception_ownerThreadId && !exception_handoffCaught)
+        return;
+
+    // The crash handler itself shows a message box
+    if ((DWORD)exception_ownerThreadId == GetCurrentThreadId())
+        return;
+
+    // Messages of the game window are still processed (if this thread has any), so that a fullscreen game can be minimized
+    // and does not cover the crash dialog
+    for (;;) {
+        MSG msg;
+        while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
+            TranslateMessage(&msg);
+            DispatchMessage(&msg);
+        }
+        MsgWaitForMultipleObjects(0, NULL, FALSE, INFINITE, QS_ALLINPUT);
+    }
+}
+
+
 // ---------------------------------------------------------------------------
 // Freeze report
 // ---------------------------------------------------------------------------
