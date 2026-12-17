@@ -147,6 +147,29 @@ void sub_004624a0()
 }
 
 
+// Stack reserved for the render thread (r_smp_backend).
+// The engine creates the thread with the default stack size of CoD2MP_s.exe, which its PE header sets to only 64 KB.
+// That is enough for the game, but not for code injected into its Present: the OBS game capture hook creates a D3D11
+// device there (shared texture capture of D3D9), and the NVIDIA driver needs more than 56 KB of stack for it
+// (nvwgf2um OpenAdapter10_2). The render thread overflowed its stack as soon as OBS hooked the game.
+// 1 MB is the default of most Windows programs; the stack is only reserved, the memory is committed as it is used.
+#define FREEZE_RENDER_THREAD_STACK  (1024 * 1024)
+
+// 004623f0    void R_CreateRenderThread()
+// 00462448    ff1514325900    call dword [CreateThread]    (the only CreateThread call of the exe)
+static HANDLE WINAPI freeze_createRenderThread(LPSECURITY_ATTRIBUTES threadAttributes, SIZE_T stackSize,
+    LPTHREAD_START_ROUTINE startAddress, LPVOID parameter, DWORD creationFlags, LPDWORD threadId)
+{
+    // CoD2x: reserve a bigger stack than the 64 KB default of the exe (the engine passes 0 = default)
+    if (stackSize < FREEZE_RENDER_THREAD_STACK) {
+        stackSize = FREEZE_RENDER_THREAD_STACK;
+        creationFlags |= STACK_SIZE_PARAM_IS_A_RESERVATION;
+    }
+    // CoD2x: End
+    return CreateThread(threadAttributes, stackSize, startAddress, parameter, creationFlags, threadId);
+}
+
+
 
 /** Called every frame on frame start. */
 void freeze_frame() {
@@ -207,5 +230,9 @@ void freeze_patch() {
 
     //00410247  c78424e0010000a0244600  mov     dword [esp+0x1e0 {cod2_funcs[0x1d4].d}], waitForMainThread?
     patch_int32(0x00410247 + 7, (unsigned int)sub_004624a0);
+
+    // Render thread with a bigger stack: "call dword [CreateThread]" (6 bytes) -> "call freeze_createRenderThread; nop"
+    patch_call(0x00462448, (unsigned int)freeze_createRenderThread); // in R_CreateRenderThread
+    patch_nop(0x0046244d, 1);
 }
 
