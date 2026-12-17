@@ -82,7 +82,7 @@ size_t logger_get_recent(char *buffer, size_t max_chars) {
         char line[32 + LOG_MSG_LEN + 4];
         int len = snprintf(line, sizeof(line), "%lds: %s\n", offset, lg.messages[idx]);
         if (len < 0) break;
-        if (written + (size_t)len > max_chars) break;
+        if (written + (size_t)len >= max_chars) break; // max_chars is the buffer size, keep 1 byte for NUL
 
         memcpy(buffer + written, line, len);
         written += len;
