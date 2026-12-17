@@ -16,8 +16,10 @@ OPTIONS_SECTION_EX(options_controls_look, controls, "0", uiScript loadControls;)
 	// sensitivity_MG: the mounted machine guns; sensitivity_scope: a zoomed scope, linearly with the fov of the zoom (mouse.cpp)
 	OPTIONS_SLIDER(120, "@COD2X_MG_SENSITIVITY", "sensitivity_MG", 1, 0.1, 3, "@COD2X_DESCRIPTION_MG_SENSITIVITY")
 	OPTIONS_SLIDER(135, "@COD2X_SCOPE_SENSITIVITY", "sensitivity_scope", 1, 0.1, 3, "@COD2X_DESCRIPTION_SCOPE_SENSITIVITY")
+	// cl_mouseAccel: added to the sensitivity for each count per ms of the mouse, so already 0.1 is strong (the cvar goes to 100)
+	OPTIONS_SLIDER(150, "@COD2X_MOUSE_ACCELERATION", "cl_mouseAccel", 0, 0, 0.2, "@COD2X_DESCRIPTION_MOUSE_ACCELERATION")
 	// m_rinput: 1 = own thread, like the external Rinput, 2 = in the thread of the game; applied at once
-	OPTIONS_LIST(150, "@COD2X_RAW_INPUT", "m_rinput", "@COD2X_DESCRIPTION_RAW_INPUT", dvarFloatList { "@MENU_OFF" 0 "@COD2X_RAW_INPUT_THREAD" 1 "@COD2X_RAW_INPUT_INTEGRATED" 2 })
+	OPTIONS_LIST(165, "@COD2X_RAW_INPUT", "m_rinput", "@COD2X_DESCRIPTION_RAW_INPUT", dvarFloatList { "@MENU_OFF" 0 "@COD2X_RAW_INPUT_THREAD" 1 "@COD2X_RAW_INPUT_INTEGRATED" 2 })
 OPTIONS_SECTION_END
 
 OPTIONS_SECTION_EX(options_controls_move, controls, "0", uiScript loadControls;)

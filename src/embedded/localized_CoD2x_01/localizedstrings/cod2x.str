@@ -2094,6 +2094,23 @@ LANG_DUTCH          "Gevoeligheid vizier"
 LANG_SLOVENIAN      "Občutljivost merka"
 LANG_DANISH         "Følsomhed for kikkertsigte"
 
+REFERENCE           MOUSE_ACCELERATION
+LANG_ENGLISH        "Mouse Acceleration"
+LANG_FRENCH         "Accélération souris"
+LANG_GERMAN         "Mausbeschleunigung"
+LANG_ITALIAN        "Accelerazione mouse"
+LANG_SPANISH        "Aceleración del ratón"
+LANG_RUSSIAN        "Ускорение мыши"
+LANG_POLISH         "Przyspieszenie myszy"
+LANG_CZECH          "Akcelerace myši"
+LANG_HUNGARIAN      "Egérgyorsítás"
+LANG_PORTUGUESE     "Aceleração do mouse"
+LANG_CROATIAN       "Ubrzanje miša"
+LANG_TURKISH        "Fare İvmesi"
+LANG_DUTCH          "Muisversnelling"
+LANG_SLOVENIAN      "Pospešek miške"
+LANG_DANISH         "Museacceleration"
+
 REFERENCE           CONFIG_NOT_SAVED
 LANG_ENGLISH        "Changes are not saved to the config: they are reset when the game restarts."
 LANG_FRENCH         "Les modifications ne sont pas enregistrées dans la configuration : elles seront annulées au redémarrage du jeu."
@@ -2688,6 +2705,23 @@ LANG_TURKISH        "Farenin nasıl okunduğu.\n- **{MENU_OFF}**: Windows üzeri
 LANG_DUTCH          "Hoe de muis wordt gelezen.\n- **{MENU_OFF}**: via Windows, met zijn snelheid en versnelling.\n- **{COD2X_RAW_INPUT_THREAD}**: direct, in een eigen thread (zoals Rinput).\n- **{COD2X_RAW_INPUT_INTEGRATED}**: direct, in de thread van het spel."
 LANG_SLOVENIAN      "Kako se bere miška.\n- **{MENU_OFF}**: prek Windows, z njegovo hitrostjo in pospeškom.\n- **{COD2X_RAW_INPUT_THREAD}**: neposredno, v svoji niti (kot Rinput).\n- **{COD2X_RAW_INPUT_INTEGRATED}**: neposredno, v niti igre."
 LANG_DANISH         "Hvordan musen læses.\n- **{MENU_OFF}**: gennem Windows, med dets hastighed og acceleration.\n- **{COD2X_RAW_INPUT_THREAD}**: direkte, i sin egen tråd (som Rinput).\n- **{COD2X_RAW_INPUT_INTEGRATED}**: direkte, i spillets tråd."
+
+REFERENCE           DESCRIPTION_MOUSE_ACCELERATION
+LANG_ENGLISH        "The faster the mouse moves, the higher the sensitivity. 0 turns it off."
+LANG_FRENCH         "Plus la souris bouge vite, plus la sensibilité est élevée. 0 la désactive."
+LANG_GERMAN         "Je schneller sich die Maus bewegt, desto höher die Empfindlichkeit. 0 schaltet sie aus."
+LANG_ITALIAN        "Più veloce si muove il mouse, più alta è la sensibilità. 0 la disattiva."
+LANG_SPANISH        "Cuanto más rápido se mueve el ratón, mayor es la sensibilidad. 0 la desactiva."
+LANG_RUSSIAN        "Чем быстрее движется мышь, тем выше чувствительность. 0 отключает ускорение."
+LANG_POLISH         "Im szybciej porusza się mysz, tym wyższa czułość. 0 wyłącza przyspieszenie."
+LANG_CZECH          "Čím rychleji se myš pohybuje, tím vyšší je citlivost. 0 akceleraci vypne."
+LANG_HUNGARIAN      "Minél gyorsabban mozog az egér, annál nagyobb az érzékenység. A 0 kikapcsolja."
+LANG_PORTUGUESE     "Quanto mais rápido o rato se move, maior é a sensibilidade. 0 desativa a aceleração."
+LANG_CROATIAN       "Što se miš brže kreće, to je osjetljivost veća. 0 isključuje ubrzanje."
+LANG_TURKISH        "Fare ne kadar hızlı hareket ederse hassasiyet o kadar artar. 0 kapatır."
+LANG_DUTCH          "Hoe sneller de muis beweegt, hoe hoger de gevoeligheid. 0 schakelt het uit."
+LANG_SLOVENIAN      "Hitreje kot se miška premika, večja je občutljivost. 0 izklopi pospešek."
+LANG_DANISH         "Jo hurtigere musen bevæger sig, desto højere er følsomheden. 0 slår det fra."
 
 REFERENCE           DESCRIPTION_DRAW_HUD
 LANG_ENGLISH        "Shows the HUD: the compass, the weapon, the ammunition and the score. With No it is hidden (screenshots, movies)."
