@@ -1,0 +1,129 @@
+// Turkish translation of CoD2 key.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OR
+LANG_TURKISH        "veya"
+
+REFERENCE           UNBOUND
+LANG_TURKISH        "Atanmamış"
+
+REFERENCE           SPACE
+LANG_TURKISH        "Boşluk"
+
+REFERENCE           UPARROW
+LANG_TURKISH        "Yukarı Ok"
+
+REFERENCE           DOWNARROW
+LANG_TURKISH        "Aşağı Ok"
+
+REFERENCE           LEFTARROW
+LANG_TURKISH        "Sol Ok"
+
+REFERENCE           RIGHTARROW
+LANG_TURKISH        "Sağ Ok"
+
+REFERENCE           MOUSE1
+LANG_TURKISH        "Sol Fare"
+
+REFERENCE           MOUSE2
+LANG_TURKISH        "Sağ Fare"
+
+REFERENCE           MOUSE3
+LANG_TURKISH        "Orta Fare"
+
+REFERENCE           MOUSE4
+LANG_TURKISH        "Fare 4"
+
+REFERENCE           MOUSE5
+LANG_TURKISH        "Fare 5"
+
+REFERENCE           MWHEELUP
+LANG_TURKISH        "Tekerlek Yukarı"
+
+REFERENCE           MWHEELDOWN
+LANG_TURKISH        "Tekerlek Aşağı"
+
+REFERENCE           AUX1
+LANG_TURKISH        "Yardımcı 1"
+
+REFERENCE           AUX2
+LANG_TURKISH        "Yardımcı 2"
+
+REFERENCE           AUX3
+LANG_TURKISH        "Yardımcı 3"
+
+REFERENCE           AUX4
+LANG_TURKISH        "Yardımcı 4"
+
+REFERENCE           AUX5
+LANG_TURKISH        "Yardımcı 5"
+
+REFERENCE           AUX6
+LANG_TURKISH        "Yardımcı 6"
+
+REFERENCE           AUX7
+LANG_TURKISH        "Yardımcı 7"
+
+REFERENCE           AUX8
+LANG_TURKISH        "Yardımcı 8"
+
+REFERENCE           AUX9
+LANG_TURKISH        "Yardımcı 9"
+
+REFERENCE           AUX10
+LANG_TURKISH        "Yardımcı 10"
+
+REFERENCE           AUX11
+LANG_TURKISH        "Yardımcı 11"
+
+REFERENCE           AUX12
+LANG_TURKISH        "Yardımcı 12"
+
+REFERENCE           AUX13
+LANG_TURKISH        "Yardımcı 13"
+
+REFERENCE           AUX14
+LANG_TURKISH        "Yardımcı 14"
+
+REFERENCE           AUX15
+LANG_TURKISH        "Yardımcı 15"
+
+REFERENCE           AUX16
+LANG_TURKISH        "Yardımcı 16"
+
+REFERENCE           KP_UPARROW
+LANG_TURKISH        "KP Yukarı Ok"
+
+REFERENCE           KP_LEFTARROW
+LANG_TURKISH        "KP Sol Ok"
+
+REFERENCE           KP_RIGHTARROW
+LANG_TURKISH        "KP Sağ Ok"
+
+REFERENCE           KP_DOWNARROW
+LANG_TURKISH        "KP Aşağı Ok"
+
+REFERENCE           KP_SLASH
+LANG_TURKISH        "KP Bölü"
+
+REFERENCE           KP_MINUS
+LANG_TURKISH        "KP Eksi"
+
+REFERENCE           KP_PLUS
+LANG_TURKISH        "KP Artı"
+
+REFERENCE           KP_STAR
+LANG_TURKISH        "KP Yıldız"
+
+REFERENCE           KP_EQUALS
+LANG_TURKISH        "KP Eşittir"
+
+REFERENCE           SEMICOLON
+LANG_TURKISH        "Noktalı Virgül"
+
+REFERENCE           USE
+LANG_TURKISH        "kullan"
+
+ENDMARKER

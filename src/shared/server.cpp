@@ -16,12 +16,10 @@
 #include "gsc_http.h"
 #include "gsc_websocket.h"
 #include "match.h"
-#if COD2X_WIN32
-#include "../mss32/updater.h"
-#endif
-#if COD2X_LINUX
-#include "../linux/updater.h"
-#endif
+#include "playerinfo.h"
+#include "iwd.h"
+#include "game.h"
+#include "updater_server.h"
 
 #define originalAuthorizeServerUrl 				((const char*)(ADDR(0x005a3c90, 0x08149afb)))
 
@@ -39,8 +37,6 @@ int 		nextIPTime = 0;
 dvar_t*		g_competitive;
 dvar_t*		sv_hideServerIp;
 bool		server_ignoreMapChangeThisFrame = false;
-
-extern dvar_t* g_cod2x;
 
 
 
@@ -359,8 +355,6 @@ void SV_UserinfoChanged_Win32() {
 	ASM( movr, cl, "esi" );
 	SV_UserinfoChanged(cl);
 }
-
-
 
 
 void server_unbanAll_command() {
@@ -986,12 +980,7 @@ void SV_ConnectionlessPacket( netaddr_s from, msg_t *msg )
 	// CoD2x: Auto-Updater
     else if (Q_stricmp(c, "updateResponse") == 0)
     {
-		#if COD2X_WIN32
-		updater_updatePacketResponse(from);
-		#endif
-		#if COD2X_LINUX
-		updater_updatePacketResponse(from);
-		#endif
+		updater_server_updatePacketResponse(from);
     }
 	// CoD2x: Master server getIp
 	else if (Q_stricmp(c, "getIpResponse") == 0)
@@ -1140,7 +1129,6 @@ bool server_beforeMapChangeOrRestart(bool isShutdown, sv_map_change_source_e sou
 	bool bComplete = !level_savePersist;  // set from GSC when calling exitLevel() or map_restart()
 
 	if (!gsc_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;	// must be called first, because mod can block the map change/restart
-	if (!gsc_match_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;
 	if (!gsc_http_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;
 	if (!gsc_websocket_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;
 	if (!match_beforeMapChangeOrRestart(fromScript, bComplete, isShutdown, source)) return false;
@@ -1157,7 +1145,16 @@ void cmd_map() {
 	cmd_map_called = true;
 	bool sv_cheats = Dvar_GetDvarByName("sv_cheats")->value.boolean;
 
+	#if COD2X_WIN32
+		// Listen server: load its IWD files before the map is checked
+		iwd_beforeMapCommand();
+	#endif
+
 	ASM_CALL(RETURN_VOID, ADDR(0x00451b60, 0x0808bd46), 0);
+
+	#if COD2X_WIN32
+		iwd_afterMapCommand();
+	#endif
 
 	// Flag is still true, it means SV_SpawnServer was not called (dues to missing map, other error)
 	/*if (cmd_map_called == true) {
@@ -1237,11 +1234,29 @@ void SV_Shutdown(const char* error) {
 
 
 
+// A kicked bot goes to CS_ZOMBIE like a player, but SV_CheckTimeouts skips test clients, so it is never freed. Its slot
+// stays taken until the map changes and addtestclient (needs a CS_FREE slot) fails after a few spawns and kicks.
+// Bots do not need the zombie time (it lets a real client get the disconnect message): the slot is freed at once.
+// SV_DirectConnect clears the whole client_t, so the next client in the slot is not a test client.
+static void server_freeKickedBots() {
+	for (int i = 0; i < sv_maxclients->value.integer; i++) {
+		client_t* cl = &svs_clients[i];
+		if (cl->bIsTestClient && cl->state == CS_ZOMBIE)
+			cl->state = CS_FREE;
+	}
+}
+
 void G_RunFrame(int time) {
+	// Kicked bots free their slot (before the game frame, a script may add a bot in it)
+	server_freeKickedBots();
+
     // Call the original function
     ASM_CALL(RETURN_VOID, ADDR(0x004fd1b0, 0x0810a13a), WL(0, 1), WL(EAX, PUSH)(time));
 
 	server_ignoreMapChangeThisFrame = false;
+
+	// Health, weapons and grenades of all players into their entity states, for CoD2x clients (x-ray health fill) and demos
+	playerinfo_serverFrame();
 
 	// Update rate limiter statistics (request count and unique IPs in last second)
 	SVC_UpdateRateLimiterStats();

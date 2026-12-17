@@ -3,22 +3,23 @@
 #include <windows.h>
 
 #include "shared.h"
+#include "chat.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/animation.h"
+#include "../shared/game.h"
 
 
 
 #define clientState                   (*((clientState_e*)0x00609fe0))
-#define sv_cheats                     (*((dvar_t**)0x00c5c5cc))
 #define cg_thirdperson                (*((dvar_t**)0x014b5bdc))
 #define cg_thirdPersonAngle           (*((dvar_t**)0x0166e024))
 #define cg_thirdPersonRange           (*((dvar_t**)0x0166baa0))
 
 dvar_t* cg_thirdPersonMode;
-
-extern dvar_t* g_cod2x;
+dvar_t* cl_hideServerIp;
+bool cgame_hideServerIp = false; // cl_hideServerIp or sv_hideServerIp of the connected server, updated every frame
 
 int cgame_clientStateLast = -1;
 bool cgame_demoPlayingLast = false;
@@ -55,6 +56,55 @@ void Cmd_Increase_Decrease() {
     }
 }
 
+/**
+ * echo <text> - prints the text to the console and, when in game, to the game messages (only for this player).
+ * $(name) is replaced by the value of the dvar, bool dvars as "on" / "off", an unknown dvar as "?", so a menu or
+ * bind can report a change:
+ *   toggle cg_fov; echo ^3FOV is now ^1$(cg_fov)
+ * The arguments are joined by one space (the tokenizer drops the original spacing).
+ */
+void cgame_cmdEcho() {
+    char text[1024] = "";
+    for (int i = 1; i < Cmd_Argc(); i++) {
+        if (i > 1) strncat(text, " ", sizeof(text) - strlen(text) - 1);
+        strncat(text, Cmd_Argv(i), sizeof(text) - strlen(text) - 1);
+    }
+
+    char out[1024];
+    size_t len = 0;
+    for (const char* p = text; *p && len < sizeof(out) - 1; ) {
+        const char* end = (p[0] == '$' && p[1] == '(') ? strchr(p + 2, ')') : NULL;
+        if (end == NULL) {
+            out[len++] = *p++;
+            continue;
+        }
+
+        char name[64];
+        size_t nameLen = end - (p + 2);
+        if (nameLen >= sizeof(name)) nameLen = sizeof(name) - 1;
+        memcpy(name, p + 2, nameLen);
+        name[nameLen] = '\0';
+
+        dvar_t* dvar = Dvar_GetDvarByName(name);
+        const char* value = "";
+        if (dvar == NULL)
+            value = "?";
+        else if (dvar->type == DVAR_TYPE_BOOL)
+            value = dvar->value.boolean ? "on" : "off";
+        else
+            value = Dvar_ValueToString(dvar, dvar->value);
+
+        len += snprintf(out + len, sizeof(out) - len, "%s", value);
+        if (len > sizeof(out) - 1) len = sizeof(out) - 1;
+        p = end + 1;
+    }
+    out[len] = '\0';
+
+    Com_Printf("%s\n", out);
+    if (clientState == CLIENT_STATE_ACTIVE)
+        CG_GameMessage(out);
+}
+
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void cgame_init() {
 
@@ -64,8 +114,14 @@ void cgame_init() {
     // Add another mode to thirdperson
     cg_thirdPersonMode = Dvar_RegisterInt("cg_thirdPersonMode", 0, 0, 1, (enum dvarFlags_e)(DVAR_CHEAT | DVAR_CHANGEABLE_RESET));
 
+    // Hide IP addresses for streaming - the server address on the scoreboard and IP addresses in all drawn texts
+    // (console, menus, the connect command while typing), see text_hideIpAddresses in text.cpp.
+    // The server can enforce the same with sv_hideServerIp while the client is connected, no matter this setting.
+    cl_hideServerIp = Dvar_RegisterBool("cl_hideServerIp", false, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+
     Cmd_AddCommand("increase", Cmd_Increase_Decrease);
     Cmd_AddCommand("decrease", Cmd_Increase_Decrease);
+    Cmd_AddCommand("echo", cgame_cmdEcho);
 }
 
 
@@ -104,6 +160,9 @@ void cgame_frame() {
 
         // Fix animation time from crouch to stand since version 1.4.3.x
         animation_changeFix(g_cod2x->value.integer >= 3);
+
+        // A name with '%' is sent again since version 1.4.7.x, as the percent sign the server takes
+        chat_serverChanged();
     }
 
 
@@ -126,6 +185,11 @@ void cgame_frame() {
     cgame_demoPlayingLast = demo_isPlaying;
 
 
+    // IP addresses are hidden if the client enables cl_hideServerIp or the connected server sets sv_hideServerIp
+    cgame_hideServerIp = cl_hideServerIp->value.boolean ||
+        (clientState >= CLIENT_STATE_CONNECTED && Info_ValueForKey(CL_GetConfigString(CS_SERVERINFO), "sv_hideServerIp")[0] == '1');
+
+
     cgame_clientStateLast = clientState;
 }
 
@@ -140,10 +204,6 @@ void CG_RegisterItems() {
 }
 
 
-
-void CG_TraceCapsule(trace_t *result, const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int skipNumber, int mask) {
-    ASM_CALL(RETURN_VOID, 0x004de690, 7, PUSH(result), PUSH(start), PUSH(mins), PUSH(maxs), PUSH(end), PUSH(skipNumber), PUSH(mask));
-}
 
 void CG_OffsetThirdPersonView( void ) {
 
@@ -233,17 +293,23 @@ void CG_OffsetThirdPersonView( void ) {
 
 
 /**
- * Replacement of the function that returns the server address string ("ip:port") drawn in the bottom right corner of the scoreboard.
- * When the server enables sv_hideServerIp (for example while a streamed match is running), an empty string is returned
- * so the IP address is not drawn and streams do not leak the server address. The hostname in the bottom left corner stays visible.
+ * Returns "ip:port" of the server the client is connected to - drawn in the bottom right corner of the scoreboard.
+ * When the client enables cl_hideServerIp or the server enables sv_hideServerIp (for example while a streamed match
+ * is running), an empty string is returned so the IP address is not drawn and streams do not leak the server address.
+ * The server can always hide it, the client can hide it on any server. The hostname in the bottom left corner stays visible.
  */
-const char* CG_ScoreboardServerAddress() {
-    const char* hide = Info_ValueForKey(CL_GetConfigString(CS_SERVERINFO), "sv_hideServerIp");
-    if (hide[0] == '1') {
+// 004120f0    char* CL_GetServerIPAddress()
+const char* CL_GetServerIPAddress() {
+    // CoD2x: Hide the server IP address if the client or the server requests it
+    if (cgame_hideServerIp) {
         return "";
     }
-    // Call the original function returning the address of the server the client is connected to
-    return ((const char* (__cdecl*)())0x004120f0)();
+    // CoD2x: End
+
+    // Call the original function
+    const char* ret;
+    ASM_CALL(RETURN(ret), 0x004120f0);
+    return ret;
 }
 
 
@@ -253,8 +319,8 @@ void cgame_patch() {
     patch_call(0x004cfb27, (unsigned int)CG_OffsetThirdPersonView);
 
     // Hook the function that returns the server address drawn at the bottom of the scoreboard,
-    // so the server can hide it via serverinfo cvar sv_hideServerIp
-    patch_call(0x004d9387, (unsigned int)CG_ScoreboardServerAddress); // 004d9387  e8648df3ff  call 0x4120f0 (inside CG_DrawScoreboard)
+    // so it can be hidden by the client cvar cl_hideServerIp or the serverinfo cvar sv_hideServerIp
+    patch_call(0x004d9387, (unsigned int)CL_GetServerIPAddress); // 004d9387  e8648df3ff  call CL_GetServerIPAddress (inside CG_DrawScoreboard)
 
 
     // Cvar "snaps" max value change from 30 to 40

@@ -1,0 +1,15 @@
+// German translation of CoD2 pc_patch_1_1.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           UNEXPECTEDDOWNLOADMESSAGE
+LANG_GERMAN         "Unerwartete www-Downloadnachricht."
+
+REFERENCE           DOWNLOADDISCONNECTED
+LANG_GERMAN         "Der Client hat das Herunterladen von Dateien abgelehnt."
+
+REFERENCE           SD_OBJECTIVES
+LANG_GERMAN         "Alliierte: Zerstören Sie Ziel A oder B, indem Sie Sprengladungen dort platzieren.\nAchsenmächte: Schützen Sie Ziel A und B vor der Zerstörung. Falls Sprengsätze platziert werden, entschärfen Sie sie vor der Zündung."
+
+ENDMARKER

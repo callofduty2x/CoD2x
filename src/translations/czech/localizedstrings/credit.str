@@ -1,0 +1,381 @@
+// Czech translation of CoD2 credit.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ZIED_RIEKE_ADDITIONAL_SCRIPTWRITING
+LANG_CZECH          "Zied Rieke, dodatečné skripty"
+
+REFERENCE           VOICE_TALENT
+LANG_CZECH          "Hlasy"
+
+REFERENCE           VOICE
+LANG_CZECH          "Hlas"
+
+REFERENCE           VISUAL_EFFECTS
+LANG_CZECH          "Vizuální efekty"
+
+REFERENCE           VERY_SPECIAL_THANKS
+LANG_CZECH          "Zvláštní poděkování"
+
+REFERENCE           SERVICETHANKS
+LANG_CZECH          "Mužům a ženám po celém světě, kteří nasadili své životy za obranu vlastní svobody... nikdy na vás nezapomeneme"
+
+REFERENCE           TESTERS
+LANG_CZECH          "Testeři"
+
+REFERENCE           TECHNICAL_ANIMATION
+LANG_CZECH          "Technické animace"
+
+REFERENCE           STEVE_FUKUDA_ADDITIONAL_VOICE_DIRECTION
+LANG_CZECH          "Steve Fukuda, dodatečné zvuky"
+
+REFERENCE           STEVE_FUKUDA_ADDITIONAL_SCRIPTWRITING
+LANG_CZECH          "Steve Fukuda, dodatečné skripty"
+
+REFERENCE           SPECIAL_THANKS
+LANG_CZECH          "Zvláštní poděkování"
+
+REFERENCE           SOUND_DESIGN
+LANG_CZECH          "Zvukový mistr"
+
+REFERENCE           PROJECT_LEAD
+LANG_CZECH          "Zástupce vedoucího projektu"
+
+REFERENCE           SENIOR_DESIGN_LEAD
+LANG_CZECH          "Vedoucí projektu"
+
+REFERENCE           SCRIPT
+LANG_CZECH          "Skript"
+
+REFERENCE           PRODUCTION_BABIES
+LANG_CZECH          "Productions Babies"
+
+REFERENCE           PCB_PRODUCTIONS_RECORDING_FACILITIES
+LANG_CZECH          "PCB Productions, nahrávací společnost"
+
+REFERENCE           MUSIC
+LANG_CZECH          "Hudba"
+
+REFERENCE           MODELS
+LANG_CZECH          "Modely"
+
+REFERENCE           MICHAEL_SCHIFFER_SCRIPTWRITING
+LANG_CZECH          "Michael Schiffer, skripty"
+
+REFERENCE           MICHAEL_NICHOLS_SENIOR_RECRUITER
+LANG_CZECH          "Michael Nichols, personální"
+
+REFERENCE           MAURICIO_BALVANERA_ADDITIONAL_VOICE_EDITING
+LANG_CZECH          "Mauricio Balvanera, dodatečná editace zvuku"
+
+REFERENCE           MARK_CURRY_MIXING
+LANG_CZECH          "Mark Curry, mixování"
+
+REFERENCE           MANAGEMENT
+LANG_CZECH          "Vedení"
+
+REFERENCE           LONG_MOUNTAIN_OUTFITTERS
+LANG_CZECH          "Zbrojíř - Long Mountain Outfitters of Henderson, Nevada"
+
+REFERENCE           LINDA_ROSEMEIER_VOICE_EDITING_INTEGRATION
+LANG_CZECH          "Linda Rosemeier, střih zvuků / integrace"
+
+REFERENCE           LEVEL_DESIGN
+LANG_CZECH          "Design hry a herní skripty"
+
+REFERENCE           LEN_LOMELL
+LANG_CZECH          "Len "Bud" Lomell a Army Rangers"
+
+REFERENCE           LACEY_BRONSON_EXECUTIVE_ASSISTANT
+LANG_CZECH          "Lacey Bronson, asistent výpravy"
+
+REFERENCE           KEITH_AREM_VOICE_DIRECTION_DIALOG_ENGINEERING
+LANG_CZECH          "Keith Arem, mistr zvuku / návrhy dialogů"
+
+REFERENCE           JANICE_TURNER_OFFICE_MANAGER
+LANG_CZECH          "Janice Turner, vedoucí administrativy"
+
+REFERENCE           IW_NATION
+LANG_CZECH          "IW Nation a všichni naši milovaní fanoušci"
+
+REFERENCE           HISTORICAL_MILITARY_ADVISORS
+LANG_CZECH          "Historický / Vojenský poradce"
+
+REFERENCE           GRAEME_REVELL_ORIGINAL_SCORE
+LANG_CZECH          "Graeme Revell, originální nápady"
+
+REFERENCE           EXECUTIVE_PRODUCER
+LANG_CZECH          "Výkonný producent"
+
+REFERENCE           ENVIRONMENTAL_ART_LEAD
+LANG_CZECH          "Vedení grafiků"
+
+REFERENCE           ENGINEERING_LEADS
+LANG_CZECH          "Vedení programátorů"
+
+REFERENCE           ENGINEERING
+LANG_CZECH          "Programování"
+
+REFERENCE           DIGITAL_SYNAPSE_CASTING_AND_SIGNATORY_SERVICES
+LANG_CZECH          "Digital Synapse, obsazení a smluvní služby"
+
+REFERENCE           DESIGN_LEADS
+LANG_CZECH          "Vedoucí designu"
+
+REFERENCE           CONCEPT_ART
+LANG_CZECH          "Koncept grafiky"
+
+REFERENCE           CENTRAL_CASTING
+LANG_CZECH          "Globální obsazení"
+
+REFERENCE           BRYAN_KUHN_SYSTEM_ADMINISTRATOR
+LANG_CZECH          "Bryan Kuhn, systémový administrátor"
+
+REFERENCE           BABY_TRIPLETS
+LANG_CZECH          "Babies Triplets: Angela, Emma, Thaine Lyman a matka Terri"
+
+REFERENCE           BABY_KYLE_ZAMPELLA_AND_MOTHER_BRIGITTE
+LANG_CZECH          "Babies Kyle Zampella a matka Brigitte"
+
+REFERENCE           BABY_ELLA_CHUNG_AND_MOTHER_JULIE
+LANG_CZECH          "Babies Ella Chung a matka Julie"
+
+REFERENCE           BABY_DAKOTA_VOLKER_AND_MOTHER_STACI
+LANG_CZECH          "Babies Dakota Volker a matka Staci"
+
+REFERENCE           BABY_ALEXANDRA_WEST_AND_MOTHER_ADRIANA
+LANG_CZECH          "Babies Alexandra West a matka Adriana"
+
+REFERENCE           AUDIO_LEAD
+LANG_CZECH          "Správa zvuku"
+
+REFERENCE           ART_LEAD
+LANG_CZECH          "Správa grafiky"
+
+REFERENCE           ART_DIRECTOR
+LANG_CZECH          "Vedoucí grafiky"
+
+REFERENCE           ART
+LANG_CZECH          "Grafika"
+
+REFERENCE           ANIMATION
+LANG_CZECH          "Animace"
+
+REFERENCE           AMERICAN_SOCIETY_OF_MILITARY_HISTORY
+LANG_CZECH          "Americký klub vojenské historie"
+
+REFERENCE           ADDITIONAL_ENGINEERING
+LANG_CZECH          "Dodatečné programování"
+
+REFERENCE           ADDITIONAL_ART_ANIMATION
+LANG_CZECH          "Dodatečná grafika / animace"
+
+REFERENCE           PRODUCTION
+LANG_CZECH          "Produkce"
+
+REFERENCE           ATVI_ADDRESS_AT_THE_US_RANGER_MONUMENT
+LANG_CZECH          "“Address at the US Ranger Monument - Commemorating the 40th Anniversary of D-Day. \nPointe du Hoc, Normandy, France” vybrané projevy z knihovny prezidenta Reagana"
+
+REFERENCE           ATVI_ORDER_OF_THE_DAY_SPEECH
+LANG_CZECH          "“Order of the Day” vybrané projevy z projevů knihovny Dwighta D. Eisenhowera"
+
+REFERENCE           ATVI_ACTIVISION_SPECIAL_THANKS
+LANG_CZECH          "Activision - poděkování"
+
+REFERENCE           ATVI_ACTIVISION_VERY_SPECIAL_THANKS
+LANG_CZECH          "Activision - speciální poděkování"
+
+REFERENCE           ATVI_ALBERT_MOORE_JR
+LANG_CZECH          "Albert Moore ml."
+
+REFERENCE           ATVI_ASSOCIATE_BRAND_MANAGER
+LANG_CZECH          "Vedoucí přidružených značek"
+
+REFERENCE           ATVI_ASSOCIATE_PRODUCERS
+LANG_CZECH          "Vedoucí výroby"
+
+REFERENCE           ATVI_BRAND_MANAGER
+LANG_CZECH          "Vedoucí značky"
+
+REFERENCE           ATVI_CENTRAL_LOCALIZATIONS
+LANG_CZECH          "Lokalizace"
+
+REFERENCE           ATVI_CENTRAL_LOCALIZATIONS_US
+LANG_CZECH          "Vedoucí lokalizace (US)"
+
+REFERENCE           ATVI_CENTRAL_TECHNOLOGY
+LANG_CZECH          "Technologie"
+
+REFERENCE           ATVI_CHAPTER_BRIEFING_HISTORICAL_IMAGES
+LANG_CZECH          "Historické fotky v úvodech kapitol poskytl Jeff Hardy a Lauren Ulin z Floor 84 Studio. \nStopážové filmy poskytl Military Channel. \nPrůvodce nahrán v Little Big Room courtesy of Marshal Lowman, Brad Gilderman a Aaron Lepley."
+
+REFERENCE           ATVI_COMPATIBILITY_SENIOR_LEAD
+LANG_CZECH          "Vedoucí kompatibility"
+
+REFERENCE           ATVI_COMPATIBILITY_TESTERS
+LANG_CZECH          "Testeři kompatibility"
+
+REFERENCE           ATVI_CRG_FLOOR_LEAD
+LANG_CZECH          "CRG - vedoucí"
+
+REFERENCE           ATVI_CRG_TESTERS
+LANG_CZECH          "CRG - testeři"
+
+REFERENCE           ATVI_CUSTOMER_SUPPORT_LEAD_EMAIL_SUPPORT
+LANG_CZECH          "Vedoucí podpory zákazníků, e-mailová podpora"
+
+REFERENCE           ATVI_CUSTOMER_SUPPORT_LEAD_PHONE_SUPPORT
+LANG_CZECH          "Vedoucí podpory zákazníků, telefonní podpora"
+
+REFERENCE           ATVI_DATABASE_MANAGER
+LANG_CZECH          "Správce databáze"
+
+REFERENCE           ATVI_DIRECTOR_CORP_COMMUNICATIONS
+LANG_CZECH          "Ředitel firemní komunikace"
+
+REFERENCE           ATVI_DIRECTOR_GLOBAL_BRAND_MANAGEMENT
+LANG_CZECH          "Ředitel globální správy značky"
+
+REFERENCE           ATVI_DIRECTOR_TRADE_MARKETING
+LANG_CZECH          "Ředitel prodeje"
+
+REFERENCE           ATVI_EXECUTIVE_PRODUCER
+LANG_CZECH          "Výkonný producent"
+
+REFERENCE           ATVI_EXTERNAL_TEST_COORDINATOR
+LANG_CZECH          "Koordinátor externích testerů"
+
+REFERENCE           ATVI_FLOOR_LEAD
+LANG_CZECH          "Vedoucí"
+
+REFERENCE           ATVI_HEAD_OF_GLOBAL_BRAND_MANAGEMENT
+LANG_CZECH          "Vedoucí globální správy značky"
+
+REFERENCE           ATVI_HEAD_OF_WORLDWIDE_STUDIOS
+LANG_CZECH          "Ředitel Worldwide Studios"
+
+REFERENCE           ATVI_INFORMATION_TECHNOLOGY
+LANG_CZECH          "Informační technologie"
+
+REFERENCE           ATVI_INSTALLER_PROGRAMMER
+LANG_CZECH          "Programátor instalátoru"
+
+REFERENCE           ATVI_INTRODUCTION_CINEMATIC
+LANG_CZECH          "Poskytnutí úvodního filmu"
+
+REFERENCE           ATVI_IT_TECHNICIAN
+LANG_CZECH          "Technici IT"
+
+REFERENCE           ATVI_LEAD_CODE_RELEASE_GROUP
+LANG_CZECH          "Vedení, skupina finálního dokončení"
+
+REFERENCE           ATVI_LOCALIZATION_PROJECT_MANAGER
+LANG_CZECH          "Vedoucí projektu lokalizace"
+
+REFERENCE           ATVI_LOCALIZATION_TOOLS
+LANG_CZECH          "Lokalizační nástroje a podpora poskytnuta společností Xloc Inc."
+
+REFERENCE           ATVI_LOCALIZATIONS_PROJECT_LEAD
+LANG_CZECH          "Zástupce vedoucího projektu lokalizace"
+
+REFERENCE           ATVI_LOCALIZATIONS_TESTERS
+LANG_CZECH          "Testeři lokalizace"
+
+REFERENCE           ATVI_MP_COORDINATOR
+LANG_CZECH          "Koordinátor MP"
+
+REFERENCE           ATVI_NEIL_WOOD_AND_JON_LENAWAY
+LANG_CZECH          "Neil Wood a Jon Lenaway, Step 3 Productions"
+
+REFERENCE           ATVI_NETWORK_LEAD
+LANG_CZECH          "Zástupce vedoucího sítě"
+
+REFERENCE           ATVI_NETWORK_SENIOR_LEAD
+LANG_CZECH          "Vedoucí sítě"
+
+REFERENCE           ATVI_NETWORK_TESTERS
+LANG_CZECH          "Síťoví testeři"
+
+REFERENCE           ATVI_NIGHT_CREW_MANAGER
+LANG_CZECH          "Zástupce vedoucího Night Crew"
+
+REFERENCE           ATVI_NIGHT_CREW_SENIOR_LEAD
+LANG_CZECH          "Vedoucí Night Crew"
+
+REFERENCE           ATVI_PRODUCER
+LANG_CZECH          "Producent"
+
+REFERENCE           ATVI_PRODUCTION
+LANG_CZECH          "Produkce"
+
+REFERENCE           ATVI_PRODUCTION_COORDINATORS
+LANG_CZECH          "Koordinátoři produkce"
+
+REFERENCE           ATVI_PRODUCTION_TESTERS
+LANG_CZECH          "Testeři produkce"
+
+REFERENCE           ATVI_PROJECT_LEAD
+LANG_CZECH          "Vedení projektu"
+
+REFERENCE           ATVI_PUBLIC_RELATIONS
+LANG_CZECH          "Tiskový mluvčí"
+
+REFERENCE           ATVI_PUBLICIST
+LANG_CZECH          "Mluvčí"
+
+REFERENCE           ATVI_QA_SENIOR_MANAGER
+LANG_CZECH          "Vedoucí kvality"
+
+REFERENCE           ATVI_QUALITY_ASSURANCECUSTOMER_SUPPORT
+LANG_CZECH          "Zajištění kvality / Zákaznická podpora"
+
+REFERENCE           ATVI_SENIOR_COMPATIBILITY_TECHNICIAN
+LANG_CZECH          "Hlavní technik kompatibility"
+
+REFERENCE           ATVI_SENIOR_LOCALIZATION_MANAGER
+LANG_CZECH          "Vedoucí lokalizace"
+
+REFERENCE           ATVI_SENIOR_MANAGER
+LANG_CZECH          "Vedoucí"
+
+REFERENCE           ATVI_SENIOR_MANAGER_CODE_RELEASE_GROUP
+LANG_CZECH          "Vedoucí, skupina finálního kódu"
+
+REFERENCE           ATVI_SENIOR_PROJECT_LEAD
+LANG_CZECH          "Vedoucí vedení projektu"
+
+REFERENCE           ATVI_SENIOR_PUBLICIST
+LANG_CZECH          "Vedoucí publicistiky"
+
+REFERENCE           ATVI_SENIOR_VICE_PRESIDENT_NORTH_AMERICAN_SALES
+LANG_CZECH          "Vicepresident pro severoamerický prodej"
+
+REFERENCE           ATVI_SP_COORDINATOR
+LANG_CZECH          "Koordinátor SP"
+
+REFERENCE           ATVI_TESTERS
+LANG_CZECH          "Testeři"
+
+REFERENCE           ATVI_TRADE_MARKETING_MANAGER
+LANG_CZECH          "Vedoucí prodeje"
+
+REFERENCE           ATVI_VICE_PRESIDENT_GLOBAL_BRAND_MANAGEMENT
+LANG_CZECH          "Vicepresident, vedoucí globální značky"
+
+REFERENCE           ATVI_VICE_PRESIDENT_IT
+LANG_CZECH          "Vicepresident, IT"
+
+REFERENCE           ATVI_VICE_PRESIDENT_NORTH_AMERICAN_STUDIOS
+LANG_CZECH          "Vicepresident, severoamerické studio"
+
+REFERENCE           ATVI_VICE_PRESIDENT_STUDIO_PLANNING_AND_OPERATIONS
+LANG_CZECH          "Vicepresident, plánování a operace studia"
+
+REFERENCE           ATVI_FLOOR_LEAD_LOC
+LANG_CZECH          "Vedoucí lokalizace"
+
+REFERENCE           NO_COWS
+LANG_CZECH          "Při vytváření hry nebyla poraněna ani jedna kráva\n\n"
+
+ENDMARKER

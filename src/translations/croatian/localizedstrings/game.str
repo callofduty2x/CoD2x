@@ -1,0 +1,264 @@
+// Croatian translation of CoD2 game.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_CROATIAN       "Ciljevi ažurirani."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_CROATIAN       "Cilj ostvaren."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_CROATIAN       "Cilj nije ostvaren."
+
+REFERENCE           MISSIONFAILED
+LANG_CROATIAN       "Misija neuspjela"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_CROATIAN       "Moraš imati odabrane granate da bi uzeo drugu vrstu granata."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_CROATIAN       "Moraš imati odabran pištolj da bi uzeo drugi pištolj."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_CROATIAN       "Moraš imati odabrano primarno oružje da bi uzeo drugo primarno oružje."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_CROATIAN       "Moraš imati odabrane dimne granate da bi uzeo drugu vrstu dimnih granata."
+
+REFERENCE           PICKUP_AMMO
+LANG_CROATIAN       "Uzeta municija za: &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_CROATIAN       "Ne možeš nositi više municije za: &&1."
+
+REFERENCE           PICKUP_HEALTH
+LANG_CROATIAN       "Uzeto zdravlja: &&1."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_CROATIAN       "Težina: Novak"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_CROATIAN       "Težina: Vojnik"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_CROATIAN       "Težina: Iskusan"
+
+REFERENCE           DIFFICULTY_FU
+LANG_CROATIAN       "Težina: Veteran"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_CROATIAN       "Težina: Nepoznata"
+
+REFERENCE           HEALTH
+LANG_CROATIAN       "Zdravlje"
+
+REFERENCE           LEVELTIME
+LANG_CROATIAN       "Vrijeme razine"
+
+REFERENCE           BADCLIENTSLOT
+LANG_CROATIAN       "Neispravan slot klijenta:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_CROATIAN       "Klijent &&1 nije aktivan"
+
+REFERENCE           USERNOTONSERVER
+LANG_CROATIAN       "Korisnik &&1 nije na serveru."
+
+REFERENCE           CALLEDAVOTE
+LANG_CROATIAN       "Igrač &&1 je pokrenuo glasanje."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_CROATIAN       "Klijent nije na serveru."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_CROATIAN       "Podnesena je prijava protiv tebe. (do izbacivanja: &&1)"
+
+REFERENCE           WARNING
+LANG_CROATIAN       "UPOZORENJE"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_CROATIAN       "je izbačen zbog previše prijava."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_CROATIAN       "Nema glasanja u tijeku."
+
+REFERENCE           VOTEALREADYCAST
+LANG_CROATIAN       "Već si glasao."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_CROATIAN       "Promatrači ne mogu glasati."
+
+REFERENCE           VOTECAST
+LANG_CROATIAN       "Glas je zabilježen."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_CROATIAN       "Glasanje nije omogućeno na ovom serveru."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_CROATIAN       "Glasanje je već u tijeku."
+
+REFERENCE           MAXVOTESCALLED
+LANG_CROATIAN       "Pokrenuo si najveći dopušteni broj glasanja."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_CROATIAN       "Promatrači ne mogu pokrenuti glasanje."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_CROATIAN       "Neispravan tekst glasanja."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_CROATIAN       "Naredbe za glasanje su:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_CROATIAN       "Neispravan način igre."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_CROATIAN       "nextmap nije postavljen."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_CROATIAN       "Varanja nisu omogućena na ovom serveru."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_CROATIAN       "Moraš biti živ za ovu naredbu."
+
+REFERENCE           USAGE
+LANG_CROATIAN       "upotreba"
+
+REFERENCE           CHANGEDTO
+LANG_CROATIAN       "promijenjeno u"
+
+REFERENCE           VOICECHATIGNORED
+LANG_CROATIAN       "Glasovni chat se ignorira"
+
+REFERENCE           SPAMPROTECT
+LANG_CROATIAN       "Zaštita od spama"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_CROATIAN       "Drži svoj položaj."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_CROATIAN       "Drži ovaj položaj."
+
+REFERENCE           GC_COMEHERE
+LANG_CROATIAN       "Dođi ovamo."
+
+REFERENCE           GC_COVERME
+LANG_CROATIAN       "Pokrivaj me."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_CROATIAN       "Čuvaj lokaciju."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_CROATIAN       "Traži i uništi."
+
+REFERENCE           GC_REPORT
+LANG_CROATIAN       "Javi se."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_CROATIAN       "Nepoznata naredba &&1"
+
+REFERENCE           GODMODE_ON
+LANG_CROATIAN       "godmode UKLJUČEN"
+
+REFERENCE           GODMODE_OFF
+LANG_CROATIAN       "godmode ISKLJUČEN"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_CROATIAN       "demigod mode UKLJUČEN"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_CROATIAN       "demigod mode ISKLJUČEN"
+
+REFERENCE           NOTARGETON
+LANG_CROATIAN       "notarget UKLJUČEN"
+
+REFERENCE           NOTARGETOFF
+LANG_CROATIAN       "notarget ISKLJUČEN"
+
+REFERENCE           NOCLIPON
+LANG_CROATIAN       "noclip UKLJUČEN"
+
+REFERENCE           NOCLIPOFF
+LANG_CROATIAN       "noclip ISKLJUČEN"
+
+REFERENCE           UFOON
+LANG_CROATIAN       "ufomode UKLJUČEN"
+
+REFERENCE           UFOOFF
+LANG_CROATIAN       "ufomode ISKLJUČEN"
+
+REFERENCE           VOTEFAILED
+LANG_CROATIAN       "Glasanje nije prošlo."
+
+REFERENCE           VOTEPASSED
+LANG_CROATIAN       "Glasanje je prošlo."
+
+REFERENCE           ALLIES
+LANG_CROATIAN       "Saveznici"
+
+REFERENCE           AXIS
+LANG_CROATIAN       "Osovina"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_CROATIAN       "Uzeta municija: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_CROATIAN       "Način igre: "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_CROATIAN       "Ponovno pokretanje mape"
+
+REFERENCE           VOTE_MAP
+LANG_CROATIAN       "Mapa: "
+
+REFERENCE           VOTE_NEXTMAP
+LANG_CROATIAN       "Sljedeća mapa"
+
+REFERENCE           VOTE_KICK
+LANG_CROATIAN       "Izbaci igrača: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_CROATIAN       "Spremljena igra je zastarjela ili oštećena."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_CROATIAN       "Glasanje ne bi promijenilo način igre ni mapu."
+
+REFERENCE           SPECTATOR
+LANG_CROATIAN       "Promatrač"
+
+REFERENCE           DEAD
+LANG_CROATIAN       "Mrtav"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_CROATIAN       "Nema dovoljno slobodnog prostora na disku.\n\nOslobodi barem 5 MB na disku s igrom."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_CROATIAN       "Upozorenje: uskoro ćeš biti izbačen zbog neaktivnosti."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_CROATIAN       "Izbačen sa servera zbog neaktivnosti."
+
+REFERENCE           INVALIDPASSWORD
+LANG_CROATIAN       "Neispravna lozinka."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_CROATIAN       "Nije moguće pristupiti uređaju za spremanje. Provjeri imaš li valjan korisnički profil (Xbox live račun. Koristi 'Tools' u Xenon Launcheru)."
+
+REFERENCE           GET_TO_COVER
+LANG_CROATIAN       "Ranjen si. Zakloni se!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_CROATIAN       "Call of Duty 2 spremljena igra"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_CROATIAN       "Nije moguće čitati s memorijskog uređaja. Provjeri je li uređaj ispravno umetnut."
+
+REFERENCE           STAND_BLOCKED
+LANG_CROATIAN       "Ovdje ne možeš ustati"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_CROATIAN       "Ovdje ne možeš čučnuti"
+
+ENDMARKER

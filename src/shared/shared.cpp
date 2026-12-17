@@ -1,7 +1,9 @@
 #include "shared.h"
 
 #include <cstdio>
+#include <cstring>
 #include <cctype>
+#include <ctime>
 
 #if defined(_WIN32)
   #include <windows.h>
@@ -157,6 +159,152 @@ void escape_string(char* buffer, size_t bufferSize, const void* data, size_t len
         }
     }
     buffer[buffer_index] = '\0'; // Ensure null termination
+}
+
+
+/**
+ * Removes all color and style codes from text (player names are shown without them everywhere but the scoreboard):
+ *   - vanilla "^1" and double "^^11" (a run of carets with up to the same number of digits)
+ *   - CoD2x extended colors "$1" "&1" "@1" and styles "$*" "$-" "@+" "@=" "@-" "&_" "&-"
+ * A caret or prefix not followed by a code stays as text ("Ca$h", "^_^", "Tom&Jerry").
+ * Writes at most size - 1 characters to out, out can be the same buffer as text.
+ */
+void strip_text_codes(const char* text, char* out, size_t size) {
+    if (size == 0)
+        return;
+
+    auto isStyle = [](char prefix, char c) {
+        return (prefix == '$' && (c == '*' || c == '-')) ||
+               (prefix == '@' && (c == '+' || c == '=' || c == '-')) ||
+               (prefix == '&' && (c == '_' || c == '-'));
+    };
+    auto isDigit = [](char c) { return c >= '0' && c <= '9'; };
+
+    size_t len = 0;
+    for (const char* p = text; *p && len < size - 1; ) {
+        if (p[0] == '^') {
+            int carets = 0;
+            while (p[carets] == '^')
+                carets++;
+            int digits = 0;
+            while (digits < carets && isDigit(p[carets + digits]))
+                digits++;
+            if (digits > 0) {
+                p += carets + digits;
+                continue;
+            }
+        }
+        else if (p[0] == '$' || p[0] == '&' || p[0] == '@') {
+            if (isDigit(p[1]) || isStyle(p[0], p[1])) {
+                p += 2;
+                continue;
+            }
+        }
+        out[len++] = *p++;
+    }
+    out[len] = '\0';
+}
+
+// Player name for chat and the crosshair: no codes and no control characters. Unlike vanilla I_CleanStr, the bytes
+// 0x80+ are kept - the letters of other languages and emoji (UTF-8), "Příšerný" would turn into "Pern".
+void shared_cleanPlayerName(char* name) {
+    strip_text_codes(name, name, strlen(name) + 1);
+    char* out = name;
+    for (const char* p = name; *p; p++) {
+        if ((uint8_t)*p >= 0x20 && *p != 0x7f)
+            *out++ = *p;
+    }
+    *out = '\0';
+}
+
+// Length of the UTF-8 sequence a lead byte starts (2 .. 4), 0 if it is not a lead byte
+static int shared_getUtf8LeadLength(uint8_t b) {
+    return (b >= 0xC2 && b <= 0xDF) ? 2 : (b >= 0xE0 && b <= 0xEF) ? 3 : (b >= 0xF0 && b <= 0xF4) ? 4 : 0;
+}
+
+/** Length of the UTF-8 sequence at p (2 .. 4) and its code point, 0 if p is not a complete UTF-8 sequence of a
+ *  non-ASCII character (a byte of another code page) */
+int shared_readUtf8(const uint8_t* p, uint32_t* codePoint) {
+    int len = shared_getUtf8LeadLength(p[0]);
+    if (!len)
+        return 0;
+    uint32_t value = p[0] & (len == 2 ? 0x1F : len == 3 ? 0x0F : 0x07);
+    for (int i = 1; i < len; i++) {
+        if ((p[i] & 0xC0) != 0x80)
+            return 0;
+        value = (value << 6) | (p[i] & 0x3F);
+    }
+    // Overlong forms and surrogates are not UTF-8
+    if ((len == 3 && value < 0x800) || (len == 4 && (value < 0x10000 || value > 0x10FFFF)) || (value >= 0xD800 && value <= 0xDFFF))
+        return 0;
+
+    *codePoint = value;
+    return len;
+}
+
+/** True if the byte at p starts a UTF-8 sequence that the end of the text cut (the server cuts long messages) */
+bool shared_isCutUtf8(const uint8_t* p) {
+    int len = shared_getUtf8LeadLength(p[0]);
+    for (int i = 1; i < len; i++) {
+        if (p[i] == 0)
+            return true;
+        if ((p[i] & 0xC0) != 0x80)
+            return false;
+    }
+    return false;
+}
+
+/** True if every byte above ASCII is a part of a UTF-8 sequence (the last one may be cut by the end of the text) */
+bool shared_isUtf8(const char* text) {
+    const uint8_t* p = (const uint8_t*)text;
+    while (*p) {
+        uint32_t c;
+        int len = *p >= 0x80 ? shared_readUtf8(p, &c) : 1;
+        if (!len)
+            return shared_isCutUtf8(p);
+        p += len;
+    }
+    return true;
+}
+
+/**
+ * The percent sign in a player name and a chat message. The engine turns every '%' of a reliable command (the userinfo of
+ * a client, the chat) into '.', so a text from the network is never a printf format (MSG_WriteReliableCommandToBuffer).
+ * CoD2x sends the fullwidth percent sign U+FF05 (UTF-8: EF BC 85) in its place, the fonts draw it as '%' (charset.cpp).
+ * Writes text with its '%' replaced into out. False if the text stays as it is: it has no '%', it is not UTF-8 (a name
+ * in a code page of vanilla, of an asian language - the 3 bytes would be other characters there), or the longer text
+ * does not fit into out.
+ */
+bool shared_replacePercentSigns(const char* text, char* out, size_t size) {
+    if (!strchr(text, '%') || !shared_isUtf8(text))
+        return false;
+
+    size_t len = 0;
+    for (const char* p = text; *p; p++) {
+        if (len + 3 >= size)
+            return false;
+        if (*p == '%') {
+            memcpy(out + len, "\xEF\xBC\x85", 3);
+            len += 3;
+        } else {
+            out[len++] = *p;
+        }
+    }
+    out[len] = '\0';
+    return true;
+}
+
+/** Removes the first bytes of a UTF-8 character left at the end of a text that was cut to its size. */
+void shared_removeCutUtf8(char* text) {
+    size_t length = strlen(text);
+    for (size_t back = 1; back <= 3 && back <= length; back++) {
+        uint8_t* p = (uint8_t*)text + length - back;
+        if ((*p & 0xC0) == 0x80)
+            continue; // not the first byte of a character
+        if (shared_isCutUtf8(p))
+            *p = '\0';
+        return;
+    }
 }
 
 // CRC16-CCITT (poly 0x1021, initial value 0xFFFF)
@@ -337,5 +485,38 @@ char* time_to_iso8601(uint64_t ms_epoch, char* buf, size_t buf_size) {
              tm_utc.tm_sec,
              millis);
 
+    return buf;
+}
+
+/*
+ * Convert an ISO 8601 UTC timestamp ("2026-11-20T19:00:00.000Z") into the local time of this computer:
+ * "2026-11-20 20:00", or only the day "2026-11-20" (withTime = false).
+ * A text that is not such a timestamp is copied as it is.
+ *
+ * Returns: buf pointer (for convenience).
+ */
+char* time_iso8601_to_local(const char* iso, bool withTime, char* buf, size_t buf_size) {
+    snprintf(buf, buf_size, "%s", iso);
+
+    struct tm tm_utc = {};
+    size_t length = strlen(iso);
+    if (length == 0 || iso[length - 1] != 'Z' ||
+        sscanf(iso, "%4d-%2d-%2dT%2d:%2d", &tm_utc.tm_year, &tm_utc.tm_mon, &tm_utc.tm_mday, &tm_utc.tm_hour, &tm_utc.tm_min) != 5)
+        return buf;
+    tm_utc.tm_year -= 1900;
+    tm_utc.tm_mon -= 1;
+
+    struct tm tm_local;
+#if defined(_WIN32)
+    time_t seconds = _mkgmtime(&tm_utc);
+    if (seconds == (time_t)-1 || localtime_s(&tm_local, &seconds) != 0)
+        return buf;
+#else
+    time_t seconds = timegm(&tm_utc);
+    if (seconds == (time_t)-1 || localtime_r(&seconds, &tm_local) == NULL)
+        return buf;
+#endif
+
+    strftime(buf, buf_size, withTime ? "%Y-%m-%d %H:%M" : "%Y-%m-%d", &tm_local);
     return buf;
 }

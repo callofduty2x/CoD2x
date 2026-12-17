@@ -27,11 +27,13 @@ scr_method_t scriptMethods[] =
 {
 	#if DEBUG
 	{"test_playerGetName", gsc_test_playerGetName, 0},
+	{"test_playerSetUserinfo", gsc_test_playerSetUserinfo, 0},
 	#endif
 
 	{"getIp", gsc_player_getip, 0},
 	{"getHWID", gsc_player_playerGetHWID, 0},
 	{"getCDKeyHash", gsc_player_playerGetCDKeyHash, 0},
+	{"getLanguage", gsc_player_getLanguage, 0},
 	{"getAuthorizationStatus", gsc_player_playerGetAuthorizationStatus, 0},
 
 	{"getViewOrigin", gsc_player_getViewOrigin, 0},
@@ -57,8 +59,9 @@ scr_function_t scriptFunctions[] = {
 	{"test_returnVector", gsc_test_returnVector, 0},
 	{"test_returnArray", gsc_test_returnArray, 0},
 	{"test_getAll", gsc_test_getAll, 0},
-	{"test_allOk", gsc_test_allOk, 0},
 	#endif
+
+	{"stripColorCodes", gsc_player_stripColorCodes, 0},
 
 	{"http_fetch", gsc_http_fetch, 0},
 
@@ -81,18 +84,6 @@ scr_function_t scriptFunctions[] = {
 // Array of custom callbacks
 callback_t callbacks[] =
 {
-	#if DEBUG
-	{ &codecallback_test_onStartGameType, 			"_callback_tests", "callback_test_onStartGameType", true},
-	{ &codecallback_test_onStartGameType2, 			"_callback_tests", "callback_test_onStartGameType2", true},
-	{ &codecallback_test_onStartGameType3, 			"_callback_tests", "callback_test_onStartGameType3", true},
-	{ &codecallback_test_onPlayerConnect, 			"_callback_tests", "callback_test_onPlayerConnect", true},
-	{ &codecallback_test_onPlayerConnect2, 			"_callback_tests", "callback_test_onPlayerConnect2", true},
-
-	{ &codecallback_test_match_onStartGameType, 	"_callback_match", "callback_match_onStartGameType", true},
-	{ &codecallback_test_match_onPlayerConnect, 	"_callback_match", "callback_match_onPlayerConnect", true},
-	{ &codecallback_test_match_onStopGameType, 		"_callback_match", "callback_match_onStopGameType", true},
-	#endif
-
 	// Callback to do any action before current level is exited after map change / restart / kill
 	{ &codecallback_OnStopGameType, 	"maps/mp/gametypes/_callbacksetup", "CodeCallback_StopGameType", false},
 };
@@ -102,6 +93,11 @@ xfunction_t Scr_GetCustomFunction(const char **fname, int *fdev)
 {
 	// Try to find original function
 	xfunction_t m = Scr_GetFunction(fname, fdev);
+
+	// Original functions extended by CoD2x
+	if ( m && !strcasecmp(*fname, "kick") )
+		return gsc_player_kick_override(m);
+
 	if ( m )
 		return m;
 
@@ -145,35 +141,15 @@ xmethod_t Scr_GetCustomMethod(const char **fname, qboolean *fdev)
 	return NULL;
 }
 
-// Called when CodeCallback_PlayerConnect is called
-void gsc_onPlayerConnect(int entnum) {
-	gsc_test_onPlayerConnect(entnum);
-	gsc_match_onPlayerConnect(entnum);
-}
-short CodeCallback_PlayerConnect_Win32(int entnum, int classnum, int paramcount) {
-	int handle; ASM( movr, handle, "eax" );
-	gsc_onPlayerConnect(entnum);
-	short ret;
-	ASM_CALL(RETURN(ret), 0x00482190, 3, EAX(handle), PUSH(entnum), PUSH(classnum), PUSH(paramcount));
-	return ret;
-}
-void CodeCallback_PlayerConnect_Linux(gentity_t *ent) {
-	gsc_onPlayerConnect(ent->s.number);
-	ASM_CALL(RETURN_VOID, 0x08118350, 1, PUSH(ent));
-}
-
-
 // Called when CodeCallback_StartGameType is called
 void gsc_onStartGameType() {
-	gsc_test_onStartGameType();
 	match_onStartGameType();
-	gsc_match_onStartGameType();
 }
 short CodeCallback_StartGameType_Win32(int paramcount) {
 	int handle; ASM( movr, handle, "eax" );
 	gsc_onStartGameType();
 	short ret;
-	ASM_CALL(RETURN(ret), 0x00482080, 1, EAX(handle), PUSH(paramcount));
+	ASM_CALL(RETURN_SHORT(ret), 0x00482080, 1, EAX(handle), PUSH(paramcount));
 	return ret;
 }
 void CodeCallback_StartGameType_Linux() {
@@ -257,8 +233,57 @@ bool gsc_beforeMapChangeOrRestart(bool fromScript, bool bComplete, bool shutdown
 	return true;
 }
 
+
+// Extended obituary(victim, attacker, sWeapon, sMeansOfDeath [, icon1, icon2, icon3, icon4]):
+// the icons are shaders precached with precacheShader (wallbang, no-scope, headshot, ...), undefined or "" is
+// skipped. The CoD2x client then shows the weapon icon and the icons behind it - also with a headshot or melee,
+// where vanilla shows only the icon of the means of death (pass "killiconheadshot" to keep it), see
+// CL_DeathMessagePrint in text.cpp.
+// Only the mod turns it on: without icons (old mods) the event is left as vanilla and every client shows the
+// vanilla killfeed. Vanilla clients do not read the fields:
+//   es->weapon      (7 bits)  weapon index, also when eventParm is 0x80 + means of death (melee, headshot, ...)
+//   es->obituaryIcons (dmgFlags, 32 bits) shader index (CS_SHADERS, 1 .. 127) of the icons, 8 bits each, icon1 in the lowest
+#define OBITUARY_ICONS_MAX 4
+
+static void Obituary_SetExtendedIcons(gentity_t* ent)
+{
+	int icons = 0;
+	int count = 0;
+	unsigned int numParams = Scr_GetNumParam();
+	for (unsigned int i = 4; i < numParams && count < OBITUARY_ICONS_MAX; i++) {
+		if (Scr_GetType(i) == 0) // undefined
+			continue;
+		const char* shader = Scr_GetString(i);
+		if (!shader[0])
+			continue;
+		icons |= (G_ShaderIndex(shader) & 0xff) << (8 * count);
+		count++;
+	}
+	if (!icons)
+		return;
+
+	ent->s.weapon = G_GetWeaponIndexForName(Scr_GetString(2)) & 0x7f;
+	ent->s.obituaryIcons = icons;
+}
+
+// 0050ff70    struct gentity_s* G_TempEntity(float const* origin, int32_t event)
+// Hooked only in GScr_Obituary, for the EV_OBITUARY event entity.
+gentity_t* GScr_Obituary_G_TempEntity(const float* origin, int event)
+{
+	// Call the original function
+	gentity_t* ent = G_TempEntity(origin, event);
+
+	// CoD2x: weapon and extra icons for the killfeed of CoD2x clients
+	Obituary_SetExtendedIcons(ent);
+	// CoD2x: End
+
+	return ent;
+}
+
+
 /** Called every frame on frame start. */
 void gsc_frame() {
+	gsc_player_frame();
 	gsc_http_frame();
 	gsc_websocket_frame();
 }
@@ -275,14 +300,11 @@ void gsc_patch()
     patch_call(ADDR(0x46E7BF, 0x08070BE7), (int)Scr_GetCustomFunction);
     patch_call(ADDR(0x46EA03, 0x08070E0B), (int)Scr_GetCustomMethod);
 	patch_call(ADDR(0x5043fa, 0x0811048c), (int)GScr_LoadGameTypeScript);
+	patch_call(ADDR(0x00507e9b, 0x08113186), (int)GScr_Obituary_G_TempEntity); // GScr_Obituary
 	patch_call(ADDR(0x004fc874, 0x08109572), (int)WL(Scr_ShutdownSystem_Win32, Scr_ShutdownSystem));
 
 	WL(
 		patch_call(0x004fc79a, (unsigned int)CodeCallback_StartGameType_Win32),
 		patch_call(0x08109499, (unsigned int)CodeCallback_StartGameType_Linux);
-	);
-	WL(
-		patch_call(0x004fe43a, (unsigned int)CodeCallback_PlayerConnect_Win32),
-		patch_call(0x080f9091, (unsigned int)CodeCallback_PlayerConnect_Linux);
 	);
 }

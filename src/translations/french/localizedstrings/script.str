@@ -1,0 +1,72 @@
+// French translation of CoD2 script.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_FRENCH         "Vous avez trahi la mère patrie !"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_FRENCH         "Le tir ami n'est pas toléré !"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_FRENCH         "Le tir ami n'est pas toléré !"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_FRENCH         "Vous avez tué un coéquipier !"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_FRENCH         "L'étoile sur votre boussole indique votre prochain objectif."
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_FRENCH         "Détruisez les blindés Flakpanzer de la DCA. [Il en reste &&1]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_FRENCH         "Discutez avec le capitaine Foley au carrefour."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_FRENCH         "Impossible d'ouvrir cette porte. Vous n'avez pas besoin d'ouvrir les portes fermées."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_FRENCH         "Explosifs placés ! A couvert !"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_FRENCH         "Pour ramasser des munitions d'une autre arme, approchez-vous-en ou regardez-les et appuyez sur UTILISER [&&1]."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_FRENCH         "Vous vous déplacez plus lentement lorsque vous vous penchez."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_FRENCH         "Vous ne pouvez pas transporter plus de grenades."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_FRENCH         "Stielhandgranates ramassées."
+
+REFERENCE           GLOWING_MARKER
+LANG_FRENCH         "Repérez la marque lumineuse sur le véhicule de la DCA allemande."
+
+REFERENCE           CLEARBUILDING
+LANG_FRENCH         "Nettoyez le bâtiment où se trouvent les mitrailleuses."
+
+REFERENCE           TAKELEFTFLANK
+LANG_FRENCH         "Prenez le flanc gauche."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_FRENCH         "Cliquez pour passer."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_FRENCH         "Utilisez les armes antichars du Panzerfaust derrière le bunker pour détruire les blindés."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_FRENCH         "Vous êtes trop loin du radio pour utiliser l'artillerie."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_FRENCH         "Eliminez les servants des canons de 88."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_FRENCH         "Eliminez les servants de la DCA de 88. [Il en reste &&1]"
+
+REFERENCE           GRENADE_DEATH
+LANG_FRENCH         "Vous avez été tué par une grenade.\nPensez à regarder l'indicateur de danger grenade !"
+
+ENDMARKER

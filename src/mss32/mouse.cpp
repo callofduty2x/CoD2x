@@ -49,6 +49,88 @@
 
 // Custom dvars added by CoD2x
 static dvar_t* sensitivity_MG = NULL;    // multiplier applied when using heavy weapon
+static dvar_t* sensitivity_scope = NULL; // multiplier of the vanilla sensitivity of a fully zoomed scope
+
+// How far the fov is zoomed from cg_fov (0) to the adsZoomFov (1) of the scoped weapon in hands, 0 for weapons without a scope
+static float mouse_scopeZoomFrac = 0.0f;
+
+
+// Weapon the view is taken from: binoculars, the grenade being thrown or the weapon in hands.
+// Inlined in the Windows build.
+static unsigned int BG_GetViewmodelWeaponIndex(const playerState_t* ps)
+{
+    if (ps->pm_flags & PMF_BINOCULARS)
+        return BG_GetBinocularWeaponIndex();
+    if (ps->pm_flags & PMF_FRAG)
+        return ps->offHandIndex;
+    return ps->weapon;
+}
+
+/*
+=================
+CG_GetViewFov
+
+Fov of the view (horizontal at 4:3) before the aspect ratio correction of CG_CalcFov.
+The fov does not follow the whole ADS transition (fWeaponPosFrac 0 .. 1), it goes from cg_fov
+to the adsZoomFov of the weapon only in its last adsZoomInFrac / adsZoomOutFrac part.
+=================
+*/
+// 004cf1a0    float CG_GetViewFov()
+float CG_GetViewFov()
+{
+    playerState_t* ps = &cg.predictedPlayerState;
+    weaponDef_t* weaponDef = bg_weaponDefs[BG_GetViewmodelWeaponIndex(ps)];
+    float fov;
+
+    // CoD2x: remember how far the fov is zoomed for the scope sensitivity
+    float zoomFrac = 0.0f;
+    // CoD2x: End
+
+    if (ps->pm_type == PM_INTERMISSION) {
+        fov = 90.0f;
+    } else {
+        fov = cg_fov->value.decimal;
+
+        if (weaponDef->aimDownSight) {
+            if (ps->fWeaponPosFrac == 1.0f) {
+                fov = weaponDef->adsZoomFov;
+                // CoD2x: remember how far the fov is zoomed for the scope sensitivity
+                zoomFrac = 1.0f;
+                // CoD2x: End
+            } else if (ps->fWeaponPosFrac != 0.0f) {
+                float zoomPartFrac = cg.bPositionToADS ? weaponDef->adsZoomInFrac : weaponDef->adsZoomOutFrac;
+                float posFrac = ps->fWeaponPosFrac - (1.0f - zoomPartFrac);
+
+                if (posFrac > 0.0f) {
+                    posFrac /= zoomPartFrac;
+                    if (posFrac > 0.0f) {
+                        fov -= (fov - weaponDef->adsZoomFov) * posFrac;
+                        // CoD2x: remember how far the fov is zoomed for the scope sensitivity
+                        zoomFrac = posFrac;
+                        // CoD2x: End
+                    }
+                }
+            }
+        }
+    }
+
+    if (ps->eFlags & EF_TURRET_ACTIVE) {
+        fov = 55.0f;
+    }
+
+    // CoD2x: remember how far the fov is zoomed for the scope sensitivity, only weapons with a scope overlay
+    const char* overlay = weaponDef->adsOverlayShader;
+    bool isScope = overlay && overlay[0] && !(ps->eFlags & EF_TURRET_ACTIVE);
+    mouse_scopeZoomFrac = isScope ? zoomFrac : 0.0f;
+    // CoD2x: End
+
+    fov *= cg_fovScale->value.decimal;
+    if (cg_fovMin->value.decimal - fov >= 0.0f) {
+        fov = cg_fovMin->value.decimal;
+    }
+
+    return fov;
+}
 
 
 /*
@@ -85,6 +167,11 @@ void CL_MouseMove(usercmd_s* cmd)
 
     // Scale by the cgame-provided multiplier (e.g. zoom factor).
     accelSensitivity *= cl_cgameSensitivity;
+
+    // CoD2x: scope sensitivity - the multiplier goes from 1 to sensitivity_scope linearly with the fov of the zoom
+    // (the fov starts to change late in the ADS transition), on top of the vanilla scale cgame fov / cg_fov
+    accelSensitivity *= 1.0f + (sensitivity_scope->value.decimal - 1.0f) * mouse_scopeZoomFrac;
+    // CoD2x: End
 
     if (rate != 0.0f && cl_showMouseRate->value.boolean) {
         Com_Printf("%f : %f\n", rate, accelSensitivity);
@@ -149,6 +236,7 @@ void mouse_init()
 {
     // Register custom sensitivity dvars
     sensitivity_MG = Dvar_RegisterFloat("sensitivity_MG", 1.0f, 0.01f, 100.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    sensitivity_scope = Dvar_RegisterFloat("sensitivity_scope", 1.0f, 0.01f, 100.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 }
 
 /** Called before the entry point is called. Used to patch the memory. */
@@ -156,4 +244,7 @@ void mouse_patch()
 {
     // Hook call at 0x00408B44 (inside CL_CreateCmd) -> CL_MouseMove (0x00408510)
     patch_call(0x00408B44, (unsigned int)CL_MouseMove);
+
+    // Hook the only call of CG_GetViewFov (0x004cf1a0), inside CG_CalcFov
+    patch_call(0x004cf2e3, (unsigned int)CG_GetViewFov);
 }

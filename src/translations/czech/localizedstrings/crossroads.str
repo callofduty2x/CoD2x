@@ -1,0 +1,36 @@
+// Czech translation of CoD2 crossroads.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_SECURE_CROSSROADS
+LANG_CZECH          "Zajisti městskou křižovatku pro přijíždějící konvoj."
+
+REFERENCE           OBJ_DESTORY_TIGER
+LANG_CZECH          "Abys zničil tank Tiger, najdi protitankovou zbraň Panzerschreck."
+
+REFERENCE           OBJ_REGROUP
+LANG_CZECH          "Setkej se s kapitánem Pricem."
+
+REFERENCE           OBJ_FARMHOUSE
+LANG_CZECH          "Zajisti statek."
+
+REFERENCE           OBJ_BARN
+LANG_CZECH          "Zajisti stáj."
+
+REFERENCE           OBJ_RADIO
+LANG_CZECH          "Znič vysílačku."
+
+REFERENCE           OBJ_REPULSE
+LANG_CZECH          "Odraz vlny útoků nepřítele.  [zbývá &&1]"
+
+REFERENCE           OBJ_CONVOY
+LANG_CZECH          "Eskortuj konvoj do bezpečí."
+
+REFERENCE           OBJ_REPULSE6
+LANG_CZECH          "Odraz vlny útoků nepřítele.  [zbývá 6]"
+
+REFERENCE           OBJ_REPULSE_2
+LANG_CZECH          "Odraz vlny útoků nepřítele."
+
+ENDMARKER

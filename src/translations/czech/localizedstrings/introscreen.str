@@ -1,0 +1,306 @@
+// Czech translation of CoD2 introscreen.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MOSCOW_TITLE
+LANG_CZECH          ""Trénink Rudé armády""
+
+REFERENCE           MOSCOW_PLACE
+LANG_CZECH          "S.S.S.R."
+
+REFERENCE           MOSCOW_DATE
+LANG_CZECH          "17. prosince 1941"
+
+REFERENCE           MOSCOW_INFO
+LANG_CZECH          "40 km západně od Moskvy"
+
+REFERENCE           DECOYTRENCHES_TITLE
+LANG_CZECH          ""Diverzní akce""
+
+REFERENCE           DECOYTRENCHES_PLACE
+LANG_CZECH          "Severní Egypt"
+
+REFERENCE           DECOYTRENCHES_DATE
+LANG_CZECH          "29. října 1942"
+
+REFERENCE           DECOYTRENCHES_INFO
+LANG_CZECH          "50 km jižně od El Alameinu"
+
+REFERENCE           DECOYTOWN_TITLE
+LANG_CZECH          ""Udržení linie""
+
+REFERENCE           DECOYTOWN_PLACE
+LANG_CZECH          "Severní Egypt"
+
+REFERENCE           DECOYTOWN_DATE
+LANG_CZECH          "29. října 1942"
+
+REFERENCE           DECOYTOWN_INFO
+LANG_CZECH          "60 km jižně od El Alameinu"
+
+REFERENCE           ELALAMEIN_TITLE
+LANG_CZECH          ""Operace Overload""
+
+REFERENCE           ELALAMEIN_PLACE
+LANG_CZECH          "Severní Egypt"
+
+REFERENCE           ELALAMEIN_DATE
+LANG_CZECH          "3. listopadu 1942"
+
+REFERENCE           ELALAMEIN_INFO
+LANG_CZECH          "Postup k linii u El Alameinu"
+
+REFERENCE           ELDABA_TITLE
+LANG_CZECH          ""Konec začátku""
+
+REFERENCE           ELDABA_DATE
+LANG_CZECH          "6. listopadu 1942"
+
+REFERENCE           ELDABA_INFO
+LANG_CZECH          "Poblíž středomořského pobřeží"
+
+REFERENCE           DEMOLITION_TITLE
+LANG_CZECH          ""Demolice""
+
+REFERENCE           DEMOLITION_PLACE
+LANG_CZECH          "Stalingrad, S.S.S.R."
+
+REFERENCE           DEMOLITION_DATE
+LANG_CZECH          "2. prosince 1942"
+
+REFERENCE           DEMOLITION_INFO
+LANG_CZECH          "Tři bloky severně od ulice Solechnaya"
+
+REFERENCE           TANKHUNT_INFO
+LANG_CZECH          "13:00"
+
+REFERENCE           TANKHUNT_TITLE
+LANG_CZECH          ""Oprava vedení""
+
+REFERENCE           TANKHUNT_PLACE
+LANG_CZECH          "Stalingrad, S.S.S.R."
+
+REFERENCE           TANKHUNT_DATE
+LANG_CZECH          "8. prosince 1942"
+
+REFERENCE           TRAINYARD_TITLE
+LANG_CZECH          ""Potrubí""
+
+REFERENCE           TRAINYARD_PLACE
+LANG_CZECH          "Stalingrad, S.S.S.R."
+
+REFERENCE           TRAINYARD_DATE
+LANG_CZECH          "8. prosince 1942"
+
+REFERENCE           TRAINYARD_INFO
+LANG_CZECH          "200 metrů východně od železniční stanice č.1"
+
+REFERENCE           DOWNTOWN_ASSAULT_TITLE
+LANG_CZECH          ""Útok na centrum""
+
+REFERENCE           DOWNTOWN_ASSAULT_PLACE
+LANG_CZECH          "Stalingrad, S.S.S.R."
+
+REFERENCE           DOWNTOWN_ASSAULT_DATE
+LANG_CZECH          "15. ledna 1943"
+
+REFERENCE           DOWNTOWN_ASSAULT_INFO
+LANG_CZECH          "15:00"
+
+REFERENCE           CITYHALL_TITLE
+LANG_CZECH          ""Radnice""
+
+REFERENCE           CITYHALL_PLACE
+LANG_CZECH          "Stalingrad, S.S.S.R."
+
+REFERENCE           CITYHALL_DATE
+LANG_CZECH          "15. ledna 1943"
+
+REFERENCE           CITYHALL_INFO
+LANG_CZECH          "14:20"
+
+REFERENCE           DOWNTOWN_SNIPER_TITLE
+LANG_CZECH          ""Soudruh odstřelovač""
+
+REFERENCE           DOWNTOWN_SNIPER_PLACE
+LANG_CZECH          "Stalingrad, S.S.S.R."
+
+REFERENCE           DOWNTOWN_SNIPER_DATE
+LANG_CZECH          "15. ledna 1943"
+
+REFERENCE           DOWNTOWN_SNIPER_INFO
+LANG_CZECH          "16:30"
+
+REFERENCE           TOUJANE_RIDE_TITLE
+LANG_CZECH          ""Početnější a vyzbrojenější""
+
+REFERENCE           TOUJANE_RIDE_PLACE
+LANG_CZECH          "Toujane, Tunis"
+
+REFERENCE           TOUJANE_RIDE_DATE
+LANG_CZECH          "10. března 1943"
+
+REFERENCE           TOUJANE_RIDE_INFO
+LANG_CZECH          "18:00"
+
+REFERENCE           TOUJANE_TITLE
+LANG_CZECH          ""Znovuobsazení dobyté země""
+
+REFERENCE           TOUJANE_PLACE
+LANG_CZECH          "Toujane, Tunis"
+
+REFERENCE           TOUJANE_DATE
+LANG_CZECH          "11. března 1943"
+
+REFERENCE           TOUJANE_INFO
+LANG_CZECH          "11:00"
+
+REFERENCE           MATMATA_TITLE
+LANG_CZECH          ""Útok na město Matmata""
+
+REFERENCE           MATMATA_PLACE
+LANG_CZECH          "Matmata, Tunis"
+
+REFERENCE           MATMATA_DATE
+LANG_CZECH          "30. března 1943"
+
+REFERENCE           LIBYA_TITLE
+LANG_CZECH          ""Útok Crusaderů""
+
+REFERENCE           LIBYA_PLACE
+LANG_CZECH          "Severozápadní Libye"
+
+REFERENCE           LIBYA_DATE
+LANG_CZECH          "15. ledna 1943"
+
+REFERENCE           LIBYA_INFO
+LANG_CZECH          "300 km jihovýchodně od Tripoli"
+
+REFERENCE           88RIDGE_TITLE
+LANG_CZECH          ""Hřeben 88""
+
+REFERENCE           88RIDGE_PLACE
+LANG_CZECH          "Severozápadní Libye"
+
+REFERENCE           88RIDGE_DATE
+LANG_CZECH          "18. ledna 1943"
+
+REFERENCE           88RIDGE_INFO
+LANG_CZECH          "90 km jihovýchodně od Tripoli"
+
+REFERENCE           DUHOC_ASSAULT_TITLE
+LANG_CZECH          ""Bitva u Pointe du Hoc""
+
+REFERENCE           DUHOC_ASSAULT_PLACE
+LANG_CZECH          "Normandie, Francie"
+
+REFERENCE           DUHOC_ASSAULT_DATE
+LANG_CZECH          "6. června 1944"
+
+REFERENCE           DUHOC_ASSAULT_INFO
+LANG_CZECH          "5 km západně od pláže Omaha"
+
+REFERENCE           DUHOC_DEFEND_TITLE
+LANG_CZECH          ""Ústup? Postupujeme jiným směrem""
+
+REFERENCE           DUHOC_DEFEND_PLACE
+LANG_CZECH          "Normandie, Francie"
+
+REFERENCE           DUHOC_DEFEND_DATE
+LANG_CZECH          "7. června 1944"
+
+REFERENCE           SILOTOWN_ASSAULT_TITLE
+LANG_CZECH          ""Silo""
+
+REFERENCE           SILOTOWN_ASSAULT_PLACE
+LANG_CZECH          "Beaumont-Hague, Francie"
+
+REFERENCE           SILOTOWN_ASSAULT_DATE
+LANG_CZECH          "14. července 1944"
+
+REFERENCE           BELTOT_TITLE
+LANG_CZECH          ""Váleční zajatci""
+
+REFERENCE           BELTOT_PLACE
+LANG_CZECH          "Beltot, Francie"
+
+REFERENCE           BELTOT_DATE
+LANG_CZECH          "11. června 1944"
+
+REFERENCE           BELTOT_INFO
+LANG_CZECH          "30 km východně od Caen"
+
+REFERENCE           CROSSROADS_TITLE
+LANG_CZECH          ""Křižovatky""
+
+REFERENCE           CROSSROADS_PLACE
+LANG_CZECH          "Anctoville, Francie"
+
+REFERENCE           CROSSROADS_DATE
+LANG_CZECH          "12. června 1944"
+
+REFERENCE           CROSSROADS_INFO
+LANG_CZECH          "27 km východně od Caen"
+
+REFERENCE           NEWVILLERS_TITLE
+LANG_CZECH          ""Tank Tiger""
+
+REFERENCE           NEWVILLERS_PLACE
+LANG_CZECH          "St. Louet, Francie"
+
+REFERENCE           NEWVILLERS_DATE
+LANG_CZECH          "12. června 1944"
+
+REFERENCE           NEWVILLERS_INFO
+LANG_CZECH          "24 km východně od Caen"
+
+REFERENCE           BREAKOUT_TITLE
+LANG_CZECH          ""Brigáda""
+
+REFERENCE           BREAKOUT_PLACE
+LANG_CZECH          "Amaye sur Seulles, Francie"
+
+REFERENCE           BREAKOUT_DATE
+LANG_CZECH          "14. června 1944"
+
+REFERENCE           BERGSTEIN_TITLE
+LANG_CZECH          ""Postup ke kótě 400""
+
+REFERENCE           BERGSTEIN_PLACE
+LANG_CZECH          "Bergstein, Německo"
+
+REFERENCE           BERGSTEIN_DATE
+LANG_CZECH          "6. prosince 1944"
+
+REFERENCE           HILL400_ASSAULT_TITLE
+LANG_CZECH          ""Rangers jdou v čele""
+
+REFERENCE           HILL400_ASSAULT_PLACE
+LANG_CZECH          "Bergstein, Německo"
+
+REFERENCE           HILL400_ASSAULT_DATE
+LANG_CZECH          "7. prosince 1944"
+
+REFERENCE           HILL400_ASSAULT_INFO
+LANG_CZECH          "Základna na kótě 400"
+
+REFERENCE           HILL400_DEFEND_TITLE
+LANG_CZECH          ""bitva o kótu 400""
+
+REFERENCE           HILL400_DEFEND_PLACE
+LANG_CZECH          "Bergstein, Německo"
+
+REFERENCE           HILL400_DEFEND_DATE
+LANG_CZECH          "8. prosince 1944"
+
+REFERENCE           RHINE_TITLE
+LANG_CZECH          ""Překročení Rýna""
+
+REFERENCE           RHINE_PLACE
+LANG_CZECH          "Wallendar, Německo"
+
+REFERENCE           RHINE_DATE
+LANG_CZECH          "24. března 1945"
+
+ENDMARKER

@@ -1,0 +1,68 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           "Strings used for debugging go in this file."
+
+REFERENCE           DRONES
+LANG_FRENCH         "drones : [&&1]"
+LANG_GERMAN         "Bots: [&&1]"
+LANG_ITALIAN        "droni: [&&1]"
+LANG_SPANISH        "vehículos: [&&1]"
+LANG_RUSSIAN        "Компьютер: [&&1]"
+LANG_POLISH         "sondy: [&&1]"
+LANG_CZECH          "zahálející: [&&1]"
+LANG_ENGLISH        "drones: [&&1]"
+
+REFERENCE           ALLIES
+LANG_FRENCH         "alliés : [&&1]"
+LANG_GERMAN         "Alliierte: [&&1]"
+LANG_ITALIAN        "alleati: [&&1]"
+LANG_SPANISH        "aliados: [&&1]"
+LANG_RUSSIAN        "Союзники: [&&1]"
+LANG_POLISH         "alianci: [&&1]"
+LANG_CZECH          "Spojenci: [&&1]"
+LANG_ENGLISH        "allies: [&&1]"
+
+REFERENCE           AXIS
+LANG_FRENCH         "axe : [&&1]"
+LANG_GERMAN         "Achsenmächte: [&&1]"
+LANG_ITALIAN        "asse: [&&1]"
+LANG_SPANISH        "eje: [&&1]"
+LANG_RUSSIAN        "Силы Оси: [&&1]"
+LANG_POLISH         "siły Osi: [&&1]"
+LANG_CZECH          "Osa: [&&1]"
+LANG_ENGLISH        "axis: [&&1]"
+
+REFERENCE           VEHICLES
+LANG_FRENCH         "drones : [&&1]"
+LANG_GERMAN         "Bots: [&&1]"
+LANG_ITALIAN        "droni: [&&1]"
+LANG_SPANISH        "vehículos: [&&1]"
+LANG_RUSSIAN        "Компьютер: [&&1]"
+LANG_POLISH         "sondy: [&&1]"
+LANG_CZECH          "zahálející: [&&1]"
+LANG_ENGLISH        "drones: [&&1]"
+
+REFERENCE           TOTAL
+LANG_FRENCH         "total : [&&1]"
+LANG_GERMAN         "Gesamt: [&&1]"
+LANG_ITALIAN        "totale: [&&1]"
+LANG_RUSSIAN        "Всего: [&&1]"
+LANG_POLISH         "suma: [&&1]"
+LANG_CZECH          "celkově: [&&1]"
+LANG_ENGLISH        "total: [&&1]"
+
+
+ENDMARKER
+
+

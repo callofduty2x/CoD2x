@@ -1,0 +1,18 @@
+// Polish translation of CoD2 toujane_ride.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_DEFEND
+LANG_POLISH         "Spowolnij niemiecką ofensywę, w czasie gdy brygada będzie wycofywać się z Toujane. [Wykonano: &&1%]"
+
+REFERENCE           OBJ_DEFEND_DONE
+LANG_POLISH         "Spowolnij niemiecką ofensywę, w czasie gdy brygada będzie wycofywać się z Toujane. "
+
+REFERENCE           OBJ_ARMOREDCAR
+LANG_POLISH         "Przebij się do transportera i zajmij stanowisko strzelca."
+
+REFERENCE           OBJ_ESCAPE
+LANG_POLISH         "Uciekaj z Toujane."
+
+ENDMARKER

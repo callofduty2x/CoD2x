@@ -1,0 +1,409 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           WHEN_YOU_HAVE_TO_KILL
+LANG_FRENCH         ""Quand on doit tuer quelqu'un, ça ne coûte rien d'être poli." - Winston Churchill"
+LANG_GERMAN         ""Wenn man einen Menschen schon töten muss, dann kann man es auch höflich tun." - Winston Churchill"
+LANG_ITALIAN        ""Quando si deve uccidere un uomo, non costa nulla essere educati." - Winston Churchill"
+LANG_SPANISH        ""Cuando tienes que matar a un hombre, no cuesta nada ser educado". - Winston Churchill"
+LANG_RUSSIAN        "'Когда нужно убить человека, очень легко соблюдать правила вежливости.' - Уинстон Черчилль"
+LANG_POLISH         ""Kiedy musisz zabić człowieka, bycie miłym nic nie kosztuje". (Winston Churchill)"
+LANG_CZECH          ""Když musíš zabít člověka, nestojí za to být zdvořilý." - Winston Churchill"
+LANG_ENGLISH        ""When you have to kill a man it costs nothing to be polite." - Winston Churchill"
+
+REFERENCE           BATTLES_ARE_WON_BY_SLAUGHTER
+LANG_FRENCH         ""Les guerres sont gagnées par des manœuvres et des tueries. Plus le général est doué, plus il dirige de manœuvres et moins de tueries." - Winston Churchill"
+LANG_GERMAN         ""Schlachten werden durch Gewalt und Taktik gewonnen. Je größer der General, desto mehr Taktik und desto weniger Gewalt wird er einsetzen." - Winston Churchill"
+LANG_ITALIAN        ""Le battaglie si vincono con i massacri o con le manovre. Un generale è tanto più grande quanto più fa ricorso alle manovre e meno esige massacri." - Winston Churchill"
+LANG_SPANISH        ""Las batallas se ganan con matanzas y maniobras. Cuanto mejor es el general, más contribuye a las maniobras y menos matanzas precisa". - Winston Churchill"
+LANG_RUSSIAN        "'Победа достигается путем убийства врага и маневров. Чем опытнее генерал, тем больше он полагается на маневры, и тем меньше - на убийство.' - Уинстон Черчилль"
+LANG_POLISH         ""Bitwy wygrywa się zabijaniem i manewrowaniem. Im lepszy generał, tym większą wagę przykłada do manewrowania, a mniejszą do zabijania". (Winston Churchill)"
+LANG_CZECH          ""Bitvy se vyhrávají zabíjením a manévrováním. Dobrý generál více manévruje a méně zabíjí." - Winston Churchill"
+LANG_ENGLISH        ""Battles are won by slaughter and maneuver. The greater the general, the more he contributes in maneuver, the less he demands in slaughter." - Winston Churchill"
+
+REFERENCE           HISTORY_WILL_BE_KIND
+LANG_FRENCH         ""L'histoire me sera indulgente, car j'ai l'intention de l'écrire." - Winston Churchill"
+LANG_GERMAN         ""Die Geschichte wird freundlich mit mir umgehen, denn ich habe vor, sie zu schreiben." - Winston Churchill"
+LANG_ITALIAN        ""La storia sarà benevola con me, poiché intendo scriverla." - Winston Churchill"
+LANG_SPANISH        ""La historia será amable conmigo, porque tengo intención de escribirla". - Winston Churchill"
+LANG_RUSSIAN        "'История будет ко мне благосклонна, ибо я намереваюсь ее писать.' - Уинстон Черчилль"
+LANG_POLISH         ""Historia będzie dla mnie łaskawa, ponieważ zamierzam ją napisać". (Winston Churchill)"
+LANG_CZECH          ""Historie bude ke mně laskavá, protože ji zamýšlím napsat." - Winston Churchill"
+LANG_ENGLISH        ""History will be kind to me for I intend to write it." - Winston Churchill"
+
+REFERENCE           NOTHING_IN_LIFE_IS_SO
+LANG_FRENCH         ""Rien dans la vie n'est plus réjouissant que de se faire tirer dessus sans résultat." - Winston Churchill"
+LANG_GERMAN         ""Nichts im Leben ist so erheiternd, als ohne Ergebnis beschossen zu werden." - Winston Churchill"
+LANG_ITALIAN        ""Niente è più emozionante nella vita che vedersi sparare addosso e non essere colpiti." - Winston Churchill"
+LANG_SPANISH        ""Nada en la vida es tan estimulante como el que te disparen y no te acierten". - Winston Churchill"
+LANG_RUSSIAN        "'Ничто не придает такой бодрости духа, как пуля, пролетевшая мимо тебя.' - Уинстон Черчилль"
+LANG_POLISH         ""Nic tak nie cieszy jak chwila, gdy do ciebie strzelają bez rezultatu". (Winston Churchill)"
+LANG_CZECH          ""Nic v životě není tak radostné jako být zastřelen bez důsledků." - Winston Churchill"
+LANG_ENGLISH        ""Nothing in life is so exhilarating as to be shot at without result." - Winston Churchill"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_FRENCH         ""Le succès n'est pas une fin en soi, l'échec n'est pas fatal : c'est le courage de continuer qui compte." - Winston Churchill"
+LANG_GERMAN         ""Der Erfolg ist nicht endgültig, der Fehler nicht fatal: Es ist der Mut zum Weitermachen, auf den es ankommt." - Winston Churchill"
+LANG_ITALIAN        ""Il successo non è definitivo, il fallimento non è fatale: ciò che conta è il coraggio di andare avanti." - Winston Churchill"
+LANG_SPANISH        ""El éxito no es definitivo, el fracaso no es fatídico: lo que cuenta es el valor para continuar". - Winston Churchill"
+LANG_RUSSIAN        "'Любая победа не окончательна, любое поражение не фатально: важно лишь мужество продолжить.' - Уинстон Черчилль"
+LANG_POLISH         ""Sukces nie oznacza końca, porażka nie jest ostateczna - liczy się odwaga, aby brnąć dalej". (Winston Churchill)"
+LANG_CZECH          ""Úspěch není finální, selhání je fatální: je to odvaha pokračovat, která se počítá." - Winston Churchill"
+LANG_ENGLISH        ""Success is not final, failure is not fatal: it is the courage to continue that counts." - Winston Churchill"
+
+REFERENCE           WE_SHALL_DEFEND_OUR_ISLAND
+LANG_FRENCH         ""Nous défendrons notre île, quel qu'en soit le prix, nous lutterons sur les plages, nous lutterons sur terre, nous lutterons dans les champs et les rue, nous lutterons sur les collines; jamais nous ne nous rendrons." - Winston Churchill"
+LANG_GERMAN         ""Wir müssen unsere Insel verteidigen, egal zu welchem Preis, wir müssen an den Stränden und Landezonen kämpfen, wir müssen in den Feldern und auf den Straßen kämpfen, und wir müssen auf den Hügeln kämpfen; wir werden uns nicht ergeben." - Winston Churchill"
+LANG_ITALIAN        ""Difenderemo la nostra isola a qualunque costo, combatteremo sulle spiagge, combatteremo sulle piste di atterraggio, combatteremo nei campi e nelle strade, combatteremo sulle colline: non ci arrenderemo mai." - Winston Churchill"
+LANG_SPANISH        ""Defenderemos nuestra isla, cueste lo que cueste, lucharemos en las playas, lucharemos en las zonas de aterrizaje, lucharemos en los campos y en las calles, lucharemos en las colinas; nunca nos rendiremos". - Winston Churchill"
+LANG_RUSSIAN        "'Мы защитим свой остров, чего бы это ни стоило, мы будем сражаться на побережье, на аэродромах, на полях, на улицах, в горах; мы никогда не сдадимся.' - Уинстон Черчилль"
+LANG_POLISH         ""Będziemy bronić naszej wyspy za wszelką cenę, będziemy walczyć na plażach, będziemy walczyć na lądowiskach, będziemy walczyć na polach i ulicach, będziemy walczyć na wzgórzach; nigdy się nie poddamy". (Winston Churchill)"
+LANG_CZECH          ""Budeme bránit svůj ostrov za každou cenu, budeme bojovat na pobřeží, budeme bojovat v přístavech, budeme bojovat na polích a na ulicích, budeme bojovat na horách; nikdy se nevzdáme." - Winston Churchill"
+LANG_ENGLISH        ""We shall defend our island, whatever the cost may be, we shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields and in the streets, we shall fight in the hills; we shall never surrender." - Winston Churchill"
+
+REFERENCE           WHEN_YOU_GET_TO_THE_END
+LANG_FRENCH         ""Lorsque tu arrives à la fin de la corde, fais un noeud et tiens bon." - Franklin D. Roosevelt"
+LANG_GERMAN         ""Wenn du das Ende des Seils erreichst, mach einen Knoten rein und bleib dran." - Franklin D. Roosevelt"
+LANG_ITALIAN        ""Se arrivi alla fine della corda, fai un nodo e non mollare." - Franklin D. Roosevelt"
+LANG_SPANISH        ""Cuando llegues al límite de tus fuerzas, haz acopio de lo que te reste y aguanta". - Franklin D. Roosevelt"
+LANG_RUSSIAN        "'Если веревка кончается, завяжи узел и держись.' - Франклин Д. Рузвельт"
+LANG_POLISH         ""Kiedy dotrzesz do końca liny, zawiąż węzeł i trzymaj się". (Franklin D. Roosevelt)"
+LANG_CZECH          ""Když se dostaneš na konec svého lana, uvaž se a oběs se." - Franklin D. Roosevelt"
+LANG_ENGLISH        ""When you get to the end of your rope, tie a knot and hang on." - Franklin D. Roosevelt"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_FRENCH         ""Les seules vraies victoires sont celles de la paix, pas de la guerre." - Ralph Waldo Emerson"
+LANG_GERMAN         ""Die wahren und lang währenden Siege sind die des Friedens, nicht des Krieges." - Ralph Waldo Emerson"
+LANG_ITALIAN        ""Le vittorie più vere e durature sono quelle della pace, non della guerra." - Ralph Waldo Emerson"
+LANG_SPANISH        ""Las victorias auténticas y duraderas son las de la paz, no las de la guerra". - Ralph Waldo Emerson"
+LANG_RUSSIAN        "'Настоящие победы - это победы мира, а не войны.' - Ральф Вальдо Эмерсон"
+LANG_POLISH         ""Prawdziwe i trwałe zwycięstwa osiąga się pokojem, nie wojną". (Ralph Waldo Emerson)"
+LANG_CZECH          ""Reálná a trvalá vítězství jsou ta mírová, ne ta válečná." - Ralph Waldo Emerson"
+LANG_ENGLISH        ""The real and lasting victories are those of peace, and not of war." - Ralph Waldo Emerson"
+
+REFERENCE           A_HERO_IS_NO_BRAVER_THAN
+LANG_FRENCH         ""Un héros n'est pas plus brave qu'un homme ordinaire, mais il est brave quelques minutes de plus." - Ralph Waldo Emerson"
+LANG_GERMAN         ""Der Held ist einer, der fünf Minuten länger tapfer ist als der gewöhnliche Mann." - Ralph Waldo Emerson"
+LANG_ITALIAN        ""Un eroe non è più coraggioso di un uomo comune, ma è coraggioso per cinque minuti di più." - Ralph Waldo Emerson"
+LANG_SPANISH        ""Un héroe no es más valiente que un hombre normal, pero es valiente cinco minutos más". - Ralph Waldo Emerson"
+LANG_RUSSIAN        "'Герой не храбрее обычного человека, просто его храбрость длится на пять минут больше.' - Ральф Уальдо Эмерсон"
+LANG_POLISH         ""Bohater nie jest odważniejszy niż normalny człowiek, jest tylko odważny pięć minut dłużej". (Ralph Waldo Emerson)"
+LANG_CZECH          ""Hrdina není statečnější než obyčejný muž, ale je statečnější o pět minut déle." - Ralph Waldo Emerson"
+LANG_ENGLISH        ""A hero is no braver than an ordinary man, but he is brave five minutes longer." - Ralph Waldo Emerson"
+
+REFERENCE           OUR_GREATEST_GLORY_IS
+LANG_FRENCH         ""Notre plus grande victoire n'est pas de ne jamais tomber, mais de nous relever après chaque échec." - Ralph Waldo Emerson"
+LANG_GERMAN         ""Unser größter Ruhm ist nicht, niemals zu fallen, sondern jedes Mal wieder aufzustehen." - Ralph Waldo Emerson"
+LANG_ITALIAN        ""La nostra gloria più grande non sta nel non fallire mai, ma nel risollevarci dopo un fallimento." - Ralph Waldo Emerson"
+LANG_SPANISH        ""Nuestra mayor gloria no radica en no haber caído jamás, sino en habernos levantado después de cada caída". - Ralph Waldo Emerson"
+LANG_RUSSIAN        "'Мы славны не тем, что побеждаем, а тем, что не сдаемся после поражений.' - Ральф Уальдо Эмерсон"
+LANG_POLISH         ""Naszą największą zaletą nie jest to, że nigdy nie upadamy, ale to, że zawsze potrafimy się podnieść". (Ralph Waldo Emerson)"
+LANG_CZECH          ""Naše největší sláva nikdy neustane, ale povstane pokaždé, když selžeme." - Ralph Waldo Emerson"
+LANG_ENGLISH        ""Our greatest glory is not in never failing, but in rising up every time we fail." - Ralph Waldo Emerson"
+
+REFERENCE           THE_CHARACTERISTIC_OF
+LANG_FRENCH         ""Les caractéristiques du véritable héroïsme c'est sa continuité. Tous les hommes ont des pulsions vacillantes pleines de bonne volonté. Mais quand vous avez décidé d'être héroïque restez fidèle à vous-même, et ne vous abaissez pas à vous réconcilier avec le monde. L'héroïque ne peut être commun, pas plus que le commun est héroïque." - Ralph Waldo Emerson"
+LANG_GERMAN         ""Das Charakteristikum des wahren Heldentums ist die Beständigkeit. Alle Menschen besitzen Grundzüge von Edelmut. Doch wenn du dich entschlossen hast, Großes zu vollbringen, bleib dir treu und versuch nicht, dich mit der Welt abzufinden. Der Held kann nicht der Normalbürger sein, und auch der Normalbürger nicht der Held." - Ralph Waldo Emerson"
+LANG_ITALIAN        ""La caratteristica di un autentico eroe è la sua perseveranza. Tutti gli uomini hanno impulsi estemporanei, sussulti di generosità, ma se decidete di essere grandi, tenete fede a voi stessi e non cercate di riconciliarvi con il mondo. L'eroico non può essere comune, né il comune può essere eroico." - Ralph Waldo Emerson"
+LANG_SPANISH        ""La característica del auténtico heroísmo es la persistencia. Todos los hombres tienen impulsos erráticos, momentos puntuales de generosidad. Pero cuando has decidido ser grande, cumple contigo mismo y no trates de reconciliarte con el mundo. El heroico no puede ser común, ni el común heroico". - Ralph Waldo Emerson"
+LANG_RUSSIAN        "'Истинный герой всегда следует своим принципам. Если ты решил стать героем, слушай только свое сердце и не подстраивайся под окружающий мир. Герой не может быть обыкновенным, а обыкновенный человек не может быть героем.' - Ральф Вальдо Эмерсон"
+LANG_POLISH         ""Cechą charakterystyczną bezinteresownego bohaterstwa jest upór. Każdy człowiek ma impulsy, napady i przypływy chojności. Ale kiedy postanowiłeś być wielki, powściągnij się i nie próbuj pogodzić ze światem. Bohaterstwo nie może być pospolite, a pospolitość bohaterska". (Ralph Waldo Emerson)"
+LANG_CZECH          ""Charakteristikou opravdového hrdinství je jeho vytrvalost. Všichni muži mají své impulzy, vrtochy a začátky velkorysosti. Ale pokud jsi odhodlán být velkým, vést sám sebe a nebýt slabý, zkus se smířit sám se sebou a světem. Hrdinství nemůže být běžné a také běžné nebude." - Ralph Waldo Emerson"
+LANG_ENGLISH        ""The characteristic of a genuine heroism is its persistency. All men have wandering impulses, fits and starts of generosity. But when you have resolved to be great, abide by yourself, and do not weakly try to reconcile yourself with the world. The heroic cannot be the common, nor the common the heroic." - Ralph Waldo Emerson"
+
+REFERENCE           IF_THE_OPPOSITION_DISARMS
+LANG_FRENCH         ""Si l'ennemi pose les armes, tant mieux. S'il refuse nous le désarmerons nous-même." - Joseph Staline"
+LANG_GERMAN         ""Ich weiß zwar nicht, wie der dritte Weltkrieg geführt wird. Im vierten wird jedoch wieder mit der Keule gekämpft." - Albert Einstein"
+LANG_ITALIAN        ""Se l'opposizione disarma, tanto meglio. Se rifiuta di disarmare, la disarmeremo noi." - Joseph Stalin"
+LANG_SPANISH        ""Si los adversarios se desarman, tanto mejor. Si rehúsan desarmarse, los desarmaremos nosotros". - Joseph Stalin"
+LANG_RUSSIAN        "'Если противник разоружится, хорошо. Если откажется, мы разоружим его сами.' - И. В. Сталин"
+LANG_POLISH         ""Jeśli przeciwnik złoży broń, to dobrze. Jeśli odmówi poddania się, rozbroimy go sami". (Józef Stalin)"
+LANG_CZECH          ""Pokud se opozice sama odzbrojí, je to skvělé a jedině dobře. Pokud se odmítne odzbrojit, odzbrojíme ji sami." - Josef Stalin"
+LANG_ENGLISH        ""If the opposition disarms, well and good. If it refuses to disarm, we shall disarm it ourselves." - Joseph Stalin"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_FRENCH         ""L'objet de la guerre n'est pas de mourir pour son pays, mais de faire en sorte que le salaud d'en face meure pour le sien." - Général George S. Patton"
+LANG_GERMAN         ""Das Ziel des Krieges ist es, nicht für das eigene Land zu sterben, sondern den Gegner für seines sterben zu lassen." - General George S. Patton"
+LANG_ITALIAN        ""Lo scopo della guerra non è morire per il proprio paese, bensì fare in modo che l'altro bastardo muoia per il suo." - Generale George S. Patton"
+LANG_SPANISH        ""El objeto de la guerra no es morir por tu país, sino hacer que otro cabronazo muera por el suyo". - General George S. Patton"
+LANG_RUSSIAN        "'Цель войны - не погибнуть самому за свою страну, а заставить вражеского ублюдка сделать это.' - генерал Джордж С. Паттон"
+LANG_POLISH         ""Celem wojny nie jest śmierć za ojczyznę, ale sprawienie, aby tamci skurwiele umierali za swoją". (generał George S. Patton)"
+LANG_CZECH          ""Cílem války není zemřít za svoji zem, ale přinutit ty druhé bastardy, aby padli za tu svoji." - Generál George S. Patton"
+LANG_ENGLISH        ""The object of war is not to die for your country but to make the other bastard die for his." - General George S. Patton"
+
+REFERENCE           BETTER_TO_FIGHT_FOR_SOMETHING
+LANG_FRENCH         ""Il vaut mieux se battre pour quelque chose que de vivre pour rien." - Général George S. Patton"
+LANG_GERMAN         ""Besser, für etwas zu kämpfen, als für nichts zu leben." - General George S. Patton"
+LANG_ITALIAN        ""Meglio combattere per qualcosa che vivere per niente." - Generale George S. Patton"
+LANG_SPANISH        ""Mejor luchar por algo que vivir para nada". - General George S. Patton"
+LANG_RUSSIAN        "'Лучше драться за что-то, чем жить без цели.' - генерал Джордж С. Паттон"
+LANG_POLISH         ""Lepiej walczyć za coś, niż żyć bez celu". (generał George S. Patton)"
+LANG_CZECH          ""Lepší bojovat za něco než žít pro nic." - Generál George S. Patton"
+LANG_ENGLISH        ""Better to fight for something than live for nothing." - General George S. Patton"
+
+REFERENCE           COURAGE_IS_FEAR_HOLDING
+LANG_FRENCH         ""Le courage c'est avoir peur avec une minute de retard." - Général George S. Patton"
+LANG_GERMAN         ""Tapferkeit ist Furcht, die nur eine Minute länger zurückgehalten wird." - General George S. Patton"
+LANG_ITALIAN        ""Il coraggio è la paura che tarda un minuto di più." - Generale George S. Patton"
+LANG_SPANISH        ""El coraje es el miedo contenido un minuto más". - General George S. Patton"
+LANG_RUSSIAN        "'Смелость - это страх, который держится на минуту дольше.' - генерал Джордж С. Паттон"
+LANG_POLISH         ""Odwaga to utrzymanie strachu na wodzy o jedną chwilę dłużej". (generał George S. Patton)"
+LANG_CZECH          ""Odvaha je strach trvající o minutu déle." - Generál George S. Patton"
+LANG_ENGLISH        ""Courage is fear holding on a minute longer." - General George S. Patton"
+
+REFERENCE           IF_A_MAN_DOES_HIS_BEST
+LANG_FRENCH         ""Si un homme fait de son mieux, qui y'a-t-il d'autre à attendre ?" - Général George S. Patton"
+LANG_GERMAN         ""Was kann ein Mann mehr tun, als sein Bestes geben?" - General George S. Patton"
+LANG_ITALIAN        ""Se un uomo fa del suo meglio, che altro c'è?" - Generale George S. Patton"
+LANG_SPANISH        ""Si un hombre da lo mejor de sí, ¿qué más se le puede pedir?" - General George S. Patton"
+LANG_RUSSIAN        "'Если человек делает все возможное, чего еще желать?' - генерал Джордж С. Паттон"
+LANG_POLISH         ""Jeśli człowiek robi wszystko co w jego mocy, to cóż innego może jeszcze zrobić?" (generał George S. Patton)"
+LANG_CZECH          ""Když člověk dělá, co může, co ještě víc?" - Generál George S. Patton"
+LANG_ENGLISH        ""If a man does his best, what else is there?" - General George S. Patton"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_FRENCH         ""Il est stupide et vain de pleurer les morts. Nous devrions plutôt remercier Dieu qu'ils aient vécu." - Général George S. Patton"
+LANG_GERMAN         ""Es ist töricht und falsch, die Gestorbenen zu betrauern. Wir sollten lieber Gott danken, dass diese Menschen leben durften." - General George S. Patton"
+LANG_ITALIAN        ""È assurdo e sbagliato piangere i caduti. Dovremmo piuttosto ringraziare Dio che uomini simili siano stati in vita." - Generale George S. Patton"
+LANG_SPANISH        ""Es una tontería y un error llorar a los hombres que han muerto. En su lugar, deberíamos agradecer a Dios que esos hombres hayan vivido". - General George S. Patton"
+LANG_RUSSIAN        "'Глупо и неправильно оплакивать павших. Нужно благодарить бога за то, что такие люди жили среди нас.' - генерал Джордж С. Паттон"
+LANG_POLISH         ""Głupotą i błędem jest opłakiwanie poległych. Powinniśmy raczej dziękować Bogu za to, że tacy ludzie żyli". (generał George S. Patton)"
+LANG_CZECH          ""Je pošetilé a špatné truchlit nad muži, kteří zemřeli. Raději bychom měli děkovat Bohu, že tolik mužů přežilo." - Generál George S. Patton"
+LANG_ENGLISH        ""It is foolish and wrong to mourn the men who died. Rather we should thank God that such men lived." - General George S. Patton"
+
+REFERENCE           EVERY_MANS_LIFE_ENDS
+LANG_FRENCH         ""La vie de chaque homme se termine de la même façon. C'est juste la façon dont il vécut et la façon dont il mourut qui le distingue d'un autre." - Ernest Hemingway"
+LANG_GERMAN         ""Jeder Mensch muss am Ende sterben. Es sind nur die Details, wie er gelebt hat und wie er gestorben ist, durch die er sich von anderen unterscheidet." - Ernest Hemingway"
+LANG_ITALIAN        ""La vita di ogni uomo finisce nello stesso modo. Sono i particolari del modo in cui è vissuto e in cui è morto che differenziano un uomo da un altro." - Ernest Hemingway"
+LANG_SPANISH        ""La vida de todos los hombres termina igual. Son solo los detalles de cómo vive y cómo muere lo que distingue a un hombre de otro". - Ernest Hemingway"
+LANG_RUSSIAN        "'Жизни всех людей заканчиваются одним и тем же. Люди отличаются друг от друга лишь тем, как они живут и как умирают.' - Эрнест Хемингуэй"
+LANG_POLISH         ""Życie każdego człowieka kończy się w ten sam sposób. Tylko to, jak kto żył, i sposób, w jaki umarł, odróżniają go od innych". (Ernest Hemingway)"
+LANG_CZECH          ""Každý lidský život končí stejným způsobem. Jen detail jak žil a jak zemřel odlišuje jednoho člověka od druhého." - Ernest Hemingway"
+LANG_ENGLISH        ""Every man's life ends the same way. It is only the details of how he lived and how he died that distinguish one man from another." - Ernest Hemingway"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_FRENCH         ""Toutes les guerres sont civiles, car c'est toujours l'homme contre l'homme qui répand son propre sang." - François Fénelon"
+LANG_GERMAN         ""Alle Kriege sind Bürgerkriege, denn alle Menschen sind Brüder." - Francois Fenelon"
+LANG_ITALIAN        ""Tutte le guerre sono guerre civili, perché tutti gli uomini sono fratelli." - Francois Fenelon"
+LANG_SPANISH        ""Todas las guerras son guerras civiles, porque todos los hombres son iguales". - François Fenelón"
+LANG_RUSSIAN        "'Все войны гражданские, ибо все люди братья.' - Франсуа Фенелон"
+LANG_POLISH         ""Wszystkie wojny są wojnami domowymi, ponieważ wszyscy ludzie są braćmi". (Francois Fenelon)"
+LANG_CZECH          ""Všechny války jsou občanské, neboť všichni muži jsou si bratry." - Francois Fenelon"
+LANG_ENGLISH        ""All wars are civil wars, because all men are brothers." - Francois Fenelon"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_FRENCH         ""Je n'ai jamais défendu la guerre sauf comme un moyen de faire la paix." - Ulysses S. Grant"
+LANG_GERMAN         ""Ich war nie für den Krieg, außer als Mittel zum Frieden." - Ulysses S. Grant"
+LANG_ITALIAN        ""Non sono mai stato un sostenitore della guerra, se non come mezzo per ottenere la pace." - Ulysses S. Grant"
+LANG_SPANISH        ""Nunca he abogado por la guerra, excepto como medio para la paz". - Ulysses S. Grant"
+LANG_RUSSIAN        "'Я никогда не оправдывал войну, кроме той, что ведется ради мира.' - Улисс С. Грант"
+LANG_POLISH         ""Nigdy nie byłem orędownikiem wojny, chyba że służyła ona pokojowi". (Ulysses S. Grant)"
+LANG_CZECH          ""Nikdy jsem neobhajoval válku, leda jako prostředek k míru." - Ulysses S. Grant"
+LANG_ENGLISH        ""I have never advocated war except as a means of peace." - Ulysses S. Grant"
+
+REFERENCE           WE_HAPPY_FEW_WE_BAND
+LANG_FRENCH         ""De nous, cette poignée, cette heureuse poignée d'hommes, cette fratrie/Car quiconque aujourd'hui verse son sang avec moi/Sera mon frère" - William Shakespeare, Henri V"
+LANG_GERMAN         ""Uns wenige, uns beglücktes Häuflein Brüder: Denn welcher heut sein Blut mit mir vergießt, der wird mein Bruder." - William Shakespeare, Heinrich V"
+LANG_ITALIAN        ""Noi pochi beati, noi compagnia di fratelli/ poiché colui che oggi verserà il proprio sangue con me/ sarà mio fratello." - William Shakespeare, Enrico V"
+LANG_SPANISH        ""Nos pocos, nos felices pocos, nos banda de hermanos, porque aquel que vierta su sangre conmigo será mi hermano". - William Shakespeare, Enrique V"
+LANG_RUSSIAN        "'Тот, кто сегодня кровь со мной прольет, мне станет братом: как бы ни был низок, его облагородит этот день...' - Вильям Шекспир, 'Король Генрих V'"
+LANG_POLISH         ""Nasza szczęśliwa gromada, nasza kompania braci./Bo ten, kto dziś ze mną krew przelewa,/Będzie mi bratem". (William Szekspir 'Król Henryk V')"
+LANG_CZECH          ""Nás šťastných málo, my bratrstvo neohrožených. Protože On, který prolil svoji krev s mojí, měl by mi být bratrem." - William Shakespeare, Král Jindřich V"
+LANG_ENGLISH        ""We happy few, we band of brothers/For he today that sheds his blood with me/Shall be my brother." - William Shakespeare, King Henry V"
+
+REFERENCE           COWARDS_DIE_MANY_TIMES
+LANG_FRENCH         ""Les lâches meurent plusieurs fois avant leur mort ; le brave ne goûte jamais la mort qu'une fois." - William Shakespeare, Jules César"
+LANG_GERMAN         ""Der Feigling stirbt tausend Tode, der Held aber nur einen." - William Shakespeare, Julius Caesar"
+LANG_ITALIAN        ""I codardi muoiono molte volte prima della morte, i valorosi muoiono soltanto una volta." - William Shakespeare, Giulio Cesare"
+LANG_SPANISH        ""Los cobardes mueren muchas veces antes de su muerte. El valiente saborea la muerte una única vez". - William Shakespeare, Julio César"
+LANG_RUSSIAN        "'Трус и до смерти часто умирает; но смерть лишь раз изведывает храбрый.' - Шекспир, 'Юлий Цезарь'"
+LANG_POLISH         ""Tchórze giną wiele razy zanim umrą; odważni zaznają śmierci tylko raz". (William Szekspir 'Juliusz Cezar')"
+LANG_CZECH          ""Zbabělci zemřou častokrát před svojí smrtí; Chrabrý nikdy neochutná smrt než jednou." - William Shakespeare, Julius Caesar"
+LANG_ENGLISH        ""Cowards die many times before their deaths; The valiant never taste of death but once." - William Shakespeare, Julius Caesar"
+
+REFERENCE           NEVER_INTERRUPT_YOUR
+LANG_FRENCH         ""N'interrompez jamais un ennemi qui est en train de faire une erreur." - Napoléon Bonaparte"
+LANG_GERMAN         ""Unterbrich niemals deinen Feind, während er einen Fehler begeht." - Napoleon Bonaparte"
+LANG_ITALIAN        ""Non interrompere mai il tuo nemico quando sta commettendo un errore." - Napoleone Bonaparte"
+LANG_SPANISH        ""Nunca interrumpas a tu enemigo cuando esté cometiendo un error". - Napoleón Bonaparte"
+LANG_RUSSIAN        "'Никогда не мешайте противнику, когда он совершает ошибку.' - Наполеон Бонапарт"
+LANG_POLISH         ""Nigdy nie przeszkadzaj przeciwnikowi, kiedy popełnia błąd". (Napoleon Bonaparte)"
+LANG_CZECH          ""Nikdy se nesnaž přerušovat nepřítele, když činí chybu." - Napoleon Bonaparte"
+LANG_ENGLISH        ""Never interrupt your enemy when he is making a mistake." - Napoleon Bonaparte"
+
+REFERENCE           THERE_ARE_ONLY_TWO_FORCES
+LANG_FRENCH         "Il n'y a que deux puissances au monde, le sabre et l'esprit: à la longue, le sabre est toujours vaincu par l'esprit. - Napoléon Bonaparte"
+LANG_GERMAN         ""Es gibt nur zwei Kräfte in der Welt, das Schwert und den Geist. Am Ende wird immer das Schwert vom Geiste besiegt." - Napoleon Bonaparte"
+LANG_ITALIAN        ""Nel mondo ci sono soltanto due forze, la spada e lo spirito. Alla lunga la spada viene sempre vinta dallo spirito." - Napoleone Bonaparte"
+LANG_SPANISH        ""Solo hay dos fuerzas en el mundo, la espada y el espíritu. A largo plazo, la espada será siempre conquistada por el espíritu". - Napoleón Bonaparte"
+LANG_RUSSIAN        "'В этом мире существуют только сила меча и сила духа. Сила духа всегда выходит победителем.' - Наполеон Бонапарт"
+LANG_POLISH         ""Na świecie istnieją tylko dwie siły, miecz i duch. Na dłuższą metę duch zawsze pokona miecz". (Napoleon Bonaparte)"
+LANG_CZECH          ""Existují jen dvě síly na světě, meč a duch. Nakonec je meč vždy poražen duchem." - Napoleon Bonaparte"
+LANG_ENGLISH        ""There are only two forces in the world, the sword and the spirit. In the long run the sword will always be conquered by the spirit." - Napoleon Bonaparte"
+
+REFERENCE           THERE_WILL_ONE_DAY_SPRING
+LANG_FRENCH         ""Il y aura un jour, à l'apogée de la science, une machine ou une force si effrayante dans son potentiel, si absolument terrifiante, que l'homme, le soldat, lui qui torture et meurt pour infliger souffrance et mort, sera subjugué, et abandonnera alors la guerre pour toujours." - Thomas A. Edison"
+LANG_GERMAN         ""Eines Tages wird die Wissenschaft eine Maschine oder Kraft erfinden, die derart schrecklich und beängstigend ist, dass selbst der Mensch, der Kämpfer, der Folter und Tod nicht scheut, um andere zu foltern und zu töten, sich für immer vom Krieg abwenden wird." - Thomas A. Edison"
+LANG_ITALIAN        ""Un giorno scaturirà dalla mente della scienza una macchina o una forza talmente spaventosa nella sua potenzialità, così assolutamente terribile che perfino l'uomo, il combattente, colui che è disposto a sfidare la tortura e la morte per infliggere la tortura e la morte, sarà atterrito e allora abbandonerà per sempre la guerra." - Thomas A. Edison"
+LANG_SPANISH        ""Un día surgirá del cerebro de la ciencia una máquina o fuerza tan temible y terrorífica, que hasta el hombre, el guerrero, dispuesto a soportar muerte y tortura para infligir muerte y tortura, se horrorizará y abandonará la guerra por siempre". - Thomas A. Edison"
+LANG_RUSSIAN        "'Однажды ученый создаст машину или силу, вселяющую в людей такой ужас, что даже тот, кто привык убивать и разрушать, придет в смятение, и так на земле прекратятся войны.' - Томас А. Эдисон"
+LANG_POLISH         ""Kiedyś naukowy umysł stworzy broń o tak przerażającym potencjale, tak potworną, że nawet człowiek, wojownik, który mierzy się z torturami i śmiercią, aby tortury i śmierć zadawać, przerazi się i na zawsze zaniecha wojen". (Thomas A. Edison)"
+LANG_CZECH          ""Jednoho dne vznikne stroj nebo síla, tak strašná ve své podstatě, tak absolutně hrozná, že dokonce i muž, bojovník, který si troufá mučit a zabíjet za účelem způsobení utrpení a smrti, se zděsí, a tak navždy zanechá války." - Thomas A. Edison"
+LANG_ENGLISH        ""There will one day spring from the brain of science a machine or force so fearful in its potentialities, so absolutely terrifying, that even man, the fighter, who will dare torture and death in order to inflict torture and death, will be appalled, and so abandon war forever." - Thomas A. Edison"
+
+REFERENCE           THERE_ARE_NO_ATHEISTS
+LANG_FRENCH         ""'Il n'y a pas d'athées dans les bunkers' n'est pas un argument contre les athées, c'est un argument contre les bunkers." - James Morrow"
+LANG_GERMAN         ""'Es gibt keine Atheisten in Schützenlöchern' ist kein Argument gegen den Atheismus, es ist ein Argument gegen Schützenlöcher." - James Morrow"
+LANG_ITALIAN        ""'Non ci sono atei nelle buche' non è un argomento contro l'ateismo, è un argomento contro le buche." - James Morrow"
+LANG_SPANISH        """No hay ateos en las trincheras" no es un argumento contra el ateísmo, es un argumento contra las trincheras". - James Morrow"
+LANG_RUSSIAN        "'В окопе любой станет верующим' - эта фраза не о том, что плохо быть неверующим, а о том, что плохо лежать в окопах.' - Джеймс Морроу"
+LANG_POLISH         ""'W okopach nie ma ateistów'" - to nie argument przeciwko ateizmowi, to argument przeciwko okopom". (James Morrow)"
+LANG_CZECH          ""V zákopech nejsou žádní ateisté - to není argument proti ateistům, je to argument proti zákopům." - James Morrow"
+LANG_ENGLISH        """There are no atheists in foxholes" isn't an argument against atheism, it's an argument against foxholes." - James Morrow"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_FRENCH         ""Si nous n'achevons pas la guerre, elle nous achèvera." - H. G. Wells"
+LANG_GERMAN         ""Wenn wir dem Krieg kein Ende bereiten, wird er uns eines bereiten." - H. G. Wells"
+LANG_ITALIAN        ""Se non poniamo fine alla guerra, la guerra porrà fine a noi." - H. G. Wells"
+LANG_SPANISH        ""Si no terminamos con la guerra, la guerra terminará con nosotros". - H. G. Wells"
+LANG_RUSSIAN        "'Если мы не прикончим войну, война прикончит нас.' - Г. Уэллс"
+LANG_POLISH         ""Jeśli my nie skończymy z wojną, wojna skończy z nami". (Herbert George Wells)"
+LANG_CZECH          ""Pokud neukončíme válku, válka ukončí nás." - H. G. Wells"
+LANG_ENGLISH        ""If we don't end war, war will end us." - H. G. Wells"
+
+REFERENCE           LIVE_AS_BRAVE_MEN_AND
+LANG_FRENCH         "" Vis comme un homme brave ; et si la fortune t'es contraire, affronte-la avec un coeur empli de courage." Cicéron"
+LANG_GERMAN         ""Lebe als tapferer Mensch; und wenn sich das Schicksal gegen dich wendet, begegne ihm mit einem tapferen Herzen." - Cicero"
+LANG_ITALIAN        ""Vivete da uomini coraggiosi e se la fortuna vi è avversa, affrontate i suoi colpi con cuori valorosi." - Cicerone"
+LANG_SPANISH        ""Vivid como hombres valientes; y si la fortuna os es adversa, afrontad sus reveses con valentía". - Cicerón"
+LANG_RUSSIAN        "'Живите, как храбрецы; и если фортуна вас невзлюбила, отважно встречайте ее удары.' - Цицерон"
+LANG_POLISH         ""Żyjcie odważnie, a jeśli los się odmieni, stawcie mu czoła z odwagą w sercu". (Cyceron)"
+LANG_CZECH          ""Žij jako statečný člověk; a pokud si tě Štěstěna nevšímá, čel jejím úderům statečným srdcem." - Cicero"
+LANG_ENGLISH        ""Live as brave men; and if fortune is adverse, front its blows with brave hearts." - Cicero"
+
+REFERENCE           COURAGE_AND_PERSEVERANCE
+LANG_FRENCH         ""Le courage et la persévérance ont un talisman magique devant lequel les difficultés disparaissent et les obstacles s’évaporent." - John Quincy Adams"
+LANG_GERMAN         ""Tapferkeit und Beharrlichkeit haben einen magischen Talisman, vor dem Schwierigkeiten verschwinden und Hindernisse sich in Luft auflösen." - John Quincy Adams"
+LANG_ITALIAN        ""Il coraggio e la perseveranza possiedono un talismano magico di fronte al quale le difficoltà scompaiono e gli ostacoli svaniscono nel nulla." - John Quincy Adams"
+LANG_SPANISH        ""El valor y la perseverancia tienen un talismán mágico, ante el que las dificultades desaparecen y los obstáculos se desvanecen en el aire". - John Quincy Adams"
+LANG_RUSSIAN        "'Смелость и упорство - волшебные талисманы, перед которымы исчезают любые трудности и препятствия.' - Джон Квинси Адамс"
+LANG_POLISH         ""Odwaga i przetrwanie mają magiczny talizman, w obliczu którego trudności znikają, a przeszkody rozpływają się w powietrzu". (John Quincy Adams)"
+LANG_CZECH          ""Odvaha a vytrvalost jsou magickým talismanem, před kterým obtíže zmizí a překážky se rozplynou." - John Quincy Adams"
+LANG_ENGLISH        ""Courage and perseverance have a magical talisman, before which difficulties disappear and obstacles vanish into air." - John Quincy Adams"
+
+REFERENCE           COURAGE_IS_BEING_SCARED
+LANG_FRENCH         ""Ton courage est mort de peur, mais il te collera à la peau de toute façon." - John Wayne"
+LANG_GERMAN         ""Tapferkeit bedeutet, sich schrecklich zu fürchten - und trotzdem aufzusatteln." - John Wayne"
+LANG_ITALIAN        ""Coraggio è essere spaventati a morte, ma montare comunque in sella." - John Wayne"
+LANG_SPANISH        ""El valor significa estar muerto de miedo, pero actuar igualmente". - John Wayne"
+LANG_RUSSIAN        "'Храбрый испугается до смерти, но продолжит бороться.' - Джон Уэйн"
+LANG_POLISH         ""Odwagą jest być śmiertelnie przerażonym, a mimo to opanować się". (John Wayne)"
+LANG_CZECH          ""Odvaha byla k smrti vystrašena - přesto se odhodlala." - John Wayne"
+LANG_ENGLISH        ""Courage is being scared to death - but saddling up anyway." - John Wayne"
+
+REFERENCE           ABOVE_ALL_THINGS_NEVER
+LANG_FRENCH         ""De toutes choses, ne soyez jamais effrayés. L'ennemi qui vous force à la retraite a lui-même peur de vous à ce moment là." - André Maurois"
+LANG_GERMAN         ""Hab vor allen Dingen niemals Angst. Der Feind, der dich zum Rückzug zwingen will, hat genau in diesem Moment Angst vor dir." - Andre Maurois"
+LANG_ITALIAN        ""Soprattutto, non abbiate mai paura. Il nemico che vi costringe alla ritirata ha lui stesso paura di voi in quel preciso istante." - Andre Maurois"
+LANG_SPANISH        ""Sobre todo, jamás os asustéis. El enemigo que os obliga a retiraros también está asustado de vosotros en ese preciso momento". - André Maurois"
+LANG_RUSSIAN        "'Важнее всего никогда не бояться. Когда враг заставляет вас отступать, он сам в этот момент боится вас.' - Андре Моруа"
+LANG_POLISH         ""Przede wszystkim nigdy się nie bój. Wróg, który zmusza cię do wycofania jest równie przerażony". (Andre Maurois)"
+LANG_CZECH          ""Přesto se ničeho neboj. Nepřítel, který tě nutí ustoupit, se tě v tom daném okamžiku nejvíce obává." - Andre Maurois"
+LANG_ENGLISH        ""Above all things, never be afraid. The enemy who forces you to retreat is himself afraid of you at that very moment." - Andre Maurois"
+
+REFERENCE           I_HAVE_NEVER_MADE_BUT
+LANG_FRENCH         ""J'ai toujours fait une prière à Dieu, qui est fort courte. La voici : "Mon Dieu, rendez nos ennemis bien ridicules !" Dieu m'a exaucé" - Voltaire"
+LANG_GERMAN         ""Ich habe bislang nur ein einziges kurzes Gebet zum Herrn gesprochen: 'Oh Herr, bitte mach alle meine Feinde lächerlich.' Und Gott erhörte mich." - Voltaire"
+LANG_ITALIAN        ""Ho sempre rivolto a Dio una sola preghiera, molto breve: 'Oh Signore, ridicolizza i miei nemici.' E Dio l'ha esaudita." - Voltaire"
+LANG_SPANISH        ""Una única cosa le he pedido a Dios, una nimiedad: "Oh, Señor, haz ridículos a mis enemigos". Y Dios me la concedió". - Voltaire"
+LANG_RUSSIAN        "'Я знаю лишь одну, очень короткую молитву: 'Боже, сделай моих врагов смешными.' Бог всегда ее выполняет.' - Вольтер"
+LANG_POLISH         ""Tylko raz modliłem się do Boga, krótko: 'Panie ośmiesz moich wrogów'. I Bóg mnie wysłuchał". (Voltaire)"
+LANG_CZECH          ""Nikdy jsem k Bohu nepronášel žádnou modlitbu, jen jednu velmi krátkou: 'Ó, Pane, učiň mé nepřátele pro mě posměchem.' A bůh to zařídil." - Voltaire"
+LANG_ENGLISH        ""I have never made but one prayer to God, a very short one: 'O Lord, make my enemies ridiculous.' And God granted it." - Voltaire"
+
+REFERENCE           SAFEGUARDING_THE_RIGHTS
+LANG_FRENCH         ""Protéger les droits des autres est l'accomplissement le plus beau et le plus noble d'un être humain." - Kahlil Gibran, "La voix du poète""
+LANG_GERMAN         ""Das Schützen der Rechte anderer ist die ehrenvollste und schönste Art zu sterben." - Kahlil Gibran, "The Voice of the Poet""
+LANG_ITALIAN        ""Morire difendendo i diritti degli altri è la fine più nobile e bella di un essere umano." - Kahlil Gibran, La voce del poeta"
+LANG_SPANISH        ""Salvaguardar los derechos de los demás es la meta más noble y hermosa de un ser humano". - Kahlil Gibran, "la voz del poeta""
+LANG_RUSSIAN        "'Защита прав других людей - самое благородное и прекрасное из человеческих деяний.' - Калил Гибран, 'Глас поэта'"
+LANG_POLISH         ""Ochrona praw innych ludzi jest najszlachetniejszym i najpiękniejszym zakończeniem życia człowieka". (Kahlil Gibran 'Głos poety')"
+LANG_CZECH          ""Ochrana práv druhých je nejšlechetnější a nejkrásnější konec lidského bytí." - Kahlil Gibran, Zvuk poety"
+LANG_ENGLISH        ""Safeguarding the rights of others is the most noble and beautiful end of a human being." - Kahlil Gibran, "The Voice of the Poet""
+
+REFERENCE           HE_CONQUERS_WHO_ENDURES
+LANG_FRENCH         ""Celui qui endure conquiert." - Persée"
+LANG_GERMAN         ""Der, der ausharrt, wird erobern." - Persius"
+LANG_ITALIAN        ""Conquista chi resiste." - Persio"
+LANG_SPANISH        ""Conquista el que resiste". - Persio"
+LANG_RUSSIAN        "'Тот побеждает, кто терпит.' - Персий Флакк"
+LANG_POLISH         ""Zwycięża ten, kto przetrwa". (Persjusz)"
+LANG_CZECH          ""Ovládá, kdo vytrvá." - Persius"
+LANG_ENGLISH        ""He conquers who endures." - Persius"
+
+REFERENCE           IT_IS_BETTER_TO_DIE_ON
+LANG_FRENCH         ""Mieux vaut mourir debout que vivre à genoux !" - Emiliano Zapata"
+LANG_GERMAN         ""Es ist besser, auf den Füßen zu sterben, als auf den Knien zu leben!" - Emiliano Zapata"
+LANG_ITALIAN        ""È meglio morire in piedi che vivere in ginocchio!" - Emiliano Zapata"
+LANG_SPANISH        ""Mejor morir de pie que vivir de rodillas". - Emiliano Zapata"
+LANG_RUSSIAN        "'Лучше умереть стоя, чем жить на коленях!' - Эмильяно Запата"
+LANG_POLISH         ""Lepiej umrzeć na nogach, niż żyć na kolanach!" (Emiliano Zapata)"
+LANG_CZECH          ""Je lepší zemřít na nohou než žít na kolenou!" - Emiliano Zapata"
+LANG_ENGLISH        ""It is better to die on your feet than to live on your knees!" - Emiliano Zapata"
+
+REFERENCE           YOU_KNOW_THE_REAL_MEANING
+LANG_FRENCH         ""On ne connaît le vrai sens du mot paix que si l'on a connu la guerre." - Kosovar"
+LANG_GERMAN         ""Mann lernt die wahre Bedeutung des Friedens erst dann kennen, wenn man den Krieg erlebt hat." - Kosovar"
+LANG_ITALIAN        ""Si conosce il vero significato della pace soltanto se si è passati attraverso la guerra." - un Kosovaro"
+LANG_SPANISH        ""Solamente se aprecia el verdadero valor de la paz tras haber pasado por una guerra". - Kosovar"
+LANG_RUSSIAN        "'Истинное значение мира понимаешь только благодаря войне.' - Косовар"
+LANG_POLISH         ""Wartość pokoju poznasz tylko wówczas, jeśli doświadczyłeś wojny". (mieszkaniec Kosowa)"
+LANG_CZECH          ""Pravý smysl míru poznáte, jen pokud jste prošli válkou." - Kosovar"
+LANG_ENGLISH        ""You know the real meaning of peace only if you have been through the war." - Kosovar"
+
+REFERENCE           THOSE_WHO_HAVE_LONG_ENJOYED
+LANG_FRENCH         ""Nous aimons à profiter de nos privilèges comme nous aimons à oublier que des hommes sont morts pour eux." - Franklin D. Roosevelt"
+LANG_GERMAN         ""Diejenigen, die lange genug die Privilegien genossen haben, die wir kennen, vergessen schnell, dass viele Männer sterben mussten, um sie zu bekommen." - Franklin D. Roosevelt"
+LANG_ITALIAN        ""Coloro che hanno a lungo goduto dei privilegi di cui noi godiamo, col tempo dimenticano che per conquistarli sono morti degli uomini." - Franklin D. Roosevelt"
+LANG_SPANISH        ""Aquellos que disfrutan mucho tiempo de privilegios como los que disfrutamos nosotros, acaban olvidando con el tiempo que para ganarlos tuvieron que morir hombres". - Franklin D. Roosevelt"
+LANG_RUSSIAN        "'Те, кто слишком долго пользуется правами и привилегиями, забывают, что другие люди когда-то пожертвовали ради них свои жизни.' - Франклин Д. Рузвельт"
+LANG_POLISH         ""Ci, którzy cieszyli się przywilejami tak długo jak my, zapominają, że kiedyś umierali za nie ludzie". (Franklin D. Roosevelt)"
+LANG_CZECH          ""Ti, kteří se dlouho těší ze svých privilegií, zapomínají, že lidé umírali, aby je získali." - Franklin D. Roosevelt"
+LANG_ENGLISH        ""Those who have long enjoyed such privileges as we enjoy forget in time that men have died to win them." - Franklin D. Roosevelt"
+
+REFERENCE           IN_WAR_THERE_IS_NO_SUBSTITUTE
+LANG_FRENCH         ""A la guerre, il n'y a rien qui remplace la victoire." - Général Douglas MacArthur"
+LANG_GERMAN         ""Im Krieg gibt es keinen Ersatz für den Sieg." - General Douglas MacArthur"
+LANG_ITALIAN        ""In guerra non c'è un valido surrogato per la vittoria." - Generale Douglas MacArthur"
+LANG_SPANISH        ""Nada puede reemplazar en la guerra a la victoria". - General Douglas MacArthur"
+LANG_RUSSIAN        "'В войне ничто не заменит победу.' - генерал Дуглас Мак-Артур"
+LANG_POLISH         ""Na wojnie nie istnieje substytut zwycięstwa". (generał Douglas MacArthur)"
+LANG_CZECH          ""Ve válce není žádná náhrada za vítězství." - Generál Douglas MacArthur"
+LANG_ENGLISH        ""In war there is no substitute for victory." - General Douglas MacArthur"
+
+REFERENCE           WAR_IS_A_SERIES_OF_CATASTROPHES
+LANG_FRENCH         ""La guerre est une série de catastrophes qui se terminent par une victoire." - Georges Clemenceau"
+LANG_GERMAN         ""Der Krieg ist eine Reihe von Katastrophen, die zu einem Sieg führen." - Georges Clemenceau"
+LANG_ITALIAN        ""La guerra è una serie di catastrofi che si risolve in una vittoria." - Georges Clemenceau"
+LANG_SPANISH        ""La guerra es una serie de catástrofes que desembocan en la victoria". - Georges Clemenceau"
+LANG_RUSSIAN        "'Война - это череда катастроф, которая приводит к победе.' - Жорж Клемансо"
+LANG_POLISH         ""Wojna to seria katastrof składających się na zwycięstwo". (Georges Clemenceau)"
+LANG_CZECH          ""Válka je série katastrof, které ústí ve vítězství." - Georges Clemenceau"
+LANG_ENGLISH        ""War is a series of catastrophes which result in victory." - Georges Clemenceau"
+
+
+ENDMARKER
+
+

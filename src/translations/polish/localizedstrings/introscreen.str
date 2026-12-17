@@ -1,0 +1,309 @@
+// Polish translation of CoD2 introscreen.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MOSCOW_TITLE
+LANG_POLISH         ""Szkolenie Armii Czerwonej""
+
+REFERENCE           MOSCOW_PLACE
+LANG_POLISH         "ZSRR"
+
+REFERENCE           MOSCOW_DATE
+LANG_POLISH         "17 grudnia 1941 r."
+
+REFERENCE           MOSCOW_INFO
+LANG_POLISH         "32 kilometry na zachód od Moskwy"
+
+REFERENCE           DECOYTRENCHES_TITLE
+LANG_POLISH         ""Atak dywersyjny""
+
+REFERENCE           DECOYTRENCHES_PLACE
+LANG_POLISH         "Północny Egipt"
+
+REFERENCE           DECOYTRENCHES_DATE
+LANG_POLISH         "29 października 1942 r."
+
+REFERENCE           DECOYTRENCHES_INFO
+LANG_POLISH         "40 kilometrów na południe od El Alamein"
+
+REFERENCE           DECOYTOWN_TITLE
+LANG_POLISH         ""Utrzymać linie""
+
+REFERENCE           DECOYTOWN_PLACE
+LANG_POLISH         "Północny Egipt"
+
+REFERENCE           DECOYTOWN_DATE
+LANG_POLISH         "29 października 1942 r."
+
+REFERENCE           DECOYTOWN_INFO
+LANG_POLISH         "48 kilometrów na południe od El Alamein"
+
+REFERENCE           ELALAMEIN_TITLE
+LANG_POLISH         ""Operacja Superładunek""
+
+REFERENCE           ELALAMEIN_PLACE
+LANG_POLISH         "Północny Egipt"
+
+REFERENCE           ELALAMEIN_DATE
+LANG_POLISH         "3 listopada 1942 r."
+
+REFERENCE           ELALAMEIN_INFO
+LANG_POLISH         "W pobliżu linii Alamein"
+
+REFERENCE           ELDABA_TITLE
+LANG_POLISH         ""Koniec początku""
+
+REFERENCE           ELDABA_PLACE
+LANG_POLISH         "Egipt, El Daba"
+
+REFERENCE           ELDABA_DATE
+LANG_POLISH         "6 listopada 1942 r."
+
+REFERENCE           ELDABA_INFO
+LANG_POLISH         "W pobliżu wybrzeża Morza Śródziemnego"
+
+REFERENCE           DEMOLITION_TITLE
+LANG_POLISH         ""Wysadzanie""
+
+REFERENCE           DEMOLITION_PLACE
+LANG_POLISH         "ZSRR, Stalingrad"
+
+REFERENCE           DEMOLITION_DATE
+LANG_POLISH         "2 grudnia 1942 r."
+
+REFERENCE           DEMOLITION_INFO
+LANG_POLISH         "Trzy przecznice na północ od stacji Sołecznaja"
+
+REFERENCE           TANKHUNT_INFO
+LANG_POLISH         "13:00"
+
+REFERENCE           TANKHUNT_TITLE
+LANG_POLISH         ""Naprawa przewodu""
+
+REFERENCE           TANKHUNT_PLACE
+LANG_POLISH         "ZSRR, Stalingrad"
+
+REFERENCE           TANKHUNT_DATE
+LANG_POLISH         "8 grudnia 1942 r."
+
+REFERENCE           TRAINYARD_TITLE
+LANG_POLISH         ""Rurociąg""
+
+REFERENCE           TRAINYARD_PLACE
+LANG_POLISH         "ZSSR, Stalingrad"
+
+REFERENCE           TRAINYARD_DATE
+LANG_POLISH         "8 grudnia 1942 r."
+
+REFERENCE           TRAINYARD_INFO
+LANG_POLISH         "200 metrów na wschód od stacji kolejowej nr 1 "
+
+REFERENCE           DOWNTOWN_ASSAULT_TITLE
+LANG_POLISH         ""Atak o świcie""
+
+REFERENCE           DOWNTOWN_ASSAULT_PLACE
+LANG_POLISH         "ZSRR, Stalingrad"
+
+REFERENCE           DOWNTOWN_ASSAULT_DATE
+LANG_POLISH         "15 stycznia 1943 r."
+
+REFERENCE           DOWNTOWN_ASSAULT_INFO
+LANG_POLISH         "15:00"
+
+REFERENCE           CITYHALL_TITLE
+LANG_POLISH         ""Ratusz""
+
+REFERENCE           CITYHALL_PLACE
+LANG_POLISH         "ZSRR, Stalingrad"
+
+REFERENCE           CITYHALL_DATE
+LANG_POLISH         "15 stycznia 1943 r."
+
+REFERENCE           CITYHALL_INFO
+LANG_POLISH         "14:20"
+
+REFERENCE           DOWNTOWN_SNIPER_TITLE
+LANG_POLISH         ""Towarzysz snajper""
+
+REFERENCE           DOWNTOWN_SNIPER_PLACE
+LANG_POLISH         "ZSRR, Stalingrad"
+
+REFERENCE           DOWNTOWN_SNIPER_DATE
+LANG_POLISH         "15 stycznia 1943 r."
+
+REFERENCE           DOWNTOWN_SNIPER_INFO
+LANG_POLISH         "16.30"
+
+REFERENCE           TOUJANE_RIDE_TITLE
+LANG_POLISH         ""Przytłoczeni liczebnością i uzbrojeniem""
+
+REFERENCE           TOUJANE_RIDE_PLACE
+LANG_POLISH         "Tunezja, Toujane"
+
+REFERENCE           TOUJANE_RIDE_DATE
+LANG_POLISH         "10 marca 1943 r."
+
+REFERENCE           TOUJANE_RIDE_INFO
+LANG_POLISH         "18:00"
+
+REFERENCE           TOUJANE_TITLE
+LANG_POLISH         ""Odzyskiwanie straconej ziemi""
+
+REFERENCE           TOUJANE_PLACE
+LANG_POLISH         "Tunezja, Toujane"
+
+REFERENCE           TOUJANE_DATE
+LANG_POLISH         "11 marca 1943 r."
+
+REFERENCE           TOUJANE_INFO
+LANG_POLISH         "11:00"
+
+REFERENCE           MATMATA_TITLE
+LANG_POLISH         ""Atak na Matmate""
+
+REFERENCE           MATMATA_PLACE
+LANG_POLISH         "Tunezja, Matmata"
+
+REFERENCE           MATMATA_DATE
+LANG_POLISH         "30 marca 1943 r."
+
+REFERENCE           LIBYA_TITLE
+LANG_POLISH         ""Szarża Crusaderów""
+
+REFERENCE           LIBYA_PLACE
+LANG_POLISH         "Północno-zachodnia Libia"
+
+REFERENCE           LIBYA_DATE
+LANG_POLISH         "15 stycznia 1943 r."
+
+REFERENCE           LIBYA_INFO
+LANG_POLISH         "257 kilometrów na południowy-wschód od Trypolisu"
+
+REFERENCE           88RIDGE_TITLE
+LANG_POLISH         ""Grzbiet 88""
+
+REFERENCE           88RIDGE_PLACE
+LANG_POLISH         "Północno-zachodnia Libia"
+
+REFERENCE           88RIDGE_DATE
+LANG_POLISH         "19 stycznia 1943 rok"
+
+REFERENCE           88RIDGE_INFO
+LANG_POLISH         "105 kilometrów na południowy wschód od Trypolisu"
+
+REFERENCE           DUHOC_ASSAULT_TITLE
+LANG_POLISH         ""Bitwa o Pointe du Hoc""
+
+REFERENCE           DUHOC_ASSAULT_PLACE
+LANG_POLISH         "Francja, Normandia"
+
+REFERENCE           DUHOC_ASSAULT_DATE
+LANG_POLISH         "6 czerwca 1944 r."
+
+REFERENCE           DUHOC_ASSAULT_INFO
+LANG_POLISH         "5 kilometrów na zachód od plaży Omaha"
+
+REFERENCE           DUHOC_DEFEND_TITLE
+LANG_POLISH         ""Odwrót? Po prostu nacieramy w innym kierunku""
+
+REFERENCE           DUHOC_DEFEND_PLACE
+LANG_POLISH         "Francja, Normandia"
+
+REFERENCE           DUHOC_DEFEND_DATE
+LANG_POLISH         "7 czerwca 1944 r."
+
+REFERENCE           SILOTOWN_ASSAULT_TITLE
+LANG_POLISH         ""Silos""
+
+REFERENCE           SILOTOWN_ASSAULT_PLACE
+LANG_POLISH         "Francja, Beaumont-Hague"
+
+REFERENCE           SILOTOWN_ASSAULT_DATE
+LANG_POLISH         "14 lipca 1944 r."
+
+REFERENCE           BELTOT_TITLE
+LANG_POLISH         ""Jeńcy wojenni""
+
+REFERENCE           BELTOT_PLACE
+LANG_POLISH         "Francja, Beltot"
+
+REFERENCE           BELTOT_DATE
+LANG_POLISH         "11 czerwca 1944 r."
+
+REFERENCE           BELTOT_INFO
+LANG_POLISH         "29 kilometrów na wschód od Caen"
+
+REFERENCE           CROSSROADS_TITLE
+LANG_POLISH         ""Skrzyżowanie""
+
+REFERENCE           CROSSROADS_PLACE
+LANG_POLISH         "Francja, Anctoville"
+
+REFERENCE           CROSSROADS_DATE
+LANG_POLISH         "12 czerwca 1944 r."
+
+REFERENCE           CROSSROADS_INFO
+LANG_POLISH         "27 kilometrów na wschód od Caen"
+
+REFERENCE           NEWVILLERS_TITLE
+LANG_POLISH         ""Tygrys""
+
+REFERENCE           NEWVILLERS_PLACE
+LANG_POLISH         "Francja, St. Louet"
+
+REFERENCE           NEWVILLERS_DATE
+LANG_POLISH         "12 czerwca 1944 r."
+
+REFERENCE           NEWVILLERS_INFO
+LANG_POLISH         "24 kilometry na wschód od Caen"
+
+REFERENCE           BREAKOUT_TITLE
+LANG_POLISH         ""Kwadrat brygady""
+
+REFERENCE           BREAKOUT_PLACE
+LANG_POLISH         "Francja, Amaye sur Seulles"
+
+REFERENCE           BREAKOUT_DATE
+LANG_POLISH         "14 czerwca 1944 r."
+
+REFERENCE           BERGSTEIN_TITLE
+LANG_POLISH         ""W pobliżu wzgórza 400""
+
+REFERENCE           BERGSTEIN_PLACE
+LANG_POLISH         "Niemcy, Bergstein"
+
+REFERENCE           BERGSTEIN_DATE
+LANG_POLISH         "6 grudnia 1944 r."
+
+REFERENCE           HILL400_ASSAULT_TITLE
+LANG_POLISH         ""Rangersi przodem""
+
+REFERENCE           HILL400_ASSAULT_PLACE
+LANG_POLISH         "Niemcy, Bergstein"
+
+REFERENCE           HILL400_ASSAULT_DATE
+LANG_POLISH         "7 grudnia 1944 r."
+
+REFERENCE           HILL400_ASSAULT_INFO
+LANG_POLISH         "U podnóża wzgórza 400"
+
+REFERENCE           HILL400_DEFEND_TITLE
+LANG_POLISH         ""Bitwa o Wzgórze 400""
+
+REFERENCE           HILL400_DEFEND_PLACE
+LANG_POLISH         "Niemcy, Bergstein"
+
+REFERENCE           HILL400_DEFEND_DATE
+LANG_POLISH         "8 grudnia 1944 r."
+
+REFERENCE           RHINE_TITLE
+LANG_POLISH         ""Przeprawa przez Ren""
+
+REFERENCE           RHINE_PLACE
+LANG_POLISH         "Niemcy, Wallendar"
+
+REFERENCE           RHINE_DATE
+LANG_POLISH         "24 marca 1945 r."
+
+ENDMARKER

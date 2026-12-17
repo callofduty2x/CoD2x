@@ -13,17 +13,35 @@ dvar_t* com_freezeWatch = NULL;
 HANDLE crash_watchdogThreadHandle = NULL;
 volatile DWORD freeze_lastHeartbeat = 0;   // Updated by the main thread
 volatile bool freeze_exitThread = false;
+volatile bool freeze_errorDialog = false;   // A fatal error message box is open (the game exits after it), the game is not frozen
 
-extern volatile int exception_processCrashed;
+
+/** Called before a fatal error message box is shown (the game exits after it). The threads wait for the user, it is not a freeze. */
+void freeze_errorDialogShown() {
+    freeze_errorDialog = true;
+}
+
+extern volatile long exception_processCrashed;
 extern volatile bool hotreload_requested;
 
 
 DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
     (void)lpParameter; // Unused parameter.
     thread_setName(GetCurrentThread(), L"CoD2x FreezeWatchdog");
-    while (!freeze_exitThread && !exception_processCrashed && !hotreload_requested && !com_errorEntered) {
+    while (!freeze_exitThread && !exception_processCrashed && !hotreload_requested) {
 
         Sleep(1000);
+
+        // The user reads a fatal error message box (DirectX error), the game exits after it
+        if (freeze_errorDialog)
+            continue;
+
+        // An error is being handled (Com_Error): ERR_DROP clears it again and the game continues, so the watchdog keeps running,
+        // only the time of the error is not counted as a freeze
+        if (com_errorEntered) {
+            freeze_lastHeartbeat = GetTickCount();
+            continue;
+        }
 
         DWORD currentTime = GetTickCount();
         if (currentTime - freeze_lastHeartbeat > DEBUG_RELEASE(20000, 12000)) {
@@ -33,22 +51,35 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
                 continue;
             }
 
+            // The game crashed, it is not a freeze
+            exception_waitIfCrashed();
+
+            // Save and send the stacks of the main and render thread while the game is still frozen
+            exception_reportFreeze("Main thread did not finish a frame (freeze watchdog)", currentTime - freeze_lastHeartbeat);
+
+            // It crashed while the report was being sent
+            exception_waitIfCrashed();
+
             // Message box asking if to ignore the freeze or create dump file and exit
-            int result = MessageBox(NULL, 
-                "Call of Duty 2 has frozen.\n\nDo you want to create a diagnostic file and exit the process?", 
+            int result = MessageBox(NULL,
+                "Call of Duty 2 has frozen.\n\nDo you want to create a diagnostic file and exit the process?",
                 "Application frozen", MB_YESNO | MB_ICONERROR | MB_TOPMOST);
-            
+
             if (result == IDYES) {
-                bool ok = exception_createMiniDump(NULL);
+                char dumpPath[MAX_PATH * 2] = {0};
+                bool ok = exception_createMiniDump(NULL, 0, true, "freeze", dumpPath, sizeof(dumpPath));
                 if (ok) {
-                    MessageBox(NULL, "Diagnostic file 'CoD2MP_s.crash.dmp' saved into CoD2 folder.\nPlease send this file to the developers.",
-                        "Application frozen", MB_OK | MB_ICONINFORMATION | MB_TOPMOST);
+                    char msg[MAX_PATH * 2 + 128];
+                    snprintf(msg, sizeof(msg), "Diagnostic file was saved to:\n%s\n\nPlease send this file to the developers.", dumpPath);
+                    MessageBox(NULL, msg, "Application frozen", MB_OK | MB_ICONINFORMATION | MB_TOPMOST);
+                } else {
+                    MessageBox(NULL, "Failed to create the diagnostic file.", "Application frozen", MB_OK | MB_ICONERROR | MB_TOPMOST);
                 }
                 ExitProcess(1);
 
             } else {
                 // Ignore the freeze and wait for unfreeze
-                while ((currentTime - freeze_lastHeartbeat) > 5000 && !freeze_exitThread && !exception_processCrashed && !hotreload_requested && !com_errorEntered) {
+                while ((currentTime - freeze_lastHeartbeat) > 5000 && !freeze_exitThread && !exception_processCrashed && !hotreload_requested) {
                     Sleep(1000);
                     currentTime = GetTickCount();
                 }
@@ -71,8 +102,10 @@ void Sys_LoadingKeepAlive() {
 }
 
 
-// This function is called from GFX renderer to synchronize with the main thread 
-// Sometimes for some reason the main thread does not respond and the game freezes
+// This function is called from GFX renderer on the main thread (R_EndFrame_Internal, when the frame is not passed to the render
+// thread - r_smp_backend off or the device is lost) to take the device over from the render thread: it signals the render thread
+// and waits until it finishes its frame.
+// Sometimes for some reason the render thread does not respond and the game freezes
 void sub_004624a0()
 {
     #define data_d528a4_event (*(HANDLE*)0x00d528a4)
@@ -100,16 +133,49 @@ void sub_004624a0()
     // Wait for the third event, but with finite timeout
     DWORD wait = WaitForSingleObject(data_d528ec, 4000);
 
+    // The render thread is not frozen while it shows a fatal error message box (DirectX error, the game exits after it) - keep waiting
+    while (wait == WAIT_TIMEOUT && freeze_errorDialog)
+        wait = WaitForSingleObject(data_d528ec, 1000);
+
     if (wait == WAIT_OBJECT_0)
         return;
 
     if (wait == WAIT_TIMEOUT) {
-        showErrorMessage("Error", "Call of Duty 2 has frozen.\n\nThe main thread did not respond within 5 seconds\n\nCoD2x will try to restart the game.");
+        // The render thread does not respond because the game crashed (its crash dialog is open), it is not a freeze
+        exception_waitIfCrashed();
+
+        // Save and send the stacks of the main and render thread while the main thread is still stuck
+        exception_reportFreeze("Main thread timed out waiting for the render thread", 4000);
+
+        showErrorMessage("Error", "Call of Duty 2 has frozen.\n\nThe render thread did not respond within 4 seconds\n\nCoD2x will try to restart the game.");
 
         // call 0040d780    char* vid_restart_cmd()
         ASM_CALL(RETURN_VOID, 0x0040d780, 0);
     }
     // CoD2x end
+}
+
+
+// Stack reserved for the render thread (r_smp_backend).
+// The engine creates the thread with the default stack size of CoD2MP_s.exe, which its PE header sets to only 64 KB.
+// That is enough for the game, but not for code injected into its Present: the OBS game capture hook creates a D3D11
+// device there (shared texture capture of D3D9), and the NVIDIA driver needs more than 56 KB of stack for it
+// (nvwgf2um OpenAdapter10_2). The render thread overflowed its stack as soon as OBS hooked the game.
+// 1 MB is the default of most Windows programs; the stack is only reserved, the memory is committed as it is used.
+#define FREEZE_RENDER_THREAD_STACK  (1024 * 1024)
+
+// 004623f0    void R_CreateRenderThread()
+// 00462448    ff1514325900    call dword [CreateThread]    (the only CreateThread call of the exe)
+static HANDLE WINAPI freeze_createRenderThread(LPSECURITY_ATTRIBUTES threadAttributes, SIZE_T stackSize,
+    LPTHREAD_START_ROUTINE startAddress, LPVOID parameter, DWORD creationFlags, LPDWORD threadId)
+{
+    // CoD2x: reserve a bigger stack than the 64 KB default of the exe (the engine passes 0 = default)
+    if (stackSize < FREEZE_RENDER_THREAD_STACK) {
+        stackSize = FREEZE_RENDER_THREAD_STACK;
+        creationFlags |= STACK_SIZE_PARAM_IS_A_RESERVATION;
+    }
+    // CoD2x: End
+    return CreateThread(threadAttributes, stackSize, startAddress, parameter, creationFlags, threadId);
 }
 
 
@@ -173,5 +239,9 @@ void freeze_patch() {
 
     //00410247  c78424e0010000a0244600  mov     dword [esp+0x1e0 {cod2_funcs[0x1d4].d}], waitForMainThread?
     patch_int32(0x00410247 + 7, (unsigned int)sub_004624a0);
+
+    // Render thread with a bigger stack: "call dword [CreateThread]" (6 bytes) -> "call freeze_createRenderThread; nop"
+    patch_call(0x00462448, (unsigned int)freeze_createRenderThread); // in R_CreateRenderThread
+    patch_nop(0x0046244d, 1);
 }
 

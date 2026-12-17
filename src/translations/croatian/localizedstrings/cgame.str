@@ -1,0 +1,138 @@
+// Croatian translation of CoD2 cgame.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_CROATIAN       "Kao promatrač ne možeš koristiti glasovni chat."
+
+REFERENCE           SPECTATOR
+LANG_CROATIAN       "PROMATRAČ"
+
+REFERENCE           COMPLAINTFILED
+LANG_CROATIAN       "Tvoja prijava je zaprimljena"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_CROATIAN       "Prijava odbačena"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_CROATIAN       "Domaćina servera nije moguće prijaviti"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_CROATIAN       "Ubio te domaćin servera, tvoj suigrač"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_CROATIAN       "Prijaviti igrača &&1 zbog ubijanja suigrača?"
+
+REFERENCE           PRESSYESNO
+LANG_CROATIAN       "DA: '&&1', NE: '&&2'"
+
+REFERENCE           VOTE
+LANG_CROATIAN       "GLASANJE"
+
+REFERENCE           YES
+LANG_CROATIAN       "DA"
+
+REFERENCE           NO
+LANG_CROATIAN       "NE"
+
+REFERENCE           FOLLOWING
+LANG_CROATIAN       "praćenje"
+
+REFERENCE           YOUKILLED
+LANG_CROATIAN       "Ubio si: &&1"
+
+REFERENCE           TEAMMATE
+LANG_CROATIAN       "SUIGRAČ"
+
+REFERENCE           UNKNOWN
+LANG_CROATIAN       "nepoznato"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_CROATIAN       "Ciljevi misije"
+
+REFERENCE           PAUSED
+LANG_CROATIAN       "Pauzirano"
+
+REFERENCE           PLAYERRENAMES
+LANG_CROATIAN       "promijenio je ime u"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_CROATIAN       "Veza je prekinuta"
+
+REFERENCE           SB_PLAYER
+LANG_CROATIAN       "Igrača: &&1"
+
+REFERENCE           SB_PLAYERS
+LANG_CROATIAN       "Igrača: &&1"
+
+REFERENCE           SPECTATORS
+LANG_CROATIAN       "Promatrači"
+
+REFERENCE           SB_SCORE
+LANG_CROATIAN       "Bodovi"
+
+REFERENCE           SB_DEATHS
+LANG_CROATIAN       "Smrti"
+
+REFERENCE           FOR
+LANG_CROATIAN       "za"
+
+REFERENCE           DIED
+LANG_CROATIAN       "je poginuo"
+
+REFERENCE           MELEE
+LANG_CROATIAN       "udarac"
+
+REFERENCE           SUICIDE
+LANG_CROATIAN       "samoubojstvo"
+
+REFERENCE           FALLING
+LANG_CROATIAN       "pad"
+
+REFERENCE           CRUSH
+LANG_CROATIAN       "zgnječen"
+
+REFERENCE           DROWN
+LANG_CROATIAN       "utapanje"
+
+REFERENCE           SLIME
+LANG_CROATIAN       "sluz"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_CROATIAN       "Čekanje da server učita novu mapu"
+
+REFERENCE           HEAD_SHOT
+LANG_CROATIAN       "pogodak u glavu"
+
+REFERENCE           PRONE_BLOCKED
+LANG_CROATIAN       "Ovdje ne možeš leći"
+
+REFERENCE           HEALTH
+LANG_CROATIAN       "Zdravlje"
+
+REFERENCE           LISTENSERVER
+LANG_CROATIAN       "Lokalni server"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_CROATIAN       "Ovo oružje nema drugi način paljbe."
+
+REFERENCE           YOUWEREKILLED
+LANG_CROATIAN       "Ubio te: &&1"
+
+REFERENCE           NOW_SAVING
+LANG_CROATIAN       "Spremanje..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_CROATIAN       "Spremi i izađi"
+
+REFERENCE           SAVE_WARNING
+LANG_CROATIAN       "Ako sada spremiš, izgubit ćeš sav napredak \nod zadnje kontrolne točke. \n\nNastaviti sa spremanjem?"
+
+REFERENCE           RESTART_WARNING
+LANG_CROATIAN       "Ako sada ponovno pokreneš, izgubit ćeš \nsav napredak koji si ostvario \nu ovoj misiji\n\nNastaviti s ponovnim pokretanjem?"
+
+REFERENCE           SAVE_VICTORY
+LANG_CROATIAN       "Želiš li spremiti napredak u igri?"
+
+ENDMARKER

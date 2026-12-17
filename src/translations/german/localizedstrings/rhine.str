@@ -1,0 +1,21 @@
+// German translation of CoD2 rhine.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           EXPLOSIVIES_PLANTED
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+
+REFERENCE           OBJECTIVE_SECURE
+LANG_GERMAN         "Sichern Sie die Stadt Vallendar."
+
+REFERENCE           OBJECTIVE_ELIMINATE
+LANG_GERMAN         "Eliminieren Sie die Artilleriemannschaften [&&1 übrig]."
+
+REFERENCE           OBJECTIVE_TANKS
+LANG_GERMAN         "Verfolgen und zerstören Sie die Tiger-Panzer [&&1 übrig]."
+
+REFERENCE           OBJECTIVE_ASSEMBLE
+LANG_GERMAN         "Treffen Sie sich am Sammelpunkt."
+
+ENDMARKER

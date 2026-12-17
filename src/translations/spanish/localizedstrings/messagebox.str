@@ -1,0 +1,42 @@
+// Spanish translation of CoD2 messagebox.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LOW_DESKTOP_COLOR_DEPTH
+LANG_SPANISH        "Baja calidad de color de la pantalla"
+
+REFERENCE           IT_IS_HIGHLY_UNLIKELY
+LANG_SPANISH        "Es poco probable que el juego pueda inicializarse correctamente con la actual calidad de color de la pantalla. Elige "Aceptar" para intentarlo igualmente. Elige "Cancelar" para abandonar."
+
+REFERENCE           LOW_MEMORY
+LANG_SPANISH        "Memoria escasa"
+
+REFERENCE           IT_LOOKS_LIKE_YOU_ARE
+LANG_SPANISH        "Parece que dispones de poca memoria virtual, lo que puede hacer que el juego se ralentice e incluso se detenga por completo. Es sumamente recomendable que cierres algunos programas antes de ejecutar Call of Duty. ¿Deseas ejecutarlo igualmente?"
+
+REFERENCE           RECOMMENDED_SETTINGS
+LANG_SPANISH        "Ajustes recomendados actualizados"
+
+REFERENCE           THE_RECOMMENDED_SETTINGS
+LANG_SPANISH        "Los ajustes recomendados han cambiado desde la última vez que jugaste a Call of Duty. ¿Quieres que el juego se configure automáticamente para aprovechar los nuevos ajustes? Es la opción recomendada para la mayoría de usuarios. Cambiará los ajustes del sistema, pero no los controles."
+
+REFERENCE           HARDWARE_CHANGE_DETECTED
+LANG_SPANISH        "Detectado cambio de hardware"
+
+REFERENCE           YOUR_COMPUTER_APPEARS
+LANG_SPANISH        "El ordenador parece haber cambiado desde la última vez que jugaste a Call of Duty. ¿Quieres que el juego se configure automáticamente para aprovechar el nuevo hardware? Es la opción recomendada para la mayoría de usuarios. Cambiará los ajustes del sistema, pero no los controles."
+
+REFERENCE           FILE_WRITE_ERROR
+LANG_SPANISH        "Error de escritura de archivo"
+
+REFERENCE           CALL_OF_DUTY_COULDNT
+LANG_SPANISH        "Call of Duty no ha podido escribir un archivo. Puede que el disco duro esté lleno."
+
+REFERENCE           IMPROPER_QUIT_DETECTED
+LANG_SPANISH        "Detectada salida inadecuada"
+
+REFERENCE           IT_APPEARS_THAT_CALL
+LANG_SPANISH        "Parece que Call of Duty no se cerró correctamente la última vez que estuvo en marcha. ¿Quieres ejecutar el juego en modo seguro? Es la opción recomendada para la mayoría de usuarios. Cambiará los ajustes del sistema, pero no los controles."
+
+ENDMARKER

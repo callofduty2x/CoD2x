@@ -1,0 +1,198 @@
+// German translation of CoD2 key.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OR
+LANG_GERMAN         "oder"
+
+REFERENCE           UNBOUND
+LANG_GERMAN         "Keine"
+
+REFERENCE           TAB
+LANG_GERMAN         "TAB"
+
+REFERENCE           ENTER
+LANG_GERMAN         "Eingabe"
+
+REFERENCE           ESCAPE
+LANG_GERMAN         "Esc"
+
+REFERENCE           SPACE
+LANG_GERMAN         "Leertaste"
+
+REFERENCE           BACKSPACE
+LANG_GERMAN         "Rücktaste"
+
+REFERENCE           UPARROW
+LANG_GERMAN         "Oben"
+
+REFERENCE           DOWNARROW
+LANG_GERMAN         "Unten"
+
+REFERENCE           LEFTARROW
+LANG_GERMAN         "Links"
+
+REFERENCE           RIGHTARROW
+LANG_GERMAN         "Rechts"
+
+REFERENCE           CTRL
+LANG_GERMAN         "Strg"
+
+REFERENCE           SHIFT
+LANG_GERMAN         "Umschalt"
+
+REFERENCE           CAPSLOCK
+LANG_GERMAN         "Feststellen"
+
+REFERENCE           INS
+LANG_GERMAN         "Einfg"
+
+REFERENCE           DEL
+LANG_GERMAN         "Entf"
+
+REFERENCE           PGDN
+LANG_GERMAN         "Bild ab"
+
+REFERENCE           PGUP
+LANG_GERMAN         "Bild auf"
+
+REFERENCE           HOME
+LANG_GERMAN         "Pos 1"
+
+REFERENCE           END
+LANG_GERMAN         "Ende"
+
+REFERENCE           MOUSE1
+LANG_GERMAN         "L. Maus"
+
+REFERENCE           MOUSE2
+LANG_GERMAN         "R. Maus"
+
+REFERENCE           MOUSE3
+LANG_GERMAN         "M. Maus"
+
+REFERENCE           MOUSE4
+LANG_GERMAN         "Maus 4"
+
+REFERENCE           MOUSE5
+LANG_GERMAN         "Maus 5"
+
+REFERENCE           MWHEELUP
+LANG_GERMAN         "Rad auf"
+
+REFERENCE           MWHEELDOWN
+LANG_GERMAN         "Rad ab"
+
+REFERENCE           AUX1
+LANG_GERMAN         "Aux 1"
+
+REFERENCE           AUX2
+LANG_GERMAN         "Aux 2"
+
+REFERENCE           AUX3
+LANG_GERMAN         "Aux 3"
+
+REFERENCE           AUX4
+LANG_GERMAN         "Aux 4"
+
+REFERENCE           AUX5
+LANG_GERMAN         "Aux 5"
+
+REFERENCE           AUX6
+LANG_GERMAN         "Aux 6"
+
+REFERENCE           AUX7
+LANG_GERMAN         "Aux 7"
+
+REFERENCE           AUX8
+LANG_GERMAN         "Aux 8"
+
+REFERENCE           AUX9
+LANG_GERMAN         "Aux 9"
+
+REFERENCE           AUX10
+LANG_GERMAN         "Aux 10"
+
+REFERENCE           AUX11
+LANG_GERMAN         "Aux 11"
+
+REFERENCE           AUX12
+LANG_GERMAN         "Aux 12"
+
+REFERENCE           AUX13
+LANG_GERMAN         "Aux 13"
+
+REFERENCE           AUX14
+LANG_GERMAN         "Aux 14"
+
+REFERENCE           AUX15
+LANG_GERMAN         "Aux 15"
+
+REFERENCE           AUX16
+LANG_GERMAN         "Aux 16"
+
+REFERENCE           KP_HOME
+LANG_GERMAN         "ZB Pos 1"
+
+REFERENCE           KP_UPARROW
+LANG_GERMAN         "ZB Oben"
+
+REFERENCE           KP_PGUP
+LANG_GERMAN         "ZB Unten"
+
+REFERENCE           KP_LEFTARROW
+LANG_GERMAN         "ZB Links"
+
+REFERENCE           KP_5
+LANG_GERMAN         "ZB 5"
+
+REFERENCE           KP_RIGHTARROW
+LANG_GERMAN         "ZB Rechts"
+
+REFERENCE           KP_END
+LANG_GERMAN         "ZB Ende"
+
+REFERENCE           KP_DOWNARROW
+LANG_GERMAN         "ZB Unten"
+
+REFERENCE           KP_PGDN
+LANG_GERMAN         "ZB Bild ab"
+
+REFERENCE           KP_ENTER
+LANG_GERMAN         "ZB Enter"
+
+REFERENCE           KP_INS
+LANG_GERMAN         "ZB Einfg"
+
+REFERENCE           KP_DEL
+LANG_GERMAN         "ZB Entf"
+
+REFERENCE           KP_SLASH
+LANG_GERMAN         "ZB /"
+
+REFERENCE           KP_MINUS
+LANG_GERMAN         "ZB -"
+
+REFERENCE           KP_PLUS
+LANG_GERMAN         "ZB +"
+
+REFERENCE           KP_NUMLOCK
+LANG_GERMAN         "Num"
+
+REFERENCE           KP_STAR
+LANG_GERMAN         "ZB *"
+
+REFERENCE           KP_EQUALS
+LANG_GERMAN         "ZB ="
+
+REFERENCE           SEMICOLON
+LANG_GERMAN         "Ö"
+
+REFERENCE           COMMAND
+LANG_GERMAN         "Befehl"
+
+REFERENCE           USE
+LANG_GERMAN         "Benutzen"
+
+ENDMARKER

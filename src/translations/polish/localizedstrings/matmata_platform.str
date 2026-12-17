@@ -1,0 +1,12 @@
+// Polish translation of CoD2 matmata_platform.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_FLAKVEIRLING
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby użyć działka plot."
+
+REFERENCE           APPROACH_AA_GUN
+LANG_POLISH         "Podejdź do działka przeciwlotniczego i naciśnij UŻYJ [[{+activate}]]."
+
+ENDMARKER

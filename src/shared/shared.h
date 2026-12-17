@@ -38,11 +38,15 @@
     #define SERVER_MASTER_PORT 20710
     #define SERVER_UPDATE_URI "master.cod2x.me"
     #define SERVER_UPDATE_PORT 20720
+    #define SERVER_UPDATE_HTTPS_URL "https://master.cod2x.me/api/updater/check"
+    #define SERVER_VERSIONS_HTTPS_URL "https://master.cod2x.me/api/updater/versions"
 #else
     #define SERVER_MASTER_URI "127.0.0.1"
     #define SERVER_MASTER_PORT 20710
     #define SERVER_UPDATE_URI "127.0.0.1"
     #define SERVER_UPDATE_PORT 20720
+    #define SERVER_UPDATE_HTTPS_URL "http://127.0.0.1:8080/api/updater/check"
+    #define SERVER_VERSIONS_HTTPS_URL "http://127.0.0.1:8080/api/updater/versions"
 #endif
 
 
@@ -83,11 +87,19 @@
 
 int version_compare(const char *v1, const char *v2, bool* firstIsPrerelease = nullptr, bool* secondIsPrerelease = nullptr);
 void escape_string(char* buffer, size_t bufferSize, const void* data, size_t length);
+void strip_text_codes(const char* text, char* out, size_t size);
+void shared_cleanPlayerName(char* name);
+int shared_readUtf8(const uint8_t* p, uint32_t* codePoint);
+bool shared_isCutUtf8(const uint8_t* p);
+bool shared_isUtf8(const char* text);
+bool shared_replacePercentSigns(const char* text, char* out, size_t size);
+void shared_removeCutUtf8(char* text);
 uint16_t crc16_ccitt(const uint8_t* data, size_t length);
 int base64_encode(const uint8_t* input, size_t len, char* output, size_t out_size);
 int base64_decode(const char* input, uint8_t* output, size_t out_size);
 uint64_t time_utc_ms(void);
 uint64_t ticks_ms(void);
 char* time_to_iso8601(uint64_t ms_epoch, char* buf, size_t buf_size);
+char* time_iso8601_to_local(const char* iso, bool withTime, char* buf, size_t buf_size);
 #endif
 

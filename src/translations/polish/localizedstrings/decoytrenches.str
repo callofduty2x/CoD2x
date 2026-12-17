@@ -1,0 +1,42 @@
+// Polish translation of CoD2 decoytrenches.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_RENDEZVOUSBREN
+LANG_POLISH         "Spotkaj się z kapitanem Price'em w punkcie zbiórki."
+
+REFERENCE           OBJ_RENDEZVOUSDEPOT
+LANG_POLISH         "Spotkaj się z kapitanem Price'em w pobliżu składu."
+
+REFERENCE           OBJ_FLAK88
+LANG_POLISH         "Zniszcz działo plot."
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_POLISH         "Zlikwiduj punkty oporu. [Zostało: &&1]"
+
+REFERENCE           OBJ_HARDPOINTSDONE
+LANG_POLISH         "Zlikwiduj punkty oporu."
+
+REFERENCE           OBJ_DOCUMENTS
+LANG_POLISH         "Przetrząśnij bunkier w poszukiwaniu dokumentów. [Zostało: &&1]"
+
+REFERENCE           OBJ_DOCUMENTSDONE
+LANG_POLISH         "Przetrząśnij bunkier w poszukiwaniu dokumentów."
+
+REFERENCE           OBJ_STOCKPILES
+LANG_POLISH         "Zniszcz zapasy amunicji. [Zostało: &&1]"
+
+REFERENCE           OBJ_STOCKPILESDONE
+LANG_POLISH         "Zniszcz zapasy amunicji."
+
+REFERENCE           OBJ_FUELCACHES
+LANG_POLISH         "Zniszcz beczki z paliwem. [Zostało: &&1]"
+
+REFERENCE           OBJ_FUELCACHESDONE
+LANG_POLISH         "Zniszcz beczki z paliwem. "
+
+REFERENCE           HINT_NONLINEAR1
+LANG_POLISH         "Wiele złotych gwiazdek na kompasie oznacza, że możesz wybrać kolejność realizacji zadań. "
+
+ENDMARKER

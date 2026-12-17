@@ -1,0 +1,79 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in Matmata go in this file."
+
+REFERENCE           SCOUT_OBJECTIVE
+LANG_FRENCH         "Partez en reconnaissance le long de la route de Matmata vers Tunis."
+LANG_GERMAN         "Erkunden Sie die Matmata-Route nach Tunis."
+LANG_ITALIAN        "Esplora la strada da Matmata a Tunisi."
+LANG_SPANISH        "Reconoce la ruta de Matmata hacia Túnez."
+LANG_RUSSIAN        "Разведайте дорогу в Тунис через холмы Матмата."
+LANG_POLISH         "Dokonaj zwiadu na drodze z Matmaty do Tunisu."
+LANG_CZECH          "Prozkoumej cestu z Matmaty do Tunisu."
+LANG_ENGLISH        "Scout the Matmata route to Tunis."
+
+REFERENCE           CLEAR_OBJECTIVE
+LANG_FRENCH         "Assurez-vous du contrôle de la route de Matmata vers Tunis."
+LANG_GERMAN         "Sichern Sie die Matmata-Route nach Tunis."
+LANG_ITALIAN        "Sgombera la strada da Matmata a Tunisi."
+LANG_SPANISH        "Despeja la ruta de Matmata hacia Túnez."
+LANG_RUSSIAN        "Обеспечьте безопасность проезда в Тунис через холмы Матмата."
+LANG_POLISH         "Oczyść drogę z Matmata do Tunisu."
+LANG_CZECH          "Vyčisti cestu z Matmaty do Tunisu."
+LANG_ENGLISH        "Clear the Matmata route to Tunis."
+
+REFERENCE           AAGUN_OBJECTIVE
+LANG_FRENCH         "Capturez le canon antiaérien ennemi positionné dans la vieille forteresse."
+LANG_GERMAN         "Nehmen Sie die gegnerische Luftabwehr in der alten Festung ein."
+LANG_ITALIAN        "Assumi il controllo del cannone antiaereo nemico nella vecchia fortezza."
+LANG_SPANISH        "Hazte con el antiaéreo enemigo de la vieja fortaleza."
+LANG_RUSSIAN        "Захватите зенитное орудие противника в старой крепости"
+LANG_POLISH         "Zajmij nieprzyjacielskie działa przeciwlotnicze w starej fortecy."
+LANG_CZECH          "Ve staré pevnosti ukořisti nepřátelskou protileteckou zbraň."
+LANG_ENGLISH        "Capture the enemy Anti-Aircraft gun in the old fortress."
+
+REFERENCE           FLAK_OBJECTIVE
+LANG_FRENCH         "Utilisez le canon anti-aérien et éliminez le soutien aérien ennemi."
+LANG_GERMAN         "Bemannen Sie das Luftabwehrgeschütz und schneiden Sie dem Feind die Luftunterstützung ab."
+LANG_ITALIAN        "Usa il cannone antiaereo per eliminare il supporto aereo nemico."
+LANG_SPANISH        "Maneja el antiaéreo y derriba el apoyo aéreo enemigo."
+LANG_RUSSIAN        "Сбейте вражеские самолеты из зенитной установки."
+LANG_POLISH         "Obsadź działko Flakvierling i zestrzel nieprzyjacielskie wsparcie powietrzne."
+LANG_CZECH          "Použij Flak Vierling a sestřel nepřátelskou vzdušnou podporu."
+LANG_ENGLISH        "Man the Anti-Aircraft gun and take out enemy air support."
+
+REFERENCE           FAILED_TO_MAN_ANTIAIRCRAFTGUN
+LANG_FRENCH         "Vous n'avez pas abattu les avions ennemis !"
+LANG_GERMAN         "Sie haben die feindlichen Flugzeuge nicht abgeschossen!"
+LANG_ITALIAN        "Non sei riuscito ad abbattere gli aerei nemici!"
+LANG_SPANISH        "¡No has logrado derribar a los aviones enemigos!"
+LANG_RUSSIAN        "Вы не сумели захватить зенитку!"
+LANG_POLISH         "Nie udało ci się obsadzić działka przeciwlotniczego!"
+LANG_CZECH          "Nedokázal jsi sestřelit nepřátelská letadla!"
+LANG_ENGLISH        "You failed to shoot down the enemy planes!"
+
+REFERENCE           NOT_EFFECTIVE_AGAINST_INFANTRY
+LANG_FRENCH         "cette arme n'est pas efficace contre les unités d'infanterie."
+LANG_GERMAN         "Diese Waffe ist gegen Infanterie ineffektiv."
+LANG_ITALIAN        "Quest'arma non è efficace contro la fanteria."
+LANG_SPANISH        "Esta arma no es efectiva contra infantería."
+LANG_RUSSIAN        "Это оружие неэффективно против пехоты."
+LANG_POLISH         "Ta broń jest nieskuteczna przeciwko piechocie."
+LANG_CZECH          "Tato zbraň není účinná proti pěchotě."
+LANG_ENGLISH        "This weapon is not effective against infantry."
+
+
+ENDMARKER
+
+

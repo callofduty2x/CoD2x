@@ -1,0 +1,48 @@
+// Russian translation of CoD2 decoytown.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE
+LANG_RUSSIAN        "Защитите южную часть города."
+
+REFERENCE           DEFEND_THE_WEST_SIDE
+LANG_RUSSIAN        "Защитите западную часть города."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST
+LANG_RUSSIAN        "Защитите юго-западную часть города."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE
+LANG_RUSSIAN        "Защитите северную часть города."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1
+LANG_RUSSIAN        "Защитите южную часть города используя артподдержку  [&&1 осталось]"
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1
+LANG_RUSSIAN        "Защитите северную часть города используя артподдержку  [&&1 осталось]"
+
+REFERENCE           DEFEND_THE_WEST_SIDE1
+LANG_RUSSIAN        "Защитите западную часть города используя артподдержку  [&&1 осталось]"
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1
+LANG_RUSSIAN        "Защитите юго-западную частьгорода используя артподдержку  [&&1 осталось]"
+
+REFERENCE           GET_A_BETTER_VANTAGE
+LANG_RUSSIAN        "Займите более выгодную позицию на крыше."
+
+REFERENCE           TANKS_CAN_NOT_BE_HURT
+LANG_RUSSIAN        "Танки не получают повреждений от пуль и гранат."
+
+REFERENCE           FAILED_TO_DEFEND_THE
+LANG_RUSSIAN        "Немецкие войска прорвались к центру города. Задание провалено."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1DONE
+LANG_RUSSIAN        "Защитите южную часть города, используя артиллерию."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1DONE
+LANG_RUSSIAN        "Защитите северную часть города, используя артиллерию."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1DONE
+LANG_RUSSIAN        "Защитите юго-западную часть города, используя артиллерию."
+
+ENDMARKER

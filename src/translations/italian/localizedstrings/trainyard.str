@@ -1,0 +1,33 @@
+// Italian translation of CoD2 trainyard.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_REGROUP
+LANG_ITALIAN        "Raggiungi la seconda squadra alla stazione ferroviaria."
+
+REFERENCE           OBJ_CAPTUREHQ
+LANG_ITALIAN        "Conquista il centro di comando nemico nella stazione."
+
+REFERENCE           OBJ_DEFENDHQ
+LANG_ITALIAN        "Difendi la stazione."
+
+REFERENCE           OBJ_DESTROYTANK
+LANG_ITALIAN        "Usa le bombe adesive per distruggere i carri nemici."
+
+REFERENCE           OBJ_HARDPOINT1
+LANG_ITALIAN        "Ripulisci i depositi di rifornimenti sospetti dei nemici."
+
+REFERENCE           OBJ_HARDPOINT2
+LANG_ITALIAN        "Elimina la postazione nemica avanzata."
+
+REFERENCE           OBJ_HARDPOINT3
+LANG_ITALIAN        "Elimina la postazione d'artiglieria nemica."
+
+REFERENCE           OBJ_RENDEZVOUS
+LANG_ITALIAN        "Raggiungi i tuoi compagni."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_ITALIAN        "Più indicatori dorati sulla bussola indicano che è possibile scegliere percorsi differenti per completare questi obiettivi."
+
+ENDMARKER

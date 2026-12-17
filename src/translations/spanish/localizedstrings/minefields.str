@@ -1,0 +1,12 @@
+// Spanish translation of CoD2 minefields.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MINEDIED
+LANG_SPANISH        "Te has metido en un campo de minas y has muerto.\n¡Fíjate en las señales rojas y blancas de los campos de minas!"
+
+REFERENCE           MINEDIED_TANK
+LANG_SPANISH        "Te has metido en un campo de minas y has muerto.\n¡Fíjate en las señales rojas y blancas de los campos de minas!"
+
+ENDMARKER

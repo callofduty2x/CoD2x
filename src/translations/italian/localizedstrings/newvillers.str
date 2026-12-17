@@ -1,0 +1,21 @@
+// Italian translation of CoD2 newvillers.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_ITALIAN        "Ripulisci il municipio."
+
+REFERENCE           OBJ_2
+LANG_ITALIAN        "Conquista l'ufficio postale."
+
+REFERENCE           OBJ_3
+LANG_ITALIAN        "Uccidi gli operatori della contraerea."
+
+REFERENCE           OBJ_4
+LANG_ITALIAN        "Ripulisci l'area intorno alla chiesa."
+
+REFERENCE           OBJ_5
+LANG_ITALIAN        "Conquista il centro di comando tedesco."
+
+ENDMARKER

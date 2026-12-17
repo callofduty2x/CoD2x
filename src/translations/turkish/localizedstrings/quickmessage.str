@@ -1,0 +1,210 @@
+// Turkish translation of CoD2 quickmessage.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_TURKISH        "Hızlı Mesaj"
+
+REFERENCE           1_COMMANDS
+LANG_TURKISH        "1. Emirler"
+
+REFERENCE           2_STATEMENTS
+LANG_TURKISH        "2. Bildirimler"
+
+REFERENCE           3_RESPONSES
+LANG_TURKISH        "3. Yanıtlar"
+
+REFERENCE           ESC_EXIT
+LANG_TURKISH        "Esc. Çıkış"
+
+REFERENCE           1_FOLLOW_ME
+LANG_TURKISH        "1. Beni takip edin!"
+
+REFERENCE           2_MOVE_IN
+LANG_TURKISH        "2. İlerleyin!"
+
+REFERENCE           3_FALL_BACK
+LANG_TURKISH        "3. Geri çekilin!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_TURKISH        "4. Baskı ateşi!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_TURKISH        "5. Sol kanattan saldırın!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_TURKISH        "6. Sağ kanattan saldırın!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_TURKISH        "7. Bu mevziyi tutun!"
+
+REFERENCE           8_REGROUP
+LANG_TURKISH        "8. Toparlanın!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_TURKISH        "5. Tim, sol kanattan saldırın!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_TURKISH        "6. Tim, sağ kanattan saldırın!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_TURKISH        "7. Tim, bu mevziyi tutun!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_TURKISH        "8. Tim, toparlanın!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_TURKISH        "1. Düşman görüldü!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_TURKISH        "2. Düşman indirildi!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_TURKISH        "3. Mevzideyim."
+
+REFERENCE           4_AREA_SECURE
+LANG_TURKISH        "4. Bölge güvende!"
+
+REFERENCE           5_GRENADE
+LANG_TURKISH        "5. El bombası!"
+
+REFERENCE           6_SNIPER
+LANG_TURKISH        "6. Keskin nişancı!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_TURKISH        "7. Takviye lazım!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_TURKISH        "8. Ateşi kesin!"
+
+REFERENCE           1_YES_SIR
+LANG_TURKISH        "1. Emredersiniz!"
+
+REFERENCE           2_NO_SIR
+LANG_TURKISH        "2. Hayır efendim!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_TURKISH        "3. Geliyorum."
+
+REFERENCE           3_ON_MY_WAY
+LANG_TURKISH        "3. Yoldayım."
+
+REFERENCE           4_SORRY
+LANG_TURKISH        "4. Kusura bakma."
+
+REFERENCE           5_GREAT_SHOT
+LANG_TURKISH        "5. Harika atış!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_TURKISH        "6. Ne kadar da sürdü!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_TURKISH        "7. Delirdin mi?"
+
+REFERENCE           FOLLOW_ME
+LANG_TURKISH        "Beni takip edin!"
+
+REFERENCE           MOVE_IN
+LANG_TURKISH        "İlerleyin!"
+
+REFERENCE           FALL_BACK
+LANG_TURKISH        "Geri çekilin!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_TURKISH        "Baskı ateşi!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_TURKISH        "Sağ kanattan saldırın!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_TURKISH        "Sol kanattan saldırın!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_TURKISH        "Bu mevziyi tutun!"
+
+REFERENCE           REGROUP
+LANG_TURKISH        "Toparlanın!"
+
+REFERENCE           STICK_TOGETHER
+LANG_TURKISH        "Birbirinizden ayrılmayın!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_TURKISH        "Tim, sağ kanattan saldırın!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_TURKISH        "Tim, sol kanattan saldırın!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_TURKISH        "Tim, bu mevziyi tutun!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_TURKISH        "Tim, toparlanın!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_TURKISH        "Tim, birbirinizden ayrılmayın!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_TURKISH        "Düşman görüldü!"
+
+REFERENCE           ENEMY_DOWN
+LANG_TURKISH        "Düşman indirildi!"
+
+REFERENCE           IM_IN_POSITION
+LANG_TURKISH        "Mevzideyim."
+
+REFERENCE           AREA_SECURE
+LANG_TURKISH        "Bölge güvende!"
+
+REFERENCE           GRENADE
+LANG_TURKISH        "El bombası!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_TURKISH        "Düşman bombası!"
+
+REFERENCE           SNIPER
+LANG_TURKISH        "Keskin nişancı!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_TURKISH        "Takviye lazım!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_TURKISH        "Ateşi kesin!"
+
+REFERENCE           YES_SIR
+LANG_TURKISH        "Emredersiniz!"
+
+REFERENCE           NO_SIR
+LANG_TURKISH        "Hayır efendim!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_TURKISH        "Geliyorum."
+
+REFERENCE           ON_MY_WAY
+LANG_TURKISH        "Yoldayım."
+
+REFERENCE           SORRY
+LANG_TURKISH        "Kusura bakma."
+
+REFERENCE           GREAT_SHOT
+LANG_TURKISH        "Harika atış!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_TURKISH        "Amma geç kaldın!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_TURKISH        "Ne kadar da sürdü!"
+
+REFERENCE           YOURE_CRAZY
+LANG_TURKISH        "Sen delisin!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_TURKISH        "Aklını mı kaçırdın?"
+
+REFERENCE           YOURE_NUTS
+LANG_TURKISH        "Kafayı yemişsin!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_TURKISH        "Delirdin mi?"
+
+ENDMARKER

@@ -20,6 +20,21 @@ static inline void thread_setName(HANDLE h, const wchar_t* name) {
     if (pfn) pfn(h, name);
 }
 
+// True on a thread other than the main thread of the game (it owns the game window), like !Sys_IsMainThread (00462580), but false
+// before the engine has stored the main thread id (00d528d8 threadId, 0 until then), when only the main thread runs.
+static inline bool thread_isNotMain() {
+    DWORD mainThreadId = *(volatile DWORD*)0x00d528d8;
+    return mainThreadId != 0 && GetCurrentThreadId() != mainThreadId;
+}
+
+// Clock of QueryPerformanceCounter: ticks, qpc_getFrequency of them per second (read once when the DLL is loaded, it does
+// not change while the system runs), and conversions of a number of ticks (whole ms / us: the rest is dropped).
+long long qpc_getTicks();
+long long qpc_getFrequency();
+long long qpc_ticksToMsec(long long ticks);
+long long qpc_ticksToUsec(long long ticks);
+double qpc_ticksToMsecPrecise(long long ticks);
+
 void getErrorMessage(DWORD errorCode, char* buffer, size_t bufferSize);
 void showErrorBox(const char *file, const char *function, int line, const char *format, ...);
 void showErrorBoxWithLastError(const char *file, const char *function, int line, const char *format, ...);

@@ -1,0 +1,51 @@
+// Czech translation of CoD2 toujane.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ALLIED_TANK_1
+LANG_CZECH          "Lucky Lily""
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_CZECH          "Najdi nepřátelskou pozorovatelnu."
+
+REFERENCE           OBJ_OP
+LANG_CZECH          "Obsaď nepřátelskou pozorovatelnu."
+
+REFERENCE           OBJ_FLAKCREWS
+LANG_CZECH          "Zneškodni obsluhu kanónu Flak 88 [zbývá &&1]."
+
+REFERENCE           OBJ_FLAKCREWS_DONE
+LANG_CZECH          "Zneškodni obsluhu kanónu Flak 88."
+
+REFERENCE           OBJ_MOSQUE
+LANG_CZECH          "Obsaď mešitu."
+
+REFERENCE           OBJ_REGROUPBALCONY
+LANG_CZECH          "Přeskup se na balkóně mešity."
+
+REFERENCE           OBJ_DEFEND
+LANG_CZECH          "Ubraň mešitu."
+
+REFERENCE           OBJ_PANZERSCHRECK
+LANG_CZECH          "Seber protitankovou zbraň Panzerschreck."
+
+REFERENCE           OBJ_TANKS
+LANG_CZECH          "Znič nepřátelské tanky [zbývá &&1]."
+
+REFERENCE           OBJ_TANKS_DONE
+LANG_CZECH          "Znič nepřátelské tanky."
+
+REFERENCE           HINT_USE_PANZERSCHRECK
+LANG_CZECH          "Najdi protitankovou zbraň Panzerschreck."
+
+REFERENCE           HINT_AMMO_PANZERSCHRECK
+LANG_CZECH          "Pro další munici posbírej ostatní panzerschrecky."
+
+REFERENCE           HINT_STAR
+LANG_CZECH          "Umístění tvých úkolů je\noznačeno na tvém kompasu zlatou hvězdou."
+
+REFERENCE           HINT_NONLINEAR
+LANG_CZECH          "Několik zlatých hvězd na kompase znamená,\nže si můžeš vybrat, který z daných úkolů splníš nejdříve."
+
+ENDMARKER

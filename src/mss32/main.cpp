@@ -5,6 +5,7 @@
 #include "shared.h"
 #include "hook.h"
 #include "system.h"
+#include "system_trace.h"
 #include "mss32_original.h"
 
 
@@ -270,6 +271,8 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
         }
 
         case DLL_PROCESS_DETACH:
+            // A kernel trace of a lagometer recording keeps running in Windows when it is not stopped
+            system_trace_stop();
             break;
     }
     return TRUE;

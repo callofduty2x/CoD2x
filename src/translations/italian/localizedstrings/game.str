@@ -1,0 +1,264 @@
+// Italian translation of CoD2 game.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_ITALIAN        "Obiettivi aggiornati."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_ITALIAN        "Obiettivo completato."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_ITALIAN        "Obiettivo fallito."
+
+REFERENCE           MISSIONFAILED
+LANG_ITALIAN        "Missione fallita"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_ITALIAN        "Per prendere un tipo diverso di granate, devi aver selezionato le granate."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_ITALIAN        "Per prendere un tipo diverso di pistola, devi aver selezionato la pistola."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_ITALIAN        "Per prendere un tipo diverso di arma primaria, devi aver selezionato un'arma primaria."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_ITALIAN        "Per prendere un tipo diverso di granate fumogene, devi aver selezionato le granate fumogene."
+
+REFERENCE           PICKUP_AMMO
+LANG_ITALIAN        "Prese munizioni per &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_ITALIAN        "Non puoi trasportare altre munizioni per &&1."
+
+REFERENCE           PICKUP_HEALTH
+LANG_ITALIAN        "Hai raccolto &&1 energia."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_ITALIAN        "Difficoltà: Recluta"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_ITALIAN        "Difficoltà: Soldato"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_ITALIAN        "Difficoltà: Esperto"
+
+REFERENCE           DIFFICULTY_FU
+LANG_ITALIAN        "Difficoltà: Veterano"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_ITALIAN        "Difficoltà: Sconosciuta"
+
+REFERENCE           HEALTH
+LANG_ITALIAN        "Energia"
+
+REFERENCE           LEVELTIME
+LANG_ITALIAN        "Tempo livello"
+
+REFERENCE           BADCLIENTSLOT
+LANG_ITALIAN        "Slot client non adatto:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_ITALIAN        "Client &&1 non attivo"
+
+REFERENCE           USERNOTONSERVER
+LANG_ITALIAN        "L'utente &&1 non è sul server."
+
+REFERENCE           CALLEDAVOTE
+LANG_ITALIAN        "&&1 ha chiesto una votazione."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_ITALIAN        "Client non sul server."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_ITALIAN        "Reclamo presentato contro di te (&&1 all'espulsione)."
+
+REFERENCE           WARNING
+LANG_ITALIAN        "AVVERTIMENTO"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_ITALIAN        "espulso per troppi reclami."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_ITALIAN        "Nessuna votazione in corso."
+
+REFERENCE           VOTEALREADYCAST
+LANG_ITALIAN        "Votazione già espressa."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_ITALIAN        "Come spettatore non puoi votare."
+
+REFERENCE           VOTECAST
+LANG_ITALIAN        "Votazione espressa."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_ITALIAN        "Votazione non abilitata su questo server."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_ITALIAN        "Votazione già in corso."
+
+REFERENCE           MAXVOTESCALLED
+LANG_ITALIAN        "Hai chiesto il numero massimo di votazioni."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_ITALIAN        "Come spettatore non puoi chiedere una votazione."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_ITALIAN        "Stringa votazione non valida."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_ITALIAN        "I comandi di votazione sono:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_ITALIAN        "Tipo partita non valido."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_ITALIAN        "Mappa successiva non impostata."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_ITALIAN        "I trucchi non sono abilitati su questo server."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_ITALIAN        "Per usare questo comando, devi essere vivo."
+
+REFERENCE           USAGE
+LANG_ITALIAN        "uso"
+
+REFERENCE           CHANGEDTO
+LANG_ITALIAN        "cambiato in"
+
+REFERENCE           VOICECHATIGNORED
+LANG_ITALIAN        "Chat vocale ignorata"
+
+REFERENCE           SPAMPROTECT
+LANG_ITALIAN        "Protezione da spam"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_ITALIAN        "Difendi la tua posizione."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_ITALIAN        "Difendi questa posizione."
+
+REFERENCE           GC_COMEHERE
+LANG_ITALIAN        "Vieni qui."
+
+REFERENCE           GC_COVERME
+LANG_ITALIAN        "Coprimi."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_ITALIAN        "Sorveglia la posizione."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_ITALIAN        "Cerca e distruggi."
+
+REFERENCE           GC_REPORT
+LANG_ITALIAN        "Fai rapporto."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_ITALIAN        "cmd &&1 sconosciuto"
+
+REFERENCE           GODMODE_ON
+LANG_ITALIAN        "modalità invincibile ON"
+
+REFERENCE           GODMODE_OFF
+LANG_ITALIAN        "modalità invincibile OFF"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_ITALIAN        "Modalità divina SÌ"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_ITALIAN        "Modalità divina NO"
+
+REFERENCE           NOTARGETON
+LANG_ITALIAN        "nessun obiettivo ON"
+
+REFERENCE           NOTARGETOFF
+LANG_ITALIAN        "nessun obiettivo OFF"
+
+REFERENCE           NOCLIPON
+LANG_ITALIAN        "no clipping ON"
+
+REFERENCE           NOCLIPOFF
+LANG_ITALIAN        "no clipping OFF"
+
+REFERENCE           UFOON
+LANG_ITALIAN        "modalità ufo ON"
+
+REFERENCE           UFOOFF
+LANG_ITALIAN        "modalità ufo OFF"
+
+REFERENCE           VOTEFAILED
+LANG_ITALIAN        "Votazione non riuscita."
+
+REFERENCE           VOTEPASSED
+LANG_ITALIAN        "Votazione riuscita."
+
+REFERENCE           ALLIES
+LANG_ITALIAN        "Alleati"
+
+REFERENCE           AXIS
+LANG_ITALIAN        "Asse"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_ITALIAN        "Prese munizioni &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_ITALIAN        "Modalità: "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_ITALIAN        "Riavvio mappa"
+
+REFERENCE           VOTE_MAP
+LANG_ITALIAN        "Mappa: "
+
+REFERENCE           VOTE_NEXTMAP
+LANG_ITALIAN        "Prossima mappa"
+
+REFERENCE           VOTE_KICK
+LANG_ITALIAN        "Espelli giocatore: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_ITALIAN        "Salvataggio errato o danneggiato."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_ITALIAN        "La votazione non permette il cambio di modalità o di mappa."
+
+REFERENCE           SPECTATOR
+LANG_ITALIAN        "Spettatore"
+
+REFERENCE           DEAD
+LANG_ITALIAN        "Morto"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_ITALIAN        "Spazio su disco insufficiente.\n\nLibera almeno 5 MB su disco."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_ITALIAN        "Attenzione: stai per essere espulso per inattività."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_ITALIAN        "Espulso dal server per inattività."
+
+REFERENCE           INVALIDPASSWORD
+LANG_ITALIAN        "Password errata."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_ITALIAN        "Impossibile salvare i dati. Assicurati di avere un profilo utente valido (Account Xbox Live. Accedi a "Strumenti" dal programma di avvio di Xenon)."
+
+REFERENCE           GET_TO_COVER
+LANG_ITALIAN        "Sei ferito. Mettiti al coperto!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_ITALIAN        "Salvataggio di Call of Duty 2"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_ITALIAN        "Impossibile leggere dalla Memory Unit. Assicurati che sia inserita correttamente. "
+
+REFERENCE           STAND_BLOCKED
+LANG_ITALIAN        "Non puoi stare in piedi qui!"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_ITALIAN        "Non puoi accovacciarti qui!"
+
+ENDMARKER

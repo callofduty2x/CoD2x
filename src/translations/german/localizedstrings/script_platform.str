@@ -1,0 +1,171 @@
+// German translation of CoD2 script_platform.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           HINT_OBJECTIVEKEY
+LANG_GERMAN         "Drücken Sie [&&1], um Ihre Ziele einzusehen."
+
+REFERENCE           HINT_PRONEKEY
+LANG_GERMAN         "Drücken Sie [&&1], um sich hinzulegen."
+
+REFERENCE           HINT_DOUBLETAPPRONEKEY
+LANG_GERMAN         "Drücken Sie [&&1] zweimal kurz, um sich hinzulegen."
+
+REFERENCE           HINT_HOLDDOWNPRONEKEY
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um sich hinzulegen."
+
+REFERENCE           HINT_ADSKEY
+LANG_GERMAN         "Drücken Sie [&&1], um durch die Zielvorrichtung zu blicken."
+
+REFERENCE           HINT_HOLDDOWNADSKEY
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um durch die Zielvorrichtung zu blicken."
+
+REFERENCE           HINT_STANDFROMPRONEKEY
+LANG_GERMAN         "Drücken Sie [&&1], um nach dem Hinlegen wieder aufzustehen."
+
+REFERENCE           HINT_DOUBLETAPSTANDKEY
+LANG_GERMAN         "Drücken Sie [&&1] zweimal kurz, um nach dem Hinlegen wieder aufzustehen."
+
+REFERENCE           HINT_SWITCHTOGRENADE
+LANG_GERMAN         "Drücken Sie [&&1], um zu Granaten zu wechseln."
+
+REFERENCE           HINT_MELEEATTACK
+LANG_GERMAN         "Drücken Sie [&&1] für einen Kolbenschlag."
+
+REFERENCE           HINT_PLANTEXPLOSIVES
+LANG_GERMAN         "Sehen Sie den Zielpunkt an und drücken Sie [&&1], um einen Sprengsatz anzubringen."
+
+REFERENCE           HINT_LEANOUTWINDOW
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um sich aus dem Fenster zu lehnen."
+
+REFERENCE           HINT_FIRSTOBJECTIVE
+LANG_GERMAN         "Sehen Sie sich Ihr erstes Ziel an und drücken Sie BENUTZEN [&&1], um es aufzunehmen."
+
+REFERENCE           HINT_STRAFELEFT
+LANG_GERMAN         "Drücken Sie NACH LINKS [&&1], um nach links zu gehen."
+
+REFERENCE           HINT_STRAFERIGHT
+LANG_GERMAN         "Drücken Sie NACH RECHTS [&&1], um nach rechts zu gehen."
+
+REFERENCE           HINT_MOVEFORWARD
+LANG_GERMAN         "Drücken Sie VORWÄRTS [&&1], um vorwärts zu gehen."
+
+REFERENCE           HINT_MOVEBACKWARD
+LANG_GERMAN         "Drücken Sie RÜCKWÄRTS [&&1], um rückwärts zu gehen."
+
+REFERENCE           HINT_CHECKCURRENTOBJECTIVE
+LANG_GERMAN         "Drücken Sie [&&1], um Ihr aktuelles Missionsziel zu überprüfen."
+
+REFERENCE           HINT_SWITCHTOSECONDWEAPON
+LANG_GERMAN         "Sie haben jetzt zwei Waffen. Drücken Sie [&&1], um zur zweiten Waffe zu wechseln."
+
+REFERENCE           HINT_TRAINING_SWITCHTOGRENADE
+LANG_GERMAN         "Drücken Sie [&&1], um zu den Granaten zu wechseln."
+
+REFERENCE           HINT_USECINDERBLOCKWALL
+LANG_GERMAN         "Nähern Sie sich der Ziegelmauer und drücken Sie BENUTZEN [&&1], um einen Sprengsatz zu legen."
+
+REFERENCE           HINT_CROUCHKEY
+LANG_GERMAN         "Drücken Sie [&&1], um sich zu ducken."
+
+REFERENCE           HINT_CROUCHTOGGLEFROM
+LANG_GERMAN         "Drücken Sie [&&1], um sich nach dem Ducken wieder aufzurichten."
+
+REFERENCE           HINT_HOLDDOWNCROUCHKEY
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um sich zu ducken."
+
+REFERENCE           HINT_RAISEFROMPRONETOCROUCH
+LANG_GERMAN         "Mit [&&1] wechseln Sie zwischen dem Ducken und Hinlegen."
+
+REFERENCE           HINT_STANDKEY
+LANG_GERMAN         "Drücken Sie [&&1], um aufzustehen."
+
+REFERENCE           HINT_STANDLETGOCROUCHKEY
+LANG_GERMAN         "Lassen Sie [&&1] los, um sich nicht mehr zu ducken."
+
+REFERENCE           HINT_STANDLETGOSECONDKEY
+LANG_GERMAN         "Wenn Sie sich dadurch hinlegen, drücken Sie zweimal [&&1] kurz."
+
+REFERENCE           HINT_STANDFROMCROUCHKEY
+LANG_GERMAN         "Drücken Sie zweimal [&&1] kurz, um nach dem Ducken wieder aufzustehen."
+
+REFERENCE           HINT_RAISEFROMCROUCHTOSTAND
+LANG_GERMAN         "Drücken Sie [&&1] einmal kurz, um nach dem Ducken wieder aufzustehen."
+
+REFERENCE           HINT_STANDLETGOPRONEKEY
+LANG_GERMAN         "Lassen Sie [&&1] los, um nach dem Hinlegen wieder aufzustehen."
+
+REFERENCE           HINT_ADSSTOP
+LANG_GERMAN         "Drücken Sie ein zweites Mal [&&1], um nicht mehr durch die Zielvorrichtung zu blicken."
+
+REFERENCE           HINT_FIRSTWEAPONKEY
+LANG_GERMAN         "Drücken Sie [&&1], um zur ersten Waffe zu wechseln."
+
+REFERENCE           HINT_SECONDWEAPONKEY
+LANG_GERMAN         "Drücken Sie [&&1], um zur zweiten Waffe zu wechseln."
+
+REFERENCE           HINT_SWAPWEAPONSKEY
+LANG_GERMAN         "Halten Sie BENUTZEN [&&1] gedrückt, um die aktuelle Waffe gegen die zu tauschen, die Sie ansehen."
+
+REFERENCE           HINT_PICKUPWEAPONKEY
+LANG_GERMAN         "Wenn Sie eine Waffe aufnehmen möchten, sehen Sie sie an und drücken Sie BENUTZEN [&&1]."
+
+REFERENCE           HINT_JUMPSTANDKEY
+LANG_GERMAN         "Drücken Sie im Stehen [&&1], um zu springen."
+
+REFERENCE           HINT_LEANLEFTKEY
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um sich nach links zu lehnen."
+
+REFERENCE           HINT_LEANRIGHTKEY
+LANG_GERMAN         "Halten Sie [&&1] gedrückt, um sich nach rechts zu lehnen."
+
+REFERENCE           HINTSTR_PICKUPGRENADES
+LANG_GERMAN         "Drücken Sie [&&1], um die Granaten aufzunehmen."
+
+REFERENCE           HINTSTR_PLANTEXPLOSIVES
+LANG_GERMAN         "Drücken Sie [&&1], um einen Sprengsatz anzubringen."
+
+REFERENCE           HINTSTR_DOCUMENTS
+LANG_GERMAN         "Drücken Sie [&&1], um die Dokumente aufzunehmen."
+
+REFERENCE           HINTSTR_PICKUPEXPLOSIVES
+LANG_GERMAN         "Drücken Sie [&&1], um einen Sprengsatz aufzunehmen."
+
+REFERENCE           HINTSTR_PICKUPPATROLLOGS
+LANG_GERMAN         "Drücken Sie [&&1], um das Patrouillen-Logbuch aufzunehmen."
+
+REFERENCE           HINTSTR_USEELEVATOR
+LANG_GERMAN         "Drücken Sie [&&1], um den Aufzug zu aktivieren."
+
+REFERENCE           HINT_RELOAD
+LANG_GERMAN         "Drücken Sie [&&1] zum Nachladen."
+
+REFERENCE           HINTSTR_BINOCULAR
+LANG_GERMAN         "Sehen Sie durch Ihr Fernglas, indem Sie [&&1] drücken."
+
+REFERENCE           HINTSTR_TAKEEXPLOSIVES
+LANG_GERMAN         "Drücken Sie [&&1], um die Sprengladungen zu nehmen."
+
+REFERENCE           HINT_SIGHTARTILLERY
+LANG_GERMAN         "Drücken Sie [[{+binoculars}]], um durch das Fernglas zu schauen und die Artillerie zu befehligen."
+
+REFERENCE           HINT_SIGHTARTILLERY_BREATH
+LANG_GERMAN         "Drücken Sie [[{+breath_binoculars}]], um durch das Fernglas zu schauen und die Artillerie zu befehligen."
+
+REFERENCE           HINT_USEARTILLERY
+LANG_GERMAN         "Drücken Sie [[{+activate}]], um Artillerie anzufordern."
+
+REFERENCE           PIANO
+LANG_GERMAN         "Drücken Sie [&&1]"
+
+REFERENCE           HINT_PICKUP_PANZERSCHRECK
+LANG_GERMAN         "Drücken Sie [&&1] zum Aufnehmen der Panzerfaust."
+
+REFERENCE           HINT_USERADIO
+LANG_GERMAN         "Drücken Sie [&&1], um das Funkgerät zu benutzen."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_GERMAN         "Feuern zum Überspringen."
+
+ENDMARKER

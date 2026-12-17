@@ -1,0 +1,589 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NEVER_IN_THE_FIELD_OF
+LANG_FRENCH         ""Jamais dans l'histoire des guerres un si grand nombre d'hommes a dû autant à un si petit nombre." - Winston Churchill"
+LANG_GERMAN         ""Niemals in der Geschichte des Krieges schuldeten so viele Menschen so wenigen so viel Dank." - Winston Churchill"
+LANG_ITALIAN        ""Mai nell'ambito dei conflitti umani, così tanto fu dovuto da tanti a tanto pochi." - Winston Churchill"
+LANG_SPANISH        ""Jamás en el terreno del conflicto humano tantos debieron tanto a tan pocos". - Winston Churchill"
+LANG_RUSSIAN        "'Никогда еще на поле боя столь многие не были так сильно обязаны столь немногим.' - Уинстон Черчилль"
+LANG_POLISH         ""Jeszcze nigdy tak wielu nie zawdzięczało tak wiele tak nielicznym". (Winston Churchill)"
+LANG_CZECH          ""Ještě nikdy na poli lidského konfliktu nedlužilo tolik lidí tak mnoho tolika málo lidem." - Winston Churchill"
+LANG_ENGLISH        ""Never in the field of human conflict was so much owed by so many to so few." - Winston Churchill"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_FRENCH         ""Le succès, c'est d'être capable d'aller à l'échec sans perdre son enthousiasme." - Winston Churchill"
+LANG_GERMAN         ""Der Erfolg ist nicht endgültig, der Fehler nicht fatal: Es ist der Mut zum Weitermachen, auf den es ankommt." - Winston Churchill"
+LANG_ITALIAN        ""Il successo non è definitivo, il fallimento non è fatale: ciò che conta è il coraggio di andare avanti." - Winston Churchill"
+LANG_SPANISH        ""El éxito no es definitivo, el fracaso no es fatídico: lo que cuenta es el valor para continuar". - Winston Churchill"
+LANG_RUSSIAN        "'Любая победа не окончательна, любое поражение не фатально: важно лишь мужество продолжить.' - Уинстон Черчилль"
+LANG_POLISH         ""Sukces nie oznacza końca, a porażka nie jest ostateczna - liczy się odwaga, aby brnąć dalej". (Winston Churchill)"
+LANG_CZECH          ""Úspěch není finální, selhání je fatální: je to odvaha pokračovat, která se počítá." - Winston Churchill"
+LANG_ENGLISH        ""Success is not final, failure is not fatal: it is the courage to continue that counts." - Winston Churchill"
+
+REFERENCE           IN_WAR_THERE_IS_NO_PRIZE
+LANG_FRENCH         ""A la guerre, il n'y a pas de prix pour le second." - Général Omar Bradley"
+LANG_GERMAN         ""Im Krieg gibt es keinen Preis für den Zweitplatzierten." - General Omar Bradley"
+LANG_ITALIAN        ""In guerra non c'è nessun premio per il secondo classificato." - Generale Omar Bradley"
+LANG_SPANISH        ""En la guerra no hay premio para el finalista". - General Omar Bradley"
+LANG_RUSSIAN        "'На войне не награждают за второе место.' - генерал Омар Брэдли"
+LANG_POLISH         ""Na wojnie nie ma nagrody za drugie miejsce". (generał Omar Bradley)"
+LANG_CZECH          ""Ve válce neexistuje cena pro poraženého." - Generál Omar Bradley"
+LANG_ENGLISH        ""In war there is no prize for the runner-up." - General Omar Bradley"
+
+REFERENCE           THERE_NEVER_WAS_A_GOOD_WAR
+LANG_FRENCH         ""Il n'a jamais existé de bonne guerre ou de mauvaise paix." - Benjamin Franklin"
+LANG_GERMAN         ""Es gab nie etwas wie einen guten Krieg oder einen schlechten Frieden." - Benjamin Franklin"
+LANG_ITALIAN        ""Non c'è mai stata una guerra buona, né una pace cattiva." - Benjamin Franklin"
+LANG_SPANISH        ""Jamás ha habido una buena guerra o una mala paz". - Benjamin Franklin"
+LANG_RUSSIAN        "'Не бывает ни хорошей войны, ни плохого мира.' - Бенджамин Франклин"
+LANG_POLISH         ""Nie ma czegoś takiego jak dobra wojna albo zły pokój". (Benjamin Franklin)"
+LANG_CZECH          ""Nikdy tu nebyla dobrá válka nebo špatný mír." - Benjamin Franklin"
+LANG_ENGLISH        ""There never was a good war or a bad peace." - Benjamin Franklin"
+
+REFERENCE           IT_IS_FATAL_TO_ENTER
+LANG_FRENCH         ""C'est une erreur fatale d'entrer en guerre sans la volonté de gagner." - Général Douglas MacArthur"
+LANG_GERMAN         ""Es ist fatal, in einen Krieg zu ziehen ohne den Willen, ihn auch gewinnen zu wollen." - General Douglas MacArthur"
+LANG_ITALIAN        ""È fatale prendere parte a una qualsiasi guerra senza la volontà di vincerla." - Generale Douglas MacArthur"
+LANG_SPANISH        ""Es fatal emprender cualquier guerra sin la voluntad de ganarla". - General Douglas MacArthur"
+LANG_RUSSIAN        "'Фатальная ошибка - вступать в войну, не имея воли к победе.' - генерал Дуглас Мак-Артур"
+LANG_POLISH         ""Nie ma nic gorszego niż przystąpienie do wojny bez zamiaru jej wygrania". (generał Douglas MacArthur)"
+LANG_CZECH          ""Bylo by osudné vstupovat do války bez vůle zvítězit." - Generál Douglas MacArthur"
+LANG_ENGLISH        ""It is fatal to enter any war without the will to win it." - General Douglas MacArthur"
+
+REFERENCE           IN_WAR_YOU_WIN_OR_LOSE
+LANG_FRENCH         ""A la guerre, on gagne ou on perd, on vit ou on meurt - la différence ne tient qu'à un battement de cil." - Général Douglas MacArthur"
+LANG_GERMAN         ""Im Krieg gewinnt oder verliert man, man lebt oder man stirbt. Und der Unterschied ist meist nur ein Wimpernschlag." - General Douglas MacArthur"
+LANG_ITALIAN        ""In guerra si vince o si perde, si vive o si muore e la differenza è soltanto un'inezia." - Generale Douglas MacArthur"
+LANG_SPANISH        ""En la guerra, ganas o pierdes, vives o mueres, y la diferencia es solo de una pestaña". - General Douglas MacArthur"
+LANG_RUSSIAN        "'На войне ты либо побеждаешь - либо проигрываешь, либо живешь - либо умираешь, и это решает один миг.' - генерал Дуглас Мак-Артур"
+LANG_POLISH         ""Na wojnie się wygrywa albo przegrywa, żyje albo umiera - a decyduje się to w mgnieniu oka". (generał Douglas MacArthur)"
+LANG_CZECH          ""Válku vyhrajete, nebo prohrajete. Přežijete, nebo zemřete... a to se pozná na očích." - Generál Douglas MacArthur"
+LANG_ENGLISH        ""In war, you win or lose, live or die-and the difference is just an eyelash." - General Douglas MacArthur"
+
+REFERENCE           UNTUTORED_COURAGE_IS
+LANG_FRENCH         ""L'ignorant courageux est désarmé face aux balles diplômées." - Général George S. Patton"
+LANG_GERMAN         ""Untrainierte Tapferkeit ist nutzlos im Angesicht trainierter Kugeln." - General George S. Patton"
+LANG_ITALIAN        ""Il coraggio non istruito è inutile contro delle pallottole bene addestrate." - Generale George S. Patton"
+LANG_SPANISH        ""El valor no instruido es inútil frente a balas educadas". - General George S. Patton"
+LANG_RUSSIAN        "'Отвага необученных бессмысленна под 'образованными' пулями.' - Генерал Джордж С. Паттон"
+LANG_POLISH         ""Niedouczona odwaga jest bezużyteczna w obliczu wyedukowanych kul". (generał George S. Patton)"
+LANG_CZECH          ""Nenaučená odvaha je nepoužitelná tváří v tvář vycvičeným kulkám." - Generál George S. Patton"
+LANG_ENGLISH        ""Untutored courage is useless in the face of educated bullets." - General George S. Patton"
+
+REFERENCE           MAY_GOD_HAVE_MERCY_UPON
+LANG_FRENCH         ""Que Dieu ait pitié de mes ennemis car moi, je n'en aurai aucune." - Général George S. Patton"
+LANG_GERMAN         ""Möge Gott Gnade mit meinen Feinden haben, denn ich habe sie nicht." - General George S. Patton"
+LANG_ITALIAN        ""Che Dio abbia pietà dei miei nemici, perché io non ne avrò." - Generale George S. Patton"
+LANG_SPANISH        ""Que Dios se apiade de mis enemigos, porque yo no lo haré". - General George S. Patton"
+LANG_RUSSIAN        "'Да пощадит Бог моих врагов, ибо у меня для них пощады нет.' - генерал Джордж С. Паттон"
+LANG_POLISH         ""Niech Bóg zmiłuje się nad moimi wrogami, bo ja z pewnością tego nie zrobię". (generał George S. Patton)"
+LANG_CZECH          ""Nechť se bůh smiluje nad mými nepřáteli, protože já ne." - Generál George S. Patton"
+LANG_ENGLISH        ""May God have mercy upon my enemies, because I won't." - General George S. Patton"
+
+REFERENCE           SO_LONG_AS_THERE_ARE
+LANG_FRENCH         ""Tant qu'il y aura des hommes, il y aura des guerres." - Albert Einstein"
+LANG_GERMAN         ""So lange es Menschen gibt, wird es Kriege geben." - Albert Einstein"
+LANG_ITALIAN        ""Finché ci saranno uomini, ci saranno guerre." - Albert Einstein"
+LANG_SPANISH        ""Mientras siga existiendo el hombre seguirán existiendo las guerras". - Albert Einstein"
+LANG_RUSSIAN        "'Пока существуют люди, будут существовать и войны.' - Альберт Эйнштейн"
+LANG_POLISH         ""Wojny będą toczone dopóty, dopóki istnieje człowiek". (Albert Einstein)"
+LANG_CZECH          ""Dokud zde budou lidé, budou tu i války." - Albert Einstein"
+LANG_ENGLISH        ""So long as there are men there will be wars." - Albert Einstein"
+
+REFERENCE           IN_MODERN_WAR_YOU_WILL
+LANG_FRENCH         ""Dans la guerre moderne... on meurt comme un chien sans raison valable." - Ernest Hemingway"
+LANG_GERMAN         ""Im modernen Krieg ... krepiert man wie ein Hund und ohne guten Grund." - Ernest Hemingway"
+LANG_ITALIAN        ""Nella guerra moderna [...] si muore come cani senza un valido motivo." - Ernest Hemingway"
+LANG_SPANISH        ""En la guerra moderna... mueres como un perro sin motivo alguno". - Ernest Hemingway"
+LANG_RUSSIAN        "'В современной войне... ты сдохнешь как пес без всякой на то причины.' - Эрнест Хемингуэй"
+LANG_POLISH         "We współczesnej wojnie... giniesz jak pies, i to bez szczególnego powodu". (Ernest Hemingway)"
+LANG_CZECH          ""V moderní válce... pojdeš jako pes bez dobrého důvodu." - Ernest Hemingway"
+LANG_ENGLISH        ""In modern war... you will die like a dog for no good reason." - Ernest Hemingway"
+
+REFERENCE           THEREFORE_WHOEVER_WISHES
+LANG_FRENCH         ""C'est pourquoi celui qui veut la paix prépare la guerre." Vegetius"
+LANG_GERMAN         ""Wer den Frieden will, rüste zum Krieg." - Vegetius"
+LANG_ITALIAN        ""Quindi, chiunque voglia la pace, si prepari alla guerra." - Vegezio"
+LANG_SPANISH        ""Si quieres la paz, prepárate para la guerra". - Flavio Vegecio"
+LANG_RUSSIAN        "'Посему, всякий, кто хочет мира, должен готовиться к войне.' - Вегеций"
+LANG_POLISH         ""Kto chce pokoju, niech szykuje się do wojny". (Wegecjusz)"
+LANG_CZECH          ""Proto kdokoliv si přeje mír, nechť se připraví na válku." - Vegetius"
+LANG_ENGLISH        ""Therefore, whoever wishes for peace, let him prepare for war." - Vegetius"
+
+REFERENCE           THE_REAL_WAR_WILL_NEVER
+LANG_FRENCH         ""La vraie guerre n'entre jamais dans les livres." - Walt Whitman"
+LANG_GERMAN         ""Der wirkliche Krieg findet niemals Eingang in die Bücher." - Walt Whitman"
+LANG_ITALIAN        ""La guerra reale non andrà mai a finire nei libri." - Walt Whitman"
+LANG_SPANISH        ""La auténtica guerra jamás llega a los libros". - Walt Whitman"
+LANG_RUSSIAN        "'Настоящая война никогда не попадет в книги.' - Уолт Уитмен"
+LANG_POLISH         ""Prawdziwa wojna nigdy nie trafi na stronice książek". (Walt Whitman)"
+LANG_CZECH          ""Ta pravá válka se nikdy nedostane do knih." - Walt Whitman"
+LANG_ENGLISH        ""The real war will never get in the books." - Walt Whitman"
+
+REFERENCE           THERES_NO_HONORABLE_WAY
+LANG_FRENCH         ""Il n'y a rien de bon dans la guerre. Si ce n'est sa fin." - Abraham Lincoln"
+LANG_GERMAN         ""Es gibt nichts Gutes am Krieg, von seinem Ende einmal abgesehen." - Abraham Lincoln"
+LANG_ITALIAN        ""Non c'è nulla di buono nella guerra. Tranne la sua fine." - Abraham Lincoln"
+LANG_SPANISH        ""No hay nada bueno en la guerra, salvo su fin".-Abraham Lincoln"
+LANG_RUSSIAN        "'В войне нет ничего хорошего. Кроме ее окончания.' - Авраам Линкольн"
+LANG_POLISH         ""W wojnie nie ma niczego dobrego. Prócz jej końca". (Abraham Lincoln)"
+LANG_CZECH          ""Na válce není nic dobrého. Kromě jejího konce." - Abraham Lincoln"
+LANG_ENGLISH        ""There is nothing good in war. Except its ending." - Abraham Lincoln"
+
+REFERENCE           THE_DEATH_OF_ONE_MAN
+LANG_FRENCH         ""La mort d'un homme est une tragédie. La mort d'un million d'hommes est une statistique." - Joseph Staline"
+LANG_GERMAN         ""Das große Karthago führte drei Kriege. Nach dem ersten war es noch mächtig. Nach dem zweiten war es noch bewohnbar. Nach dem dritten war es nicht mehr aufzufinden." - Bertolt Brecht"
+LANG_ITALIAN        ""La morte di un uomo è una tragedia. La morte di milioni di persone è una statistica." - Joseph Stalin"
+LANG_SPANISH        ""La muerte de un hombre es una tragedia. La muerte de millones es una estadística". - Joseph Stalin"
+LANG_RUSSIAN        "'Смерть одного человека -- трагедия. Смерть миллионов -- статистика.' - И. В. Сталин"
+LANG_POLISH         ""Śmierć pojedynczej osoby to tragedia. Śmierć milionów to czysta statystyka". (Józef Stalin)"
+LANG_CZECH          ""Smrt jedince je tragédie. Smrt miliónů je statistika." - Josef Stalin"
+LANG_ENGLISH        ""The death of one man is a tragedy. The death of millions is a statistic." - Joseph Stalin"
+
+REFERENCE           DEATH_SOLVES_ALL_PROBLEMS
+LANG_FRENCH         ""La mort résout tous les problèmes - pas d'homme, pas de problème." - Joseph Staline"
+LANG_GERMAN         ""Glaubt nicht, ihr hättet Millionen Feinde. Euer einziger Feind heißt - Krieg." - Erich Kästner"
+LANG_ITALIAN        ""La morte risolve tutti i problemi: niente uomini, niente problemi." - Joseph Stalin"
+LANG_SPANISH        ""La muerte resuelve todos los problemas, sin hombre, no hay problema". - Joseph Stalin"
+LANG_RUSSIAN        "'Смерть решает все проблемы -- нет человека, нет проблемы.' - И. В. Сталин"
+LANG_POLISH         ""Śmierć rozwiązuje wszystkie problemy - nie ma człowieka, nie ma problemu". (Józef Stalin)"
+LANG_CZECH          ""Smrt vyřeší všechny problémy - žádní muži, žádné problémy." - Josef Stalin"
+LANG_ENGLISH        ""Death solves all problems - no man, no problem." - Joseph Stalin"
+
+REFERENCE           IN_THE_SOVIET_ARMY_IT
+LANG_FRENCH         ""Dans l'armée russe, il faut plus de courage pour battre en retraite que pour avancer." - Joseph Staline"
+LANG_GERMAN         ""Der ungerechteste Frieden ist immer noch besser als der gerechteste Krieg." - Cicero"
+LANG_ITALIAN        ""Nell'esercito sovietico ci vuole più coraggio a ritirarsi che ad avanzare." - Joseph Stalin"
+LANG_SPANISH        ""En el ejército soviético hace falta más valor para retirarse que para avanzar". - Joseph Stalin"
+LANG_RUSSIAN        "'В Советской Армии для отступления нужна большая храбрость, чем для наступления.' - И. В. Сталин"
+LANG_POLISH         ""W Armii Czerwonej trzeba więcej odwagi, żeby się wycofać, niż aby przeć do przodu". (Józef Stalin)"
+LANG_CZECH          ""V sovětské armádě vyžaduje více odvahy ustoupit než postoupit." - Josef Stalin"
+LANG_ENGLISH        ""In the Soviet army it takes more courage to retreat than advance." - Joseph Stalin"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_FRENCH         ""L'objet de la guerre n'est pas de mourir pour son pays, mais de faire en sorte que le salaud d'en face meure pour le sien." - Général George S. Patton"
+LANG_GERMAN         ""Das Ziel des Krieges ist es, nicht für das eigene Land zu sterben, sondern den Gegner für seines sterben zu lassen." - General George S. Patton"
+LANG_ITALIAN        ""Lo scopo della guerra non è morire per il proprio paese, bensì fare in modo che l'altro bastardo muoia per il suo." - Generale George S. Patton"
+LANG_SPANISH        ""El objeto de la guerra no es morir por tu país, sino hacer que otro cabronazo muera por el suyo". - General George S. Patton"
+LANG_RUSSIAN        "'Цель войны - не погибнуть самому за свою страну, а заставить вражеского ублюдка сделать это.' - генерал Джордж С. Паттон"
+LANG_POLISH         ""Celem wojny nie jest śmierć za ojczyznę, ale sprawienie, aby tamci skurwiele umierali za swoją". (generał George S. Patton)"
+LANG_CZECH          ""Cílem války není zemřít za svojí zem, ale přinutit ty druhé bastardy, aby padli za tu svoji." - Generál George S. Patton"
+LANG_ENGLISH        ""The object of war is not to die for your country but to make the other bastard die for his." - General George S. Patton"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_FRENCH         ""C'est une erreur que de regretter les hommes qui sont morts. Nous devrions remercier Dieu qu'ils aient vécu." - Général George S. Patton"
+LANG_GERMAN         ""Es ist töricht und falsch, die Gestorbenen zu betrauern. Wir sollten lieber Gott danken, dass diese Menschen leben durften." - General George S. Patton"
+LANG_ITALIAN        ""È assurdo e sbagliato piangere i caduti. Dovremmo piuttosto ringraziare Dio che uomini simili siano stati in vita." - Generale George S. Patton"
+LANG_SPANISH        ""Es una tontería y un error llorar a los hombres que han muerto. En su lugar, deberíamos agradecer a Dios que esos hombres hayan vivido". - General George S. Patton"
+LANG_RUSSIAN        "'Глупо и неправильно оплакивать павших. Нужно благодарить бога за то, что такие люди жили среди нас.' - генерал Джордж С. Паттон"
+LANG_POLISH         ""Głupotą i błędem jest opłakiwanie poległych. Powinniśmy raczej dziękować Bogu za to, że tacy ludzie żyli". (generał George S. Patton)"
+LANG_CZECH          ""Je pošetilé a špatné truchlit nad muži, kteří zemřeli. Raději bychom měli děkovat Bohu, že tolik mužů přežilo." - Generál George S. Patton"
+LANG_ENGLISH        ""It is foolish and wrong to mourn the men who died. Rather we should thank God that such men lived." - General George S. Patton"
+
+REFERENCE           NEVER_THINK_THAT_WAR
+LANG_FRENCH         ""La guerre, aussi nécessaire ou justifiée qu'elle soit, n'en demeure pas moins un crime." - Ernest Hemingway"
+LANG_GERMAN         ""Denk niemals, dass der Krieg, egal wie notwendig er ist oder wie gerechtfertigt, kein Verbrechen ist." - Ernest Hemingway"
+LANG_ITALIAN        ""Non pensate mai che la guerra, per quanto necessaria o giustificata, non sia un crimine." - Ernest Hemingway"
+LANG_SPANISH        ""No penséis nunca que la guerra, independientemente de lo necesaria que sea o justificada que esté, no es un crimen". - Ernest Hemingway"
+LANG_RUSSIAN        "'Война всегда преступление, какой бы необходимой и справедливой она ни была.' - Эрнест Хемингуэй"
+LANG_POLISH         ""Nie wolno nam myśleć, że wojna, nieważne jak potrzebna i jak usprawiedliwiona, nie jest zbrodnią". (Ernest Hemingway)"
+LANG_CZECH          ""Nikdy jsem ani nepomyslel na to, že válka - bez ohledu na to, zda je nezbytná nebo ospravedlnitelná - není zločin." - Ernest Hemingway"
+LANG_ENGLISH        ""Never think that war, no matter how necessary, nor how justified, is not a crime." - Ernest Hemingway"
+
+REFERENCE           WAR_IS_FEAR_CLOAKED_IN
+LANG_FRENCH         ""La guerre... c'est la peur vêtue de courage." - Général William C. Westmoreland"
+LANG_GERMAN         ""Der Krieg ist in Furcht getarnte Tapferkeit." - Gen. William C. Westmoreland"
+LANG_ITALIAN        ""La guerra è paura ammantata di coraggio." - Generale William C. Westmoreland"
+LANG_SPANISH        ""La guerra es miedo enmascarado de valor". - General William C. Westmoreland"
+LANG_RUSSIAN        "'Война - это страх, прикрытый отвагой.' - генерал Уильям С. Вестморленд"
+LANG_POLISH         ""Wojna to strach zamaskowany odwagą". (generał William C. Westmoreland)"
+LANG_CZECH          ""Válka je strach zahalený v odvaze." - Generál William C. Westmoreland"
+LANG_ENGLISH        ""War is fear cloaked in courage." - Gen. William C. Westmoreland"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_FRENCH         ""Toutes les guerres sont civiles, car c'est toujours l'homme contre l'homme qui répand son propre sang." - François Fénelon"
+LANG_GERMAN         ""Alle Kriege sind Bürgerkriege, denn alle Menschen sind Brüder" - Francois Fenelon"
+LANG_ITALIAN        ""Tutte le guerre sono guerre civili, perché tutti gli uomini sono fratelli." - Francois Fenelon"
+LANG_SPANISH        ""Todas las guerras son guerras civiles, porque todos los hombres son iguales". - François Fenelón"
+LANG_RUSSIAN        "'Все войны гражданские, ибо все люди братья.' - Франсуа Фенелон"
+LANG_POLISH         ""Wszystkie wojny są wojnami domowymi, bo wszyscy ludzie są braćmi". (Francois Fenelon)"
+LANG_CZECH          ""Všechny války jsou občanské, neboť všichni muži jsou si bratry." - Francois Fenelon"
+LANG_ENGLISH        ""All wars are civil wars, because all men are brothers." - Francois Fenelon"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_FRENCH         ""Je n'ai jamais préconisé la guerre autrement que pour parvenir à la paix." - Ulysses S. Grant"
+LANG_GERMAN         ""Ich war nie für den Krieg, außer als Mittel zum Frieden." - Ulysses S. Grant"
+LANG_ITALIAN        ""Non sono mai stato un sostenitore della guerra, se non come mezzo per ottenere la pace." - Ulysses S. Grant"
+LANG_SPANISH        ""Nunca he abogado por la guerra, excepto como medio para la paz". - Ulysses S. Grant"
+LANG_RUSSIAN        "'Я никогда не оправдывал войну, кроме той, что ведется ради мира.' - Улисс С. Грант"
+LANG_POLISH         ""Nigdy nie byłem orędownikiem wojny, chyba że służyła ona pokojowi". (Ulysses S. Grant)"
+LANG_CZECH          ""Nikdy jsem neobhajoval válku, leda jako prostředek k míru." - Ulysses S. Grant"
+LANG_ENGLISH        ""I have never advocated war except as a means of peace." - Ulysses S. Grant"
+
+REFERENCE           OLDER_MEN_DECLARE_WAR
+LANG_FRENCH         ""Les vieux déclarent la guerre. Mais ce sont les jeunes qui meurent au combat." - Herbert Hoover"
+LANG_GERMAN         ""Ältere Menschen erklären den Krieg. Doch es sind die jungen, die kämpfen und sterben müssen." - Herbert Hoover"
+LANG_ITALIAN        ""Gli uomini più vecchi dichiarano la guerra, ma sono i giovani che devono combattere e morire." - Herbert Hoover"
+LANG_SPANISH        ""Son hombres mayores los que declaran las guerras, pero son los jóvenes las que han de librarlas y morir en ellas". - Herbert Hoover"
+LANG_RUSSIAN        "'Войну начинают старики. А молодые сражаются и умирают.' - Герберт Гувер"
+LANG_POLISH         ""Starzy ludzie wypowiadają wojny, ale to młodzi muszą w nich walczyć i umierać". (Herbert Hoover)"
+LANG_CZECH          ""Starší muži vyhlašují válku. Ale jsou to ti mladí, co bojují a umírají." - Herbert Hoover"
+LANG_ENGLISH        ""Older men declare war. But it is the youth that must fight and die." - Herbert Hoover"
+
+REFERENCE           ONLY_THE_DEAD_HAVE_SEEN
+LANG_FRENCH         ""Seuls les morts voient la fin des guerres." - Platon"
+LANG_GERMAN         ""Nur die Toten haben das Ende des Krieges gesehen." - Plato"
+LANG_ITALIAN        ""Solo i morti hanno visto la fine della guerra." - Platone"
+LANG_SPANISH        ""Solo los muertos ven el fin de la guerra". - Platón"
+LANG_RUSSIAN        "'Только мертвые видели конец войны.' - Платон"
+LANG_POLISH         ""Tylko polegli widzieli koniec wojny". (Platon)"
+LANG_CZECH          ""Jen mrtví spatřili konec války." - Platon"
+LANG_ENGLISH        ""Only the dead have seen the end of the war." - Plato"
+
+REFERENCE           WAR_DOES_NOT_DETERMINE
+LANG_FRENCH         ""La guerre ne permet pas de savoir qui a raison, mais uniquement qui survit." - Bertrand Russell"
+LANG_GERMAN         ""Der Krieg entscheidet nicht, wer Recht hatte - nur wer übrig bleibt." - Bertrand Russell"
+LANG_ITALIAN        ""La guerra non stabilisce chi ha ragione, ma solo chi sopravvive." - Bertrand Russell"
+LANG_SPANISH        ""La guerra no determina quien tiene razón, solo quien queda". - Bertrand Russell"
+LANG_RUSSIAN        "'В войне не выясняется, кто прав. Выясняется, кто остался.' - Бертран Россель"
+LANG_POLISH         ""Wojna nie określa, kto ma rację, a jedynie, kto ocalał". (Bertrand Russell)"
+LANG_CZECH          ""Válka nerozhoduje, kdo má pravdu, ale kdo přežije." - Bertrand Russell"
+LANG_ENGLISH        ""War does not determine who is right - only who is left." - Bertrand Russell"
+
+REFERENCE           DEATH_IS_NOTHING_BUT
+LANG_FRENCH         ""La mort n'est rien, mais vivre vaincu et sans gloire, c'est mourir tous les jours." - Napoléon Bonaparte"
+LANG_GERMAN         ""Der Tod ist nichts, doch besiegt und ruhmlos zu leben, heißt täglich zu sterben." - Napoleon Bonaparte"
+LANG_ITALIAN        ""La morte non è nulla, ma vivere sconfitti e privi di gloria è come morire ogni giorno." - Napoleone Bonaparte"
+LANG_SPANISH        ""Morir no es nada, pero vivir derrotado y sin gloria es morir cada día". - Napoleón Bonaparte"
+LANG_RUSSIAN        "'Смерть - ничто, но жизнь в поражении и бесславии -- это смерть каждый день.' - Наполеон Бонапарт"
+LANG_POLISH         ""Śmierć to nic, ale życie pokonanego i pohańbionego jest jak codzienne umieranie". (Napoleon Bonaparte)"
+LANG_CZECH          ""Smrt je nic, ale žít poražen a potupen je jako umírat každý den." - Napoleon Bonaparte"
+LANG_ENGLISH        ""Death is nothing, but to live defeated and inglorious is to die daily." - Napoleon Bonaparte"
+
+REFERENCE           PATRIOTS_ALWAYS_TALK
+LANG_FRENCH         ""Les patriotes parlent toujours de mourir pour leur patrie, mais jamais de tuer pour leur patrie." - Bertrand Russel"
+LANG_GERMAN         ""Patrioten reden nur davon, dass sie für ihr Land sterben, niemals davon, dass sie für ihr Land töten." - Bertrand Russell"
+LANG_ITALIAN        ""I patrioti parlano sempre di morire per il proprio paese, mai di uccidere per il proprio paese." - Bertrand Russell"
+LANG_SPANISH        ""Los patriotas siempre hablan de morir por su país, pero nunca de matar por su país". - Bertrand Russell"
+LANG_RUSSIAN        "'Патриоты всегда говорят о готовности погибнуть за свою страну, но не о готовности убивать ради своей страны.' - Бертран Расселл"
+LANG_POLISH         ""Patrioci zawsze mówią o umieraniu za ojczyznę, lecz nigdy nie wspominają o zabijaniu dla ojczyzny". (Bertrand Russell)"
+LANG_CZECH          ""Patrioti neustále mluví o umírání za svoji zem, ale nikdy o zabíjení pro svoji zem." - Bertrand Russell"
+LANG_ENGLISH        ""Patriots always talk of dying for their country and never of killing for their country." - Bertrand Russell"
+
+REFERENCE           ALL_THAT_IS_NECESSARY
+LANG_FRENCH         ""Pour triompher, le mal n'a besoin que de l'inaction des gens de bien." Edmund Burke, philosophe et homme d'état"
+LANG_GERMAN         ""Das einzig Nötige, damit das Böse Erfolg haben kann, ist, dass die Guten einfach zusehen." - Edmund Burke, britischer Staatsmann und Philosoph"
+LANG_ITALIAN        ""Perché il male vinca è sufficiente che gli uomini buoni non facciano nulla." - Edmund Burke, statista e filosofo britannico"
+LANG_SPANISH        ""Todo lo que la maldad necesita para triunfar es que los hombres buenos no hagan nada". - Edmund Burke, filósofo y estadista británico"
+LANG_RUSSIAN        "'Для победы зла нужно лишь, чтобы добро бездействовало.' - Эдмунд Берк, британский философ и государственный деятель"
+LANG_POLISH         ""Żeby zło odniosło sukces wystarczy, żeby dobrzy ludzie nic nie robili". (Edmund Burke, brytyjski mąż stanu i filozof)"
+LANG_CZECH          ""Vše, co je nezbytné pro zlo, aby uspělo, je dobré pro lidi, co nedělají nic." - Edmund Burke, britský státník a filozof"
+LANG_ENGLISH        ""All that is necessary for evil to succeed is for good men to do nothing." - Edmund Burke, British statesman and philosopher"
+
+REFERENCE           IT_IS_WELL_THAT_WAR_IS
+LANG_FRENCH         ""C'est une bonne chose que la guerre soit aussi horrible ou nous pourrions y prendre goût." - Robert E. Lee"
+LANG_GERMAN         ""Es ist gut, dass der Krieg so schrecklich ist, sonst würden wir noch zu viel Gefallen an ihm finden." - Robert E. Lee"
+LANG_ITALIAN        ""È un bene che la guerra sia tanto orribile, altrimenti ci potrebbe piacere troppo." - Robert E. Lee"
+LANG_SPANISH        ""Es bueno que la guerra sea algo tan temible, o podría acabar gustándonos". - Robert E. Lee"
+LANG_RUSSIAN        "'Хорошо, что война столь ужасна, иначе бы мы ее полюбили.' - Роберт Е.Ли"
+LANG_POLISH         ""Dobrze, że wojna jest tak straszna, w przeciwnym razie za bardzo byśmy ją polubili". (Robert E. Lee)"
+LANG_CZECH          ""Je dobře, že válka je tak strašná, jinak bychom se do ní zamilovali." - Robert E. Lee"
+LANG_ENGLISH        ""It is well that war is so terrible, or we should get too fond of it." - Robert E. Lee"
+
+REFERENCE           A_SOLDIER_WILL_FIGHT
+LANG_FRENCH         ""Le ruban d'une médaille lie plus fortement que les chaînes d'or." - Napoléon Bonaparte"
+LANG_GERMAN         ""Ein Soldat kämpft lang und schwer, bloß für ein kleines buntes Band." - Napoleon Bonaparte"
+LANG_ITALIAN        ""Un soldato combatterà a lungo e duramente per un pezzo di nastro colorato." - Napoleone Bonaparte"
+LANG_SPANISH        ""Un soldado estará dispuesto a luchar mucho y duramente por un trozo de tela de colores". - Napoleón Bonaparte"
+LANG_RUSSIAN        "'Солдат будет яростно сражаться за цветную тряпку.' - Наполеон Бонапарт"
+LANG_POLISH         ""Żołnierz będzie walczył długo i ciężko za kawałek kolorowej wstążki". (Napoleon Bonaparte)"
+LANG_CZECH          ""Voják bojuje dlouze a těžce... za kousek barevného cáru." - Napoleon Bonaparte"
+LANG_ENGLISH        ""A soldier will fight long and hard for a bit of colored ribbon." - Napoleon Bonaparte"
+
+REFERENCE           HE_WHO_FEARS_BEING_CONQUERED
+LANG_FRENCH         ""Celui qui craint d'être conquis est sûr de connaître la défaite." - Napoléon Bonaparte"
+LANG_GERMAN         ""Derjenige, der die Eroberung fürchtet, ist sich der Niederlage gewiss." - Napoleon Bonaparte"
+LANG_ITALIAN        ""Colui che teme di essere conquistato è sicuro della sconfitta." - Napoleone Bonaparte"
+LANG_SPANISH        ""Aquel que teme ser conquistado tiene la derrota asegurada". - Napoleón Bonaparte"
+LANG_RUSSIAN        "'Тот, кто боится поражения, будет побежден.' - Наполеон Бонапарт"
+LANG_POLISH         ""Ten, kto obawia się bycia podbitym, z pewnością poniesie klęskę" (Napoleon Bonaparte)"
+LANG_CZECH          ""Ten, co se obává, že bude přemožen, je s jistotou poražen." - Napoleon Bonaparte"
+LANG_ENGLISH        ""He who fears being conquered is sure of defeat." - Napoleon Bonaparte"
+
+REFERENCE           YOU_MUST_NOT_FIGHT_TOO
+LANG_FRENCH         ""N'affrontez pas trop souvent le même ennemi, vous pourriez lui enseigner votre art de la guerre." - Napoléon Bonaparte"
+LANG_GERMAN         ""Du darfst nicht zu oft gegen denselben Feind kämpfen, sonst lehrst du ihn noch all deine Kriegskünste." - Napoleon Bonaparte"
+LANG_ITALIAN        ""Non dovete combattere troppo spesso contro un solo nemico, altrimenti imparerà tutte le vostre tattiche." - Napoleone Bonaparte"
+LANG_SPANISH        ""No se debe luchar con demasiada frecuencia con un mismo enemigo o le acabarás enseñando todo lo que sabes del arte de la guerra". - Napoleón Bonaparte"
+LANG_RUSSIAN        "'Не сражайтесь с одним врагом слишком часто, иначе вы научите его воевать.' - Наполеон Бонапарт"
+LANG_POLISH         ""Nie możesz zbyt często walczyć z tym samym wrogiem, bo nauczysz go swojej sztuki wojny". (Napoleon Bonaparte)"
+LANG_CZECH          ""Nesmíš bojovat příliš často se svým nepřítelem, nebo ho naučíš celé své umění války." - Napoleon Bonaparte"
+LANG_ENGLISH        ""You must not fight too often with one enemy, or you will teach him all your art of war." - Napoleon Bonaparte"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_FRENCH         ""Les seules vraies victoires sont celles de la paix, pas de la guerre." - Ralph Waldo Emerson"
+LANG_GERMAN         ""Die wahren und lang währenden Siege sind die des Friedens, nicht des Krieges." - Ralph Waldo Emerson"
+LANG_ITALIAN        ""Le vittorie più vere e durature sono quelle della pace, non della guerra." - Ralph Waldo Emerson"
+LANG_SPANISH        ""Las victorias auténticas y duraderas son las de la paz, no las de la guerra". - Ralph Waldo Emerson"
+LANG_RUSSIAN        "'Настоящие победы - это победы мира, а не войны.' - Ральф Вальдо Эмерсон"
+LANG_POLISH         ""Prawdziwe i trwałe zwycięstwa to zwycięstwa pokoju, a nie wojny". (Ralph Waldo Emerson)"
+LANG_CZECH          ""Reálná a trvalá vítězství jsou ta mírová, ne ta válečná." - Ralph Waldo Emerson"
+LANG_ENGLISH        ""The real and lasting victories are those of peace, and not of war." - Ralph Waldo Emerson"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_FRENCH         ""Si nous ne mettons pas fin à la guerre, c'est la guerre qui causera notre fin." - H. G. Wells"
+LANG_GERMAN         ""Wenn wir dem Krieg kein Ende bereiten, wird er uns eines bereiten." - H. G. Wells"
+LANG_ITALIAN        ""Se non poniamo fine alla guerra, la guerra porrà fine a noi." - H. G. Wells"
+LANG_SPANISH        ""Si no terminamos con la guerra, la guerra terminará con nosotros". - H. G. Wells"
+LANG_RUSSIAN        "'Если мы не прикончим войну, война прикончит нас.' - Г. Уэллс"
+LANG_POLISH         ""Jeśli my nie skończymy z wojną, wojna skończy z nami". (Herbert George Wells)"
+LANG_CZECH          ""Pokud neukončíme válku, válka ukončí nás." - H. G. Wells"
+LANG_ENGLISH        ""If we don't end war, war will end us." - H. G. Wells"
+
+REFERENCE           FROM_MY_ROTTING_BODY
+LANG_FRENCH         ""De mon corps pourrissant, des fleurs pousseront et je serai en elles et c'est cela, l'éternité." - Edvard Munch"
+LANG_GERMAN         ""Aus meinem verwesten Körper sollen Blumen wachsen, dann werde ich in ihnen sein, und das ist die Ewigkeit." - Edvard Munch"
+LANG_ITALIAN        ""Dal mio corpo in putrefazione cresceranno dei fiori e io sarò dentro di loro: questa è l'eternità." - Edvard Munch"
+LANG_SPANISH        ""De mi cuerpo descompuesto crecerán las flores, y yo estaré en ellas. Eso es eternidad". - Edvard Munch"
+LANG_RUSSIAN        "'Из моих останков вырастут цветы, и я буду в них, это и есть вечность.' - Эдвард Мунк"
+LANG_POLISH         ""Z mego gnijącego ciała wyrosną kwiaty, będę ich częścią, a to oznacza wieczność". (Edward Munch)"
+LANG_CZECH          ""Z mého hnijícího těla budou růst květiny a já budu v nich, a to je věčnost." - Edvard Munch"
+LANG_ENGLISH        ""From my rotting body, flowers shall grow and I am in them and that is eternity." - Edvard Munch"
+
+REFERENCE           HE_WHO_DID_WELL_IN_WAR
+LANG_FRENCH         ""Celui qui s'est bien conduit à la guerre mérite simplement le droit de bien se conduire en temps de paix." Robert Browning"
+LANG_GERMAN         ""Wer sich im Krieg tapfer geschlagen hat, hat sich das Recht verdient, sich auch im Frieden tapfer zu schlagen." - Robert Browning"
+LANG_ITALIAN        ""Chi ha fatto bene in una guerra giusta guadagna il diritto di cominciare a far bene in pace." - Robert Browning"
+LANG_SPANISH        ""Aquel al que le va bien en la guerra se gana el derecho de empezar a que le vaya bien en la paz". - Robert Browning"
+LANG_RUSSIAN        "'Тот, кто выжил в войне, получил право жить в мире.' - Роберт Браунинг"
+LANG_POLISH         ""Ten, kto czynił dobro na wojnie, zyskuje prawo czynienia dobra w czasie pokoju" (Robert Browning)"
+LANG_CZECH          ""Ten, komu se dařilo ve válce, má stejný nárok na to, aby se mu začalo dařit i v míru." - Robert Browning"
+LANG_ENGLISH        ""He who did well in war just earns the right to begin doing well in peace." - Robert Browning"
+
+REFERENCE           MORE_THAN_AN_END_TO_WAR
+LANG_FRENCH         ""Plus encore qu'un terme à la guerre, nous appelons de nos voeux un terme à tous les débuts de toutes les guerres." - Franklin D. Roosevelt"
+LANG_GERMAN         ""Mehr als das Ende eines Krieges wünschen wir uns ein Ende aller Kriegsanfänge." - Franklin D. Roosevelt"
+LANG_ITALIAN        ""Più che la fine della guerra, noi vogliamo la fine della causa di tutte le guerre." - Franklin D. Roosevelt"
+LANG_SPANISH        ""Más que el fin de la guerra, queremos poner fin a los comienzos de todas las guerras". - Franklin D. Roosevelt"
+LANG_RUSSIAN        "'Мы хотим окончить войну, но еще сильнее хотим, чтобы войны больше не начинались.' - Франклин Д. Рузвельт"
+LANG_POLISH         ""Bardziej niż koniec tej wojny chcielibyśmy zobaczyć koniec wszystkich wojen". (Franklin D. Roosevelt)"
+LANG_CZECH          ""Víc než konec války chceme konec začátků všech válek." - Franklin D. Roosevelt"
+LANG_ENGLISH        ""More than an end to war, we want an end to the beginnings of all wars." - Franklin D. Roosevelt"
+
+REFERENCE           THERE_IS_NOTHING_SO_LIKELY
+LANG_FRENCH         ""Rien ne mène aussi sûrement à la paix que de préparer soigneusement la confrontation avec l'ennemi." - George Washington"
+LANG_GERMAN         ""Es gibt kein besseres Mittel, den Frieden herzustellen, als sich gut auf die Begegnung mit dem Feind vorzubereiten." - George Washington"
+LANG_ITALIAN        ""Nulla è più produttivo della pace che essere ben preparati ad affrontare il nemico." - George Washington"
+LANG_SPANISH        ""No hay nada más probable de producir la paz como estar bien preparado para hacer frente al enemigo". - George Washington"
+LANG_RUSSIAN        "'Лучший способ обеспечить мир - надежно подготовиться ко встрече с врагом.' - Джордж Вашингтон"
+LANG_POLISH         ""Nic tak nie umacnia pokoju jak gotowość na spotkanie z wrogiem". (George Washington)"
+LANG_CZECH          ""Není nic lepšího než budovat mír, stejně jako být dobře připraven na setkání s nepřítelem." - George Washington"
+LANG_ENGLISH        ""There is nothing so likely to produce peace as to be well prepared to meet the enemy." - George Washington"
+
+REFERENCE           NEVER_YIELD_TO_FORCE
+LANG_FRENCH         ""Ne cédez jamais devant la force ; ne cédez jamais devant la supposée omnipotence de l'ennemi." Winston Churchill"
+LANG_GERMAN         ""Niemals der Gewalt ergeben; niemals der offensichtlichen Übermacht des Feindes ergeben." - Winston Churchill"
+LANG_ITALIAN        ""Mai arrendersi alla forza; mai arrendersi alla forza apparentemente schiacciante del nemico." - Winston Churchill"
+LANG_SPANISH        ""No hay que ceder nunca a la fuerza; no hay que ceder nunca a la fuerza aparentemente imbatible del enemigo". - Winston Churchill"
+LANG_RUSSIAN        "'Никогда не склоняйся перед силой и никогда не склоняйся перед превосходящей мощью врага.' - Уинстон Черчилль"
+LANG_POLISH         ""Nie można ustępować przed siłą; nie można ustępować przed pozornie silniejszym wrogiem". (Winston Churchill)"
+LANG_CZECH          ""Nikdy se nepodvolujte síle; nikdy se nepodvolujte zřejmé ohromující síle nepřítele." - Winston Churchill"
+LANG_ENGLISH        ""Never yield to force; never yield to the apparently overwhelming might of the enemy." - Winston Churchill"
+
+REFERENCE           WAR_IS_DELIGHTFUL_TO
+LANG_FRENCH         ""La guerre est douce à ceux qui l'ignorent." - Erasmus"
+LANG_GERMAN         ""Der Krieg ist wunderbar für die, die ihn nicht erlebt haben." - Erasmus"
+LANG_ITALIAN        ""La guerra è bellissima per coloro che non l'hanno vissuta." - Erasmo"
+LANG_SPANISH        ""La guerra solo es deliciosa para aquellos que no la han experimentado". - Erasmo"
+LANG_RUSSIAN        "'Война прекрасна лишь для тех, кто не испытал ее.' - Эразм Роттердамский"
+LANG_POLISH         ""Wojną zachwycają się tylko ci, którzy nigdy jej nie poznali". (Erazm z Rotterdamu)"
+LANG_CZECH          ""Válka je úchvatná pro ty, co s ní nemají zkušenost." - Erasmus"
+LANG_ENGLISH        ""War is delightful to those who have not experienced it." - Erasmus"
+
+REFERENCE           WAR_IS_AS_MUCH_A_PUNISHMENT
+LANG_FRENCH         ""La guerre est tout autant une punition pour celui qui l'inflige que celui qui la reçoit." - Thomas Jefferson"
+LANG_GERMAN         ""Der Krieg ist genauso eine Strafe für den Bestrafer, wie er es für den Leidenden ist." - Thomas Jefferson"
+LANG_ITALIAN        ""La guerra è un castigo tanto per chi la infligge quanto per colui che la patisce." - Thomas Jefferson"
+LANG_SPANISH        ""La guerra es un castigo tanto para el que la infringe como para el que la sufre". - Thomas Jefferson"
+LANG_RUSSIAN        "'Война - суровое наказание как для жертвы, так и для того, кто наказывает.' - Томас Джефферсон"
+LANG_POLISH         ""Wojna jest dla karzącego taką samą karą jak dla ofiary". (Thomas Jefferson)"
+LANG_CZECH          ""Válka je velkým utrpením jak pro katany, tak pro trpící." - Thomas Jefferson"
+LANG_ENGLISH        ""War is as much a punishment to the punisher as it is to the sufferer." - Thomas Jefferson"
+
+REFERENCE           WAR_WOULD_END_IF_THE
+LANG_FRENCH         ""Si les morts pouvaient revivre, la guerre se terminerait." - Stanley Baldwin"
+LANG_GERMAN         ""Der Krieg hätte ein Ende, wenn die Toten wiederkehren würden." - Stanley Baldwin"
+LANG_ITALIAN        ""La guerra finirebbe se i morti potessero ritornare." - Stanley Baldwin"
+LANG_SPANISH        ""La guerra se terminaría si los muertos pudieran regresar". - Stanley Baldwin"
+LANG_RUSSIAN        "'Если бы мертвые могли вернуться, война бы закончилась.' - Стенли Болдуин"
+LANG_POLISH         ""Wojna dobiegłaby końca, gdyby polegli mogli powrócić". (Stanley Baldwin)"
+LANG_CZECH          ""Válka by skončila, kdyby se mrtví mohli vrátit." - Stanley Baldwin"
+LANG_ENGLISH        ""War would end if the dead could return." - Stanley Baldwin"
+
+REFERENCE           YOU_CANT_SAY_CIV
+LANG_FRENCH         ""On ne peut pas nier que la civilisation fait des progrès, puisqu'à chaque nouvelle guerre, elle invente de nouvelles façons de tuer." - Will Rogers"
+LANG_GERMAN         ""Man kann nicht sagen, dass sich Zivilisationen nicht weiterentwickeln - in jedem Krieg werden auf eine andere Weise Leben ausgelöscht." - Will Rogers"
+LANG_ITALIAN        ""Non si può dire che non ci siano avanzamenti di civiltà, perché in ogni guerra trovano sempre un modo nuovo per ucciderti." - Will Rogers"
+LANG_SPANISH        ""No puede decirse que la civilización no progresa, pues en cada guerra se encuentran nuevas formas de matar".  - Will Rogers"
+LANG_RUSSIAN        "'Нельзя сказать, что цивилизация не развивается - в каждой новой войне людей убивают новым способом.' - Уилл Роджерс"
+LANG_POLISH         ""Nie można powiedzieć, że cywilizacja się nie rozwija - przecież w każdej wojnie zabijamy się na nowe sposoby". (Will Rogers)"
+LANG_CZECH          ""Nemůžete říct, že civilizace není pokroková - v každé válce vás zabijí novým způsobem." - Will Rogers"
+LANG_ENGLISH        ""You can't say civilization don't advance - for in every war, they kill you in a new way." - Will Rogers"
+
+REFERENCE           IN_PEACE_THE_SONS_BURY
+LANG_FRENCH         ""En temps de paix, les fils enterrent leurs pères. En temps de guerre, ce sont les pères qui enterrent leurs fils." - Crésus"
+LANG_GERMAN         ""Im Frieden begraben die Söhne ihre Väter; im Krieg begraben Väter ihre Söhne." - Krösus"
+LANG_ITALIAN        ""In tempo di pace i figli seppelliscono i padri, ma in guerra sono i padri a seppellire i figli." - Creso"
+LANG_SPANISH        ""En la paz los hijos entierran a sus padres, pero en la guerra los padres entierran a sus hijos". - Heródoto"
+LANG_RUSSIAN        "'В мирное время дети хоронят отцов, в войну отцы хоронят детей.' - Крез"
+LANG_POLISH         ""W czasie pokoju synowie grzebią swych ojców, w czasie wojny ojcowie grzebią synów". (Krezus)"
+LANG_CZECH          ""V míru synové pochovávají své otce, ve válce otcové pochovávají své syny." - Croesus"
+LANG_ENGLISH        ""In peace the sons bury their fathers, but in war the fathers bury their sons." - Croesus"
+
+REFERENCE           WE_MAKE_WAR_THAT_WE_MAY
+LANG_FRENCH         ""Nous faisons la guerre afin de pouvoir vivre en paix." - Aristote"
+LANG_GERMAN         ""Wir führen Krieg, um in Frieden zu leben." - Aristoteles"
+LANG_ITALIAN        ""Combattiamo in guerra per poter vivere in pace." - Aristotele"
+LANG_SPANISH        ""Hacemos la guerra para poder vivir en paz". - Aristóteles"
+LANG_RUSSIAN        "'Мы воюем, чтобы жить в мире.' - Аристотель"
+LANG_POLISH         ""Toczymy wojny, abyśmy mogli żyć w pokoju". (Arystoteles)"
+LANG_CZECH          ""Válčíme, abychom mohli žít v míru." - Aristoteles"
+LANG_ENGLISH        ""We make war that we may live in peace." - Aristotle"
+
+REFERENCE           THE_QUICKEST_WAY_OF_ENDING
+LANG_FRENCH         ""La façon la plus rapide de mettre un terme à une guerre est de la perdre." - George Orwell"
+LANG_GERMAN         ""Der schnellste Weg, den Krieg zu beenden, ist ihn zu verlieren." - George Orwell"
+LANG_ITALIAN        ""Il modo più rapido per porre fine a una guerra è perderla." - George Orwell"
+LANG_SPANISH        ""La forma más rápida de terminar una guerra es perderla".  - George Orwell"
+LANG_RUSSIAN        "'Самый быстрый способ закончить войну - это проиграть ее.' - Джордж Оруэлл"
+LANG_POLISH         ""Najszybszym sposobem na zakończenie wojny jest jej przegranie". (George Orwell)"
+LANG_CZECH          ""Nejrychlejším způsobem, jak ukončit válku, je prohrát ji." - George Orwell"
+LANG_ENGLISH        ""The quickest way of ending a war is to lose it." - George Orwell"
+
+REFERENCE           THE_ONLY_WINNER_IN_THE
+LANG_FRENCH         ""Le seul vainqueur de la campagne de 1812 fut Tchaïkovski." - Solomon Short"
+LANG_GERMAN         ""Der einzige Gewinner des Krieges von 1812 war Tschaikowsky." - Solomon Short"
+LANG_ITALIAN        ""L'unico vincitore nella guerra del 1812 fu Tchaikovsky." - Solomon Short"
+LANG_SPANISH        ""El único ganador de la guerra de 1812 fue Tchaikovsky". - Solomon Short"
+LANG_RUSSIAN        "'Единственный, кто выиграл в войне 1812 года, это Чайковский.' - Соломон Шорт"
+LANG_POLISH         ""Jedynym zwycięzcą wojny roku 1812 był Czajkowski". (Solomon Short)"
+LANG_CZECH          ""Jediný vítěz ve válce roku 1812 byl Čajkovskij." - Solomon Short"
+LANG_ENGLISH        ""The only winner in the War of 1812 was Tchaikovsky." - Solomon Short"
+
+REFERENCE           IF_YOU_ARE_GOING_THROUGH
+LANG_FRENCH         ""Si vous traversez l'enfer... Surtout, ne vous arrêtez pas." - Winston Churchill"
+LANG_GERMAN         ""Wenn du durch die Hölle gehst ... geh weiter." - Winston Churchill"
+LANG_ITALIAN        ""Se stai attraversando l'inferno... non ti fermare." - Winston Churchill"
+LANG_SPANISH        ""Si estás pasando por un infierno... sigue adelante". - Winston Churchill"
+LANG_RUSSIAN        "'Если ты идешь через ад... не останавливайся.' - Уинстон Черчилль"
+LANG_POLISH         ""Jeśli przechodzisz przez piekło... nie zatrzymuj się". (Winston Churchill)"
+LANG_CZECH          ""Hodláte-li projít peklem, pak se nezastavujte." - Winston Churchill"
+LANG_ENGLISH        ""If you are going through hell...keep going." - Winston Churchill"
+
+REFERENCE           IN_PEACE_AS_A_WISE_MAN
+LANG_FRENCH         ""En temps de paix, le sage prépare la guerre." - Horace"
+LANG_GERMAN         ""Ein weiser Mann bereitet sich im Frieden für den Krieg." - Horaz"
+LANG_ITALIAN        ""In tempo di pace, un uomo saggio dovrebbe prepararsi alla guerra." - Orazio"
+LANG_SPANISH        ""En la paz el hombre sabio debe hacer los preparativos apropiados para la guerra". - Horacio"
+LANG_RUSSIAN        "'Мудрый человек готовится к войне в мирное время.' - Гораций"
+LANG_POLISH         ""W czasie pokoju rozsądny człowiek szykuje się do wojny". (Horacy)"
+LANG_CZECH          ""V době míru by se měl každý moudrý člověk vhodně připravovat na válku." - Horacius"
+LANG_ENGLISH        ""In peace, as a wise man, he should make suitable preparation for war." - Horace"
+
+REFERENCE           WAR_IS_CRUEL_AND_YOU
+LANG_FRENCH         ""La guerre est cruelle et il est vain d'y chercher quelque raffinement." - William Tecumseh Sherman"
+LANG_GERMAN         ""Der Krieg ist grausam und das lässt sich nicht verbessern." - William Tecumseh Sherman"
+LANG_ITALIAN        ""La guerra è crudele e non la si può ingentilire." - William Tecumseh Sherman"
+LANG_SPANISH        ""La guerra es cruel y no se puede pulir". - William Tecumseh Sherman"
+LANG_RUSSIAN        "'Война жестока, и с этим ничего не поделаешь.' - Уильям Текумсе Шерман"
+LANG_POLISH         ""Wojna jest okrutna i nie da jej się ucywilizować". (William Tecumseh Sherman)"
+LANG_CZECH          ""Válka je krutá a vy ji nemůžete zjemnit." - William Tecumseh Sherman"
+LANG_ENGLISH        ""War is cruel and you cannot refine it." - William Tecumseh Sherman"
+
+REFERENCE           IN_WAR_THERE_ARE_NO_UNWOUNDED
+LANG_FRENCH         ""De la guerre, aucun soldat ne revient sans blessure." - José Narosky"
+LANG_GERMAN         ""Im Krieg gibt es keine unverletzten Soldaten." - Jose Narosky"
+LANG_ITALIAN        ""In guerra non esistono soldati illesi" - Jose Narosky"
+LANG_SPANISH        ""En la guerra, ningún soldado sale ileso". - José Narosky"
+LANG_RUSSIAN        "'В войне нет нераненных.' - Хосе Нароски"
+LANG_POLISH         ""Na wojnie każdy żołnierz zostaje okaleczony" (Jose Narosky)"
+LANG_CZECH          ""Ve válce, nejsou žádní nezranění vojáci." - Jose Narosky"
+LANG_ENGLISH        ""In war, there are no unwounded soldiers." - Jose Narosky"
+
+REFERENCE           THE_ESSENCE_OF_WAR_IS
+LANG_FRENCH         ""La guerre est la violence par excellence, toute forme de modération est stupide." - John Arbuthnot Fisher"
+LANG_GERMAN         ""Das Wesentliche des Krieges ist die Gewalt. Mäßigkeit im Krieg ist töricht." - John Arbuthnot Fisher"
+LANG_ITALIAN        ""L'essenza della guerra è la violenza. La moderazione, in guerra, è idiozia." - John Arbuthnot Fisher"
+LANG_SPANISH        ""La esencia de la guerra es la violencia. La moderación en la guerra es una imbecilidad". - John Arbuthnot Fisher"
+LANG_RUSSIAN        "'Сущность войны - насилие. Сдержанность в войне - идиотизм.' - Джон Арбутнот Фишер"
+LANG_POLISH         ""Przemoc jest esencją wojny. Umiarkowanie to głupota wojny". (admirał John Arbuthnot Fisher)"
+LANG_CZECH          ""Esencí války je násilí. Umírněnost ve válce je hloupost." - John Arbuthnot Fisher"
+LANG_ENGLISH        ""The essence of war is violence. Moderation in war is imbecility." - John Arbuthnot Fisher"
+
+REFERENCE           SOLDIERS_USUALLY_WIN
+LANG_FRENCH         ""Ce sont les soldats qui remportent les victoires mais les généraux qui s'en vantent." - Napoléon Bonaparte"
+LANG_GERMAN         ""In der Regel gewinnen Soldaten die Schlachten und Generäle bekommen das Lob für sie." - Napoleon Bonaparte"
+LANG_ITALIAN        ""Di solito i soldati vincono le battaglie e i generali se ne prendono il merito." - Napoleone Bonaparte"
+LANG_SPANISH        ""Las batallas las suelen ganar los soldados, mientras los generales se adjudican el mérito por ellas". - Napoleón Bonaparte"
+LANG_RUSSIAN        "'Солдаты выигрывают битвы, а награды за них получают генералы.' - Наполеон Бонапарт"
+LANG_POLISH         ""Zwykle to żołnierze wygrywają bitwy, a generałowie dostają za to pochwały". (Napoleon Bonaparte)"
+LANG_CZECH          ""Vojáci obvykle vyhrávají bitvy a generálové za ně získávají ocenění." - Napoleon Bonaparte"
+LANG_ENGLISH        ""Soldiers usually win the battles and generals get the credit for them." - Napoleon Bonaparte"
+
+REFERENCE           I_DONT_KNOW_WHETHER_WAR
+LANG_FRENCH         ""J'ignore si la guerre est une parenthèse entre deux périodes de paix ou la paix une parenthèse entre deux périodes de guerre." - Georges Clémenceau"
+LANG_GERMAN         ""Ich weiß nicht, ob der Krieg eine Übergangsphase zwischen dem Frieden ist oder der Frieden eine Übergangsphase zwischen Kriegen." - Georges Clemenceau"
+LANG_ITALIAN        ""Non capisco se la guerra sia una parentesi nella pace o la pace sia una parentesi nella guerra." - Georges Clemenceau"
+LANG_SPANISH        ""No sé si la guerra es un entreacto durante la paz, o la paz un entreacto durante la guerra". - Georges Clemenceau"
+LANG_RUSSIAN        "'Не знаю, война ли промежуток между мирными временами, или мир - лишь передышка между двумя войнами.' - Жорж Клемансо"
+LANG_POLISH         ""Nie wiem, czy wojna jest przerwą w czasie pokoju, czy też pokój jest przerwą w czasie wojny" (Georges Clemenceau)"
+LANG_CZECH          ""Nevím, zda válka je mezihrou období míru, nebo mír je mezihrou během války." - Georges Clemenceau"
+LANG_ENGLISH        ""I don't know whether war is an interlude during peace, or peace is an interlude during war." - Georges Clemenceau"
+
+REFERENCE           NO_ONE_CAN_GUARANTEE
+LANG_FRENCH         ""Nul ne peut garantir le succès à la guerre, mais il peut s'efforcer de le mériter."-  Winston Churchill"
+LANG_GERMAN         ""Niemand kann den Erfolg im Krieg garantieren, man kann ihn sich nur verdienen." - Winston Churchill"
+LANG_ITALIAN        ""Nessuno può garantire il successo in guerra, ma soltanto meritarselo." - Winston Churchill"
+LANG_SPANISH        ""Nadie puede garantizar el éxito en la guerra, tan solo merecerlo". - Winston Churchill"
+LANG_RUSSIAN        "'Успех в войне нельзя гарантировать, его можно только заслужить.' - Уинстон Черчилль"
+LANG_POLISH         ""Na wojnie nikt nie może zagwarantować zwycięstwa, może na nie tylko zasłużyć". (Winston Churchill)"
+LANG_CZECH          ""Nikdo nemůže garantovat úspěch ve válce, ale jen že si ji zaslouží." - Winston Churchill"
+LANG_ENGLISH        ""No one can guarantee success in war, but only deserve it." - Winston Churchill"
+
+REFERENCE           THE_MILITARY_DONT_START
+LANG_FRENCH         ""Ce sont les politiciens et non les militaires qui déclarent les guerres." - Général William Westmoreland"
+LANG_GERMAN         ""Das Militär beginnt keine Kriege - die Politiker starten sie." - Gen. William Westmoreland"
+LANG_ITALIAN        ""Non sono i militari a dare il via alle guerre. Sono i politici." - Generale William Westmoreland"
+LANG_SPANISH        ""Los militares no empiezan las guerras. Son los políticos los que las empiezan".  - General William C. Westmoreland"
+LANG_RUSSIAN        "'Войны начинают не военные. Войны начинают политики.' - генерал Уильям Вестморленд"
+LANG_POLISH         ""Wojsko nie zaczyna wojen. Robią to politycy". (generał William Westmoreland)"
+LANG_CZECH          ""Armáda nezačíná válku, to politici ji začínají." - Generál William Westmoreland"
+LANG_ENGLISH        ""The military don't start wars. Politicians start wars." - Gen. William Westmoreland"
+
+REFERENCE           IF_YOU_KNOW_THE_ENEMY
+LANG_FRENCH         ""Si vous avez acquis la connaissance de votre ennemi et de vous-même, ne redoutez pas l'issue de cent batailles." - Sun-Tzu"
+LANG_GERMAN         ""Wenn du den Feind und dich selbst kennst, musst du das Ergebnis von hundert Schlachten nicht fürchten." - Sun Tsu"
+LANG_ITALIAN        ""Se conosci il nemico e conosci te stesso, non devi temere l'esito di cento battaglie." - Sun-Tzu"
+LANG_SPANISH        ""Si conoces al enemigo y te conoces a ti mismo, no debes temer el resultado de un centenar de batallas". - Sun-Tzu"
+LANG_RUSSIAN        "'Если ты знаешь врага и знаешь себя, тебе не страшны сотни битв.' - Сунь Цзы"
+LANG_POLISH         ""Jeśli znasz wroga i znasz siebie, nie musisz obawiać się wyniku setki bitew". (Sun Tzu)"
+LANG_CZECH          ""Pokud znáš nepřítele a znáš i sám sebe, nemusíš se obávat výsledku stovky bitev." - Sun-Tzu"
+LANG_ENGLISH        ""If you know the enemy and know yourself, you need not fear the result of a hundred battles." - Sun-Tzu"
+
+
+ENDMARKER
+
+

@@ -1,0 +1,39 @@
+// French translation of CoD2 hill400_defend.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           HOLD_HILL_400_UNTIL_RELIEVED
+LANG_FRENCH         "Tenez la colline 400 jusqu'à l'arrivée de la relève."
+
+REFERENCE           SNIPE_THE_ENEMY_MORTAR
+LANG_FRENCH         "Utilisez le fusil de précision pour abattre les servants de mortiers dans le secteur."
+
+REFERENCE           TAKE_SHELTER_FROM_THE
+LANG_FRENCH         "Abritez-vous pendant le barrage d'artillerie."
+
+REFERENCE           STOP_THE_GERMANS_FROM
+LANG_FRENCH         "Empêchez les Allemands de prendre d'assaut le bunker-hôpital."
+
+REFERENCE           CLEAR_OUT_ANY_REMAINING
+LANG_FRENCH         "Eliminez les derniers foyers de résistance sur la colline."
+
+REFERENCE           HEAD_BACK_DOWN_THE_HILL
+LANG_FRENCH         "Redescendez de la colline et présentez-vous au rapport au Q.G. de Bergstein."
+
+REFERENCE           REINFORCEMENTS
+LANG_FRENCH         "Renforts : "
+
+REFERENCE           WOUNDED_IN_ACTION
+LANG_FRENCH         "Blessé au combat"
+
+REFERENCE           THE_GERMANS_TOOK_THE
+LANG_FRENCH         "Les Allemands ont pris le bunker et ont capturé la Colline 400."
+
+REFERENCE           HINT_WATCH_FOR_SMOKE
+LANG_FRENCH         "Conseil : cherchez les volutes de fumée dans\nle ciel pour localiser les mortiers."
+
+REFERENCE           HINT_MOVE_ALONG_THE_BARBED
+LANG_FRENCH         "Conseil : longez les barbelés jusqu'à ce que\nvous puissiez viser les servants."
+
+ENDMARKER

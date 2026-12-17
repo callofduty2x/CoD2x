@@ -1,0 +1,29 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_YOUR_MOVEMENT_KEYS
+LANG_FRENCH         "Utilisez les touches de déplacement pour faire avancer et tourner le blindé."
+LANG_GERMAN         "Benutzen Sie die Bewegungstasten, um den Panzer zu lenken und zu wenden."
+LANG_ITALIAN        "Usa i tasti di movimento per far muovere e voltare il carro."
+LANG_SPANISH        "Usa las teclas de movimiento para mover y girar el tanque."
+LANG_RUSSIAN        "Для перемещения танка используйте клавиши передвижения."
+LANG_POLISH         "Użyj klawiszy ruchu do poruszania i skręcania czołgu."
+LANG_CZECH          "Pro jízdu a otáčení tanku použij klávesy pro pohyb."
+LANG_ENGLISH        "Use your movement keys to move and turn the tank."
+
+
+ENDMARKER
+
+

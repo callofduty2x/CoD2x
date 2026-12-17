@@ -1,0 +1,177 @@
+// Polish translation of CoD2 deadquote.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NEVER_IN_THE_FIELD_OF
+LANG_POLISH         ""Jeszcze nigdy tak wielu nie zawdzięczało tak wiele tak nielicznym". (Winston Churchill)"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_POLISH         ""Sukces nie oznacza końca, a porażka nie jest ostateczna - liczy się odwaga, aby brnąć dalej". (Winston Churchill)"
+
+REFERENCE           IN_WAR_THERE_IS_NO_PRIZE
+LANG_POLISH         ""Na wojnie nie ma nagrody za drugie miejsce". (generał Omar Bradley)"
+
+REFERENCE           THERE_NEVER_WAS_A_GOOD_WAR
+LANG_POLISH         ""Nie ma czegoś takiego jak dobra wojna albo zły pokój". (Benjamin Franklin)"
+
+REFERENCE           IT_IS_FATAL_TO_ENTER
+LANG_POLISH         ""Nie ma nic gorszego niż przystąpienie do wojny bez zamiaru jej wygrania". (generał Douglas MacArthur)"
+
+REFERENCE           IN_WAR_YOU_WIN_OR_LOSE
+LANG_POLISH         ""Na wojnie się wygrywa albo przegrywa, żyje albo umiera - a decyduje się to w mgnieniu oka". (generał Douglas MacArthur)"
+
+REFERENCE           UNTUTORED_COURAGE_IS
+LANG_POLISH         ""Niedouczona odwaga jest bezużyteczna w obliczu wyedukowanych kul". (generał George S. Patton)"
+
+REFERENCE           MAY_GOD_HAVE_MERCY_UPON
+LANG_POLISH         ""Niech Bóg zmiłuje się nad moimi wrogami, bo ja z pewnością tego nie zrobię". (generał George S. Patton)"
+
+REFERENCE           SO_LONG_AS_THERE_ARE
+LANG_POLISH         ""Wojny będą toczone dopóty, dopóki istnieje człowiek". (Albert Einstein)"
+
+REFERENCE           IN_MODERN_WAR_YOU_WILL
+LANG_POLISH         "We współczesnej wojnie... giniesz jak pies, i to bez szczególnego powodu". (Ernest Hemingway)"
+
+REFERENCE           THEREFORE_WHOEVER_WISHES
+LANG_POLISH         ""Kto chce pokoju, niech szykuje się do wojny". (Wegecjusz)"
+
+REFERENCE           THE_REAL_WAR_WILL_NEVER
+LANG_POLISH         ""Prawdziwa wojna nigdy nie trafi na stronice książek". (Walt Whitman)"
+
+REFERENCE           THERES_NO_HONORABLE_WAY
+LANG_POLISH         ""W wojnie nie ma niczego dobrego. Prócz jej końca". (Abraham Lincoln)"
+
+REFERENCE           THE_DEATH_OF_ONE_MAN
+LANG_POLISH         ""Śmierć pojedynczej osoby to tragedia. Śmierć milionów to czysta statystyka". (Józef Stalin)"
+
+REFERENCE           DEATH_SOLVES_ALL_PROBLEMS
+LANG_POLISH         ""Śmierć rozwiązuje wszystkie problemy - nie ma człowieka, nie ma problemu". (Józef Stalin)"
+
+REFERENCE           IN_THE_SOVIET_ARMY_IT
+LANG_POLISH         ""W Armii Czerwonej trzeba więcej odwagi, żeby się wycofać, niż aby przeć do przodu". (Józef Stalin)"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_POLISH         ""Celem wojny nie jest śmierć za ojczyznę, ale sprawienie, aby tamci skurwiele umierali za swoją". (generał George S. Patton)"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_POLISH         ""Głupotą i błędem jest opłakiwanie poległych. Powinniśmy raczej dziękować Bogu za to, że tacy ludzie żyli". (generał George S. Patton)"
+
+REFERENCE           NEVER_THINK_THAT_WAR
+LANG_POLISH         ""Nie wolno nam myśleć, że wojna, nieważne jak potrzebna i jak usprawiedliwiona, nie jest zbrodnią". (Ernest Hemingway)"
+
+REFERENCE           WAR_IS_FEAR_CLOAKED_IN
+LANG_POLISH         ""Wojna to strach zamaskowany odwagą". (generał William C. Westmoreland)"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_POLISH         ""Wszystkie wojny są wojnami domowymi, bo wszyscy ludzie są braćmi". (Francois Fenelon)"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_POLISH         ""Nigdy nie byłem orędownikiem wojny, chyba że służyła ona pokojowi". (Ulysses S. Grant)"
+
+REFERENCE           OLDER_MEN_DECLARE_WAR
+LANG_POLISH         ""Starzy ludzie wypowiadają wojny, ale to młodzi muszą w nich walczyć i umierać". (Herbert Hoover)"
+
+REFERENCE           ONLY_THE_DEAD_HAVE_SEEN
+LANG_POLISH         ""Tylko polegli widzieli koniec wojny". (Platon)"
+
+REFERENCE           WAR_DOES_NOT_DETERMINE
+LANG_POLISH         ""Wojna nie określa, kto ma rację, a jedynie, kto ocalał". (Bertrand Russell)"
+
+REFERENCE           DEATH_IS_NOTHING_BUT
+LANG_POLISH         ""Śmierć to nic, ale życie pokonanego i pohańbionego jest jak codzienne umieranie". (Napoleon Bonaparte)"
+
+REFERENCE           PATRIOTS_ALWAYS_TALK
+LANG_POLISH         ""Patrioci zawsze mówią o umieraniu za ojczyznę, lecz nigdy nie wspominają o zabijaniu dla ojczyzny". (Bertrand Russell)"
+
+REFERENCE           ALL_THAT_IS_NECESSARY
+LANG_POLISH         ""Żeby zło odniosło sukces wystarczy, żeby dobrzy ludzie nic nie robili". (Edmund Burke, brytyjski mąż stanu i filozof)"
+
+REFERENCE           IT_IS_WELL_THAT_WAR_IS
+LANG_POLISH         ""Dobrze, że wojna jest tak straszna, w przeciwnym razie za bardzo byśmy ją polubili". (Robert E. Lee)"
+
+REFERENCE           A_SOLDIER_WILL_FIGHT
+LANG_POLISH         ""Żołnierz będzie walczył długo i ciężko za kawałek kolorowej wstążki". (Napoleon Bonaparte)"
+
+REFERENCE           HE_WHO_FEARS_BEING_CONQUERED
+LANG_POLISH         ""Ten, kto obawia się bycia podbitym, z pewnością poniesie klęskę" (Napoleon Bonaparte)"
+
+REFERENCE           YOU_MUST_NOT_FIGHT_TOO
+LANG_POLISH         ""Nie możesz zbyt często walczyć z tym samym wrogiem, bo nauczysz go swojej sztuki wojny". (Napoleon Bonaparte)"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_POLISH         ""Prawdziwe i trwałe zwycięstwa to zwycięstwa pokoju, a nie wojny". (Ralph Waldo Emerson)"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_POLISH         ""Jeśli my nie skończymy z wojną, wojna skończy z nami". (Herbert George Wells)"
+
+REFERENCE           FROM_MY_ROTTING_BODY
+LANG_POLISH         ""Z mego gnijącego ciała wyrosną kwiaty, będę ich częścią, a to oznacza wieczność". (Edward Munch)"
+
+REFERENCE           HE_WHO_DID_WELL_IN_WAR
+LANG_POLISH         ""Ten, kto czynił dobro na wojnie, zyskuje prawo czynienia dobra w czasie pokoju" (Robert Browning)"
+
+REFERENCE           MORE_THAN_AN_END_TO_WAR
+LANG_POLISH         ""Bardziej niż koniec tej wojny chcielibyśmy zobaczyć koniec wszystkich wojen". (Franklin D. Roosevelt)"
+
+REFERENCE           THERE_IS_NOTHING_SO_LIKELY
+LANG_POLISH         ""Nic tak nie umacnia pokoju jak gotowość na spotkanie z wrogiem". (George Washington)"
+
+REFERENCE           NEVER_YIELD_TO_FORCE
+LANG_POLISH         ""Nie można ustępować przed siłą; nie można ustępować przed pozornie silniejszym wrogiem". (Winston Churchill)"
+
+REFERENCE           WAR_IS_DELIGHTFUL_TO
+LANG_POLISH         ""Wojną zachwycają się tylko ci, którzy nigdy jej nie poznali". (Erazm z Rotterdamu)"
+
+REFERENCE           WAR_IS_AS_MUCH_A_PUNISHMENT
+LANG_POLISH         ""Wojna jest dla karzącego taką samą karą jak dla ofiary". (Thomas Jefferson)"
+
+REFERENCE           WAR_WOULD_END_IF_THE
+LANG_POLISH         ""Wojna dobiegłaby końca, gdyby polegli mogli powrócić". (Stanley Baldwin)"
+
+REFERENCE           YOU_CANT_SAY_CIV
+LANG_POLISH         ""Nie można powiedzieć, że cywilizacja się nie rozwija - przecież w każdej wojnie zabijamy się na nowe sposoby". (Will Rogers)"
+
+REFERENCE           IN_PEACE_THE_SONS_BURY
+LANG_POLISH         ""W czasie pokoju synowie grzebią swych ojców, w czasie wojny ojcowie grzebią synów". (Krezus)"
+
+REFERENCE           WE_MAKE_WAR_THAT_WE_MAY
+LANG_POLISH         ""Toczymy wojny, abyśmy mogli żyć w pokoju". (Arystoteles)"
+
+REFERENCE           THE_QUICKEST_WAY_OF_ENDING
+LANG_POLISH         ""Najszybszym sposobem na zakończenie wojny jest jej przegranie". (George Orwell)"
+
+REFERENCE           THE_ONLY_WINNER_IN_THE
+LANG_POLISH         ""Jedynym zwycięzcą wojny roku 1812 był Czajkowski". (Solomon Short)"
+
+REFERENCE           IF_YOU_ARE_GOING_THROUGH
+LANG_POLISH         ""Jeśli przechodzisz przez piekło... nie zatrzymuj się". (Winston Churchill)"
+
+REFERENCE           IN_PEACE_AS_A_WISE_MAN
+LANG_POLISH         ""W czasie pokoju rozsądny człowiek szykuje się do wojny". (Horacy)"
+
+REFERENCE           WAR_IS_CRUEL_AND_YOU
+LANG_POLISH         ""Wojna jest okrutna i nie da jej się ucywilizować". (William Tecumseh Sherman)"
+
+REFERENCE           IN_WAR_THERE_ARE_NO_UNWOUNDED
+LANG_POLISH         ""Na wojnie każdy żołnierz zostaje okaleczony" (Jose Narosky)"
+
+REFERENCE           THE_ESSENCE_OF_WAR_IS
+LANG_POLISH         ""Przemoc jest esencją wojny. Umiarkowanie to głupota wojny". (admirał John Arbuthnot Fisher)"
+
+REFERENCE           SOLDIERS_USUALLY_WIN
+LANG_POLISH         ""Zwykle to żołnierze wygrywają bitwy, a generałowie dostają za to pochwały". (Napoleon Bonaparte)"
+
+REFERENCE           I_DONT_KNOW_WHETHER_WAR
+LANG_POLISH         ""Nie wiem, czy wojna jest przerwą w czasie pokoju, czy też pokój jest przerwą w czasie wojny" (Georges Clemenceau)"
+
+REFERENCE           NO_ONE_CAN_GUARANTEE
+LANG_POLISH         ""Na wojnie nikt nie może zagwarantować zwycięstwa, może na nie tylko zasłużyć". (Winston Churchill)"
+
+REFERENCE           THE_MILITARY_DONT_START
+LANG_POLISH         ""Wojsko nie zaczyna wojen. Robią to politycy". (generał William Westmoreland)"
+
+REFERENCE           IF_YOU_KNOW_THE_ENEMY
+LANG_POLISH         ""Jeśli znasz wroga i znasz siebie, nie musisz obawiać się wyniku setki bitew". (Sun Tzu)"
+
+ENDMARKER

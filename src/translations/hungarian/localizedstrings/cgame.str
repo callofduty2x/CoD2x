@@ -1,0 +1,138 @@
+// Hungarian translation of CoD2 cgame.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NOSPECTATORVOICECHAT
+LANG_HUNGARIAN      "Nézőként nem használhatod a hangchatet."
+
+REFERENCE           SPECTATOR
+LANG_HUNGARIAN      "NÉZŐ"
+
+REFERENCE           COMPLAINTFILED
+LANG_HUNGARIAN      "A panaszodat rögzítettük"
+
+REFERENCE           COMPLAINTDISMISSED
+LANG_HUNGARIAN      "Panasz elutasítva"
+
+REFERENCE           COMPLAINTSERVERHOST
+LANG_HUNGARIAN      "A szerver hostja ellen nem tehetsz panaszt"
+
+REFERENCE           SERVERHOSTTEAMKILLED
+LANG_HUNGARIAN      "A szerver hostja megölt, pedig a csapattársad"
+
+REFERENCE           COMPLAINTTEAMKILLFILE
+LANG_HUNGARIAN      "Panaszt teszel &&1 ellen csapattárs megölése miatt?"
+
+REFERENCE           PRESSYESNO
+LANG_HUNGARIAN      "IGEN: '&&1', NEM: '&&2'"
+
+REFERENCE           VOTE
+LANG_HUNGARIAN      "SZAVAZÁS"
+
+REFERENCE           YES
+LANG_HUNGARIAN      "IGEN"
+
+REFERENCE           NO
+LANG_HUNGARIAN      "NEM"
+
+REFERENCE           FOLLOWING
+LANG_HUNGARIAN      "követés"
+
+REFERENCE           YOUKILLED
+LANG_HUNGARIAN      "Megölted: &&1"
+
+REFERENCE           TEAMMATE
+LANG_HUNGARIAN      "CSAPATTÁRS"
+
+REFERENCE           UNKNOWN
+LANG_HUNGARIAN      "ismeretlen"
+
+REFERENCE           MISSIONOBJECTIVES
+LANG_HUNGARIAN      "Küldetés célpontjai"
+
+REFERENCE           PAUSED
+LANG_HUNGARIAN      "Szünet"
+
+REFERENCE           PLAYERRENAMES
+LANG_HUNGARIAN      "új neve:"
+
+REFERENCE           CONNECTIONINTERUPTED
+LANG_HUNGARIAN      "Megszakadt a kapcsolat"
+
+REFERENCE           SB_PLAYER
+LANG_HUNGARIAN      "&&1 játékos"
+
+REFERENCE           SB_PLAYERS
+LANG_HUNGARIAN      "&&1 játékos"
+
+REFERENCE           SPECTATORS
+LANG_HUNGARIAN      "Nézők"
+
+REFERENCE           SB_SCORE
+LANG_HUNGARIAN      "Pontszám"
+
+REFERENCE           SB_DEATHS
+LANG_HUNGARIAN      "Halál"
+
+REFERENCE           FOR
+LANG_HUNGARIAN      "ezért:"
+
+REFERENCE           DIED
+LANG_HUNGARIAN      "meghalt"
+
+REFERENCE           MELEE
+LANG_HUNGARIAN      "közelharc"
+
+REFERENCE           SUICIDE
+LANG_HUNGARIAN      "öngyilkosság"
+
+REFERENCE           FALLING
+LANG_HUNGARIAN      "zuhanás"
+
+REFERENCE           CRUSH
+LANG_HUNGARIAN      "összezúzás"
+
+REFERENCE           DROWN
+LANG_HUNGARIAN      "fulladás"
+
+REFERENCE           SLIME
+LANG_HUNGARIAN      "nyálka"
+
+REFERENCE           WAITINGFORSERVERLOAD
+LANG_HUNGARIAN      "Várakozás, amíg a szerver betölti az új pályát"
+
+REFERENCE           HEAD_SHOT
+LANG_HUNGARIAN      "fejlövés"
+
+REFERENCE           PRONE_BLOCKED
+LANG_HUNGARIAN      "Itt nem tudsz hasalni"
+
+REFERENCE           HEALTH
+LANG_HUNGARIAN      "Életerő"
+
+REFERENCE           LISTENSERVER
+LANG_HUNGARIAN      "Helyi szerver"
+
+REFERENCE           THIS_WEAPON_HAS_NO_ALTERNATE
+LANG_HUNGARIAN      "Ennek a fegyvernek nincs másik tüzelési módja."
+
+REFERENCE           YOUWEREKILLED
+LANG_HUNGARIAN      "Megölt: &&1"
+
+REFERENCE           NOW_SAVING
+LANG_HUNGARIAN      "Mentés..."
+
+REFERENCE           CONTINUE_SAVING
+LANG_HUNGARIAN      "Mentés és kilépés"
+
+REFERENCE           SAVE_WARNING
+LANG_HUNGARIAN      "Ha most mentesz, elveszted az utolsó \nellenőrzőpont óta elért előrehaladást. \n\nFolytatod a mentést?"
+
+REFERENCE           RESTART_WARNING
+LANG_HUNGARIAN      "Ha most újraindítasz, elveszted \naz ebben a küldetésben elért \nelőrehaladást\n\nFolytatod az újraindítást?"
+
+REFERENCE           SAVE_VICTORY
+LANG_HUNGARIAN      "Szeretnéd menteni a játékállást?"
+
+ENDMARKER

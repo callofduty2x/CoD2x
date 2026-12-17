@@ -1,0 +1,177 @@
+// Spanish translation of CoD2 deadquote.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NEVER_IN_THE_FIELD_OF
+LANG_SPANISH        ""Jamás en el terreno del conflicto humano tantos debieron tanto a tan pocos". - Winston Churchill"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_SPANISH        ""El éxito no es definitivo, el fracaso no es fatídico: lo que cuenta es el valor para continuar". - Winston Churchill"
+
+REFERENCE           IN_WAR_THERE_IS_NO_PRIZE
+LANG_SPANISH        ""En la guerra no hay premio para el finalista". - General Omar Bradley"
+
+REFERENCE           THERE_NEVER_WAS_A_GOOD_WAR
+LANG_SPANISH        ""Jamás ha habido una buena guerra o una mala paz". - Benjamin Franklin"
+
+REFERENCE           IT_IS_FATAL_TO_ENTER
+LANG_SPANISH        ""Es fatal emprender cualquier guerra sin la voluntad de ganarla". - General Douglas MacArthur"
+
+REFERENCE           IN_WAR_YOU_WIN_OR_LOSE
+LANG_SPANISH        ""En la guerra, ganas o pierdes, vives o mueres, y la diferencia es solo de una pestaña". - General Douglas MacArthur"
+
+REFERENCE           UNTUTORED_COURAGE_IS
+LANG_SPANISH        ""El valor no instruido es inútil frente a balas educadas". - General George S. Patton"
+
+REFERENCE           MAY_GOD_HAVE_MERCY_UPON
+LANG_SPANISH        ""Que Dios se apiade de mis enemigos, porque yo no lo haré". - General George S. Patton"
+
+REFERENCE           SO_LONG_AS_THERE_ARE
+LANG_SPANISH        ""Mientras siga existiendo el hombre seguirán existiendo las guerras". - Albert Einstein"
+
+REFERENCE           IN_MODERN_WAR_YOU_WILL
+LANG_SPANISH        ""En la guerra moderna... mueres como un perro sin motivo alguno". - Ernest Hemingway"
+
+REFERENCE           THEREFORE_WHOEVER_WISHES
+LANG_SPANISH        ""Si quieres la paz, prepárate para la guerra". - Flavio Vegecio"
+
+REFERENCE           THE_REAL_WAR_WILL_NEVER
+LANG_SPANISH        ""La auténtica guerra jamás llega a los libros". - Walt Whitman"
+
+REFERENCE           THERES_NO_HONORABLE_WAY
+LANG_SPANISH        ""No hay nada bueno en la guerra, salvo su fin".-Abraham Lincoln"
+
+REFERENCE           THE_DEATH_OF_ONE_MAN
+LANG_SPANISH        ""La muerte de un hombre es una tragedia. La muerte de millones es una estadística". - Joseph Stalin"
+
+REFERENCE           DEATH_SOLVES_ALL_PROBLEMS
+LANG_SPANISH        ""La muerte resuelve todos los problemas, sin hombre, no hay problema". - Joseph Stalin"
+
+REFERENCE           IN_THE_SOVIET_ARMY_IT
+LANG_SPANISH        ""En el ejército soviético hace falta más valor para retirarse que para avanzar". - Joseph Stalin"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_SPANISH        ""El objeto de la guerra no es morir por tu país, sino hacer que otro cabronazo muera por el suyo". - General George S. Patton"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_SPANISH        ""Es una tontería y un error llorar a los hombres que han muerto. En su lugar, deberíamos agradecer a Dios que esos hombres hayan vivido". - General George S. Patton"
+
+REFERENCE           NEVER_THINK_THAT_WAR
+LANG_SPANISH        ""No penséis nunca que la guerra, independientemente de lo necesaria que sea o justificada que esté, no es un crimen". - Ernest Hemingway"
+
+REFERENCE           WAR_IS_FEAR_CLOAKED_IN
+LANG_SPANISH        ""La guerra es miedo enmascarado de valor". - General William C. Westmoreland"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_SPANISH        ""Todas las guerras son guerras civiles, porque todos los hombres son iguales". - François Fenelón"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_SPANISH        ""Nunca he abogado por la guerra, excepto como medio para la paz". - Ulysses S. Grant"
+
+REFERENCE           OLDER_MEN_DECLARE_WAR
+LANG_SPANISH        ""Son hombres mayores los que declaran las guerras, pero son los jóvenes las que han de librarlas y morir en ellas". - Herbert Hoover"
+
+REFERENCE           ONLY_THE_DEAD_HAVE_SEEN
+LANG_SPANISH        ""Solo los muertos ven el fin de la guerra". - Platón"
+
+REFERENCE           WAR_DOES_NOT_DETERMINE
+LANG_SPANISH        ""La guerra no determina quien tiene razón, solo quien queda". - Bertrand Russell"
+
+REFERENCE           DEATH_IS_NOTHING_BUT
+LANG_SPANISH        ""Morir no es nada, pero vivir derrotado y sin gloria es morir cada día". - Napoleón Bonaparte"
+
+REFERENCE           PATRIOTS_ALWAYS_TALK
+LANG_SPANISH        ""Los patriotas siempre hablan de morir por su país, pero nunca de matar por su país". - Bertrand Russell"
+
+REFERENCE           ALL_THAT_IS_NECESSARY
+LANG_SPANISH        ""Todo lo que la maldad necesita para triunfar es que los hombres buenos no hagan nada". - Edmund Burke, filósofo y estadista británico"
+
+REFERENCE           IT_IS_WELL_THAT_WAR_IS
+LANG_SPANISH        ""Es bueno que la guerra sea algo tan temible, o podría acabar gustándonos". - Robert E. Lee"
+
+REFERENCE           A_SOLDIER_WILL_FIGHT
+LANG_SPANISH        ""Un soldado estará dispuesto a luchar mucho y duramente por un trozo de tela de colores". - Napoleón Bonaparte"
+
+REFERENCE           HE_WHO_FEARS_BEING_CONQUERED
+LANG_SPANISH        ""Aquel que teme ser conquistado tiene la derrota asegurada". - Napoleón Bonaparte"
+
+REFERENCE           YOU_MUST_NOT_FIGHT_TOO
+LANG_SPANISH        ""No se debe luchar con demasiada frecuencia con un mismo enemigo o le acabarás enseñando todo lo que sabes del arte de la guerra". - Napoleón Bonaparte"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_SPANISH        ""Las victorias auténticas y duraderas son las de la paz, no las de la guerra". - Ralph Waldo Emerson"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_SPANISH        ""Si no terminamos con la guerra, la guerra terminará con nosotros". - H. G. Wells"
+
+REFERENCE           FROM_MY_ROTTING_BODY
+LANG_SPANISH        ""De mi cuerpo descompuesto crecerán las flores, y yo estaré en ellas. Eso es eternidad". - Edvard Munch"
+
+REFERENCE           HE_WHO_DID_WELL_IN_WAR
+LANG_SPANISH        ""Aquel al que le va bien en la guerra se gana el derecho de empezar a que le vaya bien en la paz". - Robert Browning"
+
+REFERENCE           MORE_THAN_AN_END_TO_WAR
+LANG_SPANISH        ""Más que el fin de la guerra, queremos poner fin a los comienzos de todas las guerras". - Franklin D. Roosevelt"
+
+REFERENCE           THERE_IS_NOTHING_SO_LIKELY
+LANG_SPANISH        ""No hay nada más probable de producir la paz como estar bien preparado para hacer frente al enemigo". - George Washington"
+
+REFERENCE           NEVER_YIELD_TO_FORCE
+LANG_SPANISH        ""No hay que ceder nunca a la fuerza; no hay que ceder nunca a la fuerza aparentemente imbatible del enemigo". - Winston Churchill"
+
+REFERENCE           WAR_IS_DELIGHTFUL_TO
+LANG_SPANISH        ""La guerra solo es deliciosa para aquellos que no la han experimentado". - Erasmo"
+
+REFERENCE           WAR_IS_AS_MUCH_A_PUNISHMENT
+LANG_SPANISH        ""La guerra es un castigo tanto para el que la infringe como para el que la sufre". - Thomas Jefferson"
+
+REFERENCE           WAR_WOULD_END_IF_THE
+LANG_SPANISH        ""La guerra se terminaría si los muertos pudieran regresar". - Stanley Baldwin"
+
+REFERENCE           YOU_CANT_SAY_CIV
+LANG_SPANISH        ""No puede decirse que la civilización no progresa, pues en cada guerra se encuentran nuevas formas de matar".  - Will Rogers"
+
+REFERENCE           IN_PEACE_THE_SONS_BURY
+LANG_SPANISH        ""En la paz los hijos entierran a sus padres, pero en la guerra los padres entierran a sus hijos". - Heródoto"
+
+REFERENCE           WE_MAKE_WAR_THAT_WE_MAY
+LANG_SPANISH        ""Hacemos la guerra para poder vivir en paz". - Aristóteles"
+
+REFERENCE           THE_QUICKEST_WAY_OF_ENDING
+LANG_SPANISH        ""La forma más rápida de terminar una guerra es perderla".  - George Orwell"
+
+REFERENCE           THE_ONLY_WINNER_IN_THE
+LANG_SPANISH        ""El único ganador de la guerra de 1812 fue Tchaikovsky". - Solomon Short"
+
+REFERENCE           IF_YOU_ARE_GOING_THROUGH
+LANG_SPANISH        ""Si estás pasando por un infierno... sigue adelante". - Winston Churchill"
+
+REFERENCE           IN_PEACE_AS_A_WISE_MAN
+LANG_SPANISH        ""En la paz el hombre sabio debe hacer los preparativos apropiados para la guerra". - Horacio"
+
+REFERENCE           WAR_IS_CRUEL_AND_YOU
+LANG_SPANISH        ""La guerra es cruel y no se puede pulir". - William Tecumseh Sherman"
+
+REFERENCE           IN_WAR_THERE_ARE_NO_UNWOUNDED
+LANG_SPANISH        ""En la guerra, ningún soldado sale ileso". - José Narosky"
+
+REFERENCE           THE_ESSENCE_OF_WAR_IS
+LANG_SPANISH        ""La esencia de la guerra es la violencia. La moderación en la guerra es una imbecilidad". - John Arbuthnot Fisher"
+
+REFERENCE           SOLDIERS_USUALLY_WIN
+LANG_SPANISH        ""Las batallas las suelen ganar los soldados, mientras los generales se adjudican el mérito por ellas". - Napoleón Bonaparte"
+
+REFERENCE           I_DONT_KNOW_WHETHER_WAR
+LANG_SPANISH        ""No sé si la guerra es un entreacto durante la paz, o la paz un entreacto durante la guerra". - Georges Clemenceau"
+
+REFERENCE           NO_ONE_CAN_GUARANTEE
+LANG_SPANISH        ""Nadie puede garantizar el éxito en la guerra, tan solo merecerlo". - Winston Churchill"
+
+REFERENCE           THE_MILITARY_DONT_START
+LANG_SPANISH        ""Los militares no empiezan las guerras. Son los políticos los que las empiezan".  - General William C. Westmoreland"
+
+REFERENCE           IF_YOU_KNOW_THE_ENEMY
+LANG_SPANISH        ""Si conoces al enemigo y te conoces a ti mismo, no debes temer el resultado de un centenar de batallas". - Sun-Tzu"
+
+ENDMARKER

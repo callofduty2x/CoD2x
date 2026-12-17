@@ -24,18 +24,6 @@ struct ModuleDetectionKnownModule {
 static const ModuleDetectionKnownModule module_detection_knownModules[] = {
     // Incompatible software
     {
-        "RTSSHooks.dll",
-        MODULE_DETECTION_INCOMPATIBLE,
-        "RivaTuner Statistics Server (RTSS / MSI Afterburner)",
-        "Please turn off RTSS and MSI Afterburner before launching the game."
-    },
-    {
-        "RTSSVHooksLoader.dll",
-        MODULE_DETECTION_INCOMPATIBLE,
-        "RivaTuner Statistics Server (RTSS / MSI Afterburner)",
-        "Please turn off RTSS and MSI Afterburner before launching the game."
-    },
-    {
         "xfire_toucan_46139.dll",
         MODULE_DETECTION_INCOMPATIBLE,
         "Xfire",

@@ -3,21 +3,21 @@
 #include <windows.h>
 #include <stdio.h>
 #include <cstdint>
-#include <cctype>
 
 #include "shared.h"
-#include "gamma.h"
 #include "rinput.h"
 #include "demo.h"
+#include "charset.h"
+#include "drawing.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_client.h"
+#include "../shared/cod2_menu.h"
 
 
 
 #define vid_xpos                    (*((dvar_t**)0x00d77158))
 #define vid_ypos                    (*((dvar_t**)0x00d77150))
 #define r_fullscreen                (*((dvar_t**)0x00d77128))
-#define r_autopriority              (*((dvar_t**)0x00d77130))
 #define in_mouse                    (*((dvar_t**)0x00d52a4c))
 #define cl_bypassMouseInput         (*((dvar_t**)0x006067d0))   // 1 = control ingame mouse movement even if menu is opened
 
@@ -37,17 +37,11 @@
 #define mouse_offset_y_arr          (((int*)0x0098fdb0))
 #define mouse_offset_index          (*((int*)0x0098fdb8))
 
-#define menu_cursorX                (*((int*)0x01978034))
-#define menu_cursorY                (*((int*)0x01978038))
-#define menu_opened                 (*((bool*)0x01978254))
+#define menu_cursorX                (ui_displayContext->cursorx)
+#define menu_cursorY                (ui_displayContext->cursory)
+#define menu_loaded                 (ui_displayContext->menuCount > 0)  // menus are loaded (Q3 UI_MouseEvent: Menu_Count() > 0)
 
-#define win_hwnd                    (*((HWND*)0x00d7713c))
-#define win_isActivated             (*((int*)0x00d77144))
-#define win_isMinimized             (*((int*)0x00d77148))
 #define win_wheelRool               (*((UINT*)0x00d7712c))
-
-#define input_mode                  (*((int*)0x0096b654))
-#define clientState                 (*((clientState_e*)0x00609fe0))
 
 dvar_t* m_debug;
 dvar_t* m_enable = NULL;    // 1 = allow moving ingame and menu mouse cursor; 0 = bypass mouse movement, but still process the system cursor and mouse events
@@ -58,43 +52,6 @@ int minHeight = 0;
 bool in_menu_last = true;
 int window_clientStateLast = -1;
 
-// dword_606E80 is the stock console field, with the editable text at +24 (byte_606E98).
-#define console_input_text           ((const char*)0x00606e98)
-
-// Suppress toggle only while typing an explicit console command ("/" or "\").
-// This keeps legacy open/close-on-0 behavior for plain console lines.
-static bool Window_IsConsoleInputActive()
-{
-    return (input_mode & 1) != 0;
-}
-
-static bool Window_IsSlashCommandInputActive()
-{
-    if (!Window_IsConsoleInputActive())
-        return false;
-
-    const char* p = console_input_text;
-    if (!p)
-        return false;
-
-    while (*p && std::isspace((unsigned char)*p))
-        ++p;
-
-    return *p == '/' || *p == '\\';
-}
-
-static bool Window_ShouldSuppressConsoleToggleKey(UINT uMsg, WPARAM wParam)
-{
-    if (!Window_IsSlashCommandInputActive())
-        return false;
-
-    // Most layouts report the hardcoded console key as VK_OEM_3, but some setups
-    // can surface it as '0' in our message path.
-    if (wParam != VK_OEM_3 && wParam != '0')
-        return false;
-
-    return uMsg == WM_KEYDOWN || uMsg == WM_KEYUP || uMsg == WM_SYSKEYDOWN || uMsg == WM_SYSKEYUP;
-}
 
 
 
@@ -126,15 +83,45 @@ void Mouse_ActivateIngameCursor()
 }
 
 
-void Mouse_SetMenuCursorPos(int x, int y) {
+// The cursor of the menus with fractions of the 640x480 units: it moves by real pixels. The engine keeps it in whole units
+// (cursorx / cursory of the display context - 2.5 pixels of a 1600 wide screen); they are set from it for the items under
+// the cursor (hover, clicks). CoD2x draws the cursor and reads it (drawing_getMenuCursor: the color picker, the click in an
+// edit field) with the fractions.
+static float window_menuCursorX = 320.0f;
+static float window_menuCursorY = 240.0f;
 
-    menu_cursorX = x;
-    menu_cursorY = y;
-
-    if (menu_opened) {
-        // Original function to process mouse movement
-        ((void (__cdecl*)(void* data, void* arg2, int32_t x, int32_t y))0x00542d60)(*((void**)0x005dcb10), nullptr, x, y);                  
+/** The cursor of the menus in 640x480 units with fractions. Follows the whole units when something else moved them. */
+void window_getMenuCursor(float* x, float* y) {
+    if ((int)window_menuCursorX != menu_cursorX || (int)window_menuCursorY != menu_cursorY) {
+        window_menuCursorX = (float)menu_cursorX;
+        window_menuCursorY = (float)menu_cursorY;
     }
+    *x = window_menuCursorX;
+    *y = window_menuCursorY;
+}
+
+/** Moves the cursor of the menus (640x480 units with fractions) and updates the items under it. */
+void Mouse_SetMenuCursorPos(float x, float y) {
+    window_menuCursorX = x;
+    window_menuCursorY = y;
+    menu_cursorX = (int)x;
+    menu_cursorY = (int)y;
+
+    if (menu_loaded) {
+        // Original function to process mouse movement
+        Display_MouseMove(ui_displayContext, nullptr, menu_cursorX, menu_cursorY);
+    }
+}
+
+/**
+ * Called instead of UI_DrawHandlePic in UI_Refresh for the cursor of the menus (32 x 32 units around the cursor, the
+ * fullscreen aligns): drawn at the place with the fractions, so it moves by real pixels.
+ */
+// 00546620    void UI_DrawHandlePic(float x, float y, float w, float h, int horzAlign @ edi, int vertAlign @ ebx, float* color, void* shader)
+static void window_drawMenuCursor(float x, float y, float w, float h, float* color, void* shader) {
+    float cursorX, cursorY;
+    window_getMenuCursor(&cursorX, &cursorY);
+    UI_DrawHandlePic(cursorX - w / 2.0f, cursorY - h / 2.0f, w, h, HORIZONTAL_ALIGN_FULLSCREEN, VERTICAL_ALIGN_FULLSCREEN, color, shader);
 }
 
 
@@ -151,7 +138,7 @@ void Mouse_ProcessMovement() {
     GetClientRect(win_hwnd, &clientRect); // Get the inner area of the window
 
     // in_menu = if we control menu cursor
-    bool in_menu = ((input_mode & 8) != 0 && !cl_bypassMouseInput->value.boolean && m_enable->value.boolean) || clientState < CLIENT_STATE_PRIMED;
+    bool in_menu = ((cls_keyCatchers & KEYCATCH_UI) != 0 && !cl_bypassMouseInput->value.boolean && m_enable->value.boolean) || clientState < CLIENT_STATE_PRIMED;
     bool menu_changed = in_menu != in_menu_last;
     in_menu_last = in_menu;
 
@@ -168,8 +155,10 @@ void Mouse_ProcessMovement() {
                 menu_cursorY = 240;
             }
             // Get last menu cursor and translate it to monitor coordinates
-            cursorPoint.x += clientRect.left + (menu_cursorX * (clientRect.right - clientRect.left)) / 640;
-            cursorPoint.y += clientRect.top + (menu_cursorY * (clientRect.bottom - clientRect.top)) / 480;
+            float menuX, menuY;
+            window_getMenuCursor(&menuX, &menuY);
+            cursorPoint.x += clientRect.left + (int)(menuX * (clientRect.right - clientRect.left) / 640.0f);
+            cursorPoint.y += clientRect.top + (int)(menuY * (clientRect.bottom - clientRect.top) / 480.0f);
 
             SetCursorPos(cursorPoint.x, cursorPoint.y);
             return;
@@ -182,12 +171,12 @@ void Mouse_ProcessMovement() {
         }
 
         // Scale the cursor position to the game window resolution
-        // So if width is 1280 and cursor is at 1280, it will be 640 in 640x480 resolution
-        int newMenuX = (cursorRelativePoint.x * 640) / (clientRect.right - clientRect.left);
-        int newMenuY = (cursorRelativePoint.y * 480) / (clientRect.bottom - clientRect.top);
+        // So if width is 1280 and cursor is at 1280, it will be 640 in 640x480 resolution (with fractions: the pixel)
+        float newMenuX = cursorRelativePoint.x * 640.0f / (clientRect.right - clientRect.left);
+        float newMenuY = cursorRelativePoint.y * 480.0f / (clientRect.bottom - clientRect.top);
 
         // Cursor is outside window
-        bool isInsideWindow = newMenuX >= 0 && newMenuX <= 640 && newMenuY >= 0 && newMenuY <= 480;
+        bool isInsideWindow = newMenuX >= 0.0f && newMenuX <= 640.0f && newMenuY >= 0.0f && newMenuY <= 480.0f;
         if (isInsideWindow && !mouse_ingameMouseActive) {
             Mouse_ActivateIngameCursor(); // activate ingame cursor, hide system cursor
             mouse_ingameMouseActive = 1;
@@ -201,9 +190,9 @@ void Mouse_ProcessMovement() {
                 Com_Printf("Show system cursor\n");
         }
 
-        bool isCloseToWindow = newMenuX >= -20 && newMenuX <= 660 && newMenuY >= -20 && newMenuY <= 500;
-        if (m_debug->value.boolean && (menu_cursorX != newMenuX || menu_cursorY != newMenuY) && isCloseToWindow) {
-            Com_Printf("New menu cursor: (%d %d) (source: system)\n", newMenuX, newMenuY);
+        bool isCloseToWindow = newMenuX >= -20.0f && newMenuX <= 660.0f && newMenuY >= -20.0f && newMenuY <= 500.0f;
+        if (m_debug->value.boolean && (menu_cursorX != (int)newMenuX || menu_cursorY != (int)newMenuY) && isCloseToWindow) {
+            Com_Printf("New menu cursor: (%.2f %.2f) (source: system)\n", newMenuX, newMenuY);
         }
 
         Mouse_SetMenuCursorPos(newMenuX, newMenuY);
@@ -272,14 +261,20 @@ void Mouse_ProcessMovement() {
 
         if (in_menu) {
 
-            int newMenuX = menu_cursorX + x_offset;
-            int newMenuY = menu_cursorY + y_offset;
-            
+            // CoD2x: a step of the mouse moves the cursor by one real pixel (a fraction of the 640x480 units), like the
+            // cursor of Windows - vanilla moved it by one unit (2.5 pixels of a 1600 wide screen)
+            float menuX, menuY;
+            window_getMenuCursor(&menuX, &menuY);
+            int width = clientRect.right - clientRect.left;
+            int height = clientRect.bottom - clientRect.top;
+            float newMenuX = menuX + (width > 0 ? x_offset * 640.0f / width : (float)x_offset);
+            float newMenuY = menuY + (height > 0 ? y_offset * 480.0f / height : (float)y_offset);
+
             // Make sure the cursor is inside the window
-            if (newMenuX < 0) newMenuX = 0;
-            else if (newMenuX > 640) newMenuX = 640;
-            if (newMenuY < 0) newMenuY = 0;
-            else if (newMenuY > 480) newMenuY = 480;
+            if (newMenuX < 0.0f) newMenuX = 0.0f;
+            else if (newMenuX > 640.0f) newMenuX = 640.0f;
+            if (newMenuY < 0.0f) newMenuY = 0.0f;
+            else if (newMenuY > 480.0f) newMenuY = 480.0f;
 
             Mouse_SetMenuCursorPos(newMenuX, newMenuY);
 
@@ -311,11 +306,11 @@ void Mouse_Loop()
 
 
 
+// The original window procedure of the game
+#define MainWndProc_Original ((LRESULT (CALLBACK *)(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam))0x00468db0)
+
 // 00468db0
 LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
-    if (Window_ShouldSuppressConsoleToggleKey(uMsg, wParam))
-        return DefWindowProcA(hwnd, uMsg, wParam, lParam);
-
     bool callOriginal = true;
 
     switch (uMsg)
@@ -344,8 +339,6 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
         case WM_DESTROY: {
             
             rinput_on_main_window_destory();
-
-            gamma_restore();
 
             win_hwnd = NULL;
 
@@ -384,16 +377,9 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 
         // Called when the window is moved
         case WM_MOVE: {
-            if (r_fullscreen->value.boolean == 0) // Windowed mode
+            // Windowed mode, ignore minimized window - Windows moves it to (-32000, -32000) which must not be saved into vid_xpos / vid_ypos
+            if (r_fullscreen->value.boolean == 0 && !IsIconic(hwnd))
             {
-                RECT lpRect;
-                lpRect.left = 0;
-                lpRect.top = 0;
-                lpRect.right = 1;
-                lpRect.bottom = 1;
-                // Get window X and Y - lpRect.left and lpRect.top will contain negative values representing the size of the window borders and title bar.
-                AdjustWindowRect(&lpRect, GetWindowLongA(hwnd, GWL_STYLE), 0);
-
                 int xPos = (int)(short)LOWORD(lParam); // X-coordinate
                 int yPos = (int)(short)HIWORD(lParam); // Y-coordinate
                 RECT rect;
@@ -410,8 +396,6 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 
                 if (win_isActivated)
                     mouse_windowIsActive = 1;
-
-                gamma_requestSync();
             }
 
             // Original function also contained logic to handle hiding the cursor, thats removed now
@@ -436,14 +420,10 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
                 ((void (*)())0x0042c600)(); // Com_TouchMemory();
 
                 logger_add("Window activated");
-
-                gamma_requestSync();
             } else {
                 win_isActivated = 0;
 
                 logger_add("Window deactivated / minimized");
-
-                gamma_restore();
             }
 
             mouse_windowIsActive = win_isActivated;
@@ -463,6 +443,27 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
             break;
         }
 
+        case WM_CHAR: {
+            // CoD2x: the typed character in the code page of the fonts (chat between languages, charset.cpp)
+            char chars[8];
+            int count = charset_convertTypedChar((uint32_t)wParam, chars, sizeof(chars));
+            if (count >= 0) {
+                for (int i = 0; i < count; i++)
+                    MainWndProc_Original(hwnd, uMsg, (uint8_t)chars[i], lParam);
+                return 0;
+            }
+            // CoD2x: End
+            break;
+        }
+
+        // The original sets the idle priority when the window loses the focus and the normal one when it gets it back (r_autopriority).
+        // CoD2x: r_autopriority is removed, the priority is only set by com_priority (affinity.cpp).
+        case WM_SETFOCUS:
+        case WM_KILLFOCUS: {
+            callOriginal = false;
+            break;
+        }
+
     }
 
     if (!callOriginal) {
@@ -470,7 +471,7 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
     }
 
     // Call the original function
-	LRESULT ret = ((LRESULT (CALLBACK *)(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam))0x00468db0)(hwnd, uMsg, wParam, lParam);
+	LRESULT ret = MainWndProc_Original(hwnd, uMsg, wParam, lParam);
 
     return ret;
 }
@@ -568,6 +569,26 @@ int R_CreateWindow()
     rect.bottom = windowInfo->renderHeight;
     AdjustWindowRectEx(&rect, wsStyle, 0, wsExStyle); // we provide required size, it returns the size of the full window rectangle including borders
 
+    // Make sure the window is visible on some monitor
+    // The saved position might be invalid (e.g. (-32000, -32000) saved from minimized window or a disconnected monitor)
+    // Creating the window there results in window with wrong size and stretched image
+    if (!windowInfo->fullscreen) {
+        RECT windowRect = {windowInfo->x, windowInfo->y, windowInfo->x + (rect.right - rect.left), windowInfo->y + (rect.bottom - rect.top)};
+        if (MonitorFromRect(&windowRect, MONITOR_DEFAULTTONULL) == NULL) {
+            MONITORINFO monitorInfo;
+            ZeroMemory(&monitorInfo, sizeof(MONITORINFO));
+            monitorInfo.cbSize = sizeof(MONITORINFO);
+            if (GetMonitorInfoA(MonitorFromPoint({0, 0}, MONITOR_DEFAULTTOPRIMARY), &monitorInfo)) {
+                windowInfo->x = monitorInfo.rcWork.left;
+                windowInfo->y = monitorInfo.rcWork.top;
+            } else {
+                windowInfo->x = 0;
+                windowInfo->y = 0;
+            }
+            Com_Printf("Window position is outside of all monitors, moving to (%i, %i)\n", windowInfo->x, windowInfo->y);
+        }
+    }
+
     windowInfo->hwnd = CreateWindowExA(wsExStyle, "CoD2", "Call of Duty 2x Multiplayer", wsStyle, windowInfo->x, windowInfo->y,
                            rect.right - rect.left, rect.bottom - rect.top, 0, 0, GetModuleHandleA(nullptr), 0);
 
@@ -587,8 +608,6 @@ int R_CreateWindow()
 
 /** Called every frame at the start of the frame. */
 void window_frame() {
-
-    gamma_onFrameStart();
 
     // Player disconnected from the server
     if (clientState != window_clientStateLast && clientState == CLIENT_STATE_CONNECTED) {
@@ -674,6 +693,24 @@ static void* hook_R_UsedCachedStaticModelSurface()
 #undef SMC_ENTRY_SIZE
 
 
+// 10013960 (gfx)    bool R_RecoverLostDevice()
+static bool R_RecoverLostDevice()
+{
+    // CoD2x: IDirect3DDevice9::Reset returns D3DERR_INVALIDCALL when it is called from another thread than the one of the game window,
+    // so a device lost in the middle of a frame on the render thread (r_smp_backend) could never be recovered ("DirectX encountered
+    // an unrecoverable error"). The render thread skips the frame like when the device is still lost: d3d_device_lost stays set,
+    // so R_EndFrame_Internal runs the next frame on the main thread, which resets the device.
+    if (thread_isNotMain())
+        return false;
+    // CoD2x: End
+
+    // Call the original function
+    int ret;
+    ASM_CALL(RETURN(ret), (gfx_module_addr + 0x00013960), 0);
+    return (ret & 0xff) != 0;
+}
+
+
 // Called when the game loaded the renderer DLL
 void window_rendered() {
 
@@ -683,6 +720,10 @@ void window_rendered() {
     // Fix crash in R_UsedCachedStaticModelSurface when node->next/prev is NULL
     // (ACCESS_VIOLATION at gfx+0x0002bd23, call site at gfx+0x0001f53f, since 1.4.3.2)
     patch_call(gfx_module_addr + 0x0001f53f, (unsigned int)hook_R_UsedCachedStaticModelSurface);
+
+    // Recover a lost device only on the main thread, Reset fails on the render thread
+    // 10034140  e81bf8fdff  call R_RecoverLostDevice   (in RB_ExecuteRenderCommands, the only call)
+    patch_call(gfx_module_addr + 0x00034140, (unsigned int)R_RecoverLostDevice);
 
     // Change flags of r_fullscreen cvar - removed original DVAR_ROM flag - now user can change the value
     patch_int32(gfx_module_addr + 0x000ba43 + 1, (DVAR_ARCHIVE | DVAR_LATCH | DVAR_CHANGEABLE_RESET | DVAR_RENDERER));
@@ -697,7 +738,6 @@ void window_init() {
     vid_xpos = Dvar_RegisterInt("vid_xpos", 3, -100000, 100000, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     vid_ypos = Dvar_RegisterInt("vid_ypos", 22, -100000, 100000, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     r_fullscreen = Dvar_RegisterBool("r_fullscreen", true, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_LATCH | DVAR_CHANGEABLE_RESET));
-    r_autopriority = Dvar_RegisterBool("r_autopriority", false, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     
     m_enable = Dvar_RegisterBool("m_enable", true, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
     m_debug = Dvar_RegisterBool("m_debug", false, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
@@ -712,4 +752,7 @@ void window_patch() {
     patch_call(0x0040932e, (unsigned int)&Mouse_Loop);
     patch_call(0x0040f787, (unsigned int)&Mouse_Loop);
     patch_call(0x0043512e, (unsigned int)&Mouse_Loop);
+
+    // UI_Refresh: the cursor of the menus at its place with the fractions
+    patch_call(0x005325b3, (unsigned int)&window_drawMenuCursor);
 }

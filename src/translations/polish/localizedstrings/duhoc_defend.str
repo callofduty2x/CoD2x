@@ -1,0 +1,33 @@
+// Polish translation of CoD2 duhoc_defend.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_POLISH         "Broń południowej barykady."
+
+REFERENCE           OBJ_1B
+LANG_POLISH         "Broń zachodniej barykady."
+
+REFERENCE           OBJ_2
+LANG_POLISH         "Wycofaj się i broń sadu."
+
+REFERENCE           OBJ_3
+LANG_POLISH         "Wycofaj się do karabinu maszynowego na drugim piętrze i daj osłonę ogniową."
+
+REFERENCE           OBJ_4
+LANG_POLISH         "Wycofaj się i broń Pointe."
+
+REFERENCE           OBJ_5
+LANG_POLISH         "Broń Pointe do czasu przybycia posiłków."
+
+REFERENCE           OBJ_6
+LANG_POLISH         "Oznacz sojuszniczą pozycję za pomocą zielonego dymu."
+
+REFERENCE           SMOKE_REMINDER
+LANG_POLISH         "Wejdź na dach bunkra i puść zielony dym."
+
+REFERENCE           TIMER
+LANG_POLISH         "Posiłki przybędą za:"
+
+ENDMARKER

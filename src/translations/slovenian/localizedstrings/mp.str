@@ -1,0 +1,801 @@
+// Slovenian translation of CoD2 mp.str for CoD2x (loc_textLanguage slovenian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ROUNDCAM
+LANG_SLOVENIAN      "KAMERA RUNDE"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_SLOVENIAN      "Začenja se nova runda..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_SLOVENIAN      "Pritisni Napad za preskok"
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_SLOVENIAN      "Pritisni Uporabi za preskok"
+
+REFERENCE           AMERICAN_FORCES
+LANG_SLOVENIAN      "Ameriške sile"
+
+REFERENCE           BRITISH_FORCES
+LANG_SLOVENIAN      "Britanske sile"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_SLOVENIAN      "Ruske sile"
+
+REFERENCE           GERMAN_FORCES
+LANG_SLOVENIAN      "Nemške sile"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Karabinka M1A1 je prepovedano orožje."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_SLOVENIAN      "M1 Garand je prepovedano orožje."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Thompson je prepovedano orožje."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_SLOVENIAN      "BAR je prepovedano orožje."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Springfield je prepovedano orožje."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Lee-Enfield je prepovedano orožje."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Sten je prepovedano orožje."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Bren LMG je prepovedano orožje."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_SLOVENIAN      "Springfield je prepovedano orožje."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Mosin-Nagant je prepovedano orožje."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_SLOVENIAN      "PPSh je prepovedano orožje."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_SLOVENIAN      "Mosin-Nagant z daljnogledom je prepovedano orožje."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Kar98k je prepovedano orožje."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_SLOVENIAN      "MP40 je prepovedano orožje."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_SLOVENIAN      "MP44 je prepovedano orožje."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Kar98k z daljnogledom je prepovedano orožje."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Panzerfaust je prepovedano orožje."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Panzerschreck je prepovedano orožje."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Bazuka M9 je prepovedano orožje."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Browning .30 Cal je prepovedano orožje."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_SLOVENIAN      "Šibrenica M1897 je prepovedano orožje."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_SLOVENIAN      "M3 Greasegun je prepovedano orožje."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_SLOVENIAN      "DP  je prepovedano orožje."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_SLOVENIAN      "Izbrano je neznano orožje."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_SLOVENIAN      "Pritisni Napad za ponovni vstop"
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_SLOVENIAN      "Pritisni Uporabi za ponovni vstop"
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_SLOVENIAN      "Pritisni [[{+activate}]] za ponovni vstop"
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_SLOVENIAN      "Pritisni [[{+activate}]] za preskok"
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_SLOVENIAN      "Pritisni [[{+usereload}]] za ponovni vstop"
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_SLOVENIAN      "Pritisni [[{+usereload}]] za preskok"
+
+REFERENCE           CONNECTED
+LANG_SLOVENIAN      "Povezal se je: &&1"
+
+REFERENCE           DISCONNECTED
+LANG_SLOVENIAN      "Odklopil se je: &&1"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_SLOVENIAN      "Dosežena omejitev točk."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_SLOVENIAN      "Dosežena omejitev rund."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_SLOVENIAN      "Dosežena časovna omejitev."
+
+REFERENCE           ALLIES_WIN
+LANG_SLOVENIAN      "Zmagali so zavezniki!"
+
+REFERENCE           AXIS_WIN
+LANG_SLOVENIAN      "Zmagale so sile osi!"
+
+REFERENCE           WINS
+LANG_SLOVENIAN      "Zmagovalec: &&1!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_SLOVENIAN      "Igra je neodločena!"
+
+REFERENCE           JOINED_ALLIES
+LANG_SLOVENIAN      "&&1 se je pridružil zaveznikom"
+
+REFERENCE           JOINED_AXIS
+LANG_SLOVENIAN      "&&1 se je pridružil silam osi"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_SLOVENIAN      "Streljanja na soigralce ne bomo dopuščali!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_SLOVENIAN      "V naslednji rundi boš zaveznik z orožjem: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_SLOVENIAN      "V naslednji rundi boš zaveznik z orožjem: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_SLOVENIAN      "V naslednji rundi boš vojak osi z orožjem: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_SLOVENIAN      "V naslednji rundi boš vojak osi z orožjem: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_SLOVENIAN      "Ob ponovnem vstopu boš imel orožje: &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_SLOVENIAN      "Ob ponovnem vstopu boš imel orožje: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_SLOVENIAN      "Ob naslednjem vstopu kot zaveznik boš imel orožje: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_SLOVENIAN      "Ob naslednjem vstopu kot zaveznik boš imel orožje: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_SLOVENIAN      "Ob naslednjem vstopu kot vojak osi boš imel orožje: &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_SLOVENIAN      "Ob naslednjem vstopu kot vojak osi boš imel orožje: &&1"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_SLOVENIAN      "Ekipe bodo v naslednji rundi samodejno izenačene"
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_SLOVENIAN      "Ekipe bodo samodejno izenačene čez &&1 s"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_SLOVENIAN      "Samodejno izenačevanje ekip"
+
+REFERENCE           VOTE_CALLED
+LANG_SLOVENIAN      "Glasovanje:  "
+
+REFERENCE           VOTE_YES
+LANG_SLOVENIAN      "(F1) Da:  "
+
+REFERENCE           VOTE_NO
+LANG_SLOVENIAN      "(F2)  Ne:  "
+
+REFERENCE           NEUTRAL
+LANG_SLOVENIAN      "Nevtralni:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_SLOVENIAN      "Ponovni zagon mape"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_SLOVENIAN      "Naslednja mapa"
+
+REFERENCE           CALLEDAVOTE
+LANG_SLOVENIAN      "Glasovanje je sprožil: &&1"
+
+REFERENCE           VOTECAST
+LANG_SLOVENIAN      "Glas oddan."
+
+REFERENCE           VOTEPASSED
+LANG_SLOVENIAN      "Glasovanje je uspelo."
+
+REFERENCE           VOTEFAILED
+LANG_SLOVENIAN      "Glasovanje ni uspelo."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_SLOVENIAN      "Kot gledalec ne moreš sprožiti glasovanja."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_SLOVENIAN      "Kot gledalec ne moreš glasovati."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_SLOVENIAN      "Glasovanje ne poteka."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_SLOVENIAN      "Glasovanje že poteka."
+
+REFERENCE           MAXVOTESCALLED
+LANG_SLOVENIAN      "Sprožil si največje dovoljeno število glasovanj."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_SLOVENIAN      "Neveljaven način igre."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_SLOVENIAN      "Neveljavno glasovanje."
+
+REFERENCE           VOTECOMMANDS
+LANG_SLOVENIAN      "Ukazi za glasovanje: map_restart, map_rotate, map <mapname>, g_gametype <typename>, typemap <typename> <mapname>, kick <player>, clientkick <clientnum>, tempBanUser <player>, tempBanClient <clientNum>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_SLOVENIAN      "Zamenjaj mapo: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_SLOVENIAN      "Način igre: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_SLOVENIAN      "Izključi igralca: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_SLOVENIAN      "Začasno prepovej igralca: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_SLOVENIAN      "Strežnik nima te mape."
+
+REFERENCE           PRIVATE
+LANG_SLOVENIAN      "Vojak"
+
+REFERENCE           CORPORAL
+LANG_SLOVENIAN      "Desetnik"
+
+REFERENCE           SERGEANT
+LANG_SLOVENIAN      "Vodnik"
+
+REFERENCE           LIEUTENANT
+LANG_SLOVENIAN      "Poročnik"
+
+REFERENCE           CAPTAIN
+LANG_SLOVENIAN      "Stotnik"
+
+REFERENCE           COLONEL
+LANG_SLOVENIAN      "Polkovnik"
+
+REFERENCE           GENERAL
+LANG_SLOVENIAN      "General"
+
+REFERENCE           UNKNOWN
+LANG_SLOVENIAN      "Neznano"
+
+REFERENCE           FIRSTSQUAD
+LANG_SLOVENIAN      "1. odred"
+
+REFERENCE           SECONDSQUAD
+LANG_SLOVENIAN      "2. odred"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_SLOVENIAN      "Najboljši trenutki"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_SLOVENIAN      "Uboj s pištolo"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_SLOVENIAN      "Uboj v boju z blizu"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_SLOVENIAN      "Strel od daleč"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_SLOVENIAN      "Zmečkan!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_SLOVENIAN      "Strel v glavo"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_SLOVENIAN      "Zadnji uboj"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_SLOVENIAN      "Večkratni uboj"
+
+REFERENCE           BEACON
+LANG_SLOVENIAN      "Svetilnik"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_SLOVENIAN      "Zajemi svetilnik (rumena zvezda) in ga odnesi v podeželski dvorec. (modri kvadrat)"
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_SLOVENIAN      "Brani svetilnik (rumena zvezda) pred silami osi. Ne dovoli, da ga odnesejo v podeželski dvorec. (modri kvadrat)"
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_SLOVENIAN      "Sile osi: zajemite svetilnik (rumena zvezda) in ga odnesite v podeželski dvorec. (modri kvadrat)\nZavezniki: branite svetilnik (rumena zvezda) pred silami osi. Ne dovolite, da ga odnesejo v podeželski dvorec. (modri kvadrat)"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_SLOVENIAN      "Za izenačenje ekip si bil premaknjen k Nemcem"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_SLOVENIAN      "Za izenačenje ekip si bil premaknjen k Britancem"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_SLOVENIAN      "Za izenačenje ekip si bil premaknjen k Rusom"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_SLOVENIAN      "Za izenačenje ekip si bil premaknjen k Američanom"
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_SLOVENIAN      "Če se pridružiš Nemcem, bodo ekipe neizenačene. Poskusi drugo ekipo: &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_SLOVENIAN      "Če se pridružiš Rusom, bodo ekipe neizenačene. Poskusi se pridružiti Nemcem."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_SLOVENIAN      "Če se pridružiš Britancem, bodo ekipe neizenačene. Poskusi se pridružiti Nemcem."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_SLOVENIAN      "Če se pridružiš Američanom, bodo ekipe neizenačene. Poskusi se pridružiti Nemcem."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_SLOVENIAN      "Če se pridružiš Nemcem, bodo ekipe neizenačene."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_SLOVENIAN      "Ekipa &&1: če se ji pridružiš, bodo ekipe neizenačene. Poskusi se pridružiti Nemcem."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_SLOVENIAN      "Ekipa &&1: če se ji pridružiš, bodo ekipe neizenačene."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_SLOVENIAN      "Zajemi topniški zemljevid (rumena zvezda) in ga odnesi nazaj do lesenih vrat kmetije. (modri kvadrat)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_SLOVENIAN      "Brani topniški zemljevid (rumena zvezda). Ne dovoli zaveznikom, da ga odnesejo do lesenih vrat kmetije. (modri kvadrat)"
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_SLOVENIAN      "Zavezniki: zajemite topniški zemljevid (rumena zvezda) in ga odnesite do lesenih vrat kmetije. (modri kvadrat)\nSile osi: branite topniški zemljevid (rumena zvezda) in ne dovolite zaveznikom, da ga odnesejo do lesenih vrat kmetije. (modri kvadrat)"
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_SLOVENIAN      "Odvzemi Nemcem topniški zemljevid.\nOdnesi ga nazaj do lesenih vrat kmetije.\nTopniški zemljevid je rumena zvezda na kompasu.\nLesena vrata kmetije so modri kvadrat na kompasu."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_SLOVENIAN      "Brani topniški zemljevid pred zavezniki.\nNe dovoli zaveznikom, da ga odnesejo do lesenih vrat kmetije.\nTopniški zemljevid je rumena zvezda na kompasu.\nLesena vrata kmetije so modri kvadrat na kompasu."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_SLOVENIAN      "Ubijaj druge igralce."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_SLOVENIAN      "Ubijaj igralce sil osi."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_SLOVENIAN      "Ubijaj zavezniške igralce."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_SLOVENIAN      "Zavezniki: ubijajte igralce sil osi.\nSile osi: ubijajte zavezniške igralce."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_SLOVENIAN      "Sile osi so uničile zavezniški štab"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_SLOVENIAN      "Zavezniki so uničili štab sil osi"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_SLOVENIAN      "Zavezniki so postavili svoj štab"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_SLOVENIAN      "Sile osi so postavile svoj štab"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_SLOVENIAN      "Točke dobiš, če ukradeš sovražnikovo zastavo in se z njo v svoji bazi dotakneš svoje zastave. Zmaga ekipa, ki prva doseže toliko zajetij: &&1."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_SLOVENIAN      "Točke dobiš, če ukradeš sovražnikovo zastavo in se z njo v svoji bazi dotakneš svoje zastave."
+
+REFERENCE           OBJ_TEXT
+LANG_SLOVENIAN      "Točke dobiš z zavzemanjem in 2-minutno obrambo nevtralnih štabov ali z uničevanjem sovražnikovih štabov. Zmaga ekipa, ki prva doseže toliko točk: &&1."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_SLOVENIAN      "Točke dobiš z zavzemanjem in 2-minutno obrambo nevtralnih štabov ali z uničevanjem sovražnikovih štabov."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_SLOVENIAN      "Točke dobiš z odstranjevanjem drugih igralcev. Zmaga igralec, ki prvi doseže toliko točk: &&1."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_SLOVENIAN      "Točke dobiš z odstranjevanjem drugih igralcev."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_SLOVENIAN      "Točke dobiš z odstranjevanjem sovražnih igralcev. Zmaga ekipa, ki prva doseže toliko točk: &&1."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_SLOVENIAN      "Točke dobiš z odstranjevanjem sovražnih igralcev."
+
+REFERENCE           REINFORCEMENTS
+LANG_SLOVENIAN      "Okrepitve prihajajo čez &&1 s"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_SLOVENIAN      "Okrepitve: &&1"
+
+REFERENCE           INSTANT
+LANG_SLOVENIAN      "takoj"
+
+REFERENCE           SCORED_ALLIES
+LANG_SLOVENIAN      "Zavezniki so dobili točke: &&1!"
+
+REFERENCE           SCORED_AXIS
+LANG_SLOVENIAN      "Sile osi so dobile točke: &&1!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_SLOVENIAN      "Postavljanje štaba"
+
+REFERENCE           DESTROYING_HQ
+LANG_SLOVENIAN      "Uničevanje štaba"
+
+REFERENCE           LOSING_HQ
+LANG_SLOVENIAN      "Izgubljate štab!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_SLOVENIAN      "&&1 je držal radio najdlje dovoljeni čas (&&2 min &&3 s)!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_SLOVENIAN      "&&1 je uspešno ubranil štab!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_SLOVENIAN      "&&1 je držal radio najdlje dovoljeni čas (&&2 s)!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_SLOVENIAN      "Zavezniki so držali radio najdlje dovoljeni čas (&&1 min)!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_SLOVENIAN      "Sile osi so držale radio najdlje dovoljeni čas (&&1 min)!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_SLOVENIAN      "Vstop čez "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_SLOVENIAN      "Mrtev, dokler štab ni nevtraliziran"
+
+REFERENCE           MATCHSTARTING
+LANG_SLOVENIAN      "Tekma se začenja"
+
+REFERENCE           MATCHRESUMING
+LANG_SLOVENIAN      "Tekma se nadaljuje"
+
+REFERENCE           ROUNDDRAW
+LANG_SLOVENIAN      "Runda je neodločena"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_SLOVENIAN      "Zavezniška misija opravljena"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_SLOVENIAN      "Misija sil osi opravljena"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_SLOVENIAN      "Zavezniki so bili odstranjeni"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_SLOVENIAN      "Sile osi so bile odstranjene"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_SLOVENIAN      "Čas je potekel"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_SLOVENIAN      "Eksploziv postavljen"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_SLOVENIAN      "Eksploziv onesposobljen"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_SLOVENIAN      "Uniči cilj A ali B tako, da na eno od lokacij postaviš eksploziv. Zmaga ekipa, ki prva doseže toliko točk: &&1."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_SLOVENIAN      "Uniči cilj A ali B tako, da na eno od lokacij postaviš eksploziv."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_SLOVENIAN      "Zaščiti cilja A in B pred uničenjem. Če je eksploziv postavljen na eni od lokacij, ga onesposobi, preden eksplodira. Zmaga ekipa, ki prva doseže toliko točk: &&1."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_SLOVENIAN      "Zaščiti cilja A in B pred uničenjem. Če je eksploziv postavljen na eni od lokacij, ga onesposobi, preden eksplodira."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_SLOVENIAN      "Zavezniki: uničite cilj A ali B tako, da na eno od lokacij postavite eksploziv.\n\nSile osi: zaščitite cilja A in B pred uničenjem. Če je eksploziv postavljen na eni od lokacij, ga onesposobite, preden eksplodira."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_SLOVENIAN      "Zavezniki: zaščitite cilja A in B pred uničenjem. Če je eksploziv postavljen na eni od lokacij, ga onesposobite, preden eksplodira.\n\nSile osi: uničite cilj A ali B tako, da na eno od lokacij postavite eksploziv."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_SLOVENIAN      "Zavezniki so obdržali cilj"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_SLOVENIAN      "Sile osi so obdržale cilj."
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_SLOVENIAN      "Zavezniki so zavzeli cilj"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_SLOVENIAN      "Sile osi so zavzele cilj."
+
+REFERENCE           ALLIESWINMATCH
+LANG_SLOVENIAN      "Zavezniki so zmagali na tekmi!"
+
+REFERENCE           AXISWINMATCH
+LANG_SLOVENIAN      "Sile osi so zmagale na tekmi!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_SLOVENIAN      "Zavzemanje cilja..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_SLOVENIAN      "Sovražnik zavzema cilj!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_SLOVENIAN      "Napadi cilj, ki ga držijo sile osi!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_SLOVENIAN      "Brani cilj pred napadom sil osi!"
+
+REFERENCE           AXIS_ATTACK
+LANG_SLOVENIAN      "Napadi cilj, ki ga držijo zavezniki!"
+
+REFERENCE           AXIS_DEFEND
+LANG_SLOVENIAN      "Brani cilj pred napadom zaveznikov!"
+
+REFERENCE           WAITING_MATCH
+LANG_SLOVENIAN      "Čakanje na začetek tekme."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_SLOVENIAN      "Ti si poveljnik zavezniškega voda!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_SLOVENIAN      "Ti si poveljnik voda sil osi!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_SLOVENIAN      "Poveljnik voda tvoje ekipe: %s"
+
+REFERENCE           LEFT_PLAYS
+LANG_SLOVENIAN      "Leve akcije"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_SLOVENIAN      "Srednje akcije"
+
+REFERENCE           RIGHT_PLAYS
+LANG_SLOVENIAN      "Desne akcije"
+
+REFERENCE           ALL_PLAYS
+LANG_SLOVENIAN      "Vse akcije"
+
+REFERENCE           PREV_PLAY
+LANG_SLOVENIAN      "Prejšnja akcija"
+
+REFERENCE           NEXT_PLAY
+LANG_SLOVENIAN      "Naslednja akcija"
+
+REFERENCE           THIS_PLAY
+LANG_SLOVENIAN      "Izberi to akcijo"
+
+REFERENCE           EDIT_PLAY
+LANG_SLOVENIAN      "Uredi akcijo"
+
+REFERENCE           NEW_PLAY
+LANG_SLOVENIAN      "Nova akcija"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_SLOVENIAN      "Nova leva akcija"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_SLOVENIAN      "Nova srednja akcija"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_SLOVENIAN      "Nova desna akcija"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_SLOVENIAN      "Prekliči novo akcijo"
+
+REFERENCE           NEXT_SQUAD
+LANG_SLOVENIAN      "Naslednji odred"
+
+REFERENCE           PREV_SQUAD
+LANG_SLOVENIAN      "Prejšnji odred"
+
+REFERENCE           ADD_SQUAD
+LANG_SLOVENIAN      "Dodaj odred"
+
+REFERENCE           DELETE_SQUAD
+LANG_SLOVENIAN      "Izbriši odred"
+
+REFERENCE           DELETE_YES
+LANG_SLOVENIAN      "Potrdi brisanje"
+
+REFERENCE           DELETE_NO
+LANG_SLOVENIAN      "Prekliči brisanje"
+
+REFERENCE           SAVE_PLAY
+LANG_SLOVENIAN      "Shrani akcijo"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_SLOVENIAN      "Postavi točke poti"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_SLOVENIAN      "1. Postavi točko premika"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_SLOVENIAN      "2. Postavi zbirno točko"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_SLOVENIAN      "2. Postavi obrambno točko"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_SLOVENIAN      "3. Izbriši zadnjo točko"
+
+REFERENCE           4_PREV_SQUAD
+LANG_SLOVENIAN      "4. Prejšnji odred"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_SLOVENIAN      "5. Naslednji odred"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_SLOVENIAN      "6. Zavrzi spremembe akcije"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_SLOVENIAN      "7. Shrani spremembe akcije"
+
+REFERENCE           RETURN_EDITOR
+LANG_SLOVENIAN      "Nazaj na seznam misij"
+
+REFERENCE           PLAY_TYPE
+LANG_SLOVENIAN      "Izberi vrsto akcije"
+
+REFERENCE           ATTACK_PLAY
+LANG_SLOVENIAN      "Napadalna akcija"
+
+REFERENCE           DEFEND_PLAY
+LANG_SLOVENIAN      "Obrambna akcija"
+
+REFERENCE           TEAM_TYPE
+LANG_SLOVENIAN      "Izberi vrsto ekipe"
+
+REFERENCE           UPTEAM
+LANG_SLOVENIAN      "Zavezniki"
+
+REFERENCE           DOWNTEAM
+LANG_SLOVENIAN      "Sile osi"
+
+REFERENCE           CHOOSE_OBJ
+LANG_SLOVENIAN      "Izberi cilj"
+
+REFERENCE           PREV_OBJ
+LANG_SLOVENIAN      "Prejšnji cilj"
+
+REFERENCE           NEXT_OBJ
+LANG_SLOVENIAN      "Naslednji cilj"
+
+REFERENCE           THIS_OBJ
+LANG_SLOVENIAN      "Ta cilj"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_SLOVENIAN      "Ni obrambnih akcij"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_SLOVENIAN      "Ni napadalnih akcij"
+
+REFERENCE           LEFT_SQUAD
+LANG_SLOVENIAN      "Levi bok"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_SLOVENIAN      "Čelni napad"
+
+REFERENCE           RIGHT_SQUAD
+LANG_SLOVENIAN      "Desni bok"
+
+REFERENCE           ONE_SQUAD
+LANG_SLOVENIAN      "En odred"
+
+REFERENCE           TWO_SQUADS
+LANG_SLOVENIAN      "Dva odreda"
+
+REFERENCE           THREE_SQUADS
+LANG_SLOVENIAN      "Trije odredi"
+
+REFERENCE           LEFT_MIDDLE
+LANG_SLOVENIAN      "Leva sredina"
+
+REFERENCE           PINCER
+LANG_SLOVENIAN      "Klešče"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_SLOVENIAN      "Desna sredina"
+
+REFERENCE           RALLY_REACHED
+LANG_SLOVENIAN      "Zbirna točka dosežena"
+
+REFERENCE           DEFEND_AREA
+LANG_SLOVENIAN      "Brani to območje"
+
+REFERENCE           BACK
+LANG_SLOVENIAN      "Nazaj"
+
+REFERENCE           CLOSE
+LANG_SLOVENIAN      "Zapri"
+
+REFERENCE           WAITING_RESUME
+LANG_SLOVENIAN      "Čakanje na igralce za nadaljevanje tekme"
+
+REFERENCE           CANT_SWITCH
+LANG_SLOVENIAN      "Dokler se runda ne začne, ne moreš zamenjati ekipe"
+
+REFERENCE           JOINED_AUTO
+LANG_SLOVENIAN      "%s bo ob začetku misije dodeljen odredu"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_SLOVENIAN      "V naslednji rundi se pridružiš 1. odredu"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_SLOVENIAN      "V naslednji rundi se pridružiš 2. odredu"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_SLOVENIAN      "V naslednji rundi boš samodejno dodeljen odredu"
+
+REFERENCE           JOINED_ONE
+LANG_SLOVENIAN      "%s se je pridružil 1. odredu"
+
+REFERENCE           JOINED_TWO
+LANG_SLOVENIAN      "%s se je pridružil 2. odredu"
+
+REFERENCE           RANK_REQUIRED
+LANG_SLOVENIAN      "To orožje zahteva čin: %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_SLOVENIAN      "Utišaj / vklopi zvok"
+
+REFERENCE           MUTED
+LANG_SLOVENIAN      "Utišan"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_SLOVENIAN      "Postavi in brani svoj štab."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_SLOVENIAN      "Zajemi sovražnikovo zastavo."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_SLOVENIAN      "Uniči cilj."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_SLOVENIAN      "Brani cilj."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_SLOVENIAN      "Odstrani sovražnike."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_SLOVENIAN      "Odstrani sovražnika."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_SLOVENIAN      "Sovražnikova zastava zajeta!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_SLOVENIAN      "Vaša zastava je bila zajeta"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_SLOVENIAN      "Vaša zastava je bila vrnjena"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_SLOVENIAN      "Vašo zastavo so vzeli!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_SLOVENIAN      "Sovražnikova zastava vzeta!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_SLOVENIAN      "Radii se pojavijo čez &&1 s"
+
+ENDMARKER

@@ -150,10 +150,10 @@
 		{
 			name searchfield
 			type ITEM_TYPE_EDITFIELD
-			text "Search: "
+			text "@COD2X_SEARCH"
 			dvar "ui_browserFilterText"
 			maxChars 32
-			maxPaintChars 28
+			maxPaintChars 18
 			rect 10 20 185 15
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2

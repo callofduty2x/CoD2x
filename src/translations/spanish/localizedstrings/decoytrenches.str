@@ -1,0 +1,42 @@
+// Spanish translation of CoD2 decoytrenches.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_RENDEZVOUSBREN
+LANG_SPANISH        "Reúnete con el capitán Price en el punto de encuentro."
+
+REFERENCE           OBJ_RENDEZVOUSDEPOT
+LANG_SPANISH        "Reúnete con el capitán Price cerca del depósito."
+
+REFERENCE           OBJ_FLAK88
+LANG_SPANISH        "Destruye el cañón antiaéreo."
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_SPANISH        "Neutraliza los puntos fuertes enemigos. [&&1 restantes]"
+
+REFERENCE           OBJ_HARDPOINTSDONE
+LANG_SPANISH        "Neutraliza los puntos fuertes enemigos."
+
+REFERENCE           OBJ_DOCUMENTS
+LANG_SPANISH        "Registra el búnker en busca de documentos enemigos. [&&1 restantes]"
+
+REFERENCE           OBJ_DOCUMENTSDONE
+LANG_SPANISH        "Registra el búnker en busca de documentos enemigos."
+
+REFERENCE           OBJ_STOCKPILES
+LANG_SPANISH        "Destruye las reservas de munición. [&&1 restantes]"
+
+REFERENCE           OBJ_STOCKPILESDONE
+LANG_SPANISH        "Destruye las reservas de munición."
+
+REFERENCE           OBJ_FUELCACHES
+LANG_SPANISH        "Destruye los barriles de combustible. [&&1 restantes]"
+
+REFERENCE           OBJ_FUELCACHESDONE
+LANG_SPANISH        "Destruye los barriles de combustible."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_SPANISH        "Varias estrellas doradas en la brújula significan que puedes elegir el camino que quieras para cumplir esos objetivos."
+
+ENDMARKER

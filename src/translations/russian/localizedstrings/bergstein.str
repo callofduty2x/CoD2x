@@ -1,0 +1,27 @@
+// Russian translation of CoD2 bergstein.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_HOUSES
+LANG_RUSSIAN        "Подавите вражеское сопротивление в зданиях."
+
+REFERENCE           OBJ_ASSEMBLE
+LANG_RUSSIAN        "Найдите сержанта Рэндалла на дороге."
+
+REFERENCE           OBJ_EASTHP
+LANG_RUSSIAN        "Захватите опорный пункт немцев на востоке."
+
+REFERENCE           OBJ_MORTAR
+LANG_RUSSIAN        "Уничтожьте вражеский минометный расчет."
+
+REFERENCE           OBJ_LASTHOUSE
+LANG_RUSSIAN        "Уничтожьте противника в жилых домах."
+
+REFERENCE           OBJ_PANZERW
+LANG_RUSSIAN        "Уничтожьте самоходный миномет."
+
+REFERENCE           OBJ_CHURCH
+LANG_RUSSIAN        "Захватите церковь."
+
+ENDMARKER

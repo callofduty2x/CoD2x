@@ -1,0 +1,72 @@
+// Hungarian translation of CoD2 script.str for CoD2x (loc_textLanguage hungarian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_HUNGARIAN      "Elárultad a hazát!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_HUNGARIAN      "Bajtársra lőni tilos!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_HUNGARIAN      "Bajtársra lőni tilos!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_HUNGARIAN      "Lelőttél egy csapattársat!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_HUNGARIAN      "Az iránytűn a csillag jelöli a következő célpontodat"
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_HUNGARIAN      "Semmisítsd meg a 'Flakpanzer' légvédelmi harckocsikat. [&&1 maradt]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_HUNGARIAN      "Jelentkezz Foley századosnál a kereszteződésben."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_HUNGARIAN      "Ez az ajtó nem nyitható ki. Zárt ajtókat sosem kell kinyitnod."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_HUNGARIAN      "ROBBANÓANYAG ELHELYEZVE. HÁTRA!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_HUNGARIAN      "Ha egy másik fegyverből akarsz lőszert felvenni, menj közel hozzá, vagy nézz rá, és nyomd meg: HASZNÁLAT [&&1]."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_HUNGARIAN      "Kihajolás közben lassabban mozogsz."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_HUNGARIAN      "Nem tudsz több gránátot vinni."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_HUNGARIAN      "Felvettél néhány Stielhandgranate gránátot."
+
+REFERENCE           GLOWING_MARKER
+LANG_HUNGARIAN      "Keresd a világító jelzést a német légvédelmi járművön."
+
+REFERENCE           CLEARBUILDING
+LANG_HUNGARIAN      "Tisztítsd meg a géppuskaállásokkal védett épületet."
+
+REFERENCE           TAKELEFTFLANK
+LANG_HUNGARIAN      "Foglald el a bal szárnyat."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_HUNGARIAN      "Kihagyás: TŰZ gomb."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_HUNGARIAN      "A harckocsik megsemmisítéséhez használd a bunker mögötti Panzerfaust páncélöklöket."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_HUNGARIAN      "Túl messze vagy a rádiósodtól, nem kérhetsz tüzérségi támogatást."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_HUNGARIAN      "Iktasd ki a Flak 88 lövegek kezelőit."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_HUNGARIAN      "Iktasd ki a Flak 88 lövegek kezelőit. [&&1 maradt]"
+
+REFERENCE           GRENADE_DEATH
+LANG_HUNGARIAN      "Gránát ölt meg.\nFigyelj a gránátveszély-jelzőre."
+
+ENDMARKER

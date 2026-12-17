@@ -1,0 +1,153 @@
+// Croatian translation of CoD2 key.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OR
+LANG_CROATIAN       "ili"
+
+REFERENCE           UNBOUND
+LANG_CROATIAN       "Nije dodijeljeno"
+
+REFERENCE           SPACE
+LANG_CROATIAN       "Razmaknica"
+
+REFERENCE           UPARROW
+LANG_CROATIAN       "Strelica gore"
+
+REFERENCE           DOWNARROW
+LANG_CROATIAN       "Strelica dolje"
+
+REFERENCE           LEFTARROW
+LANG_CROATIAN       "Strelica lijevo"
+
+REFERENCE           RIGHTARROW
+LANG_CROATIAN       "Strelica desno"
+
+REFERENCE           MOUSE1
+LANG_CROATIAN       "Lijevi klik"
+
+REFERENCE           MOUSE2
+LANG_CROATIAN       "Desni klik"
+
+REFERENCE           MOUSE3
+LANG_CROATIAN       "Srednji klik"
+
+REFERENCE           MOUSE4
+LANG_CROATIAN       "Miš 4"
+
+REFERENCE           MOUSE5
+LANG_CROATIAN       "Miš 5"
+
+REFERENCE           MWHEELUP
+LANG_CROATIAN       "Kotačić gore"
+
+REFERENCE           MWHEELDOWN
+LANG_CROATIAN       "Kotačić dolje"
+
+REFERENCE           AUX1
+LANG_CROATIAN       "Pomoćna 1"
+
+REFERENCE           AUX2
+LANG_CROATIAN       "Pomoćna 2"
+
+REFERENCE           AUX3
+LANG_CROATIAN       "Pomoćna 3"
+
+REFERENCE           AUX4
+LANG_CROATIAN       "Pomoćna 4"
+
+REFERENCE           AUX5
+LANG_CROATIAN       "Pomoćna 5"
+
+REFERENCE           AUX6
+LANG_CROATIAN       "Pomoćna 6"
+
+REFERENCE           AUX7
+LANG_CROATIAN       "Pomoćna 7"
+
+REFERENCE           AUX8
+LANG_CROATIAN       "Pomoćna 8"
+
+REFERENCE           AUX9
+LANG_CROATIAN       "Pomoćna 9"
+
+REFERENCE           AUX10
+LANG_CROATIAN       "Pomoćna 10"
+
+REFERENCE           AUX11
+LANG_CROATIAN       "Pomoćna 11"
+
+REFERENCE           AUX12
+LANG_CROATIAN       "Pomoćna 12"
+
+REFERENCE           AUX13
+LANG_CROATIAN       "Pomoćna 13"
+
+REFERENCE           AUX14
+LANG_CROATIAN       "Pomoćna 14"
+
+REFERENCE           AUX15
+LANG_CROATIAN       "Pomoćna 15"
+
+REFERENCE           AUX16
+LANG_CROATIAN       "Pomoćna 16"
+
+REFERENCE           KP_HOME
+LANG_CROATIAN       "NUM Home"
+
+REFERENCE           KP_UPARROW
+LANG_CROATIAN       "NUM strelica gore"
+
+REFERENCE           KP_PGUP
+LANG_CROATIAN       "NUM Page Up"
+
+REFERENCE           KP_LEFTARROW
+LANG_CROATIAN       "NUM strelica lijevo"
+
+REFERENCE           KP_5
+LANG_CROATIAN       "NUM 5"
+
+REFERENCE           KP_RIGHTARROW
+LANG_CROATIAN       "NUM strelica desno"
+
+REFERENCE           KP_END
+LANG_CROATIAN       "NUM End"
+
+REFERENCE           KP_DOWNARROW
+LANG_CROATIAN       "NUM strelica dolje"
+
+REFERENCE           KP_PGDN
+LANG_CROATIAN       "NUM Page Down"
+
+REFERENCE           KP_ENTER
+LANG_CROATIAN       "NUM Enter"
+
+REFERENCE           KP_INS
+LANG_CROATIAN       "NUM Ins"
+
+REFERENCE           KP_DEL
+LANG_CROATIAN       "NUM Del"
+
+REFERENCE           KP_SLASH
+LANG_CROATIAN       "NUM kosa crta"
+
+REFERENCE           KP_MINUS
+LANG_CROATIAN       "NUM minus"
+
+REFERENCE           KP_PLUS
+LANG_CROATIAN       "NUM plus"
+
+REFERENCE           KP_STAR
+LANG_CROATIAN       "NUM zvjezdica"
+
+REFERENCE           KP_EQUALS
+LANG_CROATIAN       "NUM jednako"
+
+REFERENCE           SEMICOLON
+LANG_CROATIAN       "Točka-zarez"
+
+REFERENCE           USE
+LANG_CROATIAN       "korištenje"
+
+ENDMARKER

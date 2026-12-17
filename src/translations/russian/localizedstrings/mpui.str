@@ -1,0 +1,501 @@
+// Russian translation of CoD2 mpui.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DEATHMATCH
+LANG_RUSSIAN        "Перестрелка"
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_RUSSIAN        "Командный бой"
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_RUSSIAN        "Захват флага"
+
+REFERENCE           HEADQUARTERS
+LANG_RUSSIAN        "Штаб"
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_RUSSIAN        "Поиск и уничтожение"
+
+REFERENCE           SQUADWARFARE
+LANG_RUSSIAN        "Использование отрядов"
+
+REFERENCE           MAIN_MENU
+LANG_RUSSIAN        "Главное меню"
+
+REFERENCE           TEAM
+LANG_RUSSIAN        "Команда"
+
+REFERENCE           WEAPON
+LANG_RUSSIAN        "Оружие"
+
+REFERENCE           VIEW_MAP
+LANG_RUSSIAN        "Карта"
+
+REFERENCE           CALL_VOTE
+LANG_RUSSIAN        "Голосование"
+
+REFERENCE           AUTOASSIGN
+LANG_RUSSIAN        "Автоматически"
+
+REFERENCE           AMERICAN
+LANG_RUSSIAN        "США"
+
+REFERENCE           BRITISH
+LANG_RUSSIAN        "Британия"
+
+REFERENCE           RUSSIAN
+LANG_RUSSIAN        "СССР"
+
+REFERENCE           GERMAN
+LANG_RUSSIAN        "Германия"
+
+REFERENCE           SPECTATE
+LANG_RUSSIAN        "Наблюдать"
+
+REFERENCE           M1A1_CARBINE
+LANG_RUSSIAN        "Карабин M1A1"
+
+REFERENCE           M1_GARAND
+LANG_RUSSIAN        "Винтовка М1 'Гаранд'"
+
+REFERENCE           THOMPSON
+LANG_RUSSIAN        "Автомат Томпсона"
+
+REFERENCE           BAR
+LANG_RUSSIAN        "Винтовка BAR"
+
+REFERENCE           SPRINGFIELD
+LANG_RUSSIAN        "Винтовка 'Спрингфилд'"
+
+REFERENCE           LEEENFIELD
+LANG_RUSSIAN        "Винтовка 'Ли-Энфильд'"
+
+REFERENCE           SCOPED_LEEENFIELD
+LANG_RUSSIAN        "Винтовка 'Ли-Энфильд' с ОП"
+
+REFERENCE           STEN
+LANG_RUSSIAN        "Пистолет-пулемет 'Стен'"
+
+REFERENCE           BREN_LMG
+LANG_RUSSIAN        "Пулемет 'Брен'"
+
+REFERENCE           MOSINNAGANT
+LANG_RUSSIAN        "Винтовка Мосина"
+
+REFERENCE           PPSH
+LANG_RUSSIAN        "ППШ"
+
+REFERENCE           SCOPED_MOSINNAGANT
+LANG_RUSSIAN        "Винтовка Мосина с ОП"
+
+REFERENCE           KAR98K
+LANG_RUSSIAN        "Карабин Kar98k"
+
+REFERENCE           MP40
+LANG_RUSSIAN        "Автомат MP-40"
+
+REFERENCE           MP44
+LANG_RUSSIAN        "Автомат MP-44"
+
+REFERENCE           SCOPED_KAR98K
+LANG_RUSSIAN        "Карабин Kar98k с ОП"
+
+REFERENCE           GREASEGUN
+LANG_RUSSIAN        "Автомат M3"
+
+REFERENCE           SHOTGUN
+LANG_RUSSIAN        "Окопное ружье M1897"
+
+REFERENCE           G43
+LANG_RUSSIAN        "Винтовка 'Гевер-43'"
+
+REFERENCE           PPS42
+LANG_RUSSIAN        "ППС-42"
+
+REFERENCE           TOKAREV_SVT40
+LANG_RUSSIAN        "СВТ-40"
+
+REFERENCE           1_AMERICAN
+LANG_RUSSIAN        "1. США"
+
+REFERENCE           2_AMERICAN
+LANG_RUSSIAN        "2. США"
+
+REFERENCE           1_BRITISH
+LANG_RUSSIAN        "1. Британия"
+
+REFERENCE           2_BRITISH
+LANG_RUSSIAN        "2. Британия"
+
+REFERENCE           1_RUSSIAN
+LANG_RUSSIAN        "1. СССР"
+
+REFERENCE           2_RUSSIAN
+LANG_RUSSIAN        "2. СССР"
+
+REFERENCE           2_GERMAN
+LANG_RUSSIAN        "2. Германия"
+
+REFERENCE           3_GERMAN
+LANG_RUSSIAN        "3. Германия"
+
+REFERENCE           1_AUTOASSIGN
+LANG_RUSSIAN        "1. Автораспределение"
+
+REFERENCE           2_AUTOASSIGN
+LANG_RUSSIAN        "2. Автораспределение"
+
+REFERENCE           3_AUTOASSIGN
+LANG_RUSSIAN        "3. Автораспределение"
+
+REFERENCE           2_SPECTATE
+LANG_RUSSIAN        "2. Наблюдать"
+
+REFERENCE           4_SPECTATE
+LANG_RUSSIAN        "4. Наблюдать"
+
+REFERENCE           1_M1A1_CARBINE
+LANG_RUSSIAN        "1. Кар. М1А1"
+
+REFERENCE           2_M1A1_CARBINE
+LANG_RUSSIAN        "2. Кар. М1А1"
+
+REFERENCE           3_M1A1_CARBINE
+LANG_RUSSIAN        "3. Кар. М1А1"
+
+REFERENCE           5_M1A1_CARBINE
+LANG_RUSSIAN        "5. Кар. М1А1"
+
+REFERENCE           2_M1_GARAND
+LANG_RUSSIAN        "2. М1 'Гаранд'"
+
+REFERENCE           3_M1_GARAND
+LANG_RUSSIAN        "3. М1 'Гаранд'"
+
+REFERENCE           6_M1_GARAND
+LANG_RUSSIAN        "6. М1 'Гаранд'"
+
+REFERENCE           3_THOMPSON
+LANG_RUSSIAN        "3. ПП Томпсон"
+
+REFERENCE           6_THOMPSON
+LANG_RUSSIAN        "6. ПП Томпсона"
+
+REFERENCE           7_THOMPSON
+LANG_RUSSIAN        "7. ПП Томпсона"
+
+REFERENCE           5_SPRINGFIELD
+LANG_RUSSIAN        "5. 'Спрингфилд'"
+
+REFERENCE           9_SPRINGFIELD
+LANG_RUSSIAN        "9. 'Спрингфилд'"
+
+REFERENCE           1_LEEENFIELD
+LANG_RUSSIAN        "1. 'Ли-Энфильд'"
+
+REFERENCE           2_LEEENFIELD
+LANG_RUSSIAN        "2. 'Ли-Энфильд'"
+
+REFERENCE           5_LEEENFIELD
+LANG_RUSSIAN        "5. 'Ли-Энфильд'"
+
+REFERENCE           4_SCOPED_LEEENFIELD
+LANG_RUSSIAN        "4. 'Ли-Энфильд' с ОП"
+
+REFERENCE           1_STEN
+LANG_RUSSIAN        "1. ПП 'Стен'"
+
+REFERENCE           2_STEN
+LANG_RUSSIAN        "2. ПП 'Стен'"
+
+REFERENCE           6_STEN
+LANG_RUSSIAN        "6. ПП 'Стен'"
+
+REFERENCE           7_BREN_LMG
+LANG_RUSSIAN        "7. Пулемет 'Брен'"
+
+REFERENCE           3_BREN_LMG
+LANG_RUSSIAN        "3. Пулемет 'Брен'"
+
+REFERENCE           4_SPRINGFIELD
+LANG_RUSSIAN        "4. 'Спрингфилд'"
+
+REFERENCE           8_SPRINGFIELD
+LANG_RUSSIAN        "8. 'Спрингфилд'"
+
+REFERENCE           1_MOSINNAGANT
+LANG_RUSSIAN        "1. Винт. Мосина"
+
+REFERENCE           2_MOSINNAGANT
+LANG_RUSSIAN        "2. Винт. Мосина"
+
+REFERENCE           5_MOSINNAGANT
+LANG_RUSSIAN        "5. Винт. Мосина"
+
+REFERENCE           2_PPSH
+LANG_RUSSIAN        "2. ППШ"
+
+REFERENCE           6_PPSH
+LANG_RUSSIAN        "6. ППШ"
+
+REFERENCE           1_PPS42
+LANG_RUSSIAN        "1. ППС-42"
+
+REFERENCE           3_SCOPED_MOSINNAGANT
+LANG_RUSSIAN        "3. Винт. Мосина с ОП"
+
+REFERENCE           4_SCOPED_MOSINNAGANT
+LANG_RUSSIAN        "4. Винт. Мосина с ОП"
+
+REFERENCE           7_SCOPED_MOSINNAGANT
+LANG_RUSSIAN        "7. Винт. Мосина с ОП"
+
+REFERENCE           3_TOKAREV_SVT40
+LANG_RUSSIAN        "3. СВТ-40"
+
+REFERENCE           1_MP40
+LANG_RUSSIAN        "1. ПП MP-40"
+
+REFERENCE           2_MP40
+LANG_RUSSIAN        "2. ПП MP-40"
+
+REFERENCE           3_MP44
+LANG_RUSSIAN        "3. Автомат MP-44"
+
+REFERENCE           6_MP44
+LANG_RUSSIAN        "6. Автомат MP-44"
+
+REFERENCE           4_SCOPED_KAR98K
+LANG_RUSSIAN        "4. Kar98k с ОП"
+
+REFERENCE           3_G43
+LANG_RUSSIAN        "3. Винт. 'Гевер-43'"
+
+REFERENCE           1_GREASEGUN
+LANG_RUSSIAN        "1. ПП M3"
+
+REFERENCE           5_SHOTGUN
+LANG_RUSSIAN        "5. Дробовик M1897"
+
+REFERENCE           CHANGE_MAP
+LANG_RUSSIAN        "Сменить карту"
+
+REFERENCE           3_CHANGE_MAP
+LANG_RUSSIAN        "3. Сменить карту"
+
+REFERENCE           CHANGE_GAME_TYPEMAP
+LANG_RUSSIAN        "Сменить тип игры/карту"
+
+REFERENCE           4_CHANGE_GAME_TYPEMAP
+LANG_RUSSIAN        "4. Сменить тип игры/карту"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_RUSSIAN        "Изменить тип игры"
+
+REFERENCE           KICK_PLAYER
+LANG_RUSSIAN        "Исключить игрока"
+
+REFERENCE           5_KICK_PLAYER
+LANG_RUSSIAN        "5. Исключить игрока"
+
+REFERENCE           OK
+LANG_RUSSIAN        "ОК"
+
+REFERENCE           ACCURACY_DAMAGE_MOBILITY
+LANG_RUSSIAN        "Точность:\nУрон:\nУдобство переноски:"
+
+REFERENCE           THE_M1A1_CARBINE_IS_A
+LANG_RUSSIAN        "Карабин М1А1 - легкое и точное полуавтоматическое оружие. Основное его достоинство - легкость переноски, так как мощность его выстрела ниже, чем у большинства винтовок. "
+
+REFERENCE           THE_M1_GARAND_IS_A_POWERFUL
+LANG_RUSSIAN        "М1 'Гаранд' - полуавтоматическая винтовка. Основной недостаток этого мощного и точного оружия заключается в том, что винтовку нельзя перезарядить, пока в обойме не закончатся патроны."
+
+REFERENCE           THE_THOMPSON_IS_DEADLY
+LANG_RUSSIAN        "ПП Томпсон эффективен в ближнем бою. Он использует мощные патроны 45 калибра и обладает высокой скорострельностью, но для стрельбы на средних дистанциях непригоден."
+
+REFERENCE           THE_BROWNING_AUTOMATIC
+LANG_RUSSIAN        "Винтовка BAR - взводное оружие, предназначенное для обстрела позиций противника. Наиболее эффективна при использовании из положения 'лежа'."
+
+REFERENCE           THIS_IS_A_SNIPER_RIFLE
+LANG_RUSSIAN        "Снайперская винтовка с 4-кратным оптическим прицелом наиболее эффективна при стрельбе из положения 'лежа'. Ее необходимо вручную перезаряжать после каждого выстрела, что приводит к низкой скорострельности."
+
+REFERENCE           THE_LEEENFIELD_RIFLE
+LANG_RUSSIAN        "'Ли-Энфильд' - мощная дальнобойная неавтоматическая винтовка. Для полного заряжания магазина необходимо 2 обоймы по 5 патронов в каждой."
+
+REFERENCE           THE_STEN_MARK_2_IS_A
+LANG_RUSSIAN        "Пистолет-пулемет 'Стен' модели 2 (калибр 9 мм) эффективен в ближнем бою, например при зачистке зданий и траншей. Компактность и небольшой вес упрощают его переноску."
+
+REFERENCE           THE_BREN_IS_AN_EXCELLENT
+LANG_RUSSIAN        "'Брен' - взводный пулемет с высокой кучностью стрельбы. Из-за больших размеров его трудно переносить с места на место, но при стрельбе из положения 'лежа' ему нет равных."
+
+REFERENCE           THE_MOSINNAGANT_IS_A
+LANG_RUSSIAN        "Винтовка Мосина с механизмом ручной перезарядки обладает высокой точностью, дальнобойностью и убойной силой. В ближнем бою проявляется ее главный недостаток - низкая скорострельность."
+
+REFERENCE           THE_PPSH41_SUBMACHINE
+LANG_RUSSIAN        "ППШ - советский пистолет-пулемет с чрезвычайно высокой скорострельностью. Магазин вмещает 71 патрон. Мощность выстрела невелика, поэтому на большом расстоянии ППШ неэффективен."
+
+REFERENCE           THE_SCOPED_MOSINNAGANT
+LANG_RUSSIAN        "Снайперская модификация винтовки Мосина оснащена 4-кратным оптическим прицелом."
+
+REFERENCE           THE_KAR98K_IS_THE_STANDARD
+LANG_RUSSIAN        "Карабин Kar98k - оружие немецких пехотных частей. Обладает высокой точностью и дальнобойностью, но низкой скорострельностью, так как перезаряжать его приходится вручную."
+
+REFERENCE           THE_MP40_SUBMACHINE_GUN
+LANG_RUSSIAN        "ПП MP-40 особенно эффективен при перестрелках в помещениях. Его отдача невысока даже при стрельбе длинными очередями."
+
+REFERENCE           THE_MP44_IS_AN_ASSAULT
+LANG_RUSSIAN        "Автомат MP-44 использует специальные промежуточные патроны. Это оружие эффективно как в ближнем бою, так и на средних дистанциях."
+
+REFERENCE           THIS_KAR98K_VARIANT_USES
+LANG_RUSSIAN        "Эта модификация карабина Kar98k оснащена оптическим прицелом ZF-41. Карабин лучше использовать в положении 'лежа'."
+
+REFERENCE           THE_SPRINGFIELD_M1903
+LANG_RUSSIAN        "М1903 'Спрингфилд' - снайперская винтовка с 4-кратным оптическим прицелом. Это однозарядное оружие с ручной системой перезарядки и, как следствие, низкой скорострельностью. Точность стрельбы выше из положения 'лежа'."
+
+REFERENCE           TEMPORARY_BAN
+LANG_RUSSIAN        "Временный запрет"
+
+REFERENCE           TEMPORARILY_BAN_PLAYER
+LANG_RUSSIAN        "Временно запретить игроку доступ"
+
+REFERENCE           NEXT_MAP
+LANG_RUSSIAN        "Следующая карта"
+
+REFERENCE           2_NEXT_MAP
+LANG_RUSSIAN        "2. След. карта"
+
+REFERENCE           NEWREF
+LANG_RUSSIAN        "Случайно"
+
+REFERENCE           CHANGE_GAMETYPEMAP
+LANG_RUSSIAN        "Сменить тип игры/карту"
+
+REFERENCE           ON
+LANG_RUSSIAN        "Вкл."
+
+REFERENCE           OFF
+LANG_RUSSIAN        "Откл."
+
+REFERENCE           REFLECT
+LANG_RUSSIAN        "Рикошеты"
+
+REFERENCE           ENABLE_VOTING
+LANG_RUSSIAN        "Разрешить голосования"
+
+REFERENCE           RECONNECT_LIMIT
+LANG_RUSSIAN        "Запрет на повторное подключение"
+
+REFERENCE           RESTART_MAP
+LANG_RUSSIAN        "Перезагрузить карту"
+
+REFERENCE           1_RESTART_MAP
+LANG_RUSSIAN        "1. Перезапустить карту"
+
+REFERENCE           AMERICAN_WEAPON
+LANG_RUSSIAN        "Оружие в команде американцев"
+
+REFERENCE           GERMAN_WEAPON
+LANG_RUSSIAN        "Оружие в команде немцев"
+
+REFERENCE           RUSSIAN_WEAPON
+LANG_RUSSIAN        "Оружие в команде русских"
+
+REFERENCE           BRITISH_WEAPON
+LANG_RUSSIAN        "Оружие в команде британцев"
+
+REFERENCE           PLAYERSUSING
+LANG_RUSSIAN        "Игроки с:"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_RUSSIAN        "Щелкните мышью, чтобы продолжить"
+
+REFERENCE           PRESS_A_TO_CONTINUE
+LANG_RUSSIAN        "Нажмите (A)"
+
+REFERENCE           ENABLEPUNKBUSTERTOCONNECT
+LANG_RUSSIAN        "Для подключения к серверу с технологией PunkBuster вы должны включить ее поддержку на своем компьютере.\nВключить и продолжить?"
+
+REFERENCE           SYNCPUNKBUSTERSTARTLISTENSERVER
+LANG_RUSSIAN        "Для запуска совмещенного сервера вы должны задействовать технологию PunkBuster.\nВключить технологию PunkBuster?"
+
+REFERENCE           1_CHANGE_WEAPON
+LANG_RUSSIAN        "1. Сменить оружие"
+
+REFERENCE           2_CHANGE_TEAM
+LANG_RUSSIAN        "2. Сменить команду"
+
+REFERENCE           3_MUTE_PLAYERS
+LANG_RUSSIAN        "3. Приглушить игроков"
+
+REFERENCE           4_CALL_VOTE
+LANG_RUSSIAN        "4. Начать голосование"
+
+REFERENCE           5_LEAVE_GAME
+LANG_RUSSIAN        "5. Выйти из игры"
+
+REFERENCE           CHANGE_WEAPON
+LANG_RUSSIAN        "Изменить оружие"
+
+REFERENCE           CHANGE_TEAM
+LANG_RUSSIAN        "Сменить команду"
+
+REFERENCE           LEAVE_GAME
+LANG_RUSSIAN        "Выйти из игры"
+
+REFERENCE           LEAVE_GAME1
+LANG_RUSSIAN        "Выйти из игры?"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_RUSSIAN        "Настройка джойстика: "
+
+REFERENCE           BUTTON_LAYOUT
+LANG_RUSSIAN        "Вариант управления:"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_RUSSIAN        "Чувствительность при обзоре:"
+
+REFERENCE           LOOK_INVERSION
+LANG_RUSSIAN        "Инверсия оси при обзоре:"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_RUSSIAN        "Вибрация контроллера:"
+
+REFERENCE           END_GAME
+LANG_RUSSIAN        "Прекратить игру"
+
+REFERENCE           END_GAME1
+LANG_RUSSIAN        "Прекратить игру?"
+
+REFERENCE           RUSSIAN_WEAPONS
+LANG_RUSSIAN        "Оружие СССР"
+
+REFERENCE           GERMAN_WEAPONS
+LANG_RUSSIAN        "Немецкое оружие"
+
+REFERENCE           BRITISH_WEAPONS
+LANG_RUSSIAN        "Британское оружие"
+
+REFERENCE           AMERICAN_WEAPONS
+LANG_RUSSIAN        "Американское оружие"
+
+REFERENCE           TEAMS
+LANG_RUSSIAN        "Команды"
+
+REFERENCE           1_YES
+LANG_RUSSIAN        "1. Да"
+
+REFERENCE           2_NO
+LANG_RUSSIAN        "2. Нет"
+
+REFERENCE           MUTE_PLAYERS
+LANG_RUSSIAN        "Приглушить игроков"
+
+REFERENCE           ENABLE_VOICE_CHAT
+LANG_RUSSIAN        "Вкл. голос"
+
+REFERENCE           DISABLE_VOICE_CHAT
+LANG_RUSSIAN        "Выкл. голос"
+
+ENDMARKER

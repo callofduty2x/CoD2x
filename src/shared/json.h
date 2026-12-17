@@ -1,7 +1,12 @@
+#ifndef JSON_H
+#define JSON_H
+
 #include "mongoose/mongoose.h"
 #include <stdbool.h>
 #include <string.h>
 #include <functional>
+#include <string>
+#include <vector>
 
 // Get string field. Caller provides buffer.
 // Returns true if found, false otherwise.
@@ -39,6 +44,28 @@ static inline bool json_get_str(const char *json, const char *path, char *out, s
 
     // Not found or unsupported type
     return false;
+}
+
+// Get string field of any length. Empty when it is missing, null or not a string.
+static inline std::string json_get_string(const char *json, const char *path) {
+    char *s = mg_json_get_str(mg_str(json), path);
+    if (s == NULL)
+        return std::string();
+    std::string value = s;
+    mg_free(s);
+    return value;
+}
+
+// Appends the items of a string array to 'out', stops at the first item that is missing and after maxItems
+static inline void json_get_str_array(const char *json, const char *path, std::vector<std::string> *out, int maxItems = 1000) {
+    for (int i = 0; i < maxItems; i++) {
+        std::string itemPath = std::string(path) + "[" + std::to_string(i) + "]";
+        char *s = mg_json_get_str(mg_str(json), itemPath.c_str()); // of any length
+        if (s == NULL)
+            break;
+        out->push_back(s);
+        mg_free(s);
+    }
 }
 
 // Get numeric field
@@ -213,3 +240,29 @@ static inline std::string json_escape_string(const std::string &in) {
     }
     return out;
 }
+
+// Appends a "fieldName":[ "line", ... ] array, splitting text on newlines (empty lines skipped)
+static inline void json_appendLines(std::string& out, const char* fieldName, const char* text) {
+    out += "\"";
+    out += fieldName;
+    out += "\":[";
+
+    const char* p = text ? text : "";
+    bool first = true;
+    while (*p) {
+        const char* lineStart = p;
+        while (*p && *p != '\n' && *p != '\r') ++p;
+        size_t lineLen = (size_t)(p - lineStart);
+        if (lineLen > 0) {
+            if (!first) out += ",";
+            first = false;
+            out += "\"";
+            out += json_escape_string(std::string(lineStart, lineLen));
+            out += "\"";
+        }
+        while (*p == '\n' || *p == '\r') ++p;
+    }
+    out += "]";
+}
+
+#endif

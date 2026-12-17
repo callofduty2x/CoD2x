@@ -10,6 +10,9 @@
 #include "registry.h"
 #include "url_protocol.h"
 #include "affinity.h"
+#include "timer.h"
+#include "frame_limiter.h"
+#include "fpstune.h"
 #include "hotreload.h"
 #include "exception.h"
 #include "freeze.h"
@@ -22,7 +25,30 @@
 #include "updater.h"
 #include "hwid.h"
 #include "radar.h"
+#include "lagometer.h"
+#include "system_load.h"
+#include "system_trace.h"
 #include "drawing.h"
+#include "head.h"
+#include "text.h"
+#include "charset.h"
+#include "chat.h"
+#include "editfield.h"
+#include "font.h"
+#include "renderer.h"
+#include "filmtweak.h"
+#include "picture.h"
+#include "ownerdraw.h"
+#include "menu_dvar.h"
+#include "menu_list.h"
+#include "menu_keyword.h"
+#include "teamcolor.h"
+#include "ownerdraw_color_picker.h"
+#include "ownerdraw_release_notes.h"
+#include "fps.h"
+#include "ownerdraw_text_md.h"
+#include "ownerdraw_web_image.h"
+#include "language.h"
 #include "master_server.h"
 #include "server_browser.h"
 #include "error.h"
@@ -30,10 +56,19 @@
 #include "demo.h"
 #include "vmix.h"
 #include "debug.h"
+#include "debug_pipe.h"
+#include "debug_input.h"
+#include "debug_screenshot.h"
 #include "module_detection.h"
+#include "xray.h"
+#include "dvar_print.h"
+#include "crosshair.h"
+#include "menu_soundloopdvar.h"
+#include "menu_background.h"
 #include "../shared/iwd.h"
 #include "../shared/common.h"
 #include "../shared/server.h"
+#include "../shared/player_name.h"
 #include "../shared/dvar.h"
 #include "../shared/game.h"
 #include "../shared/animation.h"
@@ -41,10 +76,14 @@
 #include "../shared/gsc.h"
 #include "../shared/match.h"
 #include "../shared/weapons.h"
+#include "../shared/wallbang.h"
+#include "../shared/punkbuster.h"
 
 HMODULE hModule;
 unsigned int gfx_module_addr;
 bool hook_hotreload_init = false;
+volatile unsigned int hook_comFrameCount = 0;   // number of started frames (crash report)
+volatile bool hook_insideComFrame = false;      // true while a frame is running (crash report)
 
 
 /**
@@ -64,9 +103,11 @@ void hook_CL_Frame()
  * Com_Frame
  * Is called in the main loop every frame.
  */
-void hook_Com_Frame() 
+void hook_Com_Frame()
 {
-    logger_add("Com_Frame starting...");
+    // Not logged with logger_add, two messages per frame would push everything else out of the log ring buffer
+    hook_comFrameCount++;
+    hook_insideComFrame = true;
 
     #if DEBUG
         // First frame from newly loaded DLL, we need to initialize
@@ -83,27 +124,58 @@ void hook_Com_Frame()
             
             // Unloading
             hotreload_unload();
+            downloading_unload();
+            updater_unload();
+            exception_unload();
             debug_unload();
+            debug_pipe_unload();
+            debug_input_unload();
+            debug_screenshot_unload();
             common_unload();
             weapons_unload();
             radar_unload();
             demo_unload();
+            text_unload();
+            renderer_unload();      // first of the renderer modules - waits for the render thread and removes the hooks
+            xray_unload();
+            filmtweak_unload();
+            lagometer_unload();
+            fpstune_unload();
+            frame_limiter_unload();
+            system_load_unload();   // after the modules that use them: stops their threads
+            system_trace_unload();
 
             hotreload_loadDLL();
+            hook_insideComFrame = false;
             return;
         }
     #endif
 
-    drawing_install_text_hooks();
-
     // Only for client
     if (dedicated->value.integer == 0) {
+        text_frame();
+        renderer_frame();
+        filmtweak_frame();
+        picture_frame();
+        ownerdraw_web_image_frame();
+        ownerdraw_text_md_frame();
+        ownerdraw_release_notes_frame();
+        font_frame();
+        language_frame();
         competitive_frame();
         cgame_frame();
         server_browser_frame();
+        menu_background_frame();
+        xray_frame();
+        lagometer_frame();
+        fpstune_frame();
+        dvar_print_frame();
+        debug_input_frame();    // debug builds only
+        debug_screenshot_frame();   // debug builds only
     }
 
     // Shared & Server
+    exception_frame();
     module_detection_frame();
     debug_frame();
     freeze_frame();
@@ -113,18 +185,20 @@ void hook_Com_Frame()
     gsc_frame();
     match_frame();
     registry_frame();      // called as last so other modules can handle version changes
-    drawing_frame();
+    teamcolor_frame();
     iwd_frame();
     radar_frame();
     demo_frame();
     vmix_frame();
+    timer_frame();
+    frame_limiter_frame();
+    affinity_frame();
+    debug_pipe_frame();     // last: a Com_Error in a pipe command does not skip the other modules (debug builds only)
 
     // Call the original function
     ASM_CALL(RETURN_VOID, 0x00434f70);
 
-    drawing_install_text_hooks();
-
-    logger_add("Com_Frame finished.");
+    hook_insideComFrame = false;
 }
 
 
@@ -151,7 +225,9 @@ int hook_gfxDll() {
 
     window_rendered();
     updater_renderer();
-    drawing_renderer();
+    renderer_rendered();
+    xray_rendered();
+    filmtweak_rendered();
 
     // Fix LOD
     //r_lodScale = Dvar_RegisterFloat("r_lodScale", 1f, 1f, 4f, DVAR_CHEAT | DVAR_RENDERER);
@@ -159,6 +235,14 @@ int hook_gfxDll() {
     patch_float(gfx_module_addr + 0x000acaf + 1, 0.0f); // r_lodScale min value,        originally 1.0f
     patch_float(gfx_module_addr + 0x000acaa + 1, 1.0f); // r_lodScale max value,        originally 4.0f
     patch_int32(gfx_module_addr + 0x000aca5 + 1, (DVAR_ARCHIVE | DVAR_RENDERER)); // r_lodScale flags, originally DVAR_CHEAT | DVAR_RENDERER
+
+    // Saved to the config, they are set in the Graphics menu (Performance)
+    patch_int32(gfx_module_addr + 0x000ac44 + 1, (DVAR_ARCHIVE | DVAR_RENDERER)); // r_gpuSync flags, originally DVAR_RENDERER
+    patch_int32(gfx_module_addr + 0x000ac60 + 1, (DVAR_ARCHIVE | DVAR_RENDERER)); // r_multiGpu flags, originally DVAR_RENDERER
+    // Colors of the objectives (the bomb, ...) of the DX7 renderer, a pulse between them; DX9 has them in its shader
+    // (materials/shaders/objective_base.hlsl)
+    patch_int32(gfx_module_addr + 0x000b0dc + 1, (DVAR_ARCHIVE | DVAR_RENDERER)); // r_objectiveColorDx7Min flags, originally DVAR_RENDERER
+    patch_int32(gfx_module_addr + 0x000b102 + 1, (DVAR_ARCHIVE | DVAR_RENDERER)); // r_objectiveColorDx7Max flags, originally DVAR_RENDERER
 
     logger_add("File gfx_d3d_mp_x86_s.dll loaded successfully.");
 
@@ -202,15 +286,34 @@ void hook_CL_Init() {
     server_browser_init();
     match_init_client();
     drawing_init();
+    head_init();
+    text_init();
+    filmtweak_init();
+    picture_init();
+    ownerdraw_release_notes_init();
+    fps_init();
+    language_init();
+    font_init();
     radar_init();
+    teamcolor_init();
+    crosshair_init();
+    menu_soundloopdvar_init();
+    menu_background_init();
+    ownerdraw_color_picker_init();
     demo_init();
     vmix_init();
-    
+    xray_init();
+    lagometer_init();
+    system_trace_init();    // stops a kernel trace left by a game that crashed while recording the lagometer
+    fpstune_init();
+    debug_input_init(); // debug builds only: test input commands (aim, move, key, type, click)
+    debug_screenshot_init(); // debug builds only: debug_screenshot command (back buffer into a BMP)
+
     if (!DLL_HOTRELOAD) {
         ASM_CALL(RETURN_VOID, 0x00410a10);
     }
 
-    drawing_install_text_hooks();
+    text_frame(); // the renderer is loaded, draw the loading screen with CoD2x text codes
 
     logger_add("CL_Init finished.");
 }
@@ -233,6 +336,7 @@ void hook_SV_Init() {
     // Shared & Server 
     freeze_init();
     weapons_init();
+    wallbang_init();
     common_init();
     server_init();
     dvar_init();
@@ -262,7 +366,10 @@ void hook_Com_Init(const char* cmdline) {
     exception_init();   // sending thru NET will work after Com_Init is called and updater is initialized
     module_detection_init();
     affinity_init();
+    timer_init();
+    frame_limiter_init();
     debug_init();
+    debug_pipe_init();  // debug builds only: control pipe for automated tests
     admin_init();      // Must be called before file system initialization
     registry_init();   // Must be called before cdkey registry reading
     url_protocol_init(); // Must be called before reading cmdline, so we can handle cod2x:// URL protocol
@@ -308,6 +415,9 @@ bool hook_patch() {
     patch_call(0x0043506a, (unsigned int)hook_CL_Frame);
     patch_call(0x004102b5, (unsigned int)hook_gfxDll);
 
+    // Crash handler first, so crashes during the rest of the game start are reported
+    exception_patch();
+
     // Patch client side
     error_patch();
     freeze_patch();
@@ -316,27 +426,50 @@ bool hook_patch() {
     mouse_patch();
     competitive_patch();
     console_patch();
+    debug_pipe_patch(); // debug builds only
     cgame_patch();
     updater_patch();
     master_server_patch();
     server_browser_patch();
     downloading_patch();
     drawing_patch();
+    head_patch();
+    text_patch();
+    ownerdraw_patch();
+    menu_dvar_patch();
+    menu_list_patch();
+    menu_keyword_patch();
+    teamcolor_patch();
+    crosshair_patch();
+    menu_soundloopdvar_patch();
+    menu_background_patch();
+    fps_patch();
+    charset_patch();
+    chat_patch();
+    editfield_patch();
+    language_patch();   // also language_str and language_assets
+    font_patch();
     radar_patch();
+    lagometer_patch();
     demo_patch();
     vmix_patch();
+    xray_patch();
+    dvar_print_patch();
 
     weapons_patch();
+    wallbang_patch();
     // Patch server side
     common_patch();
     server_patch();
+    player_name_patch();
     game_patch();
     dvar_patch();
     animation_patch();
     gsc_patch();
     iwd_patch();
+    punkbuster_patch();
 
-    
+
     // Patch black screen / long loading on game startup
     // Caused by Windows Mixer loading
     // For some reason function mixerGetLineInfoA() returns a lot of connections, causing it to loop for a long time
@@ -352,6 +485,10 @@ bool hook_patch() {
     // Showed when game crashes (file __CoD2MP_s is found)
     patch_nop(0x004664cd, 2);           // 7506 (jne 0x4664d5)  ->  9090 (nop nop)
     patch_jump(0x004664d3, 0x4664fc);   // 7e27 (jle 0x4664fc)  ->  eb27 (jmp 0x4664fc)
+
+
+    // Default of com_maxfps 250 instead of 85 (the default of competitive servers; the reset button of the options sets it)
+    patch_int32(0x004340d1 + 1, 250);   // 004340d1  bf55000000  mov edi, 85 (Com_RegisterDvars)
 
 
     // Turn off "Set Optimal Settings?" and "Recommended Settings Update" dialog

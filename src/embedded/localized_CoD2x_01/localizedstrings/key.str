@@ -1,0 +1,1072 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           ""
+
+REFERENCE           OR
+LANG_FRENCH         "ou"
+LANG_GERMAN         "oder"
+LANG_ITALIAN        "o"
+LANG_SPANISH        "o"
+LANG_RUSSIAN        "или"
+LANG_POLISH         "lub"
+LANG_CZECH          "nebo"
+LANG_HUNGARIAN      "vagy"
+LANG_PORTUGUESE     "ou"
+LANG_CROATIAN       "ili"
+LANG_TURKISH        "veya"
+LANG_DUTCH          "of"
+LANG_SLOVENIAN      "ali"
+LANG_DANISH         "eller"
+LANG_ENGLISH        "or"
+
+REFERENCE           UNBOUND
+LANG_FRENCH         "Non assignée"
+LANG_GERMAN         "Keine"
+LANG_ITALIAN        "Nessuno"
+LANG_SPANISH        "Sin establecer"
+LANG_RUSSIAN        "Не назначено"
+LANG_POLISH         "Nieprzypisany"
+LANG_CZECH          "Nepřiřazeno"
+LANG_HUNGARIAN      "Nincs"
+LANG_PORTUGUESE     "Nenhuma"
+LANG_CROATIAN       "Nije dodijeljeno"
+LANG_TURKISH        "Atanmamış"
+LANG_DUTCH          "Niet toegewezen"
+LANG_SLOVENIAN      "Ni dodeljeno"
+LANG_DANISH         "Ikke tildelt"
+LANG_ENGLISH        "Unbound"
+
+REFERENCE           TAB
+LANG_GERMAN         "TAB"
+LANG_ENGLISH        "Tab"
+
+REFERENCE           ENTER
+LANG_FRENCH         "Entrée"
+LANG_GERMAN         "Eingabe"
+LANG_ITALIAN        "Invio"
+LANG_SPANISH        "Intro"
+LANG_RUSSIAN        "Ввод"
+LANG_ENGLISH        "Enter"
+
+REFERENCE           ESCAPE
+LANG_FRENCH         "Echap."
+LANG_GERMAN         "Esc"
+LANG_ITALIAN        "Fuga"
+LANG_SPANISH        "Esc"
+LANG_HUNGARIAN      "Esc"
+LANG_PORTUGUESE     "Esc"
+LANG_SLOVENIAN      "Esc"
+LANG_ENGLISH        "Escape"
+
+REFERENCE           SPACE
+LANG_FRENCH         "Espace"
+LANG_GERMAN         "Leertaste"
+LANG_ITALIAN        "Spazio"
+LANG_SPANISH        "Espacio"
+LANG_RUSSIAN        "Пробел"
+LANG_POLISH         "Spacja"
+LANG_CZECH          "Mezerník"
+LANG_HUNGARIAN      "Szóköz"
+LANG_PORTUGUESE     "Espaço"
+LANG_CROATIAN       "Razmaknica"
+LANG_TURKISH        "Boşluk"
+LANG_DUTCH          "Spatie"
+LANG_SLOVENIAN      "Preslednica"
+LANG_DANISH         "Mellemrum"
+LANG_ENGLISH        "Space"
+
+REFERENCE           BACKSPACE
+LANG_FRENCH         "Retour arrière"
+LANG_GERMAN         "Rücktaste"
+LANG_ITALIAN        "Indietro"
+LANG_SPANISH        "Retroceso"
+LANG_ENGLISH        "Backspace"
+
+REFERENCE           UPARROW
+LANG_FRENCH         "Flèche haut"
+LANG_GERMAN         "Oben"
+LANG_ITALIAN        "Freccia su"
+LANG_SPANISH        "Cursor arriba"
+LANG_RUSSIAN        "Стрелка вверх"
+LANG_POLISH         "Kursor w górę"
+LANG_CZECH          "Šipka dopředu"
+LANG_HUNGARIAN      "Fel nyíl"
+LANG_PORTUGUESE     "Seta p/ cima"
+LANG_CROATIAN       "Strelica gore"
+LANG_TURKISH        "Yukarı Ok"
+LANG_DUTCH          "Pijl omhoog"
+LANG_SLOVENIAN      "Puščica gor"
+LANG_DANISH         "Pil op"
+LANG_ENGLISH        "Up Arrow"
+
+REFERENCE           DOWNARROW
+LANG_FRENCH         "Flèche bas"
+LANG_GERMAN         "Unten"
+LANG_ITALIAN        "Freccia giù"
+LANG_SPANISH        "Cursor abajo"
+LANG_RUSSIAN        "Стрелка вниз"
+LANG_POLISH         "Kursor w dół"
+LANG_CZECH          "Šipka dozadu"
+LANG_HUNGARIAN      "Le nyíl"
+LANG_PORTUGUESE     "Seta p/ baixo"
+LANG_CROATIAN       "Strelica dolje"
+LANG_TURKISH        "Aşağı Ok"
+LANG_DUTCH          "Pijl omlaag"
+LANG_SLOVENIAN      "Puščica dol"
+LANG_DANISH         "Pil ned"
+LANG_ENGLISH        "Down Arrow"
+
+REFERENCE           LEFTARROW
+LANG_FRENCH         "Flèche gauche"
+LANG_GERMAN         "Links"
+LANG_ITALIAN        "Freccia sinistra"
+LANG_SPANISH        "Cursor izda."
+LANG_RUSSIAN        "Стрелка влево"
+LANG_POLISH         "Kursor w lewo"
+LANG_CZECH          "Šipka doleva"
+LANG_HUNGARIAN      "Bal nyíl"
+LANG_PORTUGUESE     "Seta esquerda"
+LANG_CROATIAN       "Strelica lijevo"
+LANG_TURKISH        "Sol Ok"
+LANG_DUTCH          "Pijl links"
+LANG_SLOVENIAN      "Puščica levo"
+LANG_DANISH         "Pil venstre"
+LANG_ENGLISH        "Left Arrow"
+
+REFERENCE           RIGHTARROW
+LANG_FRENCH         "Flèche droite"
+LANG_GERMAN         "Rechts"
+LANG_ITALIAN        "Freccia destra"
+LANG_SPANISH        "Cursor dcha."
+LANG_RUSSIAN        "Стрелка вправо"
+LANG_POLISH         "Kursor w prawo"
+LANG_CZECH          "Šipka doprava"
+LANG_HUNGARIAN      "Jobb nyíl"
+LANG_PORTUGUESE     "Seta direita"
+LANG_CROATIAN       "Strelica desno"
+LANG_TURKISH        "Sağ Ok"
+LANG_DUTCH          "Pijl rechts"
+LANG_SLOVENIAN      "Puščica desno"
+LANG_DANISH         "Pil højre"
+LANG_ENGLISH        "Right Arrow"
+
+REFERENCE           ALT
+LANG_ENGLISH        "Alt"
+
+REFERENCE           CTRL
+LANG_GERMAN         "Strg"
+LANG_ENGLISH        "Ctrl"
+
+REFERENCE           SHIFT
+LANG_FRENCH         "Maj"
+LANG_GERMAN         "Umschalt"
+LANG_ITALIAN        "Maiusc"
+LANG_SPANISH        "Mayúsculas"
+LANG_ENGLISH        "Shift"
+
+REFERENCE           CAPSLOCK
+LANG_FRENCH         "Verr Maj"
+LANG_GERMAN         "Feststellen"
+LANG_ITALIAN        "Bloc Maiusc"
+LANG_SPANISH        "Bloq Mayús"
+LANG_RUSSIAN        "CapsLock"
+LANG_ENGLISH        "Caps Lock"
+
+REFERENCE           INS
+LANG_FRENCH         "Inser"
+LANG_GERMAN         "Einfg"
+LANG_ENGLISH        "Ins"
+
+REFERENCE           DEL
+LANG_FRENCH         "Suppr"
+LANG_GERMAN         "Entf"
+LANG_ITALIAN        "Canc"
+LANG_SPANISH        "Supr"
+LANG_ENGLISH        "Del"
+
+REFERENCE           PGDN
+LANG_FRENCH         "Pg Suiv"
+LANG_GERMAN         "Bild ab"
+LANG_ITALIAN        "Pag Giù"
+LANG_SPANISH        "Av Pág"
+LANG_RUSSIAN        "PgDn"
+LANG_ENGLISH        "Page Down"
+
+REFERENCE           PGUP
+LANG_FRENCH         "Pg Préc"
+LANG_GERMAN         "Bild auf"
+LANG_ITALIAN        "Pag Su"
+LANG_SPANISH        "Re Pág"
+LANG_RUSSIAN        "PgUp"
+LANG_ENGLISH        "Page Up"
+
+REFERENCE           HOME
+LANG_FRENCH         "Orig"
+LANG_GERMAN         "Pos 1"
+LANG_SPANISH        "Inicio"
+LANG_ENGLISH        "Home"
+
+REFERENCE           END
+LANG_FRENCH         "Fin"
+LANG_GERMAN         "Ende"
+LANG_ITALIAN        "Fine"
+LANG_SPANISH        "Fin"
+LANG_ENGLISH        "End"
+
+REFERENCE           MOUSE1
+LANG_FRENCH         "Souris gauche"
+LANG_GERMAN         "L. Maus"
+LANG_ITALIAN        "Mouse sx"
+LANG_SPANISH        "Ratón izda."
+LANG_RUSSIAN        "ЛКМ"
+LANG_POLISH         "LPM"
+LANG_CZECH          "Levé tlačítko"
+LANG_HUNGARIAN      "Bal egérgomb"
+LANG_PORTUGUESE     "Botão esquerdo"
+LANG_CROATIAN       "Lijevi klik"
+LANG_TURKISH        "Sol Fare"
+LANG_DUTCH          "Linkermuis"
+LANG_SLOVENIAN      "Levi gumb miške"
+LANG_DANISH         "Venstre mus"
+LANG_ENGLISH        "Left Mouse"
+
+REFERENCE           MOUSE2
+LANG_FRENCH         "Souris droite"
+LANG_GERMAN         "R. Maus"
+LANG_ITALIAN        "Mouse dx"
+LANG_SPANISH        "Ratón dcha."
+LANG_RUSSIAN        "ПКМ"
+LANG_POLISH         "PPM"
+LANG_CZECH          "Pravé tlačítko"
+LANG_HUNGARIAN      "Jobb egérgomb"
+LANG_PORTUGUESE     "Botão direito"
+LANG_CROATIAN       "Desni klik"
+LANG_TURKISH        "Sağ Fare"
+LANG_DUTCH          "Rechtermuis"
+LANG_SLOVENIAN      "Desni gumb miške"
+LANG_DANISH         "Højre mus"
+LANG_ENGLISH        "Right Mouse"
+
+REFERENCE           MOUSE3
+LANG_FRENCH         "Souris milieu"
+LANG_GERMAN         "M. Maus"
+LANG_ITALIAN        "Mouse 3"
+LANG_SPANISH        "Ratón central"
+LANG_RUSSIAN        "СКМ"
+LANG_POLISH         "ŚPM"
+LANG_CZECH          "Prostřední tlačítko"
+LANG_HUNGARIAN      "Középső egérgomb"
+LANG_PORTUGUESE     "Botão do meio"
+LANG_CROATIAN       "Srednji klik"
+LANG_TURKISH        "Orta Fare"
+LANG_DUTCH          "Middelste muis"
+LANG_SLOVENIAN      "Srednji gumb miške"
+LANG_DANISH         "Midterste mus"
+LANG_ENGLISH        "Middle Mouse"
+
+REFERENCE           MOUSE4
+LANG_FRENCH         "Souris 4"
+LANG_GERMAN         "Maus 4"
+LANG_SPANISH        "Ratón 4"
+LANG_RUSSIAN        "Мышь 4"
+LANG_POLISH         "4. przycisk myszy"
+LANG_CZECH          "Myš 4"
+LANG_HUNGARIAN      "Egér 4"
+LANG_CROATIAN       "Miš 4"
+LANG_TURKISH        "Fare 4"
+LANG_DUTCH          "Muis 4"
+LANG_SLOVENIAN      "Miška 4"
+LANG_DANISH         "Mus 4"
+LANG_ENGLISH        "Mouse 4"
+
+REFERENCE           MOUSE5
+LANG_FRENCH         "Souris 5"
+LANG_GERMAN         "Maus 5"
+LANG_SPANISH        "Ratón 5"
+LANG_RUSSIAN        "Мышь 5"
+LANG_POLISH         "5. przycisk myszy"
+LANG_CZECH          "Myš 5"
+LANG_HUNGARIAN      "Egér 5"
+LANG_CROATIAN       "Miš 5"
+LANG_TURKISH        "Fare 5"
+LANG_DUTCH          "Muis 5"
+LANG_SLOVENIAN      "Miška 5"
+LANG_DANISH         "Mus 5"
+LANG_ENGLISH        "Mouse 5"
+
+REFERENCE           MWHEELUP
+LANG_FRENCH         "Molette bas"
+LANG_GERMAN         "Rad auf"
+LANG_ITALIAN        "Rotellina su"
+LANG_SPANISH        "Rueda arriba"
+LANG_RUSSIAN        "КолМ вверх"
+LANG_POLISH         "Kółko w górę"
+LANG_CZECH          "Kolečko nahoru"
+LANG_HUNGARIAN      "Görgő fel"
+LANG_PORTUGUESE     "Roda p/ cima"
+LANG_CROATIAN       "Kotačić gore"
+LANG_TURKISH        "Tekerlek Yukarı"
+LANG_DUTCH          "Wiel omhoog"
+LANG_SLOVENIAN      "Kolesce gor"
+LANG_DANISH         "Hjul op"
+LANG_ENGLISH        "Wheel Up"
+
+REFERENCE           MWHEELDOWN
+LANG_FRENCH         "Molette haut"
+LANG_GERMAN         "Rad ab"
+LANG_ITALIAN        "Rotellina giù"
+LANG_SPANISH        "Rueda abajo"
+LANG_RUSSIAN        "КолМ вниз"
+LANG_POLISH         "Kółko w dół"
+LANG_CZECH          "Kolečko dolů"
+LANG_HUNGARIAN      "Görgő le"
+LANG_PORTUGUESE     "Roda p/ baixo"
+LANG_CROATIAN       "Kotačić dolje"
+LANG_TURKISH        "Tekerlek Aşağı"
+LANG_DUTCH          "Wiel omlaag"
+LANG_SLOVENIAN      "Kolesce dol"
+LANG_DANISH         "Hjul ned"
+LANG_ENGLISH        "Wheel Down"
+
+REFERENCE           JOY1
+LANG_RUSSIAN        "Джойстик 1"
+LANG_ENGLISH        "Joystick 1"
+
+REFERENCE           JOY2
+LANG_RUSSIAN        "Джойстик 2"
+LANG_ENGLISH        "Joystick 2"
+
+REFERENCE           JOY3
+LANG_RUSSIAN        "Джойстик 3"
+LANG_ENGLISH        "Joystick 3"
+
+REFERENCE           JOY4
+LANG_RUSSIAN        "Джойстик 4"
+LANG_ENGLISH        "Joystick 4"
+
+REFERENCE           JOY5
+LANG_RUSSIAN        "Джойстик 5"
+LANG_ENGLISH        "Joystick 5"
+
+REFERENCE           JOY6
+LANG_RUSSIAN        "Джойстик 6"
+LANG_ENGLISH        "Joystick 6"
+
+REFERENCE           JOY7
+LANG_RUSSIAN        "Джойстик 7"
+LANG_ENGLISH        "Joystick 7"
+
+REFERENCE           JOY8
+LANG_RUSSIAN        "Джойстик 8"
+LANG_ENGLISH        "Joystick 8"
+
+REFERENCE           JOY9
+LANG_RUSSIAN        "Джойстик 9"
+LANG_ENGLISH        "Joystick 9"
+
+REFERENCE           JOY10
+LANG_RUSSIAN        "Джойстик 10"
+LANG_ENGLISH        "Joystick 10"
+
+REFERENCE           JOY11
+LANG_RUSSIAN        "Джойстик 11"
+LANG_ENGLISH        "Joystick 11"
+
+REFERENCE           JOY12
+LANG_RUSSIAN        "Джойстик 12"
+LANG_ENGLISH        "Joystick 12"
+
+REFERENCE           JOY13
+LANG_RUSSIAN        "Джойстик 13"
+LANG_ENGLISH        "Joystick 13"
+
+REFERENCE           JOY14
+LANG_RUSSIAN        "Джойстик 14"
+LANG_ENGLISH        "Joystick 14"
+
+REFERENCE           JOY15
+LANG_RUSSIAN        "Джойстик 15"
+LANG_ENGLISH        "Joystick 15"
+
+REFERENCE           JOY16
+LANG_RUSSIAN        "Джойстик 16"
+LANG_ENGLISH        "Joystick 16"
+
+REFERENCE           JOY17
+LANG_RUSSIAN        "Джойстик 17"
+LANG_ENGLISH        "Joystick 17"
+
+REFERENCE           JOY18
+LANG_RUSSIAN        "Джойстик 18"
+LANG_ENGLISH        "Joystick 18"
+
+REFERENCE           JOY19
+LANG_RUSSIAN        "Джойстик 19"
+LANG_ENGLISH        "Joystick 19"
+
+REFERENCE           JOY20
+LANG_RUSSIAN        "Джойстик 20"
+LANG_ENGLISH        "Joystick 20"
+
+REFERENCE           JOY21
+LANG_RUSSIAN        "Джойстик 21"
+LANG_ENGLISH        "Joystick 21"
+
+REFERENCE           JOY22
+LANG_RUSSIAN        "Джойстик 22"
+LANG_ENGLISH        "Joystick 22"
+
+REFERENCE           JOY23
+LANG_RUSSIAN        "Джойстик 23"
+LANG_ENGLISH        "Joystick 23"
+
+REFERENCE           JOY24
+LANG_RUSSIAN        "Джойстик 24"
+LANG_ENGLISH        "Joystick 24"
+
+REFERENCE           JOY25
+LANG_RUSSIAN        "Джойстик 25"
+LANG_ENGLISH        "Joystick 25"
+
+REFERENCE           JOY26
+LANG_RUSSIAN        "Джойстик 26"
+LANG_ENGLISH        "Joystick 26"
+
+REFERENCE           JOY27
+LANG_RUSSIAN        "Джойстик 27"
+LANG_ENGLISH        "Joystick 27"
+
+REFERENCE           JOY28
+LANG_RUSSIAN        "Джойстик 28"
+LANG_ENGLISH        "Joystick 28"
+
+REFERENCE           JOY29
+LANG_RUSSIAN        "Джойстик 29"
+LANG_ENGLISH        "Joystick 29"
+
+REFERENCE           JOY30
+LANG_RUSSIAN        "Джойстик 30"
+LANG_ENGLISH        "Joystick 30"
+
+REFERENCE           JOY31
+LANG_RUSSIAN        "Джойстик 31"
+LANG_ENGLISH        "Joystick 31"
+
+REFERENCE           JOY32
+LANG_RUSSIAN        "Джойстик 32"
+LANG_ENGLISH        "Joystick 32"
+
+REFERENCE           AUX1
+LANG_FRENCH         "Auxiliaire 1"
+LANG_GERMAN         "Aux 1"
+LANG_ITALIAN        "Ausiliario 1"
+LANG_SPANISH        "Auxiliar 1"
+LANG_RUSSIAN        "Доп. 1"
+LANG_POLISH         "Pomocniczy 1"
+LANG_HUNGARIAN      "Kieg. 1"
+LANG_PORTUGUESE     "Auxiliar 1"
+LANG_CROATIAN       "Pomoćna 1"
+LANG_TURKISH        "Yardımcı 1"
+LANG_SLOVENIAN      "Dodatna 1"
+LANG_DANISH         "Ekstra 1"
+LANG_ENGLISH        "Auxiliary 1"
+
+REFERENCE           AUX2
+LANG_FRENCH         "Auxiliaire 2"
+LANG_GERMAN         "Aux 2"
+LANG_ITALIAN        "Ausiliario 2"
+LANG_SPANISH        "Auxiliar 2"
+LANG_RUSSIAN        "Доп. 2"
+LANG_POLISH         "Pomocniczy 2"
+LANG_HUNGARIAN      "Kieg. 2"
+LANG_PORTUGUESE     "Auxiliar 2"
+LANG_CROATIAN       "Pomoćna 2"
+LANG_TURKISH        "Yardımcı 2"
+LANG_SLOVENIAN      "Dodatna 2"
+LANG_DANISH         "Ekstra 2"
+LANG_ENGLISH        "Auxiliary 2"
+
+REFERENCE           AUX3
+LANG_FRENCH         "Auxiliaire 3"
+LANG_GERMAN         "Aux 3"
+LANG_ITALIAN        "Ausiliario 3"
+LANG_SPANISH        "Auxiliar 3"
+LANG_RUSSIAN        "Доп. 3"
+LANG_POLISH         "Pomocniczy 3"
+LANG_HUNGARIAN      "Kieg. 3"
+LANG_PORTUGUESE     "Auxiliar 3"
+LANG_CROATIAN       "Pomoćna 3"
+LANG_TURKISH        "Yardımcı 3"
+LANG_SLOVENIAN      "Dodatna 3"
+LANG_DANISH         "Ekstra 3"
+LANG_ENGLISH        "Auxiliary 3"
+
+REFERENCE           AUX4
+LANG_FRENCH         "Auxiliaire 4"
+LANG_GERMAN         "Aux 4"
+LANG_ITALIAN        "Ausiliario 4"
+LANG_SPANISH        "Auxiliar 4"
+LANG_RUSSIAN        "Доп. 4"
+LANG_POLISH         "Pomocniczy 4"
+LANG_HUNGARIAN      "Kieg. 4"
+LANG_PORTUGUESE     "Auxiliar 4"
+LANG_CROATIAN       "Pomoćna 4"
+LANG_TURKISH        "Yardımcı 4"
+LANG_SLOVENIAN      "Dodatna 4"
+LANG_DANISH         "Ekstra 4"
+LANG_ENGLISH        "Auxiliary 4"
+
+REFERENCE           AUX5
+LANG_FRENCH         "Auxiliaire 5"
+LANG_GERMAN         "Aux 5"
+LANG_ITALIAN        "Ausiliario 5"
+LANG_SPANISH        "Auxiliar 5"
+LANG_RUSSIAN        "Доп. 5"
+LANG_POLISH         "Pomocniczy 5"
+LANG_HUNGARIAN      "Kieg. 5"
+LANG_PORTUGUESE     "Auxiliar 5"
+LANG_CROATIAN       "Pomoćna 5"
+LANG_TURKISH        "Yardımcı 5"
+LANG_SLOVENIAN      "Dodatna 5"
+LANG_DANISH         "Ekstra 5"
+LANG_ENGLISH        "Auxiliary 5"
+
+REFERENCE           AUX6
+LANG_FRENCH         "Auxiliaire 6"
+LANG_GERMAN         "Aux 6"
+LANG_ITALIAN        "Ausiliario 6"
+LANG_SPANISH        "Auxiliar 6"
+LANG_RUSSIAN        "Доп. 6"
+LANG_POLISH         "Pomocniczy 6"
+LANG_HUNGARIAN      "Kieg. 6"
+LANG_PORTUGUESE     "Auxiliar 6"
+LANG_CROATIAN       "Pomoćna 6"
+LANG_TURKISH        "Yardımcı 6"
+LANG_SLOVENIAN      "Dodatna 6"
+LANG_DANISH         "Ekstra 6"
+LANG_ENGLISH        "Auxiliary 6"
+
+REFERENCE           AUX7
+LANG_FRENCH         "Auxiliaire 7"
+LANG_GERMAN         "Aux 7"
+LANG_ITALIAN        "Ausiliario 7"
+LANG_SPANISH        "Auxiliar 7"
+LANG_RUSSIAN        "Доп. 7"
+LANG_POLISH         "Pomocniczy 7"
+LANG_HUNGARIAN      "Kieg. 7"
+LANG_PORTUGUESE     "Auxiliar 7"
+LANG_CROATIAN       "Pomoćna 7"
+LANG_TURKISH        "Yardımcı 7"
+LANG_SLOVENIAN      "Dodatna 7"
+LANG_DANISH         "Ekstra 7"
+LANG_ENGLISH        "Auxiliary 7"
+
+REFERENCE           AUX8
+LANG_FRENCH         "Auxiliaire 8"
+LANG_GERMAN         "Aux 8"
+LANG_ITALIAN        "Ausiliario 8"
+LANG_SPANISH        "Auxiliar 8"
+LANG_RUSSIAN        "Доп. 8"
+LANG_POLISH         "Pomocniczy 8"
+LANG_HUNGARIAN      "Kieg. 8"
+LANG_PORTUGUESE     "Auxiliar 8"
+LANG_CROATIAN       "Pomoćna 8"
+LANG_TURKISH        "Yardımcı 8"
+LANG_SLOVENIAN      "Dodatna 8"
+LANG_DANISH         "Ekstra 8"
+LANG_ENGLISH        "Auxiliary 8"
+
+REFERENCE           AUX9
+LANG_FRENCH         "Auxiliaire 9"
+LANG_GERMAN         "Aux 9"
+LANG_ITALIAN        "Ausiliario 9"
+LANG_SPANISH        "Auxiliar 9"
+LANG_RUSSIAN        "Доп. 9"
+LANG_POLISH         "Pomocniczy 9"
+LANG_HUNGARIAN      "Kieg. 9"
+LANG_PORTUGUESE     "Auxiliar 9"
+LANG_CROATIAN       "Pomoćna 9"
+LANG_TURKISH        "Yardımcı 9"
+LANG_SLOVENIAN      "Dodatna 9"
+LANG_DANISH         "Ekstra 9"
+LANG_ENGLISH        "Auxiliary 9"
+
+REFERENCE           AUX10
+LANG_FRENCH         "Auxiliaire 10"
+LANG_GERMAN         "Aux 10"
+LANG_ITALIAN        "Ausiliario 10"
+LANG_SPANISH        "Auxiliar 10"
+LANG_RUSSIAN        "Доп. 10"
+LANG_POLISH         "Pomocniczy 10"
+LANG_HUNGARIAN      "Kieg. 10"
+LANG_PORTUGUESE     "Auxiliar 10"
+LANG_CROATIAN       "Pomoćna 10"
+LANG_TURKISH        "Yardımcı 10"
+LANG_SLOVENIAN      "Dodatna 10"
+LANG_DANISH         "Ekstra 10"
+LANG_ENGLISH        "Auxiliary 10"
+
+REFERENCE           AUX11
+LANG_FRENCH         "Auxiliaire 11"
+LANG_GERMAN         "Aux 11"
+LANG_ITALIAN        "Ausiliario 11"
+LANG_SPANISH        "Auxiliar 11"
+LANG_RUSSIAN        "Доп. 11"
+LANG_POLISH         "Pomocniczy 11"
+LANG_HUNGARIAN      "Kieg. 11"
+LANG_PORTUGUESE     "Auxiliar 11"
+LANG_CROATIAN       "Pomoćna 11"
+LANG_TURKISH        "Yardımcı 11"
+LANG_SLOVENIAN      "Dodatna 11"
+LANG_DANISH         "Ekstra 11"
+LANG_ENGLISH        "Auxiliary 11"
+
+REFERENCE           AUX12
+LANG_FRENCH         "Auxiliaire 12"
+LANG_GERMAN         "Aux 12"
+LANG_ITALIAN        "Ausiliario 12"
+LANG_SPANISH        "Auxiliar 12"
+LANG_RUSSIAN        "Доп. 12"
+LANG_POLISH         "Pomocniczy 12"
+LANG_HUNGARIAN      "Kieg. 12"
+LANG_PORTUGUESE     "Auxiliar 12"
+LANG_CROATIAN       "Pomoćna 12"
+LANG_TURKISH        "Yardımcı 12"
+LANG_SLOVENIAN      "Dodatna 12"
+LANG_DANISH         "Ekstra 12"
+LANG_ENGLISH        "Auxiliary 12"
+
+REFERENCE           AUX13
+LANG_FRENCH         "Auxiliaire 13"
+LANG_GERMAN         "Aux 13"
+LANG_ITALIAN        "Ausiliario 13"
+LANG_SPANISH        "Auxiliar 13"
+LANG_RUSSIAN        "Доп. 13"
+LANG_POLISH         "Pomocniczy 13"
+LANG_HUNGARIAN      "Kieg. 13"
+LANG_PORTUGUESE     "Auxiliar 13"
+LANG_CROATIAN       "Pomoćna 13"
+LANG_TURKISH        "Yardımcı 13"
+LANG_SLOVENIAN      "Dodatna 13"
+LANG_DANISH         "Ekstra 13"
+LANG_ENGLISH        "Auxiliary 13"
+
+REFERENCE           AUX14
+LANG_FRENCH         "Auxiliaire 14"
+LANG_GERMAN         "Aux 14"
+LANG_ITALIAN        "Ausiliario 14"
+LANG_SPANISH        "Auxiliar 14"
+LANG_RUSSIAN        "Доп. 14"
+LANG_POLISH         "Pomocniczy 14"
+LANG_HUNGARIAN      "Kieg. 14"
+LANG_PORTUGUESE     "Auxiliar 14"
+LANG_CROATIAN       "Pomoćna 14"
+LANG_TURKISH        "Yardımcı 14"
+LANG_SLOVENIAN      "Dodatna 14"
+LANG_DANISH         "Ekstra 14"
+LANG_ENGLISH        "Auxiliary 14"
+
+REFERENCE           AUX15
+LANG_FRENCH         "Auxiliaire 15"
+LANG_GERMAN         "Aux 15"
+LANG_ITALIAN        "Ausiliario 15"
+LANG_SPANISH        "Auxiliar 15"
+LANG_RUSSIAN        "Доп. 15"
+LANG_POLISH         "Pomocniczy 15"
+LANG_HUNGARIAN      "Kieg. 15"
+LANG_PORTUGUESE     "Auxiliar 15"
+LANG_CROATIAN       "Pomoćna 15"
+LANG_TURKISH        "Yardımcı 15"
+LANG_SLOVENIAN      "Dodatna 15"
+LANG_DANISH         "Ekstra 15"
+LANG_ENGLISH        "Auxiliary 15"
+
+REFERENCE           AUX16
+LANG_FRENCH         "Auxiliaire 16"
+LANG_GERMAN         "Aux 16"
+LANG_ITALIAN        "Ausiliario 16"
+LANG_SPANISH        "Auxiliar 16"
+LANG_RUSSIAN        "Доп. 16"
+LANG_POLISH         "Pomocniczy 16"
+LANG_HUNGARIAN      "Kieg. 16"
+LANG_PORTUGUESE     "Auxiliar 16"
+LANG_CROATIAN       "Pomoćna 16"
+LANG_TURKISH        "Yardımcı 16"
+LANG_SLOVENIAN      "Dodatna 16"
+LANG_DANISH         "Ekstra 16"
+LANG_ENGLISH        "Auxiliary 16"
+
+REFERENCE           F1
+LANG_ENGLISH        "F1"
+
+REFERENCE           F2
+LANG_ENGLISH        "F2"
+
+REFERENCE           F3
+LANG_ENGLISH        "F3"
+
+REFERENCE           F4
+LANG_ENGLISH        "F4"
+
+REFERENCE           F5
+LANG_ENGLISH        "F5"
+
+REFERENCE           F6
+LANG_ENGLISH        "F6"
+
+REFERENCE           F7
+LANG_ENGLISH        "F7"
+
+REFERENCE           F8
+LANG_ENGLISH        "F8"
+
+REFERENCE           F9
+LANG_ENGLISH        "F9"
+
+REFERENCE           F10
+LANG_ENGLISH        "F10"
+
+REFERENCE           F11
+LANG_ENGLISH        "F11"
+
+REFERENCE           F12
+LANG_ENGLISH        "F12"
+
+REFERENCE           KP_HOME
+LANG_FRENCH         "Orig PN"
+LANG_GERMAN         "ZB Pos 1"
+LANG_ITALIAN        "TN 7"
+LANG_SPANISH        "Num Inicio"
+LANG_RUSSIAN        "7 (цифр.)"
+LANG_POLISH         "Numeryczna Home"
+LANG_CZECH          "NUM Home"
+LANG_HUNGARIAN      "Num Home"
+LANG_PORTUGUESE     "Num Home"
+LANG_CROATIAN       "NUM Home"
+LANG_SLOVENIAN      "Num Home"
+LANG_ENGLISH        "KP Home"
+
+REFERENCE           KP_UPARROW
+LANG_FRENCH         "Flèche haut PN"
+LANG_GERMAN         "ZB Oben"
+LANG_ITALIAN        "TN 8"
+LANG_SPANISH        "Num C. arriba"
+LANG_RUSSIAN        "8 (цифр.)"
+LANG_POLISH         "Numeryczna Kursor w górę"
+LANG_CZECH          "NUM šipka dopředu"
+LANG_HUNGARIAN      "Num Fel"
+LANG_PORTUGUESE     "Num Cima"
+LANG_CROATIAN       "NUM strelica gore"
+LANG_TURKISH        "KP Yukarı Ok"
+LANG_DUTCH          "KP Pijl omhoog"
+LANG_SLOVENIAN      "Num gor"
+LANG_DANISH         "KP Pil op"
+LANG_ENGLISH        "KP Up Arrow"
+
+REFERENCE           KP_PGUP
+LANG_FRENCH         "Pg pr PN"
+LANG_GERMAN         "ZB Unten"
+LANG_ITALIAN        "TN 9"
+LANG_SPANISH        "Num Re Pág"
+LANG_RUSSIAN        "9 (цифр.)"
+LANG_POLISH         "Numeryczna Page Up"
+LANG_CZECH          "NUM Page Up"
+LANG_HUNGARIAN      "Num Page Up"
+LANG_PORTUGUESE     "Num Page Up"
+LANG_CROATIAN       "NUM Page Up"
+LANG_SLOVENIAN      "Num Page Up"
+LANG_ENGLISH        "KP Page Up"
+
+REFERENCE           KP_LEFTARROW
+LANG_FRENCH         "Flèche gauche PN"
+LANG_GERMAN         "ZB Links"
+LANG_ITALIAN        "TN 4"
+LANG_SPANISH        "Num C. izda."
+LANG_RUSSIAN        "4 (цифр.)"
+LANG_POLISH         "Numeryczna Kursor w lewo"
+LANG_CZECH          "NUM šipka vlevo"
+LANG_HUNGARIAN      "Num Bal"
+LANG_PORTUGUESE     "Num Esquerda"
+LANG_CROATIAN       "NUM strelica lijevo"
+LANG_TURKISH        "KP Sol Ok"
+LANG_DUTCH          "KP Pijl links"
+LANG_SLOVENIAN      "Num levo"
+LANG_DANISH         "KP Pil venstre"
+LANG_ENGLISH        "KP Left Arrow"
+
+REFERENCE           KP_5
+LANG_FRENCH         "5 PN"
+LANG_GERMAN         "ZB 5"
+LANG_ITALIAN        "TN 5"
+LANG_SPANISH        "Num 5"
+LANG_RUSSIAN        "5 (цифр.)"
+LANG_POLISH         "Numeryczna 5"
+LANG_CZECH          "NUM 5"
+LANG_HUNGARIAN      "Num 5"
+LANG_PORTUGUESE     "Num 5"
+LANG_CROATIAN       "NUM 5"
+LANG_SLOVENIAN      "Num 5"
+LANG_ENGLISH        "KP 5"
+
+REFERENCE           KP_RIGHTARROW
+LANG_FRENCH         "Flèche droite PN"
+LANG_GERMAN         "ZB Rechts"
+LANG_ITALIAN        "TN 6"
+LANG_SPANISH        "Num C. dcha."
+LANG_RUSSIAN        "6 (цифр.)"
+LANG_POLISH         "Numeryczna Kursor w prawo"
+LANG_CZECH          "NUM šipka doprava"
+LANG_HUNGARIAN      "Num Jobb"
+LANG_PORTUGUESE     "Num Direita"
+LANG_CROATIAN       "NUM strelica desno"
+LANG_TURKISH        "KP Sağ Ok"
+LANG_DUTCH          "KP Pijl rechts"
+LANG_SLOVENIAN      "Num desno"
+LANG_DANISH         "KP Pil højre"
+LANG_ENGLISH        "KP Right Arrow"
+
+REFERENCE           KP_END
+LANG_FRENCH         "Fin PN"
+LANG_GERMAN         "ZB Ende"
+LANG_ITALIAN        "TN 1"
+LANG_SPANISH        "Num Fin"
+LANG_RUSSIAN        "1 (цифр.)"
+LANG_POLISH         "Numeryczna End"
+LANG_CZECH          "NUM End"
+LANG_HUNGARIAN      "Num End"
+LANG_PORTUGUESE     "Num End"
+LANG_CROATIAN       "NUM End"
+LANG_SLOVENIAN      "Num End"
+LANG_ENGLISH        "KP End"
+
+REFERENCE           KP_DOWNARROW
+LANG_FRENCH         "Flèche bas PN"
+LANG_GERMAN         "ZB Unten"
+LANG_ITALIAN        "TN 2"
+LANG_SPANISH        "Num C. abajo"
+LANG_RUSSIAN        "2 (цифр.)"
+LANG_POLISH         "Numeryczna Kursor w dół"
+LANG_CZECH          "NUM šipka dolů"
+LANG_HUNGARIAN      "Num Le"
+LANG_PORTUGUESE     "Num Baixo"
+LANG_CROATIAN       "NUM strelica dolje"
+LANG_TURKISH        "KP Aşağı Ok"
+LANG_DUTCH          "KP Pijl omlaag"
+LANG_SLOVENIAN      "Num dol"
+LANG_DANISH         "KP Pil ned"
+LANG_ENGLISH        "KP Down Arrow"
+
+REFERENCE           KP_PGDN
+LANG_FRENCH         "Pg sv PN"
+LANG_GERMAN         "ZB Bild ab"
+LANG_ITALIAN        "TN 3"
+LANG_SPANISH        "Num Av Pág"
+LANG_RUSSIAN        "3 (цифр.)"
+LANG_POLISH         "Numeryczna Page Down"
+LANG_CZECH          "NUM Page Down"
+LANG_HUNGARIAN      "Num Page Down"
+LANG_PORTUGUESE     "Num Page Down"
+LANG_CROATIAN       "NUM Page Down"
+LANG_SLOVENIAN      "Num Page Down"
+LANG_ENGLISH        "KP Page Down"
+
+REFERENCE           KP_ENTER
+LANG_FRENCH         "Entrée PN"
+LANG_GERMAN         "ZB Enter"
+LANG_ITALIAN        "TN Invio"
+LANG_SPANISH        "Num Intro"
+LANG_RUSSIAN        "Enter (цифр.)"
+LANG_POLISH         "Numeryczna Enter"
+LANG_CZECH          "NUM Enter"
+LANG_HUNGARIAN      "Num Enter"
+LANG_PORTUGUESE     "Num Enter"
+LANG_CROATIAN       "NUM Enter"
+LANG_SLOVENIAN      "Num Enter"
+LANG_ENGLISH        "KP Enter"
+
+REFERENCE           KP_INS
+LANG_FRENCH         "Ins PN"
+LANG_GERMAN         "ZB Einfg"
+LANG_ITALIAN        "TN 0"
+LANG_SPANISH        "Num Ins"
+LANG_RUSSIAN        "0 (цифр.)"
+LANG_POLISH         "Numeryczna Ins"
+LANG_CZECH          "NUM Ins"
+LANG_HUNGARIAN      "Num Ins"
+LANG_PORTUGUESE     "Num Ins"
+LANG_CROATIAN       "NUM Ins"
+LANG_SLOVENIAN      "Num Ins"
+LANG_ENGLISH        "KP Ins"
+
+REFERENCE           KP_DEL
+LANG_FRENCH         "Suppr PN"
+LANG_GERMAN         "ZB Entf"
+LANG_ITALIAN        "TN Punto"
+LANG_SPANISH        "Num Supr"
+LANG_RUSSIAN        ". (цифр.)"
+LANG_POLISH         "Numeryczna Del"
+LANG_CZECH          "NUM Del"
+LANG_HUNGARIAN      "Num Del"
+LANG_PORTUGUESE     "Num Del"
+LANG_CROATIAN       "NUM Del"
+LANG_SLOVENIAN      "Num Del"
+LANG_ENGLISH        "KP Del"
+
+REFERENCE           KP_SLASH
+LANG_FRENCH         "Slash PN"
+LANG_GERMAN         "ZB /"
+LANG_ITALIAN        "TN Diviso"
+LANG_SPANISH        "Num Barra"
+LANG_RUSSIAN        "/ (цифр.)"
+LANG_POLISH         "Numeryczna Slash"
+LANG_CZECH          "NUM lomítko"
+LANG_HUNGARIAN      "Num /"
+LANG_PORTUGUESE     "Num /"
+LANG_CROATIAN       "NUM kosa crta"
+LANG_TURKISH        "KP Bölü"
+LANG_SLOVENIAN      "Num /"
+LANG_DANISH         "KP Skråstreg"
+LANG_ENGLISH        "KP Slash"
+
+REFERENCE           KP_MINUS
+LANG_FRENCH         "Moins PN"
+LANG_GERMAN         "ZB -"
+LANG_ITALIAN        "TN Meno"
+LANG_SPANISH        "Num Menos"
+LANG_RUSSIAN        "=- (цифр.)"
+LANG_POLISH         "Numeryczna Minus"
+LANG_CZECH          "NUM minus"
+LANG_HUNGARIAN      "Num -"
+LANG_PORTUGUESE     "Num -"
+LANG_CROATIAN       "NUM minus"
+LANG_TURKISH        "KP Eksi"
+LANG_DUTCH          "KP Min"
+LANG_SLOVENIAN      "Num -"
+LANG_ENGLISH        "KP Minus"
+
+REFERENCE           KP_PLUS
+LANG_FRENCH         "Plus PN"
+LANG_GERMAN         "ZB +"
+LANG_ITALIAN        "TN Più"
+LANG_SPANISH        "Num Más"
+LANG_RUSSIAN        "=+ (цифр.)"
+LANG_POLISH         "Numeryczna Plus"
+LANG_CZECH          "NUM plus"
+LANG_HUNGARIAN      "Num +"
+LANG_PORTUGUESE     "Num +"
+LANG_CROATIAN       "NUM plus"
+LANG_TURKISH        "KP Artı"
+LANG_SLOVENIAN      "Num +"
+LANG_ENGLISH        "KP Plus"
+
+REFERENCE           KP_NUMLOCK
+LANG_FRENCH         "Verr Num"
+LANG_GERMAN         "Num"
+LANG_ITALIAN        "Bloc Num"
+LANG_SPANISH        "Bloq Num"
+LANG_RUSSIAN        "NumLock"
+LANG_ENGLISH        "Num Lock"
+
+REFERENCE           KP_STAR
+LANG_FRENCH         "Etoile PN"
+LANG_GERMAN         "ZB *"
+LANG_ITALIAN        "TN Per"
+LANG_SPANISH        "Num Asterisco"
+LANG_RUSSIAN        "(цифр.)"
+LANG_POLISH         "Numeryczna Gwiazdka"
+LANG_CZECH          "NUM hvězdička"
+LANG_HUNGARIAN      "Num *"
+LANG_PORTUGUESE     "Num *"
+LANG_CROATIAN       "NUM zvjezdica"
+LANG_TURKISH        "KP Yıldız"
+LANG_DUTCH          "KP Ster"
+LANG_SLOVENIAN      "Num *"
+LANG_DANISH         "KP Stjerne"
+LANG_ENGLISH        "KP Star"
+
+REFERENCE           KP_EQUALS
+LANG_FRENCH         "Egal PN"
+LANG_GERMAN         "ZB ="
+LANG_ITALIAN        "TN Uguale"
+LANG_SPANISH        "Num Igual"
+LANG_RUSSIAN        "Equals (цифр.)"
+LANG_POLISH         "Numeryczna Znak równości"
+LANG_CZECH          "NUM rovná se"
+LANG_HUNGARIAN      "Num ="
+LANG_PORTUGUESE     "Num ="
+LANG_CROATIAN       "NUM jednako"
+LANG_TURKISH        "KP Eşittir"
+LANG_DUTCH          "KP Is"
+LANG_SLOVENIAN      "Num ="
+LANG_DANISH         "KP Lig med"
+LANG_ENGLISH        "KP Equals"
+
+REFERENCE           PAUSE
+LANG_ITALIAN        "Pausa"
+LANG_SPANISH        "Pausa"
+LANG_RUSSIAN        "Пауза"
+LANG_ENGLISH        "Pause"
+
+REFERENCE           SEMICOLON
+LANG_FRENCH         "Point virgule"
+LANG_GERMAN         "Ö"
+LANG_ITALIAN        "Punto e virgola"
+LANG_SPANISH        "Ñ"
+LANG_RUSSIAN        ";"
+LANG_POLISH         "Średnik"
+LANG_CZECH          "Středník"
+LANG_HUNGARIAN      "Pontosvessző"
+LANG_PORTUGUESE     "Ponto e vírgula"
+LANG_CROATIAN       "Točka-zarez"
+LANG_TURKISH        "Noktalı Virgül"
+LANG_DUTCH          "Puntkomma"
+LANG_SLOVENIAN      "Podpičje"
+LANG_DANISH         "Semikolon"
+LANG_ENGLISH        "Semicolon"
+
+REFERENCE           COMMAND
+LANG_FRENCH         "Commande"
+LANG_GERMAN         "Befehl"
+LANG_ITALIAN        "Comando"
+LANG_SPANISH        "Manzana"
+LANG_RUSSIAN        "Команда"
+LANG_CZECH          "Příkaz"
+LANG_HUNGARIAN      "Parancs"
+LANG_PORTUGUESE     "Comando"
+LANG_DUTCH          "Commando"
+LANG_SLOVENIAN      "Ukaz"
+LANG_DANISH         "Kommando"
+LANG_ENGLISH        "Command"
+
+REFERENCE           USE
+LANG_FRENCH         "utiliser"
+LANG_GERMAN         "Benutzen"
+LANG_ITALIAN        "usa"
+LANG_SPANISH        "usar"
+LANG_RUSSIAN        "использовать"
+LANG_POLISH         "użyj"
+LANG_CZECH          "použití"
+LANG_HUNGARIAN      "használat"
+LANG_PORTUGUESE     "usar"
+LANG_CROATIAN       "korištenje"
+LANG_TURKISH        "kullan"
+LANG_DUTCH          "gebruiken"
+LANG_SLOVENIAN      "uporabi"
+LANG_DANISH         "brug"
+LANG_ENGLISH        "use"
+
+
+ENDMARKER
+
+

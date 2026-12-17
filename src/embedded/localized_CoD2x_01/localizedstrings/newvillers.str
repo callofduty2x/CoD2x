@@ -1,0 +1,69 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_FRENCH         "Assurez-vous du contrôle de l'hôtel de ville."
+LANG_GERMAN         "Sichern Sie das Rathaus."
+LANG_ITALIAN        "Ripulisci il municipio."
+LANG_SPANISH        "Asegura el ayuntamiento."
+LANG_RUSSIAN        "Захватить ратушу."
+LANG_POLISH         "Zajmij ratusz."
+LANG_CZECH          "Zajisti oblast radnice."
+LANG_ENGLISH        "Secure the Town Hall."
+
+REFERENCE           OBJ_2
+LANG_FRENCH         "Prenez le bureau de poste."
+LANG_GERMAN         "Nehmen Sie die Post ein."
+LANG_ITALIAN        "Conquista l'ufficio postale."
+LANG_SPANISH        "Toma la oficina de correos."
+LANG_RUSSIAN        "Захватить почту."
+LANG_POLISH         "Zajmij pocztę."
+LANG_CZECH          "Obsaď poštovní úřad."
+LANG_ENGLISH        "Take the Post Office."
+
+REFERENCE           OBJ_3
+LANG_FRENCH         "Tuez les servants de DCA."
+LANG_GERMAN         "Schalten Sie die Flak-Besatzung aus."
+LANG_ITALIAN        "Uccidi gli operatori della contraerea."
+LANG_SPANISH        "Mata a los operarios del antiaéreo."
+LANG_RUSSIAN        "Уничтожить бронебойщиков."
+LANG_POLISH         "Zabij obsługę działa."
+LANG_CZECH          "Zneškodni obsluhu flaku."
+LANG_ENGLISH        "Kill the Flak Operators."
+
+REFERENCE           OBJ_4
+LANG_FRENCH         "Fouillez l'église."
+LANG_GERMAN         "Sichern Sie das Kirchengelände."
+LANG_ITALIAN        "Ripulisci l'area intorno alla chiesa."
+LANG_SPANISH        "Limpia el terreno de la iglesia."
+LANG_RUSSIAN        "Зачистить здание церкви."
+LANG_POLISH         "Oczyść teren kościoła."
+LANG_CZECH          "Vyčisti kostel."
+LANG_ENGLISH        "Clear the Church grounds."
+
+REFERENCE           OBJ_5
+LANG_FRENCH         "Capturez le Q.G. allemand."
+LANG_GERMAN         "Nehmen Sie das deutsche HQ ein."
+LANG_ITALIAN        "Conquista il centro di comando tedesco."
+LANG_SPANISH        "Toma el CG alemán."
+LANG_RUSSIAN        "Захватить немецкий штаб."
+LANG_POLISH         "Zajmij niemiecki sztab."
+LANG_CZECH          "Obsaď německé velitelství."
+LANG_ENGLISH        "Capture the German HQ."
+
+
+ENDMARKER
+
+

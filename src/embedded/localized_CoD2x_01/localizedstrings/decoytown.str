@@ -1,0 +1,159 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE
+LANG_FRENCH         "Défendez le sud de la ville."
+LANG_GERMAN         "Verteidigen Sie die Südseite der Stadt."
+LANG_ITALIAN        "Difendi il lato sud della città."
+LANG_SPANISH        "Defiende la zona sur del pueblo."
+LANG_RUSSIAN        "Защитите южную часть города."
+LANG_POLISH         "Broń południowej części miasta."
+LANG_CZECH          "Ubraň jižní stranu města."
+LANG_ENGLISH        "Defend the South side of town."
+
+REFERENCE           DEFEND_THE_WEST_SIDE
+LANG_FRENCH         "Défendez l'ouest de la ville."
+LANG_GERMAN         "Verteidigen Sie die Westseite der Stadt."
+LANG_ITALIAN        "Difendi il lato ovest della città."
+LANG_SPANISH        "Defiende la zona oeste del pueblo."
+LANG_RUSSIAN        "Защитите западную часть города."
+LANG_POLISH         "Broń zachodniej części miasta."
+LANG_CZECH          "Ubraň západní stranu města."
+LANG_ENGLISH        "Defend the West side of town."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST
+LANG_FRENCH         "Défendez le sud-ouest de la ville."
+LANG_GERMAN         "Verteidigen Sie die Südwestseite der Stadt."
+LANG_ITALIAN        "Difendi il lato sudovest della città."
+LANG_SPANISH        "Defiende la zona suroeste del pueblo."
+LANG_RUSSIAN        "Защитите юго-западную часть города."
+LANG_POLISH         "Broń południowo-zachodniej części miasta."
+LANG_CZECH          "Ubraň jihozápadní stranu města."
+LANG_ENGLISH        "Defend the South West side of town."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE
+LANG_FRENCH         "Défendez le nord de la ville."
+LANG_GERMAN         "Verteidigen Sie die Nordseite der Stadt."
+LANG_ITALIAN        "Difendi il lato nord della città."
+LANG_SPANISH        "Defiende la zona norte del pueblo."
+LANG_RUSSIAN        "Защитите северную часть города."
+LANG_POLISH         "Broń północnej części miasta."
+LANG_CZECH          "Ubraň severní stranu města."
+LANG_ENGLISH        "Defend the North side of town."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1
+LANG_FRENCH         "Défendez le sud de la ville avec l'artillerie. [Il en reste &&1]"
+LANG_GERMAN         "Verteidigen Sie die Südseite der Stadt mit Artillerie [&&1 übrig]."
+LANG_ITALIAN        "Difendi il lato sud della città con il fuoco d'artiglieria. [ancora &&1]"
+LANG_SPANISH        "Defiende la zona sur del pueblo usando artillería. [&&1 restantes]"
+LANG_RUSSIAN        "Защитите южную часть города используя артподдержку  [&&1 осталось]"
+LANG_POLISH         "Broń południowej części miasta, wykorzystując artylerię. [Zostało: &&1]"
+LANG_CZECH          "Ubraň jižní stranu města za použití dělostřelectva. [zbývá tanků: &&1]"
+LANG_ENGLISH        "Defend the South side of town using artillery. [&&1 remaining]"
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1
+LANG_FRENCH         "Défendez le nord de la ville avec l'artillerie. [Il en reste &&1]"
+LANG_GERMAN         "Verteidigen Sie die Nordseite der Stadt mit Artillerie [&&1 übrig]."
+LANG_ITALIAN        "Difendi il lato nord della città con il fuoco d'artiglieria. [ancora &&1]"
+LANG_SPANISH        "Defiende la zona norte del pueblo usando artillería. [&&1 restantes]"
+LANG_RUSSIAN        "Защитите северную часть города используя артподдержку  [&&1 осталось]"
+LANG_POLISH         "Broń północnej części miasta, wykorzystując artylerię. [Zostało: &&1]"
+LANG_CZECH          "Ubraň severní stranu města za použití dělostřelectva. [zbývá tanků: &&1]"
+LANG_ENGLISH        "Defend the North side of town using artillery. [&&1 remaining]"
+
+REFERENCE           DEFEND_THE_WEST_SIDE1
+LANG_FRENCH         "Défendez l'ouest de la ville avec l'artillerie. [Il en reste &&1]"
+LANG_GERMAN         "Verteidigen Sie die Westseite der Stadt mit Artillerie [&&1 übrig]."
+LANG_ITALIAN        "Difendi il lato ovest della città con il fuoco d'artiglieria. [ancora &&1]"
+LANG_SPANISH        "Defiende la zona oeste del pueblo usando artillería. [&&1 restantes]"
+LANG_RUSSIAN        "Защитите западную часть города используя артподдержку  [&&1 осталось]"
+LANG_POLISH         "Broń zachodniej części miasta, wykorzystując artylerię. [Zostało: &&1]"
+LANG_CZECH          "Ubraň západní stranu města za použití dělostřelectva. [zbývá tanků: &&1]"
+LANG_ENGLISH        "Defend the West side of town using artillery. [&&1 remaining]"
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1
+LANG_FRENCH         "Défendez le sud-ouest de la ville avec l'artillerie. [Il en reste &&1]"
+LANG_GERMAN         "Verteidigen Sie die Südwestseite der Stadt mit Artillerie [&&1 übrig]."
+LANG_ITALIAN        "Difendi il lato sudovest della città con il fuoco d'artiglieria. [ancora &&1]"
+LANG_SPANISH        "Defiende la zona suroeste del pueblo usando artillería. [&&1 restantes]"
+LANG_RUSSIAN        "Защитите юго-западную частьгорода используя артподдержку  [&&1 осталось]"
+LANG_POLISH         "Broń południowo-zachodniej części miasta, wykorzystując artylerię. [Zostało: &&1]"
+LANG_CZECH          "Ubraň jihozápadní stranu města za použití dělostřelectva. [zbývá tanků: &&1]"
+LANG_ENGLISH        "Defend the South West side of town using artillery. [&&1 remaining]"
+
+REFERENCE           GET_A_BETTER_VANTAGE
+LANG_FRENCH         "Trouvez un meilleur point d'observation sur le toit."
+LANG_GERMAN         "Verschaffen Sie sich eine Position mit mehr Überblick auf dem Dach."
+LANG_ITALIAN        "Raggiungi un punto d'osservazione migliore sul tetto."
+LANG_SPANISH        "Busca una posición estratégica mejor en el tejado."
+LANG_RUSSIAN        "Займите более выгодную позицию на крыше."
+LANG_POLISH         "Zajmij lepszą pozycję na dachu."
+LANG_CZECH          "Najdi si výhodnější postavení na střeše."
+LANG_ENGLISH        "Get a better vantage point on the roof."
+
+REFERENCE           TANKS_CAN_NOT_BE_HURT
+LANG_FRENCH         "Les chars sont invulnérables aux balles et aux grenades."
+LANG_GERMAN         "Panzer können nicht durch Granaten oder Kugeln beschädigt werden."
+LANG_ITALIAN        "I carri non possono essere danneggiati da proiettili o granate."
+LANG_SPANISH        "No se pueden dañar los tanques con munición convencional o granadas."
+LANG_RUSSIAN        "Танки не получают повреждений от пуль и гранат."
+LANG_POLISH         "Czołgów nie da się uszkodzić granatami i strzałami z broni osobistej."
+LANG_CZECH          "Tanky nemohou být poškozeny kulkami nebo granáty."
+LANG_ENGLISH        "Tanks can not be hurt by bullets or grenades."
+
+REFERENCE           FAILED_TO_DEFEND_THE
+LANG_FRENCH         "Les forces allemandes ont pénétré au coeur de la ville. Echec de la mission !"
+LANG_GERMAN         "Die Deutschen sind durch das Zentrum der Stadt gebrochen. Mission gescheitert."
+LANG_ITALIAN        "Le forze tedesche sono penetrate nel centro della città. Missione fallita."
+LANG_SPANISH        "Las fuerzas alemanas han logrado llegar al centro de la ciudad. Misión fallida."
+LANG_RUSSIAN        "Немецкие войска прорвались к центру города. Задание провалено."
+LANG_POLISH         "Niemcy przebili się do centrum miasta. Misja nie powiodła się."
+LANG_CZECH          "Německé síly prorazily do středu města. Mise neúspěšná."
+LANG_ENGLISH        "The German forces broke through to the center of the town. Mission Failed."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1DONE
+LANG_FRENCH         "Défendez le sud de la ville avec l'artillerie. "
+LANG_GERMAN         "Verteidigen Sie die Südseite der Stadt mit Artillerie."
+LANG_ITALIAN        "Difendi il lato sud della città con il fuoco d'artiglieria."
+LANG_SPANISH        "Defiende el lado sur del pueblo mediante artillería."
+LANG_RUSSIAN        "Защитите южную часть города, используя артиллерию."
+LANG_POLISH         "Broń południowej części miasta, wykorzystując artylerię."
+LANG_CZECH          "Ubraň jižní stranu města za použití dělostřelectva."
+LANG_ENGLISH        "Defend the South side of town using artillery."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1DONE
+LANG_FRENCH         "Défendez le nord de la ville avec l'artillerie."
+LANG_GERMAN         "Verteidigen Sie die Nordseite der Stadt mit Artillerie."
+LANG_ITALIAN        "Difendi il lato nord della città con il fuoco d'artiglieria."
+LANG_SPANISH        "Defiende el lado norte del pueblo mediante artillería."
+LANG_RUSSIAN        "Защитите северную часть города, используя артиллерию."
+LANG_POLISH         "Broń północnej części miasta, wykorzystując artylerię."
+LANG_CZECH          "Ubraň severní stranu města za použití dělostřelectva."
+LANG_ENGLISH        "Defend the North side of town using artillery."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1DONE
+LANG_FRENCH         "Défendez le sud-ouest de la ville avec l'artillerie. "
+LANG_GERMAN         "Verteidigen Sie die Südwestseite der Stadt mit Artillerie."
+LANG_ITALIAN        "Difendi il lato sudovest della città con il fuoco d'artiglieria."
+LANG_SPANISH        "Defiende el lado suroeste del pueblo mediante artillería."
+LANG_RUSSIAN        "Защитите юго-западную часть города, используя артиллерию."
+LANG_POLISH         "Broń południowo-zachodniej części miasta, wykorzystując artylerię. "
+LANG_CZECH          "Ubraň jihozápadní stranu města za použití dělostřelectva."
+LANG_ENGLISH        "Defend the South West side of town using artillery."
+
+
+ENDMARKER
+
+

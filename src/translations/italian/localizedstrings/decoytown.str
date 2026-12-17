@@ -1,0 +1,48 @@
+// Italian translation of CoD2 decoytown.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE
+LANG_ITALIAN        "Difendi il lato sud della città."
+
+REFERENCE           DEFEND_THE_WEST_SIDE
+LANG_ITALIAN        "Difendi il lato ovest della città."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST
+LANG_ITALIAN        "Difendi il lato sudovest della città."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE
+LANG_ITALIAN        "Difendi il lato nord della città."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1
+LANG_ITALIAN        "Difendi il lato sud della città con il fuoco d'artiglieria. [ancora &&1]"
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1
+LANG_ITALIAN        "Difendi il lato nord della città con il fuoco d'artiglieria. [ancora &&1]"
+
+REFERENCE           DEFEND_THE_WEST_SIDE1
+LANG_ITALIAN        "Difendi il lato ovest della città con il fuoco d'artiglieria. [ancora &&1]"
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1
+LANG_ITALIAN        "Difendi il lato sudovest della città con il fuoco d'artiglieria. [ancora &&1]"
+
+REFERENCE           GET_A_BETTER_VANTAGE
+LANG_ITALIAN        "Raggiungi un punto d'osservazione migliore sul tetto."
+
+REFERENCE           TANKS_CAN_NOT_BE_HURT
+LANG_ITALIAN        "I carri non possono essere danneggiati da proiettili o granate."
+
+REFERENCE           FAILED_TO_DEFEND_THE
+LANG_ITALIAN        "Le forze tedesche sono penetrate nel centro della città. Missione fallita."
+
+REFERENCE           DEFEND_THE_SOUTH_SIDE1DONE
+LANG_ITALIAN        "Difendi il lato sud della città con il fuoco d'artiglieria."
+
+REFERENCE           DEFEND_THE_NORTH_SIDE1DONE
+LANG_ITALIAN        "Difendi il lato nord della città con il fuoco d'artiglieria."
+
+REFERENCE           DEFEND_THE_SOUTH_WEST1DONE
+LANG_ITALIAN        "Difendi il lato sudovest della città con il fuoco d'artiglieria."
+
+ENDMARKER

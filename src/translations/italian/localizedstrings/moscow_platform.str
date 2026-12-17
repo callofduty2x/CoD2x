@@ -1,0 +1,138 @@
+// Italian translation of CoD2 moscow_platform.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USE_TO_FIRE
+LANG_ITALIAN        "Premi [[{+attack}]] per sparare."
+
+REFERENCE           HOLD_TO_ADS
+LANG_ITALIAN        "Premi senza rilasciare [[{+speed}]] per prendere la mira."
+
+REFERENCE           PUSH_TO_MELEE_NORM
+LANG_ITALIAN        "Premi [[{+melee}]] per colpire il manichino col calcio dell'arma."
+
+REFERENCE           SWITCH_WEAPONS
+LANG_ITALIAN        "Premi [[{weapnext}]] per passare all'arma."
+
+REFERENCE           THROW_GRENADE
+LANG_ITALIAN        "Premi [[{+smoke}]] per lanciare una granata fumogena."
+
+REFERENCE           SWITCH_GRENADES
+LANG_ITALIAN        "Premi [[{cycleoffhand}]] per passare alle granate."
+
+REFERENCE           PUSH_TWICE_TO_CRAWL
+LANG_ITALIAN        "Premi due volte [[{lowerstance}]] per strisciare."
+
+REFERENCE           PUSH_TWICE_TO_STAND
+LANG_ITALIAN        "Premi due volte [[{raisestance}]] per rialzarti."
+
+REFERENCE           USE_TO_LOOK_AROUND
+LANG_ITALIAN        "Usa [MOUSE] per girare e guardarti attorno."
+
+REFERENCE           USE_TO_MOVE
+LANG_ITALIAN        "Usa [[{+forward}], [{+moveleft}], [{+back}], [{+moveright}]] insieme per spostarti."
+
+REFERENCE           PRESS_TO_MANTLE_GOSTAND
+LANG_ITALIAN        "Avvicinati al muretto e premi [[{+gostand}]] per scavalcarlo."
+
+REFERENCE           TOGGLE_ADS
+LANG_ITALIAN        "Premi [[{toggleads}]] per prendere la mira. Premilo nuovamente per annullare."
+
+REFERENCE           GO_CROUCH
+LANG_ITALIAN        "Premi [[{gocrouch}]] per accovacciarti."
+
+REFERENCE           TOGGLE_CROUCH
+LANG_ITALIAN        "Premi [[{togglecrouch}]] per accovacciarti o alzarti."
+
+REFERENCE           HOLD_CROUCH
+LANG_ITALIAN        "Premi senza rilasciare [[{+movedown}]] per accovacciarti."
+
+REFERENCE           GO_PRONE
+LANG_ITALIAN        "Premi [[{goprone}]] per strisciare."
+
+REFERENCE           TOGGLE_PRONE
+LANG_ITALIAN        "Premi [[{toggleprone}]] per strisciare o alzarti."
+
+REFERENCE           HOLD_PRONE
+LANG_ITALIAN        "Premi senza rilasciare [[{+prone}]] per strisciare."
+
+REFERENCE           GO_STAND
+LANG_ITALIAN        "Premi [[{+gostand}]] per rialzarti."
+
+REFERENCE           TOGGLE_STAND
+LANG_ITALIAN        "Premi nuovamente [[{togglecrouch}]] per rialzarti."
+
+REFERENCE           HOLD_STAND
+LANG_ITALIAN        "Rilascia [[{+movedown}]] per rialzarti."
+
+REFERENCE           SWAP_WEAPON
+LANG_ITALIAN        "Premi [[{+activate}]] vicino a un'arma per scambiarla con quella selezionata."
+
+REFERENCE           USE_TO_RELOAD
+LANG_ITALIAN        "Premi [[{+reload}]]per ricaricare l'arma."
+
+REFERENCE           GRAB_WEAPON
+LANG_ITALIAN        "Premi [[{+activate}]] vicino a un'arma per prenderla."
+
+REFERENCE           OBJECTIVES
+LANG_ITALIAN        "Premi senza rilasciare [[{+scores}]] per vedere i tuoi obiettivi."
+
+REFERENCE           EXPLOSIVES
+LANG_ITALIAN        "Avvicinati al simbolo luminoso dell'esplosivo\ne premi [[{+activate}]] per posizionare la carica."
+
+REFERENCE           RELOAD_HINT
+LANG_ITALIAN        "Premendo [[{+reload}]] richiamerai anche\nil conteggio di munizioni e granate."
+
+REFERENCE           UNBOUND
+LANG_ITALIAN        "[&&1] non è assegnato a nessun comando."
+
+REFERENCE           UNBOUND_MOVE
+LANG_ITALIAN        "Uno dei movimenti non è assegnato a nessun comando."
+
+REFERENCE           PUSH_TO_MELEE_BREATH
+LANG_ITALIAN        "Premi [[{+melee_breath}]] per colpire il manichino col calcio dell'arma."
+
+REFERENCE           PRESS_TO_MANTLE_MOVEUP
+LANG_ITALIAN        "Avvicinati al muretto e premi [[{+moveup}]] per scavalcarlo."
+
+REFERENCE           PRESS_TO_MANTLE_RAISE
+LANG_ITALIAN        "Avvicinati al muretto e premi [[{raisestance}]] per scavalcarlo."
+
+REFERENCE           GO_CROUCH_LOWER
+LANG_ITALIAN        "Premi [[{lowerstance}]] per accovacciarti."
+
+REFERENCE           GO_STAND_RAISE
+LANG_ITALIAN        "Premi [[{raisestance}]] per rialzarti."
+
+REFERENCE           GO_STAND_MOVEUP
+LANG_ITALIAN        "Premi [[{+moveup}]] per rialzarti."
+
+REFERENCE           HOLD_STAND_PRONE
+LANG_ITALIAN        "Rilascia [[{+prone}]] per rialzarti."
+
+REFERENCE           TOGGLE_STAND_PRONE
+LANG_ITALIAN        "Premi nuovamente [[{toggleprone}]] per rialzarti."
+
+REFERENCE           PUSH_TWICE_TO_STAND_MOVEUP
+LANG_ITALIAN        "Premi due volte [[{+moveup}]] per rialzarti."
+
+REFERENCE           THROW_POTATO
+LANG_ITALIAN        "Premi [[{+frag}]] per lanciare una patata\nnell'area segnata dalle frecce."
+
+REFERENCE           MELEE_APPROACH
+LANG_ITALIAN        "Avvicinati al manichino luminoso."
+
+REFERENCE           MOVE_FORWARD
+LANG_ITALIAN        "Usa [[{+forward}]] per avanzare."
+
+REFERENCE           MOVE_BACKWARD
+LANG_ITALIAN        "Usa [[{+back}]] per indietreggiare."
+
+REFERENCE           MOVE_RIGHT
+LANG_ITALIAN        "Usa [[{+moveright}]] per fare un passo a destra."
+
+REFERENCE           MOVE_LEFT
+LANG_ITALIAN        "Usa [[{+moveleft}]] per fare un passo a sinistra."
+
+ENDMARKER

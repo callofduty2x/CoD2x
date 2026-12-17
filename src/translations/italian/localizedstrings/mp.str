@@ -1,0 +1,807 @@
+// Italian translation of CoD2 mp.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           KILLCAM
+LANG_ITALIAN        "VISUALE MORTE"
+
+REFERENCE           ROUNDCAM
+LANG_ITALIAN        "VISUALE FINALE"
+
+REFERENCE           STARTING_NEW_ROUND
+LANG_ITALIAN        "Avvio nuovo round..."
+
+REFERENCE           PRESS_ATTACK_TO_SKIP
+LANG_ITALIAN        "Premi Fuoco per continuare."
+
+REFERENCE           PRESS_USE_TO_SKIP
+LANG_ITALIAN        "Premi Usa per continuare."
+
+REFERENCE           AMERICAN_FORCES
+LANG_ITALIAN        "Forze statunitensi"
+
+REFERENCE           BRITISH_FORCES
+LANG_ITALIAN        "Forze britanniche"
+
+REFERENCE           RUSSIAN_FORCES
+LANG_ITALIAN        "Forze russe"
+
+REFERENCE           GERMAN_FORCES
+LANG_ITALIAN        "Forze tedesche"
+
+REFERENCE           M1A1_CARBINE_IS_A_RESTRICTED
+LANG_ITALIAN        "La carabina M1A1 è un'arma riservata."
+
+REFERENCE           M1_GARAND_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Garand M1 è un'arma riservata."
+
+REFERENCE           THOMPSON_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Thompson è un'arma riservata."
+
+REFERENCE           BAR_IS_A_RESTRICTED_WEAPON
+LANG_ITALIAN        "Il BAR è un'arma riservata."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED
+LANG_ITALIAN        "Lo Springfield è un'arma riservata."
+
+REFERENCE           LEEENFIELD_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Lee-Enfield è un'arma riservata."
+
+REFERENCE           STEN_IS_A_RESTRICTED
+LANG_ITALIAN        "Lo Sten è un'arma riservata."
+
+REFERENCE           BREN_LMG_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Bren LMG è un'arma riservata."
+
+REFERENCE           SPRINGFIELD_IS_A_RESTRICTED1
+LANG_ITALIAN        "Lo Springfield è un'arma riservata."
+
+REFERENCE           MOSINNAGANT_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Mosin-Nagant è un'arma riservata."
+
+REFERENCE           PPSH_IS_A_RESTRICTED
+LANG_ITALIAN        "Il PPSh è un'arma riservata."
+
+REFERENCE           SCOPED_MOSINNAGANT_IS
+LANG_ITALIAN        "Il Mosin-Nagant con ottica è un'arma riservata."
+
+REFERENCE           KAR98K_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Kar98k è un'arma riservata."
+
+REFERENCE           MP40_IS_A_RESTRICTED
+LANG_ITALIAN        "Il MP40 è un'arma riservata."
+
+REFERENCE           MP44_IS_A_RESTRICTED
+LANG_ITALIAN        "Il MP44 è un'arma riservata."
+
+REFERENCE           SCOPED_KAR98K_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Kar98k con ottica è un'arma riservata."
+
+REFERENCE           PANZERFAUST_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Panzerfaust è un'arma riservata."
+
+REFERENCE           PANZERSCHRECK_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Panzerschreck è un'arma riservata."
+
+REFERENCE           M9_BAZOOKA_IS_A_RESTRICTED
+LANG_ITALIAN        "Il bazooka M9 è un'arma riservata."
+
+REFERENCE           30CAL_IS_A_RESTRICTED
+LANG_ITALIAN        "La Browning calibro .30 è un'arma riservata."
+
+REFERENCE           SHOTGUN_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Trenchgun M1897 è un'arma riservata."
+
+REFERENCE           GREASEGUN_IS_A_RESTRICTED
+LANG_ITALIAN        "Il Greasegun M3 è un'arma riservata."
+
+REFERENCE           DP28_IS_A_RESTRICTED
+LANG_ITALIAN        "Il DP è un'arma riservata."
+
+REFERENCE           UNKNOWN_WEAPON_SELECTED
+LANG_ITALIAN        "Hai selezionato un'arma sconosciuta."
+
+REFERENCE           PRESS_ATTACK_TO_RESPAWN
+LANG_ITALIAN        "Premi Attacco per rientrare."
+
+REFERENCE           PRESS_USE_TO_RESPAWN
+LANG_ITALIAN        "Premi Usa per rientrare."
+
+REFERENCE           PRESS_ACTIVATE_TO_RESPAWN
+LANG_ITALIAN        "Premi [[{+activate}]] per rientrare."
+
+REFERENCE           PRESS_ACTIVATE_TO_SKIP
+LANG_ITALIAN        "Premi [[{+activate}]] per continuare."
+
+REFERENCE           PRESS_USERELOAD_TO_RESPAWN
+LANG_ITALIAN        "Premi [[{+usereload}]] per rientrare."
+
+REFERENCE           PRESS_USERELOAD_TO_SKIP
+LANG_ITALIAN        "Premi [[{+usereload}]] per continuare."
+
+REFERENCE           CONNECTED
+LANG_ITALIAN        "&&1 si è connesso"
+
+REFERENCE           DISCONNECTED
+LANG_ITALIAN        "&&1 si è disconnesso"
+
+REFERENCE           SCORE_LIMIT_REACHED
+LANG_ITALIAN        "Punteggio limite raggiunto."
+
+REFERENCE           ROUND_LIMIT_REACHED
+LANG_ITALIAN        "Limite round raggiunto."
+
+REFERENCE           TIME_LIMIT_REACHED
+LANG_ITALIAN        "Tempo limite raggiunto."
+
+REFERENCE           ALLIES_WIN
+LANG_ITALIAN        "Gli Alleati vincono!"
+
+REFERENCE           AXIS_WIN
+LANG_ITALIAN        "L'Asse ha vinto!"
+
+REFERENCE           WINS
+LANG_ITALIAN        "&&1 vince!"
+
+REFERENCE           THE_GAME_IS_A_TIE
+LANG_ITALIAN        "Partita finita in parità!"
+
+REFERENCE           JOINED_ALLIES
+LANG_ITALIAN        "&&1 si è unito agli Alleati"
+
+REFERENCE           JOINED_AXIS
+LANG_ITALIAN        "&&1 si è unito all'Asse"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_ITALIAN        "Il fuoco amico non sarà tollerato!"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A_NEXT_ROUND
+LANG_ITALIAN        "Il prossimo turno ti rigenererai come Alleato con &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN_NEXT_ROUND
+LANG_ITALIAN        "Il prossimo turno ti rigenererai come Alleato con &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A_NEXT_ROUND
+LANG_ITALIAN        "Il prossimo turno ti rigenererai come Asse con &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN_NEXT_ROUND
+LANG_ITALIAN        "Il prossimo turno ti rigenererai come Asse con &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_A
+LANG_ITALIAN        "Ti rigenererai con &&1"
+
+REFERENCE           YOU_WILL_RESPAWN_WITH_AN
+LANG_ITALIAN        "Ti rigenererai con &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_A
+LANG_ITALIAN        "Al prossimo rientro come Alleato, avrai &&1"
+
+REFERENCE           YOU_WILL_SPAWN_ALLIED_WITH_AN
+LANG_ITALIAN        "Al prossimo rientro come Alleato, avrai &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_A
+LANG_ITALIAN        "Al prossimo rientro come Asse, avrai &&1"
+
+REFERENCE           YOU_WILL_SPAWN_AXIS_WITH_AN
+LANG_ITALIAN        "Al prossimo rientro come Asse, avrai &&1"
+
+REFERENCE           AUTOBALANCE_NEXT_ROUND
+LANG_ITALIAN        "Le squadre verranno autobilanciate al prossimo round"
+
+REFERENCE           AUTOBALANCE_SECONDS
+LANG_ITALIAN        "Le squadre verranno autobilanciate entro &&1 secondi"
+
+REFERENCE           AUTOBALANCE_NOW
+LANG_ITALIAN        "Autobilanciamento squadre"
+
+REFERENCE           VOTE_CALLED
+LANG_ITALIAN        "Richiesta votazione:  "
+
+REFERENCE           VOTE_YES
+LANG_ITALIAN        "(F1) Sì:  "
+
+REFERENCE           VOTE_NO
+LANG_ITALIAN        "(F2) No:  "
+
+REFERENCE           NEUTRAL
+LANG_ITALIAN        "Neutrale:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_ITALIAN        "Riavvio mappa"
+
+REFERENCE           VOTE_NEXTMAP
+LANG_ITALIAN        "Prossima mappa"
+
+REFERENCE           CALLEDAVOTE
+LANG_ITALIAN        "&&1 ha chiesto una votazione."
+
+REFERENCE           VOTECAST
+LANG_ITALIAN        "Votazione espressa."
+
+REFERENCE           VOTEPASSED
+LANG_ITALIAN        "Votazione riuscita."
+
+REFERENCE           VOTEFAILED
+LANG_ITALIAN        "Votazione non riuscita."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_ITALIAN        "Come spettatore non puoi chiedere una votazione."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_ITALIAN        "Come spettatore non puoi votare."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_ITALIAN        "Nessuna votazione in corso."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_ITALIAN        "Votazione già in corso."
+
+REFERENCE           MAXVOTESCALLED
+LANG_ITALIAN        "Hai chiesto il numero massimo di votazioni."
+
+REFERENCE           INVALIDGAMETYPE
+LANG_ITALIAN        "Tipo partita non valido."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_ITALIAN        "Stringa votazione non valida."
+
+REFERENCE           VOTECOMMANDS
+LANG_ITALIAN        "Comandi votazione: map_restart, map_rotate, map <mapname>, g_gametype <typename>, typemap <typename> <mapname>, kick <player>, clientkick <clientnum>, tempBanUser <player>, tempBanClient <clientNum>"
+
+REFERENCE           VOTE_CHANGEMAP
+LANG_ITALIAN        "Cambia mappa: &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_ITALIAN        "Modalità: &&1"
+
+REFERENCE           VOTE_KICK
+LANG_ITALIAN        "Espelli giocatore: &&1"
+
+REFERENCE           VOTE_TEMPBAN
+LANG_ITALIAN        "Bandisci temporaneamente il giocatore: &&1"
+
+REFERENCE           THE_SERVER_DOES_NOT_HAVE
+LANG_ITALIAN        "Il server non ha quella mappa."
+
+REFERENCE           PRIVATE
+LANG_ITALIAN        "Soldato semplice"
+
+REFERENCE           CORPORAL
+LANG_ITALIAN        "Caporale"
+
+REFERENCE           SERGEANT
+LANG_ITALIAN        "Sergente"
+
+REFERENCE           LIEUTENANT
+LANG_ITALIAN        "Tenente"
+
+REFERENCE           CAPTAIN
+LANG_ITALIAN        "Capitano"
+
+REFERENCE           MAJOR
+LANG_ITALIAN        "Maggiore"
+
+REFERENCE           COLONEL
+LANG_ITALIAN        "Colonnello"
+
+REFERENCE           GENERAL
+LANG_ITALIAN        "Generale"
+
+REFERENCE           UNKNOWN
+LANG_ITALIAN        "Sconosciuta"
+
+REFERENCE           FIRSTSQUAD
+LANG_ITALIAN        "1° squadra"
+
+REFERENCE           SECONDSQUAD
+LANG_ITALIAN        "2° squadra"
+
+REFERENCE           HIGHLIGHT_REEL
+LANG_ITALIAN        "Fatti salienti"
+
+REFERENCE           HLR_PISTOL_KILL
+LANG_ITALIAN        "Uccisione con pistola"
+
+REFERENCE           HLR_MELEE_KILL
+LANG_ITALIAN        "Uccisione corpo a corpo"
+
+REFERENCE           HLR_LONG_RANGE_KILL
+LANG_ITALIAN        "Colpo dalla distanza"
+
+REFERENCE           HLR_CRUSH_KILL
+LANG_ITALIAN        "Schiantato!"
+
+REFERENCE           HLR_HEADSHOT
+LANG_ITALIAN        "Colpo alla testa"
+
+REFERENCE           HLR_FINAL_KILL
+LANG_ITALIAN        "Uccisione finale"
+
+REFERENCE           HLR_MULTI_KILL
+LANG_ITALIAN        "Uccisione multipla"
+
+REFERENCE           BEACON
+LANG_ITALIAN        "Faro"
+
+REFERENCE           BOCAGE_OBJ_ATTACKER
+LANG_ITALIAN        "Conquista il faro (stella gialla) e portalo alla villa di campagna (quadrato blu)."
+
+REFERENCE           BOCAGE_OBJ_DEFENDER
+LANG_ITALIAN        "Difendi il faro (stella gialla) dall'Asse. Impedisci che venga portato alla villa di campagna (quadrato blu)."
+
+REFERENCE           BOCAGE_OBJ_SPECTATOR
+LANG_ITALIAN        "Asse: conquista il faro (stella gialla) e portalo alla villa di campagna (quadrato blu).\nAlleati: Difendi il faro (stella gialla) dall'Asse. Impedisci che venga portato alla villa di campagna (quadrato blu)"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_GERMAN
+LANG_ITALIAN        "Sei stato messo tra i tedeschi per bilanciare le squadre"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_BRITISH
+LANG_ITALIAN        "Sei stato messo tra gli inglesi per bilanciare le squadre"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_RUSSIAN
+LANG_ITALIAN        "Sei stato messo tra i russi per bilanciare le squadre"
+
+REFERENCE           TEAMBALANCE_NOTIFICATION_AMERICAN
+LANG_ITALIAN        "Sei stato messo tra gli americani per bilanciare le squadre"
+
+REFERENCE           CANTJOINTEAM_AXIS
+LANG_ITALIAN        "Se ti unisci ai Tedeschi, il numero di giocatori di quella squadra risulterà sbilanciato. Prova a unirti a &&1."
+
+REFERENCE           CANTJOINTEAM_RUSSIAN
+LANG_ITALIAN        "Se ti unisci ai Russi, il numero di giocatori di quella squadra risulterà sbilanciato. Prova a unirti ai Tedeschi."
+
+REFERENCE           CANTJOINTEAM_BRITISH
+LANG_ITALIAN        "Se ti unisci agli Inglesi, il numero di giocatori di quella squadra risulterà sbilanciato. Prova a unirti ai Tedeschi."
+
+REFERENCE           CANTJOINTEAM_AMERICAN
+LANG_ITALIAN        "Se ti unisci agli Americani, il numero di giocatori di quella squadra risulterà sbilanciato. Prova a unirti ai Tedeschi."
+
+REFERENCE           CANTJOINTEAM_AXIS2
+LANG_ITALIAN        "Se ti unisci ai Tedeschi, il numero di giocatori di quella squadra risulterà sbilanciato."
+
+REFERENCE           CANTJOINTEAM_ALLIED2
+LANG_ITALIAN        "Se ti unisci a &&1, il numero di giocatori di quella squadra risulterà sbilanciato. Prova a unirti ai tedeschi."
+
+REFERENCE           CANTJOINTEAM_ALLIED
+LANG_ITALIAN        "Se ti unisci a &&1, il numero di giocatori di quella squadra risulterà sbilanciato."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_ATTACKER
+LANG_ITALIAN        "Conquista la mappa dell'artiglieria (stella gialla) e portala al cancello di legno della fattoria (quadrato blu)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_DEFENDER
+LANG_ITALIAN        "Difendi la mappa dell'artiglieria (stella gialla). Impedisci agli Alleati di portarla al cancello di legno della fattoria (quadrato blu)."
+
+REFERENCE           RE_OBJ_NEUVILLE_OBJ_SPECTATOR
+LANG_ITALIAN        "Alleati: conquista la mappa dell'artiglieria (stella gialla) e portala al cancello di legno della fattoria (quadrato blu)\nAsse: Difendi la mappa dell'artiglieria (stella gialla) e impedisci agli Alleati di portarla al cancello di legno della fattoria (quadrato blu)."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_ATTACKER
+LANG_ITALIAN        "Sottrai la mappa dell'artiglieria ai tedeschi.\nRiportala al cancello di legno della fattoria.\nLa mappa dell'artiglieria è la stella gialla sulla bussola.\nIl cancello di legno della fattoria è il quadrato blu sulla bussola."
+
+REFERENCE           RE_OBJ_NEUVILLE_SPAWN_DEFENDER
+LANG_ITALIAN        "Difendi la mappa dell'artiglieria dagli Alleati.\nNon lasciare che la portino al cancello di legno della fattoria.\nLa mappa dell'artiglieria è la stella gialla sulla bussola.\nIl cancello di legno della fattoria è il quadrato blu sulla bussola."
+
+REFERENCE           KILL_OTHER_PLAYERS
+LANG_ITALIAN        "Uccidi gli altri giocatori."
+
+REFERENCE           KILL_AXIS_PLAYERS
+LANG_ITALIAN        "Uccidi i giocatori dell'Asse."
+
+REFERENCE           KILL_ALLIED_PLAYERS
+LANG_ITALIAN        "Uccidi i giocatori Alleati."
+
+REFERENCE           ALLIES_KILL_AXIS_PLAYERS
+LANG_ITALIAN        "Alleati: uccidi i giocatori dell'Asse.\nAsse: uccidi i giocatori Alleati."
+
+REFERENCE           SHUTDOWN_ALLIED_HQ
+LANG_ITALIAN        "L'Asse ha eliminato il QG degli Alleati"
+
+REFERENCE           SHUTDOWN_AXIS_HQ
+LANG_ITALIAN        "Gli Alleati hanno eliminato il QG dell'Asse"
+
+REFERENCE           SETUP_HQ_ALLIED
+LANG_ITALIAN        "Gli Alleati hanno deciso il proprio QG"
+
+REFERENCE           SETUP_HQ_AXIS
+LANG_ITALIAN        "L'Asse ha deciso il proprio QG"
+
+REFERENCE           CTF_OBJ_TEXT
+LANG_ITALIAN        "Ottieni punti rubando la bandiera nemica e catturala portandola a contatto della bandiera nella tua base. Vince la prima squadra a raggiungere &&1 catture."
+
+REFERENCE           CTF_OBJ_TEXT_NOSCORE
+LANG_ITALIAN        "Ottieni punti rubando la bandiera nemica e catturala portandola a contatto della bandiera nella tua base."
+
+REFERENCE           OBJ_TEXT
+LANG_ITALIAN        "Ottieni punti catturando e difendendo i centri di comando neutrali per 2 minuti o distruggendo i comandi nemici. Vince la squadra che per prima segna &&1 punti."
+
+REFERENCE           OBJ_TEXT_NOSCORE
+LANG_ITALIAN        "Ottieni punti catturando e difendendo i centri di comando neutrali per 2 minuti o distruggendo i comandi nemici."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING
+LANG_ITALIAN        "Ottieni punti eliminando gli altri giocatori. Vince il primo giocatore a raggiungere &&1 punti."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING_NOSCORE
+LANG_ITALIAN        "Ottieni punti eliminando gli altri giocatori."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1
+LANG_ITALIAN        "Ottieni punti eliminando gli altri giocatori. Vince la prima squadra a raggiungere &&1 punti."
+
+REFERENCE           GAIN_POINTS_BY_ELIMINATING1_NOSCORE
+LANG_ITALIAN        "Ottieni punti eliminando i giocatori nemici."
+
+REFERENCE           REINFORCEMENTS
+LANG_ITALIAN        "Rinforzi in arrivo tra &&1 secondi"
+
+REFERENCE           REINFORCEMENTS_HUD
+LANG_ITALIAN        "Rinforzi: &&1"
+
+REFERENCE           INSTANT
+LANG_ITALIAN        "istantaneo"
+
+REFERENCE           SCORED_ALLIES
+LANG_ITALIAN        "Gli Alleati hanno segnato &&1 punti!"
+
+REFERENCE           SCORED_AXIS
+LANG_ITALIAN        "L'Asse ha segnato &&1 punti!"
+
+REFERENCE           ESTABLISHING_HQ
+LANG_ITALIAN        "Creazione del comando..."
+
+REFERENCE           DESTROYING_HQ
+LANG_ITALIAN        "Distruzione del comando..."
+
+REFERENCE           LOSING_HQ
+LANG_ITALIAN        "Stai perdendo il comando!"
+
+REFERENCE           MAXHOLDTIME_MINUTESANDSECONDS
+LANG_ITALIAN        "&&1 ha mantenuto la radio per un massimo di &&2 minuti e &&3 secondi!"
+
+REFERENCE           MAXHOLDTIME_MINUTES
+LANG_ITALIAN        "&&1 è riuscito a difendere il centro di comando!"
+
+REFERENCE           MAXHOLDTIME_SECONDS
+LANG_ITALIAN        "&&1 ha mantenuto la radio per un massimo di &&2 secondi!"
+
+REFERENCE           MAXHOLDTIME_ALLIES
+LANG_ITALIAN        "Gli Alleati hanno mantenuto la radio per un massimo di &&1 minuti!"
+
+REFERENCE           MAXHOLDTIME_AXIS
+LANG_ITALIAN        "L'Asse ha mantenuto la radio per un massimo di &&1 minuti!"
+
+REFERENCE           TIME_TILL_SPAWN
+LANG_ITALIAN        "Rientro in "
+
+REFERENCE           RESPAWN_WHEN_RADIO_NEUTRALIZED
+LANG_ITALIAN        "Morto fino alla neutralizzazione del centro di comando"
+
+REFERENCE           MATCHSTARTING
+LANG_ITALIAN        "Inizio della partita"
+
+REFERENCE           MATCHRESUMING
+LANG_ITALIAN        "Ripresa della partita"
+
+REFERENCE           ROUNDDRAW
+LANG_ITALIAN        "Parità"
+
+REFERENCE           ALLIEDMISSIONACCOMPLISHED
+LANG_ITALIAN        "Missione degli Alleati completata"
+
+REFERENCE           AXISMISSIONACCOMPLISHED
+LANG_ITALIAN        "Missione dell'Asse completata"
+
+REFERENCE           ALLIESHAVEBEENELIMINATED
+LANG_ITALIAN        "Gli Alleati sono stati eliminati"
+
+REFERENCE           AXISHAVEBEENELIMINATED
+LANG_ITALIAN        "L'Asse è stato eliminato"
+
+REFERENCE           TIMEHASEXPIRED
+LANG_ITALIAN        "Tempo scaduto"
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_ITALIAN        "Esplosivi piazzati"
+
+REFERENCE           EXPLOSIVESDEFUSED
+LANG_ITALIAN        "Esplosivi disarmati"
+
+REFERENCE           OBJ_ATTACKERS
+LANG_ITALIAN        "Distruggi l'obiettivo A o B piazzando esplosivi in una delle due posizioni. Vince la squadra che per prima segna &&1 punti."
+
+REFERENCE           OBJ_ATTACKERS_NOSCORE
+LANG_ITALIAN        "Distruggi l'obiettivo A o B piazzando esplosivi in una delle due posizioni."
+
+REFERENCE           OBJ_DEFENDERS
+LANG_ITALIAN        "Proteggi gli obiettivi A e B affinché non vengano distrutti. Se vi sono esplosivi piazzati in una posizione o nell'altra, disarmali prima che esplodano. Vince la squadra che per prima segna &&1 punti."
+
+REFERENCE           OBJ_DEFENDERS_NOSCORE
+LANG_ITALIAN        "Proteggi gli obiettivi A e B affinché non vengano distrutti. Se vi sono esplosivi piazzati in una posizione o nell'altra, disarmali prima che esplodano."
+
+REFERENCE           OBJ_SPECTATOR_ALLIESATTACKING
+LANG_ITALIAN        "Alleati: distruggi l'obiettivo A o B piazzando esplosivi in una delle due posizioni.\n\nAsse: proteggi gli obiettivi A e B affinché non vengano distrutti. Se vi sono esplosivi piazzati in una posizione o nell'altra, disarmali prima che esplodano."
+
+REFERENCE           OBJ_SPECTATOR_AXISATTACKING
+LANG_ITALIAN        "Alleati: proteggi gli obiettivi A e B affinché non vengano distrutti. Se vi sono esplosivi piazzati in una o nell'altra posizione, disarmali prima che esplodano.\n\nAsse: distruggi l'obiettivo A o B piazzando esplosivi in una delle due posizioni."
+
+REFERENCE           ALLIESOBJECTIVEHELD
+LANG_ITALIAN        "Gli Alleati hanno mantenuto l'obiettivo"
+
+REFERENCE           AXISOBJECTIVEHELD
+LANG_ITALIAN        "L'Asse ha mantenuto l'obiettivo"
+
+REFERENCE           ALLIESOBJECTIVECAPTURED
+LANG_ITALIAN        "Gli Alleati hanno conquistato l'obiettivo"
+
+REFERENCE           AXISOBJECTIVECAPTURED
+LANG_ITALIAN        "L'Asse ha conquistato l'obiettivo"
+
+REFERENCE           ALLIESWINMATCH
+LANG_ITALIAN        "Gli Alleati hanno vinto la partita!"
+
+REFERENCE           AXISWINMATCH
+LANG_ITALIAN        "L'Asse ha vinto la partita!"
+
+REFERENCE           CAPTURING_OBJECTIVE
+LANG_ITALIAN        "Conquista dell'obiettivo..."
+
+REFERENCE           ENEMY_CAPTURING_OBJECTIVE
+LANG_ITALIAN        "Il nemico sta conquistando l'obiettivo!"
+
+REFERENCE           ALLIED_ATTACK
+LANG_ITALIAN        "Attacca l'obiettivo presidiato dall'Asse!"
+
+REFERENCE           ALLIED_DEFEND
+LANG_ITALIAN        "Difendi l'obiettivo dall'attacco dell'Asse!"
+
+REFERENCE           AXIS_ATTACK
+LANG_ITALIAN        "Attacca l'obiettivo presidiato dagli Alleati!"
+
+REFERENCE           AXIS_DEFEND
+LANG_ITALIAN        "Difendi l'obiettivo dall'attacco degli Alleati!"
+
+REFERENCE           WAITING_MATCH
+LANG_ITALIAN        "In attesa che la partita abbia inizio."
+
+REFERENCE           YOU_ALLIED_PLATOON_LEADER
+LANG_ITALIAN        "Sei il leader del plotone degli Alleati!"
+
+REFERENCE           YOU_AXIS_PLATOON_LEADER
+LANG_ITALIAN        "Sei il leader del plotone dell'Asse!"
+
+REFERENCE           IS_PLATOON_LEADER
+LANG_ITALIAN        "%s è il leader del plotone della squadra."
+
+REFERENCE           LEFT_PLAYS
+LANG_ITALIAN        "Manovre - Sinistra"
+
+REFERENCE           MIDDLE_PLAYS
+LANG_ITALIAN        "Manovre - Centro"
+
+REFERENCE           RIGHT_PLAYS
+LANG_ITALIAN        "Manovre - Destra"
+
+REFERENCE           ALL_PLAYS
+LANG_ITALIAN        "Tutte le manovre"
+
+REFERENCE           PREV_PLAY
+LANG_ITALIAN        "Manovra precedente"
+
+REFERENCE           NEXT_PLAY
+LANG_ITALIAN        "Prossima manovra"
+
+REFERENCE           THIS_PLAY
+LANG_ITALIAN        "Scegli questa manovra"
+
+REFERENCE           EDIT_PLAY
+LANG_ITALIAN        "Modifica manovra"
+
+REFERENCE           NEW_PLAY
+LANG_ITALIAN        "Nuova manovra"
+
+REFERENCE           NEW_LEFT_PLAY
+LANG_ITALIAN        "Nuova manovra a sinistra"
+
+REFERENCE           NEW_MIDDLE_PLAY
+LANG_ITALIAN        "Nuova manovra al centro"
+
+REFERENCE           NEW_RIGHT_PLAY
+LANG_ITALIAN        "Nuova manovra a destra"
+
+REFERENCE           CANCEL_NEW_PLAY
+LANG_ITALIAN        "Annulla nuova manovra"
+
+REFERENCE           NEXT_SQUAD
+LANG_ITALIAN        "Squadra successiva"
+
+REFERENCE           PREV_SQUAD
+LANG_ITALIAN        "Squadra precedente"
+
+REFERENCE           ADD_SQUAD
+LANG_ITALIAN        "Aggiungi squadra"
+
+REFERENCE           DELETE_SQUAD
+LANG_ITALIAN        "Elimina squadra"
+
+REFERENCE           DELETE_YES
+LANG_ITALIAN        "Conferma eliminazione"
+
+REFERENCE           DELETE_NO
+LANG_ITALIAN        "Annulla eliminazione"
+
+REFERENCE           SAVE_PLAY
+LANG_ITALIAN        "Salva manovra"
+
+REFERENCE           PLACE_WAYPOINTS
+LANG_ITALIAN        "Posiziona tappe"
+
+REFERENCE           1_PLACE_WAYPOINT
+LANG_ITALIAN        "1. Posiziona tappa di movimento"
+
+REFERENCE           2_PLACE_WAYPOINT_RALLY_POINT
+LANG_ITALIAN        "2. Posiziona tappa di raduno"
+
+REFERENCE           2_PLACE_WAYPOINT_DEFEND_POINT
+LANG_ITALIAN        "2. Posiziona tappa di difesa"
+
+REFERENCE           3_DELETE_LAST_WAYPOINT
+LANG_ITALIAN        "3. Elimina ultima tappa"
+
+REFERENCE           4_PREV_SQUAD
+LANG_ITALIAN        "4. Squadra precedente"
+
+REFERENCE           5_NEXT_SQUAD
+LANG_ITALIAN        "5. Squadra successiva"
+
+REFERENCE           6_DISCARD_PLAY_CHANGES
+LANG_ITALIAN        "6. Elimina le modifiche alla manovra"
+
+REFERENCE           7_SAVE_PLAY_CHANGES
+LANG_ITALIAN        "7. Salva le modifiche alla manovra"
+
+REFERENCE           RETURN_EDITOR
+LANG_ITALIAN        "Torna all'elenco missioni"
+
+REFERENCE           PLAY_TYPE
+LANG_ITALIAN        "Seleziona il tipo di manovra"
+
+REFERENCE           ATTACK_PLAY
+LANG_ITALIAN        "Manovra offensiva"
+
+REFERENCE           DEFEND_PLAY
+LANG_ITALIAN        "Manovra difensiva"
+
+REFERENCE           TEAM_TYPE
+LANG_ITALIAN        "Scegli il tipo di squadra"
+
+REFERENCE           UPTEAM
+LANG_ITALIAN        "Alleati"
+
+REFERENCE           DOWNTEAM
+LANG_ITALIAN        "Asse"
+
+REFERENCE           CHOOSE_OBJ
+LANG_ITALIAN        "Seleziona obiettivo"
+
+REFERENCE           PREV_OBJ
+LANG_ITALIAN        "Obiettivo precedente"
+
+REFERENCE           NEXT_OBJ
+LANG_ITALIAN        "Prossimo obiettivo"
+
+REFERENCE           THIS_OBJ
+LANG_ITALIAN        "Questo obiettivo"
+
+REFERENCE           NO_DEFEND_PLAYS_FOUND
+LANG_ITALIAN        "Nessuna manovra difensiva trovata"
+
+REFERENCE           NO_ATTACK_PLAYS_FOUND
+LANG_ITALIAN        "Nessuna manovra offensiva trovata"
+
+REFERENCE           LEFT_SQUAD
+LANG_ITALIAN        "Fiancheggia - Sinistra"
+
+REFERENCE           MIDDLE_SQUAD
+LANG_ITALIAN        "Attacco frontale"
+
+REFERENCE           RIGHT_SQUAD
+LANG_ITALIAN        "Fiancheggia - Destra"
+
+REFERENCE           ONE_SQUAD
+LANG_ITALIAN        "Una squadra"
+
+REFERENCE           TWO_SQUADS
+LANG_ITALIAN        "Due squadre"
+
+REFERENCE           THREE_SQUADS
+LANG_ITALIAN        "Tre squadre"
+
+REFERENCE           LEFT_MIDDLE
+LANG_ITALIAN        "Sinistra - Centro"
+
+REFERENCE           PINCER
+LANG_ITALIAN        "Tenaglia"
+
+REFERENCE           RIGHT_MIDDLE
+LANG_ITALIAN        "Destra - Centro"
+
+REFERENCE           RALLY_REACHED
+LANG_ITALIAN        "Punto di ritrovo raggiunto"
+
+REFERENCE           DEFEND_AREA
+LANG_ITALIAN        "Difendi questa zona"
+
+REFERENCE           BACK
+LANG_ITALIAN        "Indietro"
+
+REFERENCE           CLOSE
+LANG_ITALIAN        "Chiudi"
+
+REFERENCE           WAITING_RESUME
+LANG_ITALIAN        "In attesa dei giocatori per riprendere la partita"
+
+REFERENCE           CANT_SWITCH
+LANG_ITALIAN        "Impossibile scambiare le squadre fino all'inizio del round"
+
+REFERENCE           JOINED_AUTO
+LANG_ITALIAN        "A %s verrà assegnata una squadra a inizio missione"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_ONE_NEXT_ROUND
+LANG_ITALIAN        "Ti unirai alla Squadra 1 al prossimo round"
+
+REFERENCE           YOU_WILL_JOIN_SQUAD_TWO_NEXT_ROUND
+LANG_ITALIAN        "Ti unirai alla Squadra 2 al prossimo round"
+
+REFERENCE           YOU_WILL_BE_AUTOASSIGNED_NEXT_ROUND
+LANG_ITALIAN        "Verrai assegnato automaticamente a una squadra al prossimo round"
+
+REFERENCE           JOINED_ONE
+LANG_ITALIAN        "%s si è unito alla Squadra 1"
+
+REFERENCE           JOINED_TWO
+LANG_ITALIAN        "%s si è unito alla Squadra 2"
+
+REFERENCE           RANK_REQUIRED
+LANG_ITALIAN        "Quell'arma richiede il grado di %s"
+
+REFERENCE           PLAYER_TOGGLE_MUTE
+LANG_ITALIAN        "Silenzio On/Off"
+
+REFERENCE           MUTED
+LANG_ITALIAN        "Silenzio"
+
+REFERENCE           ESTABLISH_AND_DEFEND
+LANG_ITALIAN        "Stabilisci e difendi i tuoi quartier generali."
+
+REFERENCE           CAPTURE_THE_ENEMY_FLAG
+LANG_ITALIAN        "Cattura la bandiera nemica."
+
+REFERENCE           DESTROY_THE_OBJECTIVE
+LANG_ITALIAN        "Distruggi l'obiettivo."
+
+REFERENCE           DEFEND_THE_OBJECTIVE
+LANG_ITALIAN        "Difendi l'obiettivo."
+
+REFERENCE           ELIMINATE_ENEMIES
+LANG_ITALIAN        "Elimina i nemici."
+
+REFERENCE           ELIMINATE_THE_ENEMY
+LANG_ITALIAN        "Elimina il nemico."
+
+REFERENCE           ENEMY_FLAG_CAPTURED
+LANG_ITALIAN        "Bandiera nemica catturata!"
+
+REFERENCE           YOUR_FLAG_WAS_CAPTURED
+LANG_ITALIAN        "La tua bandiera è stata catturata!"
+
+REFERENCE           YOUR_FLAG_WAS_RETURNED
+LANG_ITALIAN        "La tua bandiera è stata riportata!"
+
+REFERENCE           YOUR_FLAG_WAS_TAKEN
+LANG_ITALIAN        "La tua bandiera è stata rubata!"
+
+REFERENCE           ENEMY_FLAG_TAKEN
+LANG_ITALIAN        "Bandiera nemica rubata!"
+
+REFERENCE           RADIOS_SPAWN_IN_SECONDS
+LANG_ITALIAN        "Radio in arrivo tra &&1 secondi"
+
+ENDMARKER

@@ -1,7 +1,13 @@
+// http_download.h pulls in mongoose -> winsock2.h, which must be included before windows.h.
+#include "../shared/http_download.h"
+
 #include "updater.h"
+#include "ownerdraw_announcements.h"
+#include "ownerdraw_release_notes.h"
+#include "ownerdraw_web_image.h"
 
 #include <windows.h>
-#include <wininet.h>
+#include <shellapi.h>
 
 #include "shared.h"
 #include "hwid.h"
@@ -12,6 +18,11 @@
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_shared.h"
 #include "../shared/updater_https.h"
+#include "../shared/updater_server.h"
+#include "../shared/error.h"
+#include "../shared/files.h"
+
+#define UPDATER_DOWNLOAD_MAX_RETRIES 3      // client: an incomplete file is downloaded again
 
 
 #define cl_updateAvailable (*(dvar_t **)(0x0096b644))
@@ -19,177 +30,91 @@
 #define cl_updateOldVersion (*(dvar_t **)(0x0096b64c))
 #define cl_updateFiles (*(dvar_t **)(0x0096b5d4))
 
-#define clientState                   (*((clientState_e*)0x00609fe0))
-#define demo_isPlaying                (*((int*)0x0064a170))
+static int          updater_lastClientState = -1;
+static int          updater_lastMainMenuClosed = 0;
+static bool         updater_waitingForResponse = false;
+static int          updater_waitingForResponseRepeats = 0;
+static DWORD        updater_waitingForResponseTime = 0;
+static bool         updater_forcedUpdate = false;
 
-int                 updater_lastClientState = -1;
-int                 updater_lastMainMenuClosed = 0;
-bool                updater_waitingForResponse = false;
-int                 updater_waitingForResponseRepeats = 0;
-DWORD               updater_waitingForResponseTime = 0;
-bool                updater_forcedUpdate = false;
-struct netaddr_s    updater_address = { NA_INIT, {0}, 0, {0} };
-dvar_t*             sv_update;
+// Client: the check of CL_Init was sent (updater_startupCheck), the first main menu does not send another one
+static bool         updater_startupCheckSent = false;
+
+// Debug builds: JSON file used as the response of the update check of the client, the master server is not asked
+// (path relative to the game folder). To test the update dialog and the panel of the main menu:
+//   +set cl_updateTestFile ../../tests/announcements/content.json
+#if DEBUG
+static dvar_t*      cl_updateTestFile = NULL;
+#endif
 
 extern dvar_t *cl_hwid;
 extern dvar_t *cl_hwid2;
-extern char hwid_old[33];  
+extern char hwid_old[33];
 extern char hwid_regid[33];
 extern char hwid_changed_diff[1024];
 extern int hwid_changed_count;
 
-static void updater_processResponse(int updateAvailable, const char* updateFile, const char* newVersionString);
 
-
-void updater_showForceUpdateDialog() {
+static void updater_showForceUpdateDialog() {
     Com_Error(ERR_DROP, "Update required\n\nA new version of CoD2x must be installed.\nPlease update to version %s.\n", cl_updateVersion->value.string);
 }
 
-bool updater_downloadDLL(const char *url, const char *downloadPath, char *errorBuffer, size_t errorBufferSize, int retryCount = 0) {
-    // Initialize WinINet
-    HINTERNET hInternet = InternetOpenA("CoD2x " APP_VERSION " Update Downloader", INTERNET_OPEN_TYPE_DIRECT, NULL, NULL, 0);
-    if (!hInternet) {
-        snprintf(errorBuffer, errorBufferSize, "Failed to initialize WinINet.");
-        return false;
-    }
-
-    // Open URL
-    HINTERNET hFile = InternetOpenUrlA(hInternet, url, NULL, 0, INTERNET_FLAG_RELOAD, 0);
-    if (!hFile) {
-        snprintf(errorBuffer, errorBufferSize, "Failed to open URL '%s'.", url);
-        InternetCloseHandle(hInternet);
-        return false;
-    }
-
-    // Check HTTP status code
-    DWORD statusCode = 0;
-    DWORD statusCodeSize = sizeof(statusCode);
-    if (!HttpQueryInfoA(hFile, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER, &statusCode, &statusCodeSize, NULL)) {
-        snprintf(errorBuffer, errorBufferSize, "Failed to query HTTP status code for URL '%s'.", url);
-        InternetCloseHandle(hFile);
-        InternetCloseHandle(hInternet);
-        return false;
-    }
-
-    // Handle HTTP errors (e.g., 404 Not Found)
-    if (statusCode != 200) {
-        snprintf(errorBuffer, errorBufferSize, "HTTP error %lu encountered for URL '%s'.", statusCode, url);
-        InternetCloseHandle(hFile);
-        InternetCloseHandle(hInternet);
-        return false;
-    }
-
-    // Retrieve expected file size from the Content-Length header.
-    DWORD contentLength = 0;
-    DWORD contentLengthSize = sizeof(contentLength);
-    if (!HttpQueryInfoA(hFile, HTTP_QUERY_CONTENT_LENGTH | HTTP_QUERY_FLAG_NUMBER, &contentLength, &contentLengthSize, NULL)) {
-        snprintf(errorBuffer, errorBufferSize, "Failed to retrieve content length for URL '%s'.", url);
-        InternetCloseHandle(hFile);
-        InternetCloseHandle(hInternet);
-        return false;
-    }
-
-    // Create file using CreateFile
-    HANDLE hLocalFile = CreateFileA(
-        downloadPath,
-        GENERIC_WRITE,           // Write access
-        FILE_SHARE_READ,         // Allow read sharing
-        NULL,                    // Default security
-        CREATE_ALWAYS,           // Create new file or overwrite
-        FILE_ATTRIBUTE_NORMAL,   // Normal file
-        NULL                     // No template
-    );
-
-    if (hLocalFile == INVALID_HANDLE_VALUE) {
-        snprintf(errorBuffer, errorBufferSize, "Failed to create file at '%s'.", downloadPath);
-        InternetCloseHandle(hFile);
-        InternetCloseHandle(hInternet);
-        return false;
-    }
-
-    // Download and write data
-    char buffer[4096];
-    DWORD bytesRead;
-    DWORD bytesWritten;
-    DWORD totalBytesDownloaded = 0;
-
-    while (InternetReadFile(hFile, buffer, sizeof(buffer), &bytesRead) && bytesRead > 0) {
-        totalBytesDownloaded += bytesRead;
-        if (!WriteFile(hLocalFile, buffer, bytesRead, &bytesWritten, NULL)) {
-            snprintf(errorBuffer, errorBufferSize, "Failed to write to file '%s'.", downloadPath);
-            CloseHandle(hLocalFile);
-            InternetCloseHandle(hFile);
-            InternetCloseHandle(hInternet);
+// Client: downloads the DLL, blocks until it is done (the update dialog waits for it). An incomplete file is
+// downloaded again.
+static bool updater_downloadDll(const char *url, const char *downloadPath, char *errorBuffer, size_t errorBufferSize) {
+    HttpDownload download;
+    for (int retry = 0; ; retry++) {
+        if (!download.download(url, downloadPath, "MZ")) {
+            snprintf(errorBuffer, errorBufferSize, "Failed to download '%s': %s.", url, download.getError().c_str());
             return false;
         }
 
-        if (bytesWritten != bytesRead) {
-            snprintf(errorBuffer, errorBufferSize, "Mismatch in bytes read and written to file '%s'.", downloadPath);
-            CloseHandle(hLocalFile);
-            InternetCloseHandle(hFile);
-            InternetCloseHandle(hInternet);
+        if (download.getTotal() == 0) {
+            snprintf(errorBuffer, errorBufferSize, "Failed to retrieve content length for URL '%s'.", url);
+            return false;
+        }
+
+        if (download.isComplete())
+            return true;
+
+        if (retry >= UPDATER_DOWNLOAD_MAX_RETRIES) {
+            snprintf(errorBuffer, errorBufferSize, "File download incomplete: expected %u bytes, got %u bytes.", (unsigned int)download.getTotal(), (unsigned int)download.getDownloaded());
             return false;
         }
     }
-
-    // Validate the download integrity
-    if (totalBytesDownloaded != contentLength) {
-        CloseHandle(hLocalFile);
-        InternetCloseHandle(hFile);
-        InternetCloseHandle(hInternet);
-
-        // Try again
-        retryCount++;
-
-        if (retryCount > 3) {
-            snprintf(errorBuffer, errorBufferSize, "File download incomplete: expected %lu bytes, got %lu bytes.", contentLength, totalBytesDownloaded);
-            return false; // Too many retries
-        }
-
-        return updater_downloadDLL(url, downloadPath, errorBuffer, errorBufferSize, retryCount);
-    }
-
-    // Clean up
-    CloseHandle(hLocalFile);
-    InternetCloseHandle(hFile);
-    InternetCloseHandle(hInternet);
-
-    return true; // Success
 }
 
 
-bool updater_downloadAndReplaceDllFile(const char *url, char *errorBuffer, size_t errorBufferSize) { 
+// Path of the file next to the executable
+static std::string updater_getDllPath(const char* fileName) {
+    return std::string(EXE_DIRECTORY_PATH) + "\\" + fileName;
+}
 
-    const char destinationFileName[] = "mss32_new.dll";
-    const char oldFileName[] = "mss32_old.dll";
-    const char currentFileName[] = "mss32.dll";
+/** Swaps the running DLL with the downloaded file (updater_server_replaceFile). */
+bool updater_swapFile(const char *dllFilePathNew, std::string* error) {
+    char errorBuffer[1024];
+    std::string oldPath = updater_getDllPath("mss32_old.dll");
+    std::string currentPath = updater_getDllPath("mss32.dll");
+    const char* dllFilePathCurrent = currentPath.c_str();
 
-    char dllFilePathNew[sizeof(EXE_DIRECTORY_PATH) + sizeof(destinationFileName) + 1];
-    char dllFilePathOld[sizeof(EXE_DIRECTORY_PATH) + sizeof(oldFileName) + 1];
-    char dllFilePathCurrent[sizeof(EXE_DIRECTORY_PATH) + sizeof(currentFileName) + 1];
+    // Rename the existing DLL. An instance that was not restarted since the last update still runs
+    // mss32_old.dll, the file can't be replaced then.
+    if (!MoveFileEx(dllFilePathCurrent, oldPath.c_str(), MOVEFILE_REPLACE_EXISTING)) {
+        oldPath = updater_getDllPath(("mss32_old_" + std::to_string(GetCurrentProcessId()) + ".dll").c_str());
 
-    // Construct the destination path (same directory as the executable)
-    snprintf(dllFilePathNew, sizeof(dllFilePathNew), "%s\\%s", EXE_DIRECTORY_PATH, destinationFileName);  
-    snprintf(dllFilePathOld, sizeof(dllFilePathOld), "%s\\%s", EXE_DIRECTORY_PATH, oldFileName);
-    snprintf(dllFilePathCurrent, sizeof(dllFilePathCurrent), "%s\\%s", EXE_DIRECTORY_PATH, currentFileName);
-
-
-    // Download the DLL
-    bool ok = updater_downloadDLL(url, dllFilePathNew, errorBuffer, errorBufferSize);
-    if (!ok) return false;
-
-
-    // Rename the existing DLL
-    if (!MoveFileEx(dllFilePathCurrent, dllFilePathOld, MOVEFILE_REPLACE_EXISTING)) {
-        snprintf(errorBuffer, errorBufferSize, "Error renaming DLL from '%s' to '%s'.", dllFilePathCurrent, dllFilePathOld);
-
-        return false;
+        if (!MoveFileEx(dllFilePathCurrent, oldPath.c_str(), MOVEFILE_REPLACE_EXISTING)) {
+            snprintf(errorBuffer, sizeof(errorBuffer), "Error renaming DLL from '%s' to '%s' (error %lu).", dllFilePathCurrent, oldPath.c_str(), GetLastError());
+            *error = errorBuffer;
+            return false;
+        }
     }
+    const char* dllFilePathOld = oldPath.c_str();
 
     // Rename the new DLL to the original name
     if (!MoveFileEx(dllFilePathNew, dllFilePathCurrent, FALSE)) {
-        snprintf(errorBuffer, errorBufferSize, "Error copying new DLL from '%s' to '%s'.", dllFilePathNew, dllFilePathCurrent);
-        
+        snprintf(errorBuffer, sizeof(errorBuffer), "Error copying new DLL from '%s' to '%s' (error %lu).", dllFilePathNew, dllFilePathCurrent, GetLastError());
+        *error = errorBuffer;
+
         // Attempt to restore the original DLL name
         MoveFileEx(dllFilePathOld, dllFilePathCurrent, MOVEFILE_REPLACE_EXISTING);
         return false;
@@ -207,20 +132,40 @@ bool updater_downloadAndReplaceDllFile(const char *url, char *errorBuffer, size_
 }
 
 
-bool updater_resolveServerAddress() {
+static bool updater_downloadAndReplaceDllFile(const char *url, char *errorBuffer, size_t errorBufferSize) {
+    std::string newPath = updater_getDllPath("mss32_new.dll");
+    if (!updater_downloadDll(url, newPath.c_str(), errorBuffer, errorBufferSize))
+        return false;
+
+    std::string error;
+    if (!updater_server_replaceFile(newPath.c_str(), &error)) {
+        snprintf(errorBuffer, errorBufferSize, "%s", error.c_str());
+        return false;
+    }
+    return true;
+}
+
+
+/** Called when the DLL is unloaded, the thread would continue in the old code. */
+void updater_unload() {
+    updater_server_unload();
+}
+
+
+static bool updater_resolveServerAddress() {
     // Resolve the Auto-Update server address if not already resolved
-    if (updater_address.type == NA_INIT) 
+    if (updater_server_address.type == NA_INIT)
     {
         Com_DPrintf("Resolving AutoUpdate Server %s...\n", SERVER_UPDATE_URI);
-        if (!NET_StringToAdr(SERVER_UPDATE_URI, &updater_address))
+        if (!NET_StringToAdr(SERVER_UPDATE_URI, &updater_server_address))
         {
             Com_Printf("\nFailed to resolve AutoUpdate server %s.\n", SERVER_UPDATE_URI);
             return false;
         }
 
-        updater_address.port = BigShort(SERVER_UPDATE_PORT); // Swap the port bytes
+        updater_server_address.port = BigShort(SERVER_UPDATE_PORT); // Swap the port bytes
 
-        Com_DPrintf("AutoUpdate resolved to %s\n", NET_AdrToString(updater_address));
+        Com_DPrintf("AutoUpdate resolved to %s\n", NET_AdrToString(updater_server_address));
     }
     return true;
 }
@@ -228,9 +173,12 @@ bool updater_resolveServerAddress() {
 
 
 // Sends the HTTPS update check with the same data as the UDP request (runs on a background thread).
-// If it fails, the UDP request is sent as a fallback.
-static void updater_sendHttpsRequest() {
+// If it fails, the UDP request is sent as a fallback. downloadImages: the pictures of the content are downloaded too.
+// Returns false when a check is already running.
+static bool updater_sendHttpsRequest(bool periodic, bool downloadImages = false) {
     UpdaterHttpsRequest request;
+    request.periodic = periodic;
+    request.downloadImages = downloadImages;
 
     if (dedicated->value.boolean == 0) // Client
     {
@@ -248,13 +196,18 @@ static void updater_sendHttpsRequest() {
         request.hwid2DiffCnt = hwid_changed_count;
         request.hwid2Diff = hwid_changed_diff;
         request.systemInfo = SYS_VERSION_INFO;
+        #if DEBUG
+        if (cl_updateTestFile)
+            request.testResponseFile = cl_updateTestFile->value.string;
+        #endif
     } else {
         request.type = "server";
     }
 
-    if (updater_https_checkForUpdate(request)) {
-        Com_Printf("Auto-Updater: Checking for updates...\n");
-    }
+    if (!updater_https_checkForUpdate(request))
+        return false;
+    Com_Printf("Auto-Updater: Checking for updates...\n");
+    return true;
 }
 
 // This function is called on startup to check for updates
@@ -314,7 +267,7 @@ bool updater_sendRequest() {
 
 
 
-    bool status = NET_OutOfBandPrint(NS_CLIENT, updater_address, udpPayload);
+    bool status = NET_OutOfBandPrint(NS_CLIENT, updater_server_address, udpPayload);
 
     updater_waitingForResponse = true;
     updater_waitingForResponseTime = GetTickCount();
@@ -325,29 +278,8 @@ bool updater_sendRequest() {
 }
 
 
-// This function is called when the game receives a response from the Auto-Update server
-// Original func: 0x0040ef9c CL_UpdateInfoPacket()
-void updater_updatePacketResponse(struct netaddr_s addr)
-{
-    if (updater_address.type == NA_BAD) {
-        Com_DPrintf("Auto-Updater has bad address\n");
-        return;
-    }
-
-    Com_DPrintf("Auto-Updater response from %s\n", NET_AdrToString(addr));
-    
-    if (NET_CompareBaseAdrSigned(&updater_address, &addr))
-    {
-        Com_DPrintf("Received update packet from unexpected IP.\n");
-        return;
-    }
-
-    updater_processResponse(atol(Cmd_Argv(1)), Cmd_Argv(2), Cmd_Argv(3));
-}
-
-
-// Process the update check response (from UDP or HTTPS)
-static void updater_processResponse(int updateAvailable, const char* updateFile, const char* newVersionString)
+/** Process the update check response (from UDP or HTTPS) */
+void updater_processResponse(int updateAvailable, const char* updateFile, const char* newVersionString)
 {
     Com_Printf("-----------------------------------\n");
 
@@ -361,16 +293,7 @@ static void updater_processResponse(int updateAvailable, const char* updateFile,
 
         // Server
         if (dedicated->value.boolean > 0) {
-            Com_Printf("Downloading file '%s'...\n", updateFile);
-            char errorBuffer[1024];
-            bool ok = updater_downloadAndReplaceDllFile(updateFile, errorBuffer, sizeof(errorBuffer));  
-            if (ok) {
-                Com_Printf("Successfully downloaded and replaced file.\n");
-                Com_Printf("The update will take effect after the next server restart.\n");
-            } else {
-                Com_Printf("Failed to download and replace file.\n");
-                Com_Printf("Error: %s\n", errorBuffer);
-            }
+            updater_server_startUpdate(updateFile, newVersionString);
 
         // Client
         } else {
@@ -404,24 +327,29 @@ static void updater_processResponse(int updateAvailable, const char* updateFile,
 // Called on the main thread when the HTTPS update check has finished
 static void updater_processHttpsResult(const UpdaterHttpsResult& result)
 {
-    if (result.ok) {
-        updater_processResponse(result.available, result.url.c_str(), result.version.c_str());
-        return;
+    // Client: events and announcements for the panel of the main menu, changes of the update for the update dialog
+    if (dedicated->value.boolean == 0) {
+        if (result.ok) {
+            // Pictures downloaded with the check are shown together with the text
+            for (const auto* items : { &result.events, &result.announcements }) {
+                for (const UpdaterContentItem& item : *items)
+                    ownerdraw_web_image_add(item.imageUrl.c_str(), item.imageData);
+            }
+            ownerdraw_announcements_setContent(result.events, result.announcements);
+            ownerdraw_release_notes_setChangeList(result.changeList);
+        } else {
+            // The UDP response has no change list
+            ownerdraw_release_notes_setChangeList(std::vector<std::string>());
+        }
     }
 
-    Com_Printf("Auto-Updater: Request failed: %s\n", result.error.c_str());
-
-    // Fallback to the legacy UDP request (the master server logs UDP requests from new versions as HTTPS failures)
-    Com_Printf("Auto-Updater: Trying UDP...\n");
-    updater_sendRequest();
+    updater_server_processHttpsResult(result);
 }
-
-
 
 
 // This function is called when the user confirms the update dialog
 // Original func: 0x0053bc40
-void updater_dialogConfirmed() {
+static void updater_dialogConfirmed() {
     char errorBuffer[1024];
     bool ok = updater_downloadAndReplaceDllFile(cl_updateFiles->value.string, errorBuffer, sizeof(errorBuffer));
     if (ok) {
@@ -429,24 +357,29 @@ void updater_dialogConfirmed() {
         ShellExecute(NULL, "open", EXE_PATH, EXE_COMMAND_LINE, NULL, SW_SHOWNORMAL);
         ExitProcess(0);
     } else {
+        error_report(ERROR_KIND_COD2X_UPDATE, std::string("CoD2x update ") + cl_updateVersion->value.string + " not installed: " + errorBuffer);
         Com_Error(ERR_DROP, "Failed to download and replace file.\n\n%s", errorBuffer);
     }
 }
 
 
 
-void updater_checkForUpdate() {
-    // Server
-    if (dedicated->value.boolean > 0) {
-        // Send the request to the Auto-Update server
-        if (sv_update->value.boolean && sv_running->value.boolean) {
-            updater_sendHttpsRequest();
-        }
-    } else {
-        updater_sendHttpsRequest();
+static void updater_checkForUpdate() {
+    // Client always, server only if there is something to apply
+    if (dedicated->value.boolean == 0 || updater_server_isCheckEnabled()) {
+        updater_sendHttpsRequest(false);
     }
 }
 
+
+/**
+ * Client: the first check, sent by CL_Init where the original game asked its update server - before the renderer is
+ * loaded and the main menu is shown. Loading the game takes a while, the text and the pictures of the main menu are
+ * usually downloaded meanwhile and shown with its first frame. Replaces the call of AutoUpdateServer (0x0041162f).
+ */
+static void updater_startupCheck() {
+    updater_startupCheckSent = updater_sendHttpsRequest(false, true);
+}
 
 /** Called on renderer load (also after vid_restart) */
 void updater_renderer() {
@@ -458,12 +391,15 @@ void updater_frame() {
     // If the forced update is available and player leaves main menu, show error
     if (updater_forcedUpdate && dedicated->value.integer == 0 && clientState > CLIENT_STATE_DISCONNECTED && clientState < CLIENT_STATE_CONNECTED && demo_isPlaying == 0) {
         updater_showForceUpdateDialog();
-    }  
-    
+    }
+
     // If player disconnect (so main menu is opened), check for updates again
     if (clientState != updater_lastClientState && clientState == CLIENT_STATE_DISCONNECTED) {
         updater_waitingForResponseRepeats = 0;
-        updater_checkForUpdate(); // Check for updates again
+        if (updater_startupCheckSent)
+            updater_startupCheckSent = false; // the first main menu, checked by CL_Init
+        else
+            updater_checkForUpdate(); // Check for updates again
     }
 
     // If we opened main menu while we were connected to the server, check for updates
@@ -487,6 +423,13 @@ void updater_frame() {
         updater_processHttpsResult(httpsResult);
     }
 
+    updater_server_frame();
+
+    // Running dedicated server checks for updates regularly
+    if (dedicated->value.boolean > 0 && updater_https_isPeriodicCheckDue() && updater_server_isCheckEnabled()) {
+        updater_sendHttpsRequest(true);
+    }
+
     updater_lastClientState = clientState;
     updater_lastMainMenuClosed = cg.isMainMenuClosed; // Update last main menu closed state
 }
@@ -494,18 +437,27 @@ void updater_frame() {
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void updater_init() {
-    sv_update = Dvar_RegisterBool("sv_update", true, (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    updater_server_init();
+
+    #if DEBUG
+    cl_updateTestFile = Dvar_RegisterString("cl_updateTestFile", "", (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    #endif
+
+    // Backups of instances that were restarted since, a file in use can't be removed
+    files_removeOld(EXE_DIRECTORY_PATH, "mss32_old_", ".dll", UPDATER_SERVER_FILE_MAX_AGE_SECONDS);
 }
 
 /** Called before the entry point is called. Used to patch the memory. */
 void updater_patch() {
 
+    updater_server_patch();
+
     // Hook function that was called when update UDP packet was received from update server
-    patch_call(0x0040ef9c, (unsigned int)&updater_updatePacketResponse);
+    patch_call(0x0040ef9c, (unsigned int)&updater_server_updatePacketResponse);
     // Hook function was was called when user confirm the update dialog (it previously open url)
     patch_jump(0x0053bc40, (unsigned int)&updater_dialogConfirmed);
 
-    // Disable original call to function that sends request to update server
-    patch_nop(0x0041162f, 5);
+    // Original call to function that sends request to update server (CL_Init, before the renderer is loaded)
+    patch_call(0x0041162f, (unsigned int)&updater_startupCheck);
 
 }

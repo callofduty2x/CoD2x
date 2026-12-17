@@ -1,0 +1,42 @@
+// Czech translation of CoD2 decoytrenches.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_RENDEZVOUSBREN
+LANG_CZECH          "Sejdi se s kapitánem Pricem."
+
+REFERENCE           OBJ_RENDEZVOUSDEPOT
+LANG_CZECH          "Sejdi se s kapitánem Pricem poblíž skladiště."
+
+REFERENCE           OBJ_FLAK88
+LANG_CZECH          "Znič protiletadlový kanón."
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_CZECH          "Neutralizuj nepřátelská stanoviště. [zbývá &&1]"
+
+REFERENCE           OBJ_HARDPOINTSDONE
+LANG_CZECH          "Neutralizuj nepřátelská stanoviště."
+
+REFERENCE           OBJ_DOCUMENTS
+LANG_CZECH          "Najdi v bunkru dokumenty nepřítele. [zbývá &&1]"
+
+REFERENCE           OBJ_DOCUMENTSDONE
+LANG_CZECH          "Najdi v bunkru dokumenty nepřítele."
+
+REFERENCE           OBJ_STOCKPILES
+LANG_CZECH          "Znič zásoby munice. [zbývá &&1]"
+
+REFERENCE           OBJ_STOCKPILESDONE
+LANG_CZECH          "Znič zásoby munice."
+
+REFERENCE           OBJ_FUELCACHES
+LANG_CZECH          "Znič barely s palivem. [zbývá &&1]"
+
+REFERENCE           OBJ_FUELCACHESDONE
+LANG_CZECH          "Znič barely s palivem."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_CZECH          "Několik zlatých hvězd na kompasu znamená,\nže si můžeš vybrat, který z daných úkolů splníš nejdříve."
+
+ENDMARKER

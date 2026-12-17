@@ -1,0 +1,15 @@
+// Italian translation of CoD2 pc_patch_1_1.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           UNEXPECTEDDOWNLOADMESSAGE
+LANG_ITALIAN        "Messaggio www download inatteso."
+
+REFERENCE           DOWNLOADDISCONNECTED
+LANG_ITALIAN        "Il client ha interrotto il download dei file."
+
+REFERENCE           SD_OBJECTIVES
+LANG_ITALIAN        "Alleati: distruggi l'obiettivo A o B piazzando esplosivi in una delle due\nposizioni. Asse: proteggi gli obiettivi A e B affinché non vengano\ndistrutti. Se vi sono esplosivi piazzati in una posizione o nell'altra,\n disarmali prima che esplodano.\n"
+
+ENDMARKER

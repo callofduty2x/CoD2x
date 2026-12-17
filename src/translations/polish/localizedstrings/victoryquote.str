@@ -1,0 +1,123 @@
+// Polish translation of CoD2 victoryquote.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           WHEN_YOU_HAVE_TO_KILL
+LANG_POLISH         ""Kiedy musisz zabić człowieka, bycie miłym nic nie kosztuje". (Winston Churchill)"
+
+REFERENCE           BATTLES_ARE_WON_BY_SLAUGHTER
+LANG_POLISH         ""Bitwy wygrywa się zabijaniem i manewrowaniem. Im lepszy generał, tym większą wagę przykłada do manewrowania, a mniejszą do zabijania". (Winston Churchill)"
+
+REFERENCE           HISTORY_WILL_BE_KIND
+LANG_POLISH         ""Historia będzie dla mnie łaskawa, ponieważ zamierzam ją napisać". (Winston Churchill)"
+
+REFERENCE           NOTHING_IN_LIFE_IS_SO
+LANG_POLISH         ""Nic tak nie cieszy jak chwila, gdy do ciebie strzelają bez rezultatu". (Winston Churchill)"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_POLISH         ""Sukces nie oznacza końca, porażka nie jest ostateczna - liczy się odwaga, aby brnąć dalej". (Winston Churchill)"
+
+REFERENCE           WE_SHALL_DEFEND_OUR_ISLAND
+LANG_POLISH         ""Będziemy bronić naszej wyspy za wszelką cenę, będziemy walczyć na plażach, będziemy walczyć na lądowiskach, będziemy walczyć na polach i ulicach, będziemy walczyć na wzgórzach; nigdy się nie poddamy". (Winston Churchill)"
+
+REFERENCE           WHEN_YOU_GET_TO_THE_END
+LANG_POLISH         ""Kiedy dotrzesz do końca liny, zawiąż węzeł i trzymaj się". (Franklin D. Roosevelt)"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_POLISH         ""Prawdziwe i trwałe zwycięstwa osiąga się pokojem, nie wojną". (Ralph Waldo Emerson)"
+
+REFERENCE           A_HERO_IS_NO_BRAVER_THAN
+LANG_POLISH         ""Bohater nie jest odważniejszy niż normalny człowiek, jest tylko odważny pięć minut dłużej". (Ralph Waldo Emerson)"
+
+REFERENCE           OUR_GREATEST_GLORY_IS
+LANG_POLISH         ""Naszą największą zaletą nie jest to, że nigdy nie upadamy, ale to, że zawsze potrafimy się podnieść". (Ralph Waldo Emerson)"
+
+REFERENCE           THE_CHARACTERISTIC_OF
+LANG_POLISH         ""Cechą charakterystyczną bezinteresownego bohaterstwa jest upór. Każdy człowiek ma impulsy, napady i przypływy chojności. Ale kiedy postanowiłeś być wielki, powściągnij się i nie próbuj pogodzić ze światem. Bohaterstwo nie może być pospolite, a pospolitość bohaterska". (Ralph Waldo Emerson)"
+
+REFERENCE           IF_THE_OPPOSITION_DISARMS
+LANG_POLISH         ""Jeśli przeciwnik złoży broń, to dobrze. Jeśli odmówi poddania się, rozbroimy go sami". (Józef Stalin)"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_POLISH         ""Celem wojny nie jest śmierć za ojczyznę, ale sprawienie, aby tamci skurwiele umierali za swoją". (generał George S. Patton)"
+
+REFERENCE           BETTER_TO_FIGHT_FOR_SOMETHING
+LANG_POLISH         ""Lepiej walczyć za coś, niż żyć bez celu". (generał George S. Patton)"
+
+REFERENCE           COURAGE_IS_FEAR_HOLDING
+LANG_POLISH         ""Odwaga to utrzymanie strachu na wodzy o jedną chwilę dłużej". (generał George S. Patton)"
+
+REFERENCE           IF_A_MAN_DOES_HIS_BEST
+LANG_POLISH         ""Jeśli człowiek robi wszystko co w jego mocy, to cóż innego może jeszcze zrobić?" (generał George S. Patton)"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_POLISH         ""Głupotą i błędem jest opłakiwanie poległych. Powinniśmy raczej dziękować Bogu za to, że tacy ludzie żyli". (generał George S. Patton)"
+
+REFERENCE           EVERY_MANS_LIFE_ENDS
+LANG_POLISH         ""Życie każdego człowieka kończy się w ten sam sposób. Tylko to, jak kto żył, i sposób, w jaki umarł, odróżniają go od innych". (Ernest Hemingway)"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_POLISH         ""Wszystkie wojny są wojnami domowymi, ponieważ wszyscy ludzie są braćmi". (Francois Fenelon)"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_POLISH         ""Nigdy nie byłem orędownikiem wojny, chyba że służyła ona pokojowi". (Ulysses S. Grant)"
+
+REFERENCE           WE_HAPPY_FEW_WE_BAND
+LANG_POLISH         ""Nasza szczęśliwa gromada, nasza kompania braci./Bo ten, kto dziś ze mną krew przelewa,/Będzie mi bratem". (William Szekspir 'Król Henryk V')"
+
+REFERENCE           COWARDS_DIE_MANY_TIMES
+LANG_POLISH         ""Tchórze giną wiele razy zanim umrą; odważni zaznają śmierci tylko raz". (William Szekspir 'Juliusz Cezar')"
+
+REFERENCE           NEVER_INTERRUPT_YOUR
+LANG_POLISH         ""Nigdy nie przeszkadzaj przeciwnikowi, kiedy popełnia błąd". (Napoleon Bonaparte)"
+
+REFERENCE           THERE_ARE_ONLY_TWO_FORCES
+LANG_POLISH         ""Na świecie istnieją tylko dwie siły, miecz i duch. Na dłuższą metę duch zawsze pokona miecz". (Napoleon Bonaparte)"
+
+REFERENCE           THERE_WILL_ONE_DAY_SPRING
+LANG_POLISH         ""Kiedyś naukowy umysł stworzy broń o tak przerażającym potencjale, tak potworną, że nawet człowiek, wojownik, który mierzy się z torturami i śmiercią, aby tortury i śmierć zadawać, przerazi się i na zawsze zaniecha wojen". (Thomas A. Edison)"
+
+REFERENCE           THERE_ARE_NO_ATHEISTS
+LANG_POLISH         ""'W okopach nie ma ateistów'" - to nie argument przeciwko ateizmowi, to argument przeciwko okopom". (James Morrow)"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_POLISH         ""Jeśli my nie skończymy z wojną, wojna skończy z nami". (Herbert George Wells)"
+
+REFERENCE           LIVE_AS_BRAVE_MEN_AND
+LANG_POLISH         ""Żyjcie odważnie, a jeśli los się odmieni, stawcie mu czoła z odwagą w sercu". (Cyceron)"
+
+REFERENCE           COURAGE_AND_PERSEVERANCE
+LANG_POLISH         ""Odwaga i przetrwanie mają magiczny talizman, w obliczu którego trudności znikają, a przeszkody rozpływają się w powietrzu". (John Quincy Adams)"
+
+REFERENCE           COURAGE_IS_BEING_SCARED
+LANG_POLISH         ""Odwagą jest być śmiertelnie przerażonym, a mimo to opanować się". (John Wayne)"
+
+REFERENCE           ABOVE_ALL_THINGS_NEVER
+LANG_POLISH         ""Przede wszystkim nigdy się nie bój. Wróg, który zmusza cię do wycofania jest równie przerażony". (Andre Maurois)"
+
+REFERENCE           I_HAVE_NEVER_MADE_BUT
+LANG_POLISH         ""Tylko raz modliłem się do Boga, krótko: 'Panie ośmiesz moich wrogów'. I Bóg mnie wysłuchał". (Voltaire)"
+
+REFERENCE           SAFEGUARDING_THE_RIGHTS
+LANG_POLISH         ""Ochrona praw innych ludzi jest najszlachetniejszym i najpiękniejszym zakończeniem życia człowieka". (Kahlil Gibran 'Głos poety')"
+
+REFERENCE           HE_CONQUERS_WHO_ENDURES
+LANG_POLISH         ""Zwycięża ten, kto przetrwa". (Persjusz)"
+
+REFERENCE           IT_IS_BETTER_TO_DIE_ON
+LANG_POLISH         ""Lepiej umrzeć na nogach, niż żyć na kolanach!" (Emiliano Zapata)"
+
+REFERENCE           YOU_KNOW_THE_REAL_MEANING
+LANG_POLISH         ""Wartość pokoju poznasz tylko wówczas, jeśli doświadczyłeś wojny". (mieszkaniec Kosowa)"
+
+REFERENCE           THOSE_WHO_HAVE_LONG_ENJOYED
+LANG_POLISH         ""Ci, którzy cieszyli się przywilejami tak długo jak my, zapominają, że kiedyś umierali za nie ludzie". (Franklin D. Roosevelt)"
+
+REFERENCE           IN_WAR_THERE_IS_NO_SUBSTITUTE
+LANG_POLISH         ""Na wojnie nie istnieje substytut zwycięstwa". (generał Douglas MacArthur)"
+
+REFERENCE           WAR_IS_A_SERIES_OF_CATASTROPHES
+LANG_POLISH         ""Wojna to seria katastrof składających się na zwycięstwo". (Georges Clemenceau)"
+
+ENDMARKER

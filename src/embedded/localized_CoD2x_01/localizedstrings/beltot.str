@@ -1,0 +1,69 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in Beltot go in this file."
+
+REFERENCE           OBJECTIVE_SECURE
+LANG_FRENCH         "Prenez le contrôle du village de Beltot."
+LANG_GERMAN         "Sichern Sie das Dorf Beltot."
+LANG_ITALIAN        "Ripulisci il villaggio di Beltot."
+LANG_SPANISH        "Asegura el pueblo de Beltot."
+LANG_RUSSIAN        "Проведите патрулирование деревни Бельто."
+LANG_POLISH         "Zajmij wieś Beltot."
+LANG_CZECH          "Zajisti vesnici Beltot."
+LANG_ENGLISH        "Secure the village of Beltot."
+
+REFERENCE           OBJECTIVE_ELIMINATE
+LANG_FRENCH         "Eliminez les servants des mortiers ennemis. [Il en reste &&1]"
+LANG_GERMAN         "Schalten Sie die feindlichen Mörserteams aus [&&1 übrig]."
+LANG_ITALIAN        "Elimina le squadre mortai nemiche. [ancora &&1]"
+LANG_SPANISH        "Elimina los morteros enemigos. [&&1 restantes]"
+LANG_RUSSIAN        "Уничтожьте вражеские минометные расчеты. Осталось: [&&1]."
+LANG_POLISH         "Zlikwiduj obsługę moździerzy. [Zostało: &&1]"
+LANG_CZECH          "Zneškodni obsluhu nepřátelských minometů. [zbývá &&1]"
+LANG_ENGLISH        "Eliminate enemy mortar teams. [&&1 remaining]"
+
+REFERENCE           OBJECTIVE_JOINUP
+LANG_FRENCH         "Allez à la rencontre du Capitaine Price à l'arrière du bâtiment."
+LANG_GERMAN         "Treffen Sie Captain Price an der Rückseite des Gebäudes."
+LANG_ITALIAN        "Raggiungi il capitano Price sul retro dell'edificio."
+LANG_SPANISH        "Reúnete con el capitán Price en la parte posterior del edificio."
+LANG_RUSSIAN        "Найдите капитана Прайса за зданием."
+LANG_POLISH         "Dołącz do kapitana Price'a na tyłach budynku."
+LANG_CZECH          "Ohlaš se u kapitána Price."
+LANG_ENGLISH        "Join Captain Price at the back of the building."
+
+REFERENCE           OBJECTIVE_BRING_TRUCK
+LANG_FRENCH         "Ramenez le camion allemand pour aider au transport des prisonniers."
+LANG_GERMAN         "Bringen Sie den deutschen Laster zurück und transportieren Sie die Gefangenen ab."
+LANG_ITALIAN        "Riporta indietro il camion tedesco per aiutare a trasportare i prigionieri."
+LANG_SPANISH        "Lleva el camión alemán de vuelta para ayudar a transportar a los prisioneros."
+LANG_RUSSIAN        "Привезите сюда немецкий грузовик и помогите перевезти пленных."
+LANG_POLISH         "Sprowadź niemiecką ciężarówkę, aby ułatwić transport więźniów."
+LANG_CZECH          "Přivez německý náklaďák, aby mohli být vězni odvezeni."
+LANG_ENGLISH        "Bring the German truck back to help transport the prisoners."
+
+REFERENCE           MISSIONFAIL_KILLPOW
+LANG_FRENCH         "Il est interdit d'abattre les prisonniers de guerre."
+LANG_GERMAN         "Das Verletzen von Kriegsgefangenen wird nicht toleriert."
+LANG_ITALIAN        "Non sarà tollerato il ferimento dei prigionieri di guerra."
+LANG_SPANISH        "Hacer daño a los prisioneros de guerra es inadmisible."
+LANG_RUSSIAN        "Стрельба по пленникам не останется ненаказанной."
+LANG_POLISH         "Strzelanie do jeńców nie będzie tolerowane."
+LANG_CZECH          "Zraňování válečných zajatců není tolerováno."
+LANG_ENGLISH        "Harming prisoners of war will not be tolerated."
+
+
+ENDMARKER
+
+

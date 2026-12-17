@@ -1,0 +1,21 @@
+// Polish translation of CoD2 beltot.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVE_SECURE
+LANG_POLISH         "Zajmij wieś Beltot."
+
+REFERENCE           OBJECTIVE_ELIMINATE
+LANG_POLISH         "Zlikwiduj obsługę moździerzy. [Zostało: &&1]"
+
+REFERENCE           OBJECTIVE_JOINUP
+LANG_POLISH         "Dołącz do kapitana Price'a na tyłach budynku."
+
+REFERENCE           OBJECTIVE_BRING_TRUCK
+LANG_POLISH         "Sprowadź niemiecką ciężarówkę, aby ułatwić transport więźniów."
+
+REFERENCE           MISSIONFAIL_KILLPOW
+LANG_POLISH         "Strzelanie do jeńców nie będzie tolerowane."
+
+ENDMARKER

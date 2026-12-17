@@ -1,0 +1,25 @@
+#include "ui/menudef.h"
+#include "ui_mp/cod2x_options.h"
+
+// CoD2x: the Options menu of the multiplayer, in place of the Options (ui_mp/options.menu with the pages of ui/, shared with
+// the single player) and the Multiplayer Options of the game. Tabs in the top bar, the sections of a tab under them:
+//   Game        General, Player Name                                (cod2x_options_game.menu)
+//   Controls    Look, Move, Shoot, Interact                         (cod2x_options_controls.menu)
+//   Interface   HUD, Layout, Colors                                 (cod2x_options_interface.menu)
+//   Graphics    Display, Filmtweaks, Quality, Textures, Performance (cod2x_options_graphics.menu)
+//   Audio                                                           (cod2x_options_audio.menu)
+// The frame (title, tabs, description, preview) is the menu options_multi (cod2x_options_frame.menu), each section is a menu
+// of its own; the popup of the color picker is in cod2x_options_popups.menu. The macros of the rows are in
+// ui_mp/cod2x_options.h. This file is loaded by ui_mp/menus.txt of the game, the others are included. Also here: the
+// buttons of Find Best Settings over the game (cod2x_fpstune.menu, the command fpstune).
+
+{
+#include "ui_mp/cod2x_options_frame.menu"
+#include "ui_mp/cod2x_options_game.menu"
+#include "ui_mp/cod2x_options_controls.menu"
+#include "ui_mp/cod2x_options_interface.menu"
+#include "ui_mp/cod2x_options_graphics.menu"
+#include "ui_mp/cod2x_options_audio.menu"
+#include "ui_mp/cod2x_options_popups.menu"
+#include "ui_mp/cod2x_fpstune.menu"
+}

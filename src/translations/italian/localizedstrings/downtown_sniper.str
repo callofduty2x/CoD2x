@@ -1,0 +1,30 @@
+// Italian translation of CoD2 downtown_sniper.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_SECURE
+LANG_ITALIAN        "Ripulisci l'ala ovest del municipio."
+
+REFERENCE           OBJ_PICKUP
+LANG_ITALIAN        "Raccogli il fucile di precisione."
+
+REFERENCE           OBJ_KILL
+LANG_ITALIAN        "Uccidi il cecchino nemico."
+
+REFERENCE           OBJ_REPULSE
+LANG_ITALIAN        "Respingi gli attacchi nemici. [ancora &&1]"
+
+REFERENCE           OBJ_REPULSEDONE
+LANG_ITALIAN        "Respingi gli attacchi nemici."
+
+REFERENCE           OBJ_PANZER
+LANG_ITALIAN        "Trova un lanciarazzi Panzerschreck."
+
+REFERENCE           OBJ_HALFTRACK
+LANG_ITALIAN        "Distruggi il semicingolato con il lanciarazzi Panzerschreck."
+
+REFERENCE           OBJ_RESISTANCE
+LANG_ITALIAN        "Elimina la resistenza nemica superstite."
+
+ENDMARKER

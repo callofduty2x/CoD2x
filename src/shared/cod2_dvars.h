@@ -10,6 +10,10 @@
 #define net_lanauthorize (*((dvar_s**)( ADDR(0x00c8fb14, 0x081fa514) )))
 #define showpackets (*((dvar_s**)( ADDR(0x00c84ae8, 0x081fa500) )))
 #define dvars_count (*((int*)( ADDR(0x00c5c584, 0x085abe08) )))
+#if COD2X_WIN32
+    // Flags of the dvars changed since they were cleared (DVAR_USERINFO: CL_CheckUserinfo sends the userinfo to the server)
+    #define cvar_modifiedFlags (*((int32_t*)0x00c5c580))
+#endif
 
 
 enum dvarFlags_e : uint16_t
@@ -115,6 +119,12 @@ inline dvar_t* Dvar_RegisterString(const char* name, const char* value, enum dva
 inline dvar_t* Dvar_RegisterEnum(const char* name, const char** value, int defaultIndex, enum dvarFlags_e flags) {
     return ((dvar_t* (__cdecl*)(const char*, const char**, int, unsigned short))ADDR(0x004383a0, 0x080b4292))(name, value, defaultIndex, flags);
 }
+// Registers a cvar of two numbers ("5 150"), both limited by min and max; an existing cvar (a text of the config) gets the type
+// 00438180    struct dvar_s* Dvar_RegisterVec2(char* name, float x, float y, float min, float max, int16_t flags)
+inline dvar_t* Dvar_RegisterVec2(const char *name, float x, float y, float min, float max, unsigned short flags) {
+    return ((dvar_t* (__cdecl*)(const char*, float, float, float, float, unsigned short))ADDR(0x00438180, 0x080b40de))
+        (name, x, y, min, max, flags);
+}
 inline dvar_t* Dvar_RegisterVec3(const char *name, float x, float y, float z, float min, float max, unsigned short flags) {
     return ((dvar_t* (__cdecl*)(const char*, float, float, float, float, float, unsigned short))ADDR(0x00438210, 0x080b4148))
         (name, x, y, z, min, max, flags);
@@ -153,9 +163,46 @@ inline dvar_t* Dvar_GetDvarByName(const char* name) {
     return ((dvar_t* (__cdecl*)(const char*))ADDR(0x004373a0, 0x080b2e54))(name);
 }
 
+#if COD2X_WIN32
+// The value of the cvar as a text (Dvar_ValueToString: a va() buffer or a constant string - copy it before the next
+// engine call), "" when the cvar does not exist. Windows only.
+// 004375f0    char* Dvar_GetValue_String_Safe(char* name)
+inline const char* Dvar_GetValue_String_Safe(const char* name) {
+    return ((const char* (__cdecl*)(const char*))0x004375f0)(name);
+}
+#endif
+
+// Sets the cvar from a text converted to the type of the cvar ("1", "0.5", "5 150", the name of an enum value - an
+// unknown one prints an error and sets the default). The menus use source 0.
+// 00438cf0    int32_t Dvar_SetFromStringFromSource(struct dvar_s* dvar @ esi, char* string, int32_t source)
+inline void Dvar_SetFromStringFromSource(struct dvar_s* dvar, const char* string, int source) {
+    ASM_CALL(RETURN_VOID, ADDR(0x00438cf0, 0x080b4ada), WL(2, 3), WL(ESI, PUSH)(dvar), PUSH(string), PUSH(source));
+}
+
+#if COD2X_WIN32
+// Sets the cvar of the name from a text (Dvar_SetFromStringFromSource with source 0); a cvar that does not exist is
+// registered as a text cvar with the flag DVAR_EXTERNAL. Windows only.
+// 00439150    struct dvar_s* Dvar_SetFromStringByName(char* name, char* string)
+inline void Dvar_SetFromStringByName(const char* name, const char* string) {
+    ((void (__cdecl*)(const char*, const char*))0x00439150)(name, string);
+}
+
+// Windows only.
 inline void Dvar_StringToColor(struct dvar_s* dvar, float (*vec4)[4]) {
     ASM_CALL(RETURN_VOID, 0x00437640, 0, EAX(dvar), EDI(vec4));
 }
+
+// Formats a value of the dvar's type as text: bool "0" / "1", int "%i", float / vectors "%g", enum its string,
+// string the value itself, color its components. Returns a va() buffer (overwritten by later va() calls) or a
+// constant string - copy it before the next engine call. Windows only.
+// 00435fc0    char* Dvar_ValueToString(struct dvar_s* dvar @ ecx, int32_t value)
+inline const char* Dvar_ValueToString(struct dvar_s* dvar, dvarValue_t value) {
+    const char* ret;
+    int32_t raw = value.integer;
+    ASM_CALL(RETURN(ret), 0x00435fc0, 1, ECX(dvar), PUSH(raw));
+    return ret;
+}
+#endif // COD2X_WIN32
 
 
 #endif

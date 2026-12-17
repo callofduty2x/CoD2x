@@ -1,0 +1,109 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in trainyard go in this file."
+
+REFERENCE           OBJ_REGROUP
+LANG_FRENCH         "Rejoignez la seconde section au dépôt ferroviaire."
+LANG_GERMAN         "Treffen Sie sich am Bahngelände mit dem zweiten Trupp."
+LANG_ITALIAN        "Raggiungi la seconda squadra alla stazione ferroviaria."
+LANG_SPANISH        "Reúnete con el segundo pelotón en la estación."
+LANG_RUSSIAN        "Найдите второй отряд на территории депо."
+LANG_POLISH         "Dołącz do drugiej drużyny na stacji."
+LANG_CZECH          "Přeskup se s druhým oddílem u vlakového nádraží."
+LANG_ENGLISH        "Regroup with second squad at the trainyard."
+
+REFERENCE           OBJ_CAPTUREHQ
+LANG_FRENCH         "Capturez le Q.G. ennemi dans le bâtiment principal de la gare."
+LANG_GERMAN         "Nehmen Sie das feindliche Hauptquartier im Bahngebäude ein."
+LANG_ITALIAN        "Conquista il centro di comando nemico nella stazione."
+LANG_SPANISH        "Toma el CG enemigo de la comisaría."
+LANG_RUSSIAN        "Захватите вражеский штаб в здании вокзала."
+LANG_POLISH         "Zajmij sztab wroga w budynku dworca."
+LANG_CZECH          "Obsaď nepřátelské velitelství na vlakové stanici."
+LANG_ENGLISH        "Capture the enemy HQ in the Station House."
+
+REFERENCE           OBJ_DEFENDHQ
+LANG_FRENCH         "Défendez le bâtiment principal de la gare."
+LANG_GERMAN         "Verteidigen Sie das Bahngebäude."
+LANG_ITALIAN        "Difendi la stazione."
+LANG_SPANISH        "Defiende la comisaría."
+LANG_RUSSIAN        "Защитите здание вокзала."
+LANG_POLISH         "Broń budynku dworca."
+LANG_CZECH          "Ubraň vlakovou stanici."
+LANG_ENGLISH        "Defend the Station House."
+
+REFERENCE           OBJ_DESTROYTANK
+LANG_FRENCH         "Utilisez vos charges adhésives pour détruire le char allemand."
+LANG_GERMAN         "Benutzen Sie Ihre Haftbomben, um den feindlichen Panzer zu zerstören."
+LANG_ITALIAN        "Usa le bombe adesive per distruggere i carri nemici."
+LANG_SPANISH        "Utiliza las bombas adhesivas para destruir el tanque enemigo."
+LANG_RUSSIAN        "Уничтожьте вражеский танк с помощью магнитных мин."
+LANG_POLISH         "Użyj lepkich bomb do zniszczenia czołgu."
+LANG_CZECH          "Použij nálože ke zničení nepřátelských tanků."
+LANG_ENGLISH        "Use your sticky bombs to destroy the enemy tank."
+
+REFERENCE           OBJ_HARDPOINT1
+LANG_FRENCH         "Nettoyez les dépôts ennemis."
+LANG_GERMAN         "Räumen Sie die feindlichen Vorratslager."
+LANG_ITALIAN        "Ripulisci i depositi di rifornimenti sospetti dei nemici."
+LANG_SPANISH        "Despeja los posibles depósitos de suministros enemigos."
+LANG_RUSSIAN        "Зачистите вражеские склады снабжения."
+LANG_POLISH         "Oczyść prawdopodobne magazyny nieprzyjaciela."
+LANG_CZECH          "Vyčisti podezřelé nepřátelské zásoby munice."
+LANG_ENGLISH        "Clear the suspected enemy supply dumps."
+
+REFERENCE           OBJ_HARDPOINT2
+LANG_FRENCH         "Détruisez la position ennemie avancée."
+LANG_GERMAN         "Eliminieren Sie die vordere feindliche Position."
+LANG_ITALIAN        "Elimina la postazione nemica avanzata."
+LANG_SPANISH        "Elimina la posición de vanguardia enemiga."
+LANG_RUSSIAN        "Уничтожьте передовую оборонительную позицию врага."
+LANG_POLISH         "Zlikwiduj wysunięte pozycje wroga."
+LANG_CZECH          "Zneškodni nepřátelské předsunuté stanoviště."
+LANG_ENGLISH        "Eliminate the enemy forward position."
+
+REFERENCE           OBJ_HARDPOINT3
+LANG_FRENCH         "Détruisez le nid de mitrailleuse ennemi."
+LANG_GERMAN         "Eliminieren Sie die feindliche Maschinengewehr-Stellung."
+LANG_ITALIAN        "Elimina la postazione d'artiglieria nemica."
+LANG_SPANISH        "Elimina la posición de ametralladora enemiga."
+LANG_RUSSIAN        "Уничтожьте вражеский пулеметный расчет."
+LANG_POLISH         "Zlikwiduj stanowisko karabinu maszynowego."
+LANG_CZECH          "Zneškodni nepřátelský kulometný palpost."
+LANG_ENGLISH        "Eliminate the enemy machine gun position."
+
+REFERENCE           OBJ_RENDEZVOUS
+LANG_FRENCH         "Rejoignez vos camarades."
+LANG_GERMAN         "Stoßen Sie zu Ihren Genossen."
+LANG_ITALIAN        "Raggiungi i tuoi compagni."
+LANG_SPANISH        "Reúnete con tus camaradas."
+LANG_RUSSIAN        "Встретьтесь со своими товарищами."
+LANG_POLISH         "Dołącz do swoich towarzyszy."
+LANG_CZECH          "Setkej se se svými soudruhy."
+LANG_ENGLISH        "Rendezvous with your comrades."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_FRENCH         "Plusieurs étoiles dorées sur la boussole indiquent que vous pouvez choisir l'itinéraire que vous suivrez pour atteindre ces objectifs."
+LANG_GERMAN         "Mehrere goldene Markierungen auf dem Kompass bedeuten, dass Sie die Ziele in beliebiger Reihenfolge erfüllen können."
+LANG_ITALIAN        "Più indicatori dorati sulla bussola indicano che è possibile scegliere percorsi differenti per completare questi obiettivi."
+LANG_SPANISH        "Varios marcadores dorados en la brújula significan que puedes elegir el camino que quieras para cumplir esos objetivos."
+LANG_RUSSIAN        "Если на компасе несколько золотых звезд, порядок выполнения заданий может быть любым."
+LANG_POLISH         "Wiele złotych gwiazdek na kompasie oznacza, że możesz wybrać kolejność realizacji zadań. "
+LANG_CZECH          "Několik zlatých hvězd na kompasu znamená,\nže si můžeš vybrat, který z daných úkolů splníš nejdříve."
+LANG_ENGLISH        "Multiple gold markers on the compass means you can choose your path to complete these objectives."
+
+
+ENDMARKER
+
+

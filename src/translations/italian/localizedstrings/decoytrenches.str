@@ -1,0 +1,42 @@
+// Italian translation of CoD2 decoytrenches.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_RENDEZVOUSBREN
+LANG_ITALIAN        "Incontrati con il capitano Price al punto di ritrovo."
+
+REFERENCE           OBJ_RENDEZVOUSDEPOT
+LANG_ITALIAN        "Incontrati con il capitano Price presso il deposito."
+
+REFERENCE           OBJ_FLAK88
+LANG_ITALIAN        "Distruggi il cannone antiaereo."
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_ITALIAN        "Neutralizza le postazioni nemiche. [ancora &&1]"
+
+REFERENCE           OBJ_HARDPOINTSDONE
+LANG_ITALIAN        "Neutralizza le postazioni nemiche."
+
+REFERENCE           OBJ_DOCUMENTS
+LANG_ITALIAN        "Ispeziona il bunker alla ricerca di documenti del nemico. [ancora &&1]"
+
+REFERENCE           OBJ_DOCUMENTSDONE
+LANG_ITALIAN        "Ispeziona il bunker alla ricerca di documenti del nemico."
+
+REFERENCE           OBJ_STOCKPILES
+LANG_ITALIAN        "Distruggi le munizioni. [ancora &&1]"
+
+REFERENCE           OBJ_STOCKPILESDONE
+LANG_ITALIAN        "Distruggi le munizioni."
+
+REFERENCE           OBJ_FUELCACHES
+LANG_ITALIAN        "Distruggi i serbatoi di carburante. [ancora &&1]"
+
+REFERENCE           OBJ_FUELCACHESDONE
+LANG_ITALIAN        "Distruggi i serbatoi di carburante."
+
+REFERENCE           HINT_NONLINEAR1
+LANG_ITALIAN        "Più stelle dorate sulla bussola indicano che è possibile scegliere percorsi differenti per completare questi obiettivi."
+
+ENDMARKER

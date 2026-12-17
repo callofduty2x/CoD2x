@@ -1,0 +1,33 @@
+// Russian translation of CoD2 duhoc_defend.str: the texts of the official Russian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_RUSSIAN        "Защитите южную заставу."
+
+REFERENCE           OBJ_1B
+LANG_RUSSIAN        "Защитите западную заставу."
+
+REFERENCE           OBJ_2
+LANG_RUSSIAN        "Отступайте в сад и отстреливайтесь."
+
+REFERENCE           OBJ_3
+LANG_RUSSIAN        "Отступите на второй этаж и обеспечьте прикрытие пулеметным огнем."
+
+REFERENCE           OBJ_4
+LANG_RUSSIAN        "Отступайте и защищайте Пуэнт-дю-Хок."
+
+REFERENCE           OBJ_5
+LANG_RUSSIAN        "Защищайте Пуэнт-дю-Хок до прибытия подкрепления."
+
+REFERENCE           OBJ_6
+LANG_RUSSIAN        "Дайте сигнал союзникам зеленым дымом."
+
+REFERENCE           SMOKE_REMINDER
+LANG_RUSSIAN        "Поднимитесь на крышу бункера и установите зеленую дымовую шашку."
+
+REFERENCE           TIMER
+LANG_RUSSIAN        "Подкрепления: "
+
+ENDMARKER

@@ -1,0 +1,54 @@
+// Italian translation of CoD2 toujane.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           ALLIED_TANK_2
+LANG_ITALIAN        "Vendetta di Bazza"
+
+REFERENCE           ALLIED_TANK_3
+LANG_ITALIAN        "Stormo di corvi"
+
+REFERENCE           OBJ_HARDPOINTS
+LANG_ITALIAN        "Trova il punto d'osservazione nemico."
+
+REFERENCE           OBJ_OP
+LANG_ITALIAN        "Conquista il punto d'osservazione nemico."
+
+REFERENCE           OBJ_FLAKCREWS
+LANG_ITALIAN        "Elimina le squadre Flak 88. [ancora &&1]"
+
+REFERENCE           OBJ_FLAKCREWS_DONE
+LANG_ITALIAN        "Elimina le squadre Flak 88."
+
+REFERENCE           OBJ_MOSQUE
+LANG_ITALIAN        "Cattura la moschea."
+
+REFERENCE           OBJ_REGROUPBALCONY
+LANG_ITALIAN        "Raggiungi il balcone della moschea."
+
+REFERENCE           OBJ_DEFEND
+LANG_ITALIAN        "Difendi la moschea."
+
+REFERENCE           OBJ_PANZERSCHRECK
+LANG_ITALIAN        "Raccogli un'arma anticarro Panzerschreck."
+
+REFERENCE           OBJ_TANKS
+LANG_ITALIAN        "Distruggi i carri nemici. [ancora &&1]"
+
+REFERENCE           OBJ_TANKS_DONE
+LANG_ITALIAN        "Distruggi i carri nemici."
+
+REFERENCE           HINT_USE_PANZERSCHRECK
+LANG_ITALIAN        "Trova un'arma anticarro Panzerschreck."
+
+REFERENCE           HINT_AMMO_PANZERSCHRECK
+LANG_ITALIAN        "Raccogli altri Panzerschreck per recuperare altre munizioni."
+
+REFERENCE           HINT_STAR
+LANG_ITALIAN        "La posizione del tuo obiettivo attuale è\nsegnalata sulla tua bussola da una stella dorata."
+
+REFERENCE           HINT_NONLINEAR
+LANG_ITALIAN        "Più stelle dorate sulla bussola indicano che è possibile\nscegliere percorsi differenti per completare questi obiettivi."
+
+ENDMARKER

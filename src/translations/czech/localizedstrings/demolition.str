@@ -1,0 +1,51 @@
+// Czech translation of CoD2 demolition.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_CZECH          "Setkej se s obrannou linií na ulici Solechnaya."
+
+REFERENCE           OBJ_2
+LANG_CZECH          "Odraz německý útok."
+
+REFERENCE           OBJ_3
+LANG_CZECH          "Vyčisti německé stanoviště na protější straně."
+
+REFERENCE           OBJ_4
+LANG_CZECH          "Ohlas se poručíku Leonovi."
+
+REFERENCE           OBJ_5
+LANG_CZECH          "Získej od ženistů nálože ."
+
+REFERENCE           OBJ_6A
+LANG_CZECH          "Umísti nálože v budovách."
+
+REFERENCE           OBJ_6
+LANG_CZECH          "Umísti nálože v budovách. [zbývá &&1]"
+
+REFERENCE           OBJ_7
+LANG_CZECH          "Skryj se v bezpečné vzdálenosti."
+
+REFERENCE           OBJ_HINT_COMMISSAR
+LANG_CZECH          "Tvůj úkol je označen žlutou hvězdou na kompasu."
+
+REFERENCE           OBJ_HINT_GET_EXPLOSIVES
+LANG_CZECH          "Získej výbušniny od ženistů, označuje je žlutá hvězda na kompasu."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES
+LANG_CZECH          "Umísti výbušniny dle zadaných úkolů - žluté hvězdy na kompase."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_PLURAL
+LANG_CZECH          "Tyto výbušniny nejsou tvým úkolem. Žlutá hvězda na kompasu označuje tvůj úkol."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_SINGULAR
+LANG_CZECH          "Tyto výbušniny nejsou tvým úkolem. Žlutá hvězda na kompasu označuje tvoje úkoly."
+
+REFERENCE           OBJ_HINT_HEIGHT_BELOW
+LANG_CZECH          "Někdy se tvé úkoly nacházejí v podzemí - tam, kde jsou označeny hvězdou."
+
+REFERENCE           OBJ_HINT_HEIGHT_ABOVE
+LANG_CZECH          "Někdy se tvé úkoly nacházejí v patře - tam, kde jsou označeny hvězdou."
+
+ENDMARKER

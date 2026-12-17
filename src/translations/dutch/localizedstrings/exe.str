@@ -1,0 +1,405 @@
+// Dutch translation of CoD2 exe.str for CoD2x (loc_textLanguage dutch). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_DUTCH          "Server is vol."
+
+REFERENCE           KEYWAIT
+LANG_DUTCH          "Wachten op nieuwe toets. Druk op ESCAPE om te annuleren of BACKSPACE om te wissen"
+
+REFERENCE           KEYCHANGE
+LANG_DUTCH          "Druk op ENTER of KLIK om te wijzigen"
+
+REFERENCE           YES
+LANG_DUTCH          "Ja"
+
+REFERENCE           NO
+LANG_DUTCH          "Nee"
+
+REFERENCE           ALL
+LANG_DUTCH          "Alle"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_DUTCH          "Wachten op antwoord van de masterserver"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_DUTCH          "Info ophalen van &&1 servers (ESC om te annuleren)"
+
+REFERENCE           REFRESHTIME
+LANG_DUTCH          "Vernieuwd om: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_DUTCH          "De sleutelcode lijkt geldig te zijn."
+
+REFERENCE           CDKEYINVALID
+LANG_DUTCH          "De sleutelcode lijkt niet geldig te zijn."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_DUTCH          "Het laatst opgeslagen spel lijkt verwijderd te zijn. Laad een ander opgeslagen spel via het menu Spel laden, of start een nieuw spel."
+
+REFERENCE           FAVORITELISTFULL
+LANG_DUTCH          "Favorietenlijst is vol."
+
+REFERENCE           FAVORITEADDED
+LANG_DUTCH          "Server aan favorieten toegevoegd."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_DUTCH          "Update downloaden: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_DUTCH          "Verbinden met &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_DUTCH          "Wachten op verbinding...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_DUTCH          "Wachten op challenge...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_DUTCH          "Wachten op spelstatus..."
+
+REFERENCE           SAYTEAM
+LANG_DUTCH          "Teamchat"
+
+REFERENCE           SAY
+LANG_DUTCH          "Chat"
+
+REFERENCE           GAMESAVED
+LANG_DUTCH          "Spel opgeslagen"
+
+REFERENCE           PLAYERKICKED
+LANG_DUTCH          "Speler gekickt."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_DUTCH          "De host kan niet worden gekickt."
+
+REFERENCE           SERVERKILLED
+LANG_DUTCH          "Server beëindigd."
+
+REFERENCE           SERVERQUIT
+LANG_DUTCH          "Server afgesloten"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_DUTCH          "Client moest de verbinding met zijn eigen lokale server verbreken."
+
+REFERENCE           ENDOFGAME
+LANG_DUTCH          "einde van het spel"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_DUTCH          "Server had geen cd"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_DUTCH          "Server wordt herstart omdat de tijdteller vol is"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_DUTCH          "Server wordt herstart omdat &&1 vol is."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_DUTCH          "Ongeldige download van de updateserver"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_DUTCH          "Kan &&1 niet downloaden omdat automatisch downloaden uitgeschakeld is bij de client.\n\nJe moet dit bestand ergens anders vandaan halen voordat je met deze server kunt verbinden, of zet automatisch downloaden op Ja in je instellingen."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_DUTCH          "Kan IWD-spelbestand &&1 niet automatisch downloaden."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_DUTCH          "Kan &&1 niet downloaden omdat automatisch downloaden uitgeschakeld is op de server.\n\nJe moet dit bestand ergens anders vandaan halen voordat je met deze pure server kunt verbinden."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_DUTCH          "Kan &&1 niet downloaden omdat automatisch downloaden uitgeschakeld is op de server.\n\nZet automatisch downloaden op Nee in je instellingen; als je het bestand wel hebt, kun je misschien verbinden."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_DUTCH          "Bestand &&1 niet gevonden op de server voor automatisch downloaden."
+
+REFERENCE           DISCONNECTED
+LANG_DUTCH          "Spelsessie niet meer beschikbaar"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_DUTCH          "Gewijzigde client gedetecteerd. Ongeldige .IWD-bestanden gebruikt!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_DUTCH          "Betrouwbare commando's verloren"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_DUTCH          "Kan pure client niet valideren!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_DUTCH          "Overloop van servercommando's"
+
+REFERENCE           TIMEDOUT
+LANG_DUTCH          "Time-out"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_DUTCH          "Overloop van serverberichten"
+
+REFERENCE           LOCAL
+LANG_DUTCH          "Lokaal"
+
+REFERENCE           FAVORITES
+LANG_DUTCH          "Favorieten"
+
+REFERENCE           NETSOURCE
+LANG_DUTCH          "Bron:     &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_DUTCH          "(geen opgeslagen spellen)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_DUTCH          "Wachten op autorisatie van de sleutelcode"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_DUTCH          "Verbinding met server verbroken - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_DUTCH          "Verbinding met server verbroken"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_DUTCH          "Initialisatie van het Miles Sound System mislukt.\nHet spel werkt niet goed zonder geluid.\nZorg dat je de nieuwste drivers voor je geluidskaart en DirectX hebt geïnstalleerd."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_DUTCH          "Kan &&1 niet laden"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_DUTCH          "Zorg dat Call of Duty vanuit de juiste map wordt gestart."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_DUTCH          "Onvoldoende geheugen."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_DUTCH          "Kan geen &&1 MB voor hunkdata reserveren."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_DUTCH          "Kan OpenGL niet laden.  Zorg dat je de nieuwste drivers voor je videokaart hebt van de website van de fabrikant."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_DUTCH          "Kan geen vensterklasse registreren. Dit is een fout van Microsoft Windows(TM). Mogelijk moet je de computer herstarten."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_DUTCH          "Kan geen venster maken. Dit is een fout van Microsoft Windows(TM). Mogelijk moet je de computer herstarten."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_DUTCH          "Installeer de nieuwste drivers voor je videokaart en verwijder eerst de oude drivers.  Als je al de nieuwste drivers hebt, verwijder ze dan volledig en installeer ze opnieuw.  Dit lost de meeste problemen op.  Als het spel daarna nog steeds niet werkt, heeft je videokaart misschien niet de minimaal vereiste functies.  Raadpleeg de readme voor meer informatie, waaronder een lijst met ondersteunde videokaarten."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_DUTCH          "Je videokaart lijkt een of meer functies te missen die nodig zijn om Call of Duty te spelen."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_DUTCH          "OpenGL 1.3-multitexture gevonden, maar initialisatie mislukt."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_DUTCH          "OpenGL 1.3-multitexture gevonden, maar meerdere textures zijn niet toegestaan."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_DUTCH          "GL_ARB_multitexture gevonden, maar initialisatie mislukt."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_DUTCH          "GL_ARB_multitexture gevonden, maar meerdere textures zijn niet toegestaan."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_DUTCH          "Je versie van Microsoft Windows(TM) ondersteunt Call of Duty niet."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_DUTCH          "Kan refresh niet initialiseren"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_DUTCH          "Fout bij lezen van journaalbestand"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_DUTCH          "Fout bij schrijven naar journaalbestand"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_DUTCH          "&&1 niet gevonden."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_DUTCH          "Kan niet configureren:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_DUTCH          "Bestand hunkusage.dat is beschadigd."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_DUTCH          "Kan &&1 niet maken."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_DUTCH          "Kan niet schrijven naar &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_DUTCH          "Kan niet schrijven naar hunkusage.dat, controleer of de schijf vol is."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_DUTCH          "Overloop van clientcommando's"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_DUTCH          "Een betrouwbaar commando is weggevallen."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_DUTCH          "Commando opgevraagd dat niet is ontvangen."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_DUTCH          "Sleutelcode is niet geldig.\nVoer je sleutelcode in via het menu Multiplayer-opties/Sleutelcode invoeren en probeer opnieuw met de server te verbinden."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_DUTCH          "Map &&1 heeft het verkeerde versienummer."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_DUTCH          "moet zijn"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_DUTCH          "Ongeldige spelmap"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_DUTCH          "Spelcode(&&1) niet geslaagd voor pure-servercontrole"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_DUTCH          "Kan proces niet starten: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_DUTCH          "Kan url niet openen: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_DUTCH          "Server fataal gecrasht:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_DUTCH          "Sleutelcode is in gebruik. Probeer later opnieuw te verbinden."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_DUTCH          "Server is geen demoserver."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_DUTCH          "Server heeft een andere versie:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_DUTCH          "Geen of ongeldige challenge voor adres."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_DUTCH          "Server is alleen voor spelers met een hoge ping."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_DUTCH          "Server is alleen voor spelers met een lage ping."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_DUTCH          "Verbinding met server verbroken"
+
+REFERENCE           MONTH_ABV_MARCH
+LANG_DUTCH          "Mrt"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_DUTCH          "Mei"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_DUTCH          "Okt"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_DUTCH          "Servernaam"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_DUTCH          "IP-adres"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_DUTCH          "Spelnaam"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_DUTCH          "Spelmodus"
+
+REFERENCE           SV_INFO_VERSION
+LANG_DUTCH          "Versie"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_DUTCH          "Protocolversie"
+
+REFERENCE           SV_INFO_NUM
+LANG_DUTCH          "nr"
+
+REFERENCE           SV_INFO_NAME
+LANG_DUTCH          "naam"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_DUTCH          "Max. ping"
+
+REFERENCE           SV_INFO_MINPING
+LANG_DUTCH          "Min. ping"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_DUTCH          "Max. rate"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_DUTCH          "Floodbeveiliging"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_DUTCH          "Anoniem toestaan"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_DUTCH          "Max. clients"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_DUTCH          "Privéclients"
+
+REFERENCE           HOURS
+LANG_DUTCH          "u"
+
+REFERENCE           SECONDS
+LANG_DUTCH          "s"
+
+REFERENCE           DOWNLOADING
+LANG_DUTCH          "Downloaden:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_DUTCH          "Geschatte resterende tijd:"
+
+REFERENCE           TRANS_RATE
+LANG_DUTCH          "Overdrachtssnelheid:"
+
+REFERENCE           ESTIMATING
+LANG_DUTCH          "schatten"
+
+REFERENCE           OF
+LANG_DUTCH          "van"
+
+REFERENCE           COPIED
+LANG_DUTCH          "gekopieerd"
+
+REFERENCE           BADSERVERADDRESS
+LANG_DUTCH          "Ongeldig serveradres."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_DUTCH          "Ongeldige sleutelcode."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_DUTCH          "Time-out bij verbinding met server."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_DUTCH          "Met wachtwoord"
+
+REFERENCE           FAVORITEINLIST
+LANG_DUTCH          "Deze server staat al bij je favorieten."
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_DUTCH          "Servernaam is leeg."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_DUTCH          "Serveradres is leeg."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_DUTCH          "Anti-lag"
+
+REFERENCE           SV_INFO_VOICE
+LANG_DUTCH          "Voicechat"
+
+REFERENCE           TRANSMITERROR
+LANG_DUTCH          "Verbinding verbroken door een overdrachtsfout"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_DUTCH          "Checkpoint bereikt"
+
+REFERENCE           HOSTUNREACH
+LANG_DUTCH          "Host reageert niet"
+
+REFERENCE           MATCHENDED
+LANG_DUTCH          "De wedstrijd is afgelopen"
+
+REFERENCE           LOSTCONNECTION
+LANG_DUTCH          "Netwerkverbinding verbroken"
+
+ENDMARKER

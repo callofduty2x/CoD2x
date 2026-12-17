@@ -36,6 +36,15 @@ class HttpClient {
     // Headers used in every request
     std::vector<std::string> headers = {};
 
+    // downloadFile: called with the Location header instead of onDone if the response is a redirect.
+    // Without it a redirect is reported as an error.
+    std::function<void(const std::string& location)> onRedirect;
+
+    // get / post / request: for a url that is not trusted (it comes from a game server). The request is refused
+    // when the host resolves to an address of a local network, see is_public_address. Check the url itself with
+    // is_public_url before.
+    bool publicOnly = false;
+
 
     HttpClient() {
         mg_log_set(MG_LL_NONE);
@@ -46,16 +55,32 @@ class HttpClient {
         mg_mgr_free(&mgr);
     }
 
+    // Processes the events of the connections (callbacks run inside). A call from a callback - a request started in
+    // onDone / onError and polled at once - does nothing: a nested mg_mgr_poll frees the connection the outer poll is
+    // still handling (crash). The outer poll, or the next one, processes the new request.
     void poll(int wait_time_ms = 0) {
+        if (polling)
+            return;
+        polling = true;
         mg_mgr_poll(&mgr, wait_time_ms);
+        polling = false;
     }
 
     // Poll until no active connections or max_time_ms reached
     void poll_max(int max_time_ms) {
+        if (polling)
+            return;
         auto start_time = mg_millis();
         while (mg_millis() - start_time < (uint64_t)max_time_ms) {
-            mg_mgr_poll(&mgr, 10); // Poll with a small wait time to avoid busy-waiting
-            if (mgr.conns == nullptr) {
+            poll(10); // Poll with a small wait time to avoid busy-waiting
+
+            // The DNS connection stays open until the manager is freed, it is not a request
+            bool active = false;
+            for (struct mg_connection* c = mgr.conns; c != nullptr; c = c->next) {
+                if (c != mgr.dns4.c && c != mgr.dns6.c)
+                    active = true;
+            }
+            if (!active) {
                 break; // Exit if no active connections
             }
         }
@@ -125,6 +150,7 @@ class HttpClient {
         ctx->url = url ? url : "";
         ctx->method = "GET";
         ctx->isDownload = true;
+        ctx->publicOnly = publicOnly;
         // Combine global headers
         ctx->headers.clear();
         for (const auto& h : this->headers) {
@@ -134,6 +160,7 @@ class HttpClient {
         ctx->onDone = std::move(onDone);
         ctx->onDownload = std::move(onDownload);
         ctx->onError = std::move(onError);
+        ctx->onRedirect = onRedirect;
 
         if (timeout_ms <= 0)
             connect_timeout_ms = 0;
@@ -282,6 +309,7 @@ class HttpClient {
         std::memcpy(ctx->data.data(), data, data_length);
         ctx->onDone = std::move(onDone);
         ctx->onError = std::move(onError);
+        ctx->publicOnly = publicOnly;
 
         if (timeout_ms <= 0)
             connect_timeout_ms = 0;
@@ -341,6 +369,96 @@ class HttpClient {
         return true;
     }
 
+    /**
+     * True for a url a web browser would load for a web page: http(s), no user name / password in it and not
+     * a port of another service (the "bad ports" of the Fetch standard, https://fetch.spec.whatwg.org/#port-blocking).
+     * For urls that are not trusted, together with publicOnly.
+     */
+    static bool is_public_url(const char* url) {
+        if (!is_valid_url(url))
+            return false;
+        if (mg_strcasecmp(mg_str_n(url, 7), mg_str("http://")) != 0 && mg_strcasecmp(mg_str_n(url, 8), mg_str("https://")) != 0)
+            return false;
+        if (mg_url_host(url).len == 0 || mg_url_user(url).len > 0 || mg_url_pass(url).len > 0)
+            return false;
+
+        static const unsigned short badPorts[] = {
+            0, 1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79, 87, 95, 101, 102, 103, 104,
+            109, 110, 111, 113, 115, 117, 119, 123, 135, 137, 139, 143, 161, 179, 389, 427, 465, 512, 513, 514, 515,
+            526, 530, 531, 532, 540, 548, 554, 556, 563, 587, 601, 636, 989, 990, 993, 995, 1719, 1720, 1723, 2049,
+            3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080,
+        };
+        unsigned short port = mg_url_port(url);
+        for (unsigned short badPort : badPorts) {
+            if (port == badPort)
+                return false;
+        }
+        return true;
+    }
+
+    /**
+     * True for an address of the internet. False for the computer itself, the local network (private, link-local
+     * and shared addresses) and multicast - what web browsers do not let a public web page reach (Private / Local
+     * Network Access).
+     */
+    static bool is_public_address(const struct mg_addr& addr) {
+        const uint8_t* ip = addr.ip;
+
+        if (addr.is_ip6) {
+            static const uint8_t mapped[12] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff }; // ::ffff:a.b.c.d
+            static const uint8_t zero[15] = {};
+            if (memcmp(ip, mapped, sizeof(mapped)) != 0) {
+                if (memcmp(ip, zero, sizeof(zero)) == 0 && ip[15] <= 1)
+                    return false; // :: and ::1
+                if ((ip[0] & 0xfe) == 0xfc || (ip[0] == 0xfe && (ip[1] & 0xc0) == 0x80) || ip[0] == 0xff)
+                    return false; // fc00::/7 private, fe80::/10 link-local, ff00::/8 multicast
+                return true;
+            }
+            ip += 12;
+        }
+
+        if (ip[0] == 0 || ip[0] == 10 || ip[0] == 127 || ip[0] >= 224)
+            return false; // this network, private, loopback, multicast and reserved
+        if ((ip[0] == 169 && ip[1] == 254) || (ip[0] == 172 && ip[1] >= 16 && ip[1] <= 31) || (ip[0] == 192 && ip[1] == 168))
+            return false; // link-local, private
+        if (ip[0] == 100 && ip[1] >= 64 && ip[1] <= 127)
+            return false; // shared (carrier NAT)
+        return true;
+    }
+
+    /**
+     * Url a redirect of 'url' leads to: the Location header can be a whole url, relative to the scheme, to the host
+     * or to the folder of the path of 'url'. The fragment (#...) is for the web browser, it is not sent. Empty when
+     * the location is empty.
+     */
+    static std::string resolve_redirect(const std::string& url, const std::string& locationHeader) {
+        std::string location = locationHeader.substr(0, locationHeader.find('#'));
+        if (location.empty())
+            return std::string();
+
+        // "://" in the query of a relative location does not make it absolute
+        size_t scheme = location.find("://");
+        if (scheme != std::string::npos && location.find_first_of("/?#") == scheme + 1)
+            return location;
+
+        size_t hostStart = url.find("://") + 3;
+        size_t pathStart = url.find_first_of("/?#", hostStart);
+        if (pathStart == std::string::npos)
+            pathStart = url.size();
+
+        if (location.compare(0, 2, "//") == 0)
+            return url.substr(0, hostStart - 2) + location;     // other host, the same scheme
+
+        if (location[0] == '/')
+            return url.substr(0, pathStart) + location;         // path of the same host
+
+        // Relative to the folder of the path of the request, without its query
+        size_t pathEnd = url.rfind('/', url.find_first_of("?#", pathStart));
+        if (pathEnd < hostStart)
+            return url.substr(0, pathStart) + "/" + location;
+        return url.substr(0, pathEnd + 1) + location;
+    }
+
   private:
 
 
@@ -363,16 +481,16 @@ class HttpClient {
         bool connected = false;               // Track if connection is established
         bool error_occurred = false;          // Track if an error has occurred
         bool finished = false;                // Track if request is finished
+        bool publicOnly = false;              // Refuse a host of a local network
 
         // Download-specific fields
         DownloadCallback onDownload;
+        std::function<void(const std::string& location)> onRedirect;
         bool isDownload = false;
         size_t downloaded = 0;
         size_t total_size = 0;
         bool headers_received = false;
         int http_status = 0;
-        size_t header_offset = 0;    // Track where headers end in the first buffer
-        size_t last_buffer_size = 0; // Track last processed buffer size
 
         // Upload-specific fields
         bool isUpload = false;
@@ -394,6 +512,7 @@ class HttpClient {
         uint64_t upload_last_progress_ms = 0; // Track last time we made progress for starvation detection
     };
     mg_mgr mgr;
+    bool polling = false;   // inside poll(), see there
 
 
     // Centralized error reporter to avoid duplicated error handling logic.
@@ -404,6 +523,16 @@ class HttpClient {
                 ctx->onError(msg);
         }
         if (c) c->is_closing = 1;
+    }
+
+
+    static void finish_download(RequestContext* ctx) {
+        ctx->finished = true;
+
+        Response res;
+        res.status = ctx->http_status;
+        if (ctx->onDone)
+            ctx->onDone(res);
     }
 
 
@@ -587,8 +716,17 @@ class HttpClient {
 
             }
 
+        // Host name resolved (also for an IP address in the url), before the connection is made
+        } else if (ev == MG_EV_RESOLVE) {
+            if (ctx->publicOnly && !is_public_address(c->rem))
+                mg_error(c, "Address of a local network is not allowed");
+
         // TCP connection established
         } else if (ev == MG_EV_CONNECT) {
+            // Refused in MG_EV_RESOLVE, nothing is sent
+            if (ctx->error_occurred)
+                return;
+
             // Mark connection as established
             ctx->connected = true;
 
@@ -656,9 +794,27 @@ class HttpClient {
                 // Extract HTTP status
                 ctx->http_status = mg_http_status(hm);
 
+                // Redirect, the caller makes a new request
+                if (ctx->onRedirect && ctx->http_status >= 300 && ctx->http_status < 400) {
+                    struct mg_str* location = mg_http_get_header(hm, "Location");
+                    if (location && location->len > 0) {
+                        ctx->onRedirect(std::string(location->buf, location->len));
+                        ctx->finished = true;
+                        c->is_closing = 1;
+                        return;
+                    }
+                }
+
                 // Check for HTTP errors
                 if (ctx->http_status != 200) {
                     report_error(c, ctx, std::string("HTTP error ") + std::to_string(ctx->http_status));
+                    return;
+                }
+
+                // The body is written to the callback as it comes, chunk markers would end up in the file
+                struct mg_str* encoding = mg_http_get_header(hm, "Transfer-Encoding");
+                if (encoding && mg_strcasecmp(*encoding, mg_str("chunked")) == 0) {
+                    report_error(c, ctx, "Chunked download is not supported");
                     return;
                 }
 
@@ -672,33 +828,32 @@ class HttpClient {
                     }
                 }
 
-                // Calculate header offset: headers + double CRLF
-                ctx->header_offset = hm->head.len;
+                // Removing the headers detaches the HTTP parser of mongoose, the body is handled
+                // only in MG_EV_READ. The parser would need the whole file in memory to end the message.
                 ctx->headers_received = true;
+                mg_iobuf_del(&c->recv, 0, hm->head.len);
             }
         }
 
         // Data received (raw socket level) - for streaming downloads
         else if (ev == MG_EV_READ) {
-            if (ctx->isDownload && ctx->headers_received) {
+            if (ctx->isDownload && ctx->headers_received && !ctx->finished) {
                 struct mg_iobuf* io = &c->recv;
-                if (io->len > ctx->header_offset) {
-                    // Calculate body data (everything after headers)
-                    const char* body_start = (const char*)io->buf + ctx->header_offset;
-                    size_t body_size = io->len - ctx->header_offset;
+                if (io->len > 0) {
+                    // Update total downloaded with this chunk
+                    ctx->downloaded += io->len;
 
-                    if (body_size > 0) {
-                        // Update total downloaded with this chunk
-                        ctx->downloaded += body_size;
-
-                        // Call streaming callback with body data
-                        if (ctx->onDownload) {
-                            ctx->onDownload(body_start, body_size, ctx->downloaded, ctx->total_size);
-                        }
-
-                        // Clear only the body portion, keep headers intact
-                        mg_iobuf_del(io, ctx->header_offset, body_size);
+                    // Call streaming callback with body data
+                    if (ctx->onDownload) {
+                        ctx->onDownload((const char*)io->buf, io->len, ctx->downloaded, ctx->total_size);
                     }
+
+                    mg_iobuf_del(io, 0, io->len);
+                }
+
+                if (ctx->total_size > 0 && ctx->downloaded >= ctx->total_size) {
+                    finish_download(ctx);
+                    c->is_closing = 1;
                 }
             }
         }
@@ -715,34 +870,25 @@ class HttpClient {
         // HTTP response received
         else if (ev == MG_EV_HTTP_MSG) {
             // Don't process HTTP message if an error has already occurred
-            if (ctx->error_occurred) {
+            if (ctx->error_occurred || ctx->finished) {
                 return;
             }
 
             auto* hm = (struct mg_http_message*)ev_data;
 
-            if (ctx->isDownload) {
-                Response res;
-                res.status = mg_http_status(hm);
-                res.body = "";
-                if (ctx->onDone)
-                    ctx->onDone(res);
+            // Create response with body and headers
+            Response res;
+            res.status = mg_http_status(hm);
+            res.body.assign(hm->body.buf, hm->body.len);
 
-            } else {
-                // For regular requests: create response with body and headers
-                Response res;
-                res.status = mg_http_status(hm);
-                res.body.assign(hm->body.buf, hm->body.len);
-
-                // parse headers
-                for (int i = 0; i < MG_MAX_HTTP_HEADERS && hm->headers[i].name.len > 0; i++) {
-                    res.headers[std::string(hm->headers[i].name.buf, hm->headers[i].name.len)] =
-                        std::string(hm->headers[i].value.buf, hm->headers[i].value.len);
-                }
-
-                if (ctx->onDone)
-                    ctx->onDone(res);
+            // parse headers
+            for (int i = 0; i < MG_MAX_HTTP_HEADERS && hm->headers[i].name.len > 0; i++) {
+                res.headers[std::string(hm->headers[i].name.buf, hm->headers[i].name.len)] =
+                    std::string(hm->headers[i].value.buf, hm->headers[i].value.len);
             }
+
+            if (ctx->onDone)
+                ctx->onDone(res);
             c->is_closing = 1;
 
             ctx->finished = true;
@@ -764,6 +910,9 @@ class HttpClient {
                     res.status = 200;
                     if (ctx->onDone)
                         ctx->onDone(res);
+                } else if (ctx->isDownload && ctx->headers_received && ctx->total_size == 0) {
+                    // Without Content-Length the end of the connection is the end of the file
+                    finish_download(ctx);
                 } else {
                     // Truly unexpected closure
                     report_error(c, ctx, "Connection closed unexpectedly");

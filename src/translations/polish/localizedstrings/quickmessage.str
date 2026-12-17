@@ -1,0 +1,210 @@
+// Polish translation of CoD2 quickmessage.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           QUICK_MESSAGE
+LANG_POLISH         "Szybka wiadomość"
+
+REFERENCE           1_COMMANDS
+LANG_POLISH         "1. Rozkazy"
+
+REFERENCE           2_STATEMENTS
+LANG_POLISH         "2. Meldunki"
+
+REFERENCE           3_RESPONSES
+LANG_POLISH         "3. Odpowiedzi"
+
+REFERENCE           ESC_EXIT
+LANG_POLISH         "Esc. Wyjście"
+
+REFERENCE           1_FOLLOW_ME
+LANG_POLISH         "1. Za mną!"
+
+REFERENCE           2_MOVE_IN
+LANG_POLISH         "2. Wchodzimy!"
+
+REFERENCE           3_FALL_BACK
+LANG_POLISH         "3. Wycofać się!"
+
+REFERENCE           4_SUPPRESSING_FIRE
+LANG_POLISH         "4. Osłona ogniowa!"
+
+REFERENCE           5_ATTACK_LEFT_FLANK
+LANG_POLISH         "5. Zaatakuj lewą flankę!"
+
+REFERENCE           6_ATTACK_RIGHT_FLANK
+LANG_POLISH         "6. Zaatakuj prawą flankę!"
+
+REFERENCE           7_HOLD_THIS_POSITION
+LANG_POLISH         "7. Utrzymaj pozycję!"
+
+REFERENCE           8_REGROUP
+LANG_POLISH         "8. Przegrupować się!"
+
+REFERENCE           5_SQUAD_ATTACK_LEFT_FLANK
+LANG_POLISH         "5. Drużyna, atakować z lewej flanki!"
+
+REFERENCE           6_SQUAD_ATTACK_RIGHT_FLANK
+LANG_POLISH         "5. Drużyna, atakować z prawej flanki!"
+
+REFERENCE           7_SQUAD_HOLD_THIS_POSITION
+LANG_POLISH         "7. Drużyna, utrzymać pozycję!"
+
+REFERENCE           8_SQUAD_REGROUP
+LANG_POLISH         "8. Drużyna, przegrupować się!"
+
+REFERENCE           1_ENEMY_SPOTTED
+LANG_POLISH         "1. Widzę wroga!"
+
+REFERENCE           2_ENEMY_DOWN
+LANG_POLISH         "2. Wróg dostał!"
+
+REFERENCE           3_IM_IN_POSITION
+LANG_POLISH         "3. Jestem na pozycji."
+
+REFERENCE           4_AREA_SECURE
+LANG_POLISH         "4. Teren zabezpieczony!"
+
+REFERENCE           5_GRENADE
+LANG_POLISH         "5. Granat!"
+
+REFERENCE           6_SNIPER
+LANG_POLISH         "6. Snajper!"
+
+REFERENCE           7_NEED_REINFORCEMENTS
+LANG_POLISH         "7. Potrzebuję posiłków!"
+
+REFERENCE           8_HOLD_YOUR_FIRE
+LANG_POLISH         "8. Wstrzymać ogień!"
+
+REFERENCE           1_YES_SIR
+LANG_POLISH         "1. Tak jest!"
+
+REFERENCE           2_NO_SIR
+LANG_POLISH         "2. Nie!"
+
+REFERENCE           3_IM_ON_MY_WAY
+LANG_POLISH         "3. Jestem w drodze."
+
+REFERENCE           3_ON_MY_WAY
+LANG_POLISH         "3. W drodze."
+
+REFERENCE           4_SORRY
+LANG_POLISH         "4. Przepraszam"
+
+REFERENCE           5_GREAT_SHOT
+LANG_POLISH         "5. Świetny strzał!"
+
+REFERENCE           6_TOOK_LONG_ENOUGH
+LANG_POLISH         "6. Długo to trwało!"
+
+REFERENCE           7_ARE_YOU_CRAZY
+LANG_POLISH         "7. Oszalałeś?"
+
+REFERENCE           FOLLOW_ME
+LANG_POLISH         "Za mną!"
+
+REFERENCE           MOVE_IN
+LANG_POLISH         "Wchodzimy!"
+
+REFERENCE           FALL_BACK
+LANG_POLISH         "Wycofać się!"
+
+REFERENCE           SUPPRESSING_FIRE
+LANG_POLISH         "Ogień osłonowy!"
+
+REFERENCE           ATTACK_RIGHT_FLANK
+LANG_POLISH         "Atakować prawą flankę!"
+
+REFERENCE           ATTACK_LEFT_FLANK
+LANG_POLISH         "Atakować lewą flankę!"
+
+REFERENCE           HOLD_THIS_POSITION
+LANG_POLISH         "Utrzymać pozycję!"
+
+REFERENCE           REGROUP
+LANG_POLISH         "Przegrupować się!"
+
+REFERENCE           STICK_TOGETHER
+LANG_POLISH         "Trzymajcie się razem!"
+
+REFERENCE           SQUAD_ATTACK_RIGHT_FLANK
+LANG_POLISH         "Drużyna, atakować prawą flankę!"
+
+REFERENCE           SQUAD_ATTACK_LEFT_FLANK
+LANG_POLISH         "Drużyna, atakować lewą flankę!"
+
+REFERENCE           SQUAD_HOLD_THIS_POSITION
+LANG_POLISH         "Drużyna, utrzymać pozycję!"
+
+REFERENCE           SQUAD_REGROUP
+LANG_POLISH         "Drużyna, przegrupować się!"
+
+REFERENCE           SQUAD_STICK_TOGETHER
+LANG_POLISH         "Drużyna, nie rozdzielać się!"
+
+REFERENCE           ENEMY_SPOTTED
+LANG_POLISH         "Widzę wroga!"
+
+REFERENCE           ENEMY_DOWN
+LANG_POLISH         "Wróg dostał!"
+
+REFERENCE           IM_IN_POSITION
+LANG_POLISH         "Jestem na pozycji."
+
+REFERENCE           AREA_SECURE
+LANG_POLISH         "Teren zabezpieczony!"
+
+REFERENCE           GRENADE
+LANG_POLISH         "Granat!"
+
+REFERENCE           ENEMY_GRENADE
+LANG_POLISH         "Granat wroga!"
+
+REFERENCE           SNIPER
+LANG_POLISH         "Snajper!"
+
+REFERENCE           NEED_REINFORCEMENTS
+LANG_POLISH         "Potrzebuję posiłków!"
+
+REFERENCE           HOLD_YOUR_FIRE
+LANG_POLISH         "Wstrzymac ogień!"
+
+REFERENCE           YES_SIR
+LANG_POLISH         "Tak jest!"
+
+REFERENCE           NO_SIR
+LANG_POLISH         "Nie!"
+
+REFERENCE           IM_ON_MY_WAY
+LANG_POLISH         "Idę."
+
+REFERENCE           ON_MY_WAY
+LANG_POLISH         "Jestem w drodze."
+
+REFERENCE           SORRY
+LANG_POLISH         "Przepraszam."
+
+REFERENCE           GREAT_SHOT
+LANG_POLISH         "Świetny strzał!"
+
+REFERENCE           TOOK_YOU_LONG_ENOUGH
+LANG_POLISH         "Długo ci to zajęło!"
+
+REFERENCE           TOOK_LONG_ENOUGH
+LANG_POLISH         "Długo to trwało!"
+
+REFERENCE           YOURE_CRAZY
+LANG_POLISH         "Oszalałeś!"
+
+REFERENCE           YOU_OUTTA_YOUR_MIND
+LANG_POLISH         "Zwariowałeś?"
+
+REFERENCE           YOURE_NUTS
+LANG_POLISH         "Wariat!"
+
+REFERENCE           ARE_YOU_CRAZY
+LANG_POLISH         "Oszalałeś?"
+
+ENDMARKER

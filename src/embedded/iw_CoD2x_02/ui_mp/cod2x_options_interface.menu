@@ -1,0 +1,136 @@
+// CoD2x: Options - Interface: HUD (what it shows), Layout (sizes and places), Colors (of the teams, the objectives and the
+// console) and Teammates (x-ray and the head info of a dead or playing player). The preview of the HUD (ownerdraw 404) shows the
+// settings; on Colors the console rows show the console (ownerdraw 405), on Teammates a teammate (ownerdraw 407). Applied at
+// once and saved. Offsets and positions are in 640x480 units.
+
+// The lists of strings are defines: the engine needs their commas, a macro argument can not have them
+#define OPTIONS_LIST_CURSOR_HINTS dvarStrList { "@MENU_NO", "0", "@COD2X_CURSOR_HINTS_PULSE", "1", "@COD2X_CURSOR_HINTS_PULSE_ONE_WAY", "2", "@COD2X_CURSOR_HINTS_FADE", "3", "@COD2X_CURSOR_HINTS_STATIC", "4" }
+#define OPTIONS_LIST_SHOW_FPS dvarStrList { "@MENU_NO", "Off", "@COD2X_FPS_DETAILED", "Simple", "@COD2X_FPS_NUMBER", "Number", "@COD2X_FPS_NUMBER_MIN", "NumberMin" }
+
+// HUD: what is shown. cg_drawFPS is an enum of cgame (Off, Simple, Verbose, Time and Number, NumberMin of CoD2x - fps.cpp)
+// and cg_cursorHints a number of cgame (the icon of "Press F to ...", CG_DrawCursorhint: 0 none, 1 size pulse, 2 one way size
+// pulse, 3 alpha pulse, 4 static): out of a match both are texts, so they are set by their names.
+OPTIONS_SECTION(options_interface_hud, interface, "1")
+	OPTIONS_TABS_INTERFACE
+	OPTIONS_YESNO(0, "@MENU_DRAW_HUD", "hud_enable", "@COD2X_DESCRIPTION_DRAW_HUD")
+	OPTIONS_LIST(15, "@MENU_ENABLE_CROSSHAIR", "cg_drawcrosshair", "@COD2X_DESCRIPTION_CROSSHAIR", dvarFloatList { "@MENU_YES" 1 "@MENU_NO" 0 })
+	// The color of the crosshair of the weapons instead of white (crosshair.cpp)
+	OPTIONS_COLOR_DIM_NOT(30, "@COD2X_CROSSHAIR_COLOR", "cg_crosshairColor", "@COD2X_DESCRIPTION_CROSSHAIR_COLOR", 1 1 1 1, "cg_drawcrosshair", "0", "@COD2X_REASON_NEEDS_CROSSHAIR")
+	OPTIONS_LIST(45, "@COD2X_CURSOR_HINTS", "cg_cursorHints", "@COD2X_DESCRIPTION_CURSOR_HINTS", OPTIONS_LIST_CURSOR_HINTS)
+	OPTIONS_LIST(60, "@COD2X_SHOW_FPS", "cg_drawFPS", "@COD2X_DESCRIPTION_SHOW_FPS", OPTIONS_LIST_SHOW_FPS)
+	OPTIONS_YESNO(75, "@COD2X_SHOW_LAGOMETER", "cg_drawLagometer", "@COD2X_DESCRIPTION_LAGOMETER")
+	// The cause of a lag under the lagometer (lagometer.cpp), only with the lagometer
+	OPTIONS_YESNO_DIM(90, "@COD2X_LAGOMETER_DETAILS", "cg_drawLagometerInfo", "@COD2X_DESCRIPTION_LAGOMETER_INFO", "cg_drawLagometer", "1", "@COD2X_REASON_NEEDS_LAGOMETER", OPTIONS_NO_KEYWORDS)
+OPTIONS_SECTION_END
+
+// Layout: grayed out while what they place is not drawn - the FPS counter of CoD2x (cg_drawFPS Simple, Number, NumberMin;
+// the game draws Verbose and Time itself, without the size and the place), the compass (a part of the HUD, hud_enable).
+// The test is "disabled while off": a cvar of cgame is missing until the first match.
+// The FPS counter, the compass, the game messages (iprintln and the killfeed) and the chat (the two numbers of
+// cg_hudChatPosition as "cg_hudChatPosition[0]" / "[1]", cg_chatTime in seconds as "cg_chatTime/1000" - menu_dvar.cpp)
+OPTIONS_SECTION(options_interface_layout, interface, "1")
+	OPTIONS_TABS_INTERFACE
+	OPTIONS_HEADING(0, "@COD2X_FPS_COUNTER")
+	OPTIONS_SLIDER_DIM_NOT(22, "@COD2X_FPS_SIZE", "cg_drawFPSScale", 1, 0.25, 4, "@COD2X_DESCRIPTION_FPS_SIZE", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
+	OPTIONS_SLIDER_DIM_NOT(37, "@COD2X_FPS_POSITION_X", "cg_drawFPSPositionX", 640, 0, 640, "@COD2X_DESCRIPTION_FPS_POSITION", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
+	OPTIONS_SLIDER_DIM_NOT(52, "@COD2X_FPS_POSITION_Y", "cg_drawFPSPositionY", 0, 0, 480, "@COD2X_DESCRIPTION_FPS_POSITION", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
+	OPTIONS_HEADING(67, "@COD2X_COMPASS")
+	OPTIONS_SLIDER_DIM_NOT(89, "@COD2X_COMPASS_SIZE", "cg_hudCompassSize", 1, 0.5, 2, "@COD2X_DESCRIPTION_COMPASS_SIZE", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
+	OPTIONS_SLIDER_DIM_NOT(104, "@COD2X_COMPASS_OFFSET_X", "cg_hudCompassOffsetX", 0, -50, 500, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
+	OPTIONS_SLIDER_DIM_NOT(119, "@COD2X_COMPASS_OFFSET_Y", "cg_hudCompassOffsetY", 0, -350, 50, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
+	OPTIONS_HEADING(134, "@COD2X_GAME_MESSAGES")
+	OPTIONS_SLIDER(156, "@COD2X_GAME_MESSAGE_SIZE", "cg_gameMessageScale", 1, 0.5, 3, "@COD2X_DESCRIPTION_GAME_MESSAGE_SIZE")
+	OPTIONS_SLIDER(171, "@COD2X_GAME_MESSAGE_OFFSET_X", "cg_gameMessageOffsetX", 0, 0, 400, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
+	OPTIONS_SLIDER(186, "@COD2X_GAME_MESSAGE_OFFSET_Y", "cg_gameMessageOffsetY", 0, -240, 240, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
+	OPTIONS_SLIDER(201, "@COD2X_GAME_MESSAGE_TIME", "con_gamemessagetime", 5, 1, 15, "@COD2X_DESCRIPTION_GAME_MESSAGE_TIME")
+	OPTIONS_HEADING(216, "@MENU_CHAT")
+	OPTIONS_SLIDER(238, "@COD2X_CHAT_POSITION_X", "cg_hudChatPosition[0]", 5, 0, 400, "@COD2X_DESCRIPTION_CHAT_POSITION")
+	OPTIONS_SLIDER(253, "@COD2X_CHAT_POSITION_Y", "cg_hudChatPosition[1]", 150, 20, 480, "@COD2X_DESCRIPTION_CHAT_POSITION")
+	OPTIONS_SLIDER(268, "@COD2X_CHAT_TIME", "cg_chatTime/1000", 12, 1, 30, "@COD2X_DESCRIPTION_CHAT_TIME")
+OPTIONS_SECTION_END
+
+// Colors. The preview is the HUD; while the cursor is on a console row it is the console: the row is built from the parts
+// of a color row with its own item under the cursor (an item keeps its first mouseEnter, a second one is ignored).
+#define OPTIONS_CONSOLE_COLOR(pY, pText, pDvar, pDescription, pColor) \
+	OPTIONS_LABEL(pY, pText, OPTIONS_NO_KEYWORDS) \
+	OPTIONS_RESET_BUTTON(pY, pDvar, OPTIONS_NO_KEYWORDS) \
+	itemDef \
+	{ \
+		name options_console_hover \
+		type ITEM_TYPE_BUTTON \
+		rect 0 pY 345 13 0 0 \
+		origin OPTIONS_ROWS_ORIGIN \
+		visible 1 \
+		mouseEnter { setdvar ui_options_preview "2"; OPTIONS_HOVER_SCRIPT(pDescription, pDvar, "") } \
+		mouseExit { setdvar ui_options_preview "1"; } \
+	} \
+	OPTIONS_COLOR_BOX(180, pY, pDvar, forecolor pColor)
+
+OPTIONS_SECTION(options_interface_colors, interface, "1")
+	OPTIONS_TABS_INTERFACE
+	// The text colors ^8 and ^9, names and icons in the color of a team (teamcolor.cpp): the colors of the server
+	// (g_TeamColor_*) or the own ones (cg_teamColorCustom 1: cg_teamColorAllies, cg_teamColorAxis, disabled without it)
+	OPTIONS_HEADING(0, "@COD2X_TEAMS")
+	OPTIONS_LIST(22, "@COD2X_TEAM_COLORS", "cg_teamColorCustom", "@COD2X_DESCRIPTION_TEAM_COLORS", dvarFloatList { "@COD2X_TEAM_COLORS_ORIGINAL" 0 "@COD2X_TEAM_COLORS_OWN" 1 })
+	OPTIONS_COLOR_DIM(37, "@COD2X_TEAM_COLOR_ALLIES", "cg_teamColorAllies", "@COD2X_DESCRIPTION_TEAM_COLOR", 0.5 0.5 1 1, "cg_teamColorCustom", "1", "@COD2X_REASON_NEEDS_OWN_COLORS")
+	OPTIONS_COLOR_DIM(52, "@COD2X_TEAM_COLOR_AXIS", "cg_teamColorAxis", "@COD2X_DESCRIPTION_TEAM_COLOR", 1 0.5 0.5 1, "cg_teamColorCustom", "1", "@COD2X_REASON_NEEDS_OWN_COLORS")
+	// The bomb and the other objectives (r_objectiveColorDx7Min / Max, archived by CoD2x): their glow pulses between the dark
+	// and the bright color. Only the DirectX 7 renderer reads them - DirectX 9 has the colors in its shader
+	// (materials/shaders/objective_base.hlsl), so the row is disabled without DX7.
+	OPTIONS_COLOR2_DIM(67, "@COD2X_BOMB_COLOR", "r_objectiveColorDx7Min", "r_objectiveColorDx7Max", "@COD2X_DESCRIPTION_BOMB_COLOR", "r_rendererInUse", "dx7", "@COD2X_REASON_ONLY_DX7")
+
+	// The console: cvars of the game, 4 numbers 0 .. 1 with the opacity; the box shows the color of the game while empty
+	OPTIONS_HEADING(82, "@COD2X_CONSOLE")
+	OPTIONS_CONSOLE_COLOR(104, "@COD2X_CONSOLE_INPUT_BOX", "con_inputBoxColor", "@COD2X_DESCRIPTION_CONSOLE_INPUT", 0.25 0.25 0.2 1)
+	OPTIONS_CONSOLE_COLOR(119, "@COD2X_CONSOLE_HINT_BOX", "con_inputHintBoxColor", "@COD2X_DESCRIPTION_CONSOLE_HINT", 0.4 0.4 0.35 1)
+	OPTIONS_CONSOLE_COLOR(134, "@COD2X_CONSOLE_OUTPUT_WINDOW", "con_outputWindowColor", "@COD2X_DESCRIPTION_CONSOLE_OUTPUT", 0.35 0.35 0.3 0.75)
+	OPTIONS_CONSOLE_COLOR(149, "@COD2X_CONSOLE_SCROLL_BAR", "con_outputBarColor", "@COD2X_DESCRIPTION_CONSOLE_BAR", 1 1 0.95 0.6)
+	OPTIONS_CONSOLE_COLOR(164, "@COD2X_CONSOLE_SCROLL_SLIDER", "con_outputSliderColor", "@COD2X_DESCRIPTION_CONSOLE_SLIDER", 0.15 0.15 0.1 0.6)
+OPTIONS_SECTION_END
+
+// Teammates: what a playing player (When Alive) and a dead player following teammates in the spectator session (When Dead)
+// see of their teammates - the x-ray (xray.cpp) and the head info (drawing.cpp), only on servers since protocol 7 (CoD2x
+// 1.4.7), always in demo playback. Sizes: of the head info and of all the icons of the game over the heads (cg_headIconScale,
+// on every server). The spectator settings (cg_xraySpectator, cg_head*Spectator) are not here: they are meant for the
+// streamer mode. The preview (ownerdraw 407) shows a teammate half behind a wall, alive (preview "4") or dead ("5", the
+// x-ray in its color).
+#define OPTIONS_LIST_XRAY_STYLE dvarFloatList { "@MENU_NONE" 0 "@COD2X_XRAY_OUTLINE" 1 "@COD2X_XRAY_GLOW" 2 }
+#define OPTIONS_LIST_HEAD_INFO dvarFloatList { "@MENU_OFF" 0 "@COD2X_WHEN_VISIBLE" 1 "@COD2X_THROUGH_WALLS" 2 }
+
+// The state of the preview by the rows under the cursor: an empty item over the rows of a state, before them - the engine runs
+// the mouseEnter of every item under the cursor, the focus and the clicks go to the last one (the row)
+#define OPTIONS_TEAMMATES_STATE(pY, pHeight, pPreview) \
+	itemDef \
+	{ \
+		name options_teammates_state \
+		type ITEM_TYPE_BUTTON \
+		rect 0 pY 300 pHeight 0 0 \
+		origin OPTIONS_ROWS_ORIGIN \
+		visible 1 \
+		mouseEnter { setdvar ui_options_preview pPreview; } \
+	}
+
+OPTIONS_SECTION(options_interface_teammates, interface, "4")
+	OPTIONS_TABS_INTERFACE
+	OPTIONS_TEAMMATES_STATE(0, 80, "4")
+	OPTIONS_TEAMMATES_STATE(82, 140, "5")
+	OPTIONS_HEADING(0, "@COD2X_WHEN_ALIVE")
+	OPTIONS_LIST(22, "@COD2X_NATION_ICON", "cg_headNationIconAlive", "@COD2X_DESCRIPTION_HEAD_NATION_ICON", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(37, "@MENU_PLAYER_NAME", "cg_headNameAlive", "@COD2X_DESCRIPTION_HEAD_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(52, "@COD2X_WEAPON_ICON", "cg_headWeaponIconAlive", "@COD2X_DESCRIPTION_HEAD_WEAPON_ICON", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(67, "@COD2X_WEAPON_NAME", "cg_headWeaponNameAlive", "@COD2X_DESCRIPTION_HEAD_WEAPON_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_HEADING(82, "@COD2X_WHEN_DEAD")
+	OPTIONS_LIST(104, "@COD2X_XRAY", "cg_xrayDead", "@COD2X_DESCRIPTION_XRAY_DEAD", OPTIONS_LIST_XRAY_STYLE)
+	// The x-ray colors: empty = the team color (Colors), the box shows it like the team colors
+	OPTIONS_COLOR_DIM_NOT(119, "@COD2X_XRAY_COLOR_ALLIES", "cg_xrayColorAllies", "@COD2X_DESCRIPTION_XRAY_COLOR", 0.5 0.5 1 1, "cg_xrayDead", "0", "@COD2X_REASON_NEEDS_XRAY_STYLE")
+	OPTIONS_COLOR_DIM_NOT(134, "@COD2X_XRAY_COLOR_AXIS", "cg_xrayColorAxis", "@COD2X_DESCRIPTION_XRAY_COLOR", 1 0.5 0.5 1, "cg_xrayDead", "0", "@COD2X_REASON_NEEDS_XRAY_STYLE")
+	OPTIONS_YESNO_DIM_NOT(149, "@COD2X_XRAY_VISIBLE_PARTS", "cg_xrayVisibleDead", "@COD2X_DESCRIPTION_XRAY_VISIBLE_DEAD", "cg_xrayDead", "0", "@COD2X_REASON_NEEDS_XRAY_STYLE", OPTIONS_NO_KEYWORDS)
+	OPTIONS_LIST(164, "@COD2X_NATION_ICON", "cg_headNationIconDead", "@COD2X_DESCRIPTION_HEAD_NATION_ICON", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(179, "@MENU_PLAYER_NAME", "cg_headNameDead", "@COD2X_DESCRIPTION_HEAD_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(194, "@COD2X_WEAPON_ICON", "cg_headWeaponIconDead", "@COD2X_DESCRIPTION_HEAD_WEAPON_ICON", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(209, "@COD2X_WEAPON_NAME", "cg_headWeaponNameDead", "@COD2X_DESCRIPTION_HEAD_WEAPON_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_HEADING(224, "@COD2X_SIZES")
+	OPTIONS_SLIDER(246, "@COD2X_NAME_SIZE", "cg_headNameScale", 1, 0.3, 3, "@COD2X_DESCRIPTION_HEAD_NAME_SIZE")
+	OPTIONS_SLIDER(261, "@COD2X_WEAPON_ICON_SIZE", "cg_headWeaponIconScale", 1, 0, 3, "@COD2X_DESCRIPTION_HEAD_WEAPON_ICON_SIZE")
+	OPTIONS_SLIDER(276, "@COD2X_HEAD_ICONS_SIZE", "cg_headIconScale", 1, 0, 3, "@COD2X_DESCRIPTION_HEAD_ICON_SIZE")
+OPTIONS_SECTION_END

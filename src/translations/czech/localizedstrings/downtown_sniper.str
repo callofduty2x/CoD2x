@@ -1,0 +1,30 @@
+// Czech translation of CoD2 downtown_sniper.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_SECURE
+LANG_CZECH          "Zajisti západní křídlo radnice."
+
+REFERENCE           OBJ_PICKUP
+LANG_CZECH          "Seber odstřelovačskou pušku."
+
+REFERENCE           OBJ_KILL
+LANG_CZECH          "Zabij nepřátelského odstřelovače."
+
+REFERENCE           OBJ_REPULSE
+LANG_CZECH          "Odraz vlny nepřátelských útoků. [zbývá &&1]"
+
+REFERENCE           OBJ_REPULSEDONE
+LANG_CZECH          "Odraz vlny nepřátelských útoků."
+
+REFERENCE           OBJ_PANZER
+LANG_CZECH          "Najdi ruční odpalovač raket Panzerschreck."
+
+REFERENCE           OBJ_HALFTRACK
+LANG_CZECH          "Znič obrněné vozidlo panzerschreckem."
+
+REFERENCE           OBJ_RESISTANCE
+LANG_CZECH          "Zneškodni zbývající nepřátelský odpor."
+
+ENDMARKER

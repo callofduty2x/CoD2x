@@ -1,14 +1,11 @@
 #ifndef REGISTRY_H
 #define REGISTRY_H
 
-#include <windows.h>
+// Registry key of the game (HKEY_LOCAL_MACHINE), created by registry_init
+#define REGISTRY_COD2_PATH "SOFTWARE\\Activision\\Call of Duty 2"
 
-typedef bool (*registry_gamma_enum_callback_t)(const char* deviceName, const WORD ramp[3][256], void* context);
-
-bool registry_gamma_getSaved(const char* deviceName, WORD ramp[3][256]);
-bool registry_gamma_save(const char* deviceName, const WORD ramp[3][256]);
-void registry_gamma_clear(const char* deviceName);
-void registry_gamma_forEachSaved(registry_gamma_enum_callback_t callback, void* context);
+// Version of CoD2x of the last start, "" = first start or 1.4.4.2 and older. Set by registry_init.
+extern char registry_previous_version[64];
 
 void registry_frame();
 void registry_init();

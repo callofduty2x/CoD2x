@@ -1,0 +1,264 @@
+// Czech translation of CoD2 game.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_CZECH          "Úkoly aktualizovány."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_CZECH          "Úkol splněn."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_CZECH          "Úkol nesplněn."
+
+REFERENCE           MISSIONFAILED
+LANG_CZECH          "Mise neúspěšná"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_CZECH          "Musíš mít v ruce granát, abys ho mohl vyměnit za jiný typ."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_CZECH          "Musíš mít v ruce pistoli, abys ji mohl vyměnit za jinou."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_CZECH          "Musíš mít v ruce primární zbraň, abys ji mohl vyměnit za jinou."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_CZECH          "Musíš mít v ruce dýmovnici, abys ji mohl vyměnit za jiný typ."
+
+REFERENCE           PICKUP_AMMO
+LANG_CZECH          "Sebral jsi munici pro &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_CZECH          "Nemůžeš nést další munici pro &&1."
+
+REFERENCE           PICKUP_HEALTH
+LANG_CZECH          "Sebral jsi &&1 zdraví."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_CZECH          "Obtížnost: zelenáč"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_CZECH          "Obtížnost: voják"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_CZECH          "Obtížnost: zkušenější"
+
+REFERENCE           DIFFICULTY_FU
+LANG_CZECH          "Obtížnost: veterán"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_CZECH          "Obtížnost: neznámá"
+
+REFERENCE           HEALTH
+LANG_CZECH          "Zdraví"
+
+REFERENCE           LEVELTIME
+LANG_CZECH          "Čas na úroveň"
+
+REFERENCE           BADCLIENTSLOT
+LANG_CZECH          "Špatný slot klienta:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_CZECH          "Klient &&1 není aktivní"
+
+REFERENCE           USERNOTONSERVER
+LANG_CZECH          "Uživatel &&1 se na serveru nevyskytuje."
+
+REFERENCE           CALLEDAVOTE
+LANG_CZECH          "Hráč &&1 požaduje hlasování."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_CZECH          "Klient není na serveru."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_CZECH          "Byla proti tobě vznesena stížnost. (ještě &&1 krát pro vykopnutí)"
+
+REFERENCE           WARNING
+LANG_CZECH          "UPOZORNĚNÍ  "
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_CZECH          "vykopnut po velkém počtu stížností."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_CZECH          "Žádné hlasování neprobíhá."
+
+REFERENCE           VOTEALREADYCAST
+LANG_CZECH          "Již jsi jednou hlasoval."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_CZECH          "Není možné hlasovat jako divák."
+
+REFERENCE           VOTECAST
+LANG_CZECH          "Hlas zaznamenán."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_CZECH          "Hlasování na tomto serveru není povoleno."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_CZECH          "Jedno hlasování již probíhá."
+
+REFERENCE           MAXVOTESCALLED
+LANG_CZECH          "Již jsi požadoval hlasování v maximálním povoleném počtu."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_CZECH          "Není možné požadovat hlasování jako divák."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_CZECH          "Neplatný řetězec pro hlasování."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_CZECH          "Příkazy pro hlasování jsou:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_CZECH          "Neplatný typ hry."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_CZECH          "Další mapa není nastavena."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_CZECH          "Cheaty nejsou na tomto serveru povoleny."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_CZECH          "Abys mohl použít tento příkaz, musíš být naživu."
+
+REFERENCE           USAGE
+LANG_CZECH          "použití"
+
+REFERENCE           CHANGEDTO
+LANG_CZECH          "změněna na"
+
+REFERENCE           VOICECHATIGNORED
+LANG_CZECH          "Hlasový chat je ignorován"
+
+REFERENCE           SPAMPROTECT
+LANG_CZECH          "Ochrana proti spamu"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_CZECH          "Udrž svoji pozici."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_CZECH          "Udrž tuto pozici."
+
+REFERENCE           GC_COMEHERE
+LANG_CZECH          "Pojď sem."
+
+REFERENCE           GC_COVERME
+LANG_CZECH          "Kryj mě."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_CZECH          "Hlídej oblast."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_CZECH          "Najdi a znič."
+
+REFERENCE           GC_REPORT
+LANG_CZECH          "Ohlas se."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_CZECH          "neznámý příkaz &&1"
+
+REFERENCE           GODMODE_ON
+LANG_CZECH          "godmode ZAP"
+
+REFERENCE           GODMODE_OFF
+LANG_CZECH          "godmode VYP"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_CZECH          "režim demigod ZAP"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_CZECH          "režim demigod VYP"
+
+REFERENCE           NOTARGETON
+LANG_CZECH          "notarget ZAP"
+
+REFERENCE           NOTARGETOFF
+LANG_CZECH          "notarget VYP"
+
+REFERENCE           NOCLIPON
+LANG_CZECH          "noclip ZAP"
+
+REFERENCE           NOCLIPOFF
+LANG_CZECH          "noclip VYP"
+
+REFERENCE           UFOON
+LANG_CZECH          "ufomode ZAP"
+
+REFERENCE           UFOOFF
+LANG_CZECH          "ufomode VYP"
+
+REFERENCE           VOTEFAILED
+LANG_CZECH          "Hlasovaní neprošlo."
+
+REFERENCE           VOTEPASSED
+LANG_CZECH          "Hlasování prošlo."
+
+REFERENCE           ALLIES
+LANG_CZECH          "Spojenci"
+
+REFERENCE           AXIS
+LANG_CZECH          "Osa"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_CZECH          "Sebral jsi &&1"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_CZECH          "Typ hry:  "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_CZECH          "Restart mapy"
+
+REFERENCE           VOTE_MAP
+LANG_CZECH          "Mapa:  "
+
+REFERENCE           VOTE_NEXTMAP
+LANG_CZECH          "Další mapa"
+
+REFERENCE           VOTE_KICK
+LANG_CZECH          "Vykopnout hráče: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_CZECH          "Uložená hra je poškozena nebo má prošlé datum."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_CZECH          "Hlasování nezmění typ hry nebo mapu."
+
+REFERENCE           SPECTATOR
+LANG_CZECH          "Divák"
+
+REFERENCE           DEAD
+LANG_CZECH          "Mrtvý"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_CZECH          "Málo místa na disku.\n\nUvolni alespoň 5 MB na disku, kde je nainstalována hra."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_CZECH          "Upozornění: Budeš vykopnut za nečinnost."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_CZECH          "Vykopnut ze serveru za nečinnost."
+
+REFERENCE           INVALIDPASSWORD
+LANG_CZECH          "Neplatné heslo."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_CZECH          "Není možné přistoupit k ukládacímu zařízení. Ověř si, zda používáš platný uživatelský profil (Konto Xbox live. Použij "Tools" v Xenon Launcher)."
+
+REFERENCE           GET_TO_COVER
+LANG_CZECH          "Byl jsi postřelen. Kryj se!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_CZECH          "Uložená hra z Call of Duty 2"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_CZECH          "Není možné číst z paměťového zařízení. Ověř si, zda je zařízení správně vloženo."
+
+REFERENCE           STAND_BLOCKED
+LANG_CZECH          "Tady se postavit nemůžeš"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_CZECH          "Tady se přikrčit nemůžeš"
+
+ENDMARKER

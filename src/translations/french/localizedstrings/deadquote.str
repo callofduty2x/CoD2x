@@ -1,0 +1,177 @@
+// French translation of CoD2 deadquote.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           NEVER_IN_THE_FIELD_OF
+LANG_FRENCH         ""Jamais dans l'histoire des guerres un si grand nombre d'hommes a dû autant à un si petit nombre." - Winston Churchill"
+
+REFERENCE           SUCCESS_IS_NOT_FINAL
+LANG_FRENCH         ""Le succès, c'est d'être capable d'aller à l'échec sans perdre son enthousiasme." - Winston Churchill"
+
+REFERENCE           IN_WAR_THERE_IS_NO_PRIZE
+LANG_FRENCH         ""A la guerre, il n'y a pas de prix pour le second." - Général Omar Bradley"
+
+REFERENCE           THERE_NEVER_WAS_A_GOOD_WAR
+LANG_FRENCH         ""Il n'a jamais existé de bonne guerre ou de mauvaise paix." - Benjamin Franklin"
+
+REFERENCE           IT_IS_FATAL_TO_ENTER
+LANG_FRENCH         ""C'est une erreur fatale d'entrer en guerre sans la volonté de gagner." - Général Douglas MacArthur"
+
+REFERENCE           IN_WAR_YOU_WIN_OR_LOSE
+LANG_FRENCH         ""A la guerre, on gagne ou on perd, on vit ou on meurt - la différence ne tient qu'à un battement de cil." - Général Douglas MacArthur"
+
+REFERENCE           UNTUTORED_COURAGE_IS
+LANG_FRENCH         ""L'ignorant courageux est désarmé face aux balles diplômées." - Général George S. Patton"
+
+REFERENCE           MAY_GOD_HAVE_MERCY_UPON
+LANG_FRENCH         ""Que Dieu ait pitié de mes ennemis car moi, je n'en aurai aucune." - Général George S. Patton"
+
+REFERENCE           SO_LONG_AS_THERE_ARE
+LANG_FRENCH         ""Tant qu'il y aura des hommes, il y aura des guerres." - Albert Einstein"
+
+REFERENCE           IN_MODERN_WAR_YOU_WILL
+LANG_FRENCH         ""Dans la guerre moderne... on meurt comme un chien sans raison valable." - Ernest Hemingway"
+
+REFERENCE           THEREFORE_WHOEVER_WISHES
+LANG_FRENCH         ""C'est pourquoi celui qui veut la paix prépare la guerre." Vegetius"
+
+REFERENCE           THE_REAL_WAR_WILL_NEVER
+LANG_FRENCH         ""La vraie guerre n'entre jamais dans les livres." - Walt Whitman"
+
+REFERENCE           THERES_NO_HONORABLE_WAY
+LANG_FRENCH         ""Il n'y a rien de bon dans la guerre. Si ce n'est sa fin." - Abraham Lincoln"
+
+REFERENCE           THE_DEATH_OF_ONE_MAN
+LANG_FRENCH         ""La mort d'un homme est une tragédie. La mort d'un million d'hommes est une statistique." - Joseph Staline"
+
+REFERENCE           DEATH_SOLVES_ALL_PROBLEMS
+LANG_FRENCH         ""La mort résout tous les problèmes - pas d'homme, pas de problème." - Joseph Staline"
+
+REFERENCE           IN_THE_SOVIET_ARMY_IT
+LANG_FRENCH         ""Dans l'armée russe, il faut plus de courage pour battre en retraite que pour avancer." - Joseph Staline"
+
+REFERENCE           THE_OBJECT_OF_WAR_IS
+LANG_FRENCH         ""L'objet de la guerre n'est pas de mourir pour son pays, mais de faire en sorte que le salaud d'en face meure pour le sien." - Général George S. Patton"
+
+REFERENCE           IT_IS_FOOLISH_AND_WRONG
+LANG_FRENCH         ""C'est une erreur que de regretter les hommes qui sont morts. Nous devrions remercier Dieu qu'ils aient vécu." - Général George S. Patton"
+
+REFERENCE           NEVER_THINK_THAT_WAR
+LANG_FRENCH         ""La guerre, aussi nécessaire ou justifiée qu'elle soit, n'en demeure pas moins un crime." - Ernest Hemingway"
+
+REFERENCE           WAR_IS_FEAR_CLOAKED_IN
+LANG_FRENCH         ""La guerre... c'est la peur vêtue de courage." - Général William C. Westmoreland"
+
+REFERENCE           ALL_WARS_ARE_CIVIL_WARS
+LANG_FRENCH         ""Toutes les guerres sont civiles, car c'est toujours l'homme contre l'homme qui répand son propre sang." - François Fénelon"
+
+REFERENCE           I_HAVE_NEVER_ADVOCATED
+LANG_FRENCH         ""Je n'ai jamais préconisé la guerre autrement que pour parvenir à la paix." - Ulysses S. Grant"
+
+REFERENCE           OLDER_MEN_DECLARE_WAR
+LANG_FRENCH         ""Les vieux déclarent la guerre. Mais ce sont les jeunes qui meurent au combat." - Herbert Hoover"
+
+REFERENCE           ONLY_THE_DEAD_HAVE_SEEN
+LANG_FRENCH         ""Seuls les morts voient la fin des guerres." - Platon"
+
+REFERENCE           WAR_DOES_NOT_DETERMINE
+LANG_FRENCH         ""La guerre ne permet pas de savoir qui a raison, mais uniquement qui survit." - Bertrand Russell"
+
+REFERENCE           DEATH_IS_NOTHING_BUT
+LANG_FRENCH         ""La mort n'est rien, mais vivre vaincu et sans gloire, c'est mourir tous les jours." - Napoléon Bonaparte"
+
+REFERENCE           PATRIOTS_ALWAYS_TALK
+LANG_FRENCH         ""Les patriotes parlent toujours de mourir pour leur patrie, mais jamais de tuer pour leur patrie." - Bertrand Russel"
+
+REFERENCE           ALL_THAT_IS_NECESSARY
+LANG_FRENCH         ""Pour triompher, le mal n'a besoin que de l'inaction des gens de bien." Edmund Burke, philosophe et homme d'état"
+
+REFERENCE           IT_IS_WELL_THAT_WAR_IS
+LANG_FRENCH         ""C'est une bonne chose que la guerre soit aussi horrible ou nous pourrions y prendre goût." - Robert E. Lee"
+
+REFERENCE           A_SOLDIER_WILL_FIGHT
+LANG_FRENCH         ""Le ruban d'une médaille lie plus fortement que les chaînes d'or." - Napoléon Bonaparte"
+
+REFERENCE           HE_WHO_FEARS_BEING_CONQUERED
+LANG_FRENCH         ""Celui qui craint d'être conquis est sûr de connaître la défaite." - Napoléon Bonaparte"
+
+REFERENCE           YOU_MUST_NOT_FIGHT_TOO
+LANG_FRENCH         ""N'affrontez pas trop souvent le même ennemi, vous pourriez lui enseigner votre art de la guerre." - Napoléon Bonaparte"
+
+REFERENCE           THE_REAL_AND_LASTING
+LANG_FRENCH         ""Les seules vraies victoires sont celles de la paix, pas de la guerre." - Ralph Waldo Emerson"
+
+REFERENCE           IF_WE_DONT_END_WAR_WAR
+LANG_FRENCH         ""Si nous ne mettons pas fin à la guerre, c'est la guerre qui causera notre fin." - H. G. Wells"
+
+REFERENCE           FROM_MY_ROTTING_BODY
+LANG_FRENCH         ""De mon corps pourrissant, des fleurs pousseront et je serai en elles et c'est cela, l'éternité." - Edvard Munch"
+
+REFERENCE           HE_WHO_DID_WELL_IN_WAR
+LANG_FRENCH         ""Celui qui s'est bien conduit à la guerre mérite simplement le droit de bien se conduire en temps de paix." Robert Browning"
+
+REFERENCE           MORE_THAN_AN_END_TO_WAR
+LANG_FRENCH         ""Plus encore qu'un terme à la guerre, nous appelons de nos voeux un terme à tous les débuts de toutes les guerres." - Franklin D. Roosevelt"
+
+REFERENCE           THERE_IS_NOTHING_SO_LIKELY
+LANG_FRENCH         ""Rien ne mène aussi sûrement à la paix que de préparer soigneusement la confrontation avec l'ennemi." - George Washington"
+
+REFERENCE           NEVER_YIELD_TO_FORCE
+LANG_FRENCH         ""Ne cédez jamais devant la force ; ne cédez jamais devant la supposée omnipotence de l'ennemi." Winston Churchill"
+
+REFERENCE           WAR_IS_DELIGHTFUL_TO
+LANG_FRENCH         ""La guerre est douce à ceux qui l'ignorent." - Erasmus"
+
+REFERENCE           WAR_IS_AS_MUCH_A_PUNISHMENT
+LANG_FRENCH         ""La guerre est tout autant une punition pour celui qui l'inflige que celui qui la reçoit." - Thomas Jefferson"
+
+REFERENCE           WAR_WOULD_END_IF_THE
+LANG_FRENCH         ""Si les morts pouvaient revivre, la guerre se terminerait." - Stanley Baldwin"
+
+REFERENCE           YOU_CANT_SAY_CIV
+LANG_FRENCH         ""On ne peut pas nier que la civilisation fait des progrès, puisqu'à chaque nouvelle guerre, elle invente de nouvelles façons de tuer." - Will Rogers"
+
+REFERENCE           IN_PEACE_THE_SONS_BURY
+LANG_FRENCH         ""En temps de paix, les fils enterrent leurs pères. En temps de guerre, ce sont les pères qui enterrent leurs fils." - Crésus"
+
+REFERENCE           WE_MAKE_WAR_THAT_WE_MAY
+LANG_FRENCH         ""Nous faisons la guerre afin de pouvoir vivre en paix." - Aristote"
+
+REFERENCE           THE_QUICKEST_WAY_OF_ENDING
+LANG_FRENCH         ""La façon la plus rapide de mettre un terme à une guerre est de la perdre." - George Orwell"
+
+REFERENCE           THE_ONLY_WINNER_IN_THE
+LANG_FRENCH         ""Le seul vainqueur de la campagne de 1812 fut Tchaïkovski." - Solomon Short"
+
+REFERENCE           IF_YOU_ARE_GOING_THROUGH
+LANG_FRENCH         ""Si vous traversez l'enfer... Surtout, ne vous arrêtez pas." - Winston Churchill"
+
+REFERENCE           IN_PEACE_AS_A_WISE_MAN
+LANG_FRENCH         ""En temps de paix, le sage prépare la guerre." - Horace"
+
+REFERENCE           WAR_IS_CRUEL_AND_YOU
+LANG_FRENCH         ""La guerre est cruelle et il est vain d'y chercher quelque raffinement." - William Tecumseh Sherman"
+
+REFERENCE           IN_WAR_THERE_ARE_NO_UNWOUNDED
+LANG_FRENCH         ""De la guerre, aucun soldat ne revient sans blessure." - José Narosky"
+
+REFERENCE           THE_ESSENCE_OF_WAR_IS
+LANG_FRENCH         ""La guerre est la violence par excellence, toute forme de modération est stupide." - John Arbuthnot Fisher"
+
+REFERENCE           SOLDIERS_USUALLY_WIN
+LANG_FRENCH         ""Ce sont les soldats qui remportent les victoires mais les généraux qui s'en vantent." - Napoléon Bonaparte"
+
+REFERENCE           I_DONT_KNOW_WHETHER_WAR
+LANG_FRENCH         ""J'ignore si la guerre est une parenthèse entre deux périodes de paix ou la paix une parenthèse entre deux périodes de guerre." - Georges Clémenceau"
+
+REFERENCE           NO_ONE_CAN_GUARANTEE
+LANG_FRENCH         ""Nul ne peut garantir le succès à la guerre, mais il peut s'efforcer de le mériter."-  Winston Churchill"
+
+REFERENCE           THE_MILITARY_DONT_START
+LANG_FRENCH         ""Ce sont les politiciens et non les militaires qui déclarent les guerres." - Général William Westmoreland"
+
+REFERENCE           IF_YOU_KNOW_THE_ENEMY
+LANG_FRENCH         ""Si vous avez acquis la connaissance de votre ennemi et de vous-même, ne redoutez pas l'issue de cent batailles." - Sun-Tzu"
+
+ENDMARKER

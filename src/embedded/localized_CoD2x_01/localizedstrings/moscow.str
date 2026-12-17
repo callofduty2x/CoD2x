@@ -1,0 +1,419 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           LADDER
+LANG_FRENCH         "Avancez vers l'échelle pour y monter."
+LANG_GERMAN         "Laufen Sie in Richtung der Leiter, um daran hochzuklettern."
+LANG_ITALIAN        "Avvicinati alla scala per salirci sopra."
+LANG_SPANISH        "Muévete hacia la escalerilla para trepar por ella."
+LANG_RUSSIAN        "Чтобы подняться по лестнице, нажимайте клавишу движения вперед."
+LANG_POLISH         "Podejdź do drabiny, aby się po niej wspiąć."
+LANG_CZECH          "Chceš-li lézt po žebříku, pohybuj se dopředu."
+LANG_ENGLISH        "Move towards the ladder to climb it."
+
+REFERENCE           OBJ_HINT
+LANG_FRENCH         "L'étoile jaune sur votre boussole indique \nvotre objectif actuel."
+LANG_GERMAN         "Der Standort Ihres momentanen Ziels wird durch\neinen goldenen Stern auf Ihrem Kompass markiert."
+LANG_ITALIAN        "La posizione del tuo obiettivo attuale è\nsegnalata sulla tua bussola da una stella dorata."
+LANG_SPANISH        "La posición de tu objetivo actual aparece \nseñalada en la brújula mediante una estrella amarilla."
+LANG_RUSSIAN        "Ваша текущая цель обозначена \nна компасе желтой звездой."
+LANG_POLISH         "Położenie twojego aktualnego celu jest \nzaznaczone na kompasie złotą gwiazdką."
+LANG_CZECH          "Místo tvých úkolů\nje označeno na kompasu zlatou hvězdou."
+LANG_ENGLISH        "The location of your current objective is \nmarked on your compass by a gold star."
+
+REFERENCE           AXIS_OPTION_MENU1
+LANG_FRENCH         "Inverser les commandes"
+LANG_GERMAN         "Steuerung für Blick nach"
+LANG_ITALIAN        "Inverti i comandi"
+LANG_SPANISH        "Invierte los controles"
+LANG_RUSSIAN        "Инвертировать управление"
+LANG_POLISH         "Odwrócić sterowanie"
+LANG_CZECH          "Obrácené ovládání"
+LANG_ENGLISH        "Reverse your controls"
+
+REFERENCE           AXIS_OPTION_MENU2
+LANG_FRENCH         "Modifier les commandes"
+LANG_GERMAN         "Steuerung wieder zurück"
+LANG_ITALIAN        "Riportare i comandi"
+LANG_SPANISH        "Intercambia los controles"
+LANG_RUSSIAN        "Восстановить исходную"
+LANG_POLISH         "Zmienić sterowanie"
+LANG_CZECH          "Přehodit ovládání"
+LANG_ENGLISH        "Switch your controls"
+
+REFERENCE           AXIS_OPTION_MENU1B
+LANG_FRENCH         "pour regarder vers le haut et le bas ?"
+LANG_GERMAN         "oben und unten umkehren?"
+LANG_ITALIAN        "per guardare in alto e in basso?"
+LANG_SPANISH        "para alzar y bajar la vista?"
+LANG_RUSSIAN        "при обзоре?"
+LANG_POLISH         "patrzeniem góra/dół?"
+LANG_CZECH          "pro pohled nahoru a dolů?"
+LANG_ENGLISH        "for looking up and down?"
+
+REFERENCE           AXIS_OPTION_MENU2B
+LANG_FRENCH         "dans leur état initial ?"
+LANG_GERMAN         "auf vorherige Einstellung setzen?"
+LANG_ITALIAN        "alle impostazioni originarie?"
+LANG_SPANISH        "de vuelta a como estaban?"
+LANG_RUSSIAN        "схему управления?"
+LANG_POLISH         "na poprzednie?"
+LANG_CZECH          "zpátky, jako bylo předtím?"
+LANG_ENGLISH        "back to how they were?"
+
+REFERENCE           SKILL_REC_REG
+LANG_FRENCH         "Niveau recommandé : aguerri"
+LANG_GERMAN         "Empfohlener Schwierigkeitsgrad: Kämpfer"
+LANG_ITALIAN        "Difficoltà consigliata: Temprato"
+LANG_SPANISH        "Dificultad recomendada: Experto"
+LANG_RUSSIAN        "Рекомендованная сложность: молодой"
+LANG_POLISH         "Zalecany p. trudności: Doświadczony"
+LANG_CZECH          "Doporučená obtížnost: zkušený"
+LANG_ENGLISH        "Recommended Difficulty: Skilled"
+
+REFERENCE           SKILL_QUESTION
+LANG_FRENCH         "Changer le niveau de difficulté ?"
+LANG_GERMAN         "Möchten Sie die Schwierigkeit jetzt ändern?"
+LANG_ITALIAN        "Vuoi cambiare livello di difficoltà?"
+LANG_SPANISH        "¿Quieres cambiar la dificultad?"
+LANG_RUSSIAN        "Изменить сложность?"
+LANG_POLISH         "Chcesz zmienić poziom trudności?"
+LANG_CZECH          "Přeješ si změnit obtížnost?"
+LANG_ENGLISH        "Would you like to change difficulty?"
+
+REFERENCE           SKILL_REC_HARD
+LANG_FRENCH         "Niveau recommandé : commando"
+LANG_GERMAN         "Empfohlener Schwierigkeitsgrad: Söldner"
+LANG_ITALIAN        "Difficoltà consigliata: Esperto"
+LANG_SPANISH        "Dificultad recomendada: Curtido"
+LANG_RUSSIAN        "Рекомендованная сложность: опытный"
+LANG_POLISH         "Zalecany p. trudności: Zaprawiony w boju"
+LANG_CZECH          "Doporučená obtížnost: zkušenější"
+LANG_ENGLISH        "Recommended Difficulty: Hardened"
+
+REFERENCE           SKILL_REC_VET
+LANG_FRENCH         "Niveau recommandé : vétéran"
+LANG_GERMAN         "Empfohlener Schwierigkeitsgrad: Veteran"
+LANG_ITALIAN        "Difficoltà consigliata: Veterano"
+LANG_SPANISH        "Dificultad recomendada: Veterano"
+LANG_RUSSIAN        "Рекомендованная сложность: ветеран"
+LANG_POLISH         "Zalecany p. trudności: Weteran"
+LANG_CZECH          "Doporučená obtížnost: veterán"
+LANG_ENGLISH        "Recommended Difficulty: Veteran"
+
+REFERENCE           SKILL_CUR_HARD
+LANG_FRENCH         "Niveau actuel : commando"
+LANG_GERMAN         "Aktueller Schwierigkeitsgrad: Söldner"
+LANG_ITALIAN        "Difficoltà attuale: Esperto"
+LANG_SPANISH        "Dificultad actual: Curtido"
+LANG_RUSSIAN        "Сложность: опытный"
+LANG_POLISH         "Aktualny p. trudności: Zaprawiony w boju"
+LANG_CZECH          "Současná obtížnost: zkušenější"
+LANG_ENGLISH        "Current Difficulty: Hardened"
+
+REFERENCE           SKILL_CUR_REG
+LANG_FRENCH         "Niveau actuel : aguerri"
+LANG_GERMAN         "Aktueller Schwierigkeitsgrad: Kämpfer"
+LANG_ITALIAN        "Difficoltà attuale: Temprato"
+LANG_SPANISH        "Dificultad actual: Experto"
+LANG_RUSSIAN        "Сложность: молодой"
+LANG_POLISH         "Aktualny p. trudności: Doświadczony"
+LANG_CZECH          "Současná obtížnost: voják"
+LANG_ENGLISH        "Current Difficulty: Skilled"
+
+REFERENCE           SKILL_CUR_VET
+LANG_FRENCH         "Niveau actuel : vétéran"
+LANG_GERMAN         "Aktueller Schwierigkeitsgrad: Veteran"
+LANG_ITALIAN        "Difficoltà attuale: Veterano"
+LANG_SPANISH        "Dificultad actual: Veterano"
+LANG_RUSSIAN        "Сложность: ветеран"
+LANG_POLISH         "Aktualny p. trudności: Weteran"
+LANG_CZECH          "Současná obtížnost: veterán"
+LANG_ENGLISH        "Current Difficulty: Veteran"
+
+REFERENCE           SKILL_CUR_EASY
+LANG_FRENCH         "Niveau actuel : 2nde classe"
+LANG_GERMAN         "Aktueller Schwierigkeitsgrad: Soldat"
+LANG_ITALIAN        "Difficoltà attuale: Soldato"
+LANG_SPANISH        "Dificultad actual: Profesional"
+LANG_RUSSIAN        "Сложность: молодой"
+LANG_POLISH         "Aktualny p. trudności: Normalny"
+LANG_CZECH          "Současná obtížnost: zelenáč"
+LANG_ENGLISH        "Current Difficulty: Regular"
+
+REFERENCE           SKILL_REC_EASY
+LANG_FRENCH         "Niveau recommandé : 2nde classe"
+LANG_GERMAN         "Empfohlener Schwierigkeitsgrad: Soldat"
+LANG_ITALIAN        "Difficoltà consigliata: Soldato"
+LANG_SPANISH        "Dificultad recomendada: Profesional"
+LANG_RUSSIAN        "Рекомендованная сложность: новобранец"
+LANG_POLISH         "Zalecany p. trudności: Normalny"
+LANG_CZECH          "Doporučená obtížnost: voják"
+LANG_ENGLISH        "Recommended Difficulty: Regular"
+
+REFERENCE           STANCE_HINT
+LANG_FRENCH         "Votre posture actuelle est indiquée près de la boussole."
+LANG_GERMAN         "Ihre aktuelle Haltung wird neben dem Kompass angezeigt."
+LANG_ITALIAN        "La tua postura è indicata accanto alla bussola."
+LANG_SPANISH        "Tu postura actual se indica junto a la brújula."
+LANG_RUSSIAN        "Рядом с компасом показано\nтекущее положение вашего тела."
+LANG_POLISH         "Twoja aktualna postawa jest pokazana obok kompasu."
+LANG_CZECH          "Tvůj současný postoj je zobrazen vedle kompasu."
+LANG_ENGLISH        "Your current stance is shown near the compass."
+
+REFERENCE           OBJ_GRABGUN
+LANG_FRENCH         "Allez dans l'armurerie et récupérez un pistolet et un fusil."
+LANG_GERMAN         "Gehen Sie zum Lager und holen Sie eine Pistole und ein Gewehr."
+LANG_ITALIAN        "Entra nel magazzino e recupera una pistola e un fucile."
+LANG_SPANISH        "Ve al almacén y consigue una pistola y un rifle."
+LANG_RUSSIAN        "Идите в оружейную комнату и получите пистолет и винтовку."
+LANG_POLISH         "Idź do magazynu i weź karabin i pistolet."
+LANG_CZECH          "Jdi do skladu a vezmi si tam pistoli a pušku."
+LANG_ENGLISH        "Go to the storeroom and obtain a pistol and a rifle."
+
+REFERENCE           OBJ_BEARS
+LANG_FRENCH         "Descendez les deux ours en peluche !"
+LANG_GERMAN         "Schießen Sie auf die beiden Teddybären."
+LANG_ITALIAN        "Spara ai due orsacchiotti."
+LANG_SPANISH        "Dispara a los dos osos de peluche."
+LANG_RUSSIAN        "Поразите две мишени."
+LANG_POLISH         "Zestrzel dwa misie."
+LANG_CZECH          "Tref se do těch dvou medvídků."
+LANG_ENGLISH        "Shoot the two teddy bears."
+
+REFERENCE           OBJ_SHOOT
+LANG_FRENCH         "Tirez sur les bouteilles et les assiettes."
+LANG_GERMAN         "Schießen Sie auf die Flaschen und Teller."
+LANG_ITALIAN        "Spara alle bottiglie e ai piatti."
+LANG_SPANISH        "Dispara a las botellas y platos."
+LANG_RUSSIAN        "Стреляйте по бутылкам и тарелкам."
+LANG_POLISH         "Strzelaj do butelek i talerzy."
+LANG_CZECH          "Tref se do těch lahví a talířů."
+LANG_ENGLISH        "Shoot the bottles and plates."
+
+REFERENCE           OBJ_TEST
+LANG_FRENCH         "Touchez autant de casques que possible en 15 secondes."
+LANG_GERMAN         "Treffen Sie in 15 Sekunden so viele Helme wie möglich."
+LANG_ITALIAN        "Spara a tutti gli elmetti che puoi entro 15 secondi."
+LANG_SPANISH        "Dispara a tantos cascos como puedas en 15 segundos."
+LANG_RUSSIAN        "Поразите как можно больше касок за 15 секунд."
+LANG_POLISH         "Zestrzel jak najwięcej hełmów w 15 sekund."
+LANG_CZECH          "Za 15 sekund sestřel co nejvíce helem."
+LANG_ENGLISH        "Shoot as many helmets as you can in 15 seconds."
+
+REFERENCE           OBJ_MELEE
+LANG_FRENCH         "Frappez le mannequin avec votre fusil."
+LANG_GERMAN         "Greifen Sie die Puppe mit der Waffe an."
+LANG_ITALIAN        "Attacca corpo a corpo il manichino con l'arma."
+LANG_SPANISH        "Ataca cuerpo a cuerpo al maniquí con tu arma."
+LANG_RUSSIAN        "Ударьте манекен вашим оружием."
+LANG_POLISH         "Zaatakuj manekina wręcz za pomocą karabinu."
+LANG_CZECH          "Zaútoč alternativní akcí na figurínu."
+LANG_ENGLISH        "Melee Attack the mannequin with your weapon."
+
+REFERENCE           OBJ_POTATO1
+LANG_FRENCH         "Lancez des patates sur les cibles indiquées. [Il en reste &&1]"
+LANG_GERMAN         "Werfen Sie Kartoffeln auf die markierten Ziele [&&1 übrig]."
+LANG_ITALIAN        "Lancia le patate contro i bersagli indicati. [ancora &&1]"
+LANG_SPANISH        "Lanza patatas a los blancos señalados. [&&1 restantes]"
+LANG_RUSSIAN        "Бросайте картофелины в мишени. [Осталось: &&1.]"
+LANG_POLISH         "Rzucaj ziemniakami we wskazane cele. [Zostało: &&1]"
+LANG_CZECH          "Tref bramborami označené cíle. [zbývá: &&1]"
+LANG_ENGLISH        "Throw potatoes at the marked targets. [&&1 remaining]"
+
+REFERENCE           OBJ_POTATO2
+LANG_FRENCH         "Lancez des patates sur les cibles indiquées."
+LANG_GERMAN         "Werfen Sie Kartoffeln auf die markierten Ziele."
+LANG_ITALIAN        "Lancia le patate contro i bersagli indicati."
+LANG_SPANISH        "Lanza patatas a los blancos señalados."
+LANG_RUSSIAN        "Бросайте картофелины в мишени."
+LANG_POLISH         "Rzucaj ziemniakami we wskazane cele. "
+LANG_CZECH          "Tref bramborami označené cíle."
+LANG_ENGLISH        "Throw potatoes at the marked targets."
+
+REFERENCE           OBJ_FOLLOW
+LANG_FRENCH         "Suivez le Commissaire."
+LANG_GERMAN         "Folgen Sie dem Kommissar."
+LANG_ITALIAN        "Segui il commissario."
+LANG_SPANISH        "Sigue al comisario."
+LANG_RUSSIAN        "Проследуйте за комиссаром."
+LANG_POLISH         "Idź za komisarzem."
+LANG_CZECH          "Jdi s komisařem."
+LANG_ENGLISH        "Follow the Commissar."
+
+REFERENCE           OBJ_ARMORY
+LANG_FRENCH         "Frayez-vous un chemin jusqu'à l'armurerie."
+LANG_GERMAN         "Begeben Sie sich zur Waffenkammer."
+LANG_ITALIAN        "Raggiungi l'armeria."
+LANG_SPANISH        "Dirígete al arsenal."
+LANG_RUSSIAN        "Пройдите в оружейную комнату."
+LANG_POLISH         "Dostań się do zbrojowni."
+LANG_CZECH          "Dostav se do zbrojnice."
+LANG_ENGLISH        "Make your way to the armory."
+
+REFERENCE           OBJ_SMG
+LANG_FRENCH         "Ramassez un pistolet-mitrailleur et des grenades fumigènes et à fragmentation."
+LANG_GERMAN         "Nehmen Sie sich eine Maschinenpistole, Granaten und Rauchgranaten."
+LANG_ITALIAN        "Prendi una mitragliatrice e le granate a frammentazione e fumogene."
+LANG_SPANISH        "Coge un subfusil y granadas de humo y de fragmentación."
+LANG_RUSSIAN        "Возьмите автомат, осколочную гранату и дымовую гранату."
+LANG_POLISH         "Weź pistolet maszynowy oraz granaty odłamkowe i dymne."
+LANG_CZECH          "Vezmi si samopal, granáty a dýmovnice."
+LANG_ENGLISH        "Pick up a sub-machine gun, and both frag and smoke grenades."
+
+REFERENCE           OBJ_LADDER
+LANG_FRENCH         "Montez à l'échelle."
+LANG_GERMAN         "Klettern Sie die Leiter hoch."
+LANG_ITALIAN        "Sali la scala."
+LANG_SPANISH        "Sube por la escalerilla."
+LANG_RUSSIAN        "Поднимитесь по лестнице."
+LANG_POLISH         "Wejdź po drabinie."
+LANG_CZECH          "Vylez po žebříku."
+LANG_ENGLISH        "Climb the ladder."
+
+REFERENCE           OBJ_SMOKE1
+LANG_FRENCH         "Lancez une grenade fumigène pour traverser la rue en sécurité."
+LANG_GERMAN         "Werfen Sie eine Rauchgranate, um die Straße sicher zu überqueren."
+LANG_ITALIAN        "Lancia un fumogeno per attraversare la strada in sicurezza."
+LANG_SPANISH        "Lanza una granada de humo para cruzar la calle a salvo."
+LANG_RUSSIAN        "Бросьте дымовую гранату через дорогу."
+LANG_POLISH         "Rzuć granat dymny, aby bezpiecznie przejść przez ulicę."
+LANG_CZECH          "Hoď dýmovnici na ulici."
+LANG_ENGLISH        "Throw a smoke grenade to cross the street safely."
+
+REFERENCE           OBJ_SMOKE2
+LANG_FRENCH         "Attendez que la fumée recouvre le carrefour."
+LANG_GERMAN         "Warten Sie, bis der Rauch die Kreuzung bedeckt."
+LANG_ITALIAN        "Aspetta che il fumo copra l'incrocio."
+LANG_SPANISH        "Espera a que la intersección se llene de humo."
+LANG_RUSSIAN        "Проследите за тем, как дым окутает перекресток."
+LANG_POLISH         "Poczekaj, aż dym wypełni skrzyżowanie."
+LANG_CZECH          "Vyčkej, dokud kouř nezaplní ulici."
+LANG_ENGLISH        "Wait for the smoke to fill the intersection."
+
+REFERENCE           OBJ_PANZER
+LANG_FRENCH         "Placez vos explosifs sur le Panzerwerfer."
+LANG_GERMAN         "Platzieren Sie Ihre Sprengladungen am Panzerwerfer."
+LANG_ITALIAN        "Piazza gli esplosivi sul Panzerwerfer."
+LANG_SPANISH        "Coloca explosivos en el Panzerwerfer."
+LANG_RUSSIAN        "Заминируйте самоходный миномет."
+LANG_POLISH         "Podłóż ładunki pod wyrzutnię Panzerwerfer."
+LANG_CZECH          "Umísti nálože na Panzerwerfer."
+LANG_ENGLISH        "Plant your explosives on the Panzerwerfer."
+
+REFERENCE           EXPLOSIVES_WARN
+LANG_FRENCH         "Explosifs placés ! A couvert !"
+LANG_GERMAN         "Sprengsatz angebracht. Weg hier!"
+LANG_ITALIAN        "Esplosivo piazzato. Allontanati!"
+LANG_SPANISH        "Explosivos colocados. ¡Atrás!"
+LANG_RUSSIAN        "Взрывчатка заложена. Назад!"
+LANG_POLISH         "Ładunek podłożony. Odsuń się!"
+LANG_CZECH          "Výbušniny umístěny. Stáhni se!"
+LANG_ENGLISH        "Explosives Planted. Stand Back!"
+
+REFERENCE           AXIS_OPTION_MENU1_ALL
+LANG_FRENCH         "Inverser les commandes de caméra haut/bas ?"
+LANG_GERMAN         "Steuerung für das Sehen nach oben und unten umkehren?"
+LANG_ITALIAN        "Invertire i comandi per guardare in alto e in basso?"
+LANG_SPANISH        "¿Invertir los controles para alzar y bajar la vista?"
+LANG_RUSSIAN        "Инвертировать вертикальную ось при обзоре?"
+LANG_POLISH         "Odwrócić sterowanie patrzenia góra/dół?"
+LANG_CZECH          "Otočit ovládání pro pohled nahoru a dolů?"
+LANG_ENGLISH        "Reverse your controls for looking up and down?"
+
+REFERENCE           AXIS_OPTION_MENU2_ALL
+LANG_FRENCH         "Conserver vos commandes ?"
+LANG_GERMAN         "Einstellungen beibehalten?"
+LANG_ITALIAN        "Vuoi utilizzare questi comandi?"
+LANG_SPANISH        "¿Mantener los controles así?"
+LANG_RUSSIAN        "Восстановить исходную схему управления?"
+LANG_POLISH         "Ustawić takie sterowanie?"
+LANG_CZECH          "Ponechat ovládání takhle?"
+LANG_ENGLISH        "Keep your controls like this?"
+
+REFERENCE           MISSION_FAIL_PRISONER
+LANG_FRENCH         "Il est interdit d'abattre les prisonniers de guerre."
+LANG_GERMAN         "Das Feuern auf Kriegsgefangene wird nicht toleriert."
+LANG_ITALIAN        "Non sarà tollerato l'omicidio dei prigionieri di guerra."
+LANG_SPANISH        "Matar a los prisioneros de guerra es inadmisible."
+LANG_RUSSIAN        "Не стреляйте в военнопленных."
+LANG_POLISH         "Zabijanie jeńców wojennych nie będzie tolerowane."
+LANG_CZECH          "Zabíjení válečných zajatců není tolerováno."
+LANG_ENGLISH        "Killing prisoners of war will not be tolerated."
+
+REFERENCE           GRAB_POTATO
+LANG_FRENCH         "Approchez-vous des caisses pour ramasser une patate."
+LANG_GERMAN         "Laufen Sie zu den offenen Kisten und nehmen Sie eine Granate."
+LANG_ITALIAN        "Avvicinati alle casse per raccogliere una patata."
+LANG_SPANISH        "Acércate a las cajas abiertas para coger una patata."
+LANG_RUSSIAN        "Подойдите к открытым ящикам и возьмите несколько картофелин."
+LANG_POLISH         "Podejdź do otwartych skrzyń i weź ziemniaka."
+LANG_CZECH          "Seber brambory z otevřené bedny."
+LANG_ENGLISH        "Approach the open crates to pick up a potato."
+
+REFERENCE           MELEE_APPROACH
+LANG_FRENCH         "Approchez-vous du mannequin en surbrillance."
+LANG_GERMAN         "Laufen Sie auf die leuchtende Puppe zu."
+LANG_ITALIAN        "Avvicinati al manichino luminoso."
+LANG_SPANISH        "Acércate al maniquí brillante."
+LANG_RUSSIAN        "Подойдите к светящемуся манекену."
+LANG_POLISH         "Podejdź do podświetlonego manekina."
+LANG_CZECH          "Přibliž se k figuríně."
+LANG_ENGLISH        "Approach the glowing mannequin."
+
+REFERENCE           SMOKE_PLACEMENT
+LANG_FRENCH         "Lancez une grenade fumigène dans la\nrue pour masquer votre déplacement."
+LANG_GERMAN         "Werfen Sie eine Rauchgranate auf die Straße, \ndamit man Sie nicht so leicht sieht."
+LANG_ITALIAN        "Lancia una granata fumogena in mezzo\nalla strada per nascondere i tuoi movimenti."
+LANG_SPANISH        "Lanza la granada de humo a la \ncalle para ocultar tu movimiento."
+LANG_RUSSIAN        "Бросьте на улицу дымовую гранату\nчтобы скрыть ваше перемещение."
+LANG_POLISH         "Rzuć granat dymny na \nulicę, aby ukryć swój ruch."
+LANG_CZECH          "Hoď dýmovnici na ulici."
+LANG_ENGLISH        "Throw the smoke grenade into the \nstreet to conceal your movement."
+
+REFERENCE           OBJ_WALK_TABLE
+LANG_FRENCH         "Approchez-vous de la table près du commissaire Letlev."
+LANG_GERMAN         "Laufen Sie zum Tisch bei Kommissar Letlev."
+LANG_ITALIAN        "Avvicinati al tavolo del commissario Letlev."
+LANG_SPANISH        "Dirígete a la mesa junto al comisario Letlev."
+LANG_RUSSIAN        "Идите к столу за комиссаром Летлевым."
+LANG_POLISH         "Podejdź do stołu koło komisarza Letlewa."
+LANG_CZECH          "Jdi ke stolu za komisařem Letlevem."
+LANG_ENGLISH        "Walk over to the table by Commissar Letlev."
+
+REFERENCE           OBJ_GOBACK
+LANG_FRENCH         "Allez voir le commissaire Letlev."
+LANG_GERMAN         "Melden Sie sich bei Kommissar Letlev."
+LANG_ITALIAN        "Fai rapporto al commissario Letlev."
+LANG_SPANISH        "Preséntate ante el comisario Letlev."
+LANG_RUSSIAN        "Доложитесь комиссару Летлеву."
+LANG_POLISH         "Zamelduj się u komisarza Letlewa."
+LANG_CZECH          "Ohlas se komisaři Letlevovi."
+LANG_ENGLISH        "Report to Commissar Letlev."
+
+REFERENCE           OBJ_SHOOTB
+LANG_FRENCH         "Tirez sur les bouteilles et les assiettes en regardant dans votre viseur."
+LANG_GERMAN         "Treffen Sie die Flaschen und Teller mit der Zielvorrichtung."
+LANG_ITALIAN        "Spara alle bottiglie e ai piatti mentre usi il mirino."
+LANG_SPANISH        "Dispara a las botellas y platos mientras apuntas con la mira."
+LANG_RUSSIAN        "Стреляйте по бутылкам и доскам пока вы их видите."
+LANG_POLISH         "Strzelaj do butelek i talerzy celując przez przyrządy."
+LANG_CZECH          "Se zamířením sestřel lahve a talíře."
+LANG_ENGLISH        "Shoot the bottles and plates while aiming down the sight."
+
+
+ENDMARKER
+
+

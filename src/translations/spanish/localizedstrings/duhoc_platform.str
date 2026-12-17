@@ -1,0 +1,15 @@
+// Spanish translation of CoD2 duhoc_platform.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           USEROPE
+LANG_SPANISH        "Pulsa USAR [&&1] para trepar por la cuerda."
+
+REFERENCE           MOVEUPROPE_PC
+LANG_SPANISH        "Pulsa [&&1] para subir por la cuerda."
+
+REFERENCE           USETHERMITE
+LANG_SPANISH        "Pulsa USAR [&&1] para colocar la granada termita."
+
+ENDMARKER

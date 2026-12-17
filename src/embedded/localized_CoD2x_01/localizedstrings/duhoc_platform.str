@@ -1,0 +1,49 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd_PC.cfg"
+FILENOTES           "Strings used in duhoc go in this file."
+
+REFERENCE           USEROPE
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour grimper à la corde."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um am Seil hochzuklettern."
+LANG_ITALIAN        "Premi USA [&&1] per risalire la corda."
+LANG_SPANISH        "Pulsa USAR [&&1] para trepar por la cuerda."
+LANG_RUSSIAN        "Чтобы подняться по веревке, нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby wspiąć się po linie."
+LANG_CZECH          "Pro šplhání stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to climb the rope."
+
+REFERENCE           MOVEUPROPE_PC
+LANG_FRENCH         "Avancez [&&1] pour grimper à la corde."
+LANG_GERMAN         "Laufen Sie vorwärts [&&1], um das Seil rauf zu klettern."
+LANG_ITALIAN        "Muoviti in avanti [&&1] per arrampicarti sulla corda."
+LANG_SPANISH        "Pulsa [&&1] para subir por la cuerda."
+LANG_RUSSIAN        "Чтобы подняться по веревке, нажмите клавишу движения вперед ([&&1])."
+LANG_POLISH         "Idź do przodu [&&1], aby wspiąć się po linie."
+LANG_CZECH          "Chceš-li šplhat, pohybuj se dopředu [&&1]."
+LANG_ENGLISH        "Move forward [&&1] to climb up the rope."
+
+REFERENCE           USETHERMITE
+LANG_FRENCH         "Appuyez sur UTILISER [&&1] pour placer la grenade incendiaire."
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um die Brandbombe zu platzieren."
+LANG_ITALIAN        "Premi USA [&&1] per posizionare la granata incendiaria."
+LANG_SPANISH        "Pulsa USAR [&&1] para colocar la granada termita."
+LANG_RUSSIAN        "Чтобы установить гранату с термитом, нажмите клавишу ИСПОЛЬЗОВАНИЯ ([&&1])."
+LANG_POLISH         "Naciśnij UŻYJ [&&1], aby podłożyć granat."
+LANG_CZECH          "Pro umístění nálože stiskni POUŽÍT [&&1]."
+LANG_ENGLISH        "Press USE [&&1] to place the thermite grenade."
+
+
+ENDMARKER
+
+

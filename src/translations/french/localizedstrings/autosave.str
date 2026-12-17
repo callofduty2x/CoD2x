@@ -1,0 +1,372 @@
+// French translation of CoD2 autosave.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           TRAINING
+LANG_FRENCH         "Entraînement aux explosifs"
+
+REFERENCE           PATHFINDER
+LANG_FRENCH         "Prêt"
+
+REFERENCE           BURNVILLE
+LANG_FRENCH         "Dans la maison"
+
+REFERENCE           BURNVILLE2
+LANG_FRENCH         "Le Half-track"
+
+REFERENCE           BURNVILLE3
+LANG_FRENCH         "Traverser les maisons"
+
+REFERENCE           BURNVILLE4
+LANG_FRENCH         "Eglise"
+
+REFERENCE           BURNVILLE5
+LANG_FRENCH         "Attaque anti-aérienne"
+
+REFERENCE           BURNVILLE6
+LANG_FRENCH         "La course finale"
+
+REFERENCE           TRUCKRIDE
+LANG_FRENCH         "Balade en camion"
+
+REFERENCE           TRUCKRIDE1
+LANG_FRENCH         "Le pont"
+
+REFERENCE           TRUCKRIDE2
+LANG_FRENCH         "Les motos"
+
+REFERENCE           AIRFIELD
+LANG_FRENCH         "Aérodrome"
+
+REFERENCE           AIRFIELD1
+LANG_FRENCH         "Diversion"
+
+REFERENCE           CARRIDE
+LANG_FRENCH         "Au-delà du barrage routier"
+
+REFERENCE           CARRIDE1
+LANG_FRENCH         "A l'entrée de la ville"
+
+REFERENCE           CARRIDE2
+LANG_FRENCH         "Capture de Kubelwagen"
+
+REFERENCE           CARRIDE3
+LANG_FRENCH         "Fuite en Kubelwagen au Q.G."
+
+REFERENCE           BRECOURT
+LANG_FRENCH         "Flanc droit"
+
+REFERENCE           BRECOURT1
+LANG_FRENCH         "Dans les tranchées"
+
+REFERENCE           BRECOURT2
+LANG_FRENCH         "Bunkers allemands"
+
+REFERENCE           BRECOURT3
+LANG_FRENCH         "Explosifs récupérés"
+
+REFERENCE           BRECOURT4
+LANG_FRENCH         "Retraite allemande"
+
+REFERENCE           CHATEAU
+LANG_FRENCH         "Le château"
+
+REFERENCE           POWOUTSKIRTS
+LANG_FRENCH         "Vers les faubourgs"
+
+REFERENCE           PNIGHT
+LANG_FRENCH         "Après l'atterrissage"
+
+REFERENCE           PNIGHT1
+LANG_FRENCH         "Bunker capturé"
+
+REFERENCE           PNIGHT2
+LANG_FRENCH         "Nouveaux ordres"
+
+REFERENCE           PDAY
+LANG_FRENCH         "La défense du pont"
+
+REFERENCE           PDAY2
+LANG_FRENCH         "Escarmouche sur le pont"
+
+REFERENCE           PDAY3
+LANG_FRENCH         "Arrêter les chars"
+
+REFERENCE           PDAY4
+LANG_FRENCH         "Char détruit"
+
+REFERENCE           PDAY5
+LANG_FRENCH         "Char éliminé"
+
+REFERENCE           DAM
+LANG_FRENCH         "Sur le barrage"
+
+REFERENCE           DAM2
+LANG_FRENCH         "A l'entrée du barrage"
+
+REFERENCE           DAM3
+LANG_FRENCH         "La salle de contrôle"
+
+REFERENCE           DAM4
+LANG_FRENCH         "Sous les turbines"
+
+REFERENCE           DAM5
+LANG_FRENCH         "Au pied du barrage"
+
+REFERENCE           DAM6
+LANG_FRENCH         "Le retour"
+
+REFERENCE           DAM7
+LANG_FRENCH         "Le bout du tunnel"
+
+REFERENCE           DAM8
+LANG_FRENCH         "Le second monte-charge"
+
+REFERENCE           DAM9
+LANG_FRENCH         "Retour à la salle de contrôle"
+
+REFERENCE           DAM10
+LANG_FRENCH         "Retour sur le barrage"
+
+REFERENCE           SHIP
+LANG_FRENCH         "Bienvenue à bord"
+
+REFERENCE           SHIP1
+LANG_FRENCH         "L'armurerie"
+
+REFERENCE           SHIP2
+LANG_FRENCH         "Quitter le pont inférieur"
+
+REFERENCE           SHIP3
+LANG_FRENCH         "Fuite"
+
+REFERENCE           STALINGRAD
+LANG_FRENCH         "Sur le bateau"
+
+REFERENCE           REDS
+LANG_FRENCH         "Course suicide"
+
+REFERENCE           REDS1
+LANG_FRENCH         "De pièce en pièce"
+
+REFERENCE           REDS2
+LANG_FRENCH         "Perchoir à tireur embusqué"
+
+REFERENCE           REDS3
+LANG_FRENCH         "Vers la gare"
+
+REFERENCE           REDS4
+LANG_FRENCH         "Les ruines de Stalingrad"
+
+REFERENCE           PAVLOV
+LANG_FRENCH         "Une cible parfaite"
+
+REFERENCE           PAVLOV1
+LANG_FRENCH         "Au pied du mur"
+
+REFERENCE           PAVLOV2
+LANG_FRENCH         "L'assaut de la maison de Pavlov"
+
+REFERENCE           PAVLOV3
+LANG_FRENCH         "Défense finale"
+
+REFERENCE           PAVLOV4
+LANG_FRENCH         "Une question de survie"
+
+REFERENCE           FACTORY
+LANG_FRENCH         "Entrée de l'usine"
+
+REFERENCE           FACTORY1
+LANG_FRENCH         "Au-dessus des chars"
+
+REFERENCE           FACTORY2
+LANG_FRENCH         "A l'extérieur de l'usine"
+
+REFERENCE           RAIL
+LANG_FRENCH         "Non loin des trains"
+
+REFERENCE           RAIL1
+LANG_FRENCH         "Salle radio"
+
+REFERENCE           TCOUNTRY
+LANG_FRENCH         "Assaut des T34"
+
+REFERENCE           TCOUNTRY1
+LANG_FRENCH         "Assaut des T34"
+
+REFERENCE           TCOUNTRY2
+LANG_FRENCH         "Chars détruits"
+
+REFERENCE           TTOWN
+LANG_FRENCH         "Entrée dans la ville"
+
+REFERENCE           TTOWN1
+LANG_FRENCH         "Entrée dans la ville"
+
+REFERENCE           TTOWN2
+LANG_FRENCH         "Au pont autoroutier"
+
+REFERENCE           ROCKET
+LANG_FRENCH         "Premier canon AA détruit"
+
+REFERENCE           ROCKET1
+LANG_FRENCH         "Deuxième canon AA détruit"
+
+REFERENCE           ROCKET2
+LANG_FRENCH         "Convoi détruit"
+
+REFERENCE           ROCKET3
+LANG_FRENCH         "Roquettes V-2 trouvées"
+
+REFERENCE           ROCKET4
+LANG_FRENCH         "Roquettes V-2 alimentées"
+
+REFERENCE           BERLIN
+LANG_FRENCH         "Premier Flak 88 détruit"
+
+REFERENCE           BERLIN1
+LANG_FRENCH         "Tenir le front"
+
+REFERENCE           BERLIN2
+LANG_FRENCH         "L'assaut du Reichstag"
+
+REFERENCE           BERLIN3
+LANG_FRENCH         "Sur le toit"
+
+REFERENCE           GAME
+LANG_FRENCH         "Lancer la sauvegarde automatique"
+
+REFERENCE           NOGAME
+LANG_FRENCH         "Aucun nom spécifié"
+
+REFERENCE           LEVELSTART
+LANG_FRENCH         "Lancer"
+
+REFERENCE           BRECOURT5
+LANG_FRENCH         "3 canons anti-aériens détruits"
+
+REFERENCE           BRECOURT6
+LANG_FRENCH         "L'approche du manoir"
+
+REFERENCE           TRAININGWEAP
+LANG_FRENCH         "Entraînement aux armes"
+
+REFERENCE           AUTOSAVE
+LANG_FRENCH         "Auto-sauvegarde"
+
+REFERENCE           BRECOURT7
+LANG_FRENCH         "Seconds documents récupérés"
+
+REFERENCE           BRECOURT8
+LANG_FRENCH         "La dernière mitrailleuse"
+
+REFERENCE           BURNVILLE1
+LANG_FRENCH         "Neutraliser les MG42"
+
+REFERENCE           DAWNVILLE
+LANG_FRENCH         "A la recherche d'un abri"
+
+REFERENCE           DAWNVILLE1
+LANG_FRENCH         "A la suite de Foley"
+
+REFERENCE           DAWNVILLE2
+LANG_FRENCH         "Capture de panzerfaust"
+
+REFERENCE           DAWNVILLE3
+LANG_FRENCH         "La défense de l'église"
+
+REFERENCE           DAWNVILLE4
+LANG_FRENCH         "Le côté nord"
+
+REFERENCE           DAWNVILLE5
+LANG_FRENCH         "La défense du côté nord"
+
+REFERENCE           DAWNVILLE6
+LANG_FRENCH         "Repousser l'ennemi"
+
+REFERENCE           DAWNVILLE7
+LANG_FRENCH         "Sus aux mortiers"
+
+REFERENCE           DAWNVILLE8
+LANG_FRENCH         "Dans les tranchées"
+
+REFERENCE           POWCAMP
+LANG_FRENCH         "Entrée du camp"
+
+REFERENCE           POWCAMP1
+LANG_FRENCH         "Non loin de la tour"
+
+REFERENCE           POWCAMP2
+LANG_FRENCH         "Entrée de la zone commune"
+
+REFERENCE           POWCAMP3
+LANG_FRENCH         "Entrée dans la cuisine"
+
+REFERENCE           POWCAMP4
+LANG_FRENCH         "Escorte d'Ingram"
+
+REFERENCE           POWCAMP5
+LANG_FRENCH         "Sortie de la cuisine"
+
+REFERENCE           POWCAMP6
+LANG_FRENCH         "Retour à la tour"
+
+REFERENCE           POWCAMP7
+LANG_FRENCH         "Retour au camion"
+
+REFERENCE           SEWER
+LANG_FRENCH         "Entrée du hall"
+
+REFERENCE           SEWER1
+LANG_FRENCH         "Près des tireurs d'élite"
+
+REFERENCE           SEWER2
+LANG_FRENCH         "Entrée au niveau inférieur"
+
+REFERENCE           SEWER3
+LANG_FRENCH         "Approche des positions renforcées"
+
+REFERENCE           SEWER4
+LANG_FRENCH         "Après le bombardement"
+
+REFERENCE           SEWER5
+LANG_FRENCH         "Bataille finale"
+
+REFERENCE           TRAINSTATION
+LANG_FRENCH         "Près de la passerelle"
+
+REFERENCE           TRAINSTATION1
+LANG_FRENCH         "Les escaliers"
+
+REFERENCE           TRAINSTATION2
+LANG_FRENCH         "Entrée dans le bâtiment"
+
+REFERENCE           TRAINSTATION3
+LANG_FRENCH         "Hors des tranchées"
+
+REFERENCE           HURTGEN
+LANG_FRENCH         "Regroupement des Alliés"
+
+REFERENCE           HURTGEN1
+LANG_FRENCH         "Récupération des documents"
+
+REFERENCE           HURTGEN2
+LANG_FRENCH         "Documents obtenus"
+
+REFERENCE           STALINGRAD1
+LANG_FRENCH         "Les quais de Stalingrad"
+
+REFERENCE           STALINGRAD2
+LANG_FRENCH         "Au coeur de la bataille"
+
+REFERENCE           STALINGRAD3
+LANG_FRENCH         "A la suite du tireur d'élite"
+
+REFERENCE           PATHFINDER1
+LANG_FRENCH         "Appel à la cavalerie"
+
+REFERENCE           PATHFINDER2
+LANG_FRENCH         "A travers les lignes ennemies"
+
+ENDMARKER

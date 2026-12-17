@@ -1,0 +1,84 @@
+// Spanish translation of CoD2 platform.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           FOLLOWNEXTPLAYER
+LANG_SPANISH        "- Pulsa [&&1] para seguir al siguiente jugador."
+
+REFERENCE           FOLLOWPREVIOUSPLAYER
+LANG_SPANISH        "- Pulsa [&&1] para seguir al anterior jugador."
+
+REFERENCE           FOLLOWSTOP
+LANG_SPANISH        "- Pulsa [&&1] para dejar de seguir."
+
+REFERENCE           STANCEHINT_JUMP
+LANG_SPANISH        "Pulsa [&&1] para saltar."
+
+REFERENCE           STANCEHINT_STAND
+LANG_SPANISH        "Pulsa [&&1] para ponerte de pie."
+
+REFERENCE           STANCEHINT_CROUCH
+LANG_SPANISH        "Pulsa [&&1] para agacharte."
+
+REFERENCE           STANCEHINT_PRONE
+LANG_SPANISH        "Pulsa [&&1] para echarte cuerpo a tierra."
+
+REFERENCE           SWAPWEAPONS
+LANG_SPANISH        "Pulsa USAR [&&1] para cambiar por"
+
+REFERENCE           MANTLE
+LANG_SPANISH        "Pulsa [&&1] para  "
+
+REFERENCE           HOLD_BREATH
+LANG_SPANISH        "Pulsa [&&1] para estabilizar."
+
+REFERENCE           USEFLAK88
+LANG_SPANISH        "Pulsa USAR [&&1] para usar el Flak 88."
+
+REFERENCE           PICKUPNEWWEAPON
+LANG_SPANISH        "Pulsa USAR [&&1] para recoger"
+
+REFERENCE           USEFLAKVIERLING
+LANG_SPANISH        "Pulsa USAR [&&1] para usar el Flak Vierling."
+
+REFERENCE           USEAION30CAL
+LANG_SPANISH        "Pulsa USAR [&&1] para manejar la calibre 30."
+
+REFERENCE           USEAIONMG42
+LANG_SPANISH        "Pulsa USAR [&&1] para manejar la MG42."
+
+REFERENCE           PRESS_TO_SKIP
+LANG_SPANISH        "Pulsa USAR [[{+activate}]] para omitir."
+
+REFERENCE           PRESS_TO_SPAWN
+LANG_SPANISH        "Pulsa USAR [[{+activate}]] para reaparecer."
+
+REFERENCE           PRESS_TO_RESPAWN
+LANG_SPANISH        "Pulsa USAR [[{+activate}]] para reaparecer."
+
+REFERENCE           HOLD_TO_USE
+LANG_SPANISH        "Pulsa USAR [&&1] para usar"
+
+REFERENCE           HOLD_TO_DROP
+LANG_SPANISH        "Pulsa USAR [&&1] para soltar"
+
+REFERENCE           HOLD_TO_PLANT_EXPLOSIVES
+LANG_SPANISH        "Mantén pulsado USAR [&&1] para colocar explosivos  "
+
+REFERENCE           HOLD_TO_DEFUSE_EXPLOSIVES
+LANG_SPANISH        "Mantén pulsado USAR [&&1] para desactivar explosivos  "
+
+REFERENCE           TANK_BINOCULARS
+LANG_SPANISH        "Pulsa [&&1] para usar los prismáticos y ver blancos lejanos."
+
+REFERENCE           HOLD_1_TO_TURN_THE_BASE
+LANG_SPANISH        "Mantén pulsado [&&1] para alinear la base del tanque con la torreta."
+
+REFERENCE           PRESS_1_TO_USE_YOUR_BINOCULARS
+LANG_SPANISH        "Pulsa [&&1] para usar los prismáticos."
+
+REFERENCE           WHILE_LOOKING_THROUGH
+LANG_SPANISH        "Mientras miras por los prismáticos pulsa USAR [&&1] para solicitar artillería."
+
+ENDMARKER

@@ -1,0 +1,12 @@
+// German translation of CoD2 toujane_ride_platform.str: the texts of the official German version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           GETIN_ARMOREDCAR
+LANG_GERMAN         "Halten Sie BENUTZEN [&&1], um in den Panzerwagen zu steigen"
+
+REFERENCE           TOGGLE_WEAPONS
+LANG_GERMAN         "Drücken Sie BENUTZEN [&&1], um im Panzerwagen die Waffe zu wechseln."
+
+ENDMARKER

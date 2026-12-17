@@ -1,0 +1,2202 @@
+// Italian translation of CoD2 menu.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MULTI_GPU
+LANG_ITALIAN        "Usa più schede video"
+
+REFERENCE           YES
+LANG_ITALIAN        "Sì"
+
+REFERENCE           MULTIPLAYER
+LANG_ITALIAN        "Multigiocatore"
+
+REFERENCE           QUIT
+LANG_ITALIAN        "Esci"
+
+REFERENCE           OPTIONS
+LANG_ITALIAN        "Opzioni"
+
+REFERENCE           SAVELOADGAME
+LANG_ITALIAN        "Salva/Carica partita"
+
+REFERENCE           LOADGAME
+LANG_ITALIAN        "Carica salvataggio"
+
+REFERENCE           NEWGAME
+LANG_ITALIAN        "Nuova partita"
+
+REFERENCE           TRAINING
+LANG_ITALIAN        "Addestramento"
+
+REFERENCE           RESUMEGAME
+LANG_ITALIAN        "Riprendi partita"
+
+REFERENCE           BACKTOGAME
+LANG_ITALIAN        "Ritorna alla partita"
+
+REFERENCE           CURRENTLYINAGAME
+LANG_ITALIAN        "Attualmente sei in una partita"
+
+REFERENCE           DOYOUWISHTOCONTINUE
+LANG_ITALIAN        "Vuoi continuare?"
+
+REFERENCE           CHOOSESKILLLEVEL
+LANG_ITALIAN        "Scegli il livello di difficoltà"
+
+REFERENCE           GREENHORN
+LANG_ITALIAN        "Recluta"
+
+REFERENCE           REGULAR
+LANG_ITALIAN        "Soldato"
+
+REFERENCE           HARDENED
+LANG_ITALIAN        "Esperto"
+
+REFERENCE           VETERAN
+LANG_ITALIAN        "Veterano"
+
+REFERENCE           BACK
+LANG_ITALIAN        "Indietro"
+
+REFERENCE           STARTTRAINING
+LANG_ITALIAN        "Vuoi iniziare l'addestramento?"
+
+REFERENCE           SWITCHTOMULTIPLAYER
+LANG_ITALIAN        "Vuoi passare a multigiocatore?"
+
+REFERENCE           SAVEGAMELIST
+LANG_ITALIAN        "Elenco salvataggi"
+
+REFERENCE           SHOWAUTOSAVES
+LANG_ITALIAN        "Mostra salvataggi automatici"
+
+REFERENCE           SHOWMANUALSAVES
+LANG_ITALIAN        "Mostra salvataggi manuali"
+
+REFERENCE           NAME
+LANG_ITALIAN        "Nome"
+
+REFERENCE           DATE
+LANG_ITALIAN        "Data"
+
+REFERENCE           SAVEAS
+LANG_ITALIAN        "Salva con nome:"
+
+REFERENCE           DELETE
+LANG_ITALIAN        "Elimina"
+
+REFERENCE           LOAD
+LANG_ITALIAN        "Carica"
+
+REFERENCE           SAVE
+LANG_ITALIAN        "Salva"
+
+REFERENCE           DEL_SEL_SAVEGAME
+LANG_ITALIAN        "Vuoi eliminare questo salvataggio?"
+
+REFERENCE           OVERWRITE_EXISTING_FILE
+LANG_ITALIAN        "Vuoi sovrascrivere il file esistente?"
+
+REFERENCE           YOU_MUST_SPECIFY_A_FILENAME
+LANG_ITALIAN        "Devi specificare un nome!"
+
+REFERENCE           ARE_YOU_SURE_QUIT
+LANG_ITALIAN        "Sei sicuro di voler uscire?"
+
+REFERENCE           CONTROLS
+LANG_ITALIAN        "Comandi"
+
+REFERENCE           LOOK
+LANG_ITALIAN        "Sguardo"
+
+REFERENCE           MOVE
+LANG_ITALIAN        "Movimento"
+
+REFERENCE           SHOOT
+LANG_ITALIAN        "Fuoco"
+
+REFERENCE           SAVE_INTERACT
+LANG_ITALIAN        "Salva/Interazione"
+
+REFERENCE           CONTROL_DEFAULTS
+LANG_ITALIAN        "Impostazioni predefinite comandi"
+
+REFERENCE           SYSTEM
+LANG_ITALIAN        "Sistema"
+
+REFERENCE           GRAPHICS
+LANG_ITALIAN        "Grafica"
+
+REFERENCE           SOUND
+LANG_ITALIAN        "Audio"
+
+REFERENCE           PERFORMANCE
+LANG_ITALIAN        "Prestazioni"
+
+REFERENCE           DRIVERINFO
+LANG_ITALIAN        "Info driver"
+
+REFERENCE           RESET_SYSTEM_DEFAULTS
+LANG_ITALIAN        "Impostazioni ottimali"
+
+REFERENCE           CREDITS
+LANG_ITALIAN        "Riconoscimenti"
+
+REFERENCE           RESET_TO_DEFAULTS
+LANG_ITALIAN        "Ripristina impostazioni predefinite"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_ITALIAN        "Le impostazioni verranno ripristinate"
+
+REFERENCE           TO_THEIR_DEFAULT_VALUE
+LANG_ITALIAN        "ai valori predefiniti."
+
+REFERENCE           ARE_YOU_SURE
+LANG_ITALIAN        "Sei sicuro?"
+
+REFERENCE           YOUR_CONTROLS_ARE_NOW_SET
+LANG_ITALIAN        "I comandi sono ora impostati"
+
+REFERENCE           TO_THEIR_ORIGINAL_DEFAULT_VALUES
+LANG_ITALIAN        "ai valori predefiniti iniziali."
+
+REFERENCE           CLOSE
+LANG_ITALIAN        "Chiudi"
+
+REFERENCE           OPTIONS_SYSTEM
+LANG_ITALIAN        "Opzioni - Sistema"
+
+REFERENCE           SET_RECOMMENDED
+LANG_ITALIAN        "Imposta valori consigliati"
+
+REFERENCE           QUALITY
+LANG_ITALIAN        "Qualità"
+
+REFERENCE           QUALITY_RECOMMENDED
+LANG_ITALIAN        "Qualità: valore consigliato"
+
+REFERENCE           VIDEO_MODE
+LANG_ITALIAN        "Modalità video"
+
+REFERENCE           COLOR_DEPTH
+LANG_ITALIAN        "Profondità di colore"
+
+REFERENCE           FULLSCREEN
+LANG_ITALIAN        "Schermo intero"
+
+REFERENCE           GEOMETRIC_DETAIL
+LANG_ITALIAN        "Dettaglio geometrico"
+
+REFERENCE           CHARACTER_TEXTURES
+LANG_ITALIAN        "Texture personaggio"
+
+REFERENCE           GENERAL_TEXTURES
+LANG_ITALIAN        "Texture generali"
+
+REFERENCE           TEXTURE_FILTER
+LANG_ITALIAN        "Filtro texture"
+
+REFERENCE           TEXTURE_QUALITY
+LANG_ITALIAN        "Qualità texture"
+
+REFERENCE           NVIDIA_DISTANCE_FOG
+LANG_ITALIAN        "Nebbia in lontananza nVidia"
+
+REFERENCE           BRIGHTNESS
+LANG_ITALIAN        "Luminosità"
+
+REFERENCE           LANGUAGE
+LANG_ITALIAN        "Lingua"
+
+REFERENCE           APPLY_LANGUAGE_CHANGE
+LANG_ITALIAN        "Applica cambio lingua"
+
+REFERENCE           APPLY
+LANG_ITALIAN        "Applica"
+
+REFERENCE           YOUR_SETTINGS_ARE_NOW_SET
+LANG_ITALIAN        "Le impostazioni sono state riportate"
+
+REFERENCE           OPTIONS_CONTROLS
+LANG_ITALIAN        "Opzioni - Comandi"
+
+REFERENCE           LOOK_UP
+LANG_ITALIAN        "Guarda su"
+
+REFERENCE           LOOK_DOWN
+LANG_ITALIAN        "Guarda giù"
+
+REFERENCE           MOUSE_LOOK
+LANG_ITALIAN        "Visuale via mouse"
+
+REFERENCE           CENTER_VIEW
+LANG_ITALIAN        "Centra visuale"
+
+REFERENCE           FREE_LOOK
+LANG_ITALIAN        "Visuale libera"
+
+REFERENCE           INVERT_MOUSE
+LANG_ITALIAN        "Inverti mouse"
+
+REFERENCE           SMOOTH_MOUSE
+LANG_ITALIAN        "Mouse fluido"
+
+REFERENCE           MOUSE_SENSITIVITY
+LANG_ITALIAN        "Sensibilità mouse"
+
+REFERENCE           SHOW_OBJECTIVES_SCORES
+LANG_ITALIAN        "Mostra obiettivi/punteggi"
+
+REFERENCE           USE
+LANG_ITALIAN        "Usa"
+
+REFERENCE           QUICK_SAVE
+LANG_ITALIAN        "Salvataggio rapido"
+
+REFERENCE           QUICK_LOAD
+LANG_ITALIAN        "Caricamento rapido"
+
+REFERENCE           SCREENSHOT
+LANG_ITALIAN        "Cattura schermata"
+
+REFERENCE           FORWARD
+LANG_ITALIAN        "Avanti"
+
+REFERENCE           BACKPEDAL
+LANG_ITALIAN        "Indietro"
+
+REFERENCE           MOVE_LEFT
+LANG_ITALIAN        "Sinistra"
+
+REFERENCE           MOVE_RIGHT
+LANG_ITALIAN        "Destra"
+
+REFERENCE           LEAN_LEFT
+LANG_ITALIAN        "Sporgersi a sinistra"
+
+REFERENCE           LEAN_RIGHT
+LANG_ITALIAN        "Sporgersi a destra"
+
+REFERENCE           STAND
+LANG_ITALIAN        "In piedi"
+
+REFERENCE           CROUCH
+LANG_ITALIAN        "Accovacciarsi"
+
+REFERENCE           PRONE
+LANG_ITALIAN        "A terra"
+
+REFERENCE           JUMP_STANCE_UP
+LANG_ITALIAN        "Salto/Alzarsi"
+
+REFERENCE           STANCE_DOWN
+LANG_ITALIAN        "Abbassarsi"
+
+REFERENCE           STANCE_UP
+LANG_ITALIAN        "Alzarsi"
+
+REFERENCE           TOGGLE_CROUCH
+LANG_ITALIAN        "Accovacciarsi Sì/No"
+
+REFERENCE           TOGGLE_PRONE
+LANG_ITALIAN        "A terra Sì/No"
+
+REFERENCE           HOLD_DOWN_CROUCH
+LANG_ITALIAN        "Premi senza rilasciare Accovacciarsi"
+
+REFERENCE           HOLD_DOWN_PRONE
+LANG_ITALIAN        "Premi senza rilasciare A terra"
+
+REFERENCE           TURN_LEFT
+LANG_ITALIAN        "Gira a sinistra"
+
+REFERENCE           TURN_RIGHT
+LANG_ITALIAN        "Gira a destra"
+
+REFERENCE           STRAFE
+LANG_ITALIAN        "Spostamento laterale"
+
+REFERENCE           WALL_MARKS
+LANG_ITALIAN        "Segni sulle pareti"
+
+REFERENCE           EJECTING_BRASS
+LANG_ITALIAN        "Espulsione bossolo"
+
+REFERENCE           DYNAMIC_LIGHTS
+LANG_ITALIAN        "Luci dinamiche"
+
+REFERENCE           LOW_QUALITY_SKY
+LANG_ITALIAN        "Cielo qualità bassa"
+
+REFERENCE           SYNC_EVERY_FRAME
+LANG_ITALIAN        "Sincronizza fotogrammi"
+
+REFERENCE           NVIDIA_FOG_TYPE
+LANG_ITALIAN        "Tipo nebbia nVidia"
+
+REFERENCE           ATTACK
+LANG_ITALIAN        "Attacco"
+
+REFERENCE           TOGGLE_AIM_DOWN_THE_SIGHT
+LANG_ITALIAN        "Mirino Sì/No"
+
+REFERENCE           AIM_DOWN_THE_SIGHT
+LANG_ITALIAN        "Usa il mirino"
+
+REFERENCE           MELEE_ATTACK
+LANG_ITALIAN        "Attacco corpo a corpo"
+
+REFERENCE           RELOAD_WEAPON
+LANG_ITALIAN        "Ricarica arma"
+
+REFERENCE           TOGGLE_SEMIAUTOMATIC
+LANG_ITALIAN        "Semiautomatico Sì/No "
+
+REFERENCE           SELECT_FIRST_WEAPON
+LANG_ITALIAN        "Seleziona arma primaria"
+
+REFERENCE           SELECT_SECOND_WEAPON
+LANG_ITALIAN        "Seleziona arma secondaria"
+
+REFERENCE           SELECT_PISTOL
+LANG_ITALIAN        "Seleziona pistola"
+
+REFERENCE           SELECT_GRENADE
+LANG_ITALIAN        "Seleziona granate"
+
+REFERENCE           NEXT_WEAPON
+LANG_ITALIAN        "Arma successiva"
+
+REFERENCE           PREVIOUS_WEAPON
+LANG_ITALIAN        "Arma precedente"
+
+REFERENCE           LAST_WEAPON_USED
+LANG_ITALIAN        "Ultima arma usata"
+
+REFERENCE           EFFECTS_VOLUME
+LANG_ITALIAN        "Volume effetti"
+
+REFERENCE           MUSIC_VOLUME
+LANG_ITALIAN        "Volume musica"
+
+REFERENCE           SOUND_QUALITY
+LANG_ITALIAN        "Qualità audio"
+
+REFERENCE           SOUND_PROVIDER
+LANG_ITALIAN        "Dispositivo audio"
+
+REFERENCE           THIS_WILL_APPLY_SOUND
+LANG_ITALIAN        "Questo applicherà le opzioni audio"
+
+REFERENCE           SETTINGS_AND_RETURN
+LANG_ITALIAN        "e ti riporterà"
+
+REFERENCE           TO_THE_MAIN_MENU
+LANG_ITALIAN        "al menu principale."
+
+REFERENCE           NOTICE
+LANG_ITALIAN        "Avviso"
+
+REFERENCE           ERROR
+LANG_ITALIAN        "Errore"
+
+REFERENCE           EXIT
+LANG_ITALIAN        "Esci"
+
+REFERENCE           THIS_WILL_APPLY_VIDEO
+LANG_ITALIAN        "Questo applicherà le opzioni video"
+
+REFERENCE           RESTART_LEVEL
+LANG_ITALIAN        "Riavvia livello"
+
+REFERENCE           LOAD_LAST_SAVE
+LANG_ITALIAN        "Carica ultimo salvataggio"
+
+REFERENCE           MAIN_MENU
+LANG_ITALIAN        "Menu principale"
+
+REFERENCE           CLICK_TO_START_THE_MISSION
+LANG_ITALIAN        "Clicca per iniziare la missione"
+
+REFERENCE           NEXT_LEVEL
+LANG_ITALIAN        "Livello successivo"
+
+REFERENCE           THIS_WILL_SET
+LANG_ITALIAN        "Questo imposterà"
+
+REFERENCE           RECOMMENDED_VIDEO_SETTINGS
+LANG_ITALIAN        "le impostazioni video consigliate"
+
+REFERENCE           AND_RETURN_TO_THE_MAIN_MENU
+LANG_ITALIAN        "e ti riporterà al menu principale."
+
+REFERENCE           JOIN_AN_INTERNET_GAME
+LANG_ITALIAN        "Partita su Internet"
+
+REFERENCE           JOIN_A_LAN_GAME
+LANG_ITALIAN        "Partita su LAN"
+
+REFERENCE           DISCONNECT
+LANG_ITALIAN        "Disconnetti"
+
+REFERENCE           START_NEW_SERVER
+LANG_ITALIAN        "Avvia nuovo server"
+
+REFERENCE           MULTIPLAYER_OPTIONS
+LANG_ITALIAN        "Opzioni multigiocatore"
+
+REFERENCE           MODS
+LANG_ITALIAN        "Mod"
+
+REFERENCE           MODSWITHCOLON
+LANG_ITALIAN        "Mod:"
+
+REFERENCE           SINGLE_PLAYER
+LANG_ITALIAN        "Giocatore singolo"
+
+REFERENCE           CLICK_FOR_AUTOUPDATE
+LANG_ITALIAN        "Clicca per aggiornamento automatico"
+
+REFERENCE           SWITCH_TO_SINGLE_PLAYER
+LANG_ITALIAN        "Vuoi passare a giocatore singolo?"
+
+REFERENCE           DOWNLOAD_AUTOUPDATE_PATCH
+LANG_ITALIAN        "Vuoi scaricare l'aggiornamento automatico?"
+
+REFERENCE           VERSION_INSTALLED
+LANG_ITALIAN        "Versione installata:"
+
+REFERENCE           VERSION_AVAILABLE
+LANG_ITALIAN        "Versione disponibile:"
+
+REFERENCE           CDKEY
+LANG_ITALIAN        "CODICE CD"
+
+REFERENCE           ENTER_YOUR_ENCRYPTION_KEY_IN_THE_FIELD_BELOW
+LANG_ITALIAN        "Inserisci il tuo codice criptato nel campo sottostante."
+
+REFERENCE           KEY
+LANG_ITALIAN        "Codice:"
+
+REFERENCE           CANCEL
+LANG_ITALIAN        "Annulla"
+
+REFERENCE           VERIFY
+LANG_ITALIAN        "Verifica"
+
+REFERENCE           NEW_FAVORITE
+LANG_ITALIAN        "Nuovo preferito"
+
+REFERENCE           NAME1
+LANG_ITALIAN        "Nome: "
+
+REFERENCE           IP_ADDRESS
+LANG_ITALIAN        "Indirizzo IP: "
+
+REFERENCE           FILTER_SERVERS
+LANG_ITALIAN        "Filtro server"
+
+REFERENCE           VIEW_EMPTY
+LANG_ITALIAN        "Visualizza vuoti:"
+
+REFERENCE           VIEW_FULL
+LANG_ITALIAN        "Visualizza completi:"
+
+REFERENCE           FRIENDLY_FIRE
+LANG_ITALIAN        "Fuoco amico:  "
+
+REFERENCE           SHOW_MAX_LIVES
+LANG_ITALIAN        "Mostra numero massimo vite:"
+
+REFERENCE           SHOW_TOURNEY
+LANG_ITALIAN        "Mostra torneo:"
+
+REFERENCE           TYPE
+LANG_ITALIAN        "Modalità:"
+
+REFERENCE           SERVER
+LANG_ITALIAN        "Nome server"
+
+REFERENCE           MAP_NAME
+LANG_ITALIAN        "Nome mappa"
+
+REFERENCE           NUMPLAYERS
+LANG_ITALIAN        "Giocatori"
+
+REFERENCE           GET_NEW_LIST
+LANG_ITALIAN        "Ottieni nuovo elenco"
+
+REFERENCE           REFRESH_LIST
+LANG_ITALIAN        "Aggiorna elenco"
+
+REFERENCE           ADD_TO_FAVORITES
+LANG_ITALIAN        "Aggiungi a preferiti"
+
+REFERENCE           DEL_FAVORITE
+LANG_ITALIAN        "Elim. preferito"
+
+REFERENCE           SERVER_INFO
+LANG_ITALIAN        "Info server"
+
+REFERENCE           FIND_FRIEND
+LANG_ITALIAN        "Trova amico"
+
+REFERENCE           ACCEPT
+LANG_ITALIAN        "Accetto"
+
+REFERENCE           CONNECTION_TYPE
+LANG_ITALIAN        "Tipo connessione:"
+
+REFERENCE           LAUNCH
+LANG_ITALIAN        "Lancia"
+
+REFERENCE           SELECT_MOD_NAME_TO_LAUNCH
+LANG_ITALIAN        "Seleziona MOD da lanciare"
+
+REFERENCE           JOIN_SERVER
+LANG_ITALIAN        "Unisciti al server"
+
+REFERENCE           CREATE_SERVER
+LANG_ITALIAN        "Crea server"
+
+REFERENCE           ENTER
+LANG_ITALIAN        "Inserisci codice CD"
+
+REFERENCE           SHOW_SCORES
+LANG_ITALIAN        "Mostra punteggi:"
+
+REFERENCE           TEAM_CHAT
+LANG_ITALIAN        "Chat di squadra"
+
+REFERENCE           QUICK_CHAT
+LANG_ITALIAN        "Chat veloce"
+
+REFERENCE           SHOW_COMPASS
+LANG_ITALIAN        "Mostra bussola:"
+
+REFERENCE           TEAM_OVERLAY
+LANG_ITALIAN        "Info squadra:"
+
+REFERENCE           CHAT_ICON_TIME
+LANG_ITALIAN        "Tempo icona chat:"
+
+REFERENCE           NET_DATA_RATE
+LANG_ITALIAN        "Frequenza dati rete:"
+
+REFERENCE           PLAYER_NAME
+LANG_ITALIAN        "Nome giocatore"
+
+REFERENCE           REFRESH
+LANG_ITALIAN        "Aggiorna"
+
+REFERENCE           CONTINUE
+LANG_ITALIAN        "Continua"
+
+REFERENCE           HIGHQUALITY
+LANG_ITALIAN        "Alta qualità"
+
+REFERENCE           NORMAL
+LANG_ITALIAN        "Normale"
+
+REFERENCE           FAST
+LANG_ITALIAN        "Veloce"
+
+REFERENCE           FASTEST
+LANG_ITALIAN        "Più veloce"
+
+REFERENCE           CUSTOM
+LANG_ITALIAN        "Personalizzato"
+
+REFERENCE           INTERACT
+LANG_ITALIAN        "Interazione"
+
+REFERENCE           SET_DEFAULT_CONTROLS
+LANG_ITALIAN        "Imposta comandi predefiniti"
+
+REFERENCE           STANDJUMP
+LANG_ITALIAN        "In piedi/Salta"
+
+REFERENCE           GO_TO_CROUCH
+LANG_ITALIAN        "Accovacciarsi"
+
+REFERENCE           GO_TO_PRONE
+LANG_ITALIAN        "A terra"
+
+REFERENCE           LOAD_SELECTED_GAME
+LANG_ITALIAN        "Vuoi caricare il salvataggio selezionato?"
+
+REFERENCE           DEL_SEL_FAVORITE
+LANG_ITALIAN        "Eliminare il server selezionato?"
+
+REFERENCE           VOTE_YES
+LANG_ITALIAN        "Vota Sì"
+
+REFERENCE           VOTE_NO
+LANG_ITALIAN        "Vota No"
+
+REFERENCE           CHANGE_RATE_OF_FIRE
+LANG_ITALIAN        "Cambia rateo di fuoco"
+
+REFERENCE           DRAW_HUD
+LANG_ITALIAN        "Mostra interfaccia"
+
+REFERENCE           DRAW_CROSSHAIR
+LANG_ITALIAN        "Mostra mirino"
+
+REFERENCE           QUICK_REFRESH
+LANG_ITALIAN        "Agg. rapido"
+
+REFERENCE           WORLD_DYNAMIC_LIGHT_QUALITY
+LANG_ITALIAN        "Qualità luce dinamica"
+
+REFERENCE           SHOW_BLOOD
+LANG_ITALIAN        "Mostra sangue"
+
+REFERENCE           THIS_WILL_APPLY_THE
+LANG_ITALIAN        "Questo applicherà"
+
+REFERENCE           LANGUAGE_CHANGE_AND_RETURN
+LANG_ITALIAN        "il cambio di lingua e ti riporterà"
+
+REFERENCE           640480
+LANG_ITALIAN        "640x480"
+
+REFERENCE           800600
+LANG_ITALIAN        "800x600"
+
+REFERENCE           1024768
+LANG_ITALIAN        "1024x768"
+
+REFERENCE           1152864
+LANG_ITALIAN        "1152x864"
+
+REFERENCE           12801024
+LANG_ITALIAN        "1280x1024"
+
+REFERENCE           16001200
+LANG_ITALIAN        "1600x1200"
+
+REFERENCE           20481536
+LANG_ITALIAN        "2048x1536"
+
+REFERENCE           LOW
+LANG_ITALIAN        "Basso"
+
+REFERENCE           HIGH
+LANG_ITALIAN        "Alto"
+
+REFERENCE           BILINEAR
+LANG_ITALIAN        "Bilineare"
+
+REFERENCE           TRILINEAR
+LANG_ITALIAN        "Trilineare"
+
+REFERENCE           ANISOTROPIC
+LANG_ITALIAN        "Anisotropico"
+
+REFERENCE           DEFAULT
+LANG_ITALIAN        "Valore predefinito"
+
+REFERENCE           ENGLISH
+LANG_ITALIAN        "Inglese"
+
+REFERENCE           FRENCH
+LANG_ITALIAN        "Francese"
+
+REFERENCE           GERMAN
+LANG_ITALIAN        "Tedesco"
+
+REFERENCE           ITALIAN
+LANG_ITALIAN        "Italiano"
+
+REFERENCE           SPANISH
+LANG_ITALIAN        "Spagnolo"
+
+REFERENCE           BRITISH
+LANG_ITALIAN        "Inglese (UK)"
+
+REFERENCE           RUSSIAN
+LANG_ITALIAN        "Russo"
+
+REFERENCE           KOREAN
+LANG_ITALIAN        "Coreano"
+
+REFERENCE           JAPANESE
+LANG_ITALIAN        "Giapponese"
+
+REFERENCE           CHINESE
+LANG_ITALIAN        "Cinese"
+
+REFERENCE           THAI
+LANG_ITALIAN        "Tailandese"
+
+REFERENCE           ON
+LANG_ITALIAN        "Sì"
+
+REFERENCE           OFF
+LANG_ITALIAN        "No"
+
+REFERENCE           EVERYTHING
+LANG_ITALIAN        "Tutto"
+
+REFERENCE           MODELS_ONLY
+LANG_ITALIAN        "Solo modelli"
+
+REFERENCE           NONE
+LANG_ITALIAN        "Nessuno"
+
+REFERENCE           NICEST
+LANG_ITALIAN        "Più bello"
+
+REFERENCE           NV_RADIAL
+LANG_ITALIAN        "NV radiale"
+
+REFERENCE           NV_PLANE
+LANG_ITALIAN        "NV planare"
+
+REFERENCE           11KHZ__
+LANG_ITALIAN        "11 kHz (bassa qualità, memoria minima)"
+
+REFERENCE           22KHZ__
+LANG_ITALIAN        "22 kHz (qualità normale, memoria media)"
+
+REFERENCE           44KHZ__
+LANG_ITALIAN        "44 kHz (alta qualità, memoria massima)"
+
+REFERENCE           MILES_FAST_2D_POSITIONAL_AUDIO
+LANG_ITALIAN        "Audio posizionale Miles Fast 2D"
+
+REFERENCE           GAME_TYPE_SETTINGS
+LANG_ITALIAN        "Impostazioni modalità"
+
+REFERENCE           SERVER_SETTINGS
+LANG_ITALIAN        "Impostazioni server"
+
+REFERENCE           GAME_TYPE
+LANG_ITALIAN        "Modalità:  "
+
+REFERENCE           SERVER_NAME
+LANG_ITALIAN        "Nome Server:  "
+
+REFERENCE           DEDICATED
+LANG_ITALIAN        "Dedicato:  "
+
+REFERENCE           PURE
+LANG_ITALIAN        "Puro:  "
+
+REFERENCE           MAXIMUM_PLAYERS
+LANG_ITALIAN        "Massimo giocatori:  "
+
+REFERENCE           MINIMUM_PING
+LANG_ITALIAN        "Ping minimo:  "
+
+REFERENCE           MAXIMUM_PING
+LANG_ITALIAN        "Ping massimo:  "
+
+REFERENCE           MAXIMUM_RATE
+LANG_ITALIAN        "Velocità massima:  "
+
+REFERENCE           BOTH
+LANG_ITALIAN        "Entrambi"
+
+REFERENCE           288K
+LANG_ITALIAN        "<=28,8 kbps"
+
+REFERENCE           336K
+LANG_ITALIAN        "33,6 kbps"
+
+REFERENCE           56K
+LANG_ITALIAN        "56 kbps"
+
+REFERENCE           LAN_CABLE_XDSL
+LANG_ITALIAN        "LAN/FIBRA/xDSL"
+
+REFERENCE           SCORE_LIMIT_PLAYER_POINTS
+LANG_ITALIAN        "Limite punteggio (giocatore):  "
+
+REFERENCE           SCORE_LIMIT_TEAM_POINTS
+LANG_ITALIAN        "Limite punteggio (squadra):  "
+
+REFERENCE           TIME_LIMIT
+LANG_ITALIAN        "Limite tempo (minuti):  "
+
+REFERENCE           FORCE_RESPAWNING
+LANG_ITALIAN        "Forza rientro:  "
+
+REFERENCE           FRIENDLY_INDICATORS
+LANG_ITALIAN        "Indicatori amici:  "
+
+REFERENCE           CARRIER_INDICATOR
+LANG_ITALIAN        "Indicatore trasporto:  "
+
+REFERENCE           GRACE_PERIOD
+LANG_ITALIAN        "Periodo di grazia (secondi):  "
+
+REFERENCE           ROUND_LENGTH
+LANG_ITALIAN        "Lunghezza round (minuti):  "
+
+REFERENCE           ROUND_LIMIT
+LANG_ITALIAN        "Limite round (numero):  "
+
+REFERENCE           GO_TO_SINGLE_PLAYER_CALL_OF_DUTY
+LANG_ITALIAN        "Vuoi passare a Call of Duty giocatore singolo?"
+
+REFERENCE           TO_THE_GAME
+LANG_ITALIAN        "alla partita."
+
+REFERENCE           NUMBER_OF_CORPSES
+LANG_ITALIAN        "Numero di cadaveri"
+
+REFERENCE           TINY
+LANG_ITALIAN        "Ridotto"
+
+REFERENCE           SMALL
+LANG_ITALIAN        "Limitato"
+
+REFERENCE           MEDIUM
+LANG_ITALIAN        "Medio"
+
+REFERENCE           LARGE
+LANG_ITALIAN        "Elevato"
+
+REFERENCE           INSANE
+LANG_ITALIAN        "Folle"
+
+REFERENCE           SETTINGS_WILL_BE_REAPPLIED
+LANG_ITALIAN        "Le impostazioni verranno applicate"
+
+REFERENCE           NEXT_TIME_THE_SERVER
+LANG_ITALIAN        "la prossima volta che la partita"
+
+REFERENCE           IS_STARTED
+LANG_ITALIAN        "sarà riavviato."
+
+REFERENCE           JOIN
+LANG_ITALIAN        "Unisciti"
+
+REFERENCE           ALL_CURRENT_PROGRESS_WILL_BE_LOST
+LANG_ITALIAN        "Tutti i progressi attuali andranno perduti."
+
+REFERENCE           PLAY_DEMO_LEVEL
+LANG_ITALIAN        "Gioca livello demo"
+
+REFERENCE           ENABLE_CONSOLE
+LANG_ITALIAN        "Abilita console"
+
+REFERENCE           SUBTITLES
+LANG_ITALIAN        "Sottotitoli"
+
+REFERENCE           LOD
+LANG_ITALIAN        "Difficoltà:  "
+
+REFERENCE           AGGRESSIVE
+LANG_ITALIAN        "Aggressivo"
+
+REFERENCE           JOIN_A_GAME
+LANG_ITALIAN        "Partecipa a una partita"
+
+REFERENCE           RESUMEGAME_Q
+LANG_ITALIAN        "Vuoi riprendere la partita?"
+
+REFERENCE           CONNECTION
+LANG_ITALIAN        "Connessione"
+
+REFERENCE           TYPE1
+LANG_ITALIAN        "Tipo"
+
+REFERENCE           RESET_TO
+LANG_ITALIAN        "Ripristina"
+
+REFERENCE           TO_ITS_OPTIMAL_VALUE
+LANG_ITALIAN        "ai valori ottimali."
+
+REFERENCE           RESTART_LEVEL_Q
+LANG_ITALIAN        "Vuoi riavviare il livello?"
+
+REFERENCE           START
+LANG_ITALIAN        "Avvia"
+
+REFERENCE           LEVEL_OF_DETAIL
+LANG_ITALIAN        "Livello di dettaglio:  "
+
+REFERENCE           ADD_SELECTED_SERVER_TO_FAVORITES
+LANG_ITALIAN        "Vuoi aggiungere questo server ai preferiti?"
+
+REFERENCE           REFLECT
+LANG_ITALIAN        "Riflesso"
+
+REFERENCE           SHARED
+LANG_ITALIAN        "Condiviso"
+
+REFERENCE           KILLCAM
+LANG_ITALIAN        "Visuale morte:  "
+
+REFERENCE           ALLOW_VOTING
+LANG_ITALIAN        "Permetti votazione:  "
+
+REFERENCE           AUTO_UPDATE
+LANG_ITALIAN        "Aggiornamento automatico"
+
+REFERENCE           ALLOW_SNIPER_RIFLES
+LANG_ITALIAN        "Permetti fucili di precisione:  "
+
+REFERENCE           ALLOW_PANZERFAUSTS
+LANG_ITALIAN        "Permetti Panzerfaust:  "
+
+REFERENCE           ALLOW_FG42S
+LANG_ITALIAN        "Permetti FG42s:  "
+
+REFERENCE           VIEW_PASSWORD
+LANG_ITALIAN        "Con password:"
+
+REFERENCE           VIEW_NOPASSWORD
+LANG_ITALIAN        "Senza password:"
+
+REFERENCE           VIEW_PURE
+LANG_ITALIAN        "Solo server puri:"
+
+REFERENCE           VIEW_FRIENDLY_FIRE
+LANG_ITALIAN        "Fuoco amico:"
+
+REFERENCE           VIEW_KILLCAM
+LANG_ITALIAN        "Visuale morte:"
+
+REFERENCE           ALL
+LANG_ITALIAN        "Tutto"
+
+REFERENCE           MASTER_VOLUME
+LANG_ITALIAN        "Volume generale"
+
+REFERENCE           MODEL_DETAIL
+LANG_ITALIAN        "Dettaglio modelli"
+
+REFERENCE           MINIMUM
+LANG_ITALIAN        "Minimo"
+
+REFERENCE           UNLIMITED
+LANG_ITALIAN        "Illimitati"
+
+REFERENCE           MAXIMUM
+LANG_ITALIAN        "Massimo"
+
+REFERENCE           POLISH
+LANG_ITALIAN        "Lucido"
+
+REFERENCE           SAFE
+LANG_ITALIAN        "Sicuro"
+
+REFERENCE           SAFE_MODE
+LANG_ITALIAN        "Modalità sicura"
+
+REFERENCE           DEDICATEDONLY
+LANG_ITALIAN        "Solo dedicati:"
+
+REFERENCE           AUTOBALANCE_TEAMS
+LANG_ITALIAN        "Autobilancia squadre:  "
+
+REFERENCE           ALLOW_ENEMY_SPECTATING
+LANG_ITALIAN        "Permetti di osservare nemici:  "
+
+REFERENCE           ALLOW_FREE_SPECTATING
+LANG_ITALIAN        "Permetti visuale libera:  "
+
+REFERENCE           ALLOW_DOWNLOAD
+LANG_ITALIAN        "Permetti download"
+
+REFERENCE           PRESS_START
+LANG_ITALIAN        "Premi START"
+
+REFERENCE           PLAYTOUJANE
+LANG_ITALIAN        "Gioca a Toujane"
+
+REFERENCE           SPLIT_SCREEN
+LANG_ITALIAN        "Schermo condiviso"
+
+REFERENCE           START_GAME
+LANG_ITALIAN        "Avvia partita"
+
+REFERENCE           JOIN_GAME
+LANG_ITALIAN        "Partecipa alla partita"
+
+REFERENCE           CYCLE_ITEMS
+LANG_ITALIAN        "Scorri oggetti:  "
+
+REFERENCE           USE_ITEM
+LANG_ITALIAN        "Usa oggetto:  "
+
+REFERENCE           HOLD_BREATH
+LANG_ITALIAN        "Trattieni il respiro"
+
+REFERENCE           MELEE_BREATH
+LANG_ITALIAN        "Corpo a corpo/Trattieni il respiro"
+
+REFERENCE           VOICECHAT
+LANG_ITALIAN        "Chat vocale"
+
+REFERENCE           VOICECHAT_RECORD_LEVEL
+LANG_ITALIAN        "Livello registrazione"
+
+REFERENCE           VOICECHAT_LEVEL_ADJUST
+LANG_ITALIAN        "Regola livello"
+
+REFERENCE           VOICECHAT_LEVEL_INDICATOR
+LANG_ITALIAN        "Indicatore livello"
+
+REFERENCE           MULTIPLAYER_OPTIONS_HEADING
+LANG_ITALIAN        "Opzioni multigiocatore"
+
+REFERENCE           VOICE
+LANG_ITALIAN        "Voce"
+
+REFERENCE           VOICE_CHAT_BUTTON
+LANG_ITALIAN        "Chat vocale"
+
+REFERENCE           VOICE_CHAT_ENABLE
+LANG_ITALIAN        "Chat vocale:"
+
+REFERENCE           CAMPAIGN
+LANG_ITALIAN        "Campagna"
+
+REFERENCE           LOOK_SENSITIVITY
+LANG_ITALIAN        "Sensibilità sguardo"
+
+REFERENCE           VERY_HIGH
+LANG_ITALIAN        "Molto alto"
+
+REFERENCE           LOOK_INVERSION
+LANG_ITALIAN        "Sguardo invertito"
+
+REFERENCE           ENABLED
+LANG_ITALIAN        "Abilitato"
+
+REFERENCE           ENABLED_DEFAULT
+LANG_ITALIAN        "Abilitato (predefinito)"
+
+REFERENCE           DISABLED
+LANG_ITALIAN        "Disabilitato"
+
+REFERENCE           DISABLED_DEFAULT
+LANG_ITALIAN        "Disabilitato (predefinito)"
+
+REFERENCE           CONTROLLER_VIBRATION
+LANG_ITALIAN        "Vibrazione del controller"
+
+REFERENCE           THUMBSTICK_LAYOUT
+LANG_ITALIAN        "Configurazione levetta"
+
+REFERENCE           CLASSIC
+LANG_ITALIAN        "Classico"
+
+REFERENCE           LEFTY
+LANG_ITALIAN        "Mancino"
+
+REFERENCE           FINEST_HOUR
+LANG_ITALIAN        "Momento migliore"
+
+REFERENCE           DIVER
+LANG_ITALIAN        "Driver"
+
+REFERENCE           BUTTON_LAYOUT
+LANG_ITALIAN        "Configurazione tasti"
+
+REFERENCE           SOUTHPAW
+LANG_ITALIAN        "Mancino"
+
+REFERENCE           LEGACY
+LANG_ITALIAN        "Alternativo"
+
+REFERENCE           LEGACY_SOUTHPAW
+LANG_ITALIAN        "Alternativo mancino"
+
+REFERENCE           JOIN_GAME1
+LANG_ITALIAN        "Partecipa alla partita"
+
+REFERENCE           CREATE_GAME
+LANG_ITALIAN        "Crea partita"
+
+REFERENCE           SOVIETS
+LANG_ITALIAN        "Sovietici"
+
+REFERENCE           AMERICANS
+LANG_ITALIAN        "Americani"
+
+REFERENCE           SELECT_NEXT_MISSION
+LANG_ITALIAN        "Prossima missione"
+
+REFERENCE           COMPLETED
+LANG_ITALIAN        "Completata"
+
+REFERENCE           LOCKED
+LANG_ITALIAN        "Bloccato"
+
+REFERENCE           UNLOCK
+LANG_ITALIAN        "Sblocca"
+
+REFERENCE           RESET
+LANG_ITALIAN        "Ripristina"
+
+REFERENCE           LOAD_MISSION
+LANG_ITALIAN        "Caricare la missione?"
+
+REFERENCE           STATUS
+LANG_ITALIAN        "Stato:"
+
+REFERENCE           NOT_STARTED
+LANG_ITALIAN        "Non avviato"
+
+REFERENCE           IN_PROGRESS
+LANG_ITALIAN        "In corso"
+
+REFERENCE           COMPLETED_GREENHORN
+LANG_ITALIAN        "Completata (Recluta)"
+
+REFERENCE           COMPLETED_REGULAR
+LANG_ITALIAN        "Completata (Soldato)"
+
+REFERENCE           COMPLETED_HARDENED
+LANG_ITALIAN        "Completata (Esperto)"
+
+REFERENCE           COMPLETED_VETERAN
+LANG_ITALIAN        "Completata (Veterano)"
+
+REFERENCE           ASPECT_RATIO
+LANG_ITALIAN        "Proporzioni schermo"
+
+REFERENCE           TEXTURE_RESOLUTION
+LANG_ITALIAN        "Risoluzione texture"
+
+REFERENCE           NORMAL_MAP_RESOLUTION
+LANG_ITALIAN        "Risoluzione normal map"
+
+REFERENCE           SPECULAR_MAP_RESOLUTION
+LANG_ITALIAN        "Risoluzione della mappa speculare"
+
+REFERENCE           VERY_LOW
+LANG_ITALIAN        "Molto basso"
+
+REFERENCE           WIDE_16_9
+LANG_ITALIAN        "Panoramico 16:9"
+
+REFERENCE           WIDE_16_10
+LANG_ITALIAN        "Panoramico 16:10"
+
+REFERENCE           MENU_COULDNT_BE_FOUND
+LANG_ITALIAN        "Impossibile trovare il menu!"
+
+REFERENCE           STANCE_UP_JUMP
+LANG_ITALIAN        "Alzarsi/Salto"
+
+REFERENCE           USE_RELOAD
+LANG_ITALIAN        "Usa/Ricarica"
+
+REFERENCE           SWITCH_WEAPON
+LANG_ITALIAN        "Cambia arma"
+
+REFERENCE           THROW_GRENADE
+LANG_ITALIAN        "Lancia granata"
+
+REFERENCE           CHANGE_GRENADE_TYPE
+LANG_ITALIAN        "Cambia tipo di granata"
+
+REFERENCE           AIM_DOWN_SIGHT
+LANG_ITALIAN        "Usa il mirino"
+
+REFERENCE           FIRE_WEAPON
+LANG_ITALIAN        "Spara con l'arma"
+
+REFERENCE           OBJECTIVES_MENU
+LANG_ITALIAN        "Obiettivi/Menu"
+
+REFERENCE           CHANGE_DIFFICULTY
+LANG_ITALIAN        "Cambia difficoltà"
+
+REFERENCE           RIGHT
+LANG_ITALIAN        "Destra"
+
+REFERENCE           MOVE_FORWARD
+LANG_ITALIAN        "Avanti"
+
+REFERENCE           ROTATE_LEFT_RIGHT
+LANG_ITALIAN        "Ruota sinistra/destra"
+
+REFERENCE           MOVE_BACK
+LANG_ITALIAN        "Indietro"
+
+REFERENCE           STRAFE_LEFT_RIGHT
+LANG_ITALIAN        "Spostati a sinistra/destra"
+
+REFERENCE           WAITING_FOR_MORE_PLAYERS
+LANG_ITALIAN        "In attesa di altri giocatori..."
+
+REFERENCE           MATCH_BEGINNING_IN
+LANG_ITALIAN        "Inizio in:"
+
+REFERENCE           XBOX_LIVE_LOBBY
+LANG_ITALIAN        "Sala d'attesa Xbox Live"
+
+REFERENCE           QUICK_MATCH_STANDARD
+LANG_ITALIAN        "Partita rapida: Standard"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_ITALIAN        "Gioca una partita rapida che non influenzerà la tua classifica"
+
+REFERENCE           QUICK_MATCH_RANKED
+LANG_ITALIAN        "Partita rapida: Classificata"
+
+REFERENCE           PLAY_A_QUICK_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_ITALIAN        "Gioca una partita rapida che influenzerà la tua classifica"
+
+REFERENCE           CUSTOM_MATCH_STANDARD
+LANG_ITALIAN        "Partita personalizzata: Standard"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_NOT_AFFECT_YOUR_RANK
+LANG_ITALIAN        "Gioca una partita personalizzata che non influenzerà la tua classifica"
+
+REFERENCE           CUSTOM_MATCH_RANKED
+LANG_ITALIAN        "Partita personalizzata: Classificata"
+
+REFERENCE           PLAY_A_CUSTOM_MATCH_WHICH_WILL_AFFECT_YOUR_RANK
+LANG_ITALIAN        "Gioca una partita personalizzata che influenzerà la tua classifica"
+
+REFERENCE           TIME_LIMIT1
+LANG_ITALIAN        "Limite tempo"
+
+REFERENCE           2_MINUTES
+LANG_ITALIAN        "2 minuti"
+
+REFERENCE           3_MINUTES
+LANG_ITALIAN        "3 minuti"
+
+REFERENCE           4_MINUTES
+LANG_ITALIAN        "4 minuti"
+
+REFERENCE           4_MINUTES_DEFAULT
+LANG_ITALIAN        "4 minuti (predefinito)"
+
+REFERENCE           5_MINUTES
+LANG_ITALIAN        "5 minuti"
+
+REFERENCE           10_MINUTES
+LANG_ITALIAN        "10 minuti"
+
+REFERENCE           15_MINUTES
+LANG_ITALIAN        "15 minuti"
+
+REFERENCE           15_MINUTES_DEFAULT
+LANG_ITALIAN        "15 minuti (predefinito)"
+
+REFERENCE           30_MINUTES
+LANG_ITALIAN        "30 minuti"
+
+REFERENCE           30_MINUTES_DEFAULT
+LANG_ITALIAN        "30 minuti (predefinito)"
+
+REFERENCE           45_MINUTES
+LANG_ITALIAN        "45 minuti"
+
+REFERENCE           1_HOUR
+LANG_ITALIAN        "1 ora"
+
+REFERENCE           SCORE_LIMIT
+LANG_ITALIAN        "Punteggio limite"
+
+REFERENCE           5_POINTS
+LANG_ITALIAN        "5 punti"
+
+REFERENCE           5_POINTS_DEFAULT
+LANG_ITALIAN        "5 punti (predefinito)"
+
+REFERENCE           10_POINTS
+LANG_ITALIAN        "10 punti"
+
+REFERENCE           10_POINTS_DEFAULT
+LANG_ITALIAN        "10 punti (predefinito)"
+
+REFERENCE           15_POINTS
+LANG_ITALIAN        "15 punti"
+
+REFERENCE           20_POINTS
+LANG_ITALIAN        "20 punti"
+
+REFERENCE           25_POINTS
+LANG_ITALIAN        "25 punti"
+
+REFERENCE           25_POINTS_DEFAULT
+LANG_ITALIAN        "25 punti (predefinito)"
+
+REFERENCE           30_POINTS
+LANG_ITALIAN        "30 punti"
+
+REFERENCE           50_POINTS
+LANG_ITALIAN        "50 punti"
+
+REFERENCE           50_POINTS_DEFAULT
+LANG_ITALIAN        "50 punti (predefinito)"
+
+REFERENCE           100_POINTS
+LANG_ITALIAN        "100 punti"
+
+REFERENCE           100_POINTS_DEFAULT
+LANG_ITALIAN        "100 punti (predefinito)"
+
+REFERENCE           200_POINTS
+LANG_ITALIAN        "200 punti"
+
+REFERENCE           300_POINTS
+LANG_ITALIAN        "300 punti"
+
+REFERENCE           300_POINTS_DEFAULT
+LANG_ITALIAN        "300 punti (predefinito)"
+
+REFERENCE           400_POINTS
+LANG_ITALIAN        "400 punti"
+
+REFERENCE           400_POINTS_DEFAULT
+LANG_ITALIAN        "400 punti (predefinito)"
+
+REFERENCE           450_POINTS
+LANG_ITALIAN        "450 punti"
+
+REFERENCE           450_POINTS_DEFAULT
+LANG_ITALIAN        "450 punti (predefinito)"
+
+REFERENCE           600_POINTS
+LANG_ITALIAN        "600 punti"
+
+REFERENCE           600_POINTS_DEFAULT
+LANG_ITALIAN        "600 punti (predefinito)"
+
+REFERENCE           800_POINTS
+LANG_ITALIAN        "800 punti"
+
+REFERENCE           1000_POINTS
+LANG_ITALIAN        "1000 punti"
+
+REFERENCE           SIGN_IN
+LANG_ITALIAN        "Registrati"
+
+REFERENCE           QUICK_OPTIONS
+LANG_ITALIAN        "Opzioni rapide"
+
+REFERENCE           5_ROUNDS
+LANG_ITALIAN        "5 round"
+
+REFERENCE           10_ROUNDS
+LANG_ITALIAN        "10 round"
+
+REFERENCE           15_ROUNDS
+LANG_ITALIAN        "15 round"
+
+REFERENCE           20_ROUNDS
+LANG_ITALIAN        "20 round"
+
+REFERENCE           ROUND_LENGTH1
+LANG_ITALIAN        "Lunghezza round"
+
+REFERENCE           ROUND_LIMIT1
+LANG_ITALIAN        "Limite round"
+
+REFERENCE           PLAYERS
+LANG_ITALIAN        "Giocatori"
+
+REFERENCE           MODIFIERS
+LANG_ITALIAN        "Modificatori"
+
+REFERENCE           MAPS
+LANG_ITALIAN        "Mappe"
+
+REFERENCE           RANDOM
+LANG_ITALIAN        "Casuale"
+
+REFERENCE           BELTOT_FRANCE
+LANG_ITALIAN        "Beltot, Francia"
+
+REFERENCE           BRECOURT_FRANCE
+LANG_ITALIAN        "Brecourt, Francia"
+
+REFERENCE           BURGUNDY_FRANCE
+LANG_ITALIAN        "Burgundy, Francia"
+
+REFERENCE           CARENTAN_FRANCE
+LANG_ITALIAN        "Carentan, Francia"
+
+REFERENCE           NORTHERN_CAEN_FRANCE
+LANG_ITALIAN        "Caen settentrionale, Francia"
+
+REFERENCE           CAEN_FRANCE
+LANG_ITALIAN        "Caen, Francia"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE
+LANG_ITALIAN        "Ste-Mère-Église, Francia"
+
+REFERENCE           EL_ALAMEIN_EGYPT
+LANG_ITALIAN        "El Alamein, Egitto"
+
+REFERENCE           LENINGRAD_RUSSIA
+LANG_ITALIAN        "Leningrado, Russia"
+
+REFERENCE           MOSCOW_RUSSIA
+LANG_ITALIAN        "Mosca, Russia"
+
+REFERENCE           STALINGRAD_RUSSIA
+LANG_ITALIAN        "Stalingrado, Russia"
+
+REFERENCE           VILLERSBOCAGE_FRANCE
+LANG_ITALIAN        "Villers-Bocage, Francia"
+
+REFERENCE           BELTOT_FRANCE_MP
+LANG_ITALIAN        "Beltot, Francia"
+
+REFERENCE           BRECOURT_FRANCE_MP
+LANG_ITALIAN        "Brecourt, Francia"
+
+REFERENCE           BURGUNDY_FRANCE_MP
+LANG_ITALIAN        "Burgundy, Francia"
+
+REFERENCE           CARENTAN_FRANCE_MP
+LANG_ITALIAN        "Carentan, Francia"
+
+REFERENCE           NORTHERN_CAEN_FRANCE_MP
+LANG_ITALIAN        "Caen settentrionale, Francia"
+
+REFERENCE           CAEN_FRANCE_MP
+LANG_ITALIAN        "Caen, Francia"
+
+REFERENCE           ST_MERE_EGLISE_FRANCE_MP
+LANG_ITALIAN        "Ste-Mère-Église, Francia"
+
+REFERENCE           EL_ALAMEIN_EGYPT_MP
+LANG_ITALIAN        "El Alamein, Egitto"
+
+REFERENCE           LENINGRAD_RUSSIA_MP
+LANG_ITALIAN        "Leningrado, Russia"
+
+REFERENCE           MOSCOW_RUSSIA_MP
+LANG_ITALIAN        "Mosca, Russia"
+
+REFERENCE           STALINGRAD_RUSSIA_MP
+LANG_ITALIAN        "Stalingrado, Russia"
+
+REFERENCE           VILLERSBOCAGE_FRANCE_MP
+LANG_ITALIAN        "Villers-Bocage, Francia"
+
+REFERENCE           GAME_TYPES
+LANG_ITALIAN        "Tipi di partita"
+
+REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
+LANG_ITALIAN        "Il tipo di partita verrà selezionato casualmente."
+
+REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
+LANG_ITALIAN        "Sei da solo. Elimina tutti gli altri."
+
+REFERENCE           TEAM_DEATHMATCH
+LANG_ITALIAN        "Deathmatch a squadre"
+
+REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
+LANG_ITALIAN        "Asse contro Alleati.\nElimina la squadra nemica."
+
+REFERENCE           CAPTURE_THE_FLAG
+LANG_ITALIAN        "Cattura la bandiera"
+
+REFERENCE           CTF_DESC
+LANG_ITALIAN        "Ruba la bandiera nemica difendendo al contempo la tua. La bandiera nemica è catturata se, avendone il possesso, tocchi la tua bandiera."
+
+REFERENCE           HEADQUARTERS
+LANG_ITALIAN        "Quartier generale"
+
+REFERENCE           HQ_DESC
+LANG_ITALIAN        "Le squadre ottengono punti posizionando la radio e difendendola. Se il nemico posiziona a sua volta una radio, questa deve essere distrutta."
+
+REFERENCE           SEARCH_AND_DESTROY
+LANG_ITALIAN        "Cerca e distruggi"
+
+REFERENCE           SD_DESC
+LANG_ITALIAN        "Gli Alleati cercano di distruggere gli obiettivi controllati dall'Asse con delle cariche esplosive. L'Asse deve disarmare gli esplosivi che vengono piazzati."
+
+REFERENCE           CUSTOM_MATCH
+LANG_ITALIAN        "Partita personalizzata"
+
+REFERENCE           START_GAME_LOBBY
+LANG_ITALIAN        "Sala d'attesa partita"
+
+REFERENCE           CHANGE_GAME_TYPE
+LANG_ITALIAN        "Cambia modalità"
+
+REFERENCE           GAME_SETUP
+LANG_ITALIAN        "Impostazioni di gioco"
+
+REFERENCE           LOCATION
+LANG_ITALIAN        "Località:"
+
+REFERENCE           APPLY_SETTINGS
+LANG_ITALIAN        "Applicare le impostazioni?"
+
+REFERENCE           SETTINGS_WILL_BE_APPLIED_NEXT_TIME
+LANG_ITALIAN        "Le impostazioni verranno applicate la prossima volta"
+
+REFERENCE           THE_SERVER_IS_STARTED
+LANG_ITALIAN        "che verrà avviata la partita."
+
+REFERENCE           VOICE_CHAT_WILL_BE_DISABLED_BECAUSE
+LANG_ITALIAN        "La chat vocale verrà disabilitata poiché"
+
+REFERENCE           YOUR_NETWORK_SETTINGS
+LANG_ITALIAN        "le tue impostazioni di rete"
+
+REFERENCE           ARE_TOO_LOW_TO_SUPPORT_VOICE_CHAT
+LANG_ITALIAN        "non permettono il supporto della chat vocale."
+
+REFERENCE           VOICE_CHAT
+LANG_ITALIAN        "Chat vocale"
+
+REFERENCE           CHANGE_WEAPON
+LANG_ITALIAN        "Cambia arma"
+
+REFERENCE           APPLY_LANGUAGE_SETTINGS
+LANG_ITALIAN        "Applicare le impostazioni della lingua?"
+
+REFERENCE           THE_WINTER_WAR
+LANG_ITALIAN        "La Guerra d'inverno"
+
+REFERENCE           MISSION_01_LOCATION
+LANG_ITALIAN        "Presso Mosca, URSS - 1941"
+
+REFERENCE           MISSION_01_01_TITLE
+LANG_ITALIAN        "Addestramento nell'Armata Rossa"
+
+REFERENCE           MISSION_01_01_DESC
+LANG_ITALIAN        "Impara come combattere per la Madrepatria."
+
+REFERENCE           MISSION_01_02
+LANG_ITALIAN        "Demolizione"
+
+REFERENCE           MISSION_01_02_DESC
+LANG_ITALIAN        "Respingi l'assalto nemico e demolisci la loro postazione."
+
+REFERENCE           MISSION_02
+LANG_ITALIAN        "La battaglia di El Alamein"
+
+REFERENCE           MISSION_02_LOCATION
+LANG_ITALIAN        "Egitto settentrionale - 1942"
+
+REFERENCE           MISSION_02_01_TITLE
+LANG_ITALIAN        "Il raid di diversione"
+
+REFERENCE           MISSION_02_01_DESC
+LANG_ITALIAN        "Assalta le trincee e saccheggia il deposito di munizioni nemico."
+
+REFERENCE           MISSION_02_02_TITLE
+LANG_ITALIAN        "Difendere la posizione"
+
+REFERENCE           MISSION_02_02_DESC
+LANG_ITALIAN        "Difendi un piccolo villaggio deserto sul fronte britannico a sud di El Alamein."
+
+REFERENCE           MISSION_02_03_TITLE
+LANG_ITALIAN        "Operazione Supercarica"
+
+REFERENCE           MISSION_02_03_DESC
+LANG_ITALIAN        "Assisti i tuoi carri armati nella frattura della linea difensiva di El Alamein."
+
+REFERENCE           MISSION_02_04_TITLE
+LANG_ITALIAN        "La fine dell'inizio"
+
+REFERENCE           MISSION_02_04_DESC
+LANG_ITALIAN        "Conquista la città di El Daba sulla costa del Mediterraneo."
+
+REFERENCE           MISSION_03_TITLE
+LANG_ITALIAN        ""Non un passo indietro!""
+
+REFERENCE           MISSION_03_LOCATION
+LANG_ITALIAN        "Stalingrado, URSS - 1942"
+
+REFERENCE           MISSION_03_01_TITLE
+LANG_ITALIAN        "Riparazione dei cavi"
+
+REFERENCE           MISSION_03_LEVEL_01_DESC
+LANG_ITALIAN        "Ripara la linea telefonica danneggiata e distruggi i carri armati nemici con bombe adesive."
+
+REFERENCE           MISSION_03_LEVEL_02_TITLE
+LANG_ITALIAN        "Stazione ferroviaria n. 1"
+
+REFERENCE           MISSION_03_LEVEL_02_DESC
+LANG_ITALIAN        "Infiltrati attraverso il condotto e riconquista la stazione."
+
+REFERENCE           MISSION_04_TITLE
+LANG_ITALIAN        "La fortezza di Stalingrado"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_ITALIAN        "Stalingrado, URSS - 1943"
+
+REFERENCE           MISSION_04_LEVEL_01_TITLE
+LANG_ITALIAN        "Assalto al centro cittadino"
+
+REFERENCE           MISSION_04_LEVEL_01_DESC
+LANG_ITALIAN        "Riconquista una serie di palazzine in città, quindi partecipa all'assalto del deposito di rifornimenti nemico."
+
+REFERENCE           MISSION_04_LEVEL_02_TITLE
+LANG_ITALIAN        "Il municipio di Stalingrado"
+
+REFERENCE           MISSION_04_LEVEL_02_DESC
+LANG_ITALIAN        "Apriti un varco per le strade fino al municipio."
+
+REFERENCE           MISSION_04_LEVEL_03_TITLE
+LANG_ITALIAN        "Compagno cecchino"
+
+REFERENCE           MISSION_04_LEVEL_03_DESC
+LANG_ITALIAN        "Usa un fucile di precisione per aiutare la difesa del municipio."
+
+REFERENCE           MISSION_05_TITLE
+LANG_ITALIAN        "Gli squadroni corazzati"
+
+REFERENCE           MISSION_05_LOCATION
+LANG_ITALIAN        "Libia nordorientale - 1943"
+
+REFERENCE           MISSION_05_LEVEL_01_TITLE
+LANG_ITALIAN        "La carica dei crociati"
+
+REFERENCE           MISSION_05_LEVEL_01_DESC
+LANG_ITALIAN        "Attacca i potenti carri armati degli Afrika Korps nel deserto libico."
+
+REFERENCE           MISSION_05_LEVEL_02_TITLE
+LANG_ITALIAN        ""Rilievo 88""
+
+REFERENCE           MISSION_05_LEVEL_02_DESC
+LANG_ITALIAN        "Aggira e distruggi i cannoni anticarro 88 mm su un rilievo desertico in Libia."
+
+REFERENCE           MISSION_06_TITLE
+LANG_ITALIAN        "L'ultima resistenza di Rommel"
+
+REFERENCE           MISSION_06_LOCATION
+LANG_ITALIAN        "Tunisia centrale - 1943"
+
+REFERENCE           MISSION_06_LEVEL_01_TITLE
+LANG_ITALIAN        "Fuga nel blindato"
+
+REFERENCE           MISSION_06_LEVEL_01_DESC
+LANG_ITALIAN        "Ritirati da Toujane in un blindato conquistato."
+
+REFERENCE           MISSION_06_LEVEL_02_TITLE
+LANG_ITALIAN        "La riconquista di Toujane"
+
+REFERENCE           MISSION_06_LEVEL_02_DESC
+LANG_ITALIAN        "Scaccia gli Afrika Korps dalla città di Toujane."
+
+REFERENCE           MISSION_06_LEVEL_03_TITLE
+LANG_ITALIAN        "Assalto a Matmata"
+
+REFERENCE           MISSION_06_LEVEL_03_DESC
+LANG_ITALIAN        "Sgombera la strada da Matmata a Tunisi e abbatti gli aerei nemici con il cannone antiaereo."
+
+REFERENCE           MISSION_07_LOCATION
+LANG_ITALIAN        "Normandia, Francia - 1944"
+
+REFERENCE           MISSION_07_LEVEL_01_TITLE
+LANG_ITALIAN        "La battaglia di Pointe du Hoc"
+
+REFERENCE           MISSION_07_LEVEL_01_DESC
+LANG_ITALIAN        "Localizza e distruggi i cannoni costieri e conquista i bunker nemici."
+
+REFERENCE           MISSION_07_LEVEL_02_TITLE
+LANG_ITALIAN        "La difesa di Pointe"
+
+REFERENCE           NMISSION_07_LEVEL_02_DESC
+LANG_ITALIAN        "Respingi un vasto contrattacco a Pointe du Hoc."
+
+REFERENCE           MISSION_07_LEVEL_03_TITLE
+LANG_ITALIAN        "Il silo"
+
+REFERENCE           MISSION_07_LEVEL_03_DESC
+LANG_ITALIAN        "Conquista il villaggio, quindi colpisci da lontano le squadre mortai nemiche, restando in cima al silo distrutto durante il contrattacco."
+
+REFERENCE           MISSION_08_TITLE
+LANG_ITALIAN        "La battaglia di Caen"
+
+REFERENCE           MISSION_08_LOCATION
+LANG_ITALIAN        "Normandia, Francia - 1944"
+
+REFERENCE           MISSION_08_LEVEL_01_TITLE
+LANG_ITALIAN        "Prigionieri di guerra"
+
+REFERENCE           MISSION_08_LEVEL_01_DESC
+LANG_ITALIAN        "Effettua una ricognizione della città di Beltot e recupera un camion per trasportare gli americani feriti."
+
+REFERENCE           MISSION_08_LEVEL_02_TITLE
+LANG_ITALIAN        "Gli incroci"
+
+REFERENCE           MISSION_08_LEVEL_02_DESC
+LANG_ITALIAN        "Rendi sicuri gli incroci di Anctoville e neutralizza una stazione senza fili tedesca."
+
+REFERENCE           MISSION_08_LEVEL_03_TITLE
+LANG_ITALIAN        ""Il Tiger""
+
+REFERENCE           MISSION_08_LEVEL_03_DESC
+LANG_ITALIAN        "Conquista il municipio, la chiesa, l'ufficio postale e il comando da campo tedesco nella città di St. Louet. "
+
+REFERENCE           MISSION_08_LEVEL_04_TITLE
+LANG_ITALIAN        ""La scatola della brigata""
+
+REFERENCE           MISSION_08_LEVEL_04_DESC
+LANG_ITALIAN        "Cattura il comando da campo tedesco, poi respingi i contrattacchi."
+
+REFERENCE           MISSION_09_TITLE
+LANG_ITALIAN        "Collina 400"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_ITALIAN        "Foresta di Hurtgen, Germania - 1944"
+
+REFERENCE           MISSION_09_LEVEL_01_DESC
+LANG_ITALIAN        "Ripulisci la città ai piedi della collina 400, casa per casa, stanza per stanza."
+
+REFERENCE           MISSION_09_LEVEL_02_TITLE
+LANG_ITALIAN        ""Ranger, fate strada""
+
+REFERENCE           MISSION_09_LEVEL_02_DESC
+LANG_ITALIAN        "Apriti un varco fino in cima ed elimina le forze tedesche che occupano la collina."
+
+REFERENCE           MISSION_09_LEVEL_03_TITLE
+LANG_ITALIAN        "La battaglia per la collina 400"
+
+REFERENCE           MISSION_09_LEVEL_03_DESC
+LANG_ITALIAN        "Respingi contrattacchi multipli dalla cima della collina 400 fino all'arrivo delle forze di supporto."
+
+REFERENCE           MISSION_10_TITLE
+LANG_ITALIAN        "L'attraversamento del Reno"
+
+REFERENCE           MISSION_10_LOCATION
+LANG_ITALIAN        "Wallendar, Germania - 1945"
+
+REFERENCE           MISSION_10_LEVEL_01_TITLE
+LANG_ITALIAN        "Il punto di attraversamento"
+
+REFERENCE           MISSION_10_LEVEL_01_DESC
+LANG_ITALIAN        "Conquista la città tedesca di Wallendar e rendi sicuro un punto di attraversamento del Reno per gli Alleati."
+
+REFERENCE           SELECT_LEVEL
+LANG_ITALIAN        "Seleziona livello"
+
+REFERENCE           BINOCULARS
+LANG_ITALIAN        "Binocolo"
+
+REFERENCE           VETERAN_DESC
+LANG_ITALIAN        "Probabilmente non sopravvivrai."
+
+REFERENCE           SKILLED
+LANG_ITALIAN        "Temprato"
+
+REFERENCE           REGULAR_DESC
+LANG_ITALIAN        "Abbatterai la macchina bellica"
+
+REFERENCE           SKILLED_DESC
+LANG_ITALIAN        "Le tue abilità di combattimento"
+
+REFERENCE           HARDENED_DESC
+LANG_ITALIAN        "L'impresa richiederà il massimo\ndelle tue energie."
+
+REFERENCE           AIM_DOWN_THE_SIGHT_AUTOAIM
+LANG_ITALIAN        "Mirino automatico in puntamento"
+
+REFERENCE           DIFFICULTY_REGULAR
+LANG_ITALIAN        "Difficoltà: Soldato"
+
+REFERENCE           DIFFICULTY_SKILLED
+LANG_ITALIAN        "Difficoltà: Temprato"
+
+REFERENCE           DIFFICULTY_HARDENED
+LANG_ITALIAN        "Difficoltà: Esperto"
+
+REFERENCE           DIFFICULTY_VETERAN
+LANG_ITALIAN        "Difficoltà: Veterano"
+
+REFERENCE           COMPLETED_SKILLED
+LANG_ITALIAN        "Completata (Temprato)"
+
+REFERENCE           REGULAR_DESC_2
+LANG_ITALIAN        "tedesca senza problemi."
+
+REFERENCE           SKILLED_DESC_2
+LANG_ITALIAN        "verranno messe a dura prova."
+
+REFERENCE           HARDENED_DESC_2
+LANG_ITALIAN        "delle tue energie."
+
+REFERENCE           REGULAR_DESC_3
+LANG_ITALIAN        "Per i giocatori non pratici dei"
+
+REFERENCE           REGULAR_DESC_4
+LANG_ITALIAN        "giochi in prima persona."
+
+REFERENCE           MISSION_SELECT
+LANG_ITALIAN        "Selezione missione"
+
+REFERENCE           USA_NAME
+LANG_ITALIAN        "Caporale Bill Taylor"
+
+REFERENCE           BRIT_NAME
+LANG_ITALIAN        "Sergente John Davis"
+
+REFERENCE           BRIT_NAME_2
+LANG_ITALIAN        "Comandante David Welsh, "Fox 3""
+
+REFERENCE           USSR_NAME
+LANG_ITALIAN        "Soldato semplice Vasili Ivanovich Koslov"
+
+REFERENCE           WEAPON_MENU
+LANG_ITALIAN        "Menu armi"
+
+REFERENCE           NUMBER_OF_DYNAMIC_LIGHTS
+LANG_ITALIAN        "Numero di luci dinamiche"
+
+REFERENCE           RED
+LANG_ITALIAN        "Rosso"
+
+REFERENCE           ENABLE_CROSSHAIR
+LANG_ITALIAN        "Abilita mirino"
+
+REFERENCE           CROSSHAIR_COLOR
+LANG_ITALIAN        "Colore mirino"
+
+REFERENCE           FORCE_DX7_MODE
+LANG_ITALIAN        "Forza modalità DirectX® 7"
+
+REFERENCE           AUTOMATIC
+LANG_ITALIAN        "Automatico"
+
+REFERENCE           MANUAL
+LANG_ITALIAN        "Manuale"
+
+REFERENCE           MISSION_SELECT_MENU
+LANG_ITALIAN        "Menu selezione missione"
+
+REFERENCE           NEXT_MISSION
+LANG_ITALIAN        "Prossima missione"
+
+REFERENCE           CONTINUE_MISSION
+LANG_ITALIAN        "Continua la missione"
+
+REFERENCE           PROFILE_WARNING
+LANG_ITALIAN        "Non sei connesso con il profilo attuale.\nSe non ti connetti, non potrai\nsalvare i progressi. \nVuoi continuare?"
+
+REFERENCE           QUIT_WARNING
+LANG_ITALIAN        "Sei sicuro di voler uscire?"
+
+REFERENCE           WARNING
+LANG_ITALIAN        "Attenzione"
+
+REFERENCE           CAPTURE_LIMIT
+LANG_ITALIAN        "Limite catture:  "
+
+REFERENCE           CONTINUE_RESTART
+LANG_ITALIAN        "Procedere col riavvio?"
+
+REFERENCE           RESTART_TEXT_1
+LANG_ITALIAN        "Se riavvii adesso, perderai "
+
+REFERENCE           RESTART_TEXT_2
+LANG_ITALIAN        "qualsiasi progresso ottenuto "
+
+REFERENCE           RESTART_TEXT_3
+LANG_ITALIAN        "in questa missione."
+
+REFERENCE           CONTINUE_SAVING
+LANG_ITALIAN        "Procedere col salvataggio?"
+
+REFERENCE           SAVEQUIT_TEXT_1
+LANG_ITALIAN        "Se salvi adesso, "
+
+REFERENCE           SAVEQUIT_TEXT_2
+LANG_ITALIAN        "perderai tutti i progressi "
+
+REFERENCE           SAVEQUIT_TEXT_3
+LANG_ITALIAN        "dall'ultimo checkpoint. "
+
+REFERENCE           CROSSHAIR
+LANG_ITALIAN        "Mirino"
+
+REFERENCE           SCORE_LIMIT1
+LANG_ITALIAN        "Punteggio limite:"
+
+REFERENCE           TIME_LIMIT2
+LANG_ITALIAN        "Limite tempo:"
+
+REFERENCE           ROUND_LIMIT2
+LANG_ITALIAN        "Limite round:"
+
+REFERENCE           ROUND_LENGTH2
+LANG_ITALIAN        "Lunghezza round:"
+
+REFERENCE           REFLECTED_DAMAGE
+LANG_ITALIAN        "Danno riflesso"
+
+REFERENCE           SHARED_DAMAGE
+LANG_ITALIAN        "Danno condiviso"
+
+REFERENCE           SERVER_INFORMATION
+LANG_ITALIAN        "Info server"
+
+REFERENCE           SELECT_SAVE_DEVICE
+LANG_ITALIAN        "Seleziona periferica di salvataggio"
+
+REFERENCE           SAVE_ERROR
+LANG_ITALIAN        "Impossibile scrivere sulla periferica predefinita di salvataggio."
+
+REFERENCE           EXTRA_LOW
+LANG_ITALIAN        "Bassissimo"
+
+REFERENCE           RETRY_SAVE
+LANG_ITALIAN        "Riprova a salvare"
+
+REFERENCE           QUIT_NO_SAVE
+LANG_ITALIAN        "Esci senza salvare."
+
+REFERENCE           RESUMEGAME_NOSAVE
+LANG_ITALIAN        "Riprendi senza salvare."
+
+REFERENCE           FIND_GAME
+LANG_ITALIAN        "Trova partita"
+
+REFERENCE           SCOREBOARD
+LANG_ITALIAN        "Classifica"
+
+REFERENCE           EASY
+LANG_ITALIAN        "Facile"
+
+REFERENCE           DIFFICULTY_EASY
+LANG_ITALIAN        "Difficoltà: Facile"
+
+REFERENCE           COMPLETED_EASY
+LANG_ITALIAN        "Completata (Facile)"
+
+REFERENCE           COMPLETED_CHEAT
+LANG_ITALIAN        "Trucco sbloccato"
+
+REFERENCE           WAITING_FOR_PLAYERS_TO_BE_READY
+LANG_ITALIAN        "Mancano ancora &&1 giocatori"
+
+REFERENCE           WAITING_FOR_PLAYER_TO_BE_READY
+LANG_ITALIAN        "Manca ancora 1 giocatore"
+
+REFERENCE           MATCH_WILL_BEGIN
+LANG_ITALIAN        "La partita sta per cominciare"
+
+REFERENCE           SEARCHING_FOR_LOBBY
+LANG_ITALIAN        "Connessione alla sala d'attesa"
+
+REFERENCE           ZFEATHER_SMOKE
+LANG_ITALIAN        "Sfuma i bordi del fumo"
+
+REFERENCE           WORLD_ONLY
+LANG_ITALIAN        "Solo il mondo"
+
+REFERENCE           PLAYER_SELECT
+LANG_ITALIAN        "Selezione giocatore"
+
+REFERENCE           NEW
+LANG_ITALIAN        "Nuovo"
+
+REFERENCE           NEW_PLAYER_NAME
+LANG_ITALIAN        "Nuovo nome giocatore"
+
+REFERENCE           DELETE_PROFILE
+LANG_ITALIAN        "Eliminare il profilo selezionato?"
+
+REFERENCE           A_PROFILE_WITH_THE_SAME_NAME_ALREADY_EXISTS
+LANG_ITALIAN        "Esiste già un profilo con lo stesso nome!"
+
+REFERENCE           PROFILE_CREATE_TOO_MANY
+LANG_ITALIAN        "Nessuno slot libero per un profilo.\n\nElimina un vecchio profilo."
+
+REFERENCE           PROFILE_CREATION_FAILED
+LANG_ITALIAN        "Creazione del profilo fallita.\n\nAssicurati che il disco non sia pieno\ne che possiedi i privilegi di scrittura.\n"
+
+REFERENCE           PROFILE_DELETION_FAILED
+LANG_ITALIAN        "Eliminazione del profilo fallita.\n\nDei file potrebbero essere di sola lettura,\no potresti non possedere i privilegi di scrittura.\n"
+
+REFERENCE           THROW_SMOKE_GRENADE
+LANG_ITALIAN        "Granata fumogena"
+
+REFERENCE           THROW_FRAG_GRENADE
+LANG_ITALIAN        "Granata a frammentazione"
+
+REFERENCE           LOADING_DOTS
+LANG_ITALIAN        "Caricamento..."
+
+REFERENCE           CONNECTION_COLON
+LANG_ITALIAN        "Connessione:  "
+
+REFERENCE           RANKING
+LANG_ITALIAN        "Grado:"
+
+REFERENCE           QUIT_TEXT_1
+LANG_ITALIAN        "Se esci adesso, perderai "
+
+REFERENCE           CONTINUE_QUIT
+LANG_ITALIAN        "Uscire dal gioco?"
+
+REFERENCE           RETURN
+LANG_ITALIAN        "Ritorna alla partita"
+
+REFERENCE           FIND_RANKED_GAME
+LANG_ITALIAN        "Trova partita classificata"
+
+REFERENCE           FIND_STANDARD_GAME
+LANG_ITALIAN        "Trova partita normale"
+
+REFERENCE           UNRANKED_DESCRIPTION
+LANG_ITALIAN        "Trova una partita non classificata a cui puoi invitare degli amici."
+
+REFERENCE           RANKED_DESCRIPTION
+LANG_ITALIAN        "Trova una partita classificata. Gli amici non possono essere invitati in questo genere di partite."
+
+REFERENCE           SELECT_GAMETYPE
+LANG_ITALIAN        "Seleziona la modalità di gioco."
+
+REFERENCE           SPECIAL_FEATURES
+LANG_ITALIAN        "Contenuti extra"
+
+REFERENCE           MELEE_STEADY
+LANG_ITALIAN        "Corpo a corpo/Trattieni il respiro"
+
+REFERENCE           STEADY_SNIPER_RIFLE
+LANG_ITALIAN        "Trattieni il respiro"
+
+REFERENCE           GAME_OPTIONS
+LANG_ITALIAN        "Opzioni di gioco"
+
+REFERENCE           CREATE_PLAYER_PROFILE
+LANG_ITALIAN        "Crea profilo"
+
+REFERENCE           OPTIMIZE_FOR_DUAL_VIDEO_CARDS
+LANG_ITALIAN        "Ottimizza per SLI"
+
+REFERENCE           CLICK_TO_CONTINUE
+LANG_ITALIAN        "Clicca per continuare"
+
+REFERENCE           NEED_PLAYER_PROFILE
+LANG_ITALIAN        "Devi creare un profilo per poter giocare a Call of Duty 2."
+
+REFERENCE           SELECT_PROFILE
+LANG_ITALIAN        "Seleziona profilo"
+
+REFERENCE           KEY_CODE
+LANG_ITALIAN        "Codice di gioco"
+
+REFERENCE           ENTER_KEY_CODE
+LANG_ITALIAN        "Inserisci il codice di gioco"
+
+REFERENCE           ENTER_YOUR_KEY_CODE_IN_THE_FIELD_BELOW
+LANG_ITALIAN        "Inserisci il codice di gioco nel campo sottostante."
+
+REFERENCE           11KHZ
+LANG_ITALIAN        "11 kHz (qualità bassa)"
+
+REFERENCE           22KHZ
+LANG_ITALIAN        "22 kHz (qualità media)"
+
+REFERENCE           44KHZ
+LANG_ITALIAN        "44 kHz (alta qualità)"
+
+REFERENCE           CANT_SWITCH_PROFILES_INGAME
+LANG_ITALIAN        "Non puoi cambiare il profilo quando stai giocando."
+
+REFERENCE           QUIT_CURRENT_GAME
+LANG_ITALIAN        "Uscire dalla partita?"
+
+REFERENCE           CANT_CHANGE_SETTINGS_WHILE_DEAD
+LANG_ITALIAN        "Non puoi cambiare le impostazioni quando sei morto!"
+
+REFERENCE           PROGRESS_WILL_BE_LOST
+LANG_ITALIAN        "Caricando un livello perderai tutti i progressi ottenuti in un livello non completato."
+
+REFERENCE           VICTORY_BRITISH_UNLOCKED
+LANG_ITALIAN        "Hai sbloccato la campagna inglese, accessibile dal menu Selezione missione!"
+
+REFERENCE           VICTORY_AMERICAN_UNLOCKED
+LANG_ITALIAN        "Hai sbloccato la campagna americana, accessibile dal menu Selezione missione!"
+
+REFERENCE           VICTORY_BRITISH_COMPLETED
+LANG_ITALIAN        "Hai completato la campagna inglese!"
+
+REFERENCE           VICTORY_RUSSIAIN_COMPLETED
+LANG_ITALIAN        "Hai completato la campagna russa!"
+
+REFERENCE           VICTORY_AMERICAN_RUSSIAN
+LANG_ITALIAN        "Hai completato la campagna russa! Hai sbloccato la campagna americana, accessibile dal menu Selezione missione!"
+
+REFERENCE           CONGRATULATIONS
+LANG_ITALIAN        "Congratulazioni"
+
+REFERENCE           FIND_STANDARD_MATCH
+LANG_ITALIAN        "Trova partita normale"
+
+REFERENCE           FIND_RANKED_MATCH
+LANG_ITALIAN        "Trova partita classificata"
+
+REFERENCE           CAN_NOT_CHANGE_SETTINGS
+LANG_ITALIAN        "Impossibile cambiare le impostazioni"
+
+REFERENCE           WHILE_RUNNING_A_SERVER
+LANG_ITALIAN        "mentre è in esecuzione il server."
+
+REFERENCE           SHADOWS
+LANG_ITALIAN        "Ombre"
+
+REFERENCE           SCREEN_REFRESH_RATE
+LANG_ITALIAN        "Frequenza di aggiornamento"
+
+REFERENCE           EXTRAS
+LANG_ITALIAN        "Extra"
+
+REFERENCE           CROUCH_PRONE
+LANG_ITALIAN        "A terra/Accovacciarsi"
+
+REFERENCE           JUMP
+LANG_ITALIAN        "Salta"
+
+REFERENCE           RENDERING_METHOD_PREFERENCE
+LANG_ITALIAN        "Preferenze renderizzazione"
+
+REFERENCE           GRAPHICS_WARNING
+LANG_ITALIAN        "È consigliabile l'utilizzo delle Impostazioni ottimali. Modificare manualmente le impostazioni potrebbe causare prestazioni scadenti."
+
+REFERENCE           INGAME_DIFFICULTY_CHANGING
+LANG_ITALIAN        "Se modifichi la difficoltà, dovrai ricominciare il livello."
+
+REFERENCE           DESCRIPTION_PLAYERMATCH
+LANG_ITALIAN        "Gioca per divertirti insieme a persone dal profilo simile."
+
+REFERENCE           DESCRIPTION_RANKEDMATCH
+LANG_ITALIAN        "Gioca a partite competitive per migliorare le tue posizioni TrueSkill™."
+
+REFERENCE           DESCRIPTION_QUICKMATCH
+LANG_ITALIAN        "Entra subito in partita. Le impostazioni sono casuali."
+
+REFERENCE           DESCRIPTION_CUSTOMMATCH
+LANG_ITALIAN        "Trova una partita con le impostazioni che stabilisci."
+
+REFERENCE           SELECT_GAME_TYPE
+LANG_ITALIAN        "Seleziona modalità"
+
+REFERENCE           SELECT_MATCH_TYPE
+LANG_ITALIAN        "Seleziona modalità partita"
+
+REFERENCE           PLAYER_MATCH
+LANG_ITALIAN        "Partita del giocatore"
+
+REFERENCE           RANKED_MATCH
+LANG_ITALIAN        "Partita classificata"
+
+REFERENCE           QUICK_MATCH
+LANG_ITALIAN        "Partita rapida"
+
+REFERENCE           SPECTATOR_MODE
+LANG_ITALIAN        "Modalità spettatore"
+
+REFERENCE           GAME_EXPERIENCE_MAY_CHANGE
+LANG_ITALIAN        "L'esperienza di gioco può variare nelle partite online."
+
+REFERENCE           TEXTURE_SETTINGS
+LANG_ITALIAN        "Impostazioni texture"
+
+ENDMARKER

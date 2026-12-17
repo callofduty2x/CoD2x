@@ -1,0 +1,24 @@
+// Italian translation of CoD2 matmata.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SCOUT_OBJECTIVE
+LANG_ITALIAN        "Esplora la strada da Matmata a Tunisi."
+
+REFERENCE           CLEAR_OBJECTIVE
+LANG_ITALIAN        "Sgombera la strada da Matmata a Tunisi."
+
+REFERENCE           AAGUN_OBJECTIVE
+LANG_ITALIAN        "Assumi il controllo del cannone antiaereo nemico nella vecchia fortezza."
+
+REFERENCE           FLAK_OBJECTIVE
+LANG_ITALIAN        "Usa il cannone antiaereo per eliminare il supporto aereo nemico."
+
+REFERENCE           FAILED_TO_MAN_ANTIAIRCRAFTGUN
+LANG_ITALIAN        "Non sei riuscito ad abbattere gli aerei nemici!"
+
+REFERENCE           NOT_EFFECTIVE_AGAINST_INFANTRY
+LANG_ITALIAN        "Quest'arma non è efficace contro la fanteria."
+
+ENDMARKER

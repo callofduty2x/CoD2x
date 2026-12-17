@@ -1,0 +1,51 @@
+// Polish translation of CoD2 demolition.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_POLISH         "Dotrzyj do pozycji obronnych na stacji Sołecznaja."
+
+REFERENCE           OBJ_2
+LANG_POLISH         "Odeprzyj niemieckie natarcie."
+
+REFERENCE           OBJ_3
+LANG_POLISH         "Oczyść punkty niemieckiego oporu na skrzyżowaniu."
+
+REFERENCE           OBJ_4
+LANG_POLISH         "Zamelduj się u porucznika Leonowa."
+
+REFERENCE           OBJ_5
+LANG_POLISH         "Weź ładunki od sapera."
+
+REFERENCE           OBJ_6A
+LANG_POLISH         "Podłóż ładunki w budynku. "
+
+REFERENCE           OBJ_6
+LANG_POLISH         "Podłóż ładunki w budynku. [Pozostało: &&1]"
+
+REFERENCE           OBJ_7
+LANG_POLISH         "Odejdź na bezpieczną odległość."
+
+REFERENCE           OBJ_HINT_COMMISSAR
+LANG_POLISH         "Twój cel pokazuje żółta gwiazdka na kompasie."
+
+REFERENCE           OBJ_HINT_GET_EXPLOSIVES
+LANG_POLISH         "Weź ładunki od sapera, podążając w kierunku żółtej gwiazdki na kompasie."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES
+LANG_POLISH         "Podłóż ładunki pod cel, żółte gwiazdki na kompasie."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_PLURAL
+LANG_POLISH         "Te ładunki nie są twoim celem. Twój cel wskazują żółte gwiazdki na kompasie."
+
+REFERENCE           OBJ_HINT_PLANT_EXPLOSIVES_SINGULAR
+LANG_POLISH         "Te ładunki nie są twoim celem. Twój cel wskazują żółte gwiazdki na kompasie."
+
+REFERENCE           OBJ_HINT_HEIGHT_BELOW
+LANG_POLISH         "Czasem cel znajduje się na piętrze, pod gwiazdką."
+
+REFERENCE           OBJ_HINT_HEIGHT_ABOVE
+LANG_POLISH         "Czasem cel znajduje się na piętrze, ponad gwiazdką."
+
+ENDMARKER

@@ -1,0 +1,72 @@
+// Czech translation of CoD2 script.str: the texts of the official Czech version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_CZECH          "Zradil jsi matičku Rus!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_CZECH          "Střelba do vlastních vojáků nebude tolerována!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_CZECH          "Střelba do vlastních vojáků nebude tolerována!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_CZECH          "Zastřelil jsi spoluhráče!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_CZECH          "Hvězda na tvém kompasu označuje, kde máš splnit svůj úkol."
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_CZECH          "Znič protiletecké obrněné vozidlo Flakpanzer. [zbývá &&1]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_CZECH          "Hlas se u kapitána Foleyho na křižovatce."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_CZECH          "Tyhle dveře nejdou otevřít. Nikdy nebude potřeba otevírat zavřené dveře."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_CZECH          "Nálože umístěny. Stáhni se!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_CZECH          "Chceš-li zvednout munici pro další zbraň, přibliž se k ní a stiskni POUŽÍT [&&1]"
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_CZECH          "V přikrčení se pohybuješ pomaleji."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_CZECH          "Víc granátů neuneseš."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_CZECH          "Sebráno několik granátů."
+
+REFERENCE           GLOWING_MARKER
+LANG_CZECH          "Podívej se na blikající označení na německém protileteckém vozidle."
+
+REFERENCE           CLEARBUILDING
+LANG_CZECH          "Vyčisti budovu, ve které je kulomet."
+
+REFERENCE           TAKELEFTFLANK
+LANG_CZECH          "Na levou stranu."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_CZECH          "Pro přerušení použij STŘELBU."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_CZECH          "Pro zničení tanků použij protitankovou zbraň Panzerfaust."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_CZECH          "Jsi moc daleko od svého radisty, abys mohl vyžádat dělostřelectvo."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_CZECH          "Zneškodni obsluhu kanónu Flak 88."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_CZECH          "Zneškodni obsluhu kanónu Flak 88. [zbývá &&1]"
+
+REFERENCE           GRENADE_DEATH
+LANG_CZECH          "Byl jsi zabit granátem.\nVšímej si indikátoru nebezpečí výbuchu."
+
+ENDMARKER

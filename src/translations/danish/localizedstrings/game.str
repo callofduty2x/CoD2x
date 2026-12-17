@@ -1,0 +1,264 @@
+// Danish translation of CoD2 game.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJECTIVESUPDATED
+LANG_DANISH         "Mål opdateret."
+
+REFERENCE           OBJECTIVECOMPLETED
+LANG_DANISH         "Mål fuldført."
+
+REFERENCE           OBJECTIVEFAILED
+LANG_DANISH         "Mål mislykkedes."
+
+REFERENCE           MISSIONFAILED
+LANG_DANISH         "Missionen mislykkedes"
+
+REFERENCE           CANT_GET_GRENADE_WEAP_MESSAGE
+LANG_DANISH         "Du skal have granaterne valgt for at samle en anden type granater op."
+
+REFERENCE           CANT_GET_PISTOL_WEAP_MESSAGE
+LANG_DANISH         "Du skal have pistolen valgt for at samle en anden pistol op."
+
+REFERENCE           CANT_GET_PRIMARY_WEAP_MESSAGE
+LANG_DANISH         "Du skal have et primært våben valgt for at samle et andet primært våben op."
+
+REFERENCE           CANT_GET_SMOKER_WEAP_MESSAGE
+LANG_DANISH         "Du skal have røggranaterne valgt for at samle en anden type røggranater op."
+
+REFERENCE           PICKUP_AMMO
+LANG_DANISH         "Samlede ammunition op til &&1"
+
+REFERENCE           PICKUP_CANTCARRYMOREAMMO
+LANG_DANISH         "Kan ikke bære mere ammunition til &&1."
+
+REFERENCE           PICKUP_HEALTH
+LANG_DANISH         "Samlede &&1 liv op."
+
+REFERENCE           DIFFICULTY_EASY
+LANG_DANISH         "Sværhedsgrad: Grønskolling"
+
+REFERENCE           DIFFICULTY_MEDIUM
+LANG_DANISH         "Sværhedsgrad: Menig"
+
+REFERENCE           DIFFICULTY_HARD
+LANG_DANISH         "Sværhedsgrad: Hærdet"
+
+REFERENCE           DIFFICULTY_FU
+LANG_DANISH         "Sværhedsgrad: Veteran"
+
+REFERENCE           DIFFICULTY_UNKNOWN
+LANG_DANISH         "Sværhedsgrad: Ukendt"
+
+REFERENCE           HEALTH
+LANG_DANISH         "Liv"
+
+REFERENCE           LEVELTIME
+LANG_DANISH         "Banetid"
+
+REFERENCE           BADCLIENTSLOT
+LANG_DANISH         "Ugyldig klientplads:"
+
+REFERENCE           CLIENTNOTACTIVE
+LANG_DANISH         "Klient &&1 er ikke aktiv"
+
+REFERENCE           USERNOTONSERVER
+LANG_DANISH         "Brugeren &&1 er ikke på serveren."
+
+REFERENCE           CALLEDAVOTE
+LANG_DANISH         "&&1 startede en afstemning."
+
+REFERENCE           CLIENTNOTONSERVER
+LANG_DANISH         "Klienten er ikke på serveren."
+
+REFERENCE           COMPLAINTFILEDAGAINST
+LANG_DANISH         "Der er klaget over dig. (&&1 indtil du smides ud)"
+
+REFERENCE           WARNING
+LANG_DANISH         "ADVARSEL"
+
+REFERENCE           KICKEDFROMCOMPLAINTS
+LANG_DANISH         "blev smidt ud efter for mange klager."
+
+REFERENCE           NOVOTEINPROGRESS
+LANG_DANISH         "Ingen afstemning i gang."
+
+REFERENCE           VOTEALREADYCAST
+LANG_DANISH         "Du har allerede stemt."
+
+REFERENCE           NOSPECTATORVOTE
+LANG_DANISH         "Tilskuere må ikke stemme."
+
+REFERENCE           VOTECAST
+LANG_DANISH         "Stemme afgivet."
+
+REFERENCE           VOTINGNOTENABLED
+LANG_DANISH         "Afstemning er ikke aktiveret på denne server."
+
+REFERENCE           VOTEALREADYINPROGRESS
+LANG_DANISH         "En afstemning er allerede i gang."
+
+REFERENCE           MAXVOTESCALLED
+LANG_DANISH         "Du har startet det maksimale antal afstemninger."
+
+REFERENCE           NOSPECTATORCALLVOTE
+LANG_DANISH         "Tilskuere må ikke starte en afstemning."
+
+REFERENCE           INVALIDVOTESTRING
+LANG_DANISH         "Ugyldig afstemningstekst."
+
+REFERENCE           VOTECOMMANDSARE
+LANG_DANISH         "Afstemningskommandoer:"
+
+REFERENCE           INVALIDGAMETYPE
+LANG_DANISH         "Ugyldig spiltype."
+
+REFERENCE           NEXTMAPNOTSET
+LANG_DANISH         "nextmap er ikke angivet."
+
+REFERENCE           CHEATSNOTENABLED
+LANG_DANISH         "Snyd er ikke aktiveret på denne server."
+
+REFERENCE           MUSTBEALIVECOMMAND
+LANG_DANISH         "Du skal være i live for at bruge denne kommando."
+
+REFERENCE           USAGE
+LANG_DANISH         "brug"
+
+REFERENCE           CHANGEDTO
+LANG_DANISH         "ændret til"
+
+REFERENCE           VOICECHATIGNORED
+LANG_DANISH         "Stemmechat ignoreret"
+
+REFERENCE           SPAMPROTECT
+LANG_DANISH         "Spambeskyttelse"
+
+REFERENCE           GC_HOLDYOURPOSITION
+LANG_DANISH         "Hold din position."
+
+REFERENCE           GC_HOLDTHISPOSITION
+LANG_DANISH         "Hold denne position."
+
+REFERENCE           GC_COMEHERE
+LANG_DANISH         "Kom her."
+
+REFERENCE           GC_COVERME
+LANG_DANISH         "Dæk mig."
+
+REFERENCE           GC_GUARDLOCATION
+LANG_DANISH         "Bevogt stedet."
+
+REFERENCE           GC_SEARCHDESTROY
+LANG_DANISH         "Søg og ødelæg."
+
+REFERENCE           GC_REPORT
+LANG_DANISH         "Rapportér."
+
+REFERENCE           UNKNOWNCLIENTCOMMAND
+LANG_DANISH         "Ukendt kommando &&1"
+
+REFERENCE           GODMODE_ON
+LANG_DANISH         "godmode TIL"
+
+REFERENCE           GODMODE_OFF
+LANG_DANISH         "godmode FRA"
+
+REFERENCE           DEMI_GODMODE_ON
+LANG_DANISH         "demigod mode TIL"
+
+REFERENCE           DEMI_GODMODE_OFF
+LANG_DANISH         "demigod mode FRA"
+
+REFERENCE           NOTARGETON
+LANG_DANISH         "notarget TIL"
+
+REFERENCE           NOTARGETOFF
+LANG_DANISH         "notarget FRA"
+
+REFERENCE           NOCLIPON
+LANG_DANISH         "noclip TIL"
+
+REFERENCE           NOCLIPOFF
+LANG_DANISH         "noclip FRA"
+
+REFERENCE           UFOON
+LANG_DANISH         "ufomode TIL"
+
+REFERENCE           UFOOFF
+LANG_DANISH         "ufomode FRA"
+
+REFERENCE           VOTEFAILED
+LANG_DANISH         "Afstemningen faldt."
+
+REFERENCE           VOTEPASSED
+LANG_DANISH         "Afstemningen blev vedtaget."
+
+REFERENCE           ALLIES
+LANG_DANISH         "Allierede"
+
+REFERENCE           AXIS
+LANG_DANISH         "Aksen"
+
+REFERENCE           PICKUP_CLIPONLY_AMMO
+LANG_DANISH         "Samlede &&1-ammunition op"
+
+REFERENCE           VOTE_GAMETYPE
+LANG_DANISH         "Spiltype: "
+
+REFERENCE           VOTE_MAPRESTART
+LANG_DANISH         "Genstart bane"
+
+REFERENCE           VOTE_MAP
+LANG_DANISH         "Bane: "
+
+REFERENCE           VOTE_NEXTMAP
+LANG_DANISH         "Næste bane"
+
+REFERENCE           VOTE_KICK
+LANG_DANISH         "Smid spiller ud: &&1"
+
+REFERENCE           ERR_SAVEGAME_BAD
+LANG_DANISH         "Det gemte spil er forældet eller beskadiget."
+
+REFERENCE           TYPEMAP_NOCHANGE
+LANG_DANISH         "Afstemningen ville ikke ændre spiltype eller bane."
+
+REFERENCE           SPECTATOR
+LANG_DANISH         "Tilskuer"
+
+REFERENCE           DEAD
+LANG_DANISH         "Død"
+
+REFERENCE           SAVE_INSUFFICIENT_FREE_DISK
+LANG_DANISH         "Ikke nok ledig diskplads.\n\nFrigør mindst 5 MB på spillets drev."
+
+REFERENCE           INACTIVEDROPWARNING
+LANG_DANISH         "Advarsel: Du er ved at blive smidt ud på grund af inaktivitet."
+
+REFERENCE           DROPPEDFORINACTIVITY
+LANG_DANISH         "Smidt ud af serveren på grund af inaktivitet."
+
+REFERENCE           INVALIDPASSWORD
+LANG_DANISH         "Ugyldig adgangskode."
+
+REFERENCE           SAVE_UNABLE_TO_ACCESS_DEVICE
+LANG_DANISH         "Kan ikke få adgang til lagerenheden. Sørg for, at du har en gyldig brugerprofil (Xbox Live-konto. Brug 'Tools' i Xenon Launcher)."
+
+REFERENCE           GET_TO_COVER
+LANG_DANISH         "Du er såret. Søg dækning!"
+
+REFERENCE           SAVE_DESCRIPTION
+LANG_DANISH         "Call of Duty 2 gemt spil"
+
+REFERENCE           SAVE_UNABLE_TO_READ_FROM_DEVICE
+LANG_DANISH         "Kan ikke læse fra hukommelsesenheden. Kontrollér, at enheden er sat korrekt i."
+
+REFERENCE           STAND_BLOCKED
+LANG_DANISH         "Kan ikke stå her"
+
+REFERENCE           CROUCH_BLOCKED
+LANG_DANISH         "Kan ikke gå i hug her"
+
+ENDMARKER

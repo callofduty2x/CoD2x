@@ -1,0 +1,72 @@
+// Croatian translation of CoD2 script.str for CoD2x (loc_textLanguage croatian). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           MISSIONFAIL_KILLTEAM_RUSSIAN
+LANG_CROATIAN       "Izdao si domovinu!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_BRITISH
+LANG_CROATIAN       "Pucanje na svoje se neće tolerirati!"
+
+REFERENCE           MISSIONFAIL_KILLTEAM_AMERICAN
+LANG_CROATIAN       "Pucanje na svoje se neće tolerirati!"
+
+REFERENCE           SHOT_TEAMMATE
+LANG_CROATIAN       "Pogodio si suigrača!"
+
+REFERENCE           HINT_OBJECTIVEONCOMPASS
+LANG_CROATIAN       "Zvijezda na kompasu označava tvoj sljedeći cilj"
+
+REFERENCE           OBJ_DESTROYFLAKPANZERS
+LANG_CROATIAN       "Uništi protuzračne tenkove 'Flakpanzer'. [preostalo: &&1]"
+
+REFERENCE           OBJ_FOLEYDEBRIEF
+LANG_CROATIAN       "Javi se kapetanu Foleyju na raskrižju."
+
+REFERENCE           HINT_CANT_OPEN_DOORS
+LANG_CROATIAN       "Ova vrata se ne mogu otvoriti. Zatvorena vrata nikad ne trebaš otvarati."
+
+REFERENCE           EXPLOSIVESPLANTED
+LANG_CROATIAN       "EKSPLOZIV POSTAVLJEN. ODMAKNI SE!"
+
+REFERENCE           HINT_PICKUPAMMOKEY
+LANG_CROATIAN       "Za uzimanje municije iz drugog oružja priđi mu ili ga pogledaj i pritisni KORISTI [&&1]."
+
+REFERENCE           HINT_LEANINGSLOWMOVE
+LANG_CROATIAN       "Dok se naginješ, krećeš se sporije."
+
+REFERENCE           HINTSTR_GRENADESFULL
+LANG_CROATIAN       "Ne možeš nositi više granata."
+
+REFERENCE           PICKUPSTIELHANDGRANATES
+LANG_CROATIAN       "Uzeo si nekoliko granata Stielhandgranate."
+
+REFERENCE           GLOWING_MARKER
+LANG_CROATIAN       "Potraži svijetleću oznaku na njemačkom protuzračnom vozilu."
+
+REFERENCE           CLEARBUILDING
+LANG_CROATIAN       "Očisti zgradu u kojoj su mitraljezi."
+
+REFERENCE           TAKELEFTFLANK
+LANG_CROATIAN       "Zauzmi lijevi bok."
+
+REFERENCE           FIRE_TO_SKIP
+LANG_CROATIAN       "Klikni PUCAJ za preskakanje."
+
+REFERENCE           USE_THE_PANZERFAUST_ANTITANK
+LANG_CROATIAN       "Upotrijebi protuoklopna oružja Panzerfaust iza bunkera za uništenje tenkova."
+
+REFERENCE           ARTILLERY_TOOFAR
+LANG_CROATIAN       "Predaleko si od radiste za pozivanje topništva."
+
+REFERENCE           ELIMINATE_THE_FLAK_88_DONE
+LANG_CROATIAN       "Eliminiraj posade topova Flak 88."
+
+REFERENCE           ELIMINATE_THE_FLAK_88
+LANG_CROATIAN       "Eliminiraj posade topova Flak 88. [preostalo: &&1]"
+
+REFERENCE           GRENADE_DEATH
+LANG_CROATIAN       "Ubila te granata.\nPazi na pokazivač opasnosti od granate."
+
+ENDMARKER

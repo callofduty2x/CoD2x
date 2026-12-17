@@ -1,0 +1,48 @@
+// Polish translation of CoD2 clans.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CLANNAME
+LANG_POLISH         "Nazwa klanu:"
+
+REFERENCE           CLANMOTTO
+LANG_POLISH         "Motto klanu:"
+
+REFERENCE           CLANINFO
+LANG_POLISH         "Przynależność klanowa"
+
+REFERENCE           CLANDESCRIPTION
+LANG_POLISH         "Opis klanu:"
+
+REFERENCE           CLANURL
+LANG_POLISH         "URL klanu:"
+
+REFERENCE           UPDATECLANINFO
+LANG_POLISH         "Zapisz dane"
+
+REFERENCE           CREATECLAN
+LANG_POLISH         "Stwórz klan"
+
+REFERENCE           LEAVECLAN
+LANG_POLISH         "Odejdź z klanu"
+
+REFERENCE           VIEWMEMBERS
+LANG_POLISH         "Członkowie"
+
+REFERENCE           REMOVEMEMBER
+LANG_POLISH         "Usunięcie członka"
+
+REFERENCE           TITLE_ADMIN
+LANG_POLISH         "(Dowódca) &&1"
+
+REFERENCE           MAKE_OFFICER
+LANG_POLISH         "Mianowanie admina"
+
+REFERENCE           MAKE_ADMIN
+LANG_POLISH         "Mianowanie dowódcy"
+
+REFERENCE           MAKE_PRIVATE
+LANG_POLISH         "Mianowanie członka"
+
+ENDMARKER

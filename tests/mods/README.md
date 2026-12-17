@@ -1,0 +1,211 @@
+# Test mods
+
+Small mods for testing CoD2x features in the game. Each folder is one mod. A mod is a zPAM gametype: it runs on top
+of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
+
+| Mod | Tests |
+|---|---|
+| `test_gsc` | GSC functions without a client: values passed between the scripts and CoD2x, player methods on a bot (automated, dedicated server) |
+| `test_killfeed` | the killfeed: extended GSC `obituary` with icons, `cg_gameMessage*` cvars |
+| `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
+| `test_language` | translations per player (`.str` with all languages), GSC `getLanguage()`, font sets `cl_fontStyle` |
+| `test_playercolors` | player colors of a match: teammates' names over the head and compass arrows in their match color (automated) |
+| `test_teammates_preview` | not a test: the screenshots of the preview of Options - Interface - Teammates - `python tests/test_teammates_preview.py` places the camera and a british bot behind the corner of a wall on mp_toujane without fog and effects (3/4 of it seen, `--measure` finds the place again), takes the x-ray variants in 5 grays right one after the other with the game time stopped (the preview interpolates each channel of the x-ray color between them, checked against other colors) and writes `ui_mp/cod2x_teammates_preview.bmp` and `src/mss32/ownerdraw_teammates_preview_scene.h` |
+
+## Run
+
+In VS Code: launch configuration `Win tests`. It builds `mss32.dll`, then asks in the terminal which test mod to run:
+
+```
+Test mods in tests/mods:
+  *  1)  test_killfeed            Killfeed: obituary icons, cg_gameMessage* cvars - bots, auto-run cases
+
+Number or name (Enter = test_killfeed):
+```
+
+and starts the game with the debugger: `CoD2MP_s.exe +set fs_game mods/test +exec test.cfg`.
+
+Without VS Code (no debugger):
+
+```
+powershell tools/test/select_test_mod.ps1 -Run                     ask, then start the game
+powershell tools/test/select_test_mod.ps1 -Mod test_killfeed -Run  no question
+powershell tools/test/select_test_mod.ps1 -Mod test_killfeed -Run -Dedicated -GameArgs "+set scr_test_interval 1"
+```
+
+`select_test_mod.ps1` zips only the selected mod, each time it runs, into `bin/windows/mods/test/<name>.iwd`
+(other IWDs there are deleted) and writes `bin/windows/mods/test/test.cfg` with `exec <name>.cfg`. Only one test mod
+is loaded at a time, so test mods can replace the same files without affecting each other. The logs are in
+`bin/windows/mods/test/`: `console_mp.log`, and `games_mp.log` with the test output.
+
+Why `fs_game` and not a `zzz_` IWD in `main`: a listen server (a game client running `devmap`) loads from `main`
+only the original IWDs and the latest zPAM and map pack (see `iwd.cpp`). Other IWDs in `main` are ignored.
+
+## Adding a test mod
+
+```
+tests/mods/<name>/<name>.cfg                        first line: // description shown in the selection
+tests/mods/<name>/maps/mp/gametypes/<name>.gsc      the gametype
+tests/mods/<name>/maps/mp/gametypes/<name>.txt      "Gametype name"
+```
+
+The cfg sets up the server and starts the map (`set g_gametype <name>`, `devmap mp_toujane`). Use the strict
+settings of `test_killfeed.cfg`: `developer 2`, `developer_script 1` (asserts, `/# #/` blocks, debug prints - a
+script error stops the server with its call stack), `logfile 2`.
+
+The gametype uses zPAM's systems - copy `initTestSystems()` and the `main()` of `test_killfeed.gsc`:
+
+- `initTestSystems()` is zPAM's `InitSystems()` without `rules::Init()` (it knows only zPAM's gametypes and asserts
+  for others) and without the installation check (it fails for a `main` folder with old zPAM IWDs and spawns
+  everyone outside the map)
+- `addEventListener(...)` for zPAM events, `level.onAfterConnected`, `level.onAfterPlayerDamaged`,
+  `level.onAfterPlayerKilled`, `level.spawnSpectator` for the code callbacks
+- only the zPAM modules the mod needs, e.g. `_bots` (adding bots), `_weapons` and `_damagefeedback` (used by zPAM's
+  damage callback) - not `InitModules()` (readyup, menus, ...)
+
+`println` prints only with `developer_script 1`; `logPrint` writes to `games_mp.log` always.
+
+## Automated runners
+
+A test mod that checks itself gets a runner `tests/test_<name>.py` (not inside the mod folder - everything there is
+zipped into the IWD). It uses `tests/testlib.py`: `Session` selects the mod, backs up the profile config, optionally
+starts the local match server, starts the debug game (or a dedicated server) and talks to it through the control pipe
+(`tools/game_pipe.py`), and at the end quits the game and restores the config; `check`, `request`, `wait_log`,
+`screenshot` and `match_control` do the rest. Model: `tests/test_match.py`.
+
+A test with a match uses the local match server `tools/match_server/match_server.py` (port 28999): the predefined
+match data are `tools/match_server/matches/<id>.json` (`5v5`: two maps, two teams of 5 + 1 substitute with the logins
+`tc-a1` .. `tc-a6`, `tc-b1` .. `tc-b6`), created with `match create "http://127.0.0.1:28999/match/<id>"`. Its control
+API lets a test serve other match data, answer with errors or late, and read what the game uploaded (`match_control`).
+The same server works for manual testing; the uploads of the game are printed and saved (see its `--help`).
+
+## test_gsc
+
+The GSC functions of CoD2x that need no client, on a dedicated server, run automatically:
+
+```
+python tests/test_gsc.py           exit 0 = passed, 1 = a check failed, 2 = the server crashed
+```
+
+The gametype runs its checks once the map starts and writes `CHECK PASS|FAIL <text>` and `TESTS DONE ...`; the runner
+reports them. It checks that values pass between the scripts and CoD2x unchanged (the debug functions `test_return*`
+for each type, `test_getAll` with every parameter type and a function that CoD2x runs), `stripColorCodes`, and the
+player methods on a bot (`test_playerGetName`, `getIp`, `getHWID`, `getCDKeyHash`, `getAuthorizationStatus`,
+`getViewOrigin`, `getStance`, `isUsingTurret`). Logs: `bin/windows/mods/test/gsc_results/`.
+
+## test_killfeed
+
+Gametype `test_killfeed`. You spawn right away with a scoped kar98k, M1 Garand and grenades. Six bots are added
+and lined up in front of you. Every 3 seconds the next test case runs: a bot kills another bot (or itself, or falls)
+and the case calls `obituary` with its own arguments. The case and the expected killfeed line are printed in the
+center of the screen, to the console and to `games_mp.log`.
+
+```
+e4 4 icons
+[springfield] [wallbang] [noscope] [headshot] [extra]
+```
+
+The game has no wallbang / no-scope icons, stock materials stand in for them (a real mod has its own):
+`wallbang` = `hint_mantle`, `noscope` = `stance_stand`, `extra` = `objpoint_star`, `extra2` = `headicon_dead`.
+
+Cases (`scr_test_list 1` prints them):
+
+- `v1` - `v8` vanilla: no icons, the killfeed must look like with an old mod, also `MOD_HEAD_SHOT` shows only the
+  headshot icon
+- `e1` - `e18` extended: icons with the weapon, 4 icons, more than 4, undefined / empty icons, the weapon icon passed
+  again, the same icon twice, melee, square icons, weapon without a kill icon, suicide, falling, you as the attacker,
+  between normal game messages, all bots at once
+- manual only (`scr_test_case <id>`): `m1` a bot kills you, `x1` / `x2` script errors (icon not precached, number
+  instead of a shader name) - with `developer_script 1` the error stops the server, as it should
+
+Your own kills use the real kill, as a mod would do it: wallbang (`sv_wallbang 1` in the cfg, flag 64 in `iDFlags`),
+no-scope (sniper rifle with `playerADS() < 1`), headshot. `scr_test_real_icons 0` calls `obituary` without icons, as
+an old mod.
+
+Server cvars:
+
+```
+scr_test_auto 0              stop the cases (1 runs them)
+scr_test_interval 3          seconds between the cases
+scr_test_case e4             run one case now
+scr_test_list 1              print the cases to the console
+scr_test_bots 6              number of bots
+scr_test_lineup 1            line up the bots in front of you again (after you moved, e.g. behind a wall)
+scr_test_lineup_distance 256 distance of the bots
+scr_test_real_icons 1        icons for your own kills
+scr_test_onehit 1            your hits kill with one shot
+scr_test_hint 0              no case text in the center of the screen
+```
+
+Client things to try while the cases run:
+
+```
+cg_gameMessageScale 1.5
+cg_gameMessageOffsetX 200
+cg_gameMessageOffsetY -100
+cg_gameMessageWidth 20                          the victim goes to the next line
+name "^1Very^2Long^3Player^4Name^5With^6Colors"  long names with "e16" (scr_test_case e16)
+```
+
+## test_match
+
+The match system (`src/shared/match.cpp`, GSC functions in `gsc_match.cpp`) on a dedicated server, run automatically:
+
+```
+python tests/test_match.py           exit 0 = passed, 1 = a check failed, 2 = the server crashed
+python tests/test_match.py --keep    the server stays running at the end
+```
+
+The runner starts the local match server with a token and a dedicated server with the mod (no map: the first
+`match create` loads it), then creates matches through the control pipe and checks the console, the GSC results and
+what the match server received:
+
+- `match create` errors: unknown match (404), missing token (401), invalid match data (the error is uploaded), no
+  match server, a match server slower than the 5 s timeout
+- the match `5v5`: first map, `sv_hideServerIp` from the data, `matchGetData` of every value, a second create refused
+- bots with match logins (`test_playerSetUserinfo`): `matchPlayerIsAllowed`, `matchPlayerGetData` in team 1, team 2,
+  with an unknown login and without one
+- `matchSetData` / `matchPlayerSetData` / `matchUploadData` (the uploaded JSON, the error callback when the match server
+  answers 500), `matchClearData`
+- `matchRedownloadData`: a player added to the match data, a changed match id / map rotation refused
+- a map change keeps the match and its data; `matchCancel(reason)`, `match cancel` and `matchFinish`
+
+The gametype runs the GSC match functions on command: the runner sets `scr_test_cmd` to `<seq> <command> <args>`, the
+gametype writes `RESULT <seq> <key>=<value>` lines and `DONE <seq>` (commands: see `test_match.gsc`). It also logs zPAM's events, e.g. CoD2x's `CodeCallback_StopGameType`
+before a map change (`EVENT onStopGameType ... source=fast_restart activated=1`). Logs and uploads:
+`bin/windows/mods/test/match_results/`.
+
+## test_language
+
+Hud elements and messages with localized strings from `localizedstrings/test_language.str` (english, french, german,
+czech, polish, russian in one file), plain strings chosen on the server with `getLanguage()`, font samples.
+
+- The `.str` file is UTF-8. CoD2x converts it to the code page of the fonts of the player when it is loaded (cp1252
+  western, cp1250 czech / polish, cp1251 russian, ...), the game itself has no Unicode.
+- `loc_language` (the engine language) needs the localized IWDs of the language in `main` (`localized_<language>_iw*.iwd`),
+  a language without them falls back to the language of the install.
+- The texts of the languages and the CoD4 fonts are in the CoD2x language IWD (`main/localized_CoD2x_01.iwd`). Run it with
+  `+set loc_textLanguage czech`, `french`, `russian`, `hungarian`, ... In the game `F5` = `cl_fontStyle cod4`, `F6` = fonts of the game, `F7` = `cl_fontStyle arial`.
+
+## test_playercolors
+
+Gametype `test_playercolors`, run automatically by the debug game's control pipe (`tools/game_pipe.py`):
+
+```
+python tests/test_playercolors.py           exit 0 = passed, 1 = a check failed, 2 = the game crashed
+python tests/test_playercolors.py --keep    the game stays open at the end
+```
+
+The runner starts the local match server (`tools/match_server`, match `5v5`), the game creates
+the match (`match create`) and logs you in as the first player of team 1. Six allies bots (five logged in, one not) and
+three axis bots get their `match_login` with the debug GSC method `test_playerSetUserinfo`. The bots stand on the allies' search and
+destroy spawnpoints (`mp_sd_spawn_attacker`), each with another weapon, and face the camera spot: a place in front of them,
+found with traces, from which all of them are in the view. Names and weapon icons are on over the head
+(`cg_headWeaponIconAlive 2` in the cfg). Scenes (`scr_test_scene`): `alive` (you at the camera spot), `dead` (you follow a
+teammate standing at the camera spot), `spectator` (free look from the camera spot), then the second map of the match and
+`nomatch` after `match cancel`.
+
+For each scene the gametype writes the expected color of every player (`EXPECT <scene> <map> <name> <color> <login>`) and
+the runner compares it with what the client received (the `color` column of the pipe command `players`), checks that every
+login keeps its color on the second map, and saves a screenshot with `debug_screenshot` (the back buffer - works with the
+window in the background). Screenshots and logs: `bin/windows/mods/test/playercolors_results/`.

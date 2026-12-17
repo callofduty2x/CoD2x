@@ -1,0 +1,71 @@
+{
+  "update": {
+    "available": "1",
+    "url": "https://example.invalid/mss32.dll",
+    "version": "1.4.8.1",
+    "changeList": [
+      "- Main menu: panel with announcements and events of CoD2x",
+      "- Update dialog: list of changes of the new version, with scrolling",
+      "- Pictures in menus: `ownerdraw 502` draws a BMP picture from the web",
+      "- X-ray: health bar and weapons of the players for spectators",
+      "- Film tweaks and `r_gamma` work in windowed mode",
+      "- Fixed: **black screen** after `vid_restart` with `r_smp_backend 1`",
+      "- Fixed: mouse wheel was ignored in menus that are not a list",
+      "- Fixed: crash when a demo is played from a mod folder with a missing IWD file",
+      "- Fixed: wrong player angles on servers older than 1.4.5.1",
+      "- Server: zPAM is updated together with CoD2x, see the [documentation](https://cod2x.me/)",
+      "- Server: `sv_update 0` turns the automatic update off",
+      "Example line without a list mark, it becomes an item of the list too",
+      "- Updater: the update check uses HTTPS, the UDP request is only a fallback",
+      "- Updater: an interrupted download is removed and tried again with the next check",
+      "- Linux: the update is logged into `update.log` next to the library",
+      "- Rcon: longer commands and responses",
+      "- Console: text codes for colors and styles",
+      "- Many small fixes of texts and menus"
+    ]
+  },
+  "events": [
+    {
+      "id": "example-cup",
+      "title": "CoD2x Winter Cup",
+      "body": "5v5 search and destroy on **zPAM 4.05**, sign up your team before the start.\n\n- Group stage on Saturday, play-off on Sunday\n- Maps: toujane, dawnville, carentan, burgundy, matmata\n- Admins are on the Discord of the cup",
+      "url": "https://cod2x.me/",
+      "imageUrl": "../../tests/announcements/event.bmp",
+      "startsAt": "2026-12-05T18:00:00Z",
+      "endsAt": "2026-12-06T22:00:00Z",
+      "publishedAt": null
+    },
+    {
+      "id": "example-nightcup",
+      "title": "2v2 Night Cup",
+      "body": "One evening, single elimination, best of three in the final.",
+      "url": null,
+      "imageUrl": null,
+      "startsAt": "2026-12-12T19:00:00Z",
+      "endsAt": null,
+      "publishedAt": null
+    }
+  ],
+  "announcements": [
+    {
+      "id": "example-release",
+      "title": "CoD2x 1.4.7 released",
+      "body": "Example text, filled by hand in __tests/announcements/content.json__. It is longer than the panel, so the panel can be scrolled by the mouse wheel or the scrollbar on the right.\n\nWhat is new:\n\n- X-ray and head info for spectators\n- Film tweaks and `r_gamma` in windowed mode\n- Text codes for colors and styles in the console and the chat\n- Update dialog with the list of changes\n\nServers are updated on their own, clients are asked by the update dialog. Players of older versions can still connect to servers of 1.4.7, new features are turned off for them.\n\n> Thanks to everybody who tested the test versions and reported the problems.",
+      "url": "https://cod2x.me/",
+      "imageUrl": "../../tests/announcements/banner.bmp",
+      "startsAt": null,
+      "endsAt": null,
+      "publishedAt": "2026-11-12T08:00:00Z"
+    },
+    {
+      "id": "example-maintenance",
+      "title": "Master server maintenance",
+      "body": "The master server moves to a new machine on **Sunday morning**. The server list can be empty for a few minutes, running matches are not affected.",
+      "url": null,
+      "imageUrl": null,
+      "startsAt": null,
+      "endsAt": null,
+      "publishedAt": "2026-11-10T08:00:00Z"
+    }
+  ]
+}

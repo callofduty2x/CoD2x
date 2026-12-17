@@ -1,0 +1,51 @@
+// Brazilian Portuguese translation of CoD2 clans.str for CoD2x (loc_textLanguage portuguese). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CLANNAME
+LANG_PORTUGUESE     "Nome do clã:"
+
+REFERENCE           CLANMOTTO
+LANG_PORTUGUESE     "Lema do clã:"
+
+REFERENCE           CLANINFO
+LANG_PORTUGUESE     "Membros do clã"
+
+REFERENCE           CLANDESCRIPTION
+LANG_PORTUGUESE     "Descrição do clã:"
+
+REFERENCE           CLANURL
+LANG_PORTUGUESE     "URL do clã:"
+
+REFERENCE           UPDATECLANINFO
+LANG_PORTUGUESE     "Salvar dados"
+
+REFERENCE           CREATECLAN
+LANG_PORTUGUESE     "Criar clã"
+
+REFERENCE           LEAVECLAN
+LANG_PORTUGUESE     "Sair do clã"
+
+REFERENCE           VIEWMEMBERS
+LANG_PORTUGUESE     "Membros"
+
+REFERENCE           REMOVEMEMBER
+LANG_PORTUGUESE     "Remover membro"
+
+REFERENCE           TITLE_ADMIN
+LANG_PORTUGUESE     "(Líder) &&1"
+
+REFERENCE           TITLE_OFFICER
+LANG_PORTUGUESE     "(Admin) &&1"
+
+REFERENCE           MAKE_OFFICER
+LANG_PORTUGUESE     "Tornar admin"
+
+REFERENCE           MAKE_ADMIN
+LANG_PORTUGUESE     "Tornar líder"
+
+REFERENCE           MAKE_PRIVATE
+LANG_PORTUGUESE     "Tornar membro"
+
+ENDMARKER

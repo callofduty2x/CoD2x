@@ -1,0 +1,89 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_1
+LANG_FRENCH         "Reprenez les immeubles résidentiels."
+LANG_GERMAN         "Erobern Sie die Apartmentgebäude zurück."
+LANG_ITALIAN        "Riconquista la palazzina."
+LANG_SPANISH        "Retoma los edificios de apartamentos."
+LANG_RUSSIAN        "Захватите жилые дома."
+LANG_POLISH         "Odbij apartamentowce."
+LANG_CZECH          "Znovu obsaď obydlené domy."
+LANG_ENGLISH        "Recapture the apartment buildings."
+
+REFERENCE           OBJ_1B
+LANG_FRENCH         "Reprenez les immeubles résidentiels. [Il en reste &&1]"
+LANG_GERMAN         "Erobern Sie die Apartmentgebäude zurück [&&1 übrig]."
+LANG_ITALIAN        "Riconquista la palazzina. [ancora &&1]"
+LANG_SPANISH        "Retoma los edificios de apartamentos. [&&1 restantes]"
+LANG_RUSSIAN        "Захватите жилые дома. [Осталось: &&1.]"
+LANG_POLISH         "Odbij apartamentowce. [Zostało: &&1]"
+LANG_CZECH          "Znovu obsaď obydlené domy. [zbývá &&1]"
+LANG_ENGLISH        "Recapture the apartment buildings. [&&1 remaining]"
+
+REFERENCE           OBJ_2
+LANG_FRENCH         "Localisez les charges adhésives."
+LANG_GERMAN         "Finden Sie die Haftbomben."
+LANG_ITALIAN        "Trova le bombe adesive."
+LANG_SPANISH        "Encuentra las bombas adhesivas."
+LANG_RUSSIAN        "Найдите магнитные мины."
+LANG_POLISH         "Znajdź lepkie bomby."
+LANG_CZECH          "Najdi nálože."
+LANG_ENGLISH        "Find the sticky bombs."
+
+REFERENCE           OBJ_3
+LANG_FRENCH         "Détruisez le Panzer II avec une charge adhésive."
+LANG_GERMAN         "Zerstören Sie den Panzer II mit einer Haftbombe."
+LANG_ITALIAN        "Distruggi il carro Panzer II con una bomba adesiva."
+LANG_SPANISH        "Destruye el tanque Panzer II con una bomba adhesiva."
+LANG_RUSSIAN        "Взорвите танк Panzer II с помощью магнитной мины."
+LANG_POLISH         "Zniszcz czołg za pomocą lepkiej bomby."
+LANG_CZECH          "Znič náloží tank Panzer II."
+LANG_ENGLISH        "Destroy the Panzer II tank with a sticky bomb."
+
+REFERENCE           OBJ_6
+LANG_FRENCH         "Aidez vos camarades à détruire le dépôt de munitions."
+LANG_GERMAN         "Helfen Sie Ihren Genossen, das Munitionslager zu zerstören."
+LANG_ITALIAN        "Aiuta a distruggere il deposito di munizioni."
+LANG_SPANISH        "Ayuda a tus camaradas a destruir el depósito de municiones."
+LANG_RUSSIAN        "Помогите уничтожить склад боеприпасов."
+LANG_POLISH         "Pomóż towarzyszom zniszczyć skład amunicji."
+LANG_CZECH          "Pomoz soudruhům zničit skladiště munice."
+LANG_ENGLISH        "Help your comrades destroy the ammo depot."
+
+REFERENCE           OBJ_7
+LANG_FRENCH         "Détruisez le second char avec une charge adhésive."
+LANG_GERMAN         "Zerstören Sie den zweiten Panzer mit einer Haftbombe."
+LANG_ITALIAN        "Distruggi il secondo carro con una bomba adesiva."
+LANG_SPANISH        "Destruye el segundo tanque con una bomba adhesiva."
+LANG_RUSSIAN        "Уничтожьте второй танк магнитной миной."
+LANG_POLISH         "Zniszcz drugi czołg za pomocą lepkiej bomby."
+LANG_CZECH          "Znič náloží druhý tank."
+LANG_ENGLISH        "Destroy the second tank with a sticky bomb."
+
+REFERENCE           OBJ_8
+LANG_FRENCH         "Progressez vers l'hôtel de ville."
+LANG_GERMAN         "Rücken Sie zum Rathaus vor."
+LANG_ITALIAN        "Avanza fino al municipio."
+LANG_SPANISH        "Avanza sobre el ayuntamiento."
+LANG_RUSSIAN        "Двигайтесь к зданию Горсовета."
+LANG_POLISH         "Nacieraj w kierunku ratusza."
+LANG_CZECH          "Postupuj k radnici."
+LANG_ENGLISH        "Advance upon City Hall."
+
+
+ENDMARKER
+
+

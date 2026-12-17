@@ -1,0 +1,396 @@
+#include "ui_mp/menudef.h"
+
+// CoD2x: update dialog with the list of changes of the available update.
+// Replaces the dialog of the original game (iw_06.iwd), which showed only the two versions.
+
+#define AU_WIDTH		360
+#define AU_HEIGHT		316
+#define AU_LABEL_X		16
+#define AU_VALUE_X		112
+
+{
+	menuDef
+	{
+		name	"auconfirm"
+		fullscreen 0
+		rect 140 82 AU_WIDTH AU_HEIGHT
+		focusColor GLOBAL_FOCUSED_COLOR
+		style 1
+		border 1
+		popup
+
+		onESC
+		{
+			close auconfirm
+		}
+
+		// Window
+		itemDef
+		{
+			name acwindow
+			group grpControlbutton
+			rect 0 0 AU_WIDTH AU_HEIGHT
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			forecolor 1 1 1 1
+			backcolor 0 0 0 .9
+			visible 1
+			decoration
+		}
+
+		// Title bar
+		itemDef
+		{
+			name acwindow2
+			group grpControlbutton
+			rect 2 2 356 22
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .1 .1 .1 .2
+			forecolor 1 1 1 1
+			backcolor 1 1 .3 .3
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			name actitle
+			text "CoD2x update available"
+			style 0
+			textscale .3
+			textstyle 3
+			rect 180 19 0 0
+			textalign 1
+			textalignx 0
+			textaligny 0
+			textfont UI_FONT_NORMAL
+			decoration
+			forecolor 1 1 1 1
+			visible 1
+		}
+
+		// Installed version
+		itemDef
+		{
+			name oldtitle
+			text "@MENU_VERSION_INSTALLED"
+			style 0
+			textscale .25
+			textstyle 3
+			rect AU_LABEL_X 44 0 0
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 0
+			textfont UI_FONT_NORMAL
+			decoration
+			forecolor .75 .75 .75 1
+			visible 1
+		}
+		itemDef
+		{
+			name oldver
+			dvar "cl_updateoldversion"
+			style 0
+			textscale .25
+			textstyle 3
+			rect AU_VALUE_X 44 0 0
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 0
+			textfont UI_FONT_NORMAL
+			decoration
+			forecolor .75 .75 .75 1
+			visible 1
+		}
+
+		// Available version
+		itemDef
+		{
+			name newtitle
+			text "@MENU_VERSION_AVAILABLE"
+			style 0
+			textscale .25
+			textstyle 3
+			rect AU_LABEL_X 58 0 0
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 0
+			textfont UI_FONT_NORMAL
+			decoration
+			forecolor 1 1 1 1
+			visible 1
+		}
+		itemDef
+		{
+			name newver
+			dvar "cl_updateversion"
+			style 0
+			textscale .25
+			textstyle 3
+			rect AU_VALUE_X 58 0 0
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 0
+			textfont UI_FONT_NORMAL
+			decoration
+			forecolor GLOBAL_FOCUSED_COLOR
+			visible 1
+		}
+
+		// List of changes
+		itemDef
+		{
+			name changestitle
+			text "What's new"
+			style 0
+			textscale .25
+			textstyle 3
+			rect AU_LABEL_X 80 0 0
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 0
+			textfont UI_FONT_NORMAL
+			decoration
+			forecolor 1 1 1 1
+			visible 1
+		}
+		itemDef
+		{
+			name changeswindow
+			rect 14 86 332 178
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .25
+			forecolor 1 1 1 1
+			backcolor 1 1 1 .05
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			// CoD2x: changes of all versions up to the available one, from the master server (ownerdraw_release_notes.cpp).
+			// textalignx / textaligny = padding of the text. Scrolled by the mouse wheel and the scrollbar.
+			name changes
+			ownerdraw		402 // UI_OWNERDRAW_COD2X_UPDATE_CHANGES
+			rect 			14 86 332 178
+			textalignx		8
+			textaligny		6
+			textscale		.2
+			textstyle		ITEM_TEXTSTYLE_SHADOWED
+			forecolor		.9 .9 .95 1
+			visible			1
+			// Run for the links of the text: cursor moved onto a link / link clicked
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+			}
+			decoration
+		}
+
+		// Question
+		itemDef
+		{
+			name acconfirm
+			text "@MENU_DOWNLOAD_AUTOUPDATE_PATCH"
+			style 0
+			textscale .25
+			textstyle 3
+			rect 180 281 0 0
+			textalign 1
+			textalignx 0
+			textaligny 0
+			textfont UI_FONT_NORMAL
+			decoration
+			forecolor 1 1 1 1
+			visible 1
+		}
+
+		itemDef
+		{
+			name yes
+			text "@MENU_YES"
+			type 1
+			textscale .3
+			style		UI_BUTTON_STYLE
+			textstyle	UI_BUTTON_TEXT_STYLE
+			rect 105 288 60 20
+			textalign 1
+			textalignx 30
+			textaligny 15
+			textfont UI_FONT_NORMAL
+			forecolor UI_BUTTON_TEXT_COLOR
+			backcolor UI_BUTTON_BACK_COLOR
+			border UI_BUTTON_BORDER
+			bordercolor UI_BUTTON_BORDER_COLOR
+			visible 1
+			mouseEnter
+			{
+				setitemcolor yes backcolor UI_BUTTON_BACK_COLOR_HOVER ;
+				play "mouse_over";
+			}
+			mouseExit
+			{
+				setitemcolor yes backcolor UI_BUTTON_BACK_COLOR ;
+			}
+			action { play "mouse_click"; getautoupdate }
+		}
+
+		itemDef
+		{
+			name no
+			text "@MENU_NO"
+			type 1
+			textscale .3
+			style		UI_BUTTON_STYLE
+			textstyle	UI_BUTTON_TEXT_STYLE
+			rect 195 288 60 20
+			textalign 1
+			textalignx 30
+			textaligny 15
+			textfont UI_FONT_NORMAL
+			forecolor UI_BUTTON_TEXT_COLOR
+			backcolor UI_BUTTON_BACK_COLOR
+			border UI_BUTTON_BORDER
+			bordercolor UI_BUTTON_BORDER_COLOR
+			visible 1
+			mouseEnter
+			{
+				setitemcolor no backcolor UI_BUTTON_BACK_COLOR_HOVER ;
+				play "mouse_over";
+			}
+			mouseExit
+			{
+				setitemcolor no backcolor UI_BUTTON_BACK_COLOR ;
+			}
+			action { play "mouse_click"; close auconfirm }
+		}
+	}
+	// CoD2x: release notes of the CoD2x versions, opened by a click on the version in the main menu.
+	menuDef
+	{
+		name	"cod2x_versions"
+		fullscreen 0
+		rect 120 62 400 356
+		focusColor GLOBAL_FOCUSED_COLOR
+		style 1
+		border 1
+		popup
+
+		onESC
+		{
+			close cod2x_versions
+		}
+
+		// Window
+		itemDef
+		{
+			rect 0 0 400 356
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			forecolor 1 1 1 1
+			backcolor 0 0 0 .9
+			visible 1
+			decoration
+		}
+
+		// Title bar
+		itemDef
+		{
+			rect 2 2 396 22
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .1 .1 .1 .2
+			forecolor 1 1 1 1
+			backcolor 1 1 .3 .3
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			text "CoD2x versions"
+			style 0
+			textscale .3
+			textstyle 3
+			rect 200 19 0 0
+			textalign 1
+			textalignx 0
+			textaligny 0
+			textfont UI_FONT_NORMAL
+			decoration
+			forecolor 1 1 1 1
+			visible 1
+		}
+
+		// Release notes
+		itemDef
+		{
+			rect 14 34 372 282
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .25
+			forecolor 1 1 1 1
+			backcolor 1 1 1 .05
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			// CoD2x: release notes of all versions from the master server, the installed one first (ownerdraw_release_notes.cpp).
+			// textalignx / textaligny = padding of the text. Scrolled by the mouse wheel and the scrollbar.
+			ownerdraw		403 // UI_OWNERDRAW_COD2X_VERSIONS
+			rect 			14 34 372 282
+			textalignx		8
+			textaligny		6
+			textscale		.2
+			textstyle		ITEM_TEXTSTYLE_SHADOWED
+			forecolor		.9 .9 .95 1
+			visible			1
+			// Run for the links of the text: cursor moved onto a link / link clicked
+			mouseEnter
+			{
+				play "mouse_over";
+			}
+			action
+			{
+				play "mouse_click";
+			}
+			decoration
+		}
+
+		itemDef
+		{
+			name close
+			text "Close"
+			type 1
+			textscale .3
+			style		UI_BUTTON_STYLE
+			textstyle	UI_BUTTON_TEXT_STYLE
+			rect 170 326 60 20
+			textalign 1
+			textalignx 30
+			textaligny 15
+			textfont UI_FONT_NORMAL
+			forecolor UI_BUTTON_TEXT_COLOR
+			backcolor UI_BUTTON_BACK_COLOR
+			border UI_BUTTON_BORDER
+			bordercolor UI_BUTTON_BORDER_COLOR
+			visible 1
+			mouseEnter
+			{
+				setitemcolor close backcolor UI_BUTTON_BACK_COLOR_HOVER ;
+				play "mouse_over";
+			}
+			mouseExit
+			{
+				setitemcolor close backcolor UI_BUTTON_BACK_COLOR ;
+			}
+			action { play "mouse_click"; close cod2x_versions }
+		}
+	}
+}

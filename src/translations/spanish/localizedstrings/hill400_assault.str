@@ -1,0 +1,24 @@
+// Spanish translation of CoD2 hill400_assault.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           BREACH_CLEAR_BUNKERS
+LANG_SPANISH        "Penetra en los búnkeres de la Colina 400 y despéjalos. [&&1 restantes]"
+
+REFERENCE           ELIMINATE_THE_ENEMY_MORTAR
+LANG_SPANISH        "Elimina los morteros de la cima de la colina. [&&1 restantes]"
+
+REFERENCE           ELIMINATE_PANZERWERFER
+LANG_SPANISH        "Elimina los vehículos blindados Panzerwerfer. [&&1 restantes]"
+
+REFERENCE           SECURE_HILL
+LANG_SPANISH        "Asegura la cima de la Colina 400."
+
+REFERENCE           EXPLOSIVES_PLANTED
+LANG_SPANISH        "Explosivos colocados. ¡Atrás!"
+
+REFERENCE           FRIENDLY_FIRE_WILL_NOT
+LANG_SPANISH        "¡No se permitirá el fuego amigo!"
+
+ENDMARKER

@@ -1,0 +1,21 @@
+// Polish translation of CoD2 rhine.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           EXPLOSIVIES_PLANTED
+LANG_POLISH         "Ładunki podłożone. Cofnij się!"
+
+REFERENCE           OBJECTIVE_SECURE
+LANG_POLISH         "Zajmij miasto Wallendar."
+
+REFERENCE           OBJECTIVE_ELIMINATE
+LANG_POLISH         "Wyeliminuj załogę artylerii. [Zostało: &&1]"
+
+REFERENCE           OBJECTIVE_TANKS
+LANG_POLISH         "Znajdź i zniszcz tygrysy. [Zostało: &&1]"
+
+REFERENCE           OBJECTIVE_ASSEMBLE
+LANG_POLISH         "Dojdź do punktu zbiórki."
+
+ENDMARKER

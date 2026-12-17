@@ -1,0 +1,102 @@
+// Danish translation of CoD2 weapon.str for CoD2x (loc_textLanguage danish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SUPPORTGUNNER
+LANG_DANISH         "Støtteskytte"
+
+REFERENCE           RIFLEMAN
+LANG_DANISH         "Riffelskytte"
+
+REFERENCE           M1A1CARBINE
+LANG_DANISH         "M1A1 karabin"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_DANISH         "Mosin-Nagant m. kikkertsigte"
+
+REFERENCE           SNIPER
+LANG_DANISH         "Snigskytte"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_DANISH         "Maskinpistolskytte"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_DANISH         "Mosin-Nagant-ammunition"
+
+REFERENCE           ARMYENGINEER
+LANG_DANISH         "Ingeniørsoldat"
+
+REFERENCE           FASTAUTO
+LANG_DANISH         "Hurtig auto"
+
+REFERENCE           SLOWAUTO
+LANG_DANISH         "Langsom auto"
+
+REFERENCE           FULLAUTO
+LANG_DANISH         "Fuldautomatisk"
+
+REFERENCE           SEMIAUTO
+LANG_DANISH         "Halvautomatisk"
+
+REFERENCE           M2FRAGGRENADE
+LANG_DANISH         "M2 splintgranat"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_DANISH         "MK1 splintgranat"
+
+REFERENCE           RUSSIANGRENADE
+LANG_DANISH         "RGD-33 stavgranat"
+
+REFERENCE           SCOPEDKAR98K
+LANG_DANISH         "Kar98k m. kikkertsigte"
+
+REFERENCE           HOLDPIN
+LANG_DANISH         "Hold sikring"
+
+REFERENCE           COOKOFF
+LANG_DANISH         "Kog granaten"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_DANISH         "Sanitet"
+
+REFERENCE           FRAGGRENADE
+LANG_DANISH         "Splint"
+
+REFERENCE           SMOKEGRENADE
+LANG_DANISH         "Røg"
+
+REFERENCE           BINOCULARS
+LANG_DANISH         "Kikkert"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_DANISH         "Lee-Enfield m. kikkertsigte"
+
+REFERENCE           SCOPEDG43
+LANG_DANISH         "Gewehr 43 m. kikkertsigte"
+
+REFERENCE           DEFAULTWEAPON
+LANG_DANISH         "Standardvåben"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_DANISH         "AN-M8 røggranat"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_DANISH         "No.77 WP røggranat"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_DANISH         "RGD-1 røggranat"
+
+REFERENCE           POTATO
+LANG_DANISH         "Kartoffel"
+
+REFERENCE           NO_AMMO
+LANG_DANISH         "Ingen ammunition"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_DANISH         "Ingen splintgranater tilbage"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_DANISH         "Ingen røggranater tilbage"
+
+ENDMARKER

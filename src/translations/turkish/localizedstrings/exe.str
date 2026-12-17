@@ -1,0 +1,453 @@
+// Turkish translation of CoD2 exe.str for CoD2x (loc_textLanguage turkish). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_TURKISH        "Sunucu dolu."
+
+REFERENCE           KEYWAIT
+LANG_TURKISH        "Yeni tuş bekleniyor. İptal için ESCAPE, temizlemek için BACKSPACE tuşuna bas"
+
+REFERENCE           KEYCHANGE
+LANG_TURKISH        "Değiştirmek için ENTER'a bas veya TIKLA"
+
+REFERENCE           YES
+LANG_TURKISH        "Evet"
+
+REFERENCE           NO
+LANG_TURKISH        "Hayır"
+
+REFERENCE           ALL
+LANG_TURKISH        "Tümü"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_TURKISH        "Ana Sunucudan yanıt bekleniyor"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_TURKISH        "&&1 sunucunun bilgisi alınıyor (iptal için ESC)"
+
+REFERENCE           REFRESHTIME
+LANG_TURKISH        "Yenileme Zamanı: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_TURKISH        "Ürün anahtarı geçerli görünüyor."
+
+REFERENCE           CDKEYINVALID
+LANG_TURKISH        "Ürün anahtarı geçerli görünmüyor."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_TURKISH        "Son kayıtlı oyun silinmiş görünüyor. Oyun Yükle menüsünden başka bir kayıt yükle veya yeni bir oyun başlat."
+
+REFERENCE           FAVORITELISTFULL
+LANG_TURKISH        "Favori listesi dolu."
+
+REFERENCE           FAVORITEADDED
+LANG_TURKISH        "Favori sunucu eklendi."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_TURKISH        "Güncelleme İndiriliyor: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_TURKISH        "Bağlanılıyor: &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_TURKISH        "Bağlantı bekleniyor...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_TURKISH        "Doğrulama bekleniyor...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_TURKISH        "Oyun durumu bekleniyor..."
+
+REFERENCE           SAYTEAM
+LANG_TURKISH        "Takım sohbeti"
+
+REFERENCE           SAY
+LANG_TURKISH        "Sohbet"
+
+REFERENCE           GAMESAVED
+LANG_TURKISH        "Oyun Kaydedildi"
+
+REFERENCE           PLAYERKICKED
+LANG_TURKISH        "Oyuncu atıldı."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_TURKISH        "Sunucu sahibi oyuncu atılamaz."
+
+REFERENCE           SERVERKILLED
+LANG_TURKISH        "Sunucu kapatıldı."
+
+REFERENCE           SERVERQUIT
+LANG_TURKISH        "Sunucu kapandı"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_TURKISH        "İstemcinin kendi yerel sunucusundan ayrılması istendi."
+
+REFERENCE           ENDOFGAME
+LANG_TURKISH        "oyun sonu"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_TURKISH        "Sunucuda CD yoktu"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_TURKISH        "Zaman taşması nedeniyle sunucu yeniden başlatılıyor"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_TURKISH        "Taşma nedeniyle sunucu yeniden başlatılıyor: &&1."
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_TURKISH        "Güncelleme sunucusundan geçersiz indirme"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_TURKISH        "&&1 indirilemedi, çünkü istemcide otomatik indirme kapalı.\n\nBu sunucuya bağlanmadan önce bu dosyayı başka bir yerden edinmelisin ya da ayarlarında otomatik indirmeyi Evet yapmalısın."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_TURKISH        "Oyunun IWD dosyası otomatik indirilemez: &&1"
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_TURKISH        "&&1 indirilemedi, çünkü sunucuda otomatik indirme kapalı.\n\nBu saf sunucuya bağlanmadan önce bu dosyayı başka bir yerden edinmelisin."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_TURKISH        "&&1 indirilemedi, çünkü sunucuda otomatik indirme kapalı.\n\nAyarlarında otomatik indirmeyi Hayır yaparsan, dosya sende varsa bağlanabilirsin."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_TURKISH        "Otomatik indirme için dosya sunucuda bulunamadı: &&1"
+
+REFERENCE           DISCONNECTED
+LANG_TURKISH        "Oyun oturumu artık mevcut değil"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_TURKISH        "Saf olmayan istemci algılandı. Geçersiz .IWD dosyalarına başvuruldu!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_TURKISH        "Güvenilir komutlar kayboldu"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_TURKISH        "Saf istemci doğrulanamıyor!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_TURKISH        "Sunucu komut taşması"
+
+REFERENCE           TIMEDOUT
+LANG_TURKISH        "Zaman aşımı"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_TURKISH        "Sunucu mesaj taşması"
+
+REFERENCE           LOCAL
+LANG_TURKISH        "Yerel"
+
+REFERENCE           FAVORITES
+LANG_TURKISH        "Favoriler"
+
+REFERENCE           NETSOURCE
+LANG_TURKISH        "Kaynak:     &&1"
+
+REFERENCE           SERVERFILTER
+LANG_TURKISH        "Filtre: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_TURKISH        "(kayıtlı oyun yok)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_TURKISH        "Ürün anahtarı onayı bekleniyor"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_TURKISH        "Sunucu Bağlantıyı Kesti - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_TURKISH        "Sunucu Bağlantıyı Kesti"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_TURKISH        "Miles ses sistemi başlatılamadı.\nTek oyunculu oyun ses olmadan düzgün çalışmaz.\nSes kartının en son sürücülerinin ve DirectX'in kurulu olduğundan emin ol."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_TURKISH        "Yüklenemedi: &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_TURKISH        "Call of Duty'nin doğru klasörden çalıştırıldığından emin ol."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_TURKISH        "Bellek yetersiz."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_TURKISH        "Hunk verisi için &&1 MB ayrılamadı."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_TURKISH        "OpenGL yüklenemedi.  Ekran kartın için üreticinin web sitesindeki en son sürücülerin kurulu olduğundan emin ol."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_TURKISH        "Pencere sınıfı kaydedilemedi. Bu bir Microsoft Windows(TM) hatasıdır. Bilgisayarı yeniden başlatman gerekebilir."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_TURKISH        "Pencere oluşturulamadı. Bu bir Microsoft Windows(TM) hatasıdır. Bilgisayarı yeniden başlatman gerekebilir."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_TURKISH        "Ekran kartın için en son sürücüleri kurmalısın, ama önce eski sürücüleri kaldırdığından emin ol.  En son sürücüler zaten kuruluysa, sürücüleri tamamen kaldırıp yeniden kur.  Bu, çoğu sorunu çözer.  Oyun hâlâ çalışmıyorsa, ekran kartın gereken asgari özelliklere sahip olmayabilir.  Desteklenen ekran kartlarının listesi dahil daha fazla bilgi için benioku dosyasına bak."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_TURKISH        "Ekran kartında Call of Duty'yi çalıştırmak için gereken bir veya daha fazla özellik eksik görünüyor."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_TURKISH        "OpenGL 1.3 multitexture bulundu, ancak başlatılamadı."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_TURKISH        "OpenGL 1.3 multitexture bulundu, ancak birden fazla dokuya izin vermiyor."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_TURKISH        "GL_ARB_multitexture bulundu, ancak başlatılamadı."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_TURKISH        "GL_ARB_multitexture bulundu, ancak birden fazla dokuya izin vermiyor."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_TURKISH        "Microsoft Windows(TM) sürümün Call of Duty'yi desteklemiyor."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_TURKISH        "Görüntü yenileme başlatılamadı"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_TURKISH        "Günlük dosyası okunurken hata"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_TURKISH        "Günlük dosyasına yazılırken hata"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_TURKISH        "Bulunamadı: &&1"
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_TURKISH        "Yapılandırılamadı:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_TURKISH        "hunkusage.dat dosyası bozuk."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_TURKISH        "Oluşturulamıyor: &&1"
+
+REFERENCE           ERR_CANT_WRITE
+LANG_TURKISH        "Yazılamıyor: &&1"
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_TURKISH        "hunkusage.dat dosyasına yazılamıyor, diskin dolu olup olmadığını kontrol et."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_TURKISH        "İstemci komut taşması"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_TURKISH        "Güvenilir bir komut sıradan düştü."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_TURKISH        "Alınmamış bir komut istendi."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_TURKISH        "Ürün anahtarı geçerli değil.\nLütfen ürün anahtarını Çok Oyunculu Seçenekler/Ürün Anahtarı Gir menüsünden gir ve sunucuya yeniden bağlanmayı dene."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_TURKISH        "Haritanın sürüm numarası yanlış: &&1"
+
+REFERENCE           ERR_SHOULD_BE
+LANG_TURKISH        "- olması gereken:"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_TURKISH        "Geçersiz oyun klasörü"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_TURKISH        "Oyun kodu (&&1) Saf Sunucu denetiminden geçemedi"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_TURKISH        "İşlem başlatılamadı: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_TURKISH        "URL açılamadı: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_TURKISH        "Sunucu ölümcül bir hatayla çöktü:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_TURKISH        "Ürün anahtarı kullanımda. Lütfen daha sonra yeniden bağlanmayı dene."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_TURKISH        "Sunucu bir demo sunucusu değil."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_TURKISH        "Sunucu farklı bir sürümde:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_TURKISH        "Adres için doğrulama yok veya hatalı."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_TURKISH        "Sunucu yalnızca yüksek pingli oyuncular için."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_TURKISH        "Sunucu yalnızca düşük pingli oyuncular için."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_TURKISH        "Sunucuyla bağlantı kesildi"
+
+REFERENCE           MONTH_ABV_JANUARY
+LANG_TURKISH        "Oca"
+
+REFERENCE           MONTH_ABV_FEBRUARY
+LANG_TURKISH        "Şub"
+
+REFERENCE           MONTH_ABV_APRIL
+LANG_TURKISH        "Nis"
+
+REFERENCE           MONTH_ABV_JUN
+LANG_TURKISH        "Haz"
+
+REFERENCE           MONTH_ABV_JUNE
+LANG_TURKISH        "Haz"
+
+REFERENCE           MONTH_ABV_JULY
+LANG_TURKISH        "Tem"
+
+REFERENCE           MONTH_ABV_AUGUST
+LANG_TURKISH        "Ağu"
+
+REFERENCE           MONTH_ABV_SEPTEMBER
+LANG_TURKISH        "Eyl"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_TURKISH        "Eki"
+
+REFERENCE           MONTH_ABV_NOVEMBER
+LANG_TURKISH        "Kas"
+
+REFERENCE           MONTH_ABV_DECEMBER
+LANG_TURKISH        "Ara"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_TURKISH        "COD2 Çok Oyunculu"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_TURKISH        "Sunucu Adı"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_TURKISH        "IP Adresi"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_TURKISH        "Oyun Adı"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_TURKISH        "Oyun Modu"
+
+REFERENCE           SV_INFO_MAP
+LANG_TURKISH        "Harita"
+
+REFERENCE           SV_INFO_VERSION
+LANG_TURKISH        "Sürüm"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_TURKISH        "Protokol Sürümü"
+
+REFERENCE           SV_INFO_NUM
+LANG_TURKISH        "no"
+
+REFERENCE           SV_INFO_SCORE
+LANG_TURKISH        "skor"
+
+REFERENCE           SV_INFO_NAME
+LANG_TURKISH        "isim"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_TURKISH        "Maks. Ping"
+
+REFERENCE           SV_INFO_MINPING
+LANG_TURKISH        "Min. Ping"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_TURKISH        "Maks. Hız"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_TURKISH        "Flood Koruması"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_TURKISH        "Anonime İzin Ver"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_TURKISH        "Maks. Oyuncu"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_TURKISH        "Özel Yuvalar"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_TURKISH        "Dost Ateşi"
+
+REFERENCE           SV_INFO_KILLCAM
+LANG_TURKISH        "Ölüm Kamerası"
+
+REFERENCE           BYTES
+LANG_TURKISH        "bayt"
+
+REFERENCE           HOURS
+LANG_TURKISH        "sa"
+
+REFERENCE           MINUTES
+LANG_TURKISH        "dk"
+
+REFERENCE           SECONDS
+LANG_TURKISH        "sn"
+
+REFERENCE           DOWNLOADING
+LANG_TURKISH        "İndiriliyor:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_TURKISH        "Tahmini kalan süre:"
+
+REFERENCE           TRANS_RATE
+LANG_TURKISH        "Aktarım hızı:"
+
+REFERENCE           ESTIMATING
+LANG_TURKISH        "hesaplanıyor"
+
+REFERENCE           OF
+LANG_TURKISH        "/"
+
+REFERENCE           COPIED
+LANG_TURKISH        "kopyalandı"
+
+REFERENCE           BADSERVERADDRESS
+LANG_TURKISH        "Hatalı sunucu adresi."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_TURKISH        "Hatalı Ürün Anahtarı."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_TURKISH        "Sunucu bağlantısı zaman aşımına uğradı."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_TURKISH        "Şifre Korumalı"
+
+REFERENCE           FAVORITEINLIST
+LANG_TURKISH        "Bu sunucu zaten favorilerde."
+
+REFERENCE           SV_INFO_PURE
+LANG_TURKISH        "Saf Sunucu"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_TURKISH        "Sunucu adı boş."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_TURKISH        "Sunucu adresi boş."
+
+REFERENCE           SV_INFO_VOICE
+LANG_TURKISH        "Ses"
+
+REFERENCE           TRANSMITERROR
+LANG_TURKISH        "İletim hatası nedeniyle bağlantı kesildi"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_TURKISH        "Kontrol Noktasına Ulaşıldı"
+
+REFERENCE           HOSTUNREACH
+LANG_TURKISH        "Sunucu yanıt vermiyor"
+
+REFERENCE           MATCHENDED
+LANG_TURKISH        "Maç sona erdi"
+
+REFERENCE           LOSTCONNECTION
+LANG_TURKISH        "Ağ bağlantısı kesildi"
+
+ENDMARKER

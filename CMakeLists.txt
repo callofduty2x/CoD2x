@@ -4,6 +4,21 @@ cmake_minimum_required(VERSION 3.10)
 
 project(CoD2x LANGUAGES C CXX)
 
+# symbols_mss32.h / symbols_libcod2x.h are generated build outputs (not committed). Regenerate them from
+# the linked binary (Release, two-pass). GENERATE_SYMBOLS=OFF skips it (e.g. to unblock CI while the
+# toolchain is being sorted) - the build then ships with the placeholder (fewer resolved names, still works).
+option(GENERATE_SYMBOLS "Regenerate symbols_*.h from the linked binary after linking (Release)" ON)
+
+# Write an empty placeholder if the generated header is missing, so the first (pass-1) compile succeeds.
+if (WIN32 AND NOT EXISTS "${CMAKE_SOURCE_DIR}/src/mss32/symbols_mss32.h")
+  file(WRITE "${CMAKE_SOURCE_DIR}/src/mss32/symbols_mss32.h"
+    "#ifndef SYMBOLS_MSS32_H\n#define SYMBOLS_MSS32_H\n#include <stdint.h>\nstruct Mss32Symbol { uint32_t rva; uint32_t len; const char* name; };\nstatic inline const Mss32Symbol* symbols_mss32_find(uint32_t) { return nullptr; }\n#endif\n")
+endif()
+if (UNIX AND NOT WIN32 AND NOT EXISTS "${CMAKE_SOURCE_DIR}/src/linux/symbols_libcod2x.h")
+  file(WRITE "${CMAKE_SOURCE_DIR}/src/linux/symbols_libcod2x.h"
+    "#ifndef SYMBOLS_LIBCOD2X_H\n#define SYMBOLS_LIBCOD2X_H\n#include <stdint.h>\nstruct LibCod2xSymbol { uint32_t rva; uint32_t len; const char* name; };\nstatic inline const LibCod2xSymbol* symbols_libcod2x_find(uint32_t) { return nullptr; }\n#endif\n")
+endif()
+
 
 # -----------------------------------
 # Function that collects all files with given extensions from a base directory (recursively)
@@ -31,15 +46,15 @@ find_files_by_extension(SHARED_SRC "src/shared" c cpp)
 
 
 # Define files to embed
-set(EMBED_FILES
-    ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_01.iwd
-)
-
-# Client only files (menus)
+# CoD2x IWD files - only the client has them, the server does not need them (iwd.cpp)
+set(EMBED_FILES "")
 if(WIN32)
     list(APPEND EMBED_FILES
+        ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_01.iwd
         ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_02.iwd
     )
+    # Languages: the .str files with all languages and the fonts (src/embedded/localized_CoD2x_01)
+    list(APPEND EMBED_FILES ${CMAKE_SOURCE_DIR}/src/embedded/localized_CoD2x_01.iwd)
 endif()
 
 # Pick objcopy output format depending on platform
@@ -121,6 +136,9 @@ if (WIN32)
         -DMG_TLS=MG_TLS_OPENSSL -DMG_ENABLE_POSIX_FS=0
         -fdiagnostics-color=always
         $<$<CONFIG:Debug>:-DDEBUG=1>
+        # EXCEPTION_TEST=ON compiles in the crash-handler self test (triggered at runtime with
+        # "+set exception_test <mode>"). Off for shipping builds. See src/mss32/exception.cpp.
+        $<$<BOOL:${EXCEPTION_TEST}>:-DEXCEPTION_TEST=1>
     >
     $<$<COMPILE_LANGUAGE:ASM_NASM>:
         -f win32
@@ -140,13 +158,24 @@ if (WIN32)
   # Generate symbols_mss32.h from the just-linked (pre-strip) DLL.
   # Only runs for Release builds; Debug builds skip this to avoid the two-pass requirement.
   # Must be listed BEFORE the strip command so the COFF symbol table is still intact.
-  if (CMAKE_BUILD_TYPE STREQUAL "Release")
+  if (CMAKE_BUILD_TYPE STREQUAL "Release" AND GENERATE_SYMBOLS)
+    # nm: the vendored toolchain when present (local), else nm from PATH (CI). Override with -DMSS32_NM=...
+    if (NOT DEFINED MSS32_NM)
+      if (EXISTS "${CMAKE_SOURCE_DIR}/tools/mingw/bin/nm.exe")
+        set(MSS32_NM "${CMAKE_SOURCE_DIR}/tools/mingw/bin/nm.exe")
+      else()
+        set(MSS32_NM "nm")
+      endif()
+    endif()
+    # PowerShell is the one interpreter present on every Windows build host (local cmd/mingw build
+    # AND the CI runner); bash is not, and a stray C:\Windows\System32\bash.exe is the WSL launcher,
+    # which can't take Windows paths. So Windows always uses the PowerShell generator (Linux uses bash).
     add_custom_command(TARGET mss32 POST_BUILD
       COMMAND powershell -ExecutionPolicy Bypass -File
           "${CMAKE_SOURCE_DIR}/src/other/generate_mss32_symbols_h.ps1"
           -DllPath "$<TARGET_FILE:mss32>"
           -OutHdr  "${CMAKE_SOURCE_DIR}/src/mss32/symbols_mss32.h"
-          -NmExe   "${CMAKE_SOURCE_DIR}/tools/mingw/bin/nm.exe"
+          -NmExe   "${MSS32_NM}"
       COMMENT "Generating symbols_mss32.h"
       VERBATIM)
   endif()
@@ -203,6 +232,9 @@ if (UNIX AND NOT WIN32)
     -DMG_TLS=MG_TLS_OPENSSL
     -fdiagnostics-color=always
     $<$<CONFIG:Debug>:-DDEBUG=1>
+    # EXCEPTION_TEST=ON compiles in the crash-handler self test (triggered at runtime with the
+    # COD2X_EXCEPTION_TEST env var). Off for shipping builds. See src/linux/exception.cpp.
+    $<$<BOOL:${EXCEPTION_TEST}>:-DEXCEPTION_TEST=1>
   )
 
   set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -m32 -shared -static-libgcc -static-libstdc++")
@@ -212,5 +244,15 @@ if (UNIX AND NOT WIN32)
     /usr/lib/i386-linux-gnu/libcrypto.a
     dl pthread
   )
+
+  # Generate symbols_libcod2x.h from the just-linked .so so the crash handler can resolve our own
+  # (static) functions. One-build-behind pattern, like symbols_mss32.h; Release only (two-pass build).
+  if (CMAKE_BUILD_TYPE STREQUAL "Release" AND GENERATE_SYMBOLS)
+    add_custom_command(TARGET linux POST_BUILD
+      COMMAND bash "${CMAKE_SOURCE_DIR}/src/other/generate_libcod2x_symbols.sh"
+              "$<TARGET_FILE:linux>" "${CMAKE_SOURCE_DIR}/src/linux/symbols_libcod2x.h" "nm"
+      COMMENT "Generating symbols_libcod2x.h"
+      VERBATIM)
+  endif()
 
 endif()

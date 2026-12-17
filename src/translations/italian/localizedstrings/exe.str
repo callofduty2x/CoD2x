@@ -1,0 +1,438 @@
+// Italian translation of CoD2 exe.str: the texts of the official Italian version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SERVERISFULL
+LANG_ITALIAN        "Server pieno."
+
+REFERENCE           KEYWAIT
+LANG_ITALIAN        "Attesa nuovo codice. Premi ESC per annullare o INDIETRO per cancellare."
+
+REFERENCE           KEYCHANGE
+LANG_ITALIAN        "Premi INVIO o CLICCA per modificare"
+
+REFERENCE           YES
+LANG_ITALIAN        "Sì"
+
+REFERENCE           ALL
+LANG_ITALIAN        "Tutto"
+
+REFERENCE           WAITINGFORMASTERSERVERRESPONSE
+LANG_ITALIAN        "In attesa di risposta dal server"
+
+REFERENCE           GETTINGINFOFORSERVERS
+LANG_ITALIAN        "Recupero informazioni per &&1 server (ESC per annullare)"
+
+REFERENCE           REFRESHTIME
+LANG_ITALIAN        "Ultimo aggiornamento: &&1"
+
+REFERENCE           CDKEYVALID
+LANG_ITALIAN        "Il codice di gioco sembra essere valido."
+
+REFERENCE           CDKEYINVALID
+LANG_ITALIAN        "Il codice di gioco sembra non essere valido."
+
+REFERENCE           ERR_NO_LAST_SAVE
+LANG_ITALIAN        "L'ultimo salvataggio sembra sia stato eliminato. Carica un altro salvataggio dal menu Carica partita o avvia una nuova partita."
+
+REFERENCE           FAVORITELISTFULL
+LANG_ITALIAN        "Elenco preferiti pieno."
+
+REFERENCE           FAVORITEADDED
+LANG_ITALIAN        "Aggiunto server preferito."
+
+REFERENCE           DOWNLOADINGUPDATE
+LANG_ITALIAN        "Download aggiornamento: &&1"
+
+REFERENCE           CONNECTINGTO
+LANG_ITALIAN        "Connessione a &&1"
+
+REFERENCE           AWAITINGCONNECTION
+LANG_ITALIAN        "Attesa connessione...&&1"
+
+REFERENCE           AWAITINGCHALLENGE
+LANG_ITALIAN        "Attesa sfida...&&1"
+
+REFERENCE           AWAITINGGAMESTATE
+LANG_ITALIAN        "Attesa stato partita..."
+
+REFERENCE           SAYTEAM
+LANG_ITALIAN        "parla alla squadra"
+
+REFERENCE           SAY
+LANG_ITALIAN        "parla"
+
+REFERENCE           GAMESAVED
+LANG_ITALIAN        "Partita salvata"
+
+REFERENCE           PLAYERKICKED
+LANG_ITALIAN        "Giocatore espulso."
+
+REFERENCE           CANNOTKICKHOSTPLAYER
+LANG_ITALIAN        "Non puoi espellere l'host."
+
+REFERENCE           SERVERKILLED
+LANG_ITALIAN        "Server ucciso."
+
+REFERENCE           SERVERQUIT
+LANG_ITALIAN        "Il server è uscito"
+
+REFERENCE           DISCONNECTEDFROMOWNLISTENSERVER
+LANG_ITALIAN        "Il client ha detto di disconnettersi dal suo server di ascolto."
+
+REFERENCE           ENDOFGAME
+LANG_ITALIAN        "fine della partita"
+
+REFERENCE           SERVERDIDNTHAVECD
+LANG_ITALIAN        "Il server non aveva il CD"
+
+REFERENCE           SERVERRESTARTTIMEWRAP
+LANG_ITALIAN        "Riavvio server per tempo eccessivo"
+
+REFERENCE           SERVERRESTARTMISC
+LANG_ITALIAN        "Riavvio server per valore eccessivo di &&1"
+
+REFERENCE           INVALIDUPDATESERVERDOWNLOAD
+LANG_ITALIAN        "Download non valido dal server di aggiornamento"
+
+REFERENCE           AUTODL_CLIENTDISABLED
+LANG_ITALIAN        "Impossibile scaricare &&1 perché sul client il download automatico è disabilitato.\n\nDevi procurarti questo file altrove prima di poterti connettere a questo server o devi abilitare il download automatico nelle impostazioni."
+
+REFERENCE           CANTAUTODLGAMEPAK
+LANG_ITALIAN        "Non è possibile scaricare automaticamente il file &&1 IWD del gioco."
+
+REFERENCE           AUTODL_SERVERDISABLED_PURE
+LANG_ITALIAN        "Impossibile scaricare &&1 perché sul server il download automatico è disabilitato.\n\nDevi procurarti questo file altrove prima di poterti connettere a questo server puro."
+
+REFERENCE           AUTODL_SERVERDISABLED
+LANG_ITALIAN        "Impossibile scaricare &&1 perché sul server il download automatico è disabilitato.\n\nImposta il download automatico su No nelle tue impostazioni e dovresti riuscire a collegarti, se hai il file."
+
+REFERENCE           AUTODL_FILENOTONSERVER
+LANG_ITALIAN        "File &&1 non trovato sul server per il download automatico."
+
+REFERENCE           DISCONNECTED
+LANG_ITALIAN        "Questa partita non è più disponibile"
+
+REFERENCE           UNPURECLIENTDETECTED
+LANG_ITALIAN        "Rilevato client non puro. Riferimenti a file .IWD non validi!"
+
+REFERENCE           LOSTRELIABLECOMMANDS
+LANG_ITALIAN        "Persi comandi affidabili"
+
+REFERENCE           CANNOTVALIDATEPURECLIENT
+LANG_ITALIAN        "Impossibile convalidare client puro!"
+
+REFERENCE           SERVERCOMMANDOVERFLOW
+LANG_ITALIAN        "Eccesso comandi server"
+
+REFERENCE           TIMEDOUT
+LANG_ITALIAN        "Tempo scaduto"
+
+REFERENCE           SERVERMESSAGEOVERFLOW
+LANG_ITALIAN        "Eccesso messaggi Server"
+
+REFERENCE           LOCAL
+LANG_ITALIAN        "Locale"
+
+REFERENCE           FAVORITES
+LANG_ITALIAN        "Preferiti"
+
+REFERENCE           NETSOURCE
+LANG_ITALIAN        "Fonte: &&1"
+
+REFERENCE           SERVERFILTER
+LANG_ITALIAN        "Filtro: &&1"
+
+REFERENCE           NOSAVEGAMES
+LANG_ITALIAN        "(nessuna partita salvata)"
+
+REFERENCE           AWAITINGCDKEYAUTH
+LANG_ITALIAN        "Attesa autorizzazione codice di gioco"
+
+REFERENCE           SERVERDISCONNECTREASON
+LANG_ITALIAN        "Il server si è disconnesso - &&1"
+
+REFERENCE           SERVER_DISCONNECTED
+LANG_ITALIAN        "Il server si è scollegato"
+
+REFERENCE           ERR_MSS_INIT_FAILED_MP
+LANG_ITALIAN        "Errore di inizializzazione di Miles Sound System.\nLa modalità a giocatore singolo non funziona correttamente senza audio.\nAssicurati che siano installati i driver più recenti compatibili DirectX per la tua scheda audio."
+
+REFERENCE           ERR_COULDNT_LOAD
+LANG_ITALIAN        "Impossibile caricare &&1"
+
+REFERENCE           ERR_CORRECT_FOLDER
+LANG_ITALIAN        "Assicurati che Call of Duty sia stato lanciato dalla cartella corretta."
+
+REFERENCE           ERR_OUT_OF_MEMORY
+LANG_ITALIAN        "Memoria esaurita."
+
+REFERENCE           ERR_HUNK_ALLOC_FAILED
+LANG_ITALIAN        "Errore di allocazione di &&1 MB."
+
+REFERENCE           ERR_COULDNT_LOAD_OPENGL
+LANG_ITALIAN        "Impossibile caricare OpenGL. Assicurati che siano installati i driver più recenti compatibili DirectX per la tua scheda video consultando il sito web del produttore."
+
+REFERENCE           ERR_COULDNT_REGISTER_WINDOW
+LANG_ITALIAN        "Impossibile registrare la classe finestra. Si tratta di un errore di Microsoft Windows(TM). Potrebbe essere necessario riavviare."
+
+REFERENCE           ERR_COULDNT_CREATE_WINDOW
+LANG_ITALIAN        "Impossibile creare una finestra. Si tratta di un errore di Microsoft Windows(TM). Potrebbe essere necessario riavviare."
+
+REFERENCE           ERR_GET_NEWEST_DRIVERS
+LANG_ITALIAN        "Dovresti installare i driver più recenti per la scheda video, facendo attenzione a rimuovere prima quelli vecchi. Se possiedi già i driver più recenti, prova a reinstallarli; in questo modo, la maggior parte dei problemi vengono risolti. Se il gioco non dovesse funzionare, forse la tua scheda video non rispetta i requisiti minimi richiesti. Consulta il file Readme per informazioni, incluso un elenco delle schede video supportate."
+
+REFERENCE           ERR_VIDEOCARD_MISSING_FEATURE
+LANG_ITALIAN        "La scheda video sembra non supporti alcune funzioni necessarie a eseguire Call of Duty."
+
+REFERENCE           ERR_MULTITEX_INIT_FAIL
+LANG_ITALIAN        "Trovate multitexture OpenGL 1.3, ma è stato rilevato un errore di inizializzazione."
+
+REFERENCE           ERR_MULTITEX_BAD_MAX
+LANG_ITALIAN        "Trovate multitexture OpenGL 1.3, ma non sono abilitate le texture multiple."
+
+REFERENCE           ERR_ARB_MULTITEX_INIT_FAILED
+LANG_ITALIAN        "Trovate multitexture GL_ARB_, ma è stato rilevato un errore di inizializzazione."
+
+REFERENCE           ERR_ARB_MULTITEX_BAD_MAX
+LANG_ITALIAN        "Trovate multitexture GL_ARB_, ma non sono abilitate le texture multiple."
+
+REFERENCE           ERR_BAD_WINDOWS_VER
+LANG_ITALIAN        "La tua versione di Microsoft Windows(TM) non supporta Call of Duty."
+
+REFERENCE           ERR_COULDNT_INIT_REFRESH
+LANG_ITALIAN        "Impossibile inizializzare la frequenza di aggiornamento"
+
+REFERENCE           ERR_JOURNAL_FILE_READ
+LANG_ITALIAN        "Errore di lettura dal file di ripristino"
+
+REFERENCE           ERR_JOURNAL_FILE_WRITE
+LANG_ITALIAN        "Errore di scrittura sul file di ripristino"
+
+REFERENCE           ERR_NOT_FOUND
+LANG_ITALIAN        "&&1 non trovato."
+
+REFERENCE           ERR_COULDNT_CONFIGURE
+LANG_ITALIAN        "Impossibile configurare:"
+
+REFERENCE           ERR_HUNGUSAGE_CORRUPT
+LANG_ITALIAN        "File hunkusage.dat corrotto."
+
+REFERENCE           ERR_CANT_CREATE
+LANG_ITALIAN        "Impossibile creare &&1."
+
+REFERENCE           ERR_CANT_WRITE
+LANG_ITALIAN        "Impossibile scrivere su &&1."
+
+REFERENCE           ERR_HUNKUSAGE_CANT_WRITE
+LANG_ITALIAN        "Impossibile scrivere su hunkusage.dat, controlla che il disco non sia pieno."
+
+REFERENCE           ERR_CLIENT_CMD_OVERFLOW
+LANG_ITALIAN        "Errore di overflow del comando client"
+
+REFERENCE           ERR_RELIABLE_CYCLED_OUT
+LANG_ITALIAN        "Un comando abilitato è stato eliminato."
+
+REFERENCE           ERR_NOT_RECEIVED
+LANG_ITALIAN        "Richiesta di un comando non ricevuta."
+
+REFERENCE           ERR_INVALID_CD_KEY
+LANG_ITALIAN        "Codice di gioco non valido.\nReinserisci il tuo codice di gioco nel menu Opzioni multigiocatore/menu Codice di gioco e prova a connetterti nuovamente al server."
+
+REFERENCE           ERR_WRONG_MAP_VERSION_NUM
+LANG_ITALIAN        "La mappa &&1 ha un numero di versione errato."
+
+REFERENCE           ERR_SHOULD_BE
+LANG_ITALIAN        "dovrebbe essere"
+
+REFERENCE           ERR_BAD_GAME_FOLDER
+LANG_ITALIAN        "Cartella di gioco non valida"
+
+REFERENCE           ERR_GAME_FAILED_PURE_CHECK
+LANG_ITALIAN        "Il codice di gioco (&&1) non ha superato il controllo Server Puro"
+
+REFERENCE           ERR_COULDNT_START_PROCESS
+LANG_ITALIAN        "Impossibile avviare il processo: &&1"
+
+REFERENCE           ERR_COULDNT_OPEN_URL
+LANG_ITALIAN        "Impossibile aprire la url: '&&1'"
+
+REFERENCE           SERVER_FATAL_CRASHED
+LANG_ITALIAN        "Errore fatale del server:"
+
+REFERENCE           ERR_CDKEY_IN_USE
+LANG_ITALIAN        "Codice di gioco in uso. Prova a connetterti più tardi."
+
+REFERENCE           ERR_NOT_A_DEMO_SERVER
+LANG_ITALIAN        "Il server non è un server demo."
+
+REFERENCE           SERVER_IS_DIFFERENT_VER
+LANG_ITALIAN        "Il server è una versione differente:\n&&1"
+
+REFERENCE           BAD_CHALLENGE
+LANG_ITALIAN        "Nessuna sfida o sfida errata per l'indirizzo."
+
+REFERENCE           ERR_HIGH_PING_ONLY
+LANG_ITALIAN        "Il server è solo per giocatori con un ping alto."
+
+REFERENCE           ERR_LOW_PING_ONLY
+LANG_ITALIAN        "Il server è solo per giocatori con un ping basso."
+
+REFERENCE           DISCONNECTED_FROM_SERVER
+LANG_ITALIAN        "Disconnesso dal server"
+
+REFERENCE           MONTH_ABV_JANUARY
+LANG_ITALIAN        "Gen"
+
+REFERENCE           MONTH_ABV_MAY
+LANG_ITALIAN        "Mag"
+
+REFERENCE           MONTH_ABV_JUN
+LANG_ITALIAN        "Giu"
+
+REFERENCE           MONTH_ABV_JUNE
+LANG_ITALIAN        "Giu"
+
+REFERENCE           MONTH_ABV_JULY
+LANG_ITALIAN        "Lug"
+
+REFERENCE           MONTH_ABV_AUGUST
+LANG_ITALIAN        "Ago"
+
+REFERENCE           MONTH_ABV_SEPTEMBER
+LANG_ITALIAN        "Set"
+
+REFERENCE           MONTH_ABV_OCTOBER
+LANG_ITALIAN        "Ott"
+
+REFERENCE           MONTH_ABV_DECEMBER
+LANG_ITALIAN        "Dic"
+
+REFERENCE           COD_MULTIPLAYER
+LANG_ITALIAN        "COD2 multigiocatore"
+
+REFERENCE           SV_INFO_SERVERNAME
+LANG_ITALIAN        "Nome server"
+
+REFERENCE           SV_INFO_ADDRESS
+LANG_ITALIAN        "Indirizzo IP"
+
+REFERENCE           SV_INFO_GAMENAME
+LANG_ITALIAN        "Nome partita"
+
+REFERENCE           SV_INFO_GAMETYPE
+LANG_ITALIAN        "Modalità partita"
+
+REFERENCE           SV_INFO_MAP
+LANG_ITALIAN        "Mappa"
+
+REFERENCE           SV_INFO_VERSION
+LANG_ITALIAN        "Versione"
+
+REFERENCE           SV_INFO_PROTOCOL
+LANG_ITALIAN        "Versione protocollo"
+
+REFERENCE           SV_INFO_SCORE
+LANG_ITALIAN        "punti"
+
+REFERENCE           SV_INFO_NAME
+LANG_ITALIAN        "nome"
+
+REFERENCE           SV_INFO_MAXPING
+LANG_ITALIAN        "Ping max"
+
+REFERENCE           SV_INFO_MINPING
+LANG_ITALIAN        "Ping min"
+
+REFERENCE           SV_INFO_MAXRATE
+LANG_ITALIAN        "Rate max"
+
+REFERENCE           SV_INFO_FLOODPROTECT
+LANG_ITALIAN        "Protezione flood"
+
+REFERENCE           SV_INFO_ALLOWANON
+LANG_ITALIAN        "Permetti anonimi"
+
+REFERENCE           SV_INFO_MAXCLIENTS
+LANG_ITALIAN        "Client max"
+
+REFERENCE           SV_INFO_PRIVATECLIENTS
+LANG_ITALIAN        "Client privati"
+
+REFERENCE           SV_INFO_FRIENDLY_FIRE
+LANG_ITALIAN        "Fuoco amico"
+
+REFERENCE           SV_INFO_KILLCAM
+LANG_ITALIAN        "Visuale morte"
+
+REFERENCE           BYTES
+LANG_ITALIAN        "byte"
+
+REFERENCE           HOURS
+LANG_ITALIAN        "ore"
+
+REFERENCE           DOWNLOADING
+LANG_ITALIAN        "Download:"
+
+REFERENCE           EST_TIME_LEFT
+LANG_ITALIAN        "Tempo stimato:"
+
+REFERENCE           TRANS_RATE
+LANG_ITALIAN        "Velocità:"
+
+REFERENCE           ESTIMATING
+LANG_ITALIAN        "stima"
+
+REFERENCE           OF
+LANG_ITALIAN        "di"
+
+REFERENCE           COPIED
+LANG_ITALIAN        "copiato"
+
+REFERENCE           BADSERVERADDRESS
+LANG_ITALIAN        "Indirizzo server non valido."
+
+REFERENCE           ERR_BAD_CDKEY
+LANG_ITALIAN        "Codice di gioco non valido."
+
+REFERENCE           ERR_SERVER_TIMEOUT
+LANG_ITALIAN        "Connessione col server scaduta."
+
+REFERENCE           SV_INFO_PASSWORD
+LANG_ITALIAN        "Password richiesta"
+
+REFERENCE           FAVORITEINLIST
+LANG_ITALIAN        "Questo server è già nell'elenco dei preferiti."
+
+REFERENCE           SV_INFO_PURE
+LANG_ITALIAN        "Server puro"
+
+REFERENCE           FAVORITENAMEEMPTY
+LANG_ITALIAN        "Manca il nome del server."
+
+REFERENCE           FAVORITEADDRESSEMPTY
+LANG_ITALIAN        "Manca l'indirizzo del server."
+
+REFERENCE           SV_INFO_ANTILAG
+LANG_ITALIAN        "Anti-Lag"
+
+REFERENCE           SV_INFO_VOICE
+LANG_ITALIAN        "Voce"
+
+REFERENCE           TRANSMITERROR
+LANG_ITALIAN        "Disconnessione a causa di un errore di trasmissione"
+
+REFERENCE           CHECKPOINT_REACHED
+LANG_ITALIAN        "Checkpoint raggiunto"
+
+REFERENCE           HOSTUNREACH
+LANG_ITALIAN        "L'host non risponde"
+
+REFERENCE           MATCHENDED
+LANG_ITALIAN        "La partita è terminata"
+
+REFERENCE           LOSTCONNECTION
+LANG_ITALIAN        "Connessione con la rete persa"
+
+ENDMARKER

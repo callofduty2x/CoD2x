@@ -1,0 +1,12 @@
+// Polish translation of CoD2 demolition_platform.str: the texts of the official Polish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           OBJ_HINT_USE_EXPLOSIVES
+LANG_POLISH         "Podejdź do świecących znaczników ładunków wybuchowych i naciśnij UŻYJ [&&1], aby podłożyć ładunki."
+
+REFERENCE           HINTSTR_BINOCULAR
+LANG_POLISH         "Naciśnij [&&1], aby patrzyć przez lornetkę."
+
+ENDMARKER

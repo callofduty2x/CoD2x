@@ -1,0 +1,114 @@
+// French translation of CoD2 weapon.str: the texts of the official French version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           30CAL
+LANG_FRENCH         "Calibre .30"
+
+REFERENCE           SUPPORTGUNNER
+LANG_FRENCH         "Servant"
+
+REFERENCE           RIFLEMAN
+LANG_FRENCH         "Fusilier"
+
+REFERENCE           M1A1CARBINE
+LANG_FRENCH         "Carabine M1A1"
+
+REFERENCE           M1GARAND
+LANG_FRENCH         "Garand M1"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_FRENCH         "Mosin-Nagant (lunette)"
+
+REFERENCE           SNIPER
+LANG_FRENCH         "Tireur d'élite"
+
+REFERENCE           SUBMACHINEGUNNER
+LANG_FRENCH         "Mitrailleur"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_FRENCH         "Munitions pour Mosin-Nagant"
+
+REFERENCE           ARMYENGINEER
+LANG_FRENCH         "Génie de l'armée"
+
+REFERENCE           FASTAUTO
+LANG_FRENCH         "Automatique rapide"
+
+REFERENCE           SLOWAUTO
+LANG_FRENCH         "Automatique lent"
+
+REFERENCE           FULLAUTO
+LANG_FRENCH         "Tir automatique"
+
+REFERENCE           SEMIAUTO
+LANG_FRENCH         "Semi-automatique"
+
+REFERENCE           M2FRAGGRENADE
+LANG_FRENCH         "Grenade à fragmentation M2"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_FRENCH         "Grenade à fragmentation MK1"
+
+REFERENCE           RUSSIANGRENADE
+LANG_FRENCH         "Grenade collante RGD-33"
+
+REFERENCE           GERMANGRENADE
+LANG_FRENCH         "Grenade"
+
+REFERENCE           SCOPEDKAR98K
+LANG_FRENCH         "Kar98k (lunette)"
+
+REFERENCE           HOLDPIN
+LANG_FRENCH         "Goupille"
+
+REFERENCE           COOKOFF
+LANG_FRENCH         "Dégoupillée"
+
+REFERENCE           MEDICPLACEHOLDER
+LANG_FRENCH         "Infirmier"
+
+REFERENCE           FRAGGRENADE
+LANG_FRENCH         "Fragm."
+
+REFERENCE           SMOKEGRENADE
+LANG_FRENCH         "Fumig."
+
+REFERENCE           SHOTGUN
+LANG_FRENCH         "Fusil à pompe M1897"
+
+REFERENCE           BINOCULARS
+LANG_FRENCH         "Jumelles"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_FRENCH         "Lee-Enfield (lunette)"
+
+REFERENCE           SCOPEDG43
+LANG_FRENCH         "Gewehr 43 à lunette"
+
+REFERENCE           DEFAULTWEAPON
+LANG_FRENCH         "Arme par défaut"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_FRENCH         "Grenade fumigène AN-M8"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_FRENCH         "Grenade fumigène WP No. 77"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_FRENCH         "Grenade fumigène RGD-1"
+
+REFERENCE           POTATO
+LANG_FRENCH         "Patate"
+
+REFERENCE           NO_AMMO
+LANG_FRENCH         "Plus aucune munition"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_FRENCH         "Aucune grenade à fragmentation restante"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_FRENCH         "Aucune grenade fumigène restante"
+
+ENDMARKER

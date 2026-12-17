@@ -1,0 +1,24 @@
+// Spanish translation of CoD2 tankhunt.str: the texts of the official Spanish version of the game, with corrections. UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           CABLE_OBJECTIVE
+LANG_SPANISH        "Repara el cable del teléfono de campaña entre el CG y el puesto de avanzada de la calle Solechnaya. [&&1 restantes]"
+
+REFERENCE           FIELD_PHONE_OBJECTIVE
+LANG_SPANISH        "Usa el teléfono de campaña y restablece el contacto con el CG del regimiento."
+
+REFERENCE           GET_STICKY_BOMB_OBJECTIVE
+LANG_SPANISH        "Coge las bombas adhesivas."
+
+REFERENCE           TANK_OBJECTIVE
+LANG_SPANISH        "Da caza y neutraliza los tanques Panzer II con las bombas adhesivas. [&&1 restantes]"
+
+REFERENCE           TANKGRENADESBULLETS
+LANG_SPANISH        "No se pueden dañar los tanques con munición convencional o granadas."
+
+REFERENCE           EXPLOSIVIES_PLANTED
+LANG_SPANISH        "Explosivos colocados. ¡Atrás!"
+
+ENDMARKER
