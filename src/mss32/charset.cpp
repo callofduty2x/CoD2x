@@ -408,6 +408,17 @@ static uint32_t SEH_ReadCharFromString(const char** text, int32_t* isPunctuation
     return ret;
 }
 
+/** Count of bytes of the character at text as the game draws it: 1 - 4 in the UTF-8 texts, 2 for a double-byte character
+ *  of the asian languages (its second byte can be an ASCII character), else 1 */
+int charset_getCharLength(const char* text)
+{
+    if ((uint8_t)text[0] < 0x80)
+        return 1;
+    const char* end = text;
+    SEH_ReadCharFromString(&end, NULL);
+    return (int)(end - text);
+}
+
 
 
 // ======================================================================================================

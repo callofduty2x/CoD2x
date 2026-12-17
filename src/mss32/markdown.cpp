@@ -21,8 +21,8 @@
  *   The rectangles of the drawn links are returned to the caller, which handles the clicks.
  *   The CoD2x text codes (^1, $5, ...) work too, see text.cpp.
  *
- * The text is expected in UTF-8 and stays UTF-8 for the unified fonts; for the fonts of the asian languages and thai it
- * becomes Latin-1 (markdown_toGameText).
+ * The text is in UTF-8 and stays UTF-8 for the unified fonts; for the fonts of the asian languages and thai it is converted
+ * to their code page, or already is in it (the localized strings, texts of mods), see markdown_toGameText.
  *
  * The pictures are given by the caller (markdown_getImage_t) and drawn with picture_draw, see picture.cpp.
  *
@@ -42,6 +42,7 @@
 #include "../shared/cod2_math.h"
 #include "charset.h"
 #include "drawing.h"
+#include "language.h"
 #include "renderer.h"
 
 
@@ -62,7 +63,7 @@ static const float markdown_codeColor[3]     = { 0.80f, 0.90f, 0.80f };
 
 // The text as the game draws it. With the unified fonts (charset_isUtf8) it stays UTF-8 - they have the letters of every
 // language, the drawing replaces the ones they do not have. The fonts of the asian languages and thai have only their
-// code page: UTF-8 becomes Latin-1 there, characters it does not have are replaced ('?', or a similar character).
+// code page: UTF-8 is converted to it, characters it does not have are replaced ('?', or a similar character).
 static std::string markdown_toGameText(const char* text)
 {
     std::string out;
@@ -78,38 +79,55 @@ static std::string markdown_toGameText(const char* text)
         return out;
     }
 
+    // A text with bytes that are not UTF-8 already is in the code page. All of it: some of its characters look like UTF-8.
+    bool utf8 = shared_isUtf8(text);
     while (*p) {
-        unsigned char c = *p;
-
-        if (c < 0x80) {
-            if (c != '\r')
-                out += (char)c;
+        uint32_t code;
+        int length = (utf8 && *p >= 0x80) ? shared_readUtf8(p, &code) : 0;
+        if (!length) {
+            if (*p != '\r')
+                out += (char)*p;
             p++;
-        } else if ((c & 0xe0) == 0xc0 && (p[1] & 0xc0) == 0x80) {
-            unsigned int code = ((c & 0x1f) << 6) | (p[1] & 0x3f);
-            out += code < 256 ? (char)code : '?';
-            p += 2;
-        } else if ((c & 0xf0) == 0xe0 && (p[1] & 0xc0) == 0x80 && (p[2] & 0xc0) == 0x80) {
-            unsigned int code = ((c & 0x0f) << 12) | ((p[1] & 0x3f) << 6) | (p[2] & 0x3f);
-            switch (code) {
-                case 0x2013: case 0x2014:   out += '-'; break;      // dashes
-                case 0x2018: case 0x2019:   out += '\''; break;     // single quotes
-                case 0x201c: case 0x201d:   out += '"'; break;      // double quotes
-                case 0x2022:                out += '*'; break;      // bullet
-                case 0x2026:                out += "..."; break;    // ellipsis
-                case 0xfeff:                break;                  // byte order mark
-                default:                    out += '?'; break;
-            }
-            p += 3;
-        } else if ((c & 0xf8) == 0xf0 && (p[1] & 0xc0) == 0x80 && (p[2] & 0xc0) == 0x80 && (p[3] & 0xc0) == 0x80) {
-            out += '?';
-            p += 4;
-        } else {
-            out += (char)c; // not UTF-8, keep the byte (the text already is Latin-1)
-            p++;
+            continue;
         }
+        p += length;
+
+        if (code == 0xfeff)
+            continue; // byte order mark
+        if (code == 0xa0) {
+            out += ' '; // no-break space, the fonts do not have it
+            continue;
+        }
+        char bytes[8];
+        int count = charset_fromUnicode(code, language_getTextCodePage(), bytes, sizeof(bytes));
+        if (count > 0)
+            out.append(bytes, count);
     }
     return out;
+}
+
+// Position of the "](" that ends the text of a link or picture, npos = none. Whole characters are read: the second byte
+// of a double-byte character can be ']' or '\'. With escapes a "\]" is text.
+static size_t markdown_findTextEnd(const std::string& s, size_t from, bool escapes)
+{
+    bool escaped = false;
+    for (size_t i = from; i < s.size(); i += charset_getCharLength(s.c_str() + i)) {
+        if (s[i] == ']' && !escaped && s.compare(i, 2, "](") == 0)
+            return i;
+        escaped = escapes && s[i] == '\\';
+    }
+    return std::string::npos;
+}
+
+// True if the last character of the line is a backslash, not the second byte of a double-byte character
+static bool markdown_endsWithBackslash(const std::string& s)
+{
+    if (s.empty() || s.back() != '\\')
+        return false;
+    size_t i = 0;
+    while (i < s.size() - 1)
+        i += charset_getCharLength(s.c_str() + i);
+    return i == s.size() - 1;
 }
 
 // Splits the text of a block into words with their style. The words are added to the ones the block
@@ -149,6 +167,14 @@ static void markdown_parseInline(const std::string& s, std::vector<markdownWord_
             flags &= ~MARKDOWN_LINK;
             linkEnd = std::string::npos;
             i = linkResume;
+            continue;
+        }
+
+        // The second byte of a double-byte character can be a '\', '_', '`', ...
+        int charLength = charset_getCharLength(s.c_str() + i);
+        if (charLength > 1) {
+            word.append(s, i, charLength);
+            i += charLength;
             continue;
         }
 
@@ -222,10 +248,8 @@ static void markdown_parseInline(const std::string& s, std::vector<markdownWord_
         // [text](url) - the text is shown as a link; ![alt](url) inside a text - only the alt text is shown
         if ((c == '[' || (c == '!' && next == '[')) && linkEnd == std::string::npos) {
             size_t open = (c == '!') ? i + 1 : i;
-            size_t close = s.find("](", open);
             // An escaped "\]" is text, the escape would also jump over the end of the link text
-            while (close != std::string::npos && s[close - 1] == '\\')
-                close = s.find("](", close + 1);
+            size_t close = markdown_findTextEnd(s, open, true);
             size_t end = (close != std::string::npos) ? s.find(')', close) : std::string::npos;
             if (end != std::string::npos) {
                 flush();
@@ -264,7 +288,7 @@ static bool markdown_parseImage(const std::string& line, markdownBlock_t* block)
     if (s.size() < 5 || s[0] != '!' || s[1] != '[' || s.back() != ')')
         return false;
 
-    size_t close = s.find("](");
+    size_t close = markdown_findTextEnd(s, 0, false);
     if (close == std::string::npos)
         return false;
 
@@ -359,7 +383,7 @@ void markdown_parse(const char* text, markdownDoc_t* doc)
             lineBreak = true;
         while (!rest.empty() && rest.back() == ' ')
             rest.pop_back();
-        if (!rest.empty() && rest.back() == '\\') {
+        if (markdown_endsWithBackslash(rest)) {
             lineBreak = true;
             rest.pop_back();
         }
@@ -658,7 +682,7 @@ float markdown_lineHeight(float scale)
     return markdown_textHeight(scale) * MARKDOWN_LINE_HEIGHT;
 }
 
-// Number of the first bytes of the text (at least one character) that fit into the width. A UTF-8 letter is not cut.
+// Number of the first bytes of the text (at least one character) that fit into the width. No character is cut.
 static int markdown_fitLength(const char* text, int length, fontHandle_t* font, float scale, float maxWidth)
 {
     // Mostly all of it
@@ -668,9 +692,8 @@ static int markdown_fitLength(const char* text, int length, fontHandle_t* font, 
     // The ends of the characters
     static std::vector<int> ends;
     ends.clear();
-    bool utf8 = charset_isUtf8();
     for (int i = 0; i < length; ) {
-        int charLength = utf8 ? charset_getUtf8Length(text + i) : 1;
+        int charLength = charset_getCharLength(text + i);
         i = (i + charLength < length) ? i + charLength : length;
         ends.push_back(i);
     }

@@ -10,6 +10,8 @@ bool charset_isUtf8CodePage(unsigned int codePage);
 
 // Length of the UTF-8 sequence at text (2 - 4), 1 if it is not one (ASCII or a byte of a code page)
 int charset_getUtf8Length(const char* text);
+// Count of bytes of the character at text as the game draws it (UTF-8, a double-byte character of the asian languages)
+int charset_getCharLength(const char* text);
 // UTF-8 of the code point into out, returns the count of bytes, 0 if it does not fit into size
 int charset_writeUtf8(uint32_t c, char* out, int size);
 // The character in the code page into out (no terminating zero), the nearest one if the code page does not have it.
