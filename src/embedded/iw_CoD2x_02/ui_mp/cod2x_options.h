@@ -395,18 +395,21 @@
 
 // The reset button of a row in front of its value (ownerdraw 505, ownerdraw_reset.cpp): shown while the cvar is not its
 // default, a click sets the default; none for a ui_* cvar. pName is the cvar of the row (also "name[1]", "1-name").
-#define OPTIONS_RESET_BUTTON(pY, pName, pExtra) \
+// _AT: at pX, for a row with more values (15 in front of the value).
+#define OPTIONS_RESET_BUTTON_AT(pX, pY, pName, pExtra) \
 	itemDef \
 	{ \
 		name options_reset \
 		ownerdraw 505 \
 		dvar pName \
-		rect 165 pY 10 10 0 0 \
+		rect pX pY 10 10 0 0 \
 		origin OPTIONS_RESET_ORIGIN \
 		visible 1 \
 		pExtra \
 		decoration \
 	}
+#define OPTIONS_RESET_BUTTON(pY, pName, pExtra) \
+	OPTIONS_RESET_BUTTON_AT(165, pY, pName, pExtra)
 
 #define OPTIONS_HEADING(pY, pText) \
 	itemDef \
@@ -598,7 +601,8 @@
 	OPTIONS_COLOR_HOVER(pY, pDvar1, pDescription, dvarTest pTest enableDvar { pValues }) \
 	OPTIONS_RESET_BUTTON(pY, pDvar1, dvarTest pTest enableDvar { pValues }) \
 	OPTIONS_COLOR_BOX(180, pY, pDvar1, dvarTest pTest enableDvar { pValues }) \
-	OPTIONS_COLOR_BOX(235, pY, pDvar2, dvarTest pTest enableDvar { pValues }) \
+	OPTIONS_RESET_BUTTON_AT(235, pY, pDvar2, dvarTest pTest enableDvar { pValues }) \
+	OPTIONS_COLOR_BOX(250, pY, pDvar2, dvarTest pTest enableDvar { pValues }) \
 	OPTIONS_DISABLED_HOVER(pY, pDvar1, pDescription, pReason, dvarTest pTest hideDvar { pValues })
 
 // A key of a command. The section needs OPTIONS_BIND_STATUS and "uiScript loadControls" in its open script.
