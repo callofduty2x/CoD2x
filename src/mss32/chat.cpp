@@ -19,6 +19,7 @@
 #include "shared.h"
 #include "charset.h"
 #include "language.h"
+#include "../shared/cod2_cmd.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/game.h"
 
@@ -156,18 +157,84 @@ static bool chat_commandToUtf8(const char* cmd, char* out, int size)
     return WideCharToMultiByte(CP_UTF8, 0, wide, -1, out, size, NULL, NULL) > 0;
 }
 
+// say typed into the console or from a bind has no quotes: the engine (client and server) reads a byte 0x80+ out of quotes
+// as a space. The chat command with the text in quotes into out, like the chat field sends it. False if it stays as it is:
+// the text has quotes already or the command would not fit.
+static bool chat_quoteText(const char* cmd, char* out, int size)
+{
+    const char* text = strchr(cmd, ' ') + 1;
+    if (strchr(text, '"'))
+        return false;
+    return snprintf(out, size, "%.*s\"%s\"", (int)(text - cmd), cmd, text) < size;
+}
+
+// True for a chat command with letters 0x80+
+static bool chat_isChatWithLetters(const char* cmd)
+{
+    if (!chat_isChatCommand(cmd))
+        return false;
+    for (const char* p = cmd; *p; p++) {
+        if ((uint8_t)*p >= 0x80)
+            return true;
+    }
+    return false;
+}
+
 // 0040c000    void CL_AddReliableCommand(char* cmd)
-// Hooked in Message_Key (the chat field) and CL_ForwardCommandToServer (say typed into the console, binds).
+// Hooked in Message_Key (the chat field), CL_ForwardCommandToServer (say typed into the console, binds) and
+// CL_ForwardToServer_f (the command "cmd", its arguments joined with spaces: a text typed without a slash).
 static void CL_AddReliableCommand(const char* cmd)
 {
     // CoD2x: chat messages in UTF-8
     char utf8[CHAT_MAX_COMMAND];
     if (chat_commandToUtf8(cmd, utf8, sizeof(utf8)))
         cmd = utf8;
+    // Quotes are checked after the conversion: a shortcode (say :fire:) has letters 0x80+ only now. The arguments of "cmd"
+    // are also without the quotes the player typed
+    char quoted[CHAT_MAX_COMMAND];
+    if (chat_isChatWithLetters(cmd) && chat_quoteText(cmd, quoted, sizeof(quoted)))
+        cmd = quoted;
     // CoD2x: End
 
     // Call the original function
     ASM_CALL(RETURN_VOID, 0x0040c000, 1, PUSH(cmd));
+}
+
+// 004214c0    void Cmd_ExecuteString(char* cmd)
+// Hooked in Cbuf_Execute: every command from the console, binds and configs.
+static void Cbuf_Execute_ExecuteString(const char* cmd)
+{
+    // CoD2x: a text typed into the console without a slash comes as: cmd say příšera. The command "cmd" sends its split
+    // arguments, the letters 0x80+ are lost there. As one argument, cmd "say \"příšera\"", it sends: say "příšera"
+    char escaped[CHAT_MAX_COMMAND];
+    if (_strnicmp(cmd, "cmd ", 4) == 0 && chat_isChatWithLetters(cmd + 4)) {
+        const char* chat = cmd + 4;
+        const char* text = strchr(chat, ' ') + 1;
+        if (!strchr(text, '"') &&
+            snprintf(escaped, sizeof(escaped), "cmd \"%.*s\\\"%s\\\"\"", (int)(text - chat), chat, text) < (int)sizeof(escaped))
+            cmd = escaped;
+    }
+    // CoD2x: End
+
+    // Call the original function
+    Cmd_ExecuteString(cmd);
+}
+
+// 0040cef0    void CL_ForwardCommandToServer(char* cmd)
+// Hooked in Cmd_ExecuteString: a command the client does not know (say is one of them) is sent to the server.
+static void CL_ForwardCommandToServer(const char* cmd)
+{
+    // CoD2x: a chat text with letters 0x80+ in quotes, on every server ("say příšera" showed "p era"). The arguments are
+    // read again: a text of such letters only ("say привет") had none, then the engine sends only the name of the command
+    char quoted[CHAT_MAX_COMMAND];
+    if (chat_isChatWithLetters(cmd) && chat_quoteText(cmd, quoted, sizeof(quoted))) {
+        Cmd_TokenizeString(quoted);
+        cmd = quoted;
+    }
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x0040cef0, 1, PUSH(cmd));
 }
 
 // The userinfo or chat command with every '%' as the fullwidth percent sign into out (shared_replacePercentSigns), false
@@ -180,12 +247,10 @@ static bool chat_replacePercentSigns(const char* cmd, char* out, int size)
     if (!chat_isChatCommand(cmd))
         return _strnicmp(cmd, "userinfo ", 9) == 0 && shared_replacePercentSigns(cmd, out, size);
 
-    // say typed into the console or from a bind has no quotes (say gg 100%): the server reads a byte 0x80+ out of quotes
-    // as a space, so the text gets them like the chat field sends it
+    // The fullwidth percent sign is 3 bytes 0x80+, so the text must be in quotes (say gg 100%)
     char quoted[CHAT_MAX_COMMAND];
-    const char* text = strchr(cmd, ' ') + 1;
-    if (!strchr(text, '"')) {
-        if (snprintf(quoted, sizeof(quoted), "%.*s\"%s\"", (int)(text - cmd), cmd, text) >= (int)sizeof(quoted))
+    if (!strchr(cmd, '"')) {
+        if (!chat_quoteText(cmd, quoted, sizeof(quoted)))
             return false;
         cmd = quoted;
     }
@@ -253,6 +318,9 @@ const char* chat_convertMessage(const char* text)
 void chat_patch()
 {
     patch_call(0x0040ae57, (unsigned int)CL_AddReliableCommand); // Message_Key - the chat field
+    patch_call(0x00420cd4, (unsigned int)Cbuf_Execute_ExecuteString); // Cbuf_Execute
+    patch_call(0x0040d3a7, (unsigned int)CL_AddReliableCommand); // CL_ForwardToServer_f - the command "cmd"
+    patch_call(0x004216bb, (unsigned int)CL_ForwardCommandToServer); // Cmd_ExecuteString
     patch_jump(0x0040cf2c, (unsigned int)CL_AddReliableCommand); // CL_ForwardCommandToServer - tail call
     patch_call(0x0040c047, (unsigned int)MSG_WriteReliableCommandToBuffer_Win32); // CL_AddReliableCommand
 }
