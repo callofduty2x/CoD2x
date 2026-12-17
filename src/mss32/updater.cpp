@@ -181,7 +181,7 @@ static bool updater_sendHttpsRequest(bool periodic, bool downloadImages = false)
     request.periodic = periodic;
     request.downloadImages = downloadImages;
 
-    if (dedicated->value.boolean == 0) // Client
+    if (dedicated->value.integer == 0) // Client
     {
         char CDKeyHash[34];
         CL_BuildMd5StrFromCDKey(CDKeyHash);
@@ -222,7 +222,7 @@ bool updater_sendRequest() {
 
     char udpPayload[4096];
 
-    if (dedicated->value.boolean == 0) // Client
+    if (dedicated->value.integer == 0) // Client
     {
         int hwid = cl_hwid ? cl_hwid->value.integer : 0;
         const char* hwid2 = cl_hwid2 ? cl_hwid2->value.string : "";
@@ -293,7 +293,7 @@ void updater_processResponse(int updateAvailable, const char* updateFile, const 
         Com_Printf("CoD2x: Update available: %s -> %s\n", APP_VERSION, newVersionString);
 
         // Server
-        if (dedicated->value.boolean > 0) {
+        if (dedicated->value.integer > 0) {
             updater_server_startUpdate(updateFile, newVersionString);
 
         // Client
@@ -316,7 +316,7 @@ void updater_processResponse(int updateAvailable, const char* updateFile, const 
     } else {
         Com_Printf("CoD2x: No updates available.\n");
 
-        if (dedicated->value.boolean == 0) {
+        if (dedicated->value.integer == 0) {
             Dvar_SetBool(cl_updateAvailable, 0);
         }
     }
@@ -329,7 +329,7 @@ void updater_processResponse(int updateAvailable, const char* updateFile, const 
 static void updater_processHttpsResult(const UpdaterHttpsResult& result)
 {
     // Client: events and announcements for the panel of the main menu, changes of the update for the update dialog
-    if (dedicated->value.boolean == 0) {
+    if (dedicated->value.integer == 0) {
         if (result.ok) {
             // Pictures downloaded with the check are shown together with the text
             for (const auto* items : { &result.events, &result.announcements }) {
@@ -369,7 +369,7 @@ static void updater_dialogConfirmed() {
 
 static void updater_checkForUpdate() {
     // Client always, server only if there is something to apply
-    if (dedicated->value.boolean == 0 || updater_server_isCheckEnabled()) {
+    if (dedicated->value.integer == 0 || updater_server_isCheckEnabled()) {
         updater_sendHttpsRequest(false);
     }
 }
@@ -429,7 +429,7 @@ void updater_frame() {
     updater_server_frame();
 
     // Running dedicated server checks for updates regularly
-    if (dedicated->value.boolean > 0 && updater_https_isPeriodicCheckDue() && updater_server_isCheckEnabled()) {
+    if (dedicated->value.integer > 0 && updater_https_isPeriodicCheckDue() && updater_server_isCheckEnabled()) {
         updater_sendHttpsRequest(true);
     }
 

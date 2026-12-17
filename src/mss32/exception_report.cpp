@@ -964,7 +964,7 @@ std::string exception_buildReportJson(const CrashReportData& r) {
 
     json += "{";
     json += "\"version\":" + exception_jsonString(APP_VERSION) + ",";
-    json += (dedicated && dedicated->value.boolean) ? "\"type\":\"win-server\"," : "\"type\":\"win-client\",";
+    json += (dedicated && dedicated->value.integer != 0) ? "\"type\":\"win-server\"," : "\"type\":\"win-client\",";
     json += "\"installId\":" + exception_jsonString(hwid_regid) + ",";
     json += "\"hwid2\":" + exception_jsonString(hwid2) + ",";
 

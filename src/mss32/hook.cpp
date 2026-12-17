@@ -380,7 +380,7 @@ void hook_Com_Init(const char* cmdline) {
         ASM_CALL(RETURN_VOID, 0x00434460, 1, PUSH(cmdline));
     } else {
         hook_SV_Init();
-        if (dedicated->value.boolean == 0)
+        if (dedicated->value.integer == 0)
             hook_CL_Init();
     }
 

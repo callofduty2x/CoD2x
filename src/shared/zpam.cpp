@@ -597,7 +597,7 @@ int zpam_filterIwds(const char* directory, char** files, int numFiles) {
 
 /** Called every frame. */
 void zpam_frame() {
-    if (!dedicated->value.boolean)
+    if (dedicated->value.integer == 0) // not boolean, it is 2 on an internet server
         return;
 
     if (zpam_workerState == ZPAM_WORKER_DONE) {

@@ -53,7 +53,7 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
 
         // This thread did not run either (the PC was sleeping, the process was suspended), so the main thread gets the full time again.
         // Not on a server: it shows no freeze error, and freeze_frame prints the whole time it did not run
-        if (sleepTime > 5000 && dedicated->value.boolean == 0) {
+        if (sleepTime > 5000 && dedicated->value.integer == 0) {
             freeze_lastHeartbeat = GetTickCount();
             continue;
         }
@@ -66,7 +66,7 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
         if (frozenTime > DEBUG_RELEASE(20000, 12000)) {
 
             // Dont show messagebox for servers
-            if (dedicated->value.boolean > 0) {
+            if (dedicated->value.integer > 0) {
                 continue;
             }
 
@@ -209,7 +209,7 @@ static HANDLE WINAPI freeze_createRenderThread(LPSECURITY_ATTRIBUTES threadAttri
 void freeze_frame() {
 
     // For server just print the freeze time
-    if (dedicated->value.boolean > 0) {
+    if (dedicated->value.integer > 0) {
         DWORD deltaTime = GetTickCount() - freeze_lastHeartbeat;
         if (freeze_lastHeartbeat > 0 && (deltaTime) > 1000) {
             Com_DPrintf("Server frozen for %d ms\n", deltaTime);

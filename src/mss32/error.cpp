@@ -24,7 +24,7 @@ extern dvar_t* cl_hwid2;
 ErrorPlatformInfo error_getPlatformInfo() {
     ErrorPlatformInfo info;
 
-    bool isServer = dedicated && dedicated->value.boolean;
+    bool isServer = dedicated && dedicated->value.integer != 0;
     info.type = isServer ? "win-server" : "win-client";
     info.installId = hwid_regid;
     if (cl_hwid2 && cl_hwid2->value.string)
