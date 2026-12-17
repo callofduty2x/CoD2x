@@ -23,6 +23,7 @@
  */
 
 #define SYSTEM_TRACE_SESSION        L"CoD2x Lagometer"
+#define SYSTEM_TRACE_MAX_BUFFERS    251     // an odd number on purpose, see system_trace_stopOwnKernelLogger
 #define SYSTEM_TRACE_FRAMES         4096    // late frames kept for the events (power of 2)
 #define SYSTEM_TRACE_LONG_USEC      500     // interrupt routine that is too long
 #define SYSTEM_TRACE_THREAD_MAP     65536   // power of 2
@@ -92,6 +93,7 @@ static const WCHAR* system_trace_sessionName;
 static DWORD system_trace_error;
 static LONGLONG system_trace_frequency;
 static int system_trace_costMsec;       // processor time of the trace thread
+static int system_trace_eventsLost;     // of the stopped session
 
 // Late frames, written by the main thread and read by the trace thread
 static system_trace_frame_t system_trace_frames[SYSTEM_TRACE_FRAMES];
@@ -126,17 +128,45 @@ static void system_trace_fillProperties(system_trace_properties_t* p, bool syste
                                 EVENT_TRACE_FLAG_THREAD | EVENT_TRACE_FLAG_PROCESS | EVENT_TRACE_FLAG_IMAGE_LOAD;
     p->properties.BufferSize = 64;              // KB
     p->properties.MinimumBuffers = 64;
-    p->properties.MaximumBuffers = 256;
+    p->properties.MaximumBuffers = SYSTEM_TRACE_MAX_BUFFERS;
     p->properties.FlushTimer = 1;
     p->properties.LoggerNameOffset = offsetof(system_trace_properties_t, name);
 }
 
-static void system_trace_stopSession(const WCHAR* name)
+// Returns the events the session lost, they can not be asked for any more when it is stopped
+static int system_trace_stopSession(const WCHAR* name)
 {
     system_trace_properties_t p;
 
     system_trace_fillProperties(&p, true);
-    ControlTraceW(0, name, &p.properties, EVENT_TRACE_CONTROL_STOP);
+    if (ControlTraceW(0, name, &p.properties, EVENT_TRACE_CONTROL_STOP) != ERROR_SUCCESS) {
+        return 0;
+    }
+    return (int)(p.properties.EventsLost + p.properties.RealTimeBuffersLost);
+}
+
+/**
+ * Windows 7: stops the kernel session of the system when a game that died left it running. Its name and GUID are the
+ * same for every program (xperf ...), so ours is known only by the settings it was started with. True when stopped.
+ */
+static bool system_trace_stopOwnKernelLogger()
+{
+    system_trace_properties_t own, p;
+
+    system_trace_fillProperties(&own, false);
+    system_trace_fillProperties(&p, false);
+    if (ControlTraceW(0, KERNEL_LOGGER_NAMEW, &p.properties, EVENT_TRACE_CONTROL_QUERY) != ERROR_SUCCESS) {
+        return false;
+    }
+    // Not compared: MinimumBuffers (raised on many processors) and the whole LogFileMode (Windows adds its own bits)
+    if (!(p.properties.LogFileMode & EVENT_TRACE_REAL_TIME_MODE) ||
+        p.properties.EnableFlags != own.properties.EnableFlags ||
+        p.properties.BufferSize != own.properties.BufferSize ||
+        p.properties.MaximumBuffers != own.properties.MaximumBuffers ||
+        p.properties.FlushTimer != own.properties.FlushTimer) {
+        return false;
+    }
+    return ControlTraceW(0, KERNEL_LOGGER_NAMEW, &own.properties, EVENT_TRACE_CONTROL_STOP) == ERROR_SUCCESS;
 }
 
 // Time inside the late frames
@@ -500,6 +530,7 @@ bool system_trace_start(DWORD mainThreadId, DWORD renderThreadId)
     system_trace_threads[SYSTEM_TRACE_THREAD_RENDER].id = renderThreadId;
     system_trace_error = 0;
     system_trace_costMsec = 0;
+    system_trace_eventsLost = 0;
 
     if (!SYS_IS_ELEVATED) {
         system_trace_error = ERROR_ACCESS_DENIED;
@@ -520,6 +551,10 @@ bool system_trace_start(DWORD mainThreadId, DWORD renderThreadId)
         system_trace_sessionName = KERNEL_LOGGER_NAMEW;
         system_trace_fillProperties(&p, false);
         status = StartTraceW(&session, system_trace_sessionName, &p.properties);
+        if (status == ERROR_ALREADY_EXISTS && system_trace_stopOwnKernelLogger()) {
+            system_trace_fillProperties(&p, false);
+            status = StartTraceW(&session, system_trace_sessionName, &p.properties);
+        }
     }
     if (status != ERROR_SUCCESS) {
         system_trace_error = status;
@@ -543,7 +578,7 @@ void system_trace_stop()
     if (!system_trace_threadHandle) {
         return;
     }
-    system_trace_stopSession(system_trace_sessionName);
+    system_trace_eventsLost = system_trace_stopSession(system_trace_sessionName);
     WaitForSingleObject(system_trace_threadHandle, 5000);
 
     FILETIME created, exited, kernel, user;
@@ -578,6 +613,7 @@ void system_trace_get(system_trace_result_t* result)
     memset(result, 0, sizeof(*result));
     result->error = system_trace_error;
     result->costMsec = system_trace_costMsec;
+    result->eventsLost = system_trace_eventsLost;
     if (!system_trace_lockReady) {
         return;
     }
@@ -643,6 +679,7 @@ void system_trace_init()
 {
     if (SYS_IS_ELEVATED) {
         system_trace_stopSession(SYSTEM_TRACE_SESSION);
+        system_trace_stopOwnKernelLogger();
     }
 }
 
