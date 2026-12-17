@@ -331,13 +331,6 @@ inline void Con_UpdateNotifyLine(int32_t lineFeed, int32_t channel, int32_t dura
     ASM_CALL(RETURN_VOID, 0x004042c0, 0, EAX(lineFeed), ECX(channel), EDX(duration));
 }
 
-// Returns the number of visible characters of a string - color codes ^0 .. ^9 and line breaks
-// are not counted, a double-byte character of a multi-byte language counts as one.
-// 004abeb0    int32_t SEH_PrintStrlen(char* string @ edx)
-inline int32_t SEH_PrintStrlen(const char* string) {
-    ASM_CALL_RETURN(int32_t, 0x004abeb0, 0, EDX(string));
-}
-
 // Localizes the text (a localization reference like "WEAPON_KAR98K", or a text with references). Returns a static buffer.
 // 004ab700    char* SEH_LocalizeTextMessage(char* pszInputBuffer, char* pszMessageType, int32_t errType)
 inline const char* SEH_LocalizeTextMessage(const char* pszInputBuffer, const char* pszMessageType, int32_t errType) {

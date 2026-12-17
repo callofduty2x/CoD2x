@@ -582,6 +582,18 @@ static void text_drawLiteral(const char* text, int len, fontHandle_t* font, floa
     } while (start < len);
 }
 
+static uint32_t SEH_ReadCharFromString(const char** text);
+
+// Bytes of the character at p as the renderer reads it: UTF-8 has 1 - 4, the asian code pages 1 or 2
+static int text_getCharLength(const char* p)
+{
+    if (charset_isUtf8())
+        return charset_getUtf8Length(p);
+    const char* next = p;
+    SEH_ReadCharFromString(&next);
+    return (int)(next - p);
+}
+
 // Draws text with CoD2x codes. With cursorPos >= 0 (index in text, codes included, like the engine)
 // the cursor is drawn too.
 static void text_draw(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style, int cursorPos = -1, char cursor = 0)
@@ -611,7 +623,7 @@ static void text_draw(const char* text, int maxChars, fontHandle_t* font, float 
         char code;
         int codeLen = text_parseCode(p, &code);
         if (!codeLen && *p != '\n' && *p != '\r') {
-            p += charset_isUtf8() ? charset_getUtf8Length(p) : 1;
+            p += text_getCharLength(p);
             --charsLeft;
             continue;
         }
@@ -667,8 +679,7 @@ static int text_width(const char* text, int maxChars, fontHandle_t* font)
 
         float fontScale;
         fontHandle_t* charFont = text_fontGet(textStyle.font, font, &fontScale);
-        // A UTF-8 character has 2 - 4 bytes
-        int charLen = charset_isUtf8() ? charset_getUtf8Length(p) : 1;
+        int charLen = text_getCharLength(p);
         char c[5] = { 0 };
         memcpy(c, p, charLen);
         width += (float)text_gfx.R_TextWidth(c, 1, charFont) * fontScale;
@@ -1242,6 +1253,30 @@ static uint32_t SEH_ReadCharFromString(const char** text)
     return b0;
 }
 
+// Number of letters of a message on screen. Like SEH_PrintStrlen (0x004abeb0), which skips only "^N" and line breaks, but
+// the CoD2x codes are not counted and a UTF-8 letter is one. cells = the cells the letters take in the console buffer.
+static int32_t text_printStrlen(const char* text, int32_t* cells)
+{
+    bool isUtf8 = charset_isUtf8();
+    int32_t len = 0;
+    *cells = 0;
+    while (*text) {
+        char code;
+        int32_t codeLen = text_parseCode(text, &code);
+        if (codeLen) {
+            text += codeLen;
+            continue;
+        }
+        int32_t charLen = isUtf8 ? charset_getUtf8Length(text) : 1;
+        if (*text != '\n' && *text != '\r') {
+            len++;
+            *cells += charLen;
+        }
+        text += charLen;
+    }
+    return len;
+}
+
 /**
  * Adds one print to the console buffer and wraps it into lines.
  * Channel 0 = console, 1 = game messages, 2 = bold game messages, 3 = subtitles, 4 = console only.
@@ -1352,12 +1387,26 @@ uint32_t CL_ConsolePrint_AddLine(const char* txt, int32_t channel, int32_t durat
         int32_t wrapAt = messageWidth;
         if (channel == 1 || channel == 2) {
             // Split long game messages into lines of similar length
+            // CoD2x: without the CoD2x codes, a UTF-8 letter is one; its bytes can fill the cells of a line sooner
+            /*
             int32_t len = SEH_PrintStrlen(txt);
             if (len > messageWidth) {
                 int32_t lines = (int32_t)ceilf((float)len / (float)messageWidth);
+            */
+            int32_t cells;
+            int32_t len = text_printStrlen(txt, &cells);
+            if (len > messageWidth || cells > lineLimit) {
+                int32_t lines = (int32_t)fmaxf(ceilf((float)len / (float)messageWidth), ceilf((float)cells / (float)lineLimit));
+            // CoD2x: End
                 wrapAt = (int32_t)((float)len / (float)lines);
             }
         }
+
+        // CoD2x: the width of the line is counted in letters (column), a UTF-8 letter takes more cells (cl_consoleBufferPos).
+        // The cells are limited by lineLimit, messageWidth is never more than it.
+        bool isUtf8 = charset_isUtf8();
+        int32_t column = cl_consoleBufferPos;
+        // CoD2x: End
 
         const char* p = txt;
         uint32_t ch = (unsigned char)*p;
@@ -1381,20 +1430,45 @@ uint32_t CL_ConsolePrint_AddLine(const char* txt, int32_t channel, int32_t durat
             // CoD2x: End
 
             // Break the line before a word that would not fit
+            // CoD2x: the word without the CoD2x codes ("^N" is counted like vanilla), a UTF-8 letter is one
+            /*
             int32_t wordLen = 0;
             while (wordLen < messageWidth && (unsigned char)p[wordLen] > ' ')
                 wordLen++;
             if (wordLen != messageWidth && (int32_t)cl_consoleBufferPos + wordLen > messageWidth) {
+            */
+            if (cl_consoleBufferPos == 0)
+                column = 0; // a new line
+            int32_t wordLen = 0;
+            int32_t wordCells = 0;
+            const char* q = p;
+            while (wordLen < messageWidth && wordCells < lineLimit && (unsigned char)*q > ' ') {
+                char code;
+                int32_t wordCodeLen = *q != '^' ? text_parseCode(q, &code) : 0;
+                if (wordCodeLen) {
+                    q += wordCodeLen;
+                    continue;
+                }
+                int32_t wordCharLen = isUtf8 ? charset_getUtf8Length(q) : 1;
+                q += wordCharLen;
+                wordCells += wordCharLen;
+                wordLen++;
+            }
+            if (wordLen < messageWidth && wordCells < lineLimit &&
+                (column + wordLen > messageWidth || (int32_t)cl_consoleBufferPos + wordCells > lineLimit)) {
+                column = 0;
+            // CoD2x: End
                 Con_Linefeed(channel, duration);
                 lineBroken = true;
             }
 
             // CoD2x prototype: UTF-8 texts - the bytes of a character stay on one line
-            int32_t charLen = charset_isUtf8() ? charset_getUtf8Length(p) : 1;
+            int32_t charLen = isUtf8 ? charset_getUtf8Length(p) : 1;
             if (charLen > 1) {
-                if ((int32_t)cl_consoleBufferPos + charLen > messageWidth) {
+                if ((int32_t)cl_consoleBufferPos + charLen > lineLimit) {
                     Con_Linefeed(channel, duration);
                     lineBroken = true;
+                    column = 0;
                 }
                 int32_t frame = cl_consoleFrameCounter % cl_consoleTotalBuffers;
                 for (int32_t i = 0; i < charLen - 1; i++)
@@ -1413,7 +1487,11 @@ uint32_t CL_ConsolePrint_AddLine(const char* txt, int32_t channel, int32_t durat
                 int32_t frame = cl_consoleFrameCounter % cl_consoleTotalBuffers;
                 cl_consoleBufferBase[frame * cl_consoleBufferSize + cl_consoleBufferPos] = (uint16_t)(((color & 0xff) << 8) | ch);
                 cl_consoleBufferPos++;
-                if ((int32_t)cl_consoleBufferPos >= messageWidth || ((int32_t)cl_consoleBufferPos >= wrapAt && ch == ' ')) {
+                // CoD2x: letters, and the cells of the line
+                //if ((int32_t)cl_consoleBufferPos >= messageWidth || ((int32_t)cl_consoleBufferPos >= wrapAt && ch == ' ')) {
+                column++;
+                if (column >= messageWidth || (int32_t)cl_consoleBufferPos >= lineLimit || (column >= wrapAt && ch == ' ')) {
+                // CoD2x: End
                     Con_Linefeed(channel, duration);
                     lineBroken = true;
                 }
@@ -1570,20 +1648,27 @@ static void text_addKillfeedIcons(const char* iconName, float iconWidth, float i
     }
 }
 
-// Number of characters the current console line takes on screen, an icon as wide as its characters
+// Number of characters the current console line takes on screen (a UTF-8 letter is one), an icon as wide as its characters
 // (a character is about half of the font height, the icon width is in 1/32 of the font height)
 static int text_killfeedLineWidth()
 {
     int32_t frame = cl_consoleFrameCounter % cl_consoleTotalBuffers;
     const uint16_t* line = cl_consoleBufferBase + frame * cl_consoleBufferSize;
+    bool isUtf8 = charset_isUtf8();
 
     int width = 0;
     for (uint32_t i = 0; i < cl_consoleBufferPos; i++) {
         int hi = (line[i] >> 8) & 0xff;
         int lo = line[i] & 0xff;
-        if (hi < 10 || hi >= CON_COLOR_EXT_BASE)
+        if (hi < 10 || hi >= CON_COLOR_EXT_BASE) {
             width++;
-        else if (hi == 16 || hi == 19)
+            if (isUtf8 && lo >= 0x80) { // skip the other bytes of the letter
+                char letter[5] = {};
+                for (uint32_t j = 0; j < 4 && i + j < cl_consoleBufferPos; j++)
+                    letter[j] = (char)(line[i + j] & 0xff);
+                i += charset_getUtf8Length(letter) - 1;
+            }
+        } else if (hi == 16 || hi == 19)
             width += (lo + 15) / 16;
     }
     return width;
@@ -1643,8 +1728,9 @@ void CL_DeathMessagePrint(const char* attackerName, const float* attackerColor, 
     if (text_cod2xCodes) {
         strip_text_codes(victimName, cleanVictimName, sizeof(cleanVictimName));
         victimName = cleanVictimName;
-        int32_t victimLen = (int32_t)strlen(victimName);
-        wrap = victimLen + (int32_t)cl_consoleBufferPos + 3 >= lineLimit ||
+        int32_t victimCells; // bytes, the line keeps lineLimit of them
+        int32_t victimLen = text_printStrlen(victimName, &victimCells);
+        wrap = victimCells + (int32_t)cl_consoleBufferPos + 3 >= lineLimit ||
                text_killfeedLineWidth() + victimLen > cg_gameMessageWidth->value.integer;
     } else {
         wrap = (int32_t)(strlen(victimName) + cl_consoleBufferPos + 3) >= lineLimit;
@@ -2066,6 +2152,17 @@ static char* CG_ServerCommand_SEH_LocalizeTextMessage(const char* pszInputBuffer
 
     // CoD2x: UTF-8 of the chat messages in the code page of the fonts
     ret = (char*)chat_convertMessage(ret);
+    // CoD2x: End
+
+    // CoD2x: UTF-8 texts - CG_ServerCommand copies only the first 149 bytes of the line (strncpy into char[150]). A longer
+    // line ends before the character that does not fit whole, the half of it would be drawn as other letters
+    if (charset_isUtf8()) {
+        const int maxLength = 149;
+        int length = 0;
+        while (ret[length] && length + charset_getUtf8Length(ret + length) <= maxLength)
+            length += charset_getUtf8Length(ret + length);
+        ret[length] = '\0';
+    }
     // CoD2x: End
 
     return ret;
