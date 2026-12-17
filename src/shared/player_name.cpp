@@ -28,25 +28,13 @@ static char* player_name_findMessageParameter(char* text)
     return NULL;
 }
 
-// Makes sure a player name has no parameter of a localized message, also after its codes are removed:
+// Makes sure a player name has no parameter of a localized message:
 //   "Tom&&1"   -> "Tom&1"    one '&' is removed, the light color "&1" stays
-//   "&^1&^12"  -> "^1^12"    "&&2" would show up after the codes are removed (game messages, chat): no '&' is left
+// A name without its codes never has one, strip_text_codes removes also the "&2" of "&&2" ("&^1&^12" -> "&").
 static void player_name_removeMessageParameters(char* name)
 {
     while (char* parameter = player_name_findMessageParameter(name))
         memmove(parameter, parameter + 1, strlen(parameter + 1) + 1);
-
-    char cleanName[64];
-    strip_text_codes(name, cleanName, sizeof(cleanName));
-    if (!player_name_findMessageParameter(cleanName))
-        return;
-
-    char* out = name;
-    for (const char* p = name; *p; p++) {
-        if (*p != '&')
-            *out++ = *p;
-    }
-    *out = '\0';
 }
 
 // 004fe010    char* ClientCleanName(char* out @ eax, char* in @ edx, int32_t outSize)

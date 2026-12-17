@@ -193,32 +193,41 @@ int shared_getTextCodeLength(const char* p) {
 /**
  * Removes all color and style codes from text (player names are shown without them everywhere but the scoreboard), see
  * shared_getTextCodeLength. Writes at most size - 1 characters to out, out can be the same buffer as text.
+ * Repeated until no code is left: the text around a removed code can be a new code ("^$19Tom" -> "^9Tom" -> "Tom").
  */
 void strip_text_codes(const char* text, char* out, size_t size) {
     if (size == 0)
         return;
 
-    size_t len = 0;
-    for (const char* p = text; *p && len < size - 1; ) {
-        int codeLen = shared_getTextCodeLength(p);
-        if (codeLen)
-            p += codeLen;
-        else
-            out[len++] = *p++;
-    }
-    out[len] = '\0';
+    bool removed;
+    do {
+        removed = false;
+        size_t len = 0;
+        for (const char* p = text; *p && len < size - 1; ) {
+            int codeLen = shared_getTextCodeLength(p);
+            if (codeLen) {
+                p += codeLen;
+                removed = true;
+            } else {
+                out[len++] = *p++;
+            }
+        }
+        out[len] = '\0';
+        text = out;
+    } while (removed);
 }
 
 // Player name for chat and the crosshair: no codes and no control characters. Unlike vanilla I_CleanStr, the bytes
 // 0x80+ are kept - the letters of other languages and emoji (UTF-8), "Příšerný" would turn into "Pern".
 void shared_cleanPlayerName(char* name) {
-    strip_text_codes(name, name, strlen(name) + 1);
     char* out = name;
     for (const char* p = name; *p; p++) {
         if ((uint8_t)*p >= 0x20 && *p != 0x7f)
             *out++ = *p;
     }
     *out = '\0';
+    // After the control characters, one of them can be inside of a code ("^\x01" "9")
+    strip_text_codes(name, name, strlen(name) + 1);
 }
 
 // Length of the UTF-8 sequence a lead byte starts (2 .. 4), 0 if it is not a lead byte
