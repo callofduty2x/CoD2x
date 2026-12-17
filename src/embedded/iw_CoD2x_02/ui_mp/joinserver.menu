@@ -901,7 +901,7 @@ itemDef {
 			name pbicon
 			style WINDOW_STYLE_SHADER
 			rect 558 65 16 16
-			background "punkbusterlogo"
+			background "punkbusterlogo" // CoD2x: a copy is in iw_CoD2x_02, the original is only in iw_15.iwd - a pure server without it would refuse the client
 			visible 1
 			decoration
 		}
