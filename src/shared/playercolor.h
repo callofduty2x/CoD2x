@@ -8,8 +8,8 @@
 // of the match (see match_getPlayerColor).
 //
 // The server sends it in an entityState field of the player entity (ET_PLAYER) that the engine never uses for players: time2 (alias
-// playerColor, 32 bits). BG_PlayerStateToEntityState does not write it and stock clients do not read it for players. The color is needed
-// only for players in the snapshot - only those have a name over the head and an arrow on the compass. It's in demos too.
+// playerColor, 32 bits). BG_PlayerStateToEntityState does not write it and stock clients do not read it for players. Only players
+// in the snapshot have it, the client remembers it for the compass arrows of far teammates (see teamcolor_frame). It's in demos too.
 //
 //   es.playerColor = 0                                   no color (no match, player not in the match data, stock or older server)
 //   es.playerColor = PLAYERCOLOR_SIGNATURE << 24 | index color index 0 .. PLAYERCOLOR_MAX - 1
@@ -33,10 +33,13 @@ inline void playercolor_pack(entityState_t* es, int index) {
         es->playerColor = (int)(((unsigned int)PLAYERCOLOR_SIGNATURE << 24) | (unsigned int)index);
 }
 
-/** Color index of the player from its entity state, PLAYERCOLOR_NONE if it has none. */
+/**
+ * Color index of the player from its entity state, PLAYERCOLOR_NONE if it has none. In the killcam the engine adds the age of the snapshot
+ * (ms) to a time2 that is not 0 (SV_BuildClientSnapshot), so the index is lost - the bits 8-23 tell it.
+ */
 inline int playercolor_unpack(const entityState_t* es) {
     unsigned int bits = (unsigned int)es->playerColor;
-    if ((bits >> 24) != PLAYERCOLOR_SIGNATURE)
+    if ((bits >> 8) != ((unsigned int)PLAYERCOLOR_SIGNATURE << 16))
         return PLAYERCOLOR_NONE;
     int index = (int)(bits & 0xff);
     return index < PLAYERCOLOR_MAX ? index : PLAYERCOLOR_NONE;

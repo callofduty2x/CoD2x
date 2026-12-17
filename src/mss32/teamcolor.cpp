@@ -53,7 +53,7 @@ static const float teamcolor_playerPalette[][3] = {
 };
 #define TEAMCOLOR_PLAYER_PALETTE (int)(sizeof(teamcolor_playerPalette) / sizeof(teamcolor_playerPalette[0]))
 
-static int teamcolor_playerIndex[MAX_CLIENTS];   // color index of every client in this frame, PLAYERCOLOR_NONE = none (team color)
+static int teamcolor_playerIndex[MAX_CLIENTS];   // last known color index of every client, PLAYERCOLOR_NONE = none (team color)
 
 
 /**
@@ -112,16 +112,25 @@ bool teamcolor_getPlayerColor(int clientNum, vec4_t color)
 
 
 /**
- * Reads the colors of the players in the snapshot from their entity state, once per frame. Nobody has a color when not in game or on a
- * server older than PLAYERCOLOR_PROTOCOL (vanilla and older CoD2x servers look like vanilla).
+ * Reads the colors of the players in the snapshot from their entity state, once per frame. A player out of the snapshot keeps its last color
+ * until he leaves the server: the compass shows also far teammates, their position comes in ps.iCompassFriendInfo without an entity.
+ * Nobody has a color when not in game or on a server older than PLAYERCOLOR_PROTOCOL (vanilla and older CoD2x servers look like vanilla).
  */
 void teamcolor_frame()
 {
     bool server = clientState == CLIENT_STATE_ACTIVE && g_cod2x->value.integer >= PLAYERCOLOR_PROTOCOL;
     for (int i = 0; i < MAX_CLIENTS; i++) {
+        if (!server || !clientInfo[i].infoValid) {
+            teamcolor_playerIndex[i] = PLAYERCOLOR_NONE;
+            continue;
+        }
         centity_t* cent = &cg_entities[i];
-        bool valid = server && (cent->currentValid & 1) && cent->currentState.eType == ET_PLAYER;
-        teamcolor_playerIndex[i] = valid ? playercolor_unpack(&cent->currentState) : PLAYERCOLOR_NONE;
+        if (!(cent->currentValid & 1) || cent->currentState.eType != ET_PLAYER)
+            continue;
+        // A value that is not 0 and has no index is from the killcam (see playercolor_unpack), the last color is still right
+        int index = playercolor_unpack(&cent->currentState);
+        if (index != PLAYERCOLOR_NONE || cent->currentState.playerColor == 0)
+            teamcolor_playerIndex[i] = index;
     }
 }
 
