@@ -4,6 +4,7 @@
 
 #include "shared.h"
 #include "hook.h"
+#include "logger.h"
 #include "system.h"
 #include "system_trace.h"
 #include "mss32_original.h"
@@ -260,6 +261,9 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
         case DLL_PROCESS_ATTACH: 
         {
             bool ok;
+
+            // Before everything that can show an error, the error report contains the logger lines
+            logger_init();
 
             ok = main_getExeData();
             if (!ok) ExitProcess(EXIT_FAILURE);

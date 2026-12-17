@@ -394,7 +394,6 @@ void hook_Com_Init(const char* cmdline) {
  * Patch the CoD2MP_s.exe executable
  */
 bool hook_patch() {
-    logger_init();
     logger_add("Patching CoD2MP_s.exe...");
 
     hModule = GetModuleHandle(NULL);
