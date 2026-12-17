@@ -47,6 +47,7 @@ static std::string exception_formatHttpError(int status, const std::string& body
 
 
 void exception_postReport(HttpClient& client, const std::string& json, const std::string& pendingPath, int timeoutMs, ExceptionSendCallback onDone) {
+    client.verifyTls = true;
     client.postJson(
         EXCEPTION_ENDPOINT_URL,
         json.c_str(),
