@@ -1042,6 +1042,9 @@ void lagometer_frame() {
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void lagometer_init() {
+    // The cvar of cgame (CG_RegisterDvars), registered like there already at the game start: until then its default is the
+    // value of the config and the options menu can not reset it
+    Dvar_RegisterBool("cg_drawLagometer", false, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     cg_drawLagometerInfo = Dvar_RegisterBool("cg_drawLagometerInfo", true, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
     lagometer_record_init();

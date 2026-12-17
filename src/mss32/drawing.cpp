@@ -196,6 +196,8 @@ void drawing_init() {
     // The sliders and their values work only with float cvars - the value next to a slider of an integer cvar crashes the
     // game (it reads the number as a text), a text of the config has no value.
     Dvar_RegisterFloat("cg_hudCompassSize", 1.0f, 0.0f, FLT_MAX, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    // A cvar of cgame too: until it is registered, its default is the value of the config and the options menu can not reset it
+    Dvar_RegisterInt("cg_cursorHints", 4, 0, 4, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
     cg_debugBullets = Dvar_RegisterBool("cg_debugBullets", false, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET | DVAR_CHEAT));
 }
