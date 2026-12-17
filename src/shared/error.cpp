@@ -16,6 +16,7 @@
 #include "shared.h"        // ticks_ms
 #include "version.h"       // APP_VERSION
 #include "logger.h"
+#include "password_mask.h"
 
 // Endpoint that receives error reports as JSON.
 #define ERROR_ENDPOINT_URL "https://master.cod2x.me/api/telemetry/cod2x-errors"
@@ -70,13 +71,18 @@ static std::string error_buildReport(const char* kind, const char* message, cons
     char loggerBuf[8192] = {0};
     logger_get_recent(loggerBuf, sizeof(loggerBuf));
 
+    std::string messageText = message ? message : ""; // "Command line too long: ..." contains the command line
+    password_mask_string(messageText);
+    password_mask_text(loggerBuf);
+    password_mask_string(platform.logLines);
+
     std::string json = "{";
     json += "\"version\":\"" + json_escape_string(APP_VERSION) + "\",";
     json += "\"type\":\"" + platform.type + "\",";
     json += "\"installId\":\"" + json_escape_string(platform.installId) + "\",";
     json += "\"hwid2\":\"" + json_escape_string(platform.hwid2) + "\",";
     json += "\"errorInfo\":{\"kind\":\"" + std::string(kind) + "\",";
-    json += "\"message\":\"" + json_escape_string(message ? message : "") + "\",";
+    json += "\"message\":\"" + json_escape_string(messageText) + "\",";
     json_appendLines(json, "stack", stack);
     json += "},";
     json += "\"systemInfo\":" + exception_getSystemInfoJson() + ",";

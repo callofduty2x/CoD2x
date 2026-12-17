@@ -22,6 +22,7 @@
 #include "../shared/cod2_client.h"
 #include "../shared/logger.h"
 #include "../shared/exception.h"
+#include "../shared/password_mask.h"
 
 extern char hwid_regid[33];
 extern dvar_t* cl_hwid2;
@@ -207,6 +208,7 @@ static void exception_collectSystemInfo(JsonSystemInfoData* out) {
     out->processId = temp;
     out->executablePath = EXE_PATH;
     out->commandLine = EXE_COMMAND_LINE;
+    password_mask_string(out->commandLine);
 
     char cwd[MAX_PATH] = {0};
     GetCurrentDirectoryA(sizeof(cwd), cwd);
@@ -510,10 +512,12 @@ void exception_collectReport(const ExceptionReportInput& in, CrashReportData& r)
 
     std::vector<char> loggerBuf(LOG_CAPACITY * (LOG_MSG_LEN + 32) + 1, 0);
     logger_get_recent(loggerBuf.data(), loggerBuf.size());
+    password_mask_text(loggerBuf.data());
     r.logger = loggerBuf.data();
 
     std::vector<char> logsBuf(CONSOLE_MIRROR_CAPACITY + 1, 0);
     console_getLogs(logsBuf.data(), logsBuf.size());
+    password_mask_text(logsBuf.data());
     r.logs = logsBuf.data();
 
     exception_unlockReport(locked);

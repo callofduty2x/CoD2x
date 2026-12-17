@@ -19,6 +19,7 @@
 #include "../shared/logger.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/exception.h"
+#include "../shared/password_mask.h"
 
 // ---------------------------------------------------------------------------
 // Rich JSON report (same shape the Windows client sends; fed to the telemetry backend)
@@ -338,6 +339,7 @@ void exception_buildJson(int sig, siginfo_t* info, ucontext_t* uc, const char* r
     { int cfd = open("/proc/self/cmdline", O_RDONLY);
       if (cfd >= 0) { ssize_t cn = read(cfd, cmdline, sizeof(cmdline) - 1); close(cfd);
         if (cn > 0) { for (ssize_t k = 0; k < cn - 1; k++) if (cmdline[k] == '\0') cmdline[k] = ' '; cmdline[cn] = '\0'; } } }
+    password_mask_text(cmdline);
 
     // --- process RSS (/proc/self/statm: pages) ---
     unsigned long rssMB = 0;
@@ -404,6 +406,7 @@ void exception_buildJson(int sig, siginfo_t* info, ucontext_t* uc, const char* r
 
     static char loggerBuf[LOG_CAPACITY * (LOG_MSG_LEN + 32)];
     logger_get_recent(loggerBuf, sizeof(loggerBuf));
+    password_mask_text(loggerBuf);
     exception_jsonLines("loggerLines", loggerBuf);
     exception_jsonChar(',');
     exception_jsonLines("logLines", "");
