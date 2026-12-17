@@ -555,4 +555,46 @@ static_assert(sizeof(lagometer_t) == 0x608, "sizeof(lagometer_t)");
 // Handle of the render thread (r_smp_backend), NULL = none (renderThreadHandle of win_glimp.c in Quake 3)
 #define renderThreadHandle          (*((HANDLE*)0x00d528e8))
 
+
+// ======================================================================================================
+// Server browser
+// ======================================================================================================
+
+// A server in the lists of the server browser (serverInfo_t of Quake 3), only the fields CoD2x knows are named
+struct serverInfo_t {
+    char field_00[0x2a];            // 0x00 address, number of players, flags, pings
+    char hostName[32];              // 0x2a
+    char mapName[32];               // 0x4a "mp_toujane"
+    char game[24];                  // 0x6a fs_game
+    char gameType[18];              // 0x82
+};
+static_assert(offsetof(serverInfo_t, hostName) == 0x2a, "serverInfo_t::hostName");
+static_assert(offsetof(serverInfo_t, mapName) == 0x4a, "serverInfo_t::mapName");
+static_assert(offsetof(serverInfo_t, gameType) == 0x82, "serverInfo_t::gameType");
+static_assert(sizeof(serverInfo_t) == 0x94, "sizeof(serverInfo_t)");
+
+#define ui_netSource                (*((dvar_t**)0x0196ffec))           // list of the server browser: 0 = local, 1 = internet, 2 = favorites
+
+// Returns the server with the index num from the list source (values of ui_netSource), NULL if the index or the list is
+// not valid.
+// 00415400    void* LAN_GetServerPtr(int32_t n @ eax, int32_t source @ ecx)
+inline serverInfo_t* LAN_GetServerPtr(int32_t n, int32_t source) {
+    ASM_CALL_RETURN(serverInfo_t*, 0x00415400, 0, EAX(n), ECX(source));
+}
+
+// Returns the name of the map the menus show ("mp_farmhouse" -> "Beltot, France"), or the given name if the map is not
+// in the list of maps of the client.
+// 00532cd0    char* UI_GetMapDisplayName(char* map)
+inline const char* UI_GetMapDisplayName(const char* map) {
+    ASM_CALL_RETURN(const char*, 0x00532cd0, 1, PUSH(map));
+}
+
+// Fills the displayed list of the server browser with the known servers of ui_netSource that pass the filters:
+// force 1 = clears the list and adds all servers again, 0 = adds only the new ones, at most once in a while,
+// 2 = like 0 but always at once.
+// 005365c0    void UI_BuildServerDisplayList(int32_t force @ eax)
+inline void UI_BuildServerDisplayList(int32_t force) {
+    ASM_CALL(RETURN_VOID, 0x005365c0, 0, EAX(force));
+}
+
 #endif

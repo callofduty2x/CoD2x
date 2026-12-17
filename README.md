@@ -159,6 +159,8 @@ It focuses on fixing bugs and adding new features to the game.
   - automatically enabled when the match data contains `"hideServerIp": true`, restored when the match ends
 - New client cvar `cl_hideServerIp` for streaming - hides the server IP address on the scoreboard on any server and masks IP addresses in all texts on screen (console, menus, `/connect` while typing) - `connect 94.199.215.103:10405; password abc` is shown as `connect **.***.***.***:*****; password abc`
   - the server enforces the same with `sv_hideServerIp` while the client is connected, no matter the client setting
+- Search field in the server browser (menu Join Server) - shows only servers with the text in the hostname or the map name (`mp_farmhouse` or `Beltot`), the list updates while typing, upper / lower case and color codes are ignored
+  - cvar `ui_browserFilterText` holds the search text
 - New commands `/increase` and `/decrease` to increase or decrease the value of a cvar
 - Reversed function for third person, added new cvar `cg_thirdPersonMode 1` that rotates directly around player without collision with the world
 - Stable FPS - settings of the game process (saved in the config, also in the menu Graphics -> Performance)

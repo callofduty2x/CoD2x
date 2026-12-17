@@ -3,6 +3,23 @@ VERSION             "1"
 CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
 FILENOTES           "CoD2x strings."
 
+REFERENCE           SEARCH
+LANG_ENGLISH        "Search:"
+LANG_FRENCH         "Recherche :"
+LANG_GERMAN         "Suche:"
+LANG_ITALIAN        "Cerca:"
+LANG_SPANISH        "Buscar:"
+LANG_RUSSIAN        "Поиск:"
+LANG_POLISH         "Szukaj:"
+LANG_CZECH          "Hledat:"
+LANG_HUNGARIAN      "Keresés:"
+LANG_PORTUGUESE     "Procurar:"
+LANG_CROATIAN       "Traži:"
+LANG_TURKISH        "Ara:"
+LANG_DUTCH          "Zoeken:"
+LANG_SLOVENIAN      "Išči:"
+LANG_DANISH         "Søg:"
+
 REFERENCE           LANGUAGE_INSTALLED
 LANG_ENGLISH        "As installed"
 LANG_FRENCH         "Selon l'installation"
