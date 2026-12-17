@@ -34,7 +34,9 @@ static dvar_t*      sv_update = NULL;
 static HttpDownload updater_server_download;                // runs in background, a running match must not freeze
 static char         updater_server_downloadingVersion[64];  // version of the running download
 static time_t       updater_server_downloadStartTime;
-static std::string  updater_server_fileStamp;               // the DLL / library this process was started from
+// The DLL / library this process was started from. Not a std::string: on Linux it is set by the constructor of the library
+// (preload_init), before the constructors of the global objects run - they would empty it again.
+static char         updater_server_fileStamp[64];
 
 
 // The running DLL / library
@@ -52,7 +54,7 @@ static std::string updater_server_getDownloadPath() {
 // instance sharing the folder. Replacing it again would overwrite the backup.
 static bool updater_server_isFileReplaced() {
     std::string stamp = files_getStamp(updater_server_getFilePath().c_str());
-    return !updater_server_fileStamp.empty() && !stamp.empty() && stamp != updater_server_fileStamp;
+    return updater_server_fileStamp[0] && !stamp.empty() && stamp != updater_server_fileStamp;
 }
 
 /**
@@ -213,7 +215,7 @@ bool updater_server_isCheckEnabled() {
 /** Called on the main thread when the HTTPS update check has finished. A Windows client always applies the result. */
 void updater_server_processHttpsResult(const UpdaterHttpsResult& result)
 {
-    bool applyUpdate = (COD2X_WIN32 && dedicated->value.boolean == 0) || updater_server_isUpdateEnabled();
+    bool applyUpdate = (COD2X_WIN32 && dedicated->value.integer == 0) || updater_server_isUpdateEnabled();
 
     if (result.ok) {
         // A CoD2x downgrade must not be installed before the zPAM versions it can't run are blocked
@@ -260,5 +262,5 @@ void updater_server_init() {
 
 /** Called before the entry point is called. */
 void updater_server_patch() {
-    updater_server_fileStamp = files_getStamp(updater_server_getFilePath().c_str());
+    snprintf(updater_server_fileStamp, sizeof(updater_server_fileStamp), "%s", files_getStamp(updater_server_getFilePath().c_str()).c_str());
 }

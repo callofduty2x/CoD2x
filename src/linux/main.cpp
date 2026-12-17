@@ -42,7 +42,7 @@ void preload_init() {
     }
 
     // Get the directory of the library
-    char path_buf[1024];  // Buffer for modifiable copy
+    static char path_buf[1024];  // Buffer for modifiable copy, static because LIB_FOLDER_PATH points into it
     strncpy(path_buf, info.dli_fname, sizeof(path_buf) - 1);
     path_buf[sizeof(path_buf) - 1] = '\0'; // Ensure null termination
     
