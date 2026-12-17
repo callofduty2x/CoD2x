@@ -8,6 +8,7 @@
 #include "exception.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_cmd.h"
+#include "../shared/cod2_client.h"
 
 dvar_t* com_freezeWatch = NULL;
 HANDLE crash_watchdogThreadHandle = NULL;
@@ -136,14 +137,6 @@ void sub_004624a0()
     if (result == WAIT_TIMEOUT)
         return;
 
-    // Name the render backend thread on first sync (it's alive and running by this point).
-    static bool rb_named = false;
-    if (!rb_named) {
-        rb_named = true;
-        #define data_d528e8_thread (*(HANDLE*)0x00d528e8)
-        thread_setName(data_d528e8_thread, L"CoD2 RenderBackend");
-    }
-
     ResetEvent(data_d528a4_event);
     SetEvent(data_d528a8);
     //WaitForSingleObject(data_d528ec, 0xffffffff); - original
@@ -199,8 +192,96 @@ static HANDLE WINAPI freeze_createRenderThread(LPSECURITY_ATTRIBUTES threadAttri
         stackSize = FREEZE_RENDER_THREAD_STACK;
         creationFlags |= STACK_SIZE_PARAM_IS_A_RESERVATION;
     }
+    HANDLE thread = CreateThread(threadAttributes, stackSize, startAddress, parameter, creationFlags, threadId);
+    if (thread)
+        thread_setName(thread, L"CoD2 RenderBackend");
+    return thread;
     // CoD2x: End
-    return CreateThread(threadAttributes, stackSize, startAddress, parameter, creationFlags, threadId);
+}
+
+
+// The engine creates the render thread only once (Com_Init), with the address of its function in the renderer DLL. On vid_restart
+// the thread waits in CoD2MP_s.exe (00462540) while the DLL is unloaded and loaded again, and then it returns into the DLL. That
+// works only if the DLL is loaded at the same address. It is not when another DLL has its preferred address 0x10000000 (the hook of
+// RivaTuner) and the memory of the old one was used meanwhile - by FS_Restart, when the mod is changed (Mods > Launch).
+// So the thread is ended with the DLL it runs in, and created again for the new one.
+
+// Functions of the renderer in the table gfx_funcs, NULL when it is not loaded
+#define gfx_funcs_R_InitThreads         (*((void (__cdecl**)())0x0068a248))
+#define gfx_funcs_R_SyncRenderThread    (*((void (__cdecl**)())0x0068a384))
+
+static bool freeze_renderThreadEnded = false;   // ended by freeze_endRenderThread, must be created again
+
+/** Ends the render thread and waits for it. Called on the main thread after R_SyncRenderThread. */
+static void freeze_endRenderThread() {
+    #define data_d528f4 (*(HANDLE*)0x00d528f4)
+    #define data_d528ac ((volatile LONG*)0x00d528ac)
+
+    // A frame that was not drawn yet is dropped
+    InterlockedExchange(data_d528ac, 0);
+
+    // The thread calls 00462540 (wait until the main thread gives the device back) in every pass of its loop, only this thread
+    // calls it. Its return is replaced by a jump to ExitThread while the thread ends:
+    // 0046255b  c3cccccccc    retn, int3 (4x)
+    unsigned char originalCode[5];
+    memcpy(originalCode, (void*)0x0046255b, sizeof(originalCode));
+    patch_jump(0x0046255b, (unsigned int)ExitThread);
+
+    SetEvent(data_d528a4_event);
+    SetEvent(data_d528a8);
+    ResumeThread(renderThreadHandle);   // created suspended, not started yet if the renderer has not created its device
+
+    DWORD wait = WaitForSingleObject(renderThreadHandle, 4000);
+
+    // It shows a fatal error message box (DirectX error, the game exits after it) - keep waiting
+    while (wait == WAIT_TIMEOUT && freeze_errorDialog)
+        wait = WaitForSingleObject(renderThreadHandle, 1000);
+
+    if (wait == WAIT_TIMEOUT) {
+        exception_waitIfCrashed();
+
+        // The thread is frozen, it must not continue in the unloaded DLL
+        logger_add("The render thread did not end, terminating it");
+        TerminateThread(renderThreadHandle, 0);
+        WaitForSingleObject(renderThreadHandle, 1000);
+    }
+
+    patch_copy(0x0046255b, originalCode, sizeof(originalCode));
+
+    // R_CreateRenderThread creates all of them again
+    CloseHandle(renderThreadHandle);
+    CloseHandle(data_d528ec);
+    CloseHandle(data_d528f4);
+    CloseHandle(data_d528a4_event);
+    CloseHandle(data_d528a8);
+    renderThreadHandle = NULL;
+    freeze_renderThreadEnded = true;
+}
+
+// 0040f9b0    BOOL UnloadGfxDll()
+static void UnloadGfxDll() {
+    // CoD2x: end the render thread before its code is unloaded (there is none with r_smp_backend_allowed 0)
+    if (gfx_funcs_R_SyncRenderThread && renderThreadHandle) {
+        gfx_funcs_R_SyncRenderThread();
+        freeze_endRenderThread();
+    }
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x0040f9b0);
+}
+
+// 0040fc10    void CL_InitRef()
+static void CL_InitRef() {
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x0040fc10);
+
+    // CoD2x: create the render thread in the new renderer DLL, suspended like in Com_Init (the renderer starts it with its device)
+    if (freeze_renderThreadEnded) {
+        freeze_renderThreadEnded = false;
+        gfx_funcs_R_InitThreads();
+    }
+    // CoD2x: End
 }
 
 
@@ -268,5 +349,9 @@ void freeze_patch() {
     // Render thread with a bigger stack: "call dword [CreateThread]" (6 bytes) -> "call freeze_createRenderThread; nop"
     patch_call(0x00462448, (unsigned int)freeze_createRenderThread); // in R_CreateRenderThread
     patch_nop(0x0046244d, 1);
+
+    // Render thread of the renderer DLL that is loaded
+    patch_call(0x0040d8aa, (unsigned int)UnloadGfxDll); // in vid_restart_cmd
+    patch_call(0x0040d979, (unsigned int)CL_InitRef);   // in vid_restart_cmd
 }
 
