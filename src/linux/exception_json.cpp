@@ -52,11 +52,19 @@ static void exception_jsonChar(char c) {
     }
 }
 
-// Append a JSON string value (quoted + escaped).
+// Append a JSON string value (quoted + escaped). Valid UTF-8 is kept, any other byte above ASCII (a CP1252 hostname,
+// a letter cut at the end of the text) is escaped as \u00XX, the same as json_escape_string() does on Windows.
 static void exception_jsonString(const char* s) {
     exception_jsonChar('"');
     for (const char* p = s ? s : ""; *p; p++) {
         unsigned char c = (unsigned char)*p;
+        uint32_t codePoint;
+        int seqLen = c >= 0x80 ? shared_readUtf8((const uint8_t*)p, &codePoint) : 0;
+        if (seqLen) {
+            for (int i = 0; i < seqLen; i++) exception_jsonChar(p[i]);
+            p += seqLen - 1;
+            continue;
+        }
         switch (c) {
             case '"':  exception_jsonRaw("\\\""); break;
             case '\\': exception_jsonRaw("\\\\"); break;
@@ -64,7 +72,7 @@ static void exception_jsonString(const char* s) {
             case '\r': exception_jsonRaw("\\r"); break;
             case '\t': exception_jsonRaw("\\t"); break;
             default:
-                if (c < 0x20) exception_jsonRaw("\\u%04x", c);
+                if (c < 0x20 || c >= 0x80) exception_jsonRaw("\\u%04x", c);
                 else exception_jsonChar((char)c);
         }
     }
