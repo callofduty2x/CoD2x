@@ -660,7 +660,9 @@
 			action
 			{
 				play "mouse_click";
-				open language_select;
+				// A listen server can not restart the video: the popup of the game says it, like Apply of the options
+				uiScript openMenuOnDvar sv_running 1 vid_restart_popmenu_listen;
+				uiScript openMenuOnDvarNot sv_running 1 language_select;
 			}
 		}
 		// Version button - opens the dialog with the release notes of the versions (ui_mp/auto_update.menu)
