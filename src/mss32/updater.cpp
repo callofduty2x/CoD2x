@@ -10,6 +10,7 @@
 #include <shellapi.h>
 
 #include "shared.h"
+#include "freeze.h"
 #include "hwid.h"
 #include "system.h"
 #include "../shared/cod2_dvars.h"
@@ -351,7 +352,9 @@ static void updater_processHttpsResult(const UpdaterHttpsResult& result)
 // Original func: 0x0053bc40
 static void updater_dialogConfirmed() {
     char errorBuffer[1024];
+    freeze_setMainThreadBlocked(true); // no frames during the download, it can take minutes
     bool ok = updater_downloadAndReplaceDllFile(cl_updateFiles->value.string, errorBuffer, sizeof(errorBuffer));
+    freeze_setMainThreadBlocked(false);
     if (ok) {
         // Restart the application with command line arguments
         ShellExecute(NULL, "open", EXE_PATH, EXE_COMMAND_LINE, NULL, SW_SHOWNORMAL);

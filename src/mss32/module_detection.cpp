@@ -5,6 +5,7 @@
 #include <string.h>
 #include <cstdio>
 
+#include "freeze.h"
 #include "../shared/logger.h"
 
 #define MODULE_DETECTION_DELAYED_SCAN_MS 5000
@@ -226,6 +227,7 @@ static void module_detection_triggerViolation(const char* moduleName, const Modu
 
         //logger_add("Cheat module detected: %s", moduleName);
 
+        freeze_setMainThreadBlocked(true); // the game exits after it
         MessageBoxA(
             NULL,
             "A cheat module was detected, the game will now exit.",
@@ -246,7 +248,9 @@ static void module_detection_triggerViolation(const char* moduleName, const Modu
             known->displayName,
             known->advice
         );
+        freeze_setMainThreadBlocked(true);
         MessageBoxA(NULL, msg, "Incompatible software detected", MB_ICONWARNING | MB_OK | MB_TOPMOST);
+        freeze_setMainThreadBlocked(false);
     }
 }
 

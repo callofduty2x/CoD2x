@@ -14,11 +14,17 @@ HANDLE crash_watchdogThreadHandle = NULL;
 volatile DWORD freeze_lastHeartbeat = 0;   // Updated by the main thread
 volatile bool freeze_exitThread = false;
 volatile bool freeze_errorDialog = false;   // A fatal error message box is open (the game exits after it), the game is not frozen
+volatile bool freeze_mainThreadBlocked = false;   // The main thread is blocked on purpose (message box, download), the game continues after it
 
 
 /** Called before a fatal error message box is shown (the game exits after it). The threads wait for the user, it is not a freeze. */
 void freeze_errorDialogShown() {
     freeze_errorDialog = true;
+}
+
+/** Called before (true) and after (false) work that blocks the main thread on purpose (message box, download). The time in between is not counted as a freeze. */
+void freeze_setMainThreadBlocked(bool blocked) {
+    freeze_mainThreadBlocked = blocked;
 }
 
 extern volatile long exception_processCrashed;
@@ -30,21 +36,34 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
     thread_setName(GetCurrentThread(), L"CoD2x FreezeWatchdog");
     while (!freeze_exitThread && !exception_processCrashed && !hotreload_requested) {
 
+        DWORD sleepStart = GetTickCount();
         Sleep(1000);
+        DWORD sleepTime = GetTickCount() - sleepStart;
 
         // The user reads a fatal error message box (DirectX error), the game exits after it
         if (freeze_errorDialog)
             continue;
 
         // An error is being handled (Com_Error): ERR_DROP clears it again and the game continues, so the watchdog keeps running,
-        // only the time of the error is not counted as a freeze
-        if (com_errorEntered) {
+        // only the time of the error is not counted as a freeze. The same when the main thread is blocked on purpose.
+        if (com_errorEntered || freeze_mainThreadBlocked) {
             freeze_lastHeartbeat = GetTickCount();
             continue;
         }
 
+        // This thread did not run either (the PC was sleeping, the process was suspended), so the main thread gets the full time again.
+        // Not on a server: it shows no freeze error, and freeze_frame prints the whole time it did not run
+        if (sleepTime > 5000 && dedicated->value.boolean == 0) {
+            freeze_lastHeartbeat = GetTickCount();
+            continue;
+        }
+
+        // The heartbeat must be read before the current time: the main thread can update it at any moment, and a heartbeat newer
+        // than the current time would underflow to a huge frozen time
+        DWORD lastHeartbeat = freeze_lastHeartbeat;
         DWORD currentTime = GetTickCount();
-        if (currentTime - freeze_lastHeartbeat > DEBUG_RELEASE(20000, 12000)) {
+        DWORD frozenTime = currentTime - lastHeartbeat;
+        if (frozenTime > DEBUG_RELEASE(20000, 12000)) {
 
             // Dont show messagebox for servers
             if (dedicated->value.boolean > 0) {
@@ -55,7 +74,7 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
             exception_waitIfCrashed();
 
             // Save and send the stacks of the main and render thread while the game is still frozen
-            exception_reportFreeze("Main thread did not finish a frame (freeze watchdog)", currentTime - freeze_lastHeartbeat);
+            exception_reportFreeze("Main thread did not finish a frame (freeze watchdog)", frozenTime);
 
             // It crashed while the report was being sent
             exception_waitIfCrashed();
@@ -144,10 +163,16 @@ void sub_004624a0()
         // The render thread does not respond because the game crashed (its crash dialog is open), it is not a freeze
         exception_waitIfCrashed();
 
+        // Sending the report and waiting for the user is not another freeze for the watchdog
+        freeze_setMainThreadBlocked(true);
+
         // Save and send the stacks of the main and render thread while the main thread is still stuck
         exception_reportFreeze("Main thread timed out waiting for the render thread", 4000);
 
         showErrorMessage("Error", "Call of Duty 2 has frozen.\n\nThe render thread did not respond within 4 seconds\n\nCoD2x will try to restart the game.");
+
+        // The watchdog guards the restart again
+        freeze_setMainThreadBlocked(false);
 
         // call 0040d780    char* vid_restart_cmd()
         ASM_CALL(RETURN_VOID, 0x0040d780, 0);
