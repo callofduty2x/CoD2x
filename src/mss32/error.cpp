@@ -9,9 +9,13 @@
 #include "exception.h"
 #include "freeze.h"
 #include "../shared/cod2_dvars.h"
+#include "../shared/cod2_file.h"
 #include "../shared/error.h"
 
 #define ERROR_TEST_DELAY_MS 5000
+
+#define cl_hunkUsersStarted     (*((int*)0x0068a40c)) // CL_StartHunkUsers finished: sound, renderer and UI are started
+#define cl_uiInitialized        (*((int*)0x0068a518)) // set before UI_Init loads the menus
 
 extern char hwid_regid[33];
 extern dvar_t* cl_hwid2;
@@ -57,6 +61,30 @@ int WINAPI Sys_DirectXFatalError_MessageBoxA(HWND hWnd, LPCSTR lpText, LPCSTR lp
     return error_fatalMessageBox(hWnd, lpText, lpCaption, uType);
 }
 
+/**
+ * Disconnects the client after an error (Com_ShutdownInternal), before the menus and the renderer are shut down and
+ * started again with the main menu and the error message.
+ * 0040cd10    uint32_t CL_Disconnect()
+ */
+void CL_Disconnect_Com_ShutdownInternal() {
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x0040cd10);
+
+    // CoD2x: the error was thrown while the menus were loading (UI_Init in CL_StartHunkUsers). The UI is already marked
+    // as initialized, but cl_hunkUsersStarted is set only after it. The game then does not shut down the UI and does not
+    // load the menus again: no menu can be opened and the screen stays black.
+    if (cl_uiInitialized && !cl_hunkUsersStarted) {
+        cl_hunkUsersStarted = 1; // Com_ShutdownInternal shuts down the UI
+
+        // The menus of the mod could fail again, that would be a fatal error: the menus without the mod are loaded,
+        // like after /disconnect
+        if (Dvar_GetString("fs_game")[0]) {
+            Dvar_SetString(Dvar_GetDvarByName("fs_game"), "");
+            FS_Restart(0);
+        }
+    }
+    // CoD2x: End
+}
 
 
 
@@ -90,4 +118,6 @@ void error_patch() {
 
     // Hook call to MessageBoxA in Sys_DirectXFatalError that is called when DirectX error occurs
     patch_call(0x00465590, (unsigned int)Sys_DirectXFatalError_MessageBoxA);
+
+    patch_call(0x00431f98, (unsigned int)CL_Disconnect_Com_ShutdownInternal); // CL_Disconnect in Com_ShutdownInternal
 }
