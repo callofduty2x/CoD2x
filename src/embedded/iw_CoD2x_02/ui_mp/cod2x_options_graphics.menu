@@ -4,9 +4,8 @@
 // off then), the rows the DirectX 7 renderer does not have (shadows, dynamic lights, soft smoke, glow, distortion, sun) and
 // the texture resolutions with the automatic texture quality.
 // Settings that need vid_restart are kept in their ui_ copies (loaded by the tab Graphics: ui_mp/cod2x_graphics.cfg) and
-// applied by Apply, shown after a change on any page of Graphics: the popup of the game (ui_mp/vid_restart.menu) sets them
-// (ui/options_graphics_set.cfg) and restarts the renderer; the display mode is set by Apply itself (r_fullscreen can be
-// changed by CoD2x only, window.cpp). The other rows change their cvar at once.
+// applied by Apply, shown after a change on any page of Graphics: Yes in the popup cod2x_vid_restart_confirm sets them and
+// restarts the renderer. The other rows change their cvar at once.
 
 // The lists of strings are defines: the engine needs their commas, a macro argument can not have them
 #define GRAPHICS_LIST_ASPECT_RATIO dvarStrList { "@MENU_AUTO", "auto", "@MENU_STANDARD", "standard", "@MENU_WIDE_16_10", "wide 16:10", "@MENU_WIDE_16_9", "wide 16:9" }
@@ -17,9 +16,9 @@
 
 #define GRAPHICS_FPSTUNE_COLOR 1 .8 .1 1	// Find Best Settings: yellow
 
-// Apply: a listen server is restarted by its own popup
+// Apply: on a listen server the popup of the game, it only says that the settings can not be changed
 #define GRAPHICS_APPLY \
-	OPTIONS_APPLY(exec "setfromdvar r_fullscreen ui_r_fullscreen"; uiScript openMenuOnDvar sv_running 1 vid_restart_popmenu_listen; uiScript openMenuOnDvarNot sv_running 1 vid_restart_popmenu;)
+	OPTIONS_APPLY(uiScript openMenuOnDvar sv_running 1 vid_restart_popmenu_listen; uiScript openMenuOnDvarNot sv_running 1 cod2x_vid_restart_confirm;)
 
 #define GRAPHICS_LIST_LOW_EXTRA dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
 
@@ -123,6 +122,112 @@ OPTIONS_SECTION(options_graphics_performance, graphics, "0")
 	OPTIONS_DISABLED_HOVER(175, "", "@COD2X_DESCRIPTION_FPSTUNE", "@COD2X_REASON_MOD", dvarTest "fs_game" hideDvar { "" })
 	GRAPHICS_APPLY
 OPTIONS_SECTION_END
+
+// Apply asks first: vid_restart_popmenu of the game (ui_mp/vid_restart.menu) with the display mode, which is not in its
+// ui/options_graphics_set.cfg. Nothing is set before Yes: a latched cvar is saved to the config and applied by the next
+// vid_restart.
+menuDef
+{
+	name cod2x_vid_restart_confirm
+	visible 0
+	fullscreen 0
+	rect 204 140 235 135
+	focusColor GLOBAL_FOCUSED_COLOR
+	style 1
+	border 1
+	popup
+	onESC
+	{
+		close cod2x_vid_restart_confirm;
+	}
+	onOpen
+	{
+		setfocus yes;
+	}
+	itemDef
+	{
+		style WINDOW_STYLE_SHADER
+		rect -332 -162 896 484
+		background "white"
+		forecolor 0 0 0 .3
+		backcolor 0 0 0 .3
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		style WINDOW_STYLE_SHADER
+		rect -150 2 535 150
+		background "popmenu_bg"
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		style WINDOW_STYLE_SHADER
+		rect -50 20 335 24
+		background "popmenu_goldline"
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		text "@MENU_APPLY_SETTINGS"
+		style 0
+		textscale HEADER_SIZE
+		textstyle ITEM_TEXTSTYLE_SHADOWED
+		rect 126 25 110 20
+		textalign 1
+		textalignx -7
+		textaligny 5
+		forecolor POPMENU_HEADER_COLOR
+		visible 1
+		decoration
+	}
+	itemDef
+	{
+		name yes
+		text "@MENU_YES"
+		type ITEM_TYPE_BUTTON
+		textscale .45
+		style UI_BUTTON_STYLE
+		textfont UI_FONT_NORMAL
+		textstyle ITEM_TEXTSTYLE_SHADOWED
+		rect 90 45 60 30
+		textalign 1
+		textalignx 29
+		textaligny 21
+		forecolor UI_BUTTON_TEXT_COLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action
+		{
+			play "mouse_click";
+			exec "setfromdvar r_fullscreen ui_r_fullscreen";
+			exec "exec ui/options_graphics_set.cfg";
+			close cod2x_vid_restart_confirm;
+			exec "vid_restart";
+		}
+	}
+	itemDef
+	{
+		name no
+		text "@MENU_NO"
+		type ITEM_TYPE_BUTTON
+		textscale .45
+		style UI_BUTTON_STYLE
+		textfont UI_FONT_NORMAL
+		textstyle ITEM_TEXTSTYLE_SHADOWED
+		rect 91 85 60 30
+		textalign 1
+		textalignx 29
+		textaligny 21
+		forecolor UI_BUTTON_TEXT_COLOR
+		visible 1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; close cod2x_vid_restart_confirm; }
+	}
+}
 
 // Find Best Settings asks first - fpstune loads the map mp_toujane with bots (it leaves a server) and measures for about two
 // minutes; the game must not be touched meanwhile.
