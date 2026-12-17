@@ -92,7 +92,12 @@ struct editFieldDef_t {
 
 // List box of an item (itemDef_t::listBoxData)
 struct listBoxDef_t {
-    char field_0[0x40];
+    int32_t startPos;               // 0x0  the first row drawn
+    char field_4[0x20];
+    int32_t cursorPos;              // 0x24 the selected row, also in itemDef_t::cursorPos
+    char field_28[0x10];
+    float elementHeight;            // 0x38 "elementheight"
+    char field_3c[0x4];
     int32_t numColumns;             // 0x40 "columns"
     struct {
         int32_t pos;                // left side in the list
@@ -102,6 +107,7 @@ struct listBoxDef_t {
 };                                  // the end is not known
 
 // Item types (itemDef_t::type) of ui/menudef.h CoD2x uses
+#define ITEM_TYPE_BUTTON            1
 #define ITEM_TYPE_EDITFIELD         4       // the value of "dvar" is edited
 
 // The edit field of a menu being edited (Quake 3 g_editingField, g_editItem): set when the editing starts (click,
@@ -147,6 +153,8 @@ static_assert(offsetof(itemDef_t, dvarFlags) == 0x2d0, "itemDef_t::dvarFlags");
 static_assert(offsetof(itemDef_t, cursorPos) == 0x2dc, "itemDef_t::cursorPos");
 static_assert(offsetof(itemDef_t, typeData) == 0x2e0, "itemDef_t::typeData");
 static_assert(offsetof(itemDef_t, listBoxData) == 0x2ec, "itemDef_t::listBoxData");
+static_assert(offsetof(listBoxDef_t, cursorPos) == 0x24, "listBoxDef_t::cursorPos");
+static_assert(offsetof(listBoxDef_t, elementHeight) == 0x38, "listBoxDef_t::elementHeight");
 static_assert(offsetof(listBoxDef_t, columnInfo) == 0x44, "listBoxDef_t::columnInfo");
 static_assert(sizeof(itemDef_t) == 0x2f0, "itemDef_t");
 static_assert(offsetof(editFieldDef_t, maxChars) == 0x10, "editFieldDef_t::maxChars");
@@ -293,6 +301,16 @@ inline int Menus_OpenByName(const char* name, displayContextDef_t* dc) {
 // 0053bd30    void Item_RunScript(void* dc, void* item, char* script)
 inline void Item_RunScript(displayContextDef_t* dc, itemDef_t* item, const char* script) {
     ASM_CALL(RETURN_VOID, 0x0053bd30, 3, PUSH(dc), PUSH(item), PUSH(script));
+}
+
+/**
+ * A key for a list box: arrows, page up / down, home, end and the mouse wheel move the selected row and scroll the list, a
+ * click selects the row under the cursor. With force = 0 only when the list box has the focus and is under the cursor.
+ * Returns nonzero if the key was used.
+ */
+// 0053c9b0    int32_t Item_ListBox_HandleKey(void* item @ eax, void* dc, int32_t key, int32_t force)
+inline int Item_ListBox_HandleKey(itemDef_t* item, displayContextDef_t* dc, int key, int force) {
+    ASM_CALL_RETURN(int, 0x0053c9b0, 3, EAX(item), PUSH(dc), PUSH(key), PUSH(force));
 }
 
 /**

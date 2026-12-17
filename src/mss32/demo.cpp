@@ -495,8 +495,78 @@ void demo_init() {
     #endif
 }
 
+// A message of a demo file, also when it is unpacked. CL_ReadDemoMessage and CL_ParseServerMessage give it a buffer of
+// this size.
+#define DEMO_MAX_MSGLEN 0x20000
+
+/** MSG_ReadBitsCompress that stops at the end of the buffer. A damaged demo ends with an error in the main menu. */
+static int32_t demo_unpackMessage(const uint8_t* from, uint8_t* to, int32_t size)
+{
+    int32_t length = 0;
+    for (int32_t offset = 0; offset < size * 8; ) {
+        if (length >= DEMO_MAX_MSGLEN)
+            Com_Error(ERR_DROP, "Demo file is damaged: unpacked message is too long");
+
+        int32_t ch;
+        Huff_offsetReceive(msg_huffmanTree, &ch, from, &offset);
+        to[length++] = (uint8_t)ch;
+    }
+    return length;
+}
+
+// 00444050    int32_t MSG_ReadBitsCompress(uint8_t const* from @ eax, uint8_t* to, int32_t size)
+static int32_t MSG_ReadBitsCompress(const uint8_t* from, uint8_t* to, int32_t size)
+{
+    // CoD2x: the original does not check the size of the buffer, a message can be up to 4 times longer when unpacked
+    if (demo_isPlaying)
+        return demo_unpackMessage(from, to, size);
+    // CoD2x: End
+
+    // Call the original function
+    int32_t length;
+    ASM_CALL(RETURN(length), 0x00444050, 2, EAX(from), PUSH(to), PUSH(size));
+    return length;
+}
+
+static int32_t MSG_ReadBitsCompress_Win32(uint8_t* to, int32_t size)
+{
+    const uint8_t* from;
+    ASM( movr, from, "eax" );
+
+    return MSG_ReadBitsCompress(from, to, size);
+}
+
+// 00444410    int32_t MSG_ReadLong(struct msg* msg @ ecx)
+static int32_t demo_readReliableAcknowledge(msg_t* msg)
+{
+    // Call the original function
+    int32_t reliableAcknowledge = MSG_ReadLong(msg);
+
+    // CoD2x: CL_WritePacket goes from this number + 1 to the last command. INT32_MAX + 1 is the lowest number, the game
+    // would freeze for many seconds at the end of the demo. A too low number is ignored together with its message.
+    if (reliableAcknowledge == INT32_MAX)
+        return INT32_MIN;
+    // CoD2x: End
+
+    return reliableAcknowledge;
+}
+
+static int32_t demo_readReliableAcknowledge_Win32()
+{
+    msg_t* msg;
+    ASM( movr, msg, "ecx" );
+
+    return demo_readReliableAcknowledge(msg);
+}
+
 /** Called before the entry point is called. Used to patch the memory. */
 void demo_patch() {
+    // Size of a demo message: jle -> jbe. A negative size is then too large too and ends with the same error. Without it
+    // the rest of a demo in an .iwd file is read over the memory behind the buffer.
+    patch_byte(0x0040c661, 0x76);
+    patch_call(0x0040c6c9, (unsigned int)&demo_readReliableAcknowledge_Win32); // in CL_ReadDemoMessage
+    patch_call(0x0041448a, (unsigned int)&MSG_ReadBitsCompress_Win32); // in CL_ParseServerMessage
+
     patch_int32(0x004346b1 + 1, (int32_t)&cmd_quit);
     patch_int32(0x00411430 + 1, (int32_t)&cmd_StopRecord);
     patch_call(0x0040cd2e, (unsigned int)&cmd_StopRecord_onDisconnect);

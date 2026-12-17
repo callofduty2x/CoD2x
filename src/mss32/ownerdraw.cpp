@@ -11,6 +11,8 @@
  *   ownerdraw 406   Information about the row under the cursor in the options ownerdraw_options_info.cpp
  *   ownerdraw 407   Preview of the teammates settings in the options menu    ownerdraw_teammates_preview.cpp
  *   ownerdraw 408   Preview of the player name in the options menu           ownerdraw_name_preview.cpp
+ *   ownerdraw 409   Details of the selected demo in the menu Demos           demo_browser.cpp
+ *   ownerdraw 410   Text of the popups of the menu Demos                     demo_browser.cpp
  *
  * 501 ..: universal items, also for the menus of mods (they take their content from the dvar of the item)
  *   ownerdraw 501   Markdown text, scrolled, with links                      ownerdraw_text_md.cpp
@@ -29,6 +31,7 @@
 #include <stdlib.h>
 
 #include "shared.h"
+#include "demo_browser.h"
 #include "drawing.h"
 #include "editfield.h"
 #include "ownerdraw_announcements.h"
@@ -119,6 +122,8 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
         case UI_OWNERDRAW_COD2X_OPTIONS_INFO:   ownerdraw_options_info_draw(draw); return;
         case UI_OWNERDRAW_COD2X_TEAMMATES_PREVIEW: ownerdraw_teammates_preview_draw(draw); return;
         case UI_OWNERDRAW_COD2X_NAME_PREVIEW:   ownerdraw_name_preview_draw(draw); return;
+        case UI_OWNERDRAW_COD2X_DEMO_DETAILS:   demo_browser_drawDetails(draw); return;
+        case UI_OWNERDRAW_COD2X_DEMO_POPUP:     demo_browser_drawPopup(draw); return;
         case UI_OWNERDRAW_COD2X_TEXT_MD:        ownerdraw_text_md_itemDraw(draw); return;
         case UI_OWNERDRAW_COD2X_WEB_IMAGE:      ownerdraw_web_image_draw(draw); return;
         case UI_OWNERDRAW_COD2X_COLOR_BOX:      ownerdraw_color_picker_drawBox(draw); return;
@@ -167,6 +172,7 @@ void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
     used |= ownerdraw_release_notes_handleKey(menu, key, down);
     used |= ownerdraw_color_picker_handleKey(menu, key, down);
     used |= ownerdraw_reset_handleKey(menu, key, down);
+    used |= demo_browser_handleKey(menu, key, down);
     if (used)
         return NULL;
     // CoD2x: End

@@ -19,7 +19,7 @@
  * server and the list draws as much as fits into the column. serverInfo_t can not be longer, the engine saves the lists
  * into a file: a server loaded from it has the 31 bytes until it answers.
  *
- * The encoding of a name is not known, server_browser_getDisplayName guesses it: UTF-8, else Cyrillic (cp1251) or Latin.
+ * The encoding of a name is not known, server_browser_convertName guesses it: UTF-8, else Cyrillic (cp1251) or Latin.
  *
  * Bots
  * The column of the players shows "8 (12) / 64" - 8 players, 12 bots - like the web page of the master server
@@ -43,13 +43,13 @@
 #include "shared.h"
 #include "charset.h"
 #include "chat.h"
+#include "demo_browser.h"
 #include "drawing.h"
 #include "language.h"
+#include "text.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_menu.h"
-
-#define SERVER_BROWSER_TEXT_MAX     512
 
 #define FEEDER_SERVERS              2       // feeder of the list (ui/menudef.h)
 #define COLUMN_HOSTNAME             2       // columns of the list
@@ -288,24 +288,9 @@ static UINT server_browser_getCodePage(const char* name)
     return codePage == 1251 ? 1252 : codePage;
 }
 
-/** The whole name of the server in the encoding of the texts. */
-static std::string server_browser_getDisplayName(const serverInfo_t* server)
+/** A name of an unknown encoding (a server, a player) in the encoding of the texts. */
+std::string server_browser_convertName(const std::string& name)
 {
-    std::string name;
-    const serverDetails_t* details = server_browser_getDetails(server->adr);
-    if (details) {
-        name = details->hostName;
-    } else {
-        // Only the 31 bytes, without a UTF-8 character or a code the end cut
-        name.assign(server->hostName, strnlen(server->hostName, sizeof(server->hostName)));
-        for (size_t i = name.length() > 3 ? name.length() - 3 : 0; i < name.length(); i++) {
-            if (shared_isCutUtf8((const uint8_t*)name.c_str() + i))
-                name.resize(i);
-        }
-        while (!name.empty() && name.back() == '^')
-            name.pop_back();
-    }
-
     char converted[SERVER_BROWSER_TEXT_MAX];
     if (shared_isUtf8(name.c_str())) {
         // The asian languages and thai have the texts in their code page
@@ -323,8 +308,28 @@ static std::string server_browser_getDisplayName(const serverInfo_t* server)
     return name;
 }
 
+/** The whole name of the server in the encoding of the texts. */
+static std::string server_browser_getDisplayName(const serverInfo_t* server)
+{
+    std::string name;
+    const serverDetails_t* details = server_browser_getDetails(server->adr);
+    if (details) {
+        name = details->hostName;
+    } else {
+        // Only the 31 bytes, without a UTF-8 character or a code the end cut
+        name.assign(server->hostName, strnlen(server->hostName, sizeof(server->hostName)));
+        for (size_t i = name.length() > 3 ? name.length() - 3 : 0; i < name.length(); i++) {
+            if (shared_isCutUtf8((const uint8_t*)name.c_str() + i))
+                name.resize(i);
+        }
+        while (!name.empty() && name.back() == '^')
+            name.pop_back();
+    }
+    return server_browser_convertName(name);
+}
+
 /** Cuts the text to the width (units of the menu), a text that is longer ends with "...". */
-static void server_browser_fitText(std::string& text, float width, fontHandle_t* font, float scale)
+void server_browser_fitText(std::string& text, float width, fontHandle_t* font, float scale)
 {
     if (UI_TextWidth(text.c_str(), 0, font, scale) <= width)
         return;
@@ -376,6 +381,7 @@ static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
 
     // CoD2x: UI_FeederItemText needs the width of the column and the font
     server_browser_listBox = NULL;
+    text_setLiteral(false); // set for the last drawn text of the list of demos
 
     // The selected server moved to another row: the original function moves the highlighted row and scrolls the list with
     // it (sub_537a60), but not when the row is scrolled out of the view
@@ -387,6 +393,13 @@ static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
 // 00537600    char* UI_FeederItemText(int32_t column @ eax, int32_t index @ ecx, float feederID, void** handle)
 static const char* UI_FeederItemText(int column, int index, float feederID, void** handle)
 {
+    // CoD2x: the list of demos
+    if (feederID == FEEDER_DEMOS) {
+        *handle = NULL;
+        return demo_browser_itemText(server_browser_listBox, column, index);
+    }
+    // CoD2x: End
+
     // Call the original function
     const char* text;
     ASM_CALL(RETURN(text), 0x00537600, 2, EAX(column), ECX(index), PUSH(feederID), PUSH(handle));
@@ -442,7 +455,7 @@ static const char* UI_FeederItemText_Win32(float feederID, void** handle)
 // ======================================================================================================
 
 /** The text without the text codes (^1, $1, ...) and in lower case, letters of all languages. */
-static void server_browser_normalize(const char* text, wchar_t* out, int size)
+void server_browser_normalize(const char* text, wchar_t* out, int size)
 {
     char stripped[SERVER_BROWSER_TEXT_MAX];
     strip_text_codes(text, stripped, sizeof(stripped));
@@ -463,7 +476,7 @@ static void server_browser_normalize(const char* text, wchar_t* out, int size)
 }
 
 /** True if the text contains the filter (already normalized). */
-static bool server_browser_contains(const char* text, const wchar_t* filter)
+bool server_browser_contains(const char* text, const wchar_t* filter)
 {
     wchar_t normalized[SERVER_BROWSER_TEXT_MAX];
     server_browser_normalize(text, normalized, SERVER_BROWSER_TEXT_MAX);

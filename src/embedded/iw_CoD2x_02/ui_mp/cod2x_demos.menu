@@ -1,0 +1,362 @@
+// CoD2x: menu Demos - the recorded demos, opened from the main menu (demo_browser.cpp). Included by ui_mp/main.menu.
+// The buttons run the command demo_browser. The same layout as Join Server: the list with a header that sorts it, the
+// bottom bar with the buttons; under the list the details of the selected demo.
+// The rules of the macros of the menu files are in ui_mp/cod2x_options.h.
+
+#define DEMOS_TEXTSCALE			.25
+#define DEMOS_FEEDER			50		// FEEDER_DEMOS
+#define DEMOS_HEADER_COLOR		.35 .4 .2 .4
+#define DEMOS_SORTED_COLOR		.1 .2 .37 1
+#define DEMOS_LINE_COLOR		.5 .5 .5 .5
+
+// Header of a column and its outline over the list; while the list is sorted by it, both are lit
+#define DEMOS_COLUMN(pName, pLit, pText, pNumber, pCommand, pX, pWidth) \
+	itemDef \
+	{ \
+		name pName \
+		style WINDOW_STYLE_FILLED \
+		rect pX 80 pWidth 213 0 0 \
+		border 1 \
+		bordercolor DEMOS_LINE_COLOR \
+		backcolor 0 0 0 0 \
+		visible 1 \
+		decoration \
+	} \
+	itemDef \
+	{ \
+		name pLit \
+		style WINDOW_STYLE_FILLED \
+		rect pX 65 pWidth 228 0 0 \
+		backcolor 0 0 .4 .15 \
+		visible 1 \
+		dvarTest "ui_demoBrowserSort" \
+		showDvar { pNumber } \
+		decoration \
+	} \
+	itemDef \
+	{ \
+		name pLit \
+		style WINDOW_STYLE_FILLED \
+		rect pX 65 pWidth 15 0 0 \
+		backcolor DEMOS_SORTED_COLOR \
+		visible 1 \
+		dvarTest "ui_demoBrowserSort" \
+		showDvar { pNumber } \
+		decoration \
+	} \
+	itemDef \
+	{ \
+		name pName \
+		text pText \
+		type ITEM_TYPE_BUTTON \
+		textfont UI_FONT_NORMAL \
+		textscale DEMOS_TEXTSCALE \
+		style WINDOW_STYLE_FILLED \
+		rect pX 65 pWidth 15 0 0 \
+		border 1 \
+		bordercolor .1 .1 .1 .25 \
+		backcolor DEMOS_HEADER_COLOR \
+		textalign ITEM_ALIGN_LEFT \
+		textalignx 4 \
+		textaligny 11 \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		mouseEnter { setitemcolor pName bordercolor 1 1 1 1; play "mouse_over"; } \
+		mouseExit { setitemcolor pName bordercolor DEMOS_LINE_COLOR; } \
+		action { play "mouse_click"; exec pCommand; } \
+	}
+
+// Button of the bottom bar
+#define DEMOS_BUTTON(pName, pText, pX, pWidth, pCenter, pAction) \
+	itemDef \
+	{ \
+		name pName \
+		text pText \
+		type ITEM_TYPE_BUTTON \
+		textfont UI_FONT_NORMAL \
+		textscale DEMOS_TEXTSCALE \
+		textstyle UI_BUTTON_TEXT_STYLE \
+		style UI_BUTTON_STYLE \
+		rect pX 420 pWidth 14 0 0 \
+		textalign ITEM_ALIGN_CENTER \
+		textalignx pCenter \
+		textaligny 11 \
+		backcolor UI_BUTTON_BACK_COLOR \
+		forecolor UI_BUTTON_TEXT_COLOR \
+		visible 1 \
+		mouseEnter { play "mouse_over"; } \
+		action { play "mouse_click"; pAction } \
+	}
+
+// Popup with a text (ownerdraw 410: the question or message and the name of the demo); it ends with "}"
+#define DEMOS_POPUP(pName, pHeight) \
+	menuDef \
+	{ \
+		name pName \
+		visible 0 \
+		fullscreen 0 \
+		rect 160 180 320 pHeight 0 0 \
+		focusColor GLOBAL_FOCUSED_COLOR \
+		style WINDOW_STYLE_FILLED \
+		border 1 \
+		bordercolor .5 .5 .5 .5 \
+		backcolor .05 .07 .05 .97 \
+		popup
+
+#define DEMOS_POPUP_TEXT \
+	itemDef \
+	{ \
+		ownerdraw 410 \
+		rect 10 12 300 60 0 0 \
+		textfont UI_FONT_NORMAL \
+		textscale DEMOS_TEXTSCALE \
+		textstyle ITEM_TEXTSTYLE_SHADOWED \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		decoration \
+	}
+
+#define DEMOS_POPUP_BUTTON(pText, pX, pY, pAction) \
+	itemDef \
+	{ \
+		text pText \
+		type ITEM_TYPE_BUTTON \
+		textfont UI_FONT_NORMAL \
+		textscale .3 \
+		textstyle UI_BUTTON_TEXT_STYLE \
+		style UI_BUTTON_STYLE \
+		rect pX pY 90 20 0 0 \
+		textalign ITEM_ALIGN_CENTER \
+		textalignx 45 \
+		textaligny 15 \
+		backcolor UI_BUTTON_BACK_COLOR \
+		forecolor UI_BUTTON_TEXT_COLOR \
+		visible 1 \
+		mouseEnter { play "mouse_over"; } \
+		action { play "mouse_click"; pAction } \
+	}
+
+	menuDef
+	{
+		name			"cod2x_demos"
+		fullScreen		0
+		rect			0 0 640 480
+		focusColor		GLOBAL_FOCUSED_COLOR
+		style			1
+
+		onOpen
+		{
+			setdvar ui_background "background_american_w";
+			setdvar ui_logo_show "0";
+			setdvar ui_version_show "0";
+			setdvar ui_separator_show "0";
+			setdvar ui_background_gradient_show "0";
+		}
+		onESC
+		{
+			close cod2x_demos;
+			open main_text;
+		}
+
+		itemDef
+		{
+			name		window
+			style		WINDOW_STYLE_FILLED
+			rect		9 65 620 350
+			backcolor	0 0 0 .6
+			visible		1
+			decoration
+		}
+		itemDef
+		{
+			type		ITEM_TYPE_TEXT
+			origin		HEADER_ORIGIN
+			forecolor	1 1 1 1
+			text		"@COD2X_DEMOS"
+			textfont	UI_FONT_NORMAL
+			textscale	HEADER_SIZE
+			visible		1
+			decoration
+		}
+
+		// Search: demos with the text in the name of the file, the map, the player or the server
+		itemDef
+		{
+			name		demos_search
+			type		ITEM_TYPE_EDITFIELD
+			text		"@COD2X_SEARCH"
+			dvar		"ui_demoBrowserFilterText"
+			maxChars	32
+			maxPaintChars 18
+			rect		220 44 185 15
+			textalign	ITEM_ALIGN_LEFT
+			textalignx	2
+			textaligny	12
+			textstyle	3
+			textfont	UI_FONT_NORMAL
+			textscale	DEMOS_TEXTSCALE
+			style		WINDOW_STYLE_FILLED
+			border		1
+			bordercolor	DEMOS_LINE_COLOR
+			backcolor	0 0 0 .6
+			forecolor	1 1 1 1
+			visible		1
+			mouseEnter { play "mouse_over"; }
+			action { play "mouse_click"; }
+		}
+		itemDef
+		{
+			name		demos_search_clear
+			type		ITEM_TYPE_BUTTON
+			text		"X"
+			rect		405 44 15 15
+			textalign	ITEM_ALIGN_CENTER
+			textalignx	7
+			textaligny	12
+			textstyle	3
+			textfont	UI_FONT_NORMAL
+			textscale	DEMOS_TEXTSCALE
+			style		WINDOW_STYLE_FILLED
+			border		1
+			bordercolor	DEMOS_LINE_COLOR
+			backcolor	0 0 0 .6
+			forecolor	1 1 1 1
+			visible		1
+			mouseEnter { play "mouse_over"; }
+			action { play "mouse_click"; setdvar ui_demoBrowserFilterText ""; }
+		}
+
+		// Number of the demos
+		itemDef
+		{
+			dvar		"ui_demoBrowserStatus"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	3
+			rect		624 44 0 15
+			textalign	ITEM_ALIGN_RIGHT
+			textalignx	0
+			textaligny	12
+			textfont	UI_FONT_NORMAL
+			textscale	DEMOS_TEXTSCALE
+			forecolor	.8 .8 .8 1
+			visible		1
+			decoration
+		}
+
+		// The numbers are demoColumn_e
+		DEMOS_COLUMN(demos_column_name, demos_lit_name, "@MENU_NAME", "0", "demo_browser sort 0", 10, 180)
+		DEMOS_COLUMN(demos_column_map, demos_lit_map, "@COD2X_DEMOS_MAP", "1", "demo_browser sort 1", 190, 90)
+		DEMOS_COLUMN(demos_column_player, demos_lit_player, "@COD2X_DEMOS_PLAYER", "2", "demo_browser sort 2", 280, 95)
+		DEMOS_COLUMN(demos_column_server, demos_lit_server, "@COD2X_DEMOS_SERVER", "3", "demo_browser sort 3", 375, 100)
+		DEMOS_COLUMN(demos_column_date, demos_lit_date, "@MENU_DATE", "4", "demo_browser sort 4", 475, 96)
+		DEMOS_COLUMN(demos_column_length, demos_lit_length, "@COD2X_DEMOS_LENGTH", "5", "demo_browser sort 5", 571, 41)
+
+		itemDef
+		{
+			name		demos_list
+			type		ITEM_TYPE_LISTBOX
+			style		WINDOW_STYLE_FILLED
+			rect		9 80 620 212
+			elementwidth 120
+			elementheight 15
+			elementtype	LISTBOX_TEXT
+			feeder		DEMOS_FEEDER
+			textfont	UI_FONT_NORMAL
+			textscale	DEMOS_TEXTSCALE
+			textalign	1
+			textalignx	1
+			textaligny	-1
+			forecolor	1 1 1 1
+			backcolor	0 0 0 0
+			outlinecolor .19 .3 .2 .45
+			visible		1
+			// number	x (from the list), width, characters: the texts are cut to the width
+			columns	6	1	180	255
+						181	90	255
+						271	95	255
+						366	100	255
+						466	96	255
+						562	46	255
+			doubleClick { play "mouse_click"; exec "demo_browser play"; }
+		}
+
+		// Details of the selected demo
+		itemDef
+		{
+			name		demos_details
+			ownerdraw	409 // UI_OWNERDRAW_COD2X_DEMO_DETAILS
+			rect		9 294 620 120
+			textalignx	6	// the space around the picture and the texts
+			textaligny	6
+			textfont	UI_FONT_NORMAL
+			textscale	.22
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			forecolor	1 1 1 1
+			visible		1
+			decoration
+		}
+
+		DEMOS_BUTTON(demos_back, "@MENU_BACK", 14, 80, 40, close cod2x_demos; open main_text;)
+		DEMOS_BUTTON(demos_folder, "@COD2X_DEMOS_OPEN_FOLDER", 100, 120, 60, exec "demo_browser folder";)
+		DEMOS_BUTTON(demos_refresh, "@MENU_REFRESH", 226, 90, 45, exec "demo_browser refresh";)
+		DEMOS_BUTTON(demos_rename, "@COD2X_DEMOS_RENAME", 322, 100, 50, exec "demo_browser rename";)
+		DEMOS_BUTTON(demos_delete, "@MENU_DELETE", 428, 90, 45, exec "demo_browser delete";)
+		DEMOS_BUTTON(demos_play, "@COD2X_DEMOS_PLAY", 530, 96, 48, exec "demo_browser play";)
+	}
+
+	DEMOS_POPUP(cod2x_demos_confirm, 110)
+		onESC { close cod2x_demos_confirm; }
+		DEMOS_POPUP_TEXT
+		DEMOS_POPUP_BUTTON("@MENU_YES", 60, 82, exec "demo_browser yes";)
+		DEMOS_POPUP_BUTTON("@MENU_NO", 170, 82, close cod2x_demos_confirm;)
+	}
+
+	DEMOS_POPUP(cod2x_demos_message, 110)
+		onESC { close cod2x_demos_message; }
+		DEMOS_POPUP_TEXT
+		DEMOS_POPUP_BUTTON("@MENU_OK", 115, 82, close cod2x_demos_message;)
+	}
+
+	DEMOS_POPUP(cod2x_demos_rename, 90)
+		onESC { close cod2x_demos_rename; }
+		itemDef
+		{
+			text		"@COD2X_DEMOS_NEW_NAME"
+			style		WINDOW_STYLE_EMPTY
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		10 8 300 15
+			textalign	ITEM_ALIGN_LEFT
+			textalignx	0
+			textaligny	12
+			textfont	UI_FONT_NORMAL
+			textscale	DEMOS_TEXTSCALE
+			forecolor	1 1 1 1
+			visible		1
+			decoration
+		}
+		itemDef
+		{
+			name		demos_newname
+			type		ITEM_TYPE_EDITFIELD
+			dvar		"ui_demoBrowserName"
+			text		" "	// without a text the value is drawn also as the label
+			maxChars	120
+			maxPaintChars 44
+			rect		10 28 300 16
+			textalign	ITEM_ALIGN_LEFT
+			textalignx	2
+			textaligny	12
+			textstyle	3
+			textfont	UI_FONT_NORMAL
+			textscale	DEMOS_TEXTSCALE
+			style		WINDOW_STYLE_FILLED
+			border		1
+			bordercolor	DEMOS_LINE_COLOR
+			backcolor	0 0 0 .6
+			forecolor	1 1 1 1
+			visible		1
+		}
+		DEMOS_POPUP_BUTTON("@MENU_OK", 60, 60, exec "demo_browser rename_ok";)
+		DEMOS_POPUP_BUTTON("@MENU_CANCEL", 170, 60, close cod2x_demos_rename;)
+	}
+// CoD2x: End

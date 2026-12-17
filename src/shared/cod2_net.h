@@ -241,6 +241,14 @@ inline char* MSG_ReadString(msg_t* msg) {
     ASM_CALL(RETURN(ret), 0x00444480, 0, EDX(msg));
     return ret;
 }
+
+#define msg_huffmanTree (*((void**)0x00c7dad4)) // root of the tree the messages are unpacked with (MSG_InitHuffman)
+
+// Reads one Huffman code of fin from the bit *offset and moves *offset behind it. ch is the byte of the code.
+// 0043cec0    void Huff_offsetReceive(void* node @ eax, int32_t* ch, uint8_t const* fin @ edi, int32_t* offset @ ebx)
+inline void Huff_offsetReceive(void* node, int32_t* ch, const uint8_t* fin, int32_t* offset) {
+    ASM_CALL(RETURN_VOID, 0x0043cec0, 1, EAX(node), PUSH(ch), EDI(fin), EBX(offset));
+}
 #endif
 
 #endif

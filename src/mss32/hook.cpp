@@ -54,6 +54,7 @@
 #include "error.h"
 #include "downloading.h"
 #include "demo.h"
+#include "demo_browser.h"
 #include "vmix.h"
 #include "debug.h"
 #include "debug_pipe.h"
@@ -135,6 +136,7 @@ void hook_Com_Frame()
             weapons_unload();
             radar_unload();
             demo_unload();
+            demo_browser_unload();
             text_unload();
             renderer_unload();      // first of the renderer modules - waits for the render thread and removes the hooks
             xray_unload();
@@ -165,6 +167,7 @@ void hook_Com_Frame()
         competitive_frame();
         cgame_frame();
         server_browser_frame();
+        demo_browser_frame();
         menu_background_frame();
         xray_frame();
         lagometer_frame();
@@ -301,6 +304,7 @@ void hook_CL_Init() {
     menu_background_init();
     ownerdraw_color_picker_init();
     demo_init();
+    demo_browser_init();
     vmix_init();
     xray_init();
     lagometer_init();
@@ -430,6 +434,7 @@ bool hook_patch() {
     updater_patch();
     master_server_patch();
     server_browser_patch();
+    demo_browser_patch();
     downloading_patch();
     drawing_patch();
     head_patch();

@@ -163,6 +163,9 @@ It focuses on fixing bugs and adding new features to the game.
   - cvar `ui_browserFilterText` holds the search text
 - Server names in the server browser are shown whole, as much as fits into the column (vanilla cuts them to 19 bytes, color codes included), in the right letters for UTF-8, Cyrillic and Central European names
 - Bots are counted separately in the server browser, like on [master.cod2x.me](https://master.cod2x.me/): `8 (12) / 64` is 8 players and 12 bots; the list is sorted by the players without the bots
+- Menu Demos in the main menu - list of the recorded demos from `main/demos` and from the folders of mods, also in subfolders, the newest first: name, map, player who recorded it, server, date and length
+  - a click on a column sorts the list, the search field looks in all the names; the details show also the picture of the map, game type, number of players, IWD files, mod and size
+  - Play (also double click or Enter), Rename, Delete (to the Recycle Bin), Open Folder, Refresh; a demo of a mod is played with the files of the mod (`fs_game`), after the playback the list is opened again
 - New commands `/increase` and `/decrease` to increase or decrease the value of a cvar
 - Reversed function for third person, added new cvar `cg_thirdPersonMode 1` that rotates directly around player without collision with the world
 - Stable FPS - settings of the game process (saved in the config, also in the menu Graphics -> Performance)

@@ -105,6 +105,15 @@ struct searchpath_t {
 // Number of the buffers of FS_ReadFile that are not freed yet (FS_ReadFile +1, FS_FreeFile -1)
 #define fs_loadStack                    (*((int32_t*)0x00b1b6d4))
 
+// Opens the file for reading, the first one of the search path wins. file NULL: only looks for it, returns 1 if it
+// exists and -1 if not. Else returns its size (-1 = not found, file 0). uniqueFILE 1 = own handle of an IWD.
+// 00422700    int32_t FS_FOpenFileRead(char* qpath, int32_t* file @ ebx, int32_t uniqueFILE, int32_t thread)
+inline int FS_FOpenFileRead(const char* qpath, int32_t* file, int32_t uniqueFILE, int32_t thread) {
+    int ret;
+    ASM_CALL(RETURN(ret), 0x00422700, 3, PUSH(qpath), EBX(file), PUSH(uniqueFILE), PUSH(thread));
+    return ret;
+}
+
 // Allocates temporary memory, the buffer of FS_ReadFile (freed by FS_FreeFile). While the hunk is in use the memory is
 // a stack: the buffers must be freed in the reverse order they were allocated. Too much temporary memory ends with
 // an error (ERR_DROP).
