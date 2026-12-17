@@ -17,10 +17,14 @@
  *
  * CoD2x: soundloopdvar sets the soundloop of the menu like soundloop does (MenuParse_soundLoop 00543fd0: menuDef_t::soundName)
  * and keeps the alias with its dvar. All three copies of UI_PlayLocalSoundAliasByName pick the alias with
- * Com_PickSoundAliasFromList: an alias of soundloopdvar is played with the volume of the alias times the value of the dvar - as a
+ * Com_PickSoundAliasFromList: the soundloopdvar of a menu is played with the volume of the alias times the value of the dvar - as a
  * copy of the alias with the volume range scaled (the copy keeps the name pointer, so the playing loop is still the same sound
  * for 0044d180). Value 0 = the alias is not picked, nothing is played and the playing loop is stopped. A change of the dvar
  * applies at once. A dvar that does not exist = 1.
+ *
+ * Only the menu with soundloopdvar gets the dvar, not the alias: the menus of a mod can play the same alias with soundloop (many
+ * mods have the main.menu of the game). menuDef_t::soundName of a soundloopdvar points to the name in menu_soundloopdvars, the one
+ * of a soundloop to the string pool, so the pointer says which keyword the menu has - also after the menus are loaded again.
  *
  * CoD2x registers snd_volumeMainMenu (0 .. 1, default 0 = no music) for the music of ui_mp/main.menu.
  */
@@ -53,32 +57,33 @@ static menu_soundloopdvar_t menu_soundloopdvars[MENU_SOUNDLOOPDVAR_MAX];
 static dvar_t* snd_volumeMainMenu = NULL;   // 0 .. 1, the volume of the music of the main menu (soundloopdvar of ui_mp/main.menu)
 
 
-/** The soundloopdvar of an alias, NULL if it has none. */
-static menu_soundloopdvar_t* menu_soundloopdvar_find(const char* alias)
+/** The soundloopdvar of a menu by its menuDef_t::soundName (the pointer, not the text), NULL if the menu has a soundloop. */
+static menu_soundloopdvar_t* menu_soundloopdvar_find(const char* soundName)
 {
     for (int i = 0; i < MENU_SOUNDLOOPDVAR_MAX; i++) {
-        if (menu_soundloopdvars[i].alias[0] && Q_stricmp(menu_soundloopdvars[i].alias, alias) == 0)
+        if (menu_soundloopdvars[i].alias == soundName)
             return &menu_soundloopdvars[i];
     }
     return NULL;
 }
 
-/** Adds the soundloopdvar of an alias, or changes its dvar (the same alias in another menu = the dvar of the last one). */
-static void menu_soundloopdvar_add(const char* alias, const char* dvar)
+/** Adds the alias with its dvar (menus with the same pair share it) and returns the menuDef_t::soundName for it. */
+static const char* menu_soundloopdvar_add(const char* alias, const char* dvar)
 {
-    menu_soundloopdvar_t* soundloopdvar = menu_soundloopdvar_find(alias);
-    for (int i = 0; soundloopdvar == NULL && i < MENU_SOUNDLOOPDVAR_MAX; i++) {
-        if (menu_soundloopdvars[i].alias[0] == '\0')
-            soundloopdvar = &menu_soundloopdvars[i];
+    if (strlen(alias) < MENU_SOUNDLOOPDVAR_NAME && strlen(dvar) < MENU_SOUNDLOOPDVAR_NAME) {
+        for (int i = 0; i < MENU_SOUNDLOOPDVAR_MAX; i++) {
+            menu_soundloopdvar_t* soundloopdvar = &menu_soundloopdvars[i];
+            if (soundloopdvar->alias[0] == '\0') {
+                strcpy(soundloopdvar->alias, alias);
+                strcpy(soundloopdvar->dvar, dvar);
+                return soundloopdvar->alias;
+            }
+            if (Q_stricmp(soundloopdvar->alias, alias) == 0 && Q_stricmp(soundloopdvar->dvar, dvar) == 0)
+                return soundloopdvar->alias;
+        }
     }
-    if (soundloopdvar == NULL) {
-        Com_Printf("^3Warning: too many aliases of soundloopdvar, \"%s\" is played without its dvar\n", alias);
-        return;
-    }
-    strncpy(soundloopdvar->alias, alias, sizeof(soundloopdvar->alias) - 1);
-    soundloopdvar->alias[sizeof(soundloopdvar->alias) - 1] = '\0';
-    strncpy(soundloopdvar->dvar, dvar, sizeof(soundloopdvar->dvar) - 1);
-    soundloopdvar->dvar[sizeof(soundloopdvar->dvar) - 1] = '\0';
+    Com_Printf("^3Warning: too many or too long soundloopdvar, \"%s\" is played without its dvar\n", alias);
+    return String_Alloc(alias);
 }
 
 /** The volume of a soundloopdvar: the value of its dvar (float, int, bool or a number in a string), 1 if the dvar does not exist. */
@@ -116,19 +121,35 @@ static int menu_soundloopdvar_parse(menuDef_t* menu, int handle)
     if (alias.string[0] == '\0')
         return 1;
 
-    menu->soundName = String_Alloc(alias.string);
-    menu_soundloopdvar_add(alias.string, dvar.string);
+    menu->soundName = menu_soundloopdvar_add(alias.string, dvar.string);
     return 1;
 }
 
 static keywordHash_t menu_soundloopdvar_keyword = { "soundloopdvar", menu_soundloopdvar_parse, NULL };
 
 
-// 0042e6b0    void* Com_PickSoundAliasFromList(void* aliasList @ edi)
-static snd_alias_t* Com_PickSoundAliasFromList(snd_alias_list_t* aliasList)
+// The name of the last Com_FindSoundAlias of a menu, for the Com_PickSoundAliasFromList right after it
+static const char* menu_soundloopdvar_soundName = NULL;
+
+// 0042df80    void* Com_FindSoundAlias(char* name)
+static snd_alias_list_t* Com_FindSoundAlias(const char* name)
 {
-    // CoD2x: the volume of an alias of soundloopdvar, 0 = not played
-    menu_soundloopdvar_t* soundloopdvar = (aliasList && aliasList->aliasName) ? menu_soundloopdvar_find(aliasList->aliasName) : NULL;
+    // CoD2x: the pick gets only the list, which does not say the menu
+    menu_soundloopdvar_soundName = name;
+    // CoD2x: End
+
+    // Call the original function
+    snd_alias_list_t* aliasList;
+    ASM_CALL(RETURN(aliasList), 0x0042df80, 1, PUSH(name));
+    return aliasList;
+}
+
+// 0042e6b0    void* Com_PickSoundAliasFromList(void* aliasList @ edi)
+// soundName is menuDef_t::soundName of the menu
+static snd_alias_t* Com_PickSoundAliasFromList(snd_alias_list_t* aliasList, const char* soundName)
+{
+    // CoD2x: the volume of a soundloopdvar, 0 = not played
+    menu_soundloopdvar_t* soundloopdvar = menu_soundloopdvar_find(soundName);
     float volume = soundloopdvar ? menu_soundloopdvar_getVolume(soundloopdvar) : 1.0f;
     if (volume <= 0.0f)
         return NULL;
@@ -156,7 +177,18 @@ static snd_alias_t* Com_PickSoundAliasFromList_Win32()
     snd_alias_list_t* aliasList;
     ASM( movr, aliasList, "edi" );
 
-    return Com_PickSoundAliasFromList(aliasList);
+    return Com_PickSoundAliasFromList(aliasList, menu_soundloopdvar_soundName);
+}
+
+// The call in Menu_PaintAll, where Com_FindSoundAlias is inlined: the menu is in esi
+static snd_alias_t* Com_PickSoundAliasFromList_Menu_PaintAll_Win32()
+{
+    snd_alias_list_t* aliasList;
+    menuDef_t* menu;
+    ASM( movr, aliasList, "edi" );
+    ASM( movr, menu, "esi" );
+
+    return Com_PickSoundAliasFromList(aliasList, menu->soundName);
 }
 
 
@@ -171,7 +203,9 @@ void menu_soundloopdvar_patch()
 {
     menu_keyword_add(&menu_soundloopdvar_keyword);
 
-    patch_call(0x004159c0, (unsigned int)Com_PickSoundAliasFromList_Win32);  // UI_PlayLocalSoundAliasByName (004159b0) - the soundloop of Menu_Paint and the first loop of Menu_PaintAll
-    patch_call(0x0053e598, (unsigned int)Com_PickSoundAliasFromList_Win32);  // Menus_Open (0053e4e0, inlined UI_PlayLocalSoundAliasByName) - the soundloop when the menu is opened
-    patch_call(0x00542ae3, (unsigned int)Com_PickSoundAliasFromList_Win32);  // Menu_PaintAll (00542740, inlined UI_PlayLocalSoundAliasByName) - the soundloop of the open menus
+    patch_call(0x004159b6, (unsigned int)Com_FindSoundAlias);                // UI_PlayLocalSoundAliasByName (004159b0) - the soundloop of Menu_Paint and the first loop of Menu_PaintAll
+    patch_call(0x004159c0, (unsigned int)Com_PickSoundAliasFromList_Win32);
+    patch_call(0x0053e58e, (unsigned int)Com_FindSoundAlias);                // Menus_Open (0053e4e0, inlined UI_PlayLocalSoundAliasByName) - the soundloop when the menu is opened
+    patch_call(0x0053e598, (unsigned int)Com_PickSoundAliasFromList_Win32);
+    patch_call(0x00542ae3, (unsigned int)Com_PickSoundAliasFromList_Menu_PaintAll_Win32);  // Menu_PaintAll (00542740, inlined UI_PlayLocalSoundAliasByName) - the soundloop of the open menus
 }
