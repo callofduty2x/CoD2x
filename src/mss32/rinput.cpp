@@ -285,7 +285,8 @@ void rinput_mouse_loop() {
 
         // Get current time
         LONGLONG now = qpc_getTicks();
-        long elapsedTime = qpc_ticksToMsec(now - lastUpdateTime);
+        // 64 bit: the first difference is the whole uptime of Windows, it does not fit in a long after 24.8 days
+        LONGLONG elapsedTime = qpc_ticksToMsec(now - lastUpdateTime);
 
         // Check if 100ms have passed
         if (elapsedTime >= 100) {
