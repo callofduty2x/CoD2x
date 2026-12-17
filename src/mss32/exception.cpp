@@ -727,7 +727,7 @@ static LONG exception_handleCrash(EXCEPTION_POINTERS* pExceptionInfo, DWORD cras
     if (wantRestart) {
         exception_stage = "restart";
         // Relaunch the game with the same command-line arguments
-        char cmdLine[MAX_PATH * 2];
+        char cmdLine[sizeof(EXE_PATH) + sizeof(EXE_COMMAND_LINE) + 4]; // + quotes and space
         snprintf(cmdLine, sizeof(cmdLine), "\"%s\" %s", EXE_PATH, EXE_COMMAND_LINE);
         STARTUPINFOA startInfo = {};
         startInfo.cb = sizeof(startInfo);
@@ -1124,7 +1124,7 @@ static void exception_writeTestInitMarker(int mode) {
     char path[MAX_PATH * 2];
     snprintf(path, sizeof(path), "%s%sCoD2MP_s.exe.exception_test_init.log",
         EXE_DIRECTORY_PATH, EXE_DIRECTORY_PATH[0] ? "\\" : "");
-    char line[MAX_PATH * 3];
+    char line[sizeof(EXE_COMMAND_LINE) + MAX_PATH * 2];
     int n = snprintf(line, sizeof(line),
         "exception_init ran; resolved mode=%d; env COD2X_EXCEPTION_TEST=%s; EXE_COMMAND_LINE=\"%s\"\r\n",
         mode, env ? env : "(unset)", EXE_COMMAND_LINE);

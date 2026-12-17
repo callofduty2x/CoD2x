@@ -17,7 +17,7 @@ void* originalEntryPoint = NULL;
 HMODULE EXE_HMODULE = NULL;
 char EXE_PATH[MAX_PATH] = {0}; 
 char EXE_DIRECTORY_PATH[MAX_PATH] = {0};
-char EXE_COMMAND_LINE[MAX_PATH] = {0}; // Command line of the executable
+char EXE_COMMAND_LINE[1024] = {0}; // Command line of the executable
 char DLL_PATH[MAX_PATH] = {0}; 
 bool DLL_HOTRELOAD = false; // set to true when the DLL was hot-reloaded in debug mode
 
@@ -220,7 +220,7 @@ bool main_getExeData() {
     } else {
         cmdLine = (LPSTR)"";
     }
-    strncpy(EXE_COMMAND_LINE, cmdLine, MAX_PATH - 1);
+    strncpy(EXE_COMMAND_LINE, cmdLine, sizeof(EXE_COMMAND_LINE) - 1);
 
 
 
