@@ -16,6 +16,7 @@ enum xrayViewer_e {
 extern xrayViewer_e xray_viewer;
 
 void xray_getTeamColor(int team, vec4_t color);
+bool xray_getCvarColor(const char* name, vec4_t color);
 bool xray_centerFadeEnabled();
 float xray_centerFadeAlpha(float x0, float y0, float x1, float y1);
 bool xray_getPlayerInfo(int clientNum, playerInfo_t* info);

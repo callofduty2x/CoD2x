@@ -38,6 +38,8 @@
 //       a color box (ownerdraw 503), a click opens the color picker
 //   OPTIONS_COLOR_DEFAULT_EX(y, text, dvar, description, color, extra)
 //       a color box with the color shown while the cvar is empty
+//   OPTIONS_XRAY_COLOR_DIM_NOT(y, text, dvar, description, test, values, reason)
+//       a color box of an x-ray color: "Team Color" next to it while the cvar is empty, else a button that empties it
 //   OPTIONS_BIND(y, text, command)
 //       a key of a command (OPTIONS_BIND_STATUS shows how to change it)
 //   OPTIONS_BUTTON(y, text, description, script)
@@ -594,6 +596,49 @@
 // A color disabled while pTest has one of pValues
 #define OPTIONS_COLOR_DIM_NOT(pY, pText, pDvar, pDescription, pColor, pTest, pValues, pReason) \
 	OPTIONS_COLOR_DEFAULT_EX(pY, pText, pDvar, pDescription, pColor, dvarTest pTest disableDvar { pValues }) \
+	OPTIONS_DISABLED_HOVER(pY, pDvar, pDescription, pReason, dvarTest pTest showDvar { pValues })
+// An x-ray color, empty = the color of the team: the box shows the real color of the team then, with the text "Team Color"; while
+// it is set, the reset button (ownerdraw 505) is a button "Use Team Color" in the place of the text, not the arrow. Both are
+// parts of the ownerdraw items: an item has only one dvarTest, it is used to gray the row out. The button ends where the
+// lines of the headings end (300); a longer text of a language is drawn smaller.
+#define OPTIONS_XRAY_COLOR_DIM_NOT(pY, pText, pDvar, pDescription, pTest, pValues, pReason) \
+	OPTIONS_LABEL(pY, pText, dvarTest pTest disableDvar { pValues }) \
+	OPTIONS_COLOR_HOVER(pY, pDvar, pDescription, dvarTest pTest disableDvar { pValues }) \
+	itemDef \
+	{ \
+		name options_color_box \
+		ownerdraw 503 \
+		dvar pDvar \
+		text "@COD2X_XRAY_TEAM_COLOR" \
+		rect 180 pY 50 11 0 0 \
+		origin OPTIONS_COLOR_ORIGIN \
+		textstyle OPTIONS_ITEM_TEXT_STYLE \
+		textscale OPTIONS_TEXT_SCALE \
+		textaligny 10 \
+		visible 1 \
+		dvarTest pTest \
+		disableDvar { pValues } \
+		decoration \
+	} \
+	itemDef \
+	{ \
+		name options_use_team_color \
+		ownerdraw 505 \
+		dvar pDvar \
+		text "@COD2X_XRAY_USE_TEAM_COLOR" \
+		rect 236 pY 64 11 0 0 \
+		origin OPTIONS_COLOR_ORIGIN \
+		textstyle OPTIONS_ITEM_TEXT_STYLE \
+		textscale OPTIONS_NOTE_SCALE \
+		textaligny 9 \
+		forecolor OPTIONS_TAB_COLOR \
+		backcolor OPTIONS_TAB_BACKCOLOR \
+		bordercolor OPTIONS_TAB_BORDERCOLOR \
+		visible 1 \
+		dvarTest pTest \
+		disableDvar { pValues } \
+		decoration \
+	} \
 	OPTIONS_DISABLED_HOVER(pY, pDvar, pDescription, pReason, dvarTest pTest showDvar { pValues })
 // Two colors of two cvars (one reset button each), disabled while pTest does not have one of pValues
 #define OPTIONS_COLOR2_DIM(pY, pText, pDvar1, pDvar2, pDescription, pTest, pValues, pReason) \

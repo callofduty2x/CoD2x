@@ -14,6 +14,9 @@
  *       decoration
  *   }
  *
+ * The x-ray color cvars show the color the x-ray uses while they are empty, the one of the team (xray_getCvarColor), not the
+ * forecolor. A "text" of a color box is shown next to it while its cvar is empty ("Team Color"), it opens the picker too.
+ *
  * The picker has a square with the saturation (to the right) and the brightness (up) of the color, a bar with the
  * hue, a bar with the opacity (only for a color with alpha) and a box with the color and the value of the cvar under it.
  * A color with alpha is drawn over a checkerboard of grey squares, which shows through as much as it is transparent. A click or a
@@ -40,6 +43,7 @@
 #include "shared.h"
 #include "drawing.h"
 #include "picture.h"
+#include "xray.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_dvars.h"
 
@@ -47,6 +51,7 @@
 #define COLOR_PICKER_MENU           "cod2x_color_picker"    // the popup menu with the picker
 #define COLOR_PICKER_BAR_WIDTH      14.0f   // of the hue and the opacity bar, units of the 640x480 screen
 #define COLOR_PICKER_GAP            6.0f    // between the parts
+#define COLOR_PICKER_TEXT_WIDTH     80.0f   // of the text of a color box, a wider one is drawn smaller
 #define COLOR_PICKER_MAX_BOXES      32      // color boxes remembered at once
 #define COLOR_PICKER_VISIBLE_TIME   250     // ms since the last draw an item takes the mouse
 #define COLOR_PICKER_MAX_RANGE      4.0f    // the largest max of a cvar the brightness of the picker goes to
@@ -63,6 +68,7 @@ struct colorBox_t {
     itemDef_t* item;
     int drawTime;                   // realTime of the display context of the last draw
     screenRect_t rect;              // real screen pixels
+    screenRect_t clickRect;         // the box and its text while it is shown
 };
 
 static colorBox_t ownerdraw_color_picker_boxes[COLOR_PICKER_MAX_BOXES];
@@ -190,13 +196,14 @@ static float ownerdraw_color_picker_getRange(const char* name)
 }
 
 /**
- * Color of the cvar; def (4 numbers) when the cvar is missing or an empty text. R, G and B are 0 .. the range of the
- * cvar (ownerdraw_color_picker_getRange), the opacity 0 .. 1. Returns how many numbers the color of the cvar has: 3, or
- * 4 with the opacity.
+ * Color of the cvar; when the cvar is missing or an empty text def (4 numbers), for an x-ray color the one the x-ray uses.
+ * R, G and B are 0 .. the range of the cvar (ownerdraw_color_picker_getRange), the opacity 0 .. 1. Returns how many numbers
+ * the color of the cvar has: 3, or 4 with the opacity.
  */
 static int ownerdraw_color_picker_readColor(const char* name, const float* def, float* rgba)
 {
-    memcpy(rgba, def, sizeof(float) * 4);
+    if (!xray_getCvarColor(name, rgba))
+        memcpy(rgba, def, sizeof(float) * 4);
     rgba[3] = 1.0f;
 
     int count = 3;
@@ -351,6 +358,12 @@ void ownerdraw_color_picker_drawBox(const ownerDraw_t& draw)
     colorBox_t* box = ownerdraw_color_picker_getBox(item);
     box->drawTime = ui_displayContext->realTime;
     box->rect = drawing_screenRect(draw.x, draw.y, draw.w, draw.h, draw.horzAlign, draw.vertAlign);
+    box->clickRect = box->rect;
+
+    // The text next to the box while the cvar is empty
+    bool showText = item->text && item->text[0] && !Dvar_GetValue_String_Safe(item->dvar)[0];
+    if (showText)
+        box->clickRect = drawing_screenRect(draw.x, draw.y, draw.w + COLOR_PICKER_GAP + COLOR_PICKER_TEXT_WIDTH, draw.h, draw.horzAlign, draw.vertAlign);
 
     float rgba[4];
     bool hasAlpha = ownerdraw_color_picker_readColor(item->dvar, item->window.foreColor, rgba) >= 4;
@@ -358,7 +371,7 @@ void ownerdraw_color_picker_drawBox(const ownerDraw_t& draw)
     bool enabled = ownerdraw_color_picker_isEnabled(item);
     float cursorX, cursorY;
     drawing_getMenuCursor(&cursorX, &cursorY);
-    bool hover = enabled && Menu_GetFocused(ui_displayContext) == item->parent && box->rect.contains(cursorX, cursorY);
+    bool hover = enabled && Menu_GetFocused(ui_displayContext) == item->parent && box->clickRect.contains(cursorX, cursorY);
 
     vec4_t frame = { 0.0f, 0.0f, 0.0f, 1.0f };
     if (hover)
@@ -376,6 +389,12 @@ void ownerdraw_color_picker_drawBox(const ownerDraw_t& draw)
         rgba[3] = 0.3f;
     ownerdraw_color_picker_fill(box->rect.x, box->rect.y, box->rect.w, box->rect.h, rgba);
     ownerdraw_color_picker_frame(box->rect, line, frame);
+
+    if (showText) {
+        vec4_t textColor = { 0.9f, 0.9f, 0.9f, 1.0f };     // the forecolor is the color of the box
+        ownerdraw_drawItemText(draw, draw.x + draw.w + COLOR_PICKER_GAP, COLOR_PICKER_TEXT_WIDTH, false,
+            !enabled ? draw.color : hover ? item->parent->focusColor : textColor);      // disabled: the engine gives the disablecolor
+    }
 }
 
 /** Opens the popup with the picker for the cvar of the color box. */
@@ -604,7 +623,7 @@ bool ownerdraw_color_picker_handleKey(menuDef_t* menu, int key, int down)
 
     for (int i = 0; i < ownerdraw_color_picker_boxCount; i++) {
         colorBox_t* box = &ownerdraw_color_picker_boxes[i];
-        if (ownerdraw_color_picker_isShown(box->item, box->drawTime, menu) && box->rect.contains(x, y) && ownerdraw_color_picker_isEnabled(box->item)) {
+        if (ownerdraw_color_picker_isShown(box->item, box->drawTime, menu) && box->clickRect.contains(x, y) && ownerdraw_color_picker_isEnabled(box->item)) {
             ownerdraw_color_picker_open(box->item);
             return true;
         }

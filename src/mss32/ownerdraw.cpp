@@ -25,6 +25,7 @@
 
 #include "ownerdraw.h"
 
+#include <limits.h>
 #include <stdlib.h>
 
 #include "shared.h"
@@ -60,6 +61,37 @@ float ownerdraw_getDvarFloat(const char* name, float def)
     }
 }
 
+/** True for an item that draws its "text" itself, not the engine in front of it. */
+static bool ownerdraw_drawsOwnText(int ownerDraw)
+{
+    return ownerDraw == UI_OWNERDRAW_COD2X_TEXT_MD || ownerDraw == UI_OWNERDRAW_COD2X_COLOR_BOX || ownerDraw == UI_OWNERDRAW_COD2X_RESET;
+}
+
+/**
+ * Draws the "text" of the item (an "@REFERENCE" in the language of the game) from x, on the line textaligny under the top of the
+ * item. A text wider than width is drawn smaller; centered: in the middle of the width.
+ */
+void ownerdraw_drawItemText(const ownerDraw_t& draw, float x, float width, bool centered, const float* color)
+{
+    const char* text = draw.item->text;
+    if (text[0] == '@' && text[1])
+        text = UI_SafeTranslateString(text + 1);
+
+    float scale = draw.scale;
+    fontHandle_t* font = UI_GetFontHandle(draw.item->textFont, scale);
+    float textWidth = (float)UI_TextWidth(text, INT_MAX, font, scale);
+    if (textWidth > width) {
+        scale *= width / textWidth;
+        font = UI_GetFontHandle(draw.item->textFont, scale);
+        textWidth = width;
+    }
+    if (centered)
+        x += (width - textWidth) / 2.0f;
+    vec4_t textColor = { color[0], color[1], color[2], color[3] };
+    UI_DrawText(text, INT_MAX, font, x, draw.y + draw.paddingY, (horizontalAlign_e)draw.horzAlign, (verticalAlign_e)draw.vertAlign, scale,
+        textColor, (textStyle_e)draw.textStyle);
+}
+
 
 typedef void (__cdecl *UI_OwnerDraw_t)(float x, float y, float w, float h, int32_t horzAlign, int32_t vertAlign, float textAlignX, float textAlignY,
     int32_t ownerDraw, int32_t ownerDrawFlags, int32_t align, float special, fontHandle_t* font, float scale, float* color, materialHandle_t* background, int32_t textStyle);
@@ -75,6 +107,9 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
 
     // CoD2x: Menu items of CoD2x. textalignx / textaligny of the menu item are the padding of the text.
     ownerDraw_t draw = { item, x, y, w, h, textAlignX, textAlignY, horzAlign, vertAlign, scale, color, textStyle };
+    // With a text the engine gives the place behind the text
+    if (item->text && ownerdraw_drawsOwnText(ownerDraw))
+        draw.x = item->window.rect.x;
     switch (ownerDraw) {
         case UI_OWNERDRAW_COD2X_ANNOUNCEMENTS:  ownerdraw_announcements_draw(draw); return;
         case UI_OWNERDRAW_COD2X_UPDATE_CHANGES: ownerdraw_release_notes_drawChanges(draw); return;
@@ -101,8 +136,8 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
 // Hooked in Item_OwnerDraw_Paint: draws the "text" of an ownerdraw item, the ownerdraw is then drawn behind it.
 void Item_Text_Paint(itemDef_t* item, void* dc)
 {
-    // CoD2x: The text of a markdown text item is its markdown, drawn by the ownerdraw
-    if (item->window.ownerDraw == UI_OWNERDRAW_COD2X_TEXT_MD)
+    // CoD2x: The text is drawn by the ownerdraw (the markdown, the text of a color box or a reset button)
+    if (ownerdraw_drawsOwnText(item->window.ownerDraw))
         return;
     // CoD2x: End
 

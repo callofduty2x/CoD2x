@@ -34,6 +34,7 @@ struct ownerDraw_t {
 };
 
 float ownerdraw_getDvarFloat(const char* name, float def);
+void ownerdraw_drawItemText(const ownerDraw_t& draw, float x, float width, bool centered, const float* color);
 
 void ownerdraw_patch();
 

@@ -169,6 +169,20 @@ void xray_getTeamColor(int team, vec4_t color) {
 }
 
 /**
+ * The color the x-ray uses for its color cvar (cg_xrayColorAllies / cg_xrayColorAxis), also while the cvar is empty: the color of
+ * the team then. False for another cvar.
+ */
+bool xray_getCvarColor(const char* name, vec4_t color) {
+    if (!strcmp(name, cg_xrayColorAllies->name))
+        xray_getTeamColor(TEAM_ALLIES, color);
+    else if (!strcmp(name, cg_xrayColorAxis->name))
+        xray_getTeamColor(TEAM_AXIS, color);
+    else
+        return false;
+    return true;
+}
+
+/**
  * Health, weapons and grenades of the player from its entity state in the current snapshot (sent by CoD2x servers, also in demos recorded on them,
  * see playerinfo.h). False if the player is not in the snapshot or the server does not send it.
  * Our own player (or the followed one) is rebuilt from the playerState by the client, use cg.snap->ps for it.

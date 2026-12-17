@@ -17,6 +17,9 @@
  *
  * The arrow is a picture made here, white and in the focus color of the menu (the cursor over it), in the size it is drawn
  * in real pixels.
+ *
+ * With a text ("Use Team Color") it is a button with the text instead of the arrow, for a cvar whose default has a meaning of its
+ * own. backcolor and bordercolor are its colors (no "style" and "border": the engine would draw them also while it is hidden).
  */
 
 #include "ownerdraw_reset.h"
@@ -187,6 +190,26 @@ static bool ownerdraw_reset_isShown(const resetButton_t* button, menuDef_t* menu
     return button->item && ui_displayContext->realTime - button->drawTime <= RESET_VISIBLE_TIME && button->item->parent == menu;
 }
 
+/** A button with the text of the item in its rectangle (real screen pixels), the text in the focus color under the cursor. */
+static void ownerdraw_reset_drawTextButton(const ownerDraw_t& draw, const screenRect_t& rect, bool hover)
+{
+    const windowDef_t& window = draw.item->window;
+    float line = rect.h / draw.h;      // 1 unit of the 640x480 screen in real pixels
+    if (line < 1.0f)
+        line = 1.0f;
+    auto fill = [](float x, float y, float w, float h, const float* color) {
+        R_AddCmdDrawStretchPic(x, y, w, h, 0.0f, 0.0f, 1.0f, 1.0f, color, shaderWhite);
+    };
+    fill(rect.x, rect.y, rect.w, rect.h, window.backColor);
+    fill(rect.x, rect.y, rect.w, line, window.borderColor);
+    fill(rect.x, rect.y + rect.h - line, rect.w, line, window.borderColor);
+    fill(rect.x, rect.y + line, line, rect.h - 2.0f * line, window.borderColor);
+    fill(rect.x + rect.w - line, rect.y + line, line, rect.h - 2.0f * line, window.borderColor);
+
+    const float padding = 2.0f;
+    ownerdraw_drawItemText(draw, draw.x + padding, draw.w - 2.0f * padding, true, hover ? draw.item->parent->focusColor : window.foreColor);
+}
+
 /** Draws the reset button of the item when its cvar is not the default. */
 void ownerdraw_reset_draw(const ownerDraw_t& draw)
 {
@@ -215,6 +238,10 @@ void ownerdraw_reset_draw(const ownerDraw_t& draw)
     drawing_getMenuCursor(&cursorX, &cursorY);
     bool hover = Menu_GetFocused(ui_displayContext) == item->parent && button->rect.contains(cursorX, cursorY);
 
+    if (item->text && item->text[0]) {
+        ownerdraw_reset_drawTextButton(draw, rect, hover);
+        return;
+    }
     ownerdraw_reset_loadIcons(size, item->parent->focusColor);
     picture_draw(hover ? ownerdraw_reset_icon.hover : ownerdraw_reset_icon.normal, draw.x, draw.y, draw.w, draw.h, draw.horzAlign, draw.vertAlign);
 }
