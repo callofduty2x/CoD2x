@@ -288,10 +288,10 @@ void hook_CL_Init() {
     drawing_init();
     head_init();
     text_init();
+    fps_init();         // before filmtweak: end frame callbacks run in this order, r_gamma must cover the FPS counter
     filmtweak_init();
     picture_init();
     ownerdraw_release_notes_init();
-    fps_init();
     language_init();
     font_init();
     radar_init();
