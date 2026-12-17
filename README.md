@@ -132,7 +132,7 @@ It focuses on fixing bugs and adding new features to the game.
 - Added process freeze detection
   - ![alt text](images/cod2-freeze-error.png)
   - It can be disabled by setting `/com_freezeWatch 0`
-- Detection of incompatible programs and known cheats loaded into the game - incompatible software that crashes the game (RivaTuner / MSI Afterburner overlay, Xfire) is named with an advice how to fix it, known cheat DLLs stop the game with an error
+- Detection of incompatible programs and known cheats loaded into the game - incompatible software that crashes the game (Xfire) is named with an advice how to fix it, known cheat DLLs stop the game with an error
 - PunkBuster is never loaded (client, listen server and Linux server) - it is dead and `pbcl.dll` crashed the game; `cl_punkbuster` / `sv_punkbuster` are always 0 and "Join server" on a server with PunkBuster connects directly
 - Tickrate
   - ![alt text](images/cod2-tick-wireshark.png)
