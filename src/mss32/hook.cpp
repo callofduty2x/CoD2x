@@ -522,6 +522,13 @@ bool hook_patch() {
 
 
 
+    // Fix crash when the memory of effects is full ("Out of effects memory!") and an effect is attached to an entity (muzzle flash).
+    // The function that gets the shared record of the entity and its bone (00493d40) increased the reference count of a NULL record.
+    // Now it returns the NULL record, the caller (00499f90) checks it and the effect is skipped.
+    patch_byte(0x00493d72 + 1, 0x28); // 742d je 0x493da1 (xor eax, eax; inc [eax]) => 7428 je 0x493d9c (mov [edi], eax; return)
+
+
+
     // Allow scanning 32 LAN servers instead of 4
     patch_byte(0x00411bce + 2, 32); // 83fe04 -> 83fe20  -  originally 4 (28960 to 28963), now 32 (28960 to 28991)
     
