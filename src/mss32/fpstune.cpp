@@ -31,7 +31,8 @@
  *  - without an FPS limit (com_maxfps 0): the average FPS, what the computer can do with the settings
  *  - with the FPS limit of the player (125 - 250, else 250): the average FPS and the slowest / fastest 1 % of the
  *    frames (min / max), how exactly the game holds the FPS that is played with
- * All of it takes about FPSTUNE_TOTAL_MS + FPSTUNE_WARMUP_MS.
+ * All of it takes about FPSTUNE_TOTAL_MS + FPSTUNE_WARMUP_MS, longer with many combinations and a low FPS limit
+ * (FPSTUNE_LIMIT_FRAMES).
  *
  * The best combination is used from now on (fpstune_chooseCombination): of those that hold the limit about as evenly
  * as the most even one (min - max close together, the average close to the limit), the one with the most FPS without
@@ -77,6 +78,9 @@
 #define FPSTUNE_BLOCK_MAX_MS        12000       // ... and at most this (a computer with few combinations)
 #define FPSTUNE_SETTLE_MS           300         // after a combination is set, not measured
 #define FPSTUNE_SERVER_FRAMES       3           // frames not counted after a frame of the own server
+#define FPSTUNE_SERVER_FPS          20          // frames of the own server in a second
+#define FPSTUNE_FRAMES_MIN          50          // a measurement with fewer counted frames is not used
+#define FPSTUNE_LIMIT_FRAMES        60          // the measurement with the FPS limit is long enough for this many counted frames
 #define FPSTUNE_LIMIT_MIN           125         // FPS limits a zPAM server allows
 #define FPSTUNE_LIMIT_MAX           250
 #define FPSTUNE_BUCKET_USEC         50          // histogram of the frame times
@@ -197,19 +201,21 @@ static int fpstune_mode;                    // measurement that runs, FPSTUNE_MO
 static int fpstune_best;                    // combination used from now on (after the measuring)
 static int fpstune_serverTime;              // svs_time of the last frame
 static int fpstune_serverFrames;            // frames not counted yet after a frame of the own server
-static int fpstune_blockMsec;               // time of one measurement
+static int fpstune_blockMsec[FPSTUNE_MODES];    // time of one measurement
 static int fpstune_limit;                   // FPS limit of FPSTUNE_MODE_LIMIT
 static int fpstune_totalSeconds;            // time of the whole measuring
 static bool fpstune_finished;               // all combinations are measured
 static bool fpstune_restorable;             // the tuning changed settings, "fpstune restore" puts them back
 static bool fpstune_gameSaved;              // the cvars of the game are changed for the measuring
 static int fpstune_gameMaxFps;              // com_maxfps of the player
+static int fpstune_playerMaxFps = -1;       // com_maxfps from before the map, when its zPAM server does not allow it, -1 = nothing to put back
 static int fpstune_gameDrawFps;             // cg_drawFPS of the player
 static bool fpstune_barShown;               // the bar of the lagometer recording was started by the tuning
 static char fpstune_gameType[32];           // g_gametype of the player
 static int fpstune_gameClients;             // sv_maxclients of the player, 0 = not changed
 static int fpstune_sceneStep;               // steps of the scene done
 static bool fpstune_mapLoading;             // the map command was given in the map, the game did not leave it yet
+static bool fpstune_mapStarted;             // the own server has the map, from now on the player can leave it
 static fpstune_line_t fpstune_lines[FPSTUNE_LINES];
 static int fpstune_lineCount;
 static float fpstune_progress;              // 0 - 1
@@ -551,7 +557,7 @@ static void fpstune_computeStats()
             fpstune_stats_t* stats = &fpstune_stats[c][m];
 
             memset(stats, 0, sizeof(*stats));
-            if (block->frames < 50 || block->usec <= 0) {
+            if (block->frames < FPSTUNE_FRAMES_MIN || block->usec <= 0) {
                 continue;
             }
             int slow = fpstune_getFrameTime(block, 0.99f);
@@ -703,8 +709,11 @@ static void fpstune_finish()
 // Seconds the rest of the measuring takes
 static int fpstune_getTimeLeft()
 {
-    int msec = ((FPSTUNE_MODES - fpstune_mode) * fpstune_count - fpstune_position) * fpstune_blockMsec;
+    int msec = 0;
 
+    for (int m = fpstune_mode; m < FPSTUNE_MODES; m++) {
+        msec += (fpstune_count - (m == fpstune_mode ? fpstune_position : 0)) * fpstune_blockMsec[m];
+    }
     if (fpstune_state == FPSTUNE_TESTING) msec -= fpstune_getMsec(fpstune_stateTicks);
     if (fpstune_state == FPSTUNE_WARMUP) msec += FPSTUNE_WARMUP_MS - fpstune_getMsec(fpstune_stateTicks);
     if (fpstune_state == FPSTUNE_LOADING) msec += FPSTUNE_WARMUP_MS;
@@ -891,6 +900,14 @@ static bool fpstune_isInMap()
         !strncasecmp(Dvar_GetString("mapname"), FPSTUNE_MAP, strlen(FPSTUNE_MAP));
 }
 
+// True while the own server has the map and the player is in it or joins it, so also while the map loads again (the server
+// keeps running then). The address is needed too: "connect" to another server leaves the own server running.
+static bool fpstune_isOnMapServer()
+{
+    return clientState >= CLIENT_STATE_CONNECTING && clc_serverAddress.type == NA_LOOPBACK && sv_running->value.boolean &&
+        !strncasecmp(Dvar_GetString("mapname"), FPSTUNE_MAP, strlen(FPSTUNE_MAP));
+}
+
 // The menu with the buttons over the game, while the player is in the map of the tuning. While it measures it is the
 // only menu: the menus the server opens for a new player (server info, team) are closed, the player sees the game.
 // With the result another menu the player opened (ESC) stays.
@@ -943,6 +960,12 @@ static void fpstune_frameState()
 
     switch (fpstune_state) {
         case FPSTUNE_LOADING:
+            if (fpstune_isOnMapServer()) {
+                fpstune_mapStarted = true;
+            } else if (fpstune_mapStarted) {
+                fpstune_abort("the game left the map");
+                break;
+            }
             if (!fpstune_isInMap()) {
                 fpstune_mapLoading = false;     // the old game is left
             }
@@ -956,7 +979,9 @@ static void fpstune_frameState()
             break;
 
         case FPSTUNE_WARMUP:
-            if (!fpstune_isInMap()) {
+            if (!fpstune_isOnMapServer()) {
+                fpstune_abort("the game left the map");
+            } else if (!fpstune_isInMap()) {
                 // The map is loading again (the listen server loads the map of zPAM after the plain one): the scene is built again
                 fpstune_state = FPSTUNE_LOADING;
                 fpstune_stateTicks = now;
@@ -996,7 +1021,7 @@ static void fpstune_frameState()
                     fpstune_addFrame(block, usec);
                 }
             }
-            if (msec >= fpstune_blockMsec) {
+            if (msec >= fpstune_blockMsec[fpstune_mode]) {
                 if (++fpstune_position >= fpstune_count) {
                     fpstune_position = 0;
                     fpstune_mode++;
@@ -1032,9 +1057,36 @@ static void fpstune_frameState()
     }
 }
 
+// The zPAM server of the tuning changed an FPS limit it does not allow (competitive_frame), also when the tuning was
+// stopped. It is put back when such a limit is allowed again: the player left the map.
+static void fpstune_restorePlayerMaxFps()
+{
+    if (fpstune_playerMaxFps < 0 || clientState != CLIENT_STATE_DISCONNECTED ||
+        (fpstune_state != FPSTUNE_IDLE && fpstune_state != FPSTUNE_RESULT)) {
+        return;
+    }
+    dvar_t* dvar = Dvar_GetDvarByName("com_maxfps");
+    if (fpstune_playerMaxFps < dvar->limits.integer.min || fpstune_playerMaxFps > dvar->limits.integer.max) {
+        return;
+    }
+    // Another value was chosen by the player meanwhile
+    if (dvar->value.integer == FPSTUNE_LIMIT_MAX) {
+        Dvar_SetInt(dvar, fpstune_playerMaxFps);
+    }
+    fpstune_playerMaxFps = -1;
+}
+
+/** True from the start of the tuning until it ends or is stopped: the cvars have test values, the config is not written. */
+bool fpstune_isRunning()
+{
+    return fpstune_state != FPSTUNE_IDLE && fpstune_state != FPSTUNE_RESULT;
+}
+
 /** Called every frame on frame start. */
 void fpstune_frame()
 {
+    fpstune_restorePlayerMaxFps();
+
     // The menu also when the tuning ended (it is closed)
     if (fpstune_state != FPSTUNE_IDLE || (ui_fpstune && ui_fpstune->value.integer != FPSTUNE_MENU_NONE)) {
         fpstune_frameState();
@@ -1437,7 +1489,10 @@ static void fpstune_cmdFpstune()
     // Run Again: the map is loaded again below, the scene is built again
     if (again) {
         if (running) {
+            // The cvars of the player are put back by commands: started when they are done, they are saved again below
             fpstune_abort("started again");
+            Cbuf_AddText("fpstune again\n");
+            return;
         }
         fpstune_state = FPSTUNE_IDLE;
         fpstune_removeScene(true);
@@ -1456,6 +1511,7 @@ static void fpstune_cmdFpstune()
     // The FPS limit the player plays with, the one of a match when there is none
     fpstune_limit = Dvar_GetInt("com_maxfps");
     if (fpstune_limit < FPSTUNE_LIMIT_MIN || fpstune_limit > FPSTUNE_LIMIT_MAX) {
+        fpstune_playerMaxFps = fpstune_limit;
         fpstune_limit = FPSTUNE_LIMIT_MAX;
     }
 
@@ -1474,9 +1530,13 @@ static void fpstune_cmdFpstune()
             fpstune_order[fpstune_count++] = combination;
         }
     }
-    fpstune_blockMsec = FPSTUNE_TOTAL_MS / (fpstune_count * FPSTUNE_MODES);
-    if (fpstune_blockMsec < FPSTUNE_BLOCK_MIN_MS / FPSTUNE_MODES) fpstune_blockMsec = FPSTUNE_BLOCK_MIN_MS / FPSTUNE_MODES;
-    if (fpstune_blockMsec > FPSTUNE_BLOCK_MAX_MS / FPSTUNE_MODES) fpstune_blockMsec = FPSTUNE_BLOCK_MAX_MS / FPSTUNE_MODES;
+    int blockMsec = FPSTUNE_TOTAL_MS / (fpstune_count * FPSTUNE_MODES);
+    if (blockMsec < FPSTUNE_BLOCK_MIN_MS / FPSTUNE_MODES) blockMsec = FPSTUNE_BLOCK_MIN_MS / FPSTUNE_MODES;
+    if (blockMsec > FPSTUNE_BLOCK_MAX_MS / FPSTUNE_MODES) blockMsec = FPSTUNE_BLOCK_MAX_MS / FPSTUNE_MODES;
+    // With the FPS limit only fpstune_limit - 60 frames in a second are counted: 65 with the limit 125
+    int limitMsec = FPSTUNE_SETTLE_MS + FPSTUNE_LIMIT_FRAMES * 1000 / (fpstune_limit - FPSTUNE_SERVER_FRAMES * FPSTUNE_SERVER_FPS);
+    fpstune_blockMsec[FPSTUNE_MODE_FREE] = blockMsec;
+    fpstune_blockMsec[FPSTUNE_MODE_LIMIT] = blockMsec > limitMsec ? blockMsec : limitMsec;
     memset(fpstune_blocks, 0, sizeof(fpstune_blocks));
     memset(fpstune_stats, 0, sizeof(fpstune_stats));
 
@@ -1487,6 +1547,7 @@ static void fpstune_cmdFpstune()
     fpstune_serverFrames = 0;
     fpstune_finished = false;
     fpstune_restorable = false;
+    fpstune_mapStarted = false;
     fpstune_state = FPSTUNE_LOADING;
     fpstune_stateTicks = fpstune_lastTicks = qpc_getTicks();
     fpstune_totalSeconds = fpstune_getTimeLeft();
@@ -1494,10 +1555,12 @@ static void fpstune_cmdFpstune()
     // Always loaded again: the same scene every time. The game type and the number of players are put back at the end.
     fpstune_mapLoading = fpstune_isInMap();
     fpstune_sceneStep = 0;
-    snprintf(fpstune_gameType, sizeof(fpstune_gameType), "%s", Dvar_GetString("g_gametype"));
+    // Both are latched: after a tuning the value is still the one of the tuning, the player's one waits for the next map.
+    snprintf(fpstune_gameType, sizeof(fpstune_gameType), "%s", Dvar_GetDvarByName("g_gametype")->latchedValue.string);
     fpstune_gameClients = 0;
-    if (Dvar_GetInt("sv_maxclients") < FPSTUNE_CLIENTS) {
-        fpstune_gameClients = Dvar_GetInt("sv_maxclients");
+    int clients = Dvar_GetDvarByName("sv_maxclients")->latchedValue.integer;
+    if (clients < FPSTUNE_CLIENTS) {
+        fpstune_gameClients = clients;
         Cbuf_AddText(va("set sv_maxclients %i\n", FPSTUNE_CLIENTS));
     }
     Cbuf_AddText("set g_gametype " FPSTUNE_GAMETYPE "\nmap " FPSTUNE_MAP "\n");

@@ -21,6 +21,7 @@
 #include "cod2_cmd.h"
 #if COD2X_WIN32
     #include "cod2_client.h"
+    #include "../mss32/fpstune.h"
 #endif
 
 
@@ -850,6 +851,13 @@ static bool iwd_writeConfigLastValue = false;
 
 void Com_WriteConfigToFile() {
     char* filename; ASM( movr, filename, "eax" );
+
+    // The cvars have test values while fpstune measures: a quit or crash must not leave them in the config.
+    // The flag (cleared by the caller) is set again, so the config is written in the first frame after the tuning.
+    if (fpstune_isRunning()) {
+        cvar_modifiedFlags |= DVAR_ARCHIVE;
+        return;
+    }
 
     // Use flag to disable writing into config after we write the cvar change itself
     if (com_writeConfig && !com_writeConfig->value.boolean) {
