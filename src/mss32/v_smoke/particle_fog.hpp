@@ -7,6 +7,18 @@ namespace cod2_smoke {
 using ParticlePoint = std::array<float, 3>;
 struct ParticleFogRegion {
     std::shared_ptr<const PreparedVolume> volume;
+    float inverse_front = 1.f;
+
+    // Match the shader's inward taper at the probe, without the animated noise.
+    float fringe(const float (&uvw)[3], float width) const {
+        if (width <= 0) return 1.f;
+        const float x = (uvw[0] - .5f) * 2.5f, y = (uvw[1] - .5f) * 2.5f;
+        const float h = std::max(0.f, uvw[2] * VolumeLayout::vertical_span - VolumeLayout::base_offset);
+        const float z = h * (.65f + .35f * h);
+        const float inward = 1.f - (x*x + y*y + z*z) * inverse_front;
+        const float t = std::clamp(inward / width, 0.f, 1.f);
+        return std::lerp(1.f, .018f + .982f * t*t*t, std::min(1.f, width * 5.f));
+    }
 };
 struct ParticleFog {
     static constexpr unsigned normal_probes = 12;
@@ -61,15 +73,16 @@ struct ParticleFog {
             float uvw[3]; bool inside = true;
             for (int i = 0; i < 3; ++i) { uvw[i] = (point[i] - layout.minimum[i]) / layout.extent[i]; inside &= uvw[i] >= 0 && uvw[i] <= 1; }
             if (!inside) continue;
+            const float fringe = region.fringe(uvw, fringe_width(edge_softness));
             if (volume.particle_density) {
-                value = std::max(value, volume.particle_density->sample(uvw[0], uvw[1], uvw[2]));
+                value = std::max(value, fringe * volume.particle_density->sample(uvw[0], uvw[1], uvw[2]));
                 continue;
             }
             const auto sample = [&](unsigned level) { const auto& mip = (*volume.mips)[std::min(size_t(level), volume.mips->size() - 1)]; return mip.sample(uvw[0], uvw[1], uvw[2]); };
             // Coarse mean-shape approximation to the world shader's body at LOD
             // 1.5. No second procedural-noise evaluation or map bake is needed.
             const float body = saturate((sample(1) + sample(2)) * .75f);
-            value = std::max(value, particle_opacity(body, edge_softness));
+            value = std::max(value, fringe * particle_opacity(body, edge_softness));
         }
         return value;
     }

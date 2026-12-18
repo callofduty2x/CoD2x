@@ -56,6 +56,13 @@ struct LocalCloud {
         return t < duration - fade ? std::min(t, bloom + thicken) : t;
     }
 };
+// The bloom front advances in squared radius. Keep a dense seed as it starts.
+inline float inverse_front(const LocalCloud& cloud, float age) {
+    return age >= cloud.bloom ? 1.f : cloud.bloom / std::max(age, .08f * cloud.bloom);
+}
+inline float fringe_width(float softness) {
+    return std::max(0.f, (softness - .4f) * 2.1f);
+}
 struct VolumeEnvironment {
     WorldLightGrid lightgrid;
 };

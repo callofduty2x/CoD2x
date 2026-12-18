@@ -395,7 +395,10 @@ namespace
         ambient_tint[0] = policy.tint_r; ambient_tint[1] = policy.tint_g; ambient_tint[2] = policy.tint_b; ambient_tint[3] = policy.tint_amount;
         enabled = use_depth = weapon_fog = weapon_probes = model_depth = depth_cache = true;
         debug_depth = false; stock = false;
-        depth_scale = 1; step_length = 5; frozen_time = -1;
+        depth_scale = 1; frozen_time = -1;
+        // With a wider translucent layer, rays travel farther before going opaque.
+        // The smoother density profile lets us take longer steps through it.
+        step_length = 5.f + std::clamp((edge_softness - .4f) * 25.f, 0.f, 5.f);
         bilateral_resolve = true; scissor_enabled = true; split_resolve = true;
         if (shadow_mode_changed && renderer_device && !reload_shader(renderer_device)) policy_valid = false;
         if (policy_valid) console("server smoke policy accepted (width=%.2f height=%.2f bloom_time=%.1f)", policy.width, policy.height, policy.bloom_time);
@@ -744,6 +747,10 @@ namespace
             constants[25][3] = float(bilateral_resolve);
             std::copy(ambient_tint, ambient_tint + 4, constants[26]);
             constants[27][0] = billow_speed; constants[27][1] = wisp_speed;
+            if (cloud) {
+                constants[27][2] = cod2_smoke::inverse_front(*cloud, cloud->phase(view.time));
+                constants[27][3] = cod2_smoke::fringe_width(edge_softness);
+            }
             constants[28][0] = 1.f / rendered->projection[10];
             constants[28][1] = -rendered->projection[14] / rendered->projection[10];
             constants[29][0] = weapon_mask && weapon_mask_serial == backend_serial ? 1.f : 0.f;
@@ -1007,12 +1014,14 @@ namespace {
     }
 
     void refresh_particle_fog() {
-        if (particle_fog.extinction != extinction) particle_fog.reset();
+        if (particle_fog.extinction != extinction || particle_fog.edge_softness != edge_softness) particle_fog.reset();
         particle_fog.begin({backend_view.eye[0], backend_view.eye[1], backend_view.eye[2]}, backend_view.time);
         particle_fog.extinction = extinction; particle_fog.edge_softness = edge_softness;
         particle_fog.regions.clear();
         for (const auto& slot : volume_slots)
-            if (slot->prepared) particle_fog.regions.push_back({slot->prepared});
+            if (slot->prepared) particle_fog.regions.push_back({
+                slot->prepared, cod2_smoke::inverse_front(slot->cloud, slot->phase)
+            });
     }
 
     bool draw_before_particle(IDirect3DDevice9* device) {

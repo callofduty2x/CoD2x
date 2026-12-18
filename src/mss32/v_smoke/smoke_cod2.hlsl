@@ -43,7 +43,7 @@ float4 depth_uv : register(c23); // viewport scale and offset within depth textu
 float4 half_info : register(c24); // inverse size, size
 float4 mode : register(c25); // reduced march, inside-cloud weapon fog, divisor, bilateral resolve
 float4 ambient_tint : register(c26); // optional RGB tint, blend
-float4 animation : register(c27); // billow and wisp speed multipliers
+float4 animation : register(c27); // billow speed, wisp speed, inverse bloom fraction, inward fringe width
 
 float4 cod2_depth : register(c28); // reciprocal projection Z scale, near plane
 float4 cod2_weapon : register(c29); // mask enabled, viewport scale, probe fog ready
@@ -139,6 +139,15 @@ float density_at(float3 p, float footprint, out float4 cloud)
     float density = smoothstep(-softness, 1.5 * softness, surface);
     // Fade the underside before filtering can bleed smoke below the skirt.
     float z = local.z / max(1, cloud.w - cloud.z);
+    // A grazing ray can cross dozens of samples. Thin the whole outer layer
+    // so the accumulated opacity builds gradually toward the dense center.
+    [branch] if (animation.w > 0) {
+        float3 dome = float3((uvw.xy + warp.xy - .5) * 2.5, max(0, z + warp.z * shape.w));
+        dome.z *= .65 + .35 * dome.z;
+        float inward = 1 - dot(dome, dome) * animation.z + .12 * displacement * gate;
+        float t = saturate(inward / animation.w);
+        density *= lerp(1, .018 + .982 * t * t * t, saturate(animation.w * 5));
+    }
     return density * smoothstep(-.125, -.055, z);
 }
 
