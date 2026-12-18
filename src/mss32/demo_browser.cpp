@@ -3,8 +3,8 @@
  * details; plays, renames and deletes them.
  *
  * List
- * The folders "demos" of main and of all the mods (<fs_basepath> and <fs_homepath>, up to DEMO_MOD_DEPTH folders deep) are
- * searched with their subfolders each time the menu is opened. The files are found and read (demo_info.cpp) by a thread
+ * The folders "demos" of main and of all the mods (in <fs_basepath> and <fs_homepath>) are searched with their subfolders
+ * each time the menu is opened. The files are found (demo_files.cpp) and read (demo_info.cpp) by a thread
  * of this module, which knows nothing of the engine: the menu shows the names at once and the details as they are read, the
  * newest demos first. The details are remembered by the path, size and time of the file.
  * The rows are the list box with the feeder FEEDER_DEMOS: UI_FeederCount is hooked here, the texts of the columns in
@@ -15,14 +15,9 @@
  * is open, and a question only while its popup is open.
  *
  * Play
- * The command "demo" opens "demos/<name>.dm_1" from the search path of the file system. That is not enough: the file can be
- * in the folder of a mod that is not loaded, another folder can have a file with the same name, and the engine has the
- * names in the code page of Windows. So the folder of the demo is put in front of the search path while cmd_demo opens the
- * file, and a name the engine can not read is replaced by its short one (8.3). The mod itself is loaded by the
- * engine from the gamestate, like on the server. After the playback the list is opened again.
+ * The demo is played in the web browser (web_demo.cpp), the game does not change. The command "demo" still plays in the game.
  *
- * Names of the files are in no console command that is split into parts ("demo" is executed directly, quoted: a
- * file name can not have quotes) and in no format string.
+ * Names of the files are in no console command and in no format string.
  */
 
 #define _WIN32_WINNT 0x0600 // IFileOperation
@@ -43,23 +38,18 @@
 #include "shared.h"
 #include "charset.h"
 #include "chat.h"
-#include "demo_info.h"
+#include "demo_files.h"
 #include "drawing.h"
 #include "language.h"
 #include "ownerdraw.h"
 #include "server_browser.h"
 #include "text.h"
+#include "web_demo.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_file.h"
 #include "../shared/cod2_menu.h"
-
-#define DEMO_EXTENSION          L".dm_1"
-#define DEMO_MOD_DEPTH          3           // "mods/test", "customMode/mods/test"
-#define DEMO_SUBFOLDER_DEPTH    4           // inside of the folder demos
-#define DEMO_MAX_FILES          20000
-#define DEMO_MAX_FOLDERS        5000
 
 #define DEMO_MENU               "cod2x_demos"
 #define DEMO_MENU_CONFIRM       "cod2x_demos_confirm"
@@ -82,37 +72,12 @@ enum demoColumn_e {
     DEMO_COLUMN_COUNT
 };
 
-// A demo file found by the thread
-struct demoFile_t {
-    std::wstring demosPath;         // "D:\game\mods\test\demos"
-    std::wstring game;              // "mods/test", "main"
-    std::wstring name;              // in demosPath, "/" between the folders, with the extension
-    std::wstring path;              // of the file
-    uint64_t size = 0;
-    FILETIME time = {};             // last change
-    bool isRead = false;            // info is filled
-    demoInfo_t info;
-
-    void setName(const std::wstring& newName)
-    {
-        name = newName;
-        path = demosPath + L"\\" + newName;
-        std::replace(path.begin(), path.end(), L'/', L'\\');
-    }
-};
-
 // A demo of the list: the file and its texts in the encoding of the texts of the game
 struct demoEntry_t {
     demoFile_t file;
     std::string texts[DEMO_COLUMN_COUNT];
     std::wstring sortKeys[DEMO_COLUMN_COUNT];   // of the texts, in lower case
     std::string mapName;            // name of the map for the player
-};
-
-enum demoAction_e {
-    DEMO_ACTION_NONE,
-    DEMO_ACTION_PLAY,
-    DEMO_ACTION_DELETE
 };
 
 static dvar_t* ui_demoBrowserFilterText;
@@ -129,23 +94,8 @@ static int demo_browser_rowsTime = 0;                   // when they were made
 static bool demo_browser_isReading = false;
 
 // Popups
-static demoAction_e demo_browser_confirmAction = DEMO_ACTION_NONE;
 static std::string demo_browser_popupText;
 static std::string demo_browser_popupName;              // name of the demo under the text
-
-// Playback
-static std::wstring demo_browser_pendingPath;           // played when the game is left
-static int demo_browser_pendingTime = 0;
-static char demo_browser_pendingMod[64];                // its fs_game
-static bool demo_browser_isPlaying = false;             // a demo started from the menu is played
-static int demo_browser_returnTime = 0;                 // the playback ended, the menu is opened again (0 = no)
-#define DEMO_ENGINE_FOLDER "demo_browser:"              // not possible in a path of a file
-#define DEMO_IAT_CREATEFILE 0x00593238                  // import of CreateFileA in CoD2MP_s.exe
-static bool demo_browser_isStarting = false;            // the next opened demo is the one of the menu
-static std::wstring demo_browser_enginePath;            // its real path
-static searchpath_t demo_browser_searchPath;            // its folder in front of the search path
-static directory_t demo_browser_directory = { DEMO_ENGINE_FOLDER, "main" };
-static decltype(&CreateFileA) demo_browser_createFileOriginal = NULL;
 
 
 // ======================================================================================================
@@ -183,73 +133,6 @@ static bool demo_browser_hasRequest()
     return demo_browser_shared.quit || demo_browser_shared.scan || !demo_browser_shared.deletePath.empty();
 }
 
-struct demoSearch_t {
-    std::vector<demoFile_t> files;
-    int folders = 0;
-};
-
-/** Calls found(data) for the files and folders of the folder. Returns false if the folder can not be read. */
-template<typename T>
-static bool demo_browser_listFolder(demoSearch_t& search, const std::wstring& path, bool onlyFolders, T found)
-{
-    if (++search.folders > DEMO_MAX_FOLDERS)
-        return false;
-    WIN32_FIND_DATAW data;
-    HANDLE find = FindFirstFileExW((path + L"\\*").c_str(), FindExInfoStandard, &data,
-        onlyFolders ? FindExSearchLimitToDirectories : FindExSearchNameMatch, NULL, 0);
-    if (find == INVALID_HANDLE_VALUE)
-        return false;
-    do {
-        if (wcscmp(data.cFileName, L".") != 0 && wcscmp(data.cFileName, L"..") != 0)
-            found(data);
-    } while (FindNextFileW(find, &data));
-    FindClose(find);
-    return true;
-}
-
-static bool demo_browser_hasDemoExtension(const std::wstring& name)
-{
-    size_t length = wcslen(DEMO_EXTENSION);
-    return name.size() > length && _wcsicmp(name.c_str() + name.size() - length, DEMO_EXTENSION) == 0;
-}
-
-/** Adds the demos of a folder in demosPath ("" or "2025/") and of its subfolders. */
-static void demo_browser_findDemos(demoSearch_t& search, const std::wstring& demosPath, const std::wstring& game, const std::wstring& subfolder, int depth)
-{
-    demo_browser_listFolder(search, demosPath + L"\\" + subfolder, false, [&](const WIN32_FIND_DATAW& data) {
-        if (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-            if (depth < DEMO_SUBFOLDER_DEPTH)
-                demo_browser_findDemos(search, demosPath, game, subfolder + data.cFileName + L"/", depth + 1);
-        } else if (demo_browser_hasDemoExtension(data.cFileName) && search.files.size() < DEMO_MAX_FILES) {
-            demoFile_t file;
-            file.demosPath = demosPath;
-            file.game = game;
-            file.setName(subfolder + data.cFileName);
-            file.size = (uint64_t)data.nFileSizeHigh << 32 | data.nFileSizeLow;
-            file.time = data.ftLastWriteTime;
-            search.files.push_back(std::move(file));
-        }
-    });
-}
-
-/** Looks for the folders "demos" of the mods: game is the folder of a mod ("mods/test") or a folder with mods. */
-static void demo_browser_findMods(demoSearch_t& search, const std::wstring& rootPath, const std::wstring& game, int depth)
-{
-    std::wstring path = game.empty() ? rootPath : rootPath + L"\\" + game;
-    std::replace(path.begin(), path.end(), L'/', L'\\');
-    demo_browser_listFolder(search, path, true, [&](const WIN32_FIND_DATAW& data) {
-        if (!(data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
-            return;
-        if (_wcsicmp(data.cFileName, L"demos") == 0) {
-            // "movie" has only IWD files for the playback (iwd.cpp), the file system does not open a demo there
-            if (!game.empty() && _wcsicmp(game.c_str(), L"movie") != 0)
-                demo_browser_findDemos(search, path + L"\\" + data.cFileName, game, L"", 0);
-        } else if (depth < DEMO_MOD_DEPTH) {
-            demo_browser_findMods(search, rootPath, game.empty() ? data.cFileName : game + L"/" + data.cFileName, depth + 1);
-        }
-    });
-}
-
 // Details of the demos that were read before
 struct demoCache_t {
     uint64_t size;
@@ -268,11 +151,7 @@ static void demo_browser_threadScan(std::unordered_map<std::wstring, demoCache_t
         demo_browser_shared.isDone = false;
     }
 
-    demoSearch_t search;
-    for (const std::wstring& rootPath : rootPaths)
-        demo_browser_findMods(search, rootPath, L"", 0);
-    std::vector<demoFile_t>& files = search.files;
-    std::sort(files.begin(), files.end(), [](const demoFile_t& a, const demoFile_t& b) { return CompareFileTime(&a.time, &b.time) > 0; });
+    std::vector<demoFile_t> files = demo_files_find(rootPaths);
     for (demoFile_t& file : files) {
         auto it = cache.find(file.path);
         if (it != cache.end() && it->second.size == file.size && CompareFileTime(&it->second.time, &file.time) == 0) {
@@ -638,14 +517,9 @@ static void demo_browser_updateRows()
     demo_browser_selectRow(row >= 0 ? row : oldRow);
 }
 
-/** Searches the folders again. */
-static void demo_browser_refresh()
+/** The folders of the game: fs_basepath, fs_homepath if it is another one. Without a backslash at the end. */
+static std::vector<std::wstring> demo_browser_getRootPaths()
 {
-    if (!demo_browser_thread) {
-        demo_browser_event = CreateEventA(NULL, FALSE, FALSE, NULL);
-        demo_browser_thread = CreateThread(NULL, 0, demo_browser_threadMain, NULL, 0, NULL);
-    }
-
     std::vector<std::wstring> rootPaths;
     for (const char* name : { "fs_basepath", "fs_homepath" }) {
         wchar_t path[MAX_PATH];
@@ -660,7 +534,18 @@ static void demo_browser_refresh()
         if (!isKnown)
             rootPaths.push_back(path);
     }
+    return rootPaths;
+}
 
+/** Searches the folders again. */
+static void demo_browser_refresh()
+{
+    if (!demo_browser_thread) {
+        demo_browser_event = CreateEventA(NULL, FALSE, FALSE, NULL);
+        demo_browser_thread = CreateThread(NULL, 0, demo_browser_threadMain, NULL, 0, NULL);
+    }
+
+    std::vector<std::wstring> rootPaths = demo_browser_getRootPaths();
     demoLock_t lock;
     demo_browser_shared.rootPaths = rootPaths;
     demo_browser_shared.scan = true;
@@ -675,9 +560,8 @@ static void demo_browser_showMessage(const char* reference, const std::string& n
     demo_browser_runScript(DEMO_MENU, "open " DEMO_MENU_MESSAGE);
 }
 
-static void demo_browser_showConfirm(demoAction_e action, const char* reference, const std::string& name)
+static void demo_browser_showConfirm(const char* reference, const std::string& name)
 {
-    demo_browser_confirmAction = action;
     demo_browser_popupText = demo_browser_translate(reference);
     demo_browser_popupName = name;
     demo_browser_runScript(DEMO_MENU, "open " DEMO_MENU_CONFIRM);
@@ -877,47 +761,12 @@ void demo_browser_drawPopup(const ownerDraw_t& draw)
 // Play
 // ======================================================================================================
 
-/** The name for the engine: without the folder and extension, only with characters that are safe in a command and in a path. */
-static std::string demo_browser_getEngineName(const std::wstring& path)
-{
-    std::string engineName;
-    for (size_t i = path.rfind(L'\\') + 1; i + wcslen(DEMO_EXTENSION) < path.size() && engineName.size() < 40; i++)
-        engineName += path[i] < 128 && (isalnum(path[i]) || strchr("_-#", path[i])) ? (char)path[i] : '_';
-    return engineName.empty() ? "demo" : engineName;
-}
-
-/**
- * The engine opens files only with the code page of Windows, short paths and without "..". The demo of the menu has
- * a folder that can not exist (DEMO_ENGINE_FOLDER), here it gets its real path.
- */
-static HANDLE WINAPI demo_browser_createFile(LPCSTR path, DWORD access, DWORD share, LPSECURITY_ATTRIBUTES security, DWORD disposition,
-    DWORD flags, HANDLE templateFile)
-{
-    if (path && strncmp(path, DEMO_ENGINE_FOLDER, strlen(DEMO_ENGINE_FOLDER)) == 0)
-        return CreateFileW(demo_browser_enginePath.c_str(), access, share, security, disposition, flags, templateFile);
-    return demo_browser_createFileOriginal(path, access, share, security, disposition, flags, templateFile);
-}
-
 static int FS_FOpenFileRead_demo(char* qpath, int32_t* file, int32_t uniqueFILE, int32_t thread)
 {
-    // CoD2x: the demo of the menu, from its folder
-    bool isFromMenu = demo_browser_isStarting;
-    if (isFromMenu) {
-        demo_browser_isStarting = false;
-        demo_browser_searchPath = {};
-        demo_browser_searchPath.next = fs_searchpaths;
-        demo_browser_searchPath.dir = &demo_browser_directory;
-        fs_searchpaths = &demo_browser_searchPath;
-    }
-    // CoD2x: End
-
     // Call the original function
     int size = FS_FOpenFileRead(qpath, file, uniqueFILE, thread);
 
-    // CoD2x: the demo of the menu, from its folder
-    if (isFromMenu)
-        fs_searchpaths = demo_browser_searchPath.next;
-    // The error of a missing demo uses the name as a format string
+    // CoD2x: the error of a missing demo uses the name as a format string
     if (!*file)
         std::replace(qpath, qpath + strlen(qpath), '%', '_');
     // CoD2x: End
@@ -933,44 +782,7 @@ static int FS_FOpenFileRead_demo_Win32(char* qpath, int32_t uniqueFILE, int32_t 
     return FS_FOpenFileRead_demo(qpath, file, uniqueFILE, thread);
 }
 
-/** The folder of the mod for fs_game, the IWD files of the demo are loaded from it and from main. Empty if it has none. */
-static std::string demo_browser_getModFolder(const demoFile_t& file, const demoInfo_t& info)
-{
-    if (info.fsGame.empty())
-        return "";
-    // The name is from the demo: only a folder inside of the game
-    std::wstring root = file.demosPath.substr(0, file.demosPath.size() - file.game.size() - wcslen(L"/demos"));
-    std::wstring mod = demo_browser_toWide(CP_ACP, info.fsGame.c_str());
-    bool isSafe = mod.find_first_of(L":\"%;") == std::wstring::npos && mod.find(L"..") == std::wstring::npos && !wcschr(L"/\\", mod[0]);
-    if (isSafe) {
-        DWORD attributes = GetFileAttributesW((root + mod).c_str());
-        if (attributes != INVALID_FILE_ATTRIBUTES && (attributes & FILE_ATTRIBUTE_DIRECTORY))
-            return info.fsGame;
-    }
-    // The folder of the mod has another name here
-    std::string game;
-    for (wchar_t c : file.game)
-        game += c < 128 ? (char)c : '?';
-    return game == "main" || game.size() > 63 || game.find('?') != std::string::npos ? "" : game;
-}
-
-/** Starts the playback, the player is not in a game. Com_Error of the engine can skip the rest of the callers. */
-static void demo_browser_startPlayback()
-{
-    static char command[128];
-    snprintf(command, sizeof(command), "demo \"%s\"", demo_browser_getEngineName(demo_browser_pendingPath).c_str());
-    demo_browser_enginePath.swap(demo_browser_pendingPath);
-    demo_browser_pendingPath.clear();
-    demo_browser_isStarting = true;
-    demo_browser_isPlaying = true;
-    // The engine does not take it from a demo. The files are loaded again when the demo starts
-    if (strcmp(Dvar_GetString("fs_game"), demo_browser_pendingMod) != 0)
-        Dvar_SetString(Dvar_GetDvarByName("fs_game"), demo_browser_pendingMod);
-    Cmd_ExecuteString(command);
-    demo_browser_isStarting = false; // not used if the command refused
-}
-
-static void demo_browser_play(bool isConfirmed)
+static void demo_browser_play()
 {
     const demoEntry_t* entry = demo_browser_getSelected();
     if (!entry)
@@ -989,70 +801,8 @@ static void demo_browser_play(bool isConfirmed)
         demo_browser_showMessage("COD2X_DEMOS_ERROR_DAMAGED", name);
         return;
     }
-    snprintf(demo_browser_pendingMod, sizeof(demo_browser_pendingMod), "%s", demo_browser_getModFolder(entry->file, info).c_str());
-
-    if (clientState == CLIENT_STATE_DISCONNECTED && !sv_running->value.boolean) {
-        demo_browser_pendingPath = path;
-        demo_browser_pendingTime = com_frameTime;
-        return;
-    }
-    if (!isConfirmed && !demo_isPlaying) {
-        demo_browser_showConfirm(DEMO_ACTION_PLAY, "MENU_QUIT_CURRENT_GAME", name);
-        return;
-    }
-    // Played when the game is left
-    demo_browser_isPlaying = false;
-    demo_browser_pendingPath = path;
-    demo_browser_pendingTime = com_frameTime;
-    Cbuf_AddText("disconnect\n");
-}
-
-/** The end of a demo leaves its mod loaded. The same as the command disconnect: the files and menus without the mod. */
-static void demo_browser_unloadMod()
-{
-    if (clientState != CLIENT_STATE_DISCONNECTED || sv_running->value.boolean)
-        return;
-    Dvar_SetString(Dvar_GetDvarByName("fs_game"), "");
-    FS_Restart(0);
-    ASM_CALL(RETURN_VOID, 0x00415a00); // CL_ShutdownUI
-    Com_Error(ERR_DISCONNECT, "EXE_DISCONNECTED_FROM_SERVER"); // loads the menus again, without a message
-}
-
-/** Starts the chosen demo when the game is left, opens the menu again after the playback. */
-static void demo_browser_playbackFrame()
-{
-    // An error skipped the end of FS_FOpenFileRead_demo
-    if (fs_searchpaths == &demo_browser_searchPath)
-        fs_searchpaths = demo_browser_searchPath.next;
-
-    bool isInMenu = clientState == CLIENT_STATE_DISCONNECTED && !sv_running->value.boolean;
-    if (!demo_browser_pendingPath.empty()) {
-        if (isInMenu)
-            Cbuf_AddText("demo_browser start\n"); // a command: the engine can end it with an error
-        else if (com_frameTime - demo_browser_pendingTime > 10000)
-            demo_browser_pendingPath.clear();
-        return;
-    }
-
-    if (demo_browser_isPlaying && !demo_isPlaying) {
-        demo_browser_isPlaying = false;
-        demo_browser_returnTime = isInMenu ? com_frameTime : 0;
-        return;
-    }
-    if (demo_browser_returnTime) {
-        // The main menu is opened by the game in one of the next frames. Not over an error popup
-        menuDef_t* menu = isInMenu && ui_displayContext ? Menu_GetFocused(ui_displayContext) : NULL;
-        const char* name = menu && menu->window.name ? menu->window.name : "";
-        if (name[0] && _strnicmp(name, "error", 5) != 0 && Dvar_GetString("fs_game")[0]) {
-            Cbuf_AddText("demo_browser unload\n"); // a command: it ends with an error
-            demo_browser_returnTime = com_frameTime;
-        } else if (_stricmp(name, "main_text") == 0) {
-            demo_browser_returnTime = 0;
-            demo_browser_runScript("main_text", "close main_text ; open " DEMO_MENU);
-        } else if (!isInMenu || com_frameTime - demo_browser_returnTime > 3000) {
-            demo_browser_returnTime = 0;
-        }
-    }
+    if (!web_demo_open(path, demo_browser_getRootPaths(), win_hwnd))
+        demo_browser_showMessage("COD2X_DEMOS_ERROR_PLAYER", name);
 }
 
 
@@ -1117,7 +867,7 @@ static void demo_browser_rename()
         name.pop_back();
     while (!name.empty() && name.front() == L' ')
         name.erase(0, 1);
-    if (demo_browser_hasDemoExtension(name))
+    if (demo_files_hasExtension(name))
         name.resize(name.size() - wcslen(DEMO_EXTENSION));
 
     demoFile_t& file = entry->file;
@@ -1184,16 +934,6 @@ static void demo_browser_command()
 {
     std::string action = Cmd_Argv(1);
 
-    // Of demo_browser_playbackFrame
-    if (action == "start" && !demo_browser_pendingPath.empty()) {
-        demo_browser_startPlayback();
-        return;
-    }
-    if (action == "unload" && demo_browser_returnTime) {
-        demo_browser_unloadMod();
-        return;
-    }
-
     if (!demo_browser_getOpenMenu(DEMO_MENU)) {
         Com_Printf("demo_browser: used by the menu Demos\n");
         return;
@@ -1208,7 +948,7 @@ static void demo_browser_command()
     } else if (action == "refresh") {
         demo_browser_refresh();
     } else if (action == "play") {
-        demo_browser_play(false);
+        demo_browser_play();
     } else if (action == "folder") {
         demo_browser_openFolder();
     } else if (action == "rename") {
@@ -1218,16 +958,12 @@ static void demo_browser_command()
             demo_browser_rename();
     } else if (action == "delete") {
         if (const demoEntry_t* entry = demo_browser_getSelected())
-            demo_browser_showConfirm(DEMO_ACTION_DELETE, "COD2X_DEMOS_CONFIRM_DELETE", entry->texts[DEMO_COLUMN_NAME]);
+            demo_browser_showConfirm("COD2X_DEMOS_CONFIRM_DELETE", entry->texts[DEMO_COLUMN_NAME]);
     } else if (action == "yes") {
         if (!demo_browser_getOpenMenu(DEMO_MENU_CONFIRM))
             return;
         demo_browser_runScript(DEMO_MENU_CONFIRM, "close " DEMO_MENU_CONFIRM);
-        if (demo_browser_confirmAction == DEMO_ACTION_DELETE)
-            demo_browser_delete();
-        else if (demo_browser_confirmAction == DEMO_ACTION_PLAY)
-            demo_browser_play(true);
-        demo_browser_confirmAction = DEMO_ACTION_NONE;
+        demo_browser_delete();
     }
 }
 
@@ -1370,8 +1106,6 @@ static void demo_browser_takeResults()
 /** Called every frame on frame start. */
 void demo_browser_frame()
 {
-    demo_browser_playbackFrame();
-
     // Opened (also after the menus were loaded again): the files can be different than the last time
     static itemDef_t* lastList = NULL;
     itemDef_t* item = demo_browser_getList();
@@ -1399,10 +1133,6 @@ void demo_browser_frame()
 /** Stops the thread, its code goes away with the DLL. */
 void demo_browser_unload()
 {
-    if (demo_browser_createFileOriginal) {
-        patch_int32(DEMO_IAT_CREATEFILE, (int32_t)(uintptr_t)demo_browser_createFileOriginal);
-        demo_browser_createFileOriginal = NULL;
-    }
     if (!demo_browser_thread)
         return;
     {
@@ -1420,9 +1150,6 @@ void demo_browser_unload()
 void demo_browser_init()
 {
     InitializeCriticalSection(&demo_browser_lock);
-    // Here and not before the entry point: the import table is surely filled
-    demo_browser_createFileOriginal = *(decltype(&CreateFileA)*)DEMO_IAT_CREATEFILE;
-    patch_int32(DEMO_IAT_CREATEFILE, (int32_t)(uintptr_t)demo_browser_createFile);
     ui_demoBrowserFilterText = Dvar_RegisterString("ui_demoBrowserFilterText", "", (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
     ui_demoBrowserName = Dvar_RegisterString("ui_demoBrowserName", "", (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
     ui_demoBrowserStatus = Dvar_RegisterString("ui_demoBrowserStatus", "", (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));

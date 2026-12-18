@@ -165,7 +165,8 @@ It focuses on fixing bugs and adding new features to the game.
 - Bots are counted separately in the server browser, like on [master.cod2x.me](https://master.cod2x.me/): `8 (12) / 64` is 8 players and 12 bots; the list is sorted by the players without the bots
 - Menu Demos in the main menu - list of the recorded demos from `main/demos` and from the folders of mods, also in subfolders, the newest first: name, map, player who recorded it, server, date and length
   - a click on a column sorts the list, the search field looks in all the names; the details show also the picture of the map, game type, number of players, IWD files, mod and size
-  - Play (also double click or Enter), Rename, Delete (to the Recycle Bin), Open Folder, Refresh; a demo of a mod is played with the files of the mod (`fs_game`), after the playback the list is opened again
+  - Play (also double click or Enter), Rename, Delete (to the Recycle Bin), Open Folder, Refresh
+  - the demo is played in the web browser, in the demo player that is part of CoD2x: go to any time, free camera, all players, movie editor with export to video, list of all your demos to choose another one. It works offline with the files of your game (also of the mod), nothing is downloaded or uploaded. It plays on when the game is closed. The player opens as a window of its own, maximized on the monitor of the game: in the default browser if it is Chrome, Edge, Brave or Vivaldi, else in Edge of Windows (Firefox can not open such a window); without Edge it is a new tab of the default browser. `/demo <name>` still plays a demo in the game
 - New commands `/increase` and `/decrease` to increase or decrease the value of a cvar
 - Reversed function for third person, added new cvar `cg_thirdPersonMode 1` that rotates directly around player without collision with the world
 - Stable FPS - settings of the game process (saved in the config, also in the menu Graphics -> Performance)

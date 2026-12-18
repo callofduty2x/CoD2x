@@ -56,6 +56,8 @@ the archive). Images under `images/` may be included only when a README section 
 
 ## 3. Prepare and publish
 
+0. Check the demo player ([src/embedded/cod2web.md](../../../src/embedded/cod2web.md)): if CoD2-Web has newer commits
+   worth releasing, or CoD2x changed something that demos show, update `cod2web.html.gz` in its own commit before the release.
 1. Edit the makefile version variables.
 2. Regenerate the version files: **`mingw32-make prebuild`** (updates `version.h` + `version.rc`).
    No full build is needed for the commit - CI builds the binaries.

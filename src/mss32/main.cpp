@@ -8,6 +8,7 @@
 #include "system.h"
 #include "system_trace.h"
 #include "mss32_original.h"
+#include "web_demo.h"
 
 
 // Define a buffer to save the original bytes of the entry point
@@ -53,6 +54,12 @@ void __cdecl main_newEntryPoint() {
     
     // Restore the original bytes at the original entry point
     patch_copy((unsigned int)originalEntryPoint, originalBytes, sizeof(originalBytes));
+
+    // This process is not the game, it is the server of the demo player in the web browser
+    if (web_demo_isServerProcess()) {
+        web_demo_runServer();
+        return;
+    }
 
     // Run our code
     bool ok = main_load();

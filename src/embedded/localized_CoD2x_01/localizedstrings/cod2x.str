@@ -5018,6 +5018,23 @@ LANG_DUTCH          "Het bestand is beschadigd of geen demo, het kan niet worden
 LANG_SLOVENIAN      "Datoteka je poškodovana ali ni demo posnetek, ni je mogoče predvajati."
 LANG_DANISH         "Filen er beskadiget eller ikke en demo, den kan ikke afspilles."
 
+REFERENCE           DEMOS_ERROR_PLAYER
+LANG_ENGLISH        "The demo player can not be started."
+LANG_FRENCH         "Le lecteur de démos ne peut pas être lancé."
+LANG_GERMAN         "Der Demo-Player kann nicht gestartet werden."
+LANG_ITALIAN        "Il lettore di demo non può essere avviato."
+LANG_SPANISH        "No se puede iniciar el reproductor de demos."
+LANG_RUSSIAN        "Не удалось запустить проигрыватель демо."
+LANG_POLISH         "Nie można uruchomić odtwarzacza dem."
+LANG_CZECH          "Přehrávač dem nejde spustit."
+LANG_HUNGARIAN      "A demólejátszó nem indítható el."
+LANG_PORTUGUESE     "Não é possível iniciar o leitor de demos."
+LANG_CROATIAN       "Program za reprodukciju demo snimki ne može se pokrenuti."
+LANG_TURKISH        "Demo oynatıcı başlatılamıyor."
+LANG_DUTCH          "De demospeler kan niet worden gestart."
+LANG_SLOVENIAN      "Predvajalnika demo posnetkov ni mogoče zagnati."
+LANG_DANISH         "Demoafspilleren kan ikke startes."
+
 REFERENCE           DEMOS_ERROR_INVALID
 LANG_ENGLISH        "This name can not be used for a file."
 LANG_FRENCH         "Ce nom ne peut pas être utilisé pour un fichier."

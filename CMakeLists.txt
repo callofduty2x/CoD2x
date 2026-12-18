@@ -55,6 +55,8 @@ if(WIN32)
     )
     # Languages: the .str files with all languages and the fonts (src/embedded/localized_CoD2x_01)
     list(APPEND EMBED_FILES ${CMAKE_SOURCE_DIR}/src/embedded/localized_CoD2x_01.iwd)
+    # Demo player for the web browser, built in the repository CoD2-Web (src/embedded/cod2web.md)
+    list(APPEND EMBED_FILES ${CMAKE_SOURCE_DIR}/src/embedded/cod2web.html.gz)
 endif()
 
 # Pick objcopy output format depending on platform
@@ -146,7 +148,7 @@ if (WIN32)
   )
 
   target_link_libraries(mss32 PRIVATE
-    kernel32 wininet dbghelp ole32 oleaut32 uuid gdi32
+    kernel32 wininet dbghelp ole32 oleaut32 uuid gdi32 shlwapi
     "${CMAKE_SOURCE_DIR}/tools/openssl_mingw/lib/libssl.a"
     "${CMAKE_SOURCE_DIR}/tools/openssl_mingw/lib/libcrypto.a"
     ws2_32 crypt32
