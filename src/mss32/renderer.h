@@ -12,6 +12,15 @@
 #include <d3d9.h>
 
 #include "shared.h"
+
+// Device callbacks installed by CoD2x while the smoke renderer is active.
+using renderer_reset_t = HRESULT (WINAPI*)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
+using renderer_depth_t = HRESULT (WINAPI*)(IDirect3DDevice9*, IDirect3DSurface9*);
+using renderer_viewport_t = HRESULT (WINAPI*)(IDirect3DDevice9*, const D3DVIEWPORT9*);
+using renderer_indexed_t = HRESULT (WINAPI*)(IDirect3DDevice9*, D3DPRIMITIVETYPE, INT, UINT, UINT, UINT, UINT);
+bool renderer_smokeDevice(IDirect3DDevice9*, renderer_reset_t, renderer_depth_t, renderer_viewport_t, renderer_indexed_t,
+    renderer_reset_t&, renderer_depth_t&, renderer_viewport_t&, renderer_indexed_t&);
+void renderer_restoreSmokeDevice();
 #include "hook.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_renderer.h"

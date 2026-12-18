@@ -33,6 +33,7 @@
  */
 
 #include "renderer.h"
+#include "v_smoke.h"
 
 #include <windows.h>
 #include <string.h>
@@ -461,6 +462,7 @@ bool renderer_renderView(refdef_t* view) {
 static void R_RenderScene(refdef_t* refdef)
 {
     // CoD2x: the scene adds no commands when the renderer skips it (r_norefresh, no world)
+    v_smoke_scene(refdef);
     GfxCmdArray* list = s_cmdlist;
     int usedBefore = list ? list->usedTotal : 0;
 
@@ -685,4 +687,46 @@ void renderer_unload() {
             patch_call(gfx_module_addr + renderer_releaseCalls[i], gfx_module_addr + RENDERER_RELEASE_FUNC);
     }
     renderer_patchedGfx = 0;
+}
+
+// CoD2x owns the D3D device hooks. Save the previous handlers and only undo
+// slots that are still ours when the renderer releases this device.
+namespace {
+struct DeviceSlot {
+    void** slot;
+    void* original;
+    void* hook;
+};
+DeviceSlot smokeSlots[4]{};
+
+template<typename Function>
+void installDeviceSlot(DeviceSlot& entry, void** slot, Function hook, Function& original) {
+    entry = {slot, *slot, reinterpret_cast<void*>(hook)};
+    original = reinterpret_cast<Function>(entry.original);
+    patch_int32((uintptr_t)slot, (int32_t)entry.hook);
+}
+}
+
+void renderer_restoreSmokeDevice() {
+    for (auto& s : smokeSlots) {
+        if (s.slot && *s.slot == s.hook)
+            patch_int32((uintptr_t)s.slot, (int32_t)s.original);
+        s = {};
+    }
+}
+
+bool renderer_smokeDevice(IDirect3DDevice9* device, renderer_reset_t reset, renderer_depth_t depth,
+    renderer_viewport_t viewport, renderer_indexed_t indexed, renderer_reset_t& oldReset,
+    renderer_depth_t& oldDepth, renderer_viewport_t& oldViewport, renderer_indexed_t& oldIndexed) {
+    if (!device || device != d3d9_device)
+        return false;
+    void** table = *reinterpret_cast<void***>(device);
+    if (smokeSlots[0].slot == table + 16)
+        return true;
+    renderer_restoreSmokeDevice();
+    installDeviceSlot(smokeSlots[0], table + 16, reset, oldReset);
+    installDeviceSlot(smokeSlots[1], table + 39, depth, oldDepth);
+    installDeviceSlot(smokeSlots[2], table + 47, viewport, oldViewport);
+    installDeviceSlot(smokeSlots[3], table + 82, indexed, oldIndexed);
+    return true;
 }
