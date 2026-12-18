@@ -44,16 +44,10 @@ void crosshair_getColor(float* rgba)
         rgba[3] = (float)atof(alpha->value.string);
 }
 
-/**
- * Color of the crosshair, alpha = how much the crosshair is shown (1 - the fade of aiming down the sights).
- * Called instead of 004c8d50, the color is in eax.
- */
+/** Color of the crosshair, alpha = how much the crosshair is shown (1 - the fade of aiming down the sights). */
 // 004c8d50    void CG_GetCrosshairColor(float* color @ eax, float alpha)
-static void crosshair_setColor(float alpha)
+static void crosshair_setColor(float* color, float alpha)
 {
-    float* color;
-    ASM( movr, color, "eax" );
-
     if (cg.predictedPlayerState.pm_flags & 0x100000) {
         // Vanilla: green
         color[0] = 0.25f;
@@ -63,6 +57,21 @@ static void crosshair_setColor(float alpha)
         crosshair_getColor(color);
     }
     color[3] = alpha * cg_crosshairAlpha->value.decimal;
+}
+
+static void crosshair_setColor_Win32(float alpha)
+{
+    float* color;
+    int32_t weaponIndex;
+    ASM( movr, color, "eax" );
+    ASM( movr, weaponIndex, "edx" );
+
+    crosshair_setColor(color, alpha);
+
+    // The original function changes only eax and ecx and the compiler of the game counted on it: the crosshair of a
+    // locked view (004c8da0) holds the weapon index in edx over the call and reads bg_weaponDefs[edx] right after it.
+    // Without this the game crashed at 004c8e2a when that crosshair was drawn.
+    ASM( mov, "edx", weaponIndex );
 }
 
 
@@ -75,6 +84,6 @@ void crosshair_init()
 /** Called before the entry point is called. Used to patch the memory. */
 void crosshair_patch()
 {
-    patch_call(0x004c95d7, (unsigned int)crosshair_setColor);  // the crosshair of the weapon (004c9500)
-    patch_call(0x004c8e1e, (unsigned int)crosshair_setColor);  // the crosshair of a locked view (004c8da0)
+    patch_call(0x004c95d7, (unsigned int)crosshair_setColor_Win32);  // the crosshair of the weapon (004c9500)
+    patch_call(0x004c8e1e, (unsigned int)crosshair_setColor_Win32);  // the crosshair of a locked view (004c8da0)
 }
