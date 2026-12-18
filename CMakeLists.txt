@@ -52,6 +52,8 @@ if(WIN32)
     list(APPEND EMBED_FILES
         ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_01.iwd
         ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_02.iwd
+        ${CMAKE_SOURCE_DIR}/src/embedded/smoke.shaders
+        ${CMAKE_SOURCE_DIR}/src/embedded/noise128.rgba
     )
     # Languages: the .str files with all languages and the fonts (src/embedded/localized_CoD2x_01)
     list(APPEND EMBED_FILES ${CMAKE_SOURCE_DIR}/src/embedded/localized_CoD2x_01.iwd)
@@ -113,6 +115,10 @@ if (WIN32)
   )
 
   target_compile_features(mss32 PRIVATE cxx_std_17)
+
+  # Keep C++20 and optimization local to the smoke renderer.
+  set_source_files_properties(src/mss32/v_smoke/smoke_renderer.cpp PROPERTIES
+    COMPILE_OPTIONS "-std=gnu++20;-O2;-fno-strict-aliasing;-fno-omit-frame-pointer")
 
   set_target_properties(mss32 PROPERTIES
     PREFIX ""
