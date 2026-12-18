@@ -11,6 +11,8 @@
  * typed command, an executed config, "exec" of a menu) is not printed - the command is in the console already. Printed
  * a frame later: one line for more changes of a cvar in a frame, and the cvars the game sets while it starts are skipped.
  * The ui_* state of the menus is not printed, only the ui_ copies of cvars (ui_r_swapinterval of r_swapinterval).
+ * A cvar created by a script and set by a script is not printed either, it is the data of the script (sv_match_totaltime
+ * of zPAM, set every second); a cvar of the engine set by a script is (g_speed, g_deadChat).
  */
 
 #include "dvar_print.h"
@@ -24,6 +26,7 @@
 
 #define DVAR_PRINT_MAX              128     // cvars changed in a frame
 #define DVAR_PRINT_SOURCE_CONSOLE   1       // source of Dvar_SetVariant: 0 the game, 1 a console command, 2 a script
+#define DVAR_PRINT_SOURCE_SCRIPT    2
 
 // A cvar changed in this frame and its value before the change
 static struct {
@@ -35,8 +38,8 @@ static int dvar_print_changedCount = 0;
 static bool dvar_print_started = false;     // the first frame ran, the game started
 
 
-/** Remembers the cvar of the name and its current value, once in a frame. */
-static void dvar_print_remember(const char* name)
+/** Remembers the cvar of the name and its current value, once in a frame. The source is the one of Dvar_SetVariant. */
+static void dvar_print_remember(const char* name, int source)
 {
     // ui_* is the state of the menus (ui_background_gradient_show, ui_options_section), set while they are opened and switched -
     // not a setting. A ui_ copy of a cvar is printed: the graphics menu edits ui_r_swapinterval, Apply copies it into
@@ -47,6 +50,12 @@ static void dvar_print_remember(const char* name)
     dvar_t* dvar = Dvar_GetDvarByName(name);
     if (!dvar)
         return;
+
+    // A cvar the engine does not know, created by "set" or setcvar() of a script (DVAR_EXTERNAL), and set by a script is
+    // the data of that script - zPAM sets sv_match_totaltime every second. A cvar of the engine set by a script is printed.
+    if (source == DVAR_PRINT_SOURCE_SCRIPT && (dvar->flags & DVAR_EXTERNAL))
+        return;
+
     for (int i = 0; i < dvar_print_changedCount; i++) {
         if (dvar_print_changed[i].dvar == dvar)
             return; // the value of the frame start is kept
@@ -95,7 +104,7 @@ static void dvar_print_setVariantMessage(int channel, const char* msg)
     memcpy(dvarName, name, length);
     dvarName[length] = '\0';
 
-    dvar_print_remember(dvarName);
+    dvar_print_remember(dvarName, source);
 }
 
 
