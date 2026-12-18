@@ -2,6 +2,7 @@
 
 // Server-owned numeric settings. X(name, default, minimum, maximum)
 #define COD2_SMOKE_POLICY_FIELDS(X) \
+    X(style, 0.f, 0.f, 1.f) \
     X(density, .07f, .001f, 1.f) \
     X(width, 1.8f, .5f, 2.25f) \
     X(height, 1.5f, .5f, 2.f) \

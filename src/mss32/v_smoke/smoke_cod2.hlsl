@@ -1,6 +1,9 @@
 #ifndef SMOKE_SELF_SHADOW
 #define SMOKE_SELF_SHADOW 0
 #endif
+#ifndef SMOKE_RISING_WISPS
+#define SMOKE_RISING_WISPS 0
+#endif
 #ifndef SMOKE_WEAPON_PROBES
 #define SMOKE_WEAPON_PROBES 12
 #endif
@@ -104,9 +107,10 @@ float scene_z(float2 uv, bool reduced)
     return (d * cod2_depth.x + cod2_depth.y) * settings.w;
 }
 
-float density_at(float3 p, float footprint, out float4 cloud)
+float density_at(float3 p, float footprint, out float2 drift)
 {
-    cloud = anchor;
+    drift = 0;
+    float4 cloud = anchor;
     float3 uvw = (p - field_min.xyz) / field_extent.xyz;
     if (any(uvw < 0) || any(uvw > 1)) return -1;
     float near_density = tex3Dlod(density_volume, float4(uvw, 2.5)).r;
@@ -116,29 +120,57 @@ float density_at(float3 p, float footprint, out float4 cloud)
     float billow_time = settings.x * animation.x, wisp_time = settings.x * animation.y;
     float s, c; sincos(billow_time * .1, s, c);
     float3 q = float3(c * local.x - s * local.y, s * local.x + c * local.y, local.z - detail.z * billow_time);
+#if SMOKE_RISING_WISPS
+    float z = local.z / max(1, cloud.w - cloud.z);
+    // Limit lateral drift to the upper part of the cloud.
+    float lift = saturate(z);
+    q *= float3(.44, .44, .31);
+    float lod = max(0, log2(max(footprint * 56 / shape.x, 1)));
+    float4 n = tex3Dlod(noise_volume, float4(q / shape.x, lod));
+    float3 flow = n.bag - .5;
+    // Narrow edges expose the full displacement, so keep their outline tighter.
+    float strength = shape.y * lerp(.34, 1, saturate(animation.w * 2.5));
+    drift = flow.zx;
+    float3 warp = clamp(flow * float3(.075, .075, -.16) * strength, -.105, .085);
+    warp.xy = clamp(warp.xy, -.04, .04) - float2(c, s) * (.02 * shape.y * lift * lift);
+    warp.z *= saturate(z * 2);
+#else
     float lod = max(0, log2(max(footprint * 128 / shape.x, 1)));
     float4 n = tex3Dlod(noise_volume, float4(q / shape.x, lod));
     // Bend the density boundary with the same moving billows that shade the rim.
     // Clamp the offset so the opaque core and the contact with the ground stay intact.
     float3 warp = clamp(n.gba - .5, -.4, .4) * float3(.035, .035, .051) * shape.y;
     warp.z *= saturate(abs(local.z) / max(1, cloud.w - cloud.z) * 4);
+#endif
     float body = saturate(tex3Dlod(density_volume, float4(uvw + warp, 1.5)).r * detail.w);
     float base_surface = (body - .5) * 4;
     float softness = clamp(footprint * .12, shape.z, 1.5);
     if (base_surface + (abs(shape.y) + abs(detail.y)) * gate < -softness) return 0;
     float billow = (dot(n.gba, float3(.55, .3, .15)) - .5) * 2 * shape.y;
+#if SMOKE_RISING_WISPS
+    // Stretch fine strands upward and advect them with the broader flow.
+    float3 wisp_p = local + flow * detail.x * .95 - float3(0, 0, detail.z * wisp_time * 2.3);
+    wisp_p.xy += wisp_p.z * float2(.24, -.18);
+    wisp_p.z *= .55;
+    float wisp_lod = max(0, log2(max(footprint * 128 / detail.x, 1)));
+    float4 fine = tex3Dlod(noise_volume, float4(wisp_p / detail.x, wisp_lod));
+    float wisp = dot(fine.rgb - .5, float3(.55, .30, .15));
+    float displacement = billow + wisp * 2.4 * detail.y;
+#else
     float3 wisp_p = local + (n.gba - .5) * detail.x * .5 - float3(0, 0, detail.z * wisp_time * 2.3);
     float wisp_lod = max(0, log2(max(footprint * 128 / detail.x, 1)));
     float wisp = tex3Dlod(noise_volume, float4(wisp_p / detail.x, wisp_lod)).r;
     float displacement = billow + (wisp - .5) * 2 * detail.y;
+#endif
     // Keep erosion in the outer density band, including at high artist strengths.
     float erosion = saturate((.95 - body) / .3);
     displacement = max(displacement, displacement * erosion);
     float surface = base_surface + displacement * gate;
     // Spread the transition across the low-density fringe without thinning the core.
     float density = smoothstep(-softness, 1.5 * softness, surface);
-    // Fade the underside before filtering can bleed smoke below the skirt.
+#if !SMOKE_RISING_WISPS
     float z = local.z / max(1, cloud.w - cloud.z);
+#endif
     // A grazing ray can cross dozens of samples. Thin the whole outer layer
     // so the accumulated opacity builds gradually toward the dense center.
     [branch] if (animation.w > 0) {
@@ -148,13 +180,21 @@ float density_at(float3 p, float footprint, out float4 cloud)
         float t = saturate(inward / animation.w);
         density *= lerp(1, .018 + .982 * t * t * t, saturate(animation.w * 5));
     }
+    // Fade the underside before filtering can bleed smoke below the skirt.
     return density * smoothstep(-.125, -.055, z);
 }
 
-float3 smoke_colour(float3 p, float height)
+float3 smoke_colour(float3 p, float height, float2 drift)
 {
+#if SMOKE_RISING_WISPS
+    float3 q = (p - float3(0, 0, detail.z * settings.x)) / look.w;
+    q.xy = (q.xy + q.z * float2(.09, -.05)) * 1.35 + drift * .087;
+    float4 noise = tex3Dlod(noise_volume, float4(q, 0));
+    float n = dot(noise, float4(.68, .10, .14, .08)) * 2 - 1;
+#else
     float4 noise = tex3Dlod(noise_volume, float4((p - float3(0, 0, detail.z * settings.x)) / look.w, 0));
     float n = dot(noise.rgb, float3(.80, .12, .08)) * 2 - 1;
+#endif
     // Height is relative to the grenade. Tint only the lower part of the cloud.
     float ground = 1 - smoothstep(.04, .48, height);
     float shade = (1 - look.y * (.6 * (1 - height) + .4 * ground)) * max(.1, 1 + look.z * n);
@@ -199,11 +239,11 @@ float4 weapon_probe(float2 uv : TEXCOORD0) : COLOR0
     float index = min(floor(uv.x * SMOKE_WEAPON_PROBES), SMOKE_WEAPON_PROBES - 1);
     float3 probe_ray = weapon_probe_line(weapon_line_index(uv));
     float3 p = eye.xyz + probe_ray * ((index + .5) / SMOKE_WEAPON_PROBES);
-    float4 cloud;
-    float density = max(0, density_at(p, length(probe_ray) / (2 * SMOKE_WEAPON_PROBES), cloud));
-    float height = saturate((p.z - cloud.z) / max(1, cloud.w - cloud.z));
+    float2 drift;
+    float density = max(0, density_at(p, length(probe_ray) / (2 * SMOKE_WEAPON_PROBES), drift));
+    float height = saturate((p.z - anchor.z) / max(1, anchor.w - anchor.z));
     float3 light = smoke_lighting(p, smoke_phase(normalize(probe_ray)));
-    return float4(smoke_colour(p, height) * light * lerp(1, ambient_tint.rgb, ambient_tint.w), density);
+    return float4(smoke_colour(p, height, drift) * light * lerp(1, ambient_tint.rgb, ambient_tint.w), density);
 }
 
 // Build thirteen cumulative values, including clear air at distance zero.
@@ -284,16 +324,16 @@ float4 march(float2 uv, bool reduced, bool weapon, out float depth)
     {
         if (distance >= end || transmission <= (weapon ? .004 : opaque_transmission + opaque_tolerance)) break;
         float3 p = eye.xyz + ray * distance;
-        float4 cloud;
-        float density = density_at(p, max(dt * .5, distance * pixel_cone), cloud);
+        float2 drift;
+        float density = density_at(p, max(dt * .5, distance * pixel_cone), drift);
         if (density < 0 && dt <= 10) { distance += dt * 4; continue; }
         if (density > 0)
         {
             float opacity = 1 - exp(-density * settings.y * min(dt, end - distance));
             if (!weapon) opacity = min(opacity, max(0, 1 - opaque_transmission / transmission));
-            float height = saturate((p.z - cloud.z) / max(1, cloud.w - cloud.z));
+            float height = saturate((p.z - anchor.z) / max(1, anchor.w - anchor.z));
             float3 light = smoke_lighting(p, phase);
-            colour += transmission * opacity * smoke_colour(p, height) * light;
+            colour += transmission * opacity * smoke_colour(p, height, drift) * light;
             transmission *= 1 - opacity;
         }
         distance += dt;

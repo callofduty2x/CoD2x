@@ -46,6 +46,7 @@ inline bool parse_policy(std::string_view text, Policy& output) {
         }
         if (!found) return false;
     }
+    if (next.style != 0 && next.style != 1) return false;
     if (next.fade_time >= next.duration || std::floor(next.fx_after_smoke) != next.fx_after_smoke) return false;
     output = next;
     return true;

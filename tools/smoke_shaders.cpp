@@ -14,7 +14,7 @@
 #include <string>
 #include "../src/mss32/v_smoke/shader_bundle.hpp"
 
-static HRESULT compile(const char* path, const char* entry, bool shadow, ID3DBlob** code, ID3DBlob** errors) {
+static HRESULT compile(const char* path, const char* entry, bool shadow, bool wisps, ID3DBlob** code, ID3DBlob** errors) {
     using namespace cod2_smoke;
     std::ifstream input(path, std::ios::binary);
     if (!input) return E_FAIL;
@@ -25,6 +25,7 @@ static HRESULT compile(const char* path, const char* entry, bool shadow, ID3DBlo
     const auto probe_lines = std::to_string(weapon_probe_lines);
     const auto probe_height = std::to_string(weapon_probe_texture_height);
     const D3D_SHADER_MACRO macros[]{{"SMOKE_SELF_SHADOW", shadow ? "1" : "0"},
+        {"SMOKE_RISING_WISPS", wisps ? "1" : "0"},
         {"SMOKE_WEAPON_PROBES", probe_count.c_str()}, {"SMOKE_WEAPON_TEXTURE_WIDTH", probe_width.c_str()},
         {"SMOKE_WEAPON_LINES", probe_lines.c_str()}, {"SMOKE_WEAPON_TEXTURE_HEIGHT", probe_height.c_str()},
         {nullptr, nullptr}};
@@ -39,17 +40,18 @@ int main(int argc, char** argv) {
     const cod2_smoke::ShaderBundleHeader header{cod2_smoke::shader_bundle_magic, cod2_smoke::shader_bundle_version,
         cod2_smoke::shader_interface_hash(), cod2_smoke::shader_variant_count};
     packed.write(reinterpret_cast<const char*>(&header), sizeof(header));
-    for (bool shadow : {false, true}) for (const char* entry : cod2_smoke::shader_entries) {
+    for (bool wisps : {false, true}) for (bool shadow : {false, true})
+    for (const char* entry : cod2_smoke::shader_entries) {
         Microsoft::WRL::ComPtr<ID3DBlob> code, errors;
-        const HRESULT result = compile(argv[1], entry, shadow, &code, &errors);
+        const HRESULT result = compile(argv[1], entry, shadow, wisps, &code, &errors);
         if (FAILED(result)) {
-            std::fprintf(stderr, "shader %s shadow=%d, %08lx %s\n", entry, shadow, result,
+            std::fprintf(stderr, "shader %s shadow=%d wisps=%d, %08lx %s\n", entry, shadow, wisps, result,
                 errors ? static_cast<const char*>(errors->GetBufferPointer()) : "");
             return 1;
         }
-        std::printf("CoD2 shader %s shadow=%d: %zu bytes\n", entry, shadow, code->GetBufferSize());
+        std::printf("CoD2 shader %s shadow=%d wisps=%d: %zu bytes\n", entry, shadow, wisps, code->GetBufferSize());
         cod2_smoke::ShaderBundleRecord record{};
-        std::strcpy(record.entry, entry); record.shadow = shadow;
+        std::strcpy(record.entry, entry); record.shadow = shadow; record.wisps = wisps;
         record.profile = std::strcmp(entry, "weapon_mask") == 0 ? 0xffff0200u : 0xffff0300u;
         record.size = uint32_t(code->GetBufferSize());
         record.payload_hash = cod2_smoke::hash_bytes(code->GetBufferPointer(), code->GetBufferSize());

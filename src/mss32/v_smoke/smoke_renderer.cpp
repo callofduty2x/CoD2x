@@ -205,7 +205,8 @@ namespace
             size_t(binary_smoke_shaders_end - binary_smoke_shaders_start));
         const auto compile = [&](const char* entry, ComPtr<IDirect3DPixelShader9>& replacement) {
             std::vector<uint8_t> code;
-            if (!cod2_smoke::load_shader_bundle(bundle, entry, shadow_strength > 0 || lightgrid_strength > 0, code))
+            if (!cod2_smoke::load_shader_bundle(bundle, entry, shadow_strength > 0 || lightgrid_strength > 0,
+                    cloud_policy.style == 1, code))
                 return false;
             return SUCCEEDED(device->CreatePixelShader(reinterpret_cast<const DWORD*>(code.data()), &replacement));
         };
@@ -375,14 +376,14 @@ namespace
         if (text == applied_policy) return;
         applied_policy = text;
         cod2_smoke::Policy policy;
-        policy_valid = cod2_smoke::parse_policy(text, policy);
-        if (!policy_valid) {
+        if (!cod2_smoke::parse_policy(text, policy)) {
+            policy_valid = false;
             console("invalid smoke settings, using stock smoke");
             return;
         }
+        const bool shader_changed = !policy_valid || policy.style != cloud_policy.style ||
+            (shadow_strength > 0 || lightgrid_strength > 0) != (policy.shadow_strength > 0 || policy.lightgrid_strength > 0);
         cloud_policy = policy;
-        const bool shadow_mode_changed = (shadow_strength > 0 || lightgrid_strength > 0)
-            != (policy.shadow_strength > 0 || policy.lightgrid_strength > 0);
         extinction = policy.density;
         brightness = policy.brightness; variation = policy.variation;
         shadow_strength = policy.shadow_strength; edge_softness = policy.edge_softness;
@@ -400,8 +401,13 @@ namespace
         // The smoother density profile lets us take longer steps through it.
         step_length = 5.f + std::clamp((edge_softness - .4f) * 25.f, 0.f, 5.f);
         bilateral_resolve = true; scissor_enabled = true; split_resolve = true;
-        if (shadow_mode_changed && renderer_device && !reload_shader(renderer_device)) policy_valid = false;
-        if (policy_valid) console("server smoke policy accepted (width=%.2f height=%.2f bloom_time=%.1f)", policy.width, policy.height, policy.bloom_time);
+        policy_valid = !shader_changed || !renderer_device || reload_shader(renderer_device);
+        if (!policy_valid) {
+            console("embedded smoke shaders failed to load, stock smoke retained");
+            return;
+        }
+        console("server smoke policy accepted (width=%.2f height=%.2f bloom_time=%.1f style=%.0f)",
+            policy.width, policy.height, policy.bloom_time, policy.style);
     }
 
     cod2_smoke::VolumeLook volume_look() {
