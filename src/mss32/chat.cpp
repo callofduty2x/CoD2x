@@ -270,6 +270,19 @@ static void MSG_WriteReliableCommandToBuffer(const char* pszCommand, char* pszBu
 
     // Call the original function
     ASM_CALL(RETURN_VOID, 0x00444940, 1, EAX(pszCommand), PUSH(pszBuffer), EBX(iBufferSize));
+
+    // CoD2x: a vanilla / older server reads the byte 0x92 as an apostrophe (MSG_ReadString), CoD2x keeps it (common.cpp).
+    // The packets are encoded with the text of the last command (SV_Netchan_Encode, CL_Netchan_Decode), so the copy of the
+    // client must be the same as the one the server reads - otherwise the client can not read the next packets and drops
+    // with "CL_ParseServerMessage: Illegible server message" (a name with Œ = C5 92 or the ’ of cp1252). The original
+    // function did this replace before CoD2x.
+    if (!chat_isUtf8Server()) {
+        for (char* p = pszBuffer; *p; p++) {
+            if ((uint8_t)*p == 0x92)
+                *p = '\'';
+        }
+    }
+    // CoD2x: End
 }
 
 static void MSG_WriteReliableCommandToBuffer_Win32(char* pszBuffer)
