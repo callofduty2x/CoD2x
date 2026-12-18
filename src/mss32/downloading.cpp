@@ -293,6 +293,42 @@ void CL_WWWDownload() {
 }
 
 
+// Reads one command of the server from the message and stores it into clc_serverCommands.
+// 00414380    void CL_ParseCommandString(struct msg* msg @ edx)
+static void CL_ParseCommandString(msg_t* msg) {
+    int lastSequence = clc_serverCommandSequence;
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x00414380, 0, EDX(msg));
+
+    // CoD2x: a client that downloads files gets stuck with a black screen when the round restarts meanwhile.
+    // Every map_restart changes sv_serverid. The client learns the new one from the systeminfo config string
+    // ("d 1 \..\sv_serverid\143\.."), but the commands are executed by cgame, which is not loaded yet. The server
+    // ignores every command of a client with the old id (SV_ExecuteClientMessage), also "wwwdl done" and "donedl",
+    // so the gamestate never comes. Fix: without cgame take the new id directly from the received command.
+    if (clc_serverCommandSequence == lastSequence || clientState != CLIENT_STATE_CONNECTED || demo_isPlaying)
+        return;
+
+    const char* command = clc_serverCommands[clc_serverCommandSequence & 127];
+    if (strncmp(command, "d 1 ", 4) != 0)
+        return;
+
+    const char* serverId = Info_ValueForKey(command + 4, "sv_serverid");
+    if (serverId[0] && atoi(serverId) != cl_serverId) {
+        Com_Printf("Server restarted while connecting, server id changed from %d to %d\n", cl_serverId, atoi(serverId));
+        cl_serverId = atoi(serverId);
+    }
+    // CoD2x: End
+}
+
+static void CL_ParseCommandString_Win32() {
+    msg_t* msg;
+    ASM( movr, msg, "edx" );
+
+    CL_ParseCommandString(msg);
+}
+
+
 /** Called when the DLL is unloaded, the thread would continue in the old code. */
 void downloading_unload() {
     downloading_cancelHttps();
@@ -314,6 +350,7 @@ void downloading_patch() {
     patch_call(0x00414049, (unsigned int)DL_BeginDownload); // in CL_ParseWWWDownload
 
     patch_jump(0x0040cc95, (unsigned int)DL_CancelDownload); // tail call in CL_ClearStaticDownload
+    patch_call(0x0041450e, (unsigned int)CL_ParseCommandString_Win32); // in CL_ParseServerMessage
     patch_call(0x0040ce58, (unsigned int)DL_CancelDownload); // in CL_Disconnect
     patch_call(0x0040dcee, (unsigned int)DL_CancelDownload); // in CL_DownloadsComplete
     patch_call(0x0040df56, (unsigned int)DL_CancelDownload); // in CL_InitDownloads

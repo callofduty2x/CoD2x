@@ -13,6 +13,9 @@
 
 #define clientState                   (*((clientState_e*)0x00609fe0))
 #define clc_serverAddress             (*((struct netaddr_s*)0x00609ff4)) // address of the server the client connects / is connected to (needs cod2_net.h)
+#define cl_serverId                   (*((int*)0x0098fdf8)) // sv_serverid of the gamestate, sent in every packet to the server
+#define clc_serverCommandSequence     (*((int*)0x0062a124)) // number of the last command received from the server
+#define clc_serverCommands            ((char (*)[1024])0x0062a12c) // [128] received commands, index = sequence & 127
 #define demo_isPlaying                (*((int*)0x0064a170))
 #define sv_cheats                     (*((dvar_t**)0x00c5c5cc))
 
