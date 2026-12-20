@@ -1,4 +1,5 @@
 #include "game.h"
+#include "v_smoke_settings.h"
 
 #include "shared.h"
 #include "../shared/cod2_dvars.h"
@@ -7,6 +8,14 @@ dvar_t* g_cod2x = NULL;
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void game_init() {
+
+    // Clients read the replicated settings from CS_SYSTEMINFO. Local values
+    // only apply when hosting a game.
+    Dvar_RegisterBool("sv_v_smoke", false, DVAR_SYSTEMINFO);
+#define REGISTER_SMOKE(name, value, low, high) \
+    Dvar_RegisterFloat("sv_v_smoke_" #name, value, low, high, DVAR_SYSTEMINFO);
+    COD2_SMOKE_POLICY_FIELDS(REGISTER_SMOKE)
+#undef REGISTER_SMOKE
 
     // Register shared cvar between client and server
     // Server cannot change this value
