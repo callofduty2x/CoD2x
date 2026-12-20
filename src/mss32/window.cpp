@@ -26,8 +26,6 @@
 #define r_fullscreen_rendered       (*((dvar_t**)(gfx_module_addr + 0x001ce60c)))
 #define r_monitor                   (*((dvar_t**)(gfx_module_addr + 0x001ce610)))
 
-#define R_GetMonitorFromCvars       ((HMONITOR (__cdecl*)())(gfx_module_addr + 0x000127d0))
-
 #define mouse_center_x              (*((int*)0x00d52a5c))
 #define mouse_center_y              (*((int*)0x00d52a54))
 #define mouse_windowIsActive        (*((int*)0x00d52a60)) // true when window is activated (in foreground, not minimized)
@@ -48,6 +46,13 @@ dvar_t* m_enable = NULL;    // 1 = allow moving ingame and menu mouse cursor; 0 
 
 int minWidth = 0;
 int minHeight = 0;
+
+// Size of the windowed game window with its borders, as it was seen last (0 = no window yet)
+static int window_lastWidth = 0;
+static int window_lastHeight = 0;
+
+// Style of the windowed game window with borders
+#define WINDOW_STYLE                (WS_CAPTION | WS_SYSMENU | WS_OVERLAPPEDWINDOW)
 
 bool in_menu_last = true;
 int window_clientStateLast = -1;
@@ -306,6 +311,78 @@ void Mouse_Loop()
 
 
 
+/** Remembers the size of the windowed game window (with borders) for window_getMonitorOfWindow. */
+static void window_rememberSize(HWND hwnd) {
+    RECT rect;
+    if (GetWindowRect(hwnd, &rect) && rect.right > rect.left && rect.bottom > rect.top) {
+        window_lastWidth = rect.right - rect.left;
+        window_lastHeight = rect.bottom - rect.top;
+    }
+}
+
+/**
+ * The monitor of the windowed game: the one with the largest part of the window, the primary one for a window outside of
+ * all monitors (R_CreateWindow moves it there).
+ *
+ * Vanilla took the monitor under the outer corner of the window (vid_xpos, vid_ypos). The corner includes the invisible
+ * resize border, so a window at the left or top edge of a monitor (x = -8) has it on the neighbour monitor. The renderer
+ * lists the resolutions (r_mode) of that monitor, the saved r_mode is not among them and is replaced by the first one:
+ * next to a portrait 1080x1920 monitor the game started as 664x1176.
+ *
+ * The window does not exist yet (and its resolution is known only after the monitor), so its size is the one of the
+ * last window (vid_restart), or the one of the saved r_mode (start of the game), or 640x480.
+ */
+static HMONITOR window_getMonitorOfWindow() {
+    int width = window_lastWidth;
+    int height = window_lastHeight;
+
+    if (width <= 0 || height <= 0) {
+        int clientWidth = 640;
+        int clientHeight = 480;
+
+        // Before the renderer registers r_mode as a list, it is a text of the config or of the command line ("1280x720").
+        // Later its strings are in the renderer DLL, which is unloaded at this point of vid_restart - not read then.
+        dvar_t* mode = Dvar_GetDvarByName("r_mode");
+        if (mode && mode->type == DVAR_TYPE_STRING && mode->value.string) {
+            int w, h;
+            if (sscanf(mode->value.string, "%ix%i", &w, &h) == 2 && w >= 640 && h >= 480 && w <= 16384 && h <= 16384) {
+                clientWidth = w;
+                clientHeight = h;
+            }
+        }
+
+        RECT rect = {0, 0, clientWidth, clientHeight};
+        AdjustWindowRectEx(&rect, WINDOW_STYLE, FALSE, 0);
+        width = rect.right - rect.left;
+        height = rect.bottom - rect.top;
+    }
+
+    int x = vid_xpos->value.integer;
+    int y = vid_ypos->value.integer;
+    RECT windowRect = {x, y, x + width, y + height};
+
+    HMONITOR monitor = MonitorFromRect(&windowRect, MONITOR_DEFAULTTONULL);
+    if (!monitor)
+        monitor = MonitorFromPoint({0, 0}, MONITOR_DEFAULTTOPRIMARY);
+    return monitor;
+}
+
+/**
+ * Hook of the call in R_GetMonitor (it selects the Direct3D adapter, whose display modes become the list of r_mode and
+ * r_displayRefresh), also called for the borderless window.
+ */
+// 100127d0 (gfx)    HMONITOR R_GetMonitorFromCvars()
+static HMONITOR R_GetMonitorFromCvars() {
+    // CoD2x: windowed, the monitor with the largest part of the window instead of the one under its outer corner
+    if (!r_fullscreen->value.boolean)
+        return window_getMonitorOfWindow();
+    // CoD2x: End
+
+    // Call the original function (fullscreen: the monitor of r_monitor)
+    return ((HMONITOR (__cdecl*)())(gfx_module_addr + 0x000127d0))();
+}
+
+
 // The original window procedure of the game
 #define MainWndProc_Original ((LRESULT (CALLBACK *)(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam))0x00468db0)
 
@@ -394,6 +471,8 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
                 vid_xpos->modified = false;
                 vid_ypos->modified = false;
 
+                window_rememberSize(hwnd);
+
                 if (win_isActivated)
                     mouse_windowIsActive = 1;
             }
@@ -402,6 +481,13 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 
             callOriginal = false;
 
+            break;
+        }
+
+        // Called when the window is resized
+        case WM_SIZE: {
+            if (r_fullscreen->value.boolean == 0 && !IsIconic(hwnd))
+                window_rememberSize(hwnd);
             break;
         }
 
@@ -495,7 +581,7 @@ struct GfxWindowParms
 bool window_doBorderless(int renderWidth, int renderHeight, LONG *windowX, LONG *windowY) {
     bool doBorderless = false;
 
-    // Call original function to determine on which monitor the game should be displayed according to r_monitor / vid_xpos / vid_ypos
+    // The monitor the game is displayed on according to r_monitor / vid_xpos / vid_ypos, the same one the renderer lists the resolutions of
     HMONITOR hMonitor = R_GetMonitorFromCvars();
 
     MONITORINFO monitorInfo;
@@ -551,7 +637,7 @@ int R_CreateWindow()
         } else {
             Com_Printf("Attempting %i x %i window at (%i, %i)\n", windowInfo->renderWidth, windowInfo->renderHeight, windowInfo->x, windowInfo->y);
             wsExStyle = 0;
-            wsStyle = WS_CAPTION | WS_SYSMENU | WS_OVERLAPPEDWINDOW;
+            wsStyle = WINDOW_STYLE;
             // WS_CAPTION: Adds a title bar to the window.
             // WS_SYSMENU: Adds a window menu on the title bar. (Restore, Move, Size, Minimize, Maximize, Close)
             // WS_OVERLAPPEDWINDOW: Add resizing, minimizing, maximizing, and other standard features.
@@ -716,6 +802,10 @@ void window_rendered() {
 
     // Patch the function that creates the window
     patch_call(gfx_module_addr + 0x00012d69, (unsigned int)R_CreateWindow);
+
+    // The monitor of the windowed game is the one with the largest part of the window
+    // 10012834  e897ffffff  call R_GetMonitorFromCvars   (in R_GetMonitor, the only call)
+    patch_call(gfx_module_addr + 0x00012834, (unsigned int)R_GetMonitorFromCvars);
 
     // Fix crash in R_UsedCachedStaticModelSurface when node->next/prev is NULL
     // (ACCESS_VIOLATION at gfx+0x0002bd23, call site at gfx+0x0001f53f, since 1.4.3.2)
