@@ -8,6 +8,7 @@
 #include "cod2_dvars.h"
 #include "cod2_server.h"
 #include "wallbang.h"
+#include "game.h"
 #include <math.h>
 #include <stdio.h>
 
@@ -411,6 +412,89 @@ void __cdecl G_BulletFireSpread_Win32(gentity_t* weaponEnt, gentity_t* attacker,
 
 
 
+// ===========================================================================================
+// Fast reload fix
+// ===========================================================================================
+
+// A bolt action weapon (kar98k, enfield, mosin nagant, springfield, shotgun) that was fired has its bit set in
+// ps.weaponrechamber: before the next shot the bolt has to be cycled (fireTime 0.33 s + rechamberTime 1 s for the kar98k).
+// A reload started right after the shot cycles the bolt too, as its first delayed action after rechamberBoltTime
+// (0.65 s), long before the ammo is added (1.5 s). Vanilla clears the bit there, so a reload that is canceled after it
+// by a double weapon switch (dropTime 0.25 s, the same weapon comes back without the raise) fires again 0.9 s after
+// the shot, 1.33 s was meant - the "fast reload" bug.
+// CoD2x keeps the bit until the ammo is added: a reload canceled sooner is followed by the rechamber.
+
+// Protocol of the server that introduced the fix (1.4.7.x); pmove is predicted by the client, both sides must do the same
+#define FAST_RELOAD_PROTOCOL 7
+
+// True if the delayed action of the reload is the one of the bolt, false if it is the one that adds the ammo.
+// With the bit set the reload has two delayed actions; this is the time of the second one as vanilla sets it
+// (PM_SetWeaponReloadAddAmmoDelay, PM_Weapon_ReloadDelayedAction).
+static bool weapons_isReloadBoltAction(const playerState_t* ps, const weaponDef_t* weapDef)
+{
+    int total;      // time of this part of the reload, ps.weaponTime at its start
+    int addTime;    // time the ammo is added at when the weapon needs no rechamber
+
+    if (ps->weaponstate == WEAPON_RELOAD_START || ps->weaponstate == WEAPON_RELOAD_START_INTERUPT) {
+        if (!weapDef->reloadStartAddTime)
+            return true; // no ammo is added in the start of the reload
+        total = weapDef->reloadStartTime;
+        addTime = weapDef->reloadStartAddTime < weapDef->reloadStartTime ? weapDef->reloadStartAddTime : weapDef->reloadStartTime;
+    } else {
+        total = (ps->ammoclip[weapDef->clipIndex] || weapDef->weaponType) ? weapDef->reloadTime : weapDef->reloadEmptyTime;
+        addTime = (weapDef->reloadAddTime && weapDef->reloadAddTime < total) ? weapDef->reloadAddTime : total;
+    }
+
+    // The bolt action comes after min(addTime, rechamberBoltTime) and sets the delay of the ammo
+    int boltTime = weapDef->rechamberBoltTime < addTime ? weapDef->rechamberBoltTime : addTime;
+    int ammoDelay = addTime - (weapDef->rechamberBoltTime < addTime ? weapDef->rechamberBoltTime : 1);
+    if (!ps->weaponTime || ammoDelay < 1)
+        return false; // vanilla adds the ammo right in the bolt action
+
+    int elapsed = total - ps->weaponTime;
+    return elapsed < boltTime + ammoDelay;
+}
+
+// 004f38e0    void PM_Weapon_ReloadDelayedAction(struct playerState_s* ps @ eax)
+// Hooked in PM_Weapon_FinishReloadStart and PM_Weapon_FinishReload.
+void PM_Weapon_ReloadDelayedAction(playerState_t* ps)
+{
+    // CoD2x: fast reload fix - the weapon needs the rechamber until the ammo is added
+    int* rechamber = &ps->weaponrechamber[ps->weapon >> 5];
+    int bit = 1 << (ps->weapon & 31);
+    bool keepRechamber = false;
+
+    if (g_cod2x->value.integer >= FAST_RELOAD_PROTOCOL && ps->weapon) {
+        const weaponDef_t* weapDef = bg_weaponDefs[ps->weapon];
+        if (weapDef->boltAction && (*rechamber & bit)) {
+            if (weapons_isReloadBoltAction(ps, weapDef))
+                keepRechamber = true;   // the original clears the bit and sets the delay of the ammo
+            else
+                *rechamber &= ~bit;     // the original adds the ammo
+        }
+    }
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, ADDR(0x004f38e0, 0x080ee2dc), WL(0, 1), WL(EAX, PUSH)(ps));
+
+    // CoD2x: fast reload fix
+    if (keepRechamber)
+        *rechamber |= bit;
+    // CoD2x: End
+}
+
+#if COD2X_WIN32
+void PM_Weapon_ReloadDelayedAction_Win32()
+{
+    playerState_t* ps;
+    ASM( movr, ps, "eax" );
+    PM_Weapon_ReloadDelayedAction(ps);
+}
+#endif
+
+
+
 /** Called once when hot-reloading is activated. */
 void weapons_unload()
 {
@@ -434,4 +518,8 @@ void weapons_patch()
 {
     // Hook G_BulletFireSpread to replace shotgun spread calculation
     patch_call(ADDR(0x00527baf, 0x081204d0), (unsigned int)WL(G_BulletFireSpread_Win32, G_BulletFireSpread));
+
+    // Fast reload fix
+    patch_call(ADDR(0x004f3a38, 0x080ee4db), (unsigned int)WL(PM_Weapon_ReloadDelayedAction_Win32, PM_Weapon_ReloadDelayedAction)); // PM_Weapon_FinishReloadStart
+    patch_call(ADDR(0x004f3b58, 0x080ee5f0), (unsigned int)WL(PM_Weapon_ReloadDelayedAction_Win32, PM_Weapon_ReloadDelayedAction)); // PM_Weapon_FinishReload
 }

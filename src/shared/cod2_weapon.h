@@ -325,6 +325,17 @@ static_assert(offsetof(weaponDef_t, killIcon) == 0x34c);
 static_assert(offsetof(weaponDef_t, minDamage) == 0x590);
 static_assert(offsetof(weaponDef_t, maxDamageRange) == 0x598);
 static_assert(offsetof(weaponDef_t, minDamageRange) == 0x59c);
+static_assert(offsetof(weaponDef_t, rechamberBoltTime) == 0x20c);
+static_assert(offsetof(weaponDef_t, reloadTime) == 0x218);
+static_assert(offsetof(weaponDef_t, reloadStartAddTime) == 0x228);
+static_assert(offsetof(weaponDef_t, boltAction) == 0x328);
+
+// ps.weaponstate while the weapon is reloaded (PM_Weapon). The "interrupt" states: fire was pressed, a segmented
+// reload ends after the current round.
+#define WEAPON_RELOADING                5
+#define WEAPON_RELOADING_INTERUPT       6
+#define WEAPON_RELOAD_START             7
+#define WEAPON_RELOAD_START_INTERUPT    8
 
 // Weapon definitions, index 1 .. bg_numWeapons (0 = no weapon). BG_GetWeaponDef is inlined in the Windows build.
 #define bg_weaponDefs                 (*((weaponDef_t* (*)[0x80])ADDR(0x01728200, 0x086270a0)))
