@@ -294,12 +294,39 @@ static void MSG_WriteReliableCommandToBuffer_Win32(char* pszBuffer)
     MSG_WriteReliableCommandToBuffer(pszCommand, pszBuffer, iBufferSize);
 }
 
-/** The server of the client changed (g_cod2x): a name with '%' is sent again, while connecting it was sent with the '.'
- *  of the engine - the server was not known yet. */
+// 0043a9d0    char* Dvar_InfoString(int32_t bit)
+// Hooked in CL_CheckForResend (the userinfo of the connect packet) and CL_CheckUserinfo (the userinfo command).
+static char* Dvar_InfoString(int32_t bit)
+{
+    // Call the original function
+    char* info;
+    ASM_CALL(RETURN(info), 0x0043a9d0, 1, PUSH(bit));
+
+    // CoD2x: the name is UTF-8 (the config, the edit field). A vanilla / older server and its players take every byte as
+    // a character of the code page ("†" = E2 80 A0 was "â€ "), so it is sent in the code page of the texts like vanilla,
+    // the same as the chat. While connecting the server is not known yet: also the code page, chat_serverChanged sends
+    // the UTF-8 when the server turns out to have the UTF-8 chat.
+    char converted[1024];
+    if (!chat_isUtf8Server() && charset_isUtf8() && chat_utf8ToCodePage(info, converted, sizeof(converted), false) &&
+        strlen(converted) <= strlen(info))
+        strcpy(info, converted);
+    // CoD2x: End
+
+    return info;
+}
+
+/** The server of the client changed (g_cod2x): the userinfo is sent again if the name has a '%' or a letter 0x80+. While
+ *  connecting it was sent with the '.' of the engine and in the code page - the server was not known yet. */
 void chat_serverChanged()
 {
-    if (chat_isUtf8Server() && strchr(Dvar_GetString("name"), '%'))
-        cvar_modifiedFlags |= DVAR_USERINFO; // CL_CheckUserinfo sends the userinfo
+    if (!chat_isUtf8Server())
+        return;
+    for (const char* p = Dvar_GetString("name"); *p; p++) {
+        if (*p == '%' || (uint8_t)*p >= 0x80) {
+            cvar_modifiedFlags |= DVAR_USERINFO; // CL_CheckUserinfo sends the userinfo
+            return;
+        }
+    }
 }
 
 
@@ -336,4 +363,6 @@ void chat_patch()
     patch_call(0x004216bb, (unsigned int)CL_ForwardCommandToServer); // Cmd_ExecuteString
     patch_jump(0x0040cf2c, (unsigned int)CL_AddReliableCommand); // CL_ForwardCommandToServer - tail call
     patch_call(0x0040c047, (unsigned int)MSG_WriteReliableCommandToBuffer_Win32); // CL_AddReliableCommand
+    patch_call(0x0040e182, (unsigned int)Dvar_InfoString); // CL_CheckForResend - the userinfo of the connect packet
+    patch_call(0x0040f55f, (unsigned int)Dvar_InfoString); // CL_CheckUserinfo - the userinfo command
 }
