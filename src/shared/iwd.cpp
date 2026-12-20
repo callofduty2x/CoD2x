@@ -442,6 +442,28 @@ qboolean FS_iwIwd_Linux(char *iwd, const char *base) {
     return FS_iwIwd(iwd, base);
 }
 
+#if COD2X_WIN32
+/**
+ * What the loaded IWD is: IWD_KIND_COD2X for a CoD2x IWD file of this client, IWD_KIND_STOCK for a file of the original
+ * game in main (iw_00 .. iw_15, localized_<language>_iwNN), IWD_KIND_OTHER for everything else (mods, maps, zPAM,
+ * files downloaded from a server, any IWD of a mod folder).
+ */
+int iwd_getKind(iwd_t* iwd) {
+    if (iwd_isCoD2xIwd(iwd))
+        return IWD_KIND_COD2X;
+    // FS_iwIwd accepts every name with a CoD2x prefix, only the files of this client are CoD2x IWDs
+    if (I_strnicmp(iwd->iwdBasename, IWD_COD2X_PREFIX, strlen(IWD_COD2X_PREFIX)) == 0 ||
+        I_strnicmp(iwd->iwdBasename, IWD_LOCALIZED_COD2X_PREFIX, strlen(IWD_LOCALIZED_COD2X_PREFIX)) == 0)
+        return IWD_KIND_OTHER;
+    if (FS_FilenameCompare(iwd->iwdGamename, "main") != 0)
+        return IWD_KIND_OTHER;
+
+    char name[MAX_OSPATH * 2];
+    snprintf(name, sizeof(name), "main/%s", iwd->iwdBasename);
+    return FS_iwIwd(name, "main") ? IWD_KIND_STOCK : IWD_KIND_OTHER;
+}
+#endif
+
 
 
 #if COD2X_WIN32

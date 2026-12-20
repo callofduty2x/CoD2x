@@ -66,6 +66,7 @@
 #include "crosshair.h"
 #include "menu_soundloopdvar.h"
 #include "menu_background.h"
+#include "menu_files.h"
 #include "../shared/iwd.h"
 #include "../shared/common.h"
 #include "../shared/server.h"
@@ -169,6 +170,7 @@ void hook_Com_Frame()
         server_browser_frame();
         demo_browser_frame();
         menu_background_frame();
+        menu_files_frame();
         xray_frame();
         lagometer_frame();
         fpstune_frame();
@@ -447,6 +449,7 @@ bool hook_patch() {
     crosshair_patch();
     menu_soundloopdvar_patch();
     menu_background_patch();
+    menu_files_patch();
     fps_patch();
     charset_patch();
     chat_patch();

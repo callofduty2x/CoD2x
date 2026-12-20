@@ -17,6 +17,9 @@
 #define IWD_LOCALIZED_COD2X_PREFIX "localized_CoD2x_"
 
 #if COD2X_WIN32
+struct iwd_t;
+enum { IWD_KIND_OTHER, IWD_KIND_STOCK, IWD_KIND_COD2X };
+int iwd_getKind(iwd_t* iwd);
 void iwd_beforeMapCommand();
 void iwd_afterMapCommand();
 #endif
