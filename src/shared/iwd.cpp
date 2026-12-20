@@ -847,6 +847,25 @@ void FS_BuildOSPath_Internal_FS_Read(const char* game, char* qpath, char* ospath
 
 
 
+// Hooked call va("exec %s\n", "config_mp.cfg") in FS_Restart: the command run when the mod folder (fs_game) changes,
+// that is when the client joins or leaves a server with a mod.
+// Vanilla: executes "config_mp.cfg" without the folder of the profile, a leftover from before the profiles (the config
+// of a player is players/<profile>/config_mp.cfg). Normally there is no such file. But a mod can make the client write
+// one (writeconfig config_mp.cfg, into main or the mod folder) or have one in its IWD - then every join and leave set
+// all the settings of the player to the ones of that file, also the name, and they were saved into the real config.
+// CoD2x: the config of the profile is executed.
+static char* FS_Restart_va(const char* format, const char* file) {
+    static char command[MAX_QPATH + 32];
+    (void)format;
+
+    if (dedicated->value.integer > 0 || !com_playerProfile || !com_playerProfile->value.string[0])
+        snprintf(command, sizeof(command), "exec %s\n", file); // a server has no profile
+    else
+        snprintf(command, sizeof(command), "exec players/%s/%s\n", com_playerProfile->value.string, file);
+    return command;
+}
+
+
 static bool iwd_writeConfigLastValue = false;
 
 void Com_WriteConfigToFile() {
@@ -1062,6 +1081,7 @@ void iwd_patch() {
     patch_call(0x00458cd3, (unsigned int)SV_SpawnServer_FS_Restart); // FS_Restart in SV_SpawnServer
 
     patch_call(0x00434b6a, (unsigned int)Com_WriteConfigToFile); // in Com_WriteConfigOnChange
+    patch_call(0x00425ae3, (unsigned int)FS_Restart_va); // in FS_Restart: va("exec %s\n", "config_mp.cfg")
     #endif
 
     #if COD2X_LINUX
