@@ -16,110 +16,42 @@
 
 	Prints "TEAMMATES READY" when you are a spectator and the bot plays.
 
-	A zPAM gametype like test_killfeed (see its comment): zPAM's systems without its game modules.
+	Built on the base of the test mods (tests/mods/base, _test.gsc), with its own players: you stay a spectator.
 */
 
 #include maps\mp\gametypes\global\_global;
+#include maps\mp\gametypes\_test;
 
 main()
 {
-	initTestSystems();
+	// The base: everyone is a spectator, nobody is hurt
+	initSpectators("test_teammates_preview");
 
-	addEventListener("onStartGameType", ::onStartGameType);
-	addEventListener("onConnecting", ::onConnecting);
-	addEventListener("onPlayerDamaging", ::onPlayerDamaging);
+	level.test_bots = 1;
+	level.onAfterConnected = ::onAfterConnectedPreview;	// the bot plays
 
-	level.onAfterConnected = ::onAfterConnected;
-	level.onAfterPlayerDamaged = ::onAfterPlayerDamaged;
-	level.onAfterPlayerKilled = ::onAfterPlayerKilled;
-	level.spawnSpectator = ::spawnSpectator;
-
-	maps\mp\gametypes\_bots::Init();
-	maps\mp\gametypes\_weapons::init();
-	maps\mp\gametypes\_damagefeedback::init();
+	addEventListener("onStartGameType", ::onStartPreviewTest);
 }
 
-// zPAM's InitSystems() without rules::Init() and the installation check, see test_killfeed.gsc
-initTestSystems()
+onStartPreviewTest()
 {
-	thread maps\mp\gametypes\_callbacksetup::Init();
-
-	game["firstInit"] = !isDefined(game["firstInit"]);
-	level thread resetTestFirstInit();
-
-	maps\mp\gametypes\global\events::Init();
-	maps\mp\gametypes\global\cvar_system::Init();
-
-	onStartGameType = level.events.onStartGameType;
-	maps\mp\gametypes\global\pam::Init();
-	level.events.onStartGameType = onStartGameType;
-
-	game["rules_leagueString"] = &"CoD2x test";
-	game["rules_formatString"] = &"";
-	game["rules_stringColor"] = (0.9, 1, 1);
-	game["leagueOptionsString"] = &"";
-	if(game["firstInit"])
-	{
-		precacheString(game["rules_leagueString"]);
-		precacheString(game["rules_formatString"]);
-	}
-
-	maps\mp\gametypes\global\cvars::Init();
-	if(game["firstInit"])
-		maps\mp\gametypes\global\precache::Init();
-	maps\mp\gametypes\global\hud_system::Init();
-	level thread maps\mp\gametypes\global\developer::init();
-}
-
-resetTestFirstInit()
-{
-	wait 0;
-	game["firstInit"] = false;
-}
-
-onStartGameType()
-{
-	setClientNameMode("auto_change");
-
-	level.spawnpoints = getentarray("mp_dm_spawn", "classname");
-	if(!level.spawnpoints.size)
-	{
-		testLog("^1test_teammates_preview: the map has no mp_dm_spawn spawnpoints");
-		exitLevel(false);
-		return;
-	}
-	for(i = 0; i < level.spawnpoints.size; i++)
-		level.spawnpoints[i] placeSpawnpoint();
-
-	allowed[0] = "dm";
-	maps\mp\gametypes\_gameobjects::main(allowed);
-
 	character\mp_british_africa_paul::precache();
 	game["allies_model"] = character\mp_british_africa_paul::main;
 	precacheHeadIcon("headicon_british");
+	precacheItem("enfield_mp");
 
 	setCvar("scr_test_bot_move", "0");
 
-	level thread addBot();
+	level thread addPreviewBot();
 	level thread moveLoop();
 }
 
-// To the console (developer_script 1) and to games_mp.log
-testLog(text)
+addPreviewBot()
 {
-	println(text);
-	logPrint(text + "\n");
-}
-
-addBot()
-{
-	setCvar("sv_reconnectlimit", "0");
-	wait 2;
-	for(tries = 0; !isDefined(getBot()) && tries < 5; tries++)
-	{
-		maps\mp\gametypes\_bots::addBot(true);	// true = no zPAM bot logic
-		wait 0.5;
-	}
+	// The bot after you: a bot that connects first was never sent to you by the server (see addBots of the base)
+	while(!isDefined(getHuman()) || getHuman().sessionstate != "spectator")
+		wait 0.25;
+	addBots();
 
 	// Ready when the bot plays and you are a spectator
 	for(;;)
@@ -160,61 +92,25 @@ moveLoop()
 	}
 }
 
-// pers["isBot"] is set by zPAM's _bots.gsc
 getBot()
 {
-	players = getentarray("player", "classname");
-	for(i = 0; i < players.size; i++)
-	{
-		if(isDefined(players[i].pers["isBot"]) && players[i].pers["isBot"])
-			return players[i];
-	}
+	bots = getBots();
+	if(bots.size)
+		return bots[0];
 	return;
-}
-
-getHuman()
-{
-	players = getentarray("player", "classname");
-	for(i = 0; i < players.size; i++)
-	{
-		if(!isDefined(players[i].pers["isBot"]) || !players[i].pers["isBot"])
-			return players[i];
-	}
-	return;
-}
-
-// Before "begin", zPAM's _force_download.gsc (not used) would set these, _callbacksetup.gsc reads them
-onConnecting(firstTime)
-{
-	self.pers["modDownloaded"] = true;
-	self.pers["downloadDisableResponse"] = false;
 }
 
 // zPAM's CodeCallback_PlayerConnect after "begin": the bot plays, you are a spectator
-onAfterConnected()
+onAfterConnectedPreview()
 {
 	self endon("disconnect");
 
 	wait 0.05;	// a bot is connected inside addtestclient, pers["isBot"] is set after it returns
 
-	if(isDefined(self.pers["isBot"]) && self.pers["isBot"])
+	if(isTestBot(self))
 		self spawnBot();
 	else
 		self spawnSpectator();
-}
-
-// Nobody is hurt
-onPlayerDamaging(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime)
-{
-	return true;
-}
-
-onAfterPlayerDamaged(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime)
-{
-}
-
-onAfterPlayerKilled(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration)
-{
 }
 
 spawnBot()
@@ -238,7 +134,7 @@ spawnBot()
 		self spawn(self.testSpot, self.testSpotAngles);
 	else
 	{
-		spawnpoint = level.spawnpoints[randomInt(level.spawnpoints.size)];
+		spawnpoint = getTestSpawnpoint();
 		self spawn(spawnpoint.origin, spawnpoint.angles);
 	}
 
@@ -250,24 +146,4 @@ spawnBot()
 
 	waittillframeend;
 	self notify("spawned_player");
-}
-
-spawnSpectator(origin, angles)
-{
-	self notify("spawned");
-
-	self.sessionteam = "spectator";
-	self.sessionstate = "spectator";
-	self.spectatorclient = -1;
-	self.archivetime = 0;
-
-	if(!isDefined(origin))
-	{
-		spawnpoint = level.spawnpoints[randomInt(level.spawnpoints.size)];
-		origin = spawnpoint.origin;
-		angles = spawnpoint.angles;
-	}
-	self spawn(origin, angles);
-
-	self notify("spawned_spectator");
 }

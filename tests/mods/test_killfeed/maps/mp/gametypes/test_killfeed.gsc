@@ -29,106 +29,19 @@
 		scr_test_onehit 1            your hits kill with one shot
 		scr_test_hint 1              print the case in the center of the screen
 
-	A zPAM gametype: it runs on top of zPAM in the main folder (the mod itself is fs_game mods/test) and uses zPAM's systems
-	(events, cvars, the code callbacks in _callbacksetup.gsc), but none of zPAM's game modules (readyup, menus, ...).
-	zPAM's InitSystems() is replaced by initTestSystems() below, without the parts a test gametype does not want.
+	Built on the base of the test mods (tests/mods/base, _test.gsc): it spawns you and the bots, lines the bots up and
+	calls the functions below for the weapons, the damage and the obituary.
 */
 
 #include maps\mp\gametypes\global\_global;
+#include maps\mp\gametypes\_test;
 
 main()
 {
-	// zPAM systems: events, cvars, precache, hud
-	initTestSystems();
-
-	addEventListener("onStartGameType", ::onStartGameType);
-	addEventListener("onConnecting", ::onConnecting);
-	addEventListener("onPlayerDamaging", ::onPlayerDamaging);
-
-	// Called by zPAM's _callbacksetup.gsc after the events
-	level.onAfterConnected = ::onAfterConnected;
-	level.onAfterPlayerDamaged = ::onAfterPlayerDamaged;
-	level.onAfterPlayerKilled = ::onAfterPlayerKilled;
-	level.spawnSpectator = ::spawnSpectator;	// when zPAM is not installed correctly
-
-	level.iDFLAGS_WALLBANG = 64;	// CoD2x: the bullet went through a wall (sv_wallbang 1)
-
-	// Only the zPAM modules the callbacks need, not InitModules()
-	maps\mp\gametypes\_bots::Init();			// adding bots, pers["isBot"]
-	maps\mp\gametypes\_weapons::init();			// cvars of the damage callback (hitbox fixes, ...)
-	maps\mp\gametypes\_damagefeedback::init();	// hit marker of the damage callback
-}
-
-// zPAM's global\_init.gsc::InitSystems() with two changes:
-//  - no rules::Init(): it loads the rules of zPAM's gametypes (sd, dm, ...) only and asserts for any other
-//  - no installation check: pam::Init() adds CheckInstallation, it fails for a main folder with old zPAM iwds
-//    and spawns everyone outside the map - not what a test is about
-// (GSC names are case-insensitive, initSystems would clash with InitSystems of _global.gsc)
-initTestSystems()
-{
-	thread maps\mp\gametypes\_callbacksetup::Init();
-
-	game["firstInit"] = !isDefined(game["firstInit"]);
-	level thread resetTestFirstInit();
-
-	maps\mp\gametypes\global\events::Init();
-	maps\mp\gametypes\global\cvar_system::Init();
-
-	onStartGameType = level.events.onStartGameType;
-	maps\mp\gametypes\global\pam::Init();
-	level.events.onStartGameType = onStartGameType;	// drops pam::onStartGameType -> CheckInstallation
-
-	// What rules::Init() defines, read by zPAM's hud
-	game["rules_leagueString"] = &"CoD2x test";
-	game["rules_formatString"] = &"";
-	game["rules_stringColor"] = (0.9, 1, 1);
-	game["leagueOptionsString"] = &"";
-	if(game["firstInit"])
-	{
-		precacheString(game["rules_leagueString"]);
-		precacheString(game["rules_formatString"]);
-	}
-
-	maps\mp\gametypes\global\cvars::Init();
-	setCvar("g_debugDamage", 1);	// zPAM forces 0, the damage callback prints every hit with it
-	if(game["firstInit"])
-		maps\mp\gametypes\global\precache::Init();
-	maps\mp\gametypes\global\hud_system::Init();
-	level thread maps\mp\gametypes\global\developer::init();
-}
-
-resetTestFirstInit()
-{
-	wait 0;
-	game["firstInit"] = false;
-}
-
-onStartGameType()
-{
-	setClientNameMode("auto_change");
-
-	// Deathmatch spawnpoints, every stock map has them
-	level.spawnpoints = getentarray("mp_dm_spawn", "classname");
-	if(!level.spawnpoints.size)
-	{
-		testLog("^1test_killfeed: the map has no mp_dm_spawn spawnpoints");
-		exitLevel(false);
-		return;
-	}
-	for(i = 0; i < level.spawnpoints.size; i++)
-		level.spawnpoints[i] placeSpawnpoint();
-
-	allowed[0] = "dm";
-	maps\mp\gametypes\_gameobjects::main(allowed);
-
-	mptype\american_normandy::precache();
-	mptype\german_normandy::precache();
-	game["allies_model"] = mptype\american_normandy::main;
-	game["axis_model"] = mptype\german_normandy::main;
+	init("test_killfeed");
 
 	setDefaultCvar("scr_test_auto", "1");
 	setDefaultCvar("scr_test_interval", "3");
-	setDefaultCvar("scr_test_case", "");
 	setDefaultCvar("scr_test_list", "0");
 	setDefaultCvar("scr_test_bots", "6");
 	setDefaultCvar("scr_test_lineup", "0");
@@ -137,27 +50,29 @@ onStartGameType()
 	setDefaultCvar("scr_test_onehit", "1");
 	setDefaultCvar("scr_test_hint", "1");
 
+	level.test_bots = getCvarInt("scr_test_bots");
+	level.test_botDistance = getCvarFloat("scr_test_lineup_distance");
+	level.test_respawnDelay = 1.5;
+	level.test_freeForAll = true;
+	level.test_onPlayerSpawned = ::onPlayerSpawned;
+	level.test_onReady = ::onReady;
+	level.test_onPlayerDamage = ::onPlayerDamage;
+	level.test_obituary = ::onObituary;
+
+	level.iDFLAGS_WALLBANG = 64;	// CoD2x: the bullet went through a wall (sv_wallbang 1)
+
+	addEventListener("onStartGameType", ::onStartKillfeedTest);
+}
+
+onStartKillfeedTest()
+{
 	initIcons();
 	initWeapons();
 	initCases();
 
 	level.botTurn = 0;
 
-	level thread addBots();
 	level thread caseLoop();
-}
-
-setDefaultCvar(name, value)
-{
-	if(getCvar(name) == "")
-		setCvar(name, value);
-}
-
-// To the console (developer_script 1) and to games_mp.log
-testLog(text)
-{
-	println(text);
-	logPrint(text + "\n");
 }
 
 
@@ -352,9 +267,12 @@ caseLoop()
 		if(getCvarInt("scr_test_lineup"))
 		{
 			setCvar("scr_test_lineup", "0");
-			human = getHuman();
+			human = getPlayingHuman();
 			if(isDefined(human))
-				lineUpBots(human);
+			{
+				level.test_botDistance = getCvarFloat("scr_test_lineup_distance");
+				placeBots(human);
+			}
 		}
 
 		id = getCvar("scr_test_case");
@@ -422,11 +340,11 @@ runCase(c)
 			attacker = nextBot(victim);
 			break;
 		case "you":
-			attacker = getHuman();
+			attacker = getPlayingHuman();
 			victim = nextBot(undefined);
 			break;
 		case "you_victim":
-			victim = getHuman();
+			victim = getPlayingHuman();
 			attacker = nextBot(undefined);
 			break;
 		case "self":
@@ -522,6 +440,15 @@ iconArg(token)
 	return token;
 }
 
+// The base: self = the victim, in place of obituary()
+onObituary(attacker, sMeansOfDeath, sWeapon, sHitLoc)
+{
+	if(isDefined(self.testCase))
+		self caseObituary(attacker, self.testCase);
+	else
+		self realObituary(attacker, sMeansOfDeath, sWeapon, sHitLoc);
+}
+
 // obituary of a real kill, as a mod would do it
 realObituary(attacker, sMeansOfDeath, sWeapon, sHitLoc)
 {
@@ -585,47 +512,6 @@ isBullet(mod)
 * Players and bots
 ****************************************************************************************************************/
 
-addBots()
-{
-	// All bots have the same address, the engine rejects a bot that connects "too soon" after the previous one
-	setCvar("sv_reconnectlimit", "0");
-
-	wait 2;
-
-	wanted = getCvarInt("scr_test_bots");
-	for(tries = 0; getBots().size < wanted && tries < wanted * 3; tries++)
-	{
-		maps\mp\gametypes\_bots::addBot(true);	// true = no zPAM bot logic (team balance, ...)
-		wait 0.2;
-	}
-	if(getBots().size < wanted)
-		testLog("^1test_killfeed: only " + getBots().size + " of " + wanted + " bots, raise sv_maxclients");
-
-	// When you connected before the bots
-	wait 0.5;
-	human = getHuman();
-	if(isDefined(human))
-		lineUpBots(human);
-}
-
-getBots()
-{
-	bots = [];
-	players = getentarray("player", "classname");
-	for(i = 0; i < players.size; i++)
-	{
-		if(isTestBot(players[i]))
-			bots[bots.size] = players[i];
-	}
-	return bots;
-}
-
-// pers["isBot"] is set by zPAM's _bots.gsc
-isTestBot(player)
-{
-	return isDefined(player.pers["isBot"]) && player.pers["isBot"];
-}
-
 getAliveBots()
 {
 	alive = [];
@@ -652,191 +538,41 @@ nextBot(exclude)
 	return;
 }
 
-getHuman()
+// You, when you are alive
+getPlayingHuman()
 {
-	players = getentarray("player", "classname");
-	for(i = 0; i < players.size; i++)
-	{
-		if(!isTestBot(players[i]) && players[i].sessionstate == "playing")
-			return players[i];
-	}
+	human = getHuman();
+	if(isDefined(human) && human.sessionstate == "playing")
+		return human;
 	return;
 }
 
-// Bots in a row in front of the player, facing the player. They respawn at the same place.
-lineUpBots(player)
+// The base: self = you, spawned, the bots stand
+onReady()
 {
-	bots = getBots();
-	if(!bots.size)
-		return;
-
-	angles = player getPlayerAngles();
-	forward = anglesToForward((0, angles[1], 0));
-	right = anglesToRight((0, angles[1], 0));
-	distance = getCvarFloat("scr_test_lineup_distance");
-
-	// Not into a wall in front of the player
-	eye = player.origin + (0, 0, 60);
-	trace = bulletTrace(eye, eye + scaleVector(forward, distance), false, player);
-	distance = distance * trace["fraction"] - 48;
-	if(distance < 64)
-		distance = 64;
-
-	for(i = 0; i < bots.size; i++)
-	{
-		side = (i - (bots.size - 1) * 0.5) * 64;
-		pos = player.origin + scaleVector(forward, distance) + scaleVector(right, side);
-		trace = bulletTrace(pos + (0, 0, 64), pos - (0, 0, 1024), false, undefined);
-		spot = trace["position"];
-		toPlayer = vectorToAngles(player.origin - spot);
-
-		bots[i].testSpot = spot;
-		bots[i].testSpotAngles = (0, toPlayer[1], 0);
-
-		if(bots[i].sessionstate == "playing")
-		{
-			bots[i] setOrigin(bots[i].testSpot);
-			bots[i] setPlayerAngles(bots[i].testSpotAngles);
-		}
-	}
+	self iprintlnbold("^3CoD2x killfeed test^7 - see the console, scr_test_list 1");
 }
 
-scaleVector(vec, scale)
+// The base: self = the victim, returns the damage to do
+onPlayerDamage(eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, sHitLoc)
 {
-	return (vec[0] * scale, vec[1] * scale, vec[2] * scale);
-}
-
-// Before "begin", zPAM's _force_download.gsc (not used) would set these, _callbacksetup.gsc reads them
-onConnecting(firstTime)
-{
-	self.pers["modDownloaded"] = true;
-	self.pers["downloadDisableResponse"] = false;
-}
-
-// zPAM's CodeCallback_PlayerConnect after "begin"
-onAfterConnected()
-{
-	self endon("disconnect");
-
-	wait 0.05;	// a bot is connected inside addtestclient, pers["isBot"] is set after it returns
-
-	if(!isDefined(self.pers["team"]))
-	{
-		if(isTestBot(self) && (self getEntityNumber() & 1))
-			self.pers["team"] = "axis";
-		else
-			self.pers["team"] = "allies";
-	}
-
-	self spawnPlayer();
-
-	if(!isTestBot(self))
-	{
-		wait 0.5;
-		lineUpBots(self);
-		self iprintlnbold("^3CoD2x killfeed test^7 - see the console, scr_test_list 1");
-	}
-}
-
-// Return true to prevent the damage.
-// Test clients move and shoot randomly - only the scripted kills and your shots count.
-onPlayerDamaging(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime)
-{
-	return isPlayer(eAttacker) && isTestBot(eAttacker);
-}
-
-// zPAM's CodeCallback_PlayerDamage after its fixes and the events
-onAfterPlayerDamaged(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime)
-{
-	if(self.sessionstate != "playing")
-		return;
-
-	if(iDamage < 1)
-		iDamage = 1;
-
 	if(getCvarInt("scr_test_onehit") && isPlayer(eAttacker) && eAttacker != self)
 		iDamage = 1000;
 
 	// Read by realObituary (wallbang flag 64)
 	self.testDFlags = iDFlags;
 
-	self finishPlayerDamage(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime);
+	return iDamage;
 }
 
-// zPAM's CodeCallback_PlayerKilled after the events (sMeansOfDeath is already MOD_HEAD_SHOT for a headshot)
-onAfterPlayerKilled(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration)
+// The base: self = the spawned player or bot (the bots have their kar98k from the base)
+onPlayerSpawned()
 {
-	self endon("disconnect");
-	self endon("spawned");
-	self notify("killed_player");
-
-	if(self.sessionstate != "playing")
-		return;
-
-	if(!isDefined(attacker))
-		attacker = self;
-
-	if(isDefined(self.testCase))
-		self caseObituary(attacker, self.testCase);
-	else
-		self realObituary(attacker, sMeansOfDeath, sWeapon, sHitLoc);
-
-	self.sessionstate = "dead";
-	self.statusicon = "hud_status_dead";
-
-	// You respawn where you died, the bots at their place in the row
-	if(!isTestBot(self))
-	{
-		self.testSpot = self.origin;
-		self.testSpotAngles = self getPlayerAngles();
-	}
-
-	body = self cloneplayer(deathAnimDuration);
-
-	wait 1.5;
-
-	self thread spawnPlayer();
-}
-
-spawnPlayer()
-{
-	self endon("disconnect");
-	self notify("spawned");
-
-	resettimeout();
-
-	self.sessionteam = "none";
-	self.sessionstate = "playing";
-	self.spectatorclient = -1;
-	self.archivetime = 0;
-	self.psoffsettime = 0;
-	self.statusicon = "";
-	self.maxhealth = 100;
-	self.health = self.maxhealth;
 	self.testDFlags = undefined;
 	self.testCase = undefined;
 
-	if(isDefined(self.testSpot))
-		self spawn(self.testSpot, self.testSpotAngles);
-	else
-	{
-		spawnpoint = level.spawnpoints[randomInt(level.spawnpoints.size)];
-		self spawn(spawnpoint.origin, spawnpoint.angles);
-	}
-
-	self detachAll();
-	if(self.pers["team"] == "axis")
-		[[game["axis_model"] ]]();
-	else
-		[[game["allies_model"] ]]();
-
 	if(isTestBot(self))
-	{
-		self giveWeapon("kar98k_mp");
-		self setSpawnWeapon("kar98k_mp");
-		self freezeControls(true);	// test clients move and shoot randomly
 		return;
-	}
 
 	self giveWeapon("kar98k_sniper_mp");
 	self giveMaxAmmo("kar98k_sniper_mp");
@@ -847,30 +583,6 @@ spawnPlayer()
 	self setSpawnWeapon("kar98k_sniper_mp");
 
 	self thread refillAmmo();
-
-	waittillframeend;
-	self notify("spawned_player");
-}
-
-// zPAM's CodeCallback_PlayerConnect uses it when zPAM is not installed correctly
-spawnSpectator(origin, angles)
-{
-	self notify("spawned");
-
-	self.sessionteam = "spectator";
-	self.sessionstate = "spectator";
-	self.spectatorclient = -1;
-	self.archivetime = 0;
-
-	if(!isDefined(origin))
-	{
-		spawnpoint = level.spawnpoints[randomInt(level.spawnpoints.size)];
-		origin = spawnpoint.origin;
-		angles = spawnpoint.angles;
-	}
-	self spawn(origin, angles);
-
-	self notify("spawned_spectator");
 }
 
 refillAmmo()

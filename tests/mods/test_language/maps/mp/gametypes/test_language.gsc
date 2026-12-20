@@ -43,88 +43,26 @@
 */
 
 #include maps\mp\gametypes\global\_global;
+#include maps\mp\gametypes\_test;
 
+// The base (tests/mods/base, _test.gsc): you spawn at once, the bots stand in front of you
 main()
 {
-	// zPAM systems: events, cvars, precache, hud
-	initTestSystems();
-
-	addEventListener("onStartGameType", ::onStartGameType);
-	addEventListener("onConnecting", ::onConnecting);
-
-	// Called by zPAM's _callbacksetup.gsc after the events
-	level.onAfterConnected = ::onAfterConnected;
-	level.spawnSpectator = ::spawnSpectator;	// when zPAM is not installed correctly
-
-	// Only the zPAM modules the callbacks need, not InitModules()
-	maps\mp\gametypes\_bots::Init();			// adding bots, pers["isBot"]
-	maps\mp\gametypes\_weapons::init();			// cvars of the damage callback
-	maps\mp\gametypes\_damagefeedback::init();	// hit marker of the damage callback
-}
-
-// The same as in test_killfeed.gsc: zPAM's InitSystems() without rules::Init() and the installation check
-initTestSystems()
-{
-	thread maps\mp\gametypes\_callbacksetup::Init();
-
-	game["firstInit"] = !isDefined(game["firstInit"]);
-	level thread resetTestFirstInit();
-
-	maps\mp\gametypes\global\events::Init();
-	maps\mp\gametypes\global\cvar_system::Init();
-
-	onStartGameType = level.events.onStartGameType;
-	maps\mp\gametypes\global\pam::Init();
-	level.events.onStartGameType = onStartGameType;	// drops pam::onStartGameType -> CheckInstallation
-
-	// What rules::Init() defines, read by zPAM's hud
-	game["rules_leagueString"] = &"CoD2x test";
-	game["rules_formatString"] = &"";
-	game["rules_stringColor"] = (0.9, 1, 1);
-	game["leagueOptionsString"] = &"";
-	if(game["firstInit"])
-	{
-		precacheString(game["rules_leagueString"]);
-		precacheString(game["rules_formatString"]);
-	}
-
-	maps\mp\gametypes\global\cvars::Init();
-	if(game["firstInit"])
-		maps\mp\gametypes\global\precache::Init();
-	maps\mp\gametypes\global\hud_system::Init();
-	level thread maps\mp\gametypes\global\developer::init();
-}
-
-resetTestFirstInit()
-{
-	wait 0;
-	game["firstInit"] = false;
-}
-
-onStartGameType()
-{
-	setClientNameMode("auto_change");
-
-	// Deathmatch spawnpoints, every stock map has them
-	level.spawnpoints = getentarray("mp_dm_spawn", "classname");
-	if(!level.spawnpoints.size)
-	{
-		testLog("^1test_language: the map has no mp_dm_spawn spawnpoints");
-		exitLevel(false);
-		return;
-	}
-	for(i = 0; i < level.spawnpoints.size; i++)
-		level.spawnpoints[i] placeSpawnpoint();
-
-	allowed[0] = "dm";
-	maps\mp\gametypes\_gameobjects::main(allowed);
-
-	mptype\american_normandy::precache();
-	game["allies_model"] = mptype\american_normandy::main;
-	precacheItem("m1garand_mp");
+	init("test_language");
 
 	setDefaultCvar("scr_test_bots", "2");
 	setDefaultCvar("scr_test_print_interval", "15");
+
+	level.test_bots = getCvarInt("scr_test_bots");
+	level.test_onPlayerSpawned = ::onPlayerSpawned;
+	level.test_onReady = ::onReady;
+
+	addEventListener("onStartGameType", ::onStartLanguageTest);
+}
+
+onStartLanguageTest()
+{
+	precacheItem("m1garand_mp");
 
 	// Localized strings used by hud elements must be precached (they become config strings)
 	precacheString(&"TEST_LANGUAGE_HELLO");
@@ -137,21 +75,7 @@ onStartGameType()
 
 	initPlainTexts();
 
-	level thread addBots();
 	level thread printLoop();
-}
-
-setDefaultCvar(name, value)
-{
-	if(getCvar(name) == "")
-		setCvar(name, value);
-}
-
-// To the console (developer_script 1) and to games_mp.log
-testLog(text)
-{
-	println(text);
-	logPrint(text + "\n");
 }
 
 
@@ -289,66 +213,30 @@ updateBotsHud()
 * Players and bots
 ****************************************************************************************************************/
 
-addBots()
+// The base: self = the spawned player or bot
+onPlayerSpawned()
 {
-	// All bots have the same address, the engine rejects a bot that connects "too soon" after the previous one
-	setCvar("sv_reconnectlimit", "0");
-
-	wait 2;
-
-	wanted = getCvarInt("scr_test_bots");
-	for(tries = 0; getBots().size < wanted && tries < wanted * 3; tries++)
+	if(!isDefined(self.testLanguageLogged))
 	{
-		maps\mp\gametypes\_bots::addBot(true);	// true = no zPAM bot logic (team balance, ...)
-		wait 0.2;
+		self.testLanguageLogged = true;
+		testLog("test_language: " + self.name + " connected, getLanguage() = " + languageToString(self getLanguage()));
 	}
-
-	updateBotsHud();
-}
-
-getBots()
-{
-	bots = [];
-	players = getentarray("player", "classname");
-	for(i = 0; i < players.size; i++)
-	{
-		if(isTestBot(players[i]))
-			bots[bots.size] = players[i];
-	}
-	return bots;
-}
-
-// pers["isBot"] is set by zPAM's _bots.gsc
-isTestBot(player)
-{
-	return isDefined(player.pers["isBot"]) && player.pers["isBot"];
-}
-
-// Before "begin", zPAM's _force_download.gsc (not used) would set these, _callbacksetup.gsc reads them
-onConnecting(firstTime)
-{
-	self.pers["modDownloaded"] = true;
-	self.pers["downloadDisableResponse"] = false;
-}
-
-// zPAM's CodeCallback_PlayerConnect after "begin"
-onAfterConnected()
-{
-	self endon("disconnect");
-
-	wait 0.05;	// a bot is connected inside addtestclient, pers["isBot"] is set after it returns
-
-	self.pers["team"] = "allies";
-	self spawnPlayer();
-
-	language = self getLanguage();
-	testLog("test_language: " + self.name + " connected, getLanguage() = " + languageToString(language));
 
 	if(isTestBot(self))
 	{
 		updateBotsHud();
 		return;
 	}
+
+	self giveWeapon("m1garand_mp");
+	self giveMaxAmmo("m1garand_mp");
+	self setSpawnWeapon("m1garand_mp");
+}
+
+// The base: self = you, spawned, the bots stand
+onReady()
+{
+	self endon("disconnect");
 
 	self createHud();
 
@@ -357,64 +245,8 @@ onAfterConnected()
 
 	// Plain string chosen on the server for this player
 	wait 1;
-	if(isDefined(language))
+	if(isDefined(self getLanguage()))
 		self iprintlnbold(plainText(self, "hello"));
 	else
 		self iprintlnbold(plainText(self, "unknown"));
-}
-
-spawnPlayer()
-{
-	self endon("disconnect");
-	self notify("spawned");
-
-	resettimeout();
-
-	self.sessionteam = "none";
-	self.sessionstate = "playing";
-	self.spectatorclient = -1;
-	self.archivetime = 0;
-	self.psoffsettime = 0;
-	self.statusicon = "";
-	self.maxhealth = 100;
-	self.health = self.maxhealth;
-
-	spawnpoint = level.spawnpoints[randomInt(level.spawnpoints.size)];
-	self spawn(spawnpoint.origin, spawnpoint.angles);
-
-	self detachAll();
-	[[game["allies_model"] ]]();
-
-	if(isTestBot(self))
-	{
-		self freezeControls(true);	// test clients move and shoot randomly
-		return;
-	}
-
-	self giveWeapon("m1garand_mp");
-	self giveMaxAmmo("m1garand_mp");
-	self setSpawnWeapon("m1garand_mp");
-
-	waittillframeend;
-	self notify("spawned_player");
-}
-
-spawnSpectator(origin, angles)
-{
-	self notify("spawned");
-
-	self.sessionteam = "spectator";
-	self.sessionstate = "spectator";
-	self.spectatorclient = -1;
-	self.archivetime = 0;
-
-	if(!isDefined(origin))
-	{
-		spawnpoint = level.spawnpoints[randomInt(level.spawnpoints.size)];
-		origin = spawnpoint.origin;
-		angles = spawnpoint.angles;
-	}
-	self spawn(origin, angles);
-
-	self notify("spawned_spectator");
 }

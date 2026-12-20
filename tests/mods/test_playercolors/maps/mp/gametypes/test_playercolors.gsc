@@ -34,87 +34,28 @@
 */
 
 #include maps\mp\gametypes\global\_global;
+#include maps\mp\gametypes\_test;
 
 main()
 {
-	initTestSystems();
+	// The base (tests/mods/base, _test.gsc): zPAM's systems, the sd spawnpoints of the allies (level.spawnpoints), nobody
+	// is hurt. The players are the ones of this mod: places, logins and scenes.
+	initSpectators("test_playercolors");
 
-	addEventListener("onStartGameType", ::onStartGameType);
-	addEventListener("onConnecting", ::onConnecting);
-	addEventListener("onPlayerDamaging", ::onPlayerDamaging);
+	level.onAfterConnected = ::onAfterConnectedColors;
+	level.onAfterPlayerKilled = ::onAfterPlayerKilledColors;
 
-	level.onAfterConnected = ::onAfterConnected;
-	level.onAfterPlayerDamaged = ::onAfterPlayerDamaged;
-	level.onAfterPlayerKilled = ::onAfterPlayerKilled;
-	level.spawnSpectator = ::spawnSpectator;
-
-	maps\mp\gametypes\_bots::Init();
-	maps\mp\gametypes\_weapons::init();
-	maps\mp\gametypes\_damagefeedback::init();
+	addEventListener("onStartGameType", ::onStartColorsTest);
 }
 
-// zPAM's InitSystems() without rules::Init() and the installation check, see test_killfeed.gsc
-initTestSystems()
+onStartColorsTest()
 {
-	thread maps\mp\gametypes\_callbacksetup::Init();
-
-	game["firstInit"] = !isDefined(game["firstInit"]);
-	level thread resetTestFirstInit();
-
-	maps\mp\gametypes\global\events::Init();
-	maps\mp\gametypes\global\cvar_system::Init();
-
-	onStartGameType = level.events.onStartGameType;
-	maps\mp\gametypes\global\pam::Init();
-	level.events.onStartGameType = onStartGameType;
-
-	game["rules_leagueString"] = &"CoD2x test";
-	game["rules_formatString"] = &"";
-	game["rules_stringColor"] = (0.9, 1, 1);
-	game["leagueOptionsString"] = &"";
-	if(game["firstInit"])
-	{
-		precacheString(game["rules_leagueString"]);
-		precacheString(game["rules_formatString"]);
-	}
-
-	maps\mp\gametypes\global\cvars::Init();
-	if(game["firstInit"])
-		maps\mp\gametypes\global\precache::Init();
-	maps\mp\gametypes\global\hud_system::Init();
-	level thread maps\mp\gametypes\global\developer::init();
-}
-
-resetTestFirstInit()
-{
-	wait 0;
-	game["firstInit"] = false;
-}
-
-onStartGameType()
-{
-	setClientNameMode("auto_change");
-
-	// Spawnpoints of the allies in search and destroy (the map script sets game["attackers"])
-	spawnName = "mp_sd_spawn_attacker";
-	if(isDefined(game["attackers"]) && game["attackers"] != "allies")
-		spawnName = "mp_sd_spawn_defender";
-	level.spawnpoints = getentarray(spawnName, "classname");
 	if(!level.spawnpoints.size)
 	{
-		testLog("FAIL test_playercolors: the map has no " + spawnName + " spawnpoints");
+		testLog("FAIL test_playercolors: the map has no sd spawnpoints of the allies");
 		return;
 	}
-	for(i = 0; i < level.spawnpoints.size; i++)
-		level.spawnpoints[i] placeSpawnpoint();
 
-	allowed[0] = "dm";
-	maps\mp\gametypes\_gameobjects::main(allowed);
-
-	mptype\american_normandy::precache();
-	mptype\german_normandy::precache();
-	game["allies_model"] = mptype\american_normandy::main;
-	game["axis_model"] = mptype\german_normandy::main;
 	precacheItem("m1garand_mp");
 
 	setDefaultCvar("scr_test_scene", "alive");
@@ -170,25 +111,8 @@ startTest()
 {
 	wait 0.05;
 	setupPlaces();
-	level thread addBots();
+	level thread addColorBots();
 	level thread sceneLoop();
-}
-
-setDefaultCvar(name, value)
-{
-	if(getCvar(name) == "")
-		setCvar(name, value);
-}
-
-testLog(text)
-{
-	println(text);
-	logPrint(text + "\n");
-}
-
-scaleVector(vec, scale)
-{
-	return (vec[0] * scale, vec[1] * scale, vec[2] * scale);
 }
 
 
@@ -196,10 +120,9 @@ scaleVector(vec, scale)
 * Bots and their match logins
 ****************************************************************************************************************/
 
-addBots()
+// Not addBots() of the base: the bots are added again after every map change of the match
+addColorBots()
 {
-	setCvar("sv_reconnectlimit", "0");
-
 	wait 2;
 
 	// After a map change zPAM kicks the old bots while they reconnect, their slots are free a moment later
@@ -210,34 +133,6 @@ addBots()
 	}
 	if(getBots().size < level.botsWanted)
 		testLog("FAIL test_playercolors: only " + getBots().size + " of " + level.botsWanted + " bots, raise sv_maxclients");
-}
-
-getBots()
-{
-	bots = [];
-	players = getentarray("player", "classname");
-	for(i = 0; i < players.size; i++)
-	{
-		if(isTestBot(players[i]))
-			bots[bots.size] = players[i];
-	}
-	return bots;
-}
-
-isTestBot(player)
-{
-	return isDefined(player.pers["isBot"]) && player.pers["isBot"];
-}
-
-getHuman()
-{
-	players = getentarray("player", "classname");
-	for(i = 0; i < players.size; i++)
-	{
-		if(!isTestBot(players[i]))
-			return players[i];
-	}
-	return;
 }
 
 // Team and match login of a new bot (kept in pers over map changes, the userinfo stays in the client too)
@@ -704,7 +599,7 @@ runScene(scene, human)
 	if(scene == "alive" || scene == "nomatch" || scene == "showcase")
 	{
 		human.pers["team"] = "allies";
-		human spawnPlayer();
+		human spawnColorPlayer();
 	}
 	else if(scene == "dead")
 	{
@@ -742,7 +637,7 @@ runScene(scene, human)
 	// Every bot on its place (the followed one moves to the camera spot and back)
 	bots = getBots();
 	for(i = 0; i < bots.size; i++)
-		bots[i] spawnPlayer();
+		bots[i] spawnColorPlayer();
 
 	// The colors are sent by the server every frame
 	wait 1;
@@ -782,13 +677,9 @@ logExpectedColors(scene, human)
 * Callbacks
 ****************************************************************************************************************/
 
-onConnecting(firstTime)
-{
-	self.pers["modDownloaded"] = true;
-	self.pers["downloadDisableResponse"] = false;
-}
+// In place of the ones of the base (no damage at all there: nobody is hurt, the bots stand still)
 
-onAfterConnected()
+onAfterConnectedColors()
 {
 	self endon("disconnect");
 
@@ -797,34 +688,24 @@ onAfterConnected()
 	if(isTestBot(self))
 	{
 		self assignBot();
-		self spawnPlayer();
+		self spawnColorPlayer();
 		return;
 	}
 
 	// You: the scene puts you in place
 	if(!isDefined(self.pers["team"]))
 		self.pers["team"] = "allies";
-	self spawnPlayer();
+	self spawnColorPlayer();
 }
 
-// No damage at all, the bots stand still
-onPlayerDamaging(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime)
-{
-	return true;
-}
-
-onAfterPlayerDamaged(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime)
-{
-}
-
-onAfterPlayerKilled(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration)
+onAfterPlayerKilledColors(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration)
 {
 	self endon("disconnect");
 	wait 1;
-	self thread spawnPlayer();
+	self thread spawnColorPlayer();
 }
 
-spawnPlayer()
+spawnColorPlayer()
 {
 	self endon("disconnect");
 	self notify("spawned");
@@ -889,23 +770,4 @@ freezeLater(origin, angles)
 	self setOrigin(origin);
 	self setPlayerAngles(angles);
 	self freezeControls(true);
-}
-
-spawnSpectator(origin, angles)
-{
-	self notify("spawned");
-
-	self.sessionteam = "spectator";
-	self.sessionstate = "spectator";
-	self.spectatorclient = -1;
-	self.archivetime = 0;
-
-	if(!isDefined(origin))
-	{
-		origin = level.testSpot.origin + (0, 0, 60);
-		angles = level.testSpot.angles;
-	}
-	self spawn(origin, angles);
-
-	self notify("spawned_spectator");
 }

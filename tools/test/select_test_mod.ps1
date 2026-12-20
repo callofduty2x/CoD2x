@@ -1,7 +1,7 @@
 <#
     Selects one test mod from tests/mods and prepares it for the game (see tests/mods/README.md):
-      - zips tests/mods/<name> into bin/windows/mods/test/<name>.iwd (other iwd files there are deleted,
-        so only the selected test mod is loaded)
+      - zips tests/mods/base (shared scripts and settings) and tests/mods/<name> into
+        bin/windows/mods/test/<name>.iwd (other iwd files there are deleted, so only the selected test mod is loaded)
       - writes bin/windows/mods/test/test.cfg, which execs <name>.cfg from the iwd
 
     The game is then started with:  +set fs_game mods/test +exec test.cfg   (VS Code launch "Win tests")
@@ -28,7 +28,9 @@ $outDir   = Join-Path $gameDir "mods\test"
 $zip      = Join-Path $root "tools\7zip\7za.exe"
 $lastFile = Join-Path $outDir "last_test_mod.txt"
 
-$mods = @(Get-ChildItem $testsDir -Directory | Sort-Object Name)
+# tests/mods/base is not a test mod: its files (the shared scripts and settings) go into the IWD of every test mod
+$baseDir  = Join-Path $testsDir "base"
+$mods = @(Get-ChildItem $testsDir -Directory | Where-Object { $_.Name -ne "base" } | Sort-Object Name)
 if ($mods.Count -eq 0) { throw "No test mods in $testsDir" }
 $names = @($mods | ForEach-Object { $_.Name })
 
@@ -74,9 +76,12 @@ if (-not (Test-Path (Join-Path $src "$Mod.cfg"))) { throw "tests/mods/$Mod/$Mod.
 New-Item -ItemType Directory -Force $outDir | Out-Null
 Get-ChildItem $outDir -Filter "*.iwd" | Remove-Item -Force
 
+# The base first, then the test mod (a file of the mod replaces the one of the base)
 $iwd = Join-Path $outDir "$Mod.iwd"
-& $zip a -tzip $iwd (Join-Path $src "*") | Out-Null
-if ($LASTEXITCODE -ne 0) { throw "7za failed with exit code $LASTEXITCODE" }
+foreach ($dir in @($baseDir, $src)) {
+    & $zip a -tzip $iwd (Join-Path $dir "*") | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "7za failed with exit code $LASTEXITCODE" }
+}
 
 Set-Content -Encoding ascii -Path (Join-Path $outDir "test.cfg") -Value @(
     "// Written by tools/test/select_test_mod.ps1 - the selected test mod",

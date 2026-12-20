@@ -10,6 +10,7 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 | `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
 | `test_language` | translations per player (`.str` with all languages), GSC `getLanguage()`, font sets `cl_fontStyle` |
 | `test_playercolors` | player colors of a match: teammates' names over the head and compass arrows in their match color (automated) |
+| `test_fastreload` | the fast reload fix: time between two shots of the bolt action weapons, normal and with the reload + double weapon switch trick, with the fix and as vanilla (automated) - the model of a test mod on the base |
 | `test_teammates_preview` | not a test: the screenshots of the preview of Options - Interface - Teammates - `python tests/test_teammates_preview.py` places the camera and a british bot behind the corner of a wall on mp_toujane without fog and effects (3/4 of it seen, `--measure` finds the place again), takes the x-ray variants in 5 grays right one after the other with the game time stopped (the preview interpolates each channel of the x-ray color between them, checked against other colors) and writes `ui_mp/cod2x_teammates_preview.bmp` and `src/mss32/ownerdraw_teammates_preview_scene.h` |
 
 ## Run
@@ -41,26 +42,59 @@ is loaded at a time, so test mods can replace the same files without affecting e
 Why `fs_game` and not a `zzz_` IWD in `main`: a listen server (a game client running `devmap`) loads from `main`
 only the original IWDs and the latest zPAM and map pack (see `iwd.cpp`). Other IWDs in `main` are ignored.
 
+## The base
+
+`tests/mods/base` is not a test mod. Its files are zipped into the IWD of every selected test mod (a file of the mod
+replaces the one of the base):
+
+| File | What it gives |
+|---|---|
+| `test_base.cfg` | the strict settings (`developer 2`, `developer_script 1`, `logfile 2`, `g_log`) - `exec test_base.cfg` |
+| `maps/mp/gametypes/_test.gsc` | the gametype of a test in a few lines: you spawn at once at a defined place (the sd spawnpoint of the allies with the most free room, or `level.test_playerOrigin`), 2 bots are added and stand in a row in front of you (`level.test_bots`), killed players respawn at their place, then `level.test_onReady` starts the test. `testLog` writes a line to the console and `games_mp.log` as it is (the runner matches it); `READY`, `BOT` and `DAMAGE` lines are logged by the base. `waitCase()` waits for `scr_test_case <id>` of the runner |
+| `maps/mp/mp_toujane.gsc`, `mp_toujane_fix.gsc`, `mp_burgundy.gsc` | the map script without the effects script of the map, the scripted fog, the ambient sound and the kill triggers - the same clear picture every run |
+
+A new test mod starts from `test_fastreload` (gametype of 100 lines + `tests/test_fastreload.py`):
+
+```
+python tests/test_fastreload.py --verbose
+PASS the player is spawned and the 2 bots stand
+        SHOT kar98k_mp 2950 clip 4
+        SHOT kar98k_mp 4350 clip 3
+PASS g_cod2x 7 (fix) kar98k_mp              normal 1.40 s, trick 2.20 s - the trick is not faster
+INFO g_cod2x 6 (vanilla) kar98k_mp              normal 1.40 s, trick 1.15 s (0.25 s faster)
+```
+
+Every test mod is built on the base, in one of two ways (the first line of its `main()`):
+
+| Start | What the base does | Test mods |
+|---|---|---|
+| `init("<name>")` | you and the bots play: spawn, row of bots, damage, obituary, respawn - the mod sets options and hooks (`level.test_bots`, `level.test_onReady`, `level.test_onPlayerSpawned`, `level.test_onPlayerDamage`, `level.test_obituary`, ...) | `test_fastreload`, `test_killfeed`, `test_language` |
+| `initSpectators("<name>")` | only zPAM's systems: everyone who connects is a spectator, nobody is hurt, no bots. A mod with its own players replaces the callbacks it needs after it (`level.onAfterConnected = ::...`) | `test_gsc`, `test_match` (dedicated server), `test_playercolors`, `test_teammates_preview` (own places and scenes) |
+
+GSC names are case-insensitive and shared with the included files: a function of the mod must not have a name of
+`_test.gsc` (`spawnPlayer`, `addBots`, `onStartGameType`, ...) - a compile error `function already defined`.
+
 ## Adding a test mod
 
 ```
-tests/mods/<name>/<name>.cfg                        first line: // description shown in the selection
-tests/mods/<name>/maps/mp/gametypes/<name>.gsc      the gametype
+tests/mods/<name>/<name>.cfg                        first line: // description shown in the selection, then: exec test_base.cfg
+tests/mods/<name>/maps/mp/gametypes/<name>.gsc      the gametype: maps\mp\gametypes\_test::init("<name>") and its hooks
 tests/mods/<name>/maps/mp/gametypes/<name>.txt      "Gametype name"
 ```
 
-The cfg sets up the server and starts the map (`set g_gametype <name>`, `devmap mp_toujane`). Use the strict
-settings of `test_killfeed.cfg`: `developer 2`, `developer_script 1` (asserts, `/# #/` blocks, debug prints - a
+The cfg sets up the server and starts the map (`exec test_base.cfg`, `set g_gametype <name>`, `devmap mp_toujane`).
+`test_base.cfg` has the strict settings: `developer 2`, `developer_script 1` (asserts, `/# #/` blocks, debug prints - a
 script error stops the server with its call stack), `logfile 2`.
 
-The gametype uses zPAM's systems - copy `initTestSystems()` and the `main()` of `test_killfeed.gsc`:
+The gametype uses zPAM's systems through the base (`_test.gsc`):
 
 - `initTestSystems()` is zPAM's `InitSystems()` without `rules::Init()` (it knows only zPAM's gametypes and asserts
   for others) and without the installation check (it fails for a `main` folder with old zPAM IWDs and spawns
   everyone outside the map)
-- `addEventListener(...)` for zPAM events, `level.onAfterConnected`, `level.onAfterPlayerDamaged`,
-  `level.onAfterPlayerKilled`, `level.spawnSpectator` for the code callbacks
-- only the zPAM modules the mod needs, e.g. `_bots` (adding bots), `_weapons` and `_damagefeedback` (used by zPAM's
+- `addEventListener(...)` for zPAM events (the listeners of the mod run after the ones of the base),
+  `level.onAfterConnected`, `level.onAfterPlayerDamaged`, `level.onAfterPlayerKilled`, `level.spawnSpectator` for the
+  code callbacks
+- only the zPAM modules the callbacks need: `_bots` (adding bots), `_weapons` and `_damagefeedback` (used by zPAM's
   damage callback) - not `InitModules()` (readyup, menus, ...)
 
 `println` prints only with `developer_script 1`; `logPrint` writes to `games_mp.log` always.

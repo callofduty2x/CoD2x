@@ -29,69 +29,20 @@
 */
 
 #include maps\mp\gametypes\global\_global;
+#include maps\mp\gametypes\_test;
 
+// The base (tests/mods/base, _test.gsc): zPAM's systems, everyone who connects is a spectator, nobody is hurt
 main()
 {
-	initTestSystems();
+	initSpectators("test_match");
 
-	addEventListener("onStartGameType", ::onStartGameType);
-	addEventListener("onConnecting", ::onConnecting);
-	addEventListener("onPlayerDamaging", ::onPlayerDamaging);
+	addEventListener("onStartGameType", ::onStartMatchTest);
+	addEventListener("onConnecting", ::onConnectingLog);
 	addEventListener("onStopGameType", ::onStopGameType);
-
-	level.onAfterConnected = ::onAfterConnected;
-	level.onAfterPlayerDamaged = ::onAfterPlayerDamaged;
-	level.onAfterPlayerKilled = ::onAfterPlayerKilled;
-	level.spawnSpectator = ::spawnSpectator;
-
-	maps\mp\gametypes\_bots::Init();
 }
 
-// zPAM's InitSystems() without rules::Init() and the installation check, see test_killfeed.gsc
-initTestSystems()
+onStartMatchTest()
 {
-	thread maps\mp\gametypes\_callbacksetup::Init();
-
-	game["firstInit"] = !isDefined(game["firstInit"]);
-	level thread resetTestFirstInit();
-
-	maps\mp\gametypes\global\events::Init();
-	maps\mp\gametypes\global\cvar_system::Init();
-
-	onStartGameType = level.events.onStartGameType;
-	maps\mp\gametypes\global\pam::Init();
-	level.events.onStartGameType = onStartGameType;
-
-	game["rules_leagueString"] = &"CoD2x test";
-	game["rules_formatString"] = &"";
-	game["rules_stringColor"] = (0.9, 1, 1);
-	game["leagueOptionsString"] = &"";
-	if(game["firstInit"])
-	{
-		precacheString(game["rules_leagueString"]);
-		precacheString(game["rules_formatString"]);
-	}
-
-	maps\mp\gametypes\global\cvars::Init();
-	if(game["firstInit"])
-		maps\mp\gametypes\global\precache::Init();
-	maps\mp\gametypes\global\hud_system::Init();
-	level thread maps\mp\gametypes\global\developer::init();
-}
-
-resetTestFirstInit()
-{
-	wait 0;
-	game["firstInit"] = false;
-}
-
-onStartGameType()
-{
-	allowed[0] = "dm";
-	maps\mp\gametypes\_gameobjects::main(allowed);
-
-	level.testSpot = getent("mp_global_intermission", "classname");
-
 	testLog("EVENT onStartGameType activated=" + matchIsActivated() + " map=" + getCvar("mapname"));
 
 	level thread commandLoop();
@@ -103,12 +54,6 @@ onStopGameType(fromScript, bComplete, shutdown, source)
 {
 	testLog("EVENT onStopGameType fromScript=" + fromScript + " bComplete=" + bComplete + " shutdown=" + shutdown +
 		" source=" + source + " activated=" + matchIsActivated());
-}
-
-testLog(text)
-{
-	println(text);
-	logPrint(text + "\n");
 }
 
 result(seq, key, value)
@@ -309,18 +254,6 @@ joinWords(words)
 * Bots
 ****************************************************************************************************************/
 
-getBots()
-{
-	bots = [];
-	players = getentarray("player", "classname");
-	for(i = 0; i < players.size; i++)
-	{
-		if(isDefined(players[i].pers["isBot"]) && players[i].pers["isBot"])
-			bots[bots.size] = players[i];
-	}
-	return bots;
-}
-
 getBotByLogin(login)
 {
 	if(login == "-")
@@ -336,54 +269,10 @@ getBotByLogin(login)
 
 
 /****************************************************************************************************************
-* Players: everyone is a spectator
+* Players: everyone is a spectator (the base)
 ****************************************************************************************************************/
 
-onConnecting(firstTime)
+onConnectingLog(firstTime)
 {
 	testLog("EVENT onConnecting name=" + self.name);
-	self.pers["modDownloaded"] = true;
-	self.pers["downloadDisableResponse"] = false;
-}
-
-onAfterConnected()
-{
-	self spawnSpectator();
-}
-
-onPlayerDamaging(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime)
-{
-	return true;
-}
-
-onAfterPlayerDamaged(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime)
-{
-}
-
-onAfterPlayerKilled(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration)
-{
-}
-
-spawnSpectator(origin, angles)
-{
-	self notify("spawned");
-
-	self.sessionteam = "spectator";
-	self.sessionstate = "spectator";
-	self.spectatorclient = -1;
-	self.archivetime = 0;
-
-	if(!isDefined(origin))
-	{
-		origin = (0, 0, 0);
-		angles = (0, 0, 0);
-		if(isDefined(level.testSpot))
-		{
-			origin = level.testSpot.origin;
-			angles = level.testSpot.angles;
-		}
-	}
-	self spawn(origin, angles);
-
-	self notify("spawned_spectator");
 }
