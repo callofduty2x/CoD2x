@@ -9,8 +9,8 @@ void text_getChatPosition(float* x, float* y);
 // While true, texts are drawn and measured as they are, their codes as characters (the value of an edit field of a menu)
 void text_setLiteral(bool literal);
 
-// True if the CoD2x codes and name rules are used: in the menus and on a server since 1.4.7.x (older servers: vanilla)
-bool text_usesCoD2xCodes();
+// True if the server cleans the player names by the CoD2x rules: in the menus and on a server since 1.4.7.x
+bool text_serverNameRules();
 
 void text_frame();
 void text_unload();
