@@ -232,7 +232,7 @@ void gsc_match_uploadData() {
 	match_upload_match_data(
 		[callbackDone]() {
 			if (callbackDone && Scr_IsSystemActive()) {
-				short thread_id = Scr_ExecThread((int)callbackDone, 0);
+				unsigned short thread_id = Scr_ExecThread((int)callbackDone, 0);
 				Scr_FreeThread(thread_id);
 			}
 		}, 

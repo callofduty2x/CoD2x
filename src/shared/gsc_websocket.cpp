@@ -76,14 +76,14 @@ void gsc_websocket_connect() {
 	client->onOpen([onConnectCallback, idx]() {
 		Com_DPrintf("WebSocket client #%d connected.\n", idx);
 		if (onConnectCallback && Scr_IsSystemActive()) {
-			short thread_id = Scr_ExecThread((int)onConnectCallback, 0);
+			unsigned short thread_id = Scr_ExecThread((int)onConnectCallback, 0);
 			Scr_FreeThread(thread_id);
 		}
 	});
 	client->onMessage([onMessageCallback](const std::string& message) {
 		if (onMessageCallback && Scr_IsSystemActive()) {
 			Scr_AddString(message.c_str());
-			short thread_id = Scr_ExecThread((int)onMessageCallback, 1);
+			unsigned short thread_id = Scr_ExecThread((int)onMessageCallback, 1);
 			Scr_FreeThread(thread_id);
 		}
 	});
@@ -92,14 +92,14 @@ void gsc_websocket_connect() {
 		if (onCloseCallback && Scr_IsSystemActive()) {
 			Scr_AddBool(isFullyDisconnected);
 			Scr_AddBool(isClosedByRemote);
-			short thread_id = Scr_ExecThread((int)onCloseCallback, 2);
+			unsigned short thread_id = Scr_ExecThread((int)onCloseCallback, 2);
 			Scr_FreeThread(thread_id);
 		}
 	});
 	client->onError([onErrorCallback](const std::string& error) {
 		if (onErrorCallback && Scr_IsSystemActive()) {
 			Scr_AddString(error.c_str());
-			short thread_id = Scr_ExecThread((int)onErrorCallback, 1);
+			unsigned short thread_id = Scr_ExecThread((int)onErrorCallback, 1);
 			Scr_FreeThread(thread_id);
 		}
 	});

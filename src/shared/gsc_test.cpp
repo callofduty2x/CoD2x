@@ -104,7 +104,7 @@ void gsc_test_getAll() {
 		error = va("vectorValue is (%g, %g, %g)", vectorValue[0], vectorValue[1], vectorValue[2]);
 	else if (paramFunction == NULL) error = "paramFunction is NULL";
 	else {
-		short thread_id = Scr_ExecThread((int)paramFunction, 0);
+		unsigned short thread_id = Scr_ExecThread((int)paramFunction, 0);
 		Scr_FreeThread(thread_id);
 	}
 

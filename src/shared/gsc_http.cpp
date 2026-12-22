@@ -64,7 +64,7 @@ void gsc_http_fetch() {
 				Scr_AddInt(res.status);
 
 				// Run function that print test was OK
-				short thread_id = Scr_ExecThread((int)onDoneCallback, 3);
+				unsigned short thread_id = Scr_ExecThread((int)onDoneCallback, 3);
 				Scr_FreeThread(thread_id);
 			}
 
@@ -76,7 +76,7 @@ void gsc_http_fetch() {
 				Scr_AddString(error.c_str());
 
 				// Run function that print test was OK
-				short thread_id = Scr_ExecThread((int)onErrorCallback, 1);
+				unsigned short thread_id = Scr_ExecThread((int)onErrorCallback, 1);
 				Scr_FreeThread(thread_id);
 			} else {
 				Com_Printf("HTTP error while fetching %s: %s\n", url, error.c_str());

@@ -145,10 +145,10 @@ xmethod_t Scr_GetCustomMethod(const char **fname, qboolean *fdev)
 void gsc_onStartGameType() {
 	match_onStartGameType();
 }
-short CodeCallback_StartGameType_Win32(int paramcount) {
+unsigned short CodeCallback_StartGameType_Win32(int paramcount) {
 	int handle; ASM( movr, handle, "eax" );
 	gsc_onStartGameType();
-	short ret;
+	unsigned short ret;
 	ASM_CALL(RETURN_SHORT(ret), 0x00482080, 1, EAX(handle), PUSH(paramcount));
 	return ret;
 }
