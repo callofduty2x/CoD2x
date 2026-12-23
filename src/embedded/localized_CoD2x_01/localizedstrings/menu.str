@@ -8441,12 +8441,6 @@ LANG_DANISH         "En spiltype vælges tilfældigt."
 LANG_ENGLISH        "A game type will be selected at random."
 
 REFERENCE           DEATHMATCH
-LANG_RUSSIAN        "Перестрелка"
-LANG_HUNGARIAN      "Halálmeccs"
-LANG_PORTUGUESE     "Mata-mata"
-LANG_CROATIAN       "Svi protiv svih"
-LANG_TURKISH        "Ölüm Maçı"
-LANG_SLOVENIAN      "Smrtni boj"
 LANG_ENGLISH        "Deathmatch"
 
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
@@ -8467,17 +8461,6 @@ LANG_DANISH         "Du er helt alene.  Eliminér alle andre."
 LANG_ENGLISH        "You are all alone.  Eliminate everyone else."
 
 REFERENCE           TEAM_DEATHMATCH
-LANG_FRENCH         "Deathmatch en équipe"
-LANG_GERMAN         "Team-Deathmatch"
-LANG_ITALIAN        "Deathmatch a squadre"
-LANG_SPANISH        "Deathmatch por equipos"
-LANG_RUSSIAN        "Командный бой"
-LANG_POLISH         "Deathmatch drużynowy"
-LANG_HUNGARIAN      "Csapatos halálmeccs"
-LANG_PORTUGUESE     "Mata-mata em equipe"
-LANG_CROATIAN       "Timska borba"
-LANG_TURKISH        "Takım Ölüm Maçı"
-LANG_SLOVENIAN      "Ekipni smrtni boj"
 LANG_ENGLISH        "Team Deathmatch"
 
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
@@ -8498,16 +8481,6 @@ LANG_DANISH         "Aksen mod de allierede.  Eliminér fjendens hold."
 LANG_ENGLISH        "Axis vs. Allies.  Eliminate the enemy team."
 
 REFERENCE           CAPTURE_THE_FLAG
-LANG_FRENCH         "Capture du drapeau"
-LANG_ITALIAN        "Cattura la bandiera"
-LANG_SPANISH        "Capturar la bandera"
-LANG_RUSSIAN        "Захват флага"
-LANG_POLISH         "Zdobycie flagi"
-LANG_HUNGARIAN      "Zászlószerzés"
-LANG_PORTUGUESE     "Capture a bandeira"
-LANG_CROATIAN       "Osvajanje zastave"
-LANG_TURKISH        "Bayrak Kapmaca"
-LANG_SLOVENIAN      "Zajemi zastavo"
 LANG_ENGLISH        "Capture the Flag"
 
 REFERENCE           CTF_DESC
@@ -8528,17 +8501,6 @@ LANG_DANISH         "Tag fjendens flag, mens du forsvarer dit eget.  Når du rø
 LANG_ENGLISH        "Get the enemy flag while defending your flag.  Touching your flag while holding the enemy flag is a capture."
 
 REFERENCE           HEADQUARTERS
-LANG_FRENCH         "Q.G."
-LANG_GERMAN         "Hauptquartier"
-LANG_ITALIAN        "Quartier generale"
-LANG_SPANISH        "Cuartel general"
-LANG_RUSSIAN        "Штаб"
-LANG_POLISH         "Sztab"
-LANG_HUNGARIAN      "Főhadiszállás"
-LANG_PORTUGUESE     "Quartel-general"
-LANG_CROATIAN       "Stožer"
-LANG_TURKISH        "Karargah"
-LANG_SLOVENIAN      "Štab"
 LANG_ENGLISH        "Headquarters"
 
 REFERENCE           HQ_DESC
@@ -8559,17 +8521,6 @@ LANG_DANISH         "Holdene kæmper om at opsætte en radio og forsvare den for
 LANG_ENGLISH        "Teams race to set up a radio and defend it for points.  If the enemy team sets up a radio, you must destroy it."
 
 REFERENCE           SEARCH_AND_DESTROY
-LANG_FRENCH         "Recherche et destruction"
-LANG_GERMAN         "Suchen und Zerstören"
-LANG_ITALIAN        "Cerca e distruggi"
-LANG_SPANISH        "Búsqueda y destrucción"
-LANG_RUSSIAN        "Поиск и уничтожение"
-LANG_POLISH         "Znajdź i zniszcz  "
-LANG_HUNGARIAN      "Keresés és megsemmisítés"
-LANG_PORTUGUESE     "Buscar e destruir"
-LANG_CROATIAN       "Traži i uništi"
-LANG_TURKISH        "Ara ve Yok Et"
-LANG_SLOVENIAN      "Poišči in uniči"
 LANG_ENGLISH        "Search and Destroy"
 
 REFERENCE           SD_DESC

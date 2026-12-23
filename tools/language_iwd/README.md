@@ -21,6 +21,8 @@ The scripts are needed only when the content changes.
 
 The game draws the texts of every language of the IWD with the unified fonts, so the IWD has no fonts of single languages.
 
+The names of the game modes (Deathmatch, Team Deathmatch, Capture the Flag, Headquarters, Search and Destroy) are English in every language, players everywhere use them. The translations in `src/translations` and its glossaries may have them, the generator leaves them out (`GAMETYPE_NAMES` in `language/languages.py`).
+
 ## Generating the content
 
 Needs Windows and Python 3 with Pillow.
@@ -55,6 +57,7 @@ A released `localized_CoD2x_NN.iwd` is never edited, like the `iw_CoD2x_NN.iwd` 
 ## Other scripts
 
 - `language/check_translation.py`: checks a translation in `src/translations/<language>` (references, placeholders, characters of the code page).
+- `tests/test_translations.py`: checks that the texts zPAM shows in its menus are translated in every language and are in the language IWD. A text that is the same as the English one on purpose is listed there.
 - `language/fix_spaces.py`: gives the translated strings the leading and trailing spaces of the English text.
 - `language/localized_textures.py`: generates `src/mss32/language_textures.h` (the world textures of the official localized IWDs with their CRC32).
 - `fonts/check_fonts.py`: checks that the unified fonts draw every character of the texts, writes contact sheets.

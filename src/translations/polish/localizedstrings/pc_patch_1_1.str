@@ -1,0 +1,15 @@
+// Polish translation of CoD2 pc_patch_1_1.str for CoD2x (the official Polish version does not have it). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           UNEXPECTEDDOWNLOADMESSAGE
+LANG_POLISH         "Nieoczekiwany komunikat pobierania www."
+
+REFERENCE           DOWNLOADDISCONNECTED
+LANG_POLISH         "Klient rozłączył się, aby pobrać pliki."
+
+REFERENCE           SD_OBJECTIVES
+LANG_POLISH         "Alianci:  Zniszcz cel A lub B, podkładając ładunek w jednym z tych miejsc.\nSiły Osi:  Chroń cele A i B przed zniszczeniem. Jeśli w którymś z nich zostanie podłożony ładunek, rozbrój go, zanim wybuchnie.\n"
+
+ENDMARKER

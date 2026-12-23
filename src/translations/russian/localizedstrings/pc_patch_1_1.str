@@ -1,0 +1,15 @@
+// Russian translation of CoD2 pc_patch_1_1.str for CoD2x (the official Russian version does not have it). UTF-8.
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           UNEXPECTEDDOWNLOADMESSAGE
+LANG_RUSSIAN        "Неожиданное сообщение о загрузке через www."
+
+REFERENCE           DOWNLOADDISCONNECTED
+LANG_RUSSIAN        "Клиент отключился для загрузки файлов."
+
+REFERENCE           SD_OBJECTIVES
+LANG_RUSSIAN        "Союзники:  уничтожьте объект А или Б, заложив взрывчатку в одном из этих мест.\nБойцы Оси:  защитите объекты А и Б от уничтожения. Если взрывчатка будет заложена, обезвредьте ее до взрыва.\n"
+
+ENDMARKER

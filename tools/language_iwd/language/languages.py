@@ -53,3 +53,12 @@ TRANSLATION_LANGUAGES = [language.name for language in LANGUAGES if language.in_
 # The languages that have texts in the CoD2x language IWD: english (the base), the game languages it has, the CoD2x
 # text languages
 IWD_LANGUAGES = [language for language in LANGUAGES if language.name == "english" or language.in_iwd or language.text]
+
+# The names of the game modes in menu.str and mpui.str: english in every language of the IWD, whatever the translations
+# have (merge_str.py)
+GAMETYPE_NAMES = ["DEATHMATCH", "TEAM_DEATHMATCH", "CAPTURE_THE_FLAG", "HEADQUARTERS", "SEARCH_AND_DESTROY"]
+
+
+def is_gametype_name(file, reference):
+    """True if the reference of the .str file ("localizedstrings/menu.str") is the name of a game mode."""
+    return file in ("localizedstrings/menu.str", "localizedstrings/mpui.str") and reference in GAMETYPE_NAMES
