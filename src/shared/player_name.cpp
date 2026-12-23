@@ -10,6 +10,7 @@
 
 #include "cod2_common.h"
 #include "cod2_server.h"
+#include "localization.h"
 
 
 // ======================================================================================================
@@ -169,6 +170,32 @@ void SV_DropClient_SendServerCommand_Win32(int type, const char* format, int cmd
 }
 
 
+// The disconnect message for the dropped player when the reason is not a key of a .str file, in SV_DropClient:
+// SV_SendServerCommand(cl, SV_CMD_RELIABLE, "%c \"%s^7 %s\" PB", 'w', name, reason) - the client shows it as it is
+void SV_DropClient_SendServerCommandToClient(client_t* cl, int type, const char* format, int cmd, const char* name, const char* reason)
+{
+    int clientNum = (int)(cl - &svs_clients[0]);
+
+    // CoD2x: a localized message (kick with &"KEY") is sent without the name and "PB", the client translates it and shows
+    // it as "Server disconnected - <reason>" like the reason of a key
+    if (localization_getNestedDepth(reason) > 0) {
+        SV_GameSendServerCommand(clientNum, type, va("%c \"%s\"", cmd, reason));
+        return;
+    }
+    // CoD2x: End
+
+    SV_GameSendServerCommand(clientNum, type, va(format, cmd, name, reason));
+}
+
+// 0045a670    void SV_SendServerCommand(struct client_s* cl @ eax, int32_t type, char const* fmt, ...)
+void SV_DropClient_SendServerCommandToClient_Win32(int type, const char* format, int cmd, const char* name, const char* reason)
+{
+    client_t* cl;
+    ASM( movr, cl, "eax" );
+    SV_DropClient_SendServerCommandToClient(cl, type, format, cmd, name, reason);
+}
+
+
 /** Called before the entry point is called. Used to patch the memory. */
 void player_name_patch()
 {
@@ -183,4 +210,7 @@ void player_name_patch()
     patch_call(ADDR(0x00502883, 0x080ff799), (unsigned int)WL(I_CleanStr_Win32, I_CleanStr)); // G_Say
     // Scr_ConstructMessageString (iprintln, ... with a player entity) is reimplemented in localization.cpp
     patch_call(ADDR(0x0045488b, 0x0808f197), (unsigned int)WL(SV_DropClient_SendServerCommand_Win32, SV_DropClient_SendServerCommand)); // SV_DropClient
+
+    // A localized reason of a kick (gsc_player_kick) is translated by the dropped player
+    patch_call(ADDR(0x00454902, 0x0808f23c), (unsigned int)WL(SV_DropClient_SendServerCommandToClient_Win32, SV_DropClient_SendServerCommandToClient)); // SV_DropClient
 }

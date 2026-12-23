@@ -5,6 +5,11 @@
 #include "cod2_script.h"
 #include "cod2_server.h"
 #include "cod2_player.h"
+#include "localization.h"
+
+// Bytes of a kick reason - the message about the dropped player (the name and the reason) must fit into one server
+// command (MAX_STRING_CHARS)
+#define GSC_PLAYER_KICK_REASON_MAX 512
 
 
 /* Get the IP address of a player */
@@ -227,20 +232,33 @@ static xfunction_t gsc_player_kick_original = NULL;
 
 // Players scheduled to be kicked with reason in next frame
 static bool gsc_player_kickPending[MAX_CLIENTS] = {};
-static char gsc_player_kickReasons[MAX_CLIENTS][256];
+static char gsc_player_kickReasons[MAX_CLIENTS][GSC_PLAYER_KICK_REASON_MAX];
 
 /**
  * Override of original kick(<entity number>) function with new optional reason parameter.
  * Example: kick(self getEntityNumber(), "was kicked for being AFK");
+ *          kick(self getEntityNumber(), &"MOD_KICKED_AFK", 60);      // "was kicked for being AFK for &&1 seconds"
  *  - Without reason (or with empty or non-string reason) the original function is called (player is temporary banned for sv_kickBanTime).
  *  - With reason, the reason is shown in the kicked player's disconnect dialog and printed to all players as "<name> <reason>".
  *    No temporary ban is applied, the player can reconnect right away.
  *    Like the original function, the player is dropped at the start of the next server frame (not inside the script call).
+ *  - A localized reason (&"KEY" and its parameters like iprintln, or a localizedMessage value) is translated by every player
+ *    into their language: the kicked one sees "Server disconnected - <reason>", the others "<name> <reason>".
+ *    At most GSC_PLAYER_KICK_REASON_MAX - 1 bytes with the markers. Needs LOCALIZATION_PROTOCOL (g_cod2x), else it is
+ *    ignored like on older servers.
  * Servers without this CoD2x version ignore the reason parameter, so scripts can use it without version check.
  */
 void gsc_player_kick() {
+	unsigned int count = Scr_GetNumParam();
+	int reasonType = count >= 2 ? Scr_GetType(1) : VAR_UNDEFINED;
+
+	// A localized reason needs the clients of LOCALIZATION_PROTOCOL (a listen server set to an older protocol ignores it,
+	// like an older server)
+	if (reasonType == VAR_ISTRING && !localization_isCoD2x())
+		reasonType = VAR_UNDEFINED;
+
 	// No reason, reason is not a string or is empty - original behavior
-	if (Scr_GetNumParam() < 2 || strcmp(Scr_GetTypeName(1), "string") != 0 || Scr_GetString(1)[0] == '\0')
+	if (reasonType != VAR_ISTRING && (reasonType != VAR_STRING || Scr_GetString(1)[0] == '\0'))
 	{
 		if (gsc_player_kick_original)
 			gsc_player_kick_original();
@@ -263,7 +281,13 @@ void gsc_player_kick() {
 
 	// Copy the reason, double quotes would break the quoted server command
 	char* reason = gsc_player_kickReasons[id];
-	snprintf(reason, sizeof(gsc_player_kickReasons[id]), "%s", Scr_GetString(1));
+	if (reasonType == VAR_ISTRING) {
+		// A localized message as a nested message, so it is one part of the message about the dropped player
+		if (!localization_constructNestedMessage(1, count - 1, "kick reason", reason, sizeof(gsc_player_kickReasons[id])))
+			return;
+	} else {
+		snprintf(reason, sizeof(gsc_player_kickReasons[id]), "%s", Scr_GetString(1));
+	}
 	for (char* c = reason; *c; c++) {
 		if (*c == '"') *c = '\'';
 	}

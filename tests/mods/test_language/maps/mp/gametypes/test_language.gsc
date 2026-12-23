@@ -304,6 +304,35 @@ paramsCases()
 				iprintln(&"TEST_LANGUAGE_CUT", fill, fill, fill, fill);
 				break;
 
+			// Kick with a localized reason: every player reads it in his language
+			case "kickbot":
+				bots = getBots();
+				if(bots.size > 0)
+					kick(bots[0] getEntityNumber(), &"TEST_LANGUAGE_KICK", localizedMessage(&"TEST_LANGUAGE_KICK_REASON_AFK"), 60);
+				break;
+			case "kickplain":
+				bots = getBots();
+				if(bots.size > 0)
+					kick(bots[0] getEntityNumber(), "was kicked with a plain reason");
+				break;
+			case "kickplayer":
+				// The other client (not you, not a bot) - a second game connected to this listen server
+				players = getentarray("player", "classname");
+				for(i = 0; i < players.size; i++)
+				{
+					if(players[i] != self && !isTestBot(players[i]))
+						kick(players[i] getEntityNumber(), &"TEST_LANGUAGE_KICK", localizedMessage(&"TEST_LANGUAGE_KICK_REASON_AFK"), 60);
+				}
+				break;
+			case "kickplayerplain":
+				players = getentarray("player", "classname");
+				for(i = 0; i < players.size; i++)
+				{
+					if(players[i] != self && !isTestBot(players[i]))
+						kick(players[i] getEntityNumber(), "was kicked with a plain reason");
+				}
+				break;
+
 			case "cod2x":
 				testLog("test_language: g_cod2x=" + getCvar("g_cod2x"));
 				break;

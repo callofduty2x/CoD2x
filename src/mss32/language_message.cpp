@@ -33,6 +33,7 @@
  *     "@KEY" the client translates keep it (UI_SafeTranslateString)
  *   - game messages (iprintln, iprintlnbold, announcement) up to LOCALIZATION_MESSAGE_MAX - 1 bytes after the
  *     translation (vanilla: a text over 255 bytes is not shown, the buffer is left as it was)
+ *   - the disconnect reason of a kick with a localized message is translated (kick(id, &"KEY", ...), gsc_player.cpp)
  */
 
 #include "language.h"
@@ -520,6 +521,31 @@ void CG_ServerCommand_CG_BoldGameMessage_Win32()
 }
 
 
+// The reason of the disconnect message of the server ('w' command), the text after "Server disconnected - ":
+// a kick with a localized message is translated the CoD2x way
+// 004ab560    char* SEH_SafeTranslateString(char* pszReference @ esi)
+static const char* CL_GetServerCommand_SEH_SafeTranslateString(const char* pszReference)
+{
+    // CoD2x: a localized message (kick(id, &"KEY", ...))
+    if (localization_isCoD2x() && localization_hasMarkers(pszReference)) {
+        const char* text = language_message_localize(pszReference, "disconnect reason", 0);
+        if (text)
+            return text;
+    }
+    // CoD2x: End
+
+    // Call the original function
+    return SEH_SafeTranslateString(pszReference);
+}
+
+const char* CL_GetServerCommand_SEH_SafeTranslateString_Win32()
+{
+    const char* pszReference;
+    ASM( movr, pszReference, "esi" );
+    return CL_GetServerCommand_SEH_SafeTranslateString(pszReference);
+}
+
+
 // ======================================================================================================
 // "@KEY" and "@7"
 // ======================================================================================================
@@ -593,6 +619,9 @@ void language_message_patch()
     patch_call(0x004d1c62, (unsigned int)CG_ServerCommand_CG_GameMessage_Win32);
     patch_call(0x004d1c89, (unsigned int)CG_TranslateHudElemMessage_Win32);         // bold game message
     patch_call(0x004d1c90, (unsigned int)CG_ServerCommand_CG_BoldGameMessage_Win32);
+
+    // Disconnect reason of the server
+    patch_call(0x00401937, (unsigned int)CL_GetServerCommand_SEH_SafeTranslateString_Win32); // CL_GetServerCommand 'w'
 
     // Menu items that show a cvar
     patch_call(0x0053fa74, (unsigned int)language_message_getItemDvarText); // Item_Text_Paint

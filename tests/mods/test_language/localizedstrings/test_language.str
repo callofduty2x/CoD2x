@@ -107,6 +107,14 @@ REFERENCE           GAP
 LANG_ENGLISH        "GAP [&&1] [&&3]"
 LANG_GERMAN         "GAP DE [&&3] [&&1]"
 
+REFERENCE           KICK
+LANG_ENGLISH        "was kicked: &&1 (&&2 s)"
+LANG_GERMAN         "wurde gekickt: &&1 (&&2 s)"
+
+REFERENCE           KICK_REASON_AFK
+LANG_ENGLISH        "away from keyboard"
+LANG_GERMAN         "nicht an der Tastatur"
+
 // Game messages longer than 255 bytes after the translation
 REFERENCE           LONG
 LANG_ENGLISH        "LONG start &&1 | &&2 | &&3 | end of the long message"

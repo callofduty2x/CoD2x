@@ -363,6 +363,13 @@ inline const char* SEH_StringEd_GetString(const char* pszReference) {
     ASM_CALL_RETURN(const char*, 0x004ad2a0, 0, EAX(pszReference));
 }
 
+// The text of a localization reference, or the reference itself when it is not found (with loc_warnings
+// "^1UNLOCALIZED(^7<reference>^1)^7"). The text is in the string table or in a static buffer of 1024 bytes.
+// 004ab560    char* SEH_SafeTranslateString(char* pszReference @ esi)
+inline const char* SEH_SafeTranslateString(const char* pszReference) {
+    ASM_CALL_RETURN(const char*, 0x004ab560, 0, ESI(pszReference));
+}
+
 // Updates the table of the keys bound to the commands the texts can show ("[{+attack}]"), before
 // CL_GetKeyBindingLocalizedString. Name unknown (Binary Ninja name).
 // 00540310    void sub_540310()
