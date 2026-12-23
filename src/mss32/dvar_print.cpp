@@ -13,6 +13,7 @@
  * The ui_* state of the menus is not printed, only the ui_ copies of cvars (ui_r_swapinterval of r_swapinterval).
  * A cvar created by a script and set by a script is not printed either, it is the data of the script (sv_match_totaltime
  * of zPAM, set every second); a cvar of the engine set by a script is (g_speed, g_deadChat).
+ * A read only cvar is not printed, only the game sets it (m_rinput_hz, the measured rate of the mouse).
  */
 
 #include "dvar_print.h"
@@ -49,6 +50,10 @@ static void dvar_print_remember(const char* name, int source)
 
     dvar_t* dvar = Dvar_GetDvarByName(name);
     if (!dvar)
+        return;
+
+    // A read only cvar is a value the game shows, not a setting: m_rinput_hz is measured 10 times a second
+    if (dvar->flags & DVAR_ROM)
         return;
 
     // A cvar the engine does not know, created by "set" or setcvar() of a script (DVAR_EXTERNAL), and set by a script is
