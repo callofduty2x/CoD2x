@@ -1,7 +1,7 @@
 # cod2web.html.gz
 
 The demo player that the menu Demos opens in the web browser: the repository CoD2-Web built as one HTML file with only
-the demo player and the movie editor. `mss32.dll` has it inside (`CMakeLists.txt`) and serves it with
+the demo player, the movie editor and the Analysis mode. `mss32.dll` has it inside (`CMakeLists.txt`) and serves it with
 [src/mss32/web_demo.cpp](../mss32/web_demo.cpp). Players get a new one only with a new version of CoD2x.
 
 ## Update

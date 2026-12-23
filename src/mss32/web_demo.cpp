@@ -17,9 +17,11 @@
  * Addresses
  *   /demo-player                 the page with the list of all the demos
  *   /demo-player?demo=<name>     the page with the demo: "match.dm_1" of main, "mods/test/match.dm_1" of a mod
+ *   /movie-editor, /analysis     the same page in its other modes (the movie editor, the Analysis mode)
  *   /files.json?demo=<name>      files for the demo: the IWD files it was recorded with and the list of all the demos
  *   /game/<IWD file>             read in parts (Range)
  *   /game/demos/<name>
+ *   /favicon.ico                 the icon of the game's exe, browsers ask for it by themselves
  *   /alive                       the WebSocket
  * Only the files of the lists can be read, never a path from the address.
  *
@@ -290,6 +292,69 @@ static void web_demo_replyFile(mg_connection* c, mg_http_message* hm, const std:
     mg_http_serve_file(c, hm, path.c_str(), &options);
 }
 
+/** Data of a resource of the game's exe, empty if it is not there. */
+static std::string web_demo_getExeResource(LPCWSTR type, LPCWSTR name)
+{
+    HRSRC resource = FindResourceW(NULL, name, type);
+    HGLOBAL data = resource ? LoadResource(NULL, resource) : NULL;
+    return data ? std::string((const char*)LockResource(data), SizeofResource(NULL, resource)) : "";
+}
+
+/** Called for every icon of the exe (EnumResourceNamesW), gives the header of the first one. */
+static BOOL CALLBACK web_demo_addExeIcon(HMODULE module, LPCWSTR type, LPWSTR name, LONG_PTR group)
+{
+    *(std::string*)group = web_demo_getExeResource(type, name);
+    return FALSE; // the first one is the icon of the exe
+}
+
+/**
+ * The icon of the game's exe as an .ico file, empty if it has none. The exe has the header of the file and its pictures as
+ * separate resources: an entry of the header ends with the id (2 bytes) of the picture, in the file with its position (4 bytes).
+ */
+static std::string web_demo_getExeIcon()
+{
+    const size_t headerSize = 6, groupEntrySize = 14, fileEntrySize = 16;
+    std::string group;
+    EnumResourceNamesW(NULL, (LPCWSTR)RT_GROUP_ICON, web_demo_addExeIcon, (LONG_PTR)&group);
+    if (group.size() < headerSize)
+        return "";
+    uint16_t count;
+    memcpy(&count, &group[4], sizeof(count));
+    if (group.size() < headerSize + count * groupEntrySize)
+        return "";
+
+    std::string header = group.substr(0, headerSize);
+    std::string pictures;
+    for (size_t i = 0; i < count; i++) {
+        const char* entry = &group[headerSize + i * groupEntrySize];
+        uint16_t id;
+        memcpy(&id, entry + 12, sizeof(id));
+        std::string picture = web_demo_getExeResource((LPCWSTR)RT_ICON, MAKEINTRESOURCEW(id));
+        if (picture.empty())
+            return "";
+        uint32_t size = (uint32_t)picture.size();
+        uint32_t position = (uint32_t)(headerSize + count * fileEntrySize + pictures.size());
+        header.append(entry, 8);
+        header.append((const char*)&size, sizeof(size));
+        header.append((const char*)&position, sizeof(position));
+        pictures += picture;
+    }
+    return header + pictures;
+}
+
+/** Replies with the icon of the game's exe. */
+static void web_demo_replyIcon(mg_connection* c)
+{
+    std::string icon = web_demo_getExeIcon();
+    if (icon.empty()) {
+        mg_http_reply(c, 404, WEB_DEMO_HEADERS, "Not found\n");
+        return;
+    }
+    mg_printf(c, "HTTP/1.1 200 OK\r\nContent-Type: image/x-icon\r\nContent-Length: %lu\r\n" WEB_DEMO_HEADERS "\r\n", (unsigned long)icon.size());
+    mg_send(c, icon.data(), icon.size());
+    c->is_resp = 0;
+}
+
 /** True if the request is from our page or typed by the user, not from a page of another site. */
 static bool web_demo_isAllowed(mg_http_message* hm)
 {
@@ -317,8 +382,10 @@ static void web_demo_handleRequest(mg_connection* c, mg_http_message* hm)
     std::string uri = length > 0 ? std::string(text, length) : "";
     if (uri == "/alive") {
         mg_ws_upgrade(c, hm, NULL);
-    } else if (uri == "/demo-player" || uri == "/movie-editor") {
+    } else if (uri == "/demo-player" || uri == "/movie-editor" || uri == "/analysis") {
         web_demo_replyPage(c);
+    } else if (uri == "/favicon.ico") {
+        web_demo_replyIcon(c);
     } else if (uri == "/") {
         mg_http_reply(c, 302, "Location: /demo-player\r\n" WEB_DEMO_HEADERS, "");
     } else if (uri == "/files.json" || uri == "/game/files.json") {
