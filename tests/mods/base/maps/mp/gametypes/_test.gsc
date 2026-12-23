@@ -4,7 +4,7 @@
 	A test mod is a zPAM gametype: it runs on top of zPAM in the main folder (the mod itself is fs_game mods/test) and
 	uses zPAM's systems (events, cvars, the code callbacks in _callbacksetup.gsc), but none of zPAM's game modules
 	(readyup, menus, ...). The map is mp_toujane by default, without the effects and the fog of its script
-	(maps/mp/mp_toujane.gsc of the base).
+	(maps/mp/mp_toujane.gsc of the base) and, as in a zPAM match, without the mounted machine guns.
 
 	Two ways to start, in main() of the gametype:
 
@@ -144,6 +144,10 @@ onStartGameType()
 	allowed[0] = "dm";
 	maps\mp\gametypes\_gameobjects::main(allowed);
 
+	// No mounted machine guns, as in a zPAM match (its rules set scr_allow_turrets 0, the base loads no rules)
+	deleteTurrets("misc_turret");
+	deleteTurrets("misc_mg42");
+
 	mptype\american_normandy::precache();
 	mptype\german_normandy::precache();
 	game["allies_model"] = mptype\american_normandy::main;
@@ -220,6 +224,14 @@ waitCase()
 scaleVector(vec, scale)
 {
 	return (vec[0] * scale, vec[1] * scale, vec[2] * scale);
+}
+
+// Deletes the map entities of this classname (zPAM's _weapons.gsc deletePlacedEntity)
+deleteTurrets(classname)
+{
+	entities = getentarray(classname, "classname");
+	for(i = 0; i < entities.size; i++)
+		entities[i] delete();
 }
 
 // Your place: the sd spawnpoint of the allies with the most free room in front of it, for the row of bots - the same
