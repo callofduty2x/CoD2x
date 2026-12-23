@@ -223,6 +223,22 @@ inline void SV_DropClient(client_t* client, char const* reason) {
     );
 }
 
+#define MAX_CONFIGSTRINGS 2048
+#define sv_configstrings (*((char* (*)[MAX_CONFIGSTRINGS])(ADDR(0x00cd6598, 0x08440618))))
+
+// The configstring of the index, "" when it is not set (inlined in the Windows build)
+// 08092a1c    char* SV_GetConfigstring(int32_t index)
+inline const char* SV_GetConfigstring(int index) {
+    const char* string = sv_configstrings[index];
+    return string ? string : "";
+}
+
+// Sets the configstring of the index and sends the change to the clients (when it is different and the server runs)
+// 00457ce0    void SV_SetConfigstring(int32_t index, char const* val)
+inline void SV_SetConfigstring(int index, const char* val) {
+    ASM_CALL(RETURN_VOID, ADDR(0x00457ce0, 0x08092780), 2, PUSH(index), PUSH(val));
+}
+
 // Returns 1 if the map exists on the server
 inline int SV_MapExists(const char* mapName)
 {

@@ -579,6 +579,7 @@ static dvar_t* language_setFromMenu(const char* name, int value)
 /** Called every frame on frame start. */
 void language_frame() {
     language_share_frame();
+    language_message_frame();
 }
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */

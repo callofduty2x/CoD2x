@@ -75,6 +75,12 @@ onStartLanguageTest()
 	precacheString(&"TEST_LANGUAGE_FONT_WESTERN");
 	precacheString(&"TEST_LANGUAGE_FONT_LANGUAGE");
 
+	// Hud texts with parameters (CoD2x): only the key is precached, the texts with the values are not
+	precacheString(&"TEST_LANGUAGE_P1");
+	precacheString(&"TEST_LANGUAGE_P3");
+	precacheString(&"TEST_LANGUAGE_NESTED");
+	precacheString(&"TEST_LANGUAGE_MANY");
+
 	precacheMenu("test_language_params");
 
 	testLog("test_language: map start g_cod2x=" + getCvar("g_cod2x"));
@@ -202,6 +208,26 @@ addHudLine(text, font, scale, y, color)
 	hud setText(text);
 	self.testHud[self.testHud.size] = hud;
 	return y + 22 * scale;
+}
+
+// A hud element of the cases with parameters (scr_test_case hud...), the lines right of the other texts
+paramHud(i)
+{
+	if(!isDefined(self.paramHud))
+		self.paramHud = [];
+	if(!isDefined(self.paramHud[i]))
+	{
+		hud = newClientHudElem(self);
+		hud.x = 20;
+		hud.y = 300 + i * 22;
+		hud.alignX = "left";
+		hud.alignY = "top";
+		hud.font = "default";
+		hud.fontScale = 1.0;
+		hud.color = (0.6, 1, 0.6);
+		self.paramHud[i] = hud;
+	}
+	return self.paramHud[i];
 }
 
 updateBotsHud()
@@ -335,6 +361,104 @@ paramsCases()
 
 			case "cod2x":
 				testLog("test_language: g_cod2x=" + getCvar("g_cod2x"));
+				break;
+
+			// Hud texts with parameters: hud setText(&"KEY", params...) like iprintln, only the key is precached
+			case "hud":
+				h = self paramHud(0);
+				h setText(&"TEST_LANGUAGE_P3", "a", 2, "");                      // P3 a=[a] b=[2] c=[]
+				list = [];
+				list[0] = localizedMessage(&"TEST_LANGUAGE_PART", &"TEST_LANGUAGE_TEAM", 3);
+				list[1] = "z";
+				h = self paramHud(1);
+				h setText(&"TEST_LANGUAGE_NESTED", localizedMessage(&"TEST_LANGUAGE_PART", "a", 1), list);
+				// NESTED first={part(a,1)} second={part(Allies,3)} last=z
+				h = self paramHud(2);
+				h setText(&"TEST_LANGUAGE_MANY",
+					localizedMessage(&"TEST_LANGUAGE_P8", 1, 2, 3, 4, 5, 6, 7, 8),
+					localizedMessage(&"TEST_LANGUAGE_P8", 9, 10, 11, 12, 13, 14, 15, 16));
+				h = self paramHud(3);
+				h setText(&"TEST_LANGUAGE_P1", undefined);                       // all left out: the key alone, P1 one=[]
+				break;
+			case "hud_timer":
+				// A text that changes often must keep its configstring (the old text is replaced)
+				h = self paramHud(0);
+				for(i = 0; i < 300; i++)
+				{
+					h setText(&"TEST_LANGUAGE_P1", i);
+					wait 0.05;
+				}
+				testLog("test_language: hud_timer done");
+				break;
+			case "hud_plain":
+				// Without parameters: the original setText, setValue, setTimer
+				h = self paramHud(0);
+				h setText(&"TEST_LANGUAGE_HELLO");
+				h = self paramHud(1);
+				h.label = &"TEST_LANGUAGE_BOTS";
+				h setValue(42);
+				h = self paramHud(2);
+				h.label = &"TEST_LANGUAGE_BOTS";
+				h setTimer(90);
+				h = self paramHud(3);
+				h setText(&"TEST_LANGUAGE_SAME");
+				break;
+			case "hud_overflow":
+				// More different texts than free localized strings: 32 are set at once, the others in the next frames
+				// (32 per second, no "reliable command was cycled out"), then an error is printed, nothing crashes
+				huds = [];
+				for(i = 0; i < 300; i++)
+				{
+					huds[i] = newHudElem();
+					huds[i].alpha = 0;
+					huds[i] setText(&"TEST_LANGUAGE_P1", "overflow " + i);
+				}
+				testLog("test_language: hud_overflow created " + huds.size);
+				wait 10;
+				for(i = 0; i < huds.size; i++)
+					huds[i] destroy();
+				testLog("test_language: hud_overflow destroyed");
+				break;
+			case "hud_reuse":
+				// The budget of changes (32 at once) is used up, so the text of the second element waits. It is destroyed
+				// and a new element takes its place: it shows only its label "Bots: ", never "P1 one=[old]"
+				filler = newHudElem();
+				filler.alpha = 0;
+				for(i = 0; i < 40; i++)
+					filler setText(&"TEST_LANGUAGE_P1", "filler " + i);
+				h = newHudElem();
+				h setText(&"TEST_LANGUAGE_P1", "old");
+				h destroy();
+				h = newHudElem();
+				h.x = 20;
+				h.y = 300;
+				h.label = &"TEST_LANGUAGE_BOTS";
+				testLog("test_language: hud_reuse created");
+				wait 5;
+				h destroy();
+				filler destroy();
+				break;
+			case "hud_all":
+				// One hud element for all players: the same text, each player sees it in his language
+				if(!isDefined(level.paramHudAll))
+				{
+					level.paramHudAll = newHudElem();
+					level.paramHudAll.x = 20;
+					level.paramHudAll.y = 400;
+					level.paramHudAll.alignX = "left";
+					level.paramHudAll.alignY = "top";
+					level.paramHudAll.font = "default";
+					level.paramHudAll.color = (1, 0.8, 0.4);
+				}
+				level.paramHudAll setText(&"TEST_LANGUAGE_NESTED", localizedMessage(&"TEST_LANGUAGE_PART", &"TEST_LANGUAGE_TEAM", 1), "x", 5);
+				break;
+			case "hud_destroy":
+				if(isDefined(self.paramHud))
+				{
+					for(i = 0; i < self.paramHud.size; i++)
+						self.paramHud[i] destroy();
+				}
+				self.paramHud = undefined;
 				break;
 
 			// Hint strings of a trigger: a &&1 without a parameter is the key of +activate, put in by the game of the player

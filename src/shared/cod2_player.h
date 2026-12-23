@@ -88,7 +88,24 @@ struct hudelem
 	float sort;
 	hudelem_color foreground;
 };
+static_assert(sizeof(hudelem) == 0x80);
+static_assert(offsetof(hudelem, label) == 0x30);    // index of the localized string (CS_LOCALIZED_STRINGS + label), 0 = none
+static_assert(offsetof(hudelem, duration) == 0x6c); // of the timers and clocks
+static_assert(offsetof(hudelem, text) == 0x74);    // index of the localized string of setText, 0 = none
 
+// Types of hud elements (hudelem::type), HE_TYPE_FREE = the element of g_hudelems is not used
+#define HE_TYPE_FREE 0
+#define HE_TYPE_TEXT 1
+
+// A hud element of the game (g_hudelems): the element, then whom it is shown to
+typedef struct game_hudelem_s
+{
+	hudelem elem;
+	int clientNum;      // 0x3ff = all clients (newHudElem / newTeamHudElem)
+	int team;
+	int archived;
+} game_hudelem_t;
+static_assert(sizeof(game_hudelem_t) == 0x8c);
 
 
 struct hudElemState

@@ -8,6 +8,7 @@
 #include "gsc_http.h"
 #include "gsc_websocket.h"
 #include "gsc_player.h"
+#include "gsc_hudelem.h"
 #include "localization.h"
 #include "cod2_common.h"
 #include "cod2_script.h"
@@ -286,6 +287,7 @@ gentity_t* GScr_Obituary_G_TempEntity(const float* origin, int event)
 /** Called every frame on frame start. */
 void gsc_frame() {
 	gsc_player_frame();
+	gsc_hudelem_frame();
 	gsc_http_frame();
 	gsc_websocket_frame();
 }
@@ -303,6 +305,7 @@ void gsc_patch()
     patch_call(ADDR(0x46EA03, 0x08070E0B), (int)Scr_GetCustomMethod);
 	patch_call(ADDR(0x5043fa, 0x0811048c), (int)GScr_LoadGameTypeScript);
 	patch_call(ADDR(0x00507e9b, 0x08113186), (int)GScr_Obituary_G_TempEntity); // GScr_Obituary
+	gsc_hudelem_patch();
 	patch_call(ADDR(0x004fc874, 0x08109572), (int)WL(Scr_ShutdownSystem_Win32, Scr_ShutdownSystem));
 
 	WL(

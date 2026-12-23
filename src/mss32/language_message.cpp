@@ -521,6 +521,109 @@ void CG_ServerCommand_CG_BoldGameMessage_Win32()
 }
 
 
+// The texts of hud elements with parameters (setText(&"KEY", ...), gsc_hudelem.cpp): translated every frame, so the
+// translation of each text is kept (per language of the texts; emptied when the client is not in game)
+#define LANGUAGE_MESSAGE_HUD_CACHE      32
+
+typedef struct language_message_hudCache_s
+{
+    char message[LOCALIZATION_MESSAGE_MAX];
+    char translated[LOCALIZATION_MESSAGE_MAX];
+    const char* language;
+    unsigned int lastUse;
+} language_message_hudCache_t;
+
+static language_message_hudCache_t language_message_hudCache[LANGUAGE_MESSAGE_HUD_CACHE];
+static unsigned int language_message_hudCacheUse = 0;
+
+// The translation of the text of a hud element, from the cache or translated now. NULL when a key is not found.
+static const char* language_message_localizeHudText(const char* message, const char* messageType)
+{
+    const char* language = language_getTextName();
+
+    language_message_hudCache_t* oldest = &language_message_hudCache[0];
+    for (int i = 0; i < LANGUAGE_MESSAGE_HUD_CACHE; i++) {
+        language_message_hudCache_t* entry = &language_message_hudCache[i];
+        if (entry->lastUse && entry->language == language && strcmp(entry->message, message) == 0) {
+            entry->lastUse = ++language_message_hudCacheUse;
+            return entry->translated;
+        }
+        if (entry->lastUse < oldest->lastUse)
+            oldest = entry;
+    }
+
+    const char* translated = language_message_localize(message, messageType, 0);
+    if (!translated || strlen(message) >= sizeof(oldest->message))
+        return translated;
+
+    strcpy(oldest->message, message);
+    strncpy(oldest->translated, translated, sizeof(oldest->translated) - 1);
+    oldest->translated[sizeof(oldest->translated) - 1] = '\0';
+    oldest->language = language;
+    oldest->lastUse = ++language_message_hudCacheUse;
+    return oldest->translated;
+}
+
+// The text or the label of a hud element (CG_GetHudElemInfo): a text with parameters is translated like a game message
+// (cut at a whole UTF-8 letter of 255 bytes, vanilla: not shown over 255 bytes), other texts by the original
+// 004c0830    void CG_TranslateHudElemMessage(char* messageType @ eax, char* message @ ecx, char* hudElemString @ ebx)
+static void CG_GetHudElemInfo_CG_TranslateHudElemMessage(const char* messageType, const char* message, char* hudElemString)
+{
+    // CoD2x: texts with parameters on servers since LOCALIZATION_PROTOCOL
+    if (localization_isCoD2x() && localization_hasMarkers(message)) {
+        char text[LOCALIZATION_MESSAGE_MAX];
+        language_message_writeHudText(language_message_localizeHudText(message, messageType), text, sizeof(text), hudElemString);
+        return;
+    }
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x004c0830, 0, EAX(messageType), ECX(message), EBX(hudElemString));
+}
+
+void CG_GetHudElemInfo_CG_TranslateHudElemMessage_Win32()
+{
+    const char* messageType;
+    const char* message;
+    char* hudElemString;
+    ASM( movr, messageType, "eax" );
+    ASM( movr, message, "ecx" );
+    ASM( movr, hudElemString, "ebx" );
+    CG_GetHudElemInfo_CG_TranslateHudElemMessage(messageType, message, hudElemString);
+}
+
+// The text of a hud element (setText) into hudElemString: the localized string of the index, translated. Name unknown
+// (Binary Ninja name), a tail call of CG_TranslateHudElemMessage.
+// 004c08a0    void sub_4c08a0(int32_t text @ eax, char* hudElemString @ ebx)
+static void sub_4c08a0(int text, char* hudElemString)
+{
+    if (!text)
+        return;
+
+    // CoD2x: a text with parameters is translated by CoD2x
+    CG_GetHudElemInfo_CG_TranslateHudElemMessage("hudelem string", CL_GetConfigString(CS_LOCALIZED_STRINGS + text), hudElemString);
+    // CoD2x: End
+}
+
+void sub_4c08a0_Win32()
+{
+    int text;
+    char* hudElemString;
+    ASM( movr, text, "eax" );
+    ASM( movr, hudElemString, "ebx" );
+    sub_4c08a0(text, hudElemString);
+}
+
+/** Called every frame. The translations of the hud texts are kept only while in game (a server change, the .str files of a mod). */
+void language_message_frame()
+{
+    if (clientState != CLIENT_STATE_ACTIVE && language_message_hudCacheUse) {
+        memset(language_message_hudCache, 0, sizeof(language_message_hudCache));
+        language_message_hudCacheUse = 0;
+    }
+}
+
+
 // The reason of the disconnect message of the server ('w' command), the text after "Server disconnected - ":
 // a kick with a localized message is translated the CoD2x way
 // 004ab560    char* SEH_SafeTranslateString(char* pszReference @ esi)
@@ -619,6 +722,10 @@ void language_message_patch()
     patch_call(0x004d1c62, (unsigned int)CG_ServerCommand_CG_GameMessage_Win32);
     patch_call(0x004d1c89, (unsigned int)CG_TranslateHudElemMessage_Win32);         // bold game message
     patch_call(0x004d1c90, (unsigned int)CG_ServerCommand_CG_BoldGameMessage_Win32);
+
+    // Texts of hud elements with parameters
+    patch_jump(0x004c08a0, (unsigned int)sub_4c08a0_Win32);                                         // text (CG_GetHudElemInfo)
+    patch_call(0x004dd611, (unsigned int)CG_GetHudElemInfo_CG_TranslateHudElemMessage_Win32);       // CG_GetHudElemInfo - label
 
     // Disconnect reason of the server
     patch_call(0x00401937, (unsigned int)CL_GetServerCommand_SEH_SafeTranslateString_Win32); // CL_GetServerCommand 'w'

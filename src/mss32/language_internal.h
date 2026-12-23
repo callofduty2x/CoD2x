@@ -52,6 +52,7 @@ void language_share_frame();
 
 // language_message.cpp
 
+void language_message_frame();
 void language_message_patch();
 
 #endif
