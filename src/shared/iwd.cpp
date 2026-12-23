@@ -195,6 +195,34 @@ static void iwd_deleteOtherCoD2xIwds() {
 #if COD2X_WIN32
 
 /**
+ * The CreateFileA of the open function of the C runtime of the game (fopen, _open).
+ * The game keeps every IWD open while it runs, and Windows does not let anybody delete or rename an open file. The IWDs
+ * are opened with FILE_SHARE_DELETE: they can be replaced while the game runs - a second game of another build from the
+ * same folder writes its CoD2x IWDs, a mod is packed again. The running game reads the old file from its open handle,
+ * the new one is loaded with the next restart of the file system.
+ */
+static HANDLE WINAPI iwd_CreateFileA(LPCSTR fileName, DWORD access, DWORD shareMode, LPSECURITY_ATTRIBUTES security, DWORD disposition, DWORD flags, HANDLE templateFile) {
+    const char* extension = fileName ? strrchr(fileName, '.') : NULL;
+    if (access == GENERIC_READ && extension && _stricmp(extension, ".iwd") == 0)
+        shareMode |= FILE_SHARE_DELETE;
+    return CreateFileA(fileName, access, shareMode, security, disposition, flags, templateFile);
+}
+
+/**
+ * Deletes a file that can be open in another running game (iwd_CreateFileA), so its name is free at once. Such a file is
+ * really deleted when the other game closes it, until then Windows can keep its name taken - it is renamed first.
+ * False if it can not be deleted (open in a game without iwd_CreateFileA).
+ */
+static bool iwd_deleteOpenFile(const char* path) {
+    char oldPath[MAX_OSPATH * 2 + 32];
+    snprintf(oldPath, sizeof(oldPath), "%s.%lu.old", path, GetCurrentProcessId());
+    if (!MoveFileExA(path, oldPath, MOVEFILE_REPLACE_EXISTING))
+        return remove(path) == 0;
+    remove(oldPath);
+    return true;
+}
+
+/**
  * Writes an embedded file, unless the file exists with the same content
  */
 static void iwd_writeEmbeddedFile(const char* out_path, const unsigned char* start, const unsigned char* end) {
@@ -222,9 +250,9 @@ static void iwd_writeEmbeddedFile(const char* out_path, const unsigned char* sta
             return; // file already exists with the same content
         } else {
             // file exists but its content is different, delete it
-            int result = remove(out_path);
-            if (result != 0) {
-                Com_Error(ERR_FATAL, "Error while extracting IWD file to '%s'. Error while deleting existing file: %s\n", out_path, strerror(errno));
+            if (!iwd_deleteOpenFile(out_path)) {
+                Com_Error(ERR_FATAL, "Error while extracting IWD file to '%s'. Error while deleting existing file: %s\n"
+                    "Close the other running Call of Duty 2.\n", out_path, strerror(errno));
                 return;
             }
         }
@@ -1087,6 +1115,10 @@ void iwd_patch() {
     patch_call(ADDR(0x0045b2e5, 0x08095822), (unsigned int)&WL(FS_iwIwd_Win32, FS_iwIwd_Linux)); // SVC_Info
 
     #if COD2X_WIN32
+    // call [CreateFileA] (6 bytes) in the open function of the C runtime, used by fopen of the IWDs (0x004aa1c7, 0x004aa225)
+    patch_call(0x00586d98, (unsigned int)iwd_CreateFileA);
+    patch_nop(0x00586d98 + 5, 1);
+
     patch_call(0x00422962, (unsigned int)FS_IwdIsPure_Win32); // in FS_FOpenFileRead
     patch_call(0x00423bc2, (unsigned int)FS_IwdIsPure_Win32); // in the file list (0x00423a70)
     patch_call(0x0040d689, (unsigned int)FS_ReferencedIwdPureChecksums); // in CL_SendPureChecksums
