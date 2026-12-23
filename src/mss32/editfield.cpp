@@ -401,6 +401,13 @@ void editfield_menuKeyHandled(int key, int down)
     editfield_editItem = item;  // started, Item_TextField_Paint does not move the cursor to the end
 }
 
+// True if the value of the item is drawn as it is, its codes as characters: an edit field that can be edited. Mods show
+// texts with an edit field that is a "decoration" (the names in the weapon menu of zPAM): these are drawn with their codes.
+static bool editfield_isValueLiteral(const itemDef_t* item)
+{
+    return item->type == ITEM_TYPE_EDITFIELD && !(item->window.staticFlags & WINDOW_DECORATION);
+}
+
 // 0053fa50    void Item_Text_Paint(struct itemDef_t* item @ eax, void* dc)
 // The label of an edit field, drawn by Item_TextField_Paint before the value: with its codes. Called instead of
 // Item_Text_Paint at that one call (the other items: ownerdraw.cpp).
@@ -417,7 +424,7 @@ static void editfield_paintLabel_Win32(void* dc)
     ASM_CALL(RETURN_VOID, 0x0053fa50, 1, EAX(item), PUSH(dc));
 
     // CoD2x: the value is drawn as it is
-    text_setLiteral(item->type == ITEM_TYPE_EDITFIELD);
+    text_setLiteral(editfield_isValueLiteral(item));
     // CoD2x: End
 }
 
@@ -434,7 +441,7 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
     }
 
     // The value of an edit field is drawn as it is, its codes as characters
-    text_setLiteral(item->type == ITEM_TYPE_EDITFIELD);
+    text_setLiteral(editfield_isValueLiteral(item));
     // CoD2x: End
 
     // Call the original function

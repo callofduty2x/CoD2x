@@ -62,6 +62,25 @@ itemDef \
 			decoration
 		}
 
+		// Old mods run the same: an edit field that is a decoration shows player names, one per line in their colors (the
+		// weapon menu of zPAM)
+		itemDef
+		{
+			visible			1
+			origin			360 200
+			forecolor		1 1 1 1
+			text			" "
+			type			ITEM_TYPE_EDITFIELD
+			textfont		UI_FONT_NORMAL
+			textscale		0.3
+			textstyle		ITEM_TEXTSTYLE_SHADOWED
+			textalign		ITEM_ALIGN_LEFT
+			dvar			"ui_test_names"
+			dvartest		"ui_test_names"
+			hideDvar		{ "" }
+			decoration
+		}
+
 		// Long text, wrapped by the item (Item_Text_AutoWrapped_Paint measures the translated text)
 		itemDef
 		{

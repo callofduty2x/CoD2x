@@ -13,6 +13,7 @@ Every case is started with scr_test_case, the text the game shows is compared (l
   - the CoD2x text codes of a parameter end behind it
   - the CoD2x text codes are off on servers older than 1.4.7.x, the menu Player Name shows a warning there (screenshots of
     the scoreboard and of the menu)
+  - Czech, screenshots: the wrapped objective text of the scoreboard and player names in an edit field of a menu (old mods)
 
 Needs a debug build (the pipe, the log of the texts; g_cod2x can be changed only there): make build_win
 
@@ -156,6 +157,23 @@ def run_text_codes(pipe, out):
             time.sleep(1)
 
 
+def run_old_mods(pipe, out):
+    """Texts drawn as in the original game (screenshots): the objective text of the scoreboard, wrapped, has no word twice
+    (in Czech, UTF-8 letters have more bytes); the names in an edit field of a menu have their colors and lines."""
+    request(pipe, "set scr_test_case objective")
+    time.sleep(1)
+    request(pipe, "+scores")
+    screenshot(pipe, out, "objective_scoreboard")
+    request(pipe, "-scores")
+
+    request(pipe, "set scr_test_case menu")
+    opened = testlib.wait_until(lambda: any("test_language_params" in line for line in request(pipe, "menus")), 5)
+    check(opened, "the test menu is open")
+    screenshot(pipe, out, "menu_names")
+    request(pipe, "set scr_test_case closemenu")
+    time.sleep(1)
+
+
 def run_language(language, out, keep):
     with testlib.Session("test_language", out, keep=keep) as session:
         pipe = session.start_game("+set", "loc_textLanguage", language)
@@ -166,6 +184,9 @@ def run_language(language, out, keep):
         for protocol, cases in MESSAGE_CASES[language].items():
             set_protocol(pipe, protocol)
             run_cases(pipe, out, language, protocol, cases, MESSAGE)
+
+        if language == "czech":
+            run_old_mods(pipe, out)
 
         if language == "english":
             run_text_codes(pipe, out)

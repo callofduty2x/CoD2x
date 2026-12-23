@@ -233,6 +233,9 @@ czech, polish, russian in one file), plain strings chosen on the server with `ge
   - `name_*` in English and Czech (`game message (<bytes>): <text>`): the name of a player with text codes, given as a
     string (`self.name`) and as the player entity, is the same: `Hráč Reaper^7 se připojil k Ose`.
   - `style_*`: the CoD2x text codes of a parameter end behind it, the vanilla `^N` colors the rest like before.
+  - old mods in Czech, only screenshots to look at: `objective_scoreboard` (the wrapped objective text has no word twice),
+    `menu_names` (player names in an edit field with `decoration`, like the weapon menu of zPAM: in their colors, one per
+    line).
 
 ## test_playercolors
 

@@ -32,7 +32,8 @@ struct windowDef_t {
     char field_c4[0x14];
     int32_t ownerDraw;              // 0xd8  "ownerdraw"
     int32_t ownerDrawFlags;         // 0xdc  "ownerdrawFlag"
-    char field_e0[0x8];
+    char field_e0[0x4];
+    int32_t staticFlags;            // 0xe4  WINDOW_DECORATION, set by the menu file
     int32_t flags;                  // 0xe8  WINDOW_*
     char field_ec[0xe0];
     float foreColor[4];             // 0x1cc "forecolor"
@@ -44,6 +45,9 @@ struct windowDef_t {
 
 #define WINDOW_HASFOCUS             0x2
 #define WINDOW_VISIBLE              0x4
+
+// windowDef_t::staticFlags
+#define WINDOW_DECORATION           0x100000    // "decoration", the item never gets the focus
 
 
 // ======================================================================================================
@@ -136,6 +140,7 @@ struct menuDef_t {
 static_assert(sizeof(rectDef_t) == 0x18, "rectDef_t");
 static_assert(offsetof(windowDef_t, name) == 0xc0, "windowDef_t::name");
 static_assert(offsetof(windowDef_t, ownerDraw) == 0xd8, "windowDef_t::ownerDraw");
+static_assert(offsetof(windowDef_t, staticFlags) == 0xe4, "windowDef_t::staticFlags");
 static_assert(offsetof(windowDef_t, flags) == 0xe8, "windowDef_t::flags");
 static_assert(offsetof(windowDef_t, foreColor) == 0x1cc, "windowDef_t::foreColor");
 static_assert(sizeof(windowDef_t) == 0x210, "windowDef_t");

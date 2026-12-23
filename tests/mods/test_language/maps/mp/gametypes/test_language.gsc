@@ -523,6 +523,7 @@ paramsCases()
 				self setClientCvar("ui_test_empty", &"TEST_LANGUAGE_EMPTY", "", "b");
 				self setClientCvar("ui_test_nested", &"TEST_LANGUAGE_P1", localizedMessage(&"TEST_LANGUAGE_PART", &"TEST_LANGUAGE_TEAM", 3));
 				self setClientCvar("ui_test_at7", "@2Cvar text with the color code @2 (green)");
+				self setClientCvar("ui_test_names", "^4- ^7cz ^1- ^7yeah@____#\n^^00.\ndrunk\n");
 				wait 0.5;
 				self openMenu("test_language_params");
 				break;
