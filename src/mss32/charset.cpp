@@ -20,12 +20,14 @@
 #include "charset.h"
 
 #include <windows.h>
+#include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "shared.h"
 #include "charset_extra.h"
 #include "chat.h"
+#include "drawing.h"
 #include "language.h"
 
 
@@ -476,6 +478,56 @@ int charset_convertTypedUnicode(uint32_t c, char* out, int size)
 
 
 // ======================================================================================================
+// Objective text of the scoreboard
+// ======================================================================================================
+
+// The scoreboard (004d95f0) wraps the objective text by itself. In the languages with one byte per character it gives the
+// length of a line in bytes, the drawing counts characters: with UTF-8 letters the start of the next line was drawn at the
+// end of the line too. The line is given as a text of its own.
+#define CHARSET_OBJECTIVE_SIZE 1024 // the scoreboard has a buffer of 260 bytes
+
+// Copies the first len bytes of the text, without a UTF-8 character cut at the end
+static const char* charset_getObjectiveLine(const char* text, int len, char out[CHARSET_OBJECTIVE_SIZE])
+{
+    if (len < 0)
+        len = 0; // vanilla: a word longer than the line
+    if (len > CHARSET_OBJECTIVE_SIZE - 1)
+        len = CHARSET_OBJECTIVE_SIZE - 1;
+    int end = 0;
+    while (end < len && text[end]) {
+        int charLen = charset_getCharLength(text + end);
+        if (end + charLen > len)
+            break;
+        end += charLen;
+    }
+    memcpy(out, text, end);
+    out[end] = '\0';
+    return out;
+}
+
+// 00532250    int32_t UI_TextWidth(char* text, int32_t len, float scale, void* font @ esi)
+static int charset_objectiveTextWidth_Win32(const char* text, int len, float scale)
+{
+    fontHandle_t* font; ASM( movr, font, "esi" );
+
+    char line[CHARSET_OBJECTIVE_SIZE];
+    return UI_TextWidth(charset_getObjectiveLine(text, len, line), 0, font, scale);
+}
+
+// 005322c0    void UI_DrawText(char* text, int32_t len, void* font @ esi, float x, float y, horzAlign @ edi, vertAlign @ ebx, float scale, float* color, int32_t style)
+static void charset_objectiveDrawText_Win32(const char* text, int len, float x, float y, float scale, float* color, textStyle_e style)
+{
+    fontHandle_t* font;          ASM( movr, font, "esi" );
+    horizontalAlign_e horzAlign; ASM( movr, horzAlign, "edi" );
+    verticalAlign_e vertAlign;   ASM( movr, vertAlign, "ebx" );
+
+    char line[CHARSET_OBJECTIVE_SIZE];
+    UI_DrawText(charset_getObjectiveLine(text, len, line), INT_MAX, font, x, y, horzAlign, vertAlign, scale, color, style);
+}
+
+
+
+// ======================================================================================================
 // Module
 // ======================================================================================================
 
@@ -492,4 +544,9 @@ void charset_patch()
     patch_call(0x004d9903, (unsigned int)SEH_ReadCharFromString);
     patch_call(0x004d9932, (unsigned int)SEH_ReadCharFromString);
     patch_call(0x004d9946, (unsigned int)SEH_ReadCharFromString);
+
+    // The objective text of the scoreboard: lines by bytes (the last line is the whole rest of the text)
+    patch_call(0x004d9a0f, (unsigned int)charset_objectiveTextWidth_Win32);
+    patch_call(0x004d9a5d, (unsigned int)charset_objectiveDrawText_Win32); // line that is full
+    patch_call(0x004d9ab4, (unsigned int)charset_objectiveDrawText_Win32); // line ended by a new line
 }
