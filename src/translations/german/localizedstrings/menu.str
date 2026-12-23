@@ -1437,23 +1437,14 @@ LANG_GERMAN         "Es wird ein zufälliger Spieltyp ausgewählt."
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_GERMAN         "Sie sind auf sich allein gestellt. Schalten Sie alle anderen aus."
 
-REFERENCE           TEAM_DEATHMATCH
-LANG_GERMAN         "Team-Deathmatch"
-
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_GERMAN         "Die Achsenmächte gegen die Alliierten. Schalten Sie das gegnerische Team aus."
 
 REFERENCE           CTF_DESC
 LANG_GERMAN         "Erobern Sie die feindliche Flagge und verteidigen Sie Ihre. Berühren Sie Ihre eigene Flagge, wenn Sie die feindliche Flagge haben, gilt dies als Eroberung."
 
-REFERENCE           HEADQUARTERS
-LANG_GERMAN         "Hauptquartier"
-
 REFERENCE           HQ_DESC
 LANG_GERMAN         "Die Teams versuchen, als erstes ein Funkgerät aufzustellen und so Punkte zu sammeln. Gelingt dies dem anderen Team, müssen Sie es zerstören."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_GERMAN         "Suchen und Zerstören"
 
 REFERENCE           SD_DESC
 LANG_GERMAN         "Die Alliierten versuchen, von den Achsenmächten besetzte Ziele mit Sprengladungen zu zerstören. Die Achsenmächte müssen alle platzierten Ladungen entschärfen."

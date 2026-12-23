@@ -3,21 +3,6 @@ VERSION             "1"
 CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
 FILENOTES           ""
 
-REFERENCE           DEATHMATCH
-LANG_SLOVENIAN      "Smrtni boj"
-
-REFERENCE           TEAM_DEATHMATCH
-LANG_SLOVENIAN      "Ekipni smrtni boj"
-
-REFERENCE           CAPTURE_THE_FLAG
-LANG_SLOVENIAN      "Zajemi zastavo"
-
-REFERENCE           HEADQUARTERS
-LANG_SLOVENIAN      "Štab"
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_SLOVENIAN      "Poišči in uniči"
-
 REFERENCE           SQUADWARFARE
 LANG_SLOVENIAN      "Boj odredov"
 

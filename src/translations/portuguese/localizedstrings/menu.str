@@ -1476,32 +1476,17 @@ LANG_PORTUGUESE     "Modos de jogo"
 REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
 LANG_PORTUGUESE     "Um modo de jogo será escolhido aleatoriamente."
 
-REFERENCE           DEATHMATCH
-LANG_PORTUGUESE     "Mata-mata"
-
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_PORTUGUESE     "Você está sozinho.  Elimine todos os outros."
-
-REFERENCE           TEAM_DEATHMATCH
-LANG_PORTUGUESE     "Mata-mata em equipe"
 
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_PORTUGUESE     "Eixo contra Aliados.  Elimine o time inimigo."
 
-REFERENCE           CAPTURE_THE_FLAG
-LANG_PORTUGUESE     "Capture a bandeira"
-
 REFERENCE           CTF_DESC
 LANG_PORTUGUESE     "Pegue a bandeira inimiga enquanto defende a sua.  Tocar na sua bandeira carregando a bandeira inimiga conta como captura."
 
-REFERENCE           HEADQUARTERS
-LANG_PORTUGUESE     "Quartel-general"
-
 REFERENCE           HQ_DESC
 LANG_PORTUGUESE     "Os times disputam para montar um rádio e defendê-lo para ganhar pontos.  Se o time inimigo montar um rádio, você deve destruí-lo."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_PORTUGUESE     "Buscar e destruir"
 
 REFERENCE           SD_DESC
 LANG_PORTUGUESE     "Os Aliados tentam destruir objetivos do Eixo plantando explosivos.  O Eixo deve desarmar os explosivos se forem plantados."

@@ -21,7 +21,7 @@ The scripts are needed only when the content changes.
 
 The game draws the texts of every language of the IWD with the unified fonts, so the IWD has no fonts of single languages.
 
-The names of the game modes (Deathmatch, Team Deathmatch, Capture the Flag, Headquarters, Search and Destroy) are English in every language, players everywhere use them. The translations in `src/translations` and its glossaries may have them, the generator leaves them out (`GAMETYPE_NAMES` in `language/languages.py`).
+The names of the game modes (Deathmatch, Team Deathmatch, Capture the Flag, Headquarters, Search and Destroy) are English in every language, players everywhere use them. `src/translations` has no lines for them, `tests/test_translations.py` checks it.
 
 ## Generating the content
 

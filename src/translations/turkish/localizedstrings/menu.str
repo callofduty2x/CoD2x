@@ -1491,32 +1491,17 @@ LANG_TURKISH        "Oyun Modları"
 REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
 LANG_TURKISH        "Oyun modu rastgele seçilecek."
 
-REFERENCE           DEATHMATCH
-LANG_TURKISH        "Ölüm Maçı"
-
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_TURKISH        "Tek başınasın.  Herkesi yok et."
-
-REFERENCE           TEAM_DEATHMATCH
-LANG_TURKISH        "Takım Ölüm Maçı"
 
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_TURKISH        "Mihver, Müttefiklere karşı.  Düşman takımı yok et."
 
-REFERENCE           CAPTURE_THE_FLAG
-LANG_TURKISH        "Bayrak Kapmaca"
-
 REFERENCE           CTF_DESC
 LANG_TURKISH        "Kendi bayrağını savunurken düşman bayrağını al.  Düşman bayrağı sendeyken kendi bayrağına dokunursan bayrağı kapmış olursun."
 
-REFERENCE           HEADQUARTERS
-LANG_TURKISH        "Karargah"
-
 REFERENCE           HQ_DESC
 LANG_TURKISH        "Takımlar puan için telsiz kurup savunmak üzere yarışır.  Düşman takım telsiz kurarsa onu yok etmelisin."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_TURKISH        "Ara ve Yok Et"
 
 REFERENCE           SD_DESC
 LANG_TURKISH        "Müttefikler patlayıcı kurarak Mihverin elindeki hedefleri yok etmeye çalışır.  Patlayıcı kurulursa Mihver onu imha etmelidir."

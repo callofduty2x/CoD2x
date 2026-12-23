@@ -1494,32 +1494,17 @@ LANG_HUNGARIAN      "Játékmódok"
 REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
 LANG_HUNGARIAN      "A játékmód véletlenszerűen lesz kiválasztva."
 
-REFERENCE           DEATHMATCH
-LANG_HUNGARIAN      "Halálmeccs"
-
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_HUNGARIAN      "Egyedül vagy.  Iktass ki mindenki mást."
-
-REFERENCE           TEAM_DEATHMATCH
-LANG_HUNGARIAN      "Csapatos halálmeccs"
 
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_HUNGARIAN      "Tengelyhatalmak a Szövetségesek ellen.  Iktasd ki az ellenséges csapatot."
 
-REFERENCE           CAPTURE_THE_FLAG
-LANG_HUNGARIAN      "Zászlószerzés"
-
 REFERENCE           CTF_DESC
 LANG_HUNGARIAN      "Szerezd meg az ellenség zászlaját, és közben védd a sajátodat.  Ha az ellenséges zászlóval megérinted a sajátodat, az pontot ér."
 
-REFERENCE           HEADQUARTERS
-LANG_HUNGARIAN      "Főhadiszállás"
-
 REFERENCE           HQ_DESC
 LANG_HUNGARIAN      "A csapatok versenyeznek, ki állít fel előbb rádiót, és védi pontokért.  Ha az ellenség állít fel rádiót, meg kell semmisítened."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_HUNGARIAN      "Keresés és megsemmisítés"
 
 REFERENCE           SD_DESC
 LANG_HUNGARIAN      "A Szövetségesek robbanószerrel próbálják megsemmisíteni a Tengelyhatalmak által védett célpontokat.  A Tengelyhatalmaknak hatástalanítaniuk kell az élesített robbanószert."

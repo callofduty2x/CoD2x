@@ -3,21 +3,6 @@ VERSION             "1"
 CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
 FILENOTES           ""
 
-REFERENCE           DEATHMATCH
-LANG_HUNGARIAN      "Halálmeccs"
-
-REFERENCE           TEAM_DEATHMATCH
-LANG_HUNGARIAN      "Csapatos halálmeccs"
-
-REFERENCE           CAPTURE_THE_FLAG
-LANG_HUNGARIAN      "Zászlószerzés"
-
-REFERENCE           HEADQUARTERS
-LANG_HUNGARIAN      "Főhadiszállás"
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_HUNGARIAN      "Keresés és megsemmisítés"
-
 REFERENCE           SQUADWARFARE
 LANG_HUNGARIAN      "Osztagharc"
 

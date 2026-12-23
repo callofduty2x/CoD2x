@@ -1491,32 +1491,17 @@ LANG_CROATIAN       "Načini igre"
 REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
 LANG_CROATIAN       "Način igre bit će odabran nasumično."
 
-REFERENCE           DEATHMATCH
-LANG_CROATIAN       "Svi protiv svih"
-
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_CROATIAN       "Sam si.  Eliminiraj sve ostale."
-
-REFERENCE           TEAM_DEATHMATCH
-LANG_CROATIAN       "Timska borba"
 
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_CROATIAN       "Osovina protiv Saveznika.  Eliminiraj neprijateljski tim."
 
-REFERENCE           CAPTURE_THE_FLAG
-LANG_CROATIAN       "Osvajanje zastave"
-
 REFERENCE           CTF_DESC
 LANG_CROATIAN       "Otmi neprijateljsku zastavu i brani svoju.  Kad s neprijateljskom zastavom dotakneš svoju, osvajaš bod."
 
-REFERENCE           HEADQUARTERS
-LANG_CROATIAN       "Stožer"
-
 REFERENCE           HQ_DESC
 LANG_CROATIAN       "Timovi se natječu tko će prvi postaviti radio i braniti ga za bodove.  Ako neprijatelj postavi radio, moraš ga uništiti."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_CROATIAN       "Traži i uništi"
 
 REFERENCE           SD_DESC
 LANG_CROATIAN       "Saveznici pokušavaju uništiti ciljeve Osovine postavljanjem eksploziva.  Osovina mora deaktivirati postavljeni eksploziv."

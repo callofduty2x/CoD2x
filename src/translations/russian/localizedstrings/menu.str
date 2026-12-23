@@ -1548,32 +1548,17 @@ LANG_RUSSIAN        "Типы игры"
 REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
 LANG_RUSSIAN        "Тип игры будет выбран случайно."
 
-REFERENCE           DEATHMATCH
-LANG_RUSSIAN        "Перестрелка"
-
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_RUSSIAN        "Вы один. Уничтожьте всех."
-
-REFERENCE           TEAM_DEATHMATCH
-LANG_RUSSIAN        "Командный бой"
 
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_RUSSIAN        "Страны Оси против Союзников. Уничтожьте команду противника!"
 
-REFERENCE           CAPTURE_THE_FLAG
-LANG_RUSSIAN        "Захват флага"
-
 REFERENCE           CTF_DESC
 LANG_RUSSIAN        "Захватите вражеский флаг, не потеряв при этом свой. Флаг противника считается захваченным, если вы коснулись им своего флага."
 
-REFERENCE           HEADQUARTERS
-LANG_RUSSIAN        "Штаб"
-
 REFERENCE           HQ_DESC
 LANG_RUSSIAN        "Команды ставят радиостанции и защищают их, за что получают очки. Если противник установит рацию, вы должны постараться уничтожить ее."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_RUSSIAN        "Поиск и уничтожение"
 
 REFERENCE           SD_DESC
 LANG_RUSSIAN        "Цель Союзников - уничтожать объекты сил Оси с помощью взрывчатки. Бойцы Оси должны обезвредить заложенные бомбы."

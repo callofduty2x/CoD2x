@@ -17,11 +17,9 @@ Check with `python language/check_translation.py --translation <repo>/src/transl
 ## Terms
 | English | Hungarian |
 | --- | --- |
-| Deathmatch | Halálmeccs |
-| Team Deathmatch | Csapatos halálmeccs |
-| Search and Destroy | Keresés és megsemmisítés |
-| Capture the Flag | Zászlószerzés |
-| Headquarters | Főhadiszállás |
+| Deathmatch / Team Deathmatch | Deathmatch / Team Deathmatch |
+| Search and Destroy / Capture the Flag | Search and Destroy / Capture the Flag |
+| Headquarters | Headquarters (főhadiszállás in sentences) |
 | Behind Enemy Lines | Ellenséges vonalak mögött |
 | Retrieval | Visszaszerzés |
 | Allies / Axis | Szövetségesek / Tengelyhatalmak |

@@ -25,11 +25,9 @@ of `Poslužitelj`, `Nazad` instead of `Natrag`). Otherwise standard Croatian (ij
 ## Terms
 | English | Croatian |
 | --- | --- |
-| Deathmatch | Svi protiv svih |
-| Team Deathmatch | Timska borba |
-| Search and Destroy | Traži i uništi |
-| Capture the Flag | Osvajanje zastave |
-| Headquarters | Stožer |
+| Deathmatch / Team Deathmatch | Deathmatch / Team Deathmatch |
+| Search and Destroy / Capture the Flag | Search and Destroy / Capture the Flag |
+| Headquarters | Headquarters (stožer in sentences) |
 | Behind Enemy Lines | Iza neprijateljskih linija |
 | Retrieval | Povrat dokumenata (short: Povrat) |
 | Allies / Axis | Saveznici / Sile Osovine (short: Osovina) |

@@ -1491,26 +1491,14 @@ LANG_SPANISH        "Se elegirá un tipo de partida al azar."
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_SPANISH        "Estás solo. Elimina a todos los demás."
 
-REFERENCE           TEAM_DEATHMATCH
-LANG_SPANISH        "Deathmatch por equipos"
-
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_SPANISH        "Eje contra Aliados. Elimina al equipo enemigo."
-
-REFERENCE           CAPTURE_THE_FLAG
-LANG_SPANISH        "Capturar la bandera"
 
 REFERENCE           CTF_DESC
 LANG_SPANISH        "Hazte con la bandera enemiga a la vez que defiendes la tuya propia. Tocar tu bandera mientras sostienes la bandera enemiga cuenta como una captura."
 
-REFERENCE           HEADQUARTERS
-LANG_SPANISH        "Cuartel general"
-
 REFERENCE           HQ_DESC
 LANG_SPANISH        "Los equipos compiten por colocar una radio y defenderla para obtener puntos. Si el equipo enemigo coloca una radio, tienes que destruirla."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_SPANISH        "Búsqueda y destrucción"
 
 REFERENCE           SD_DESC
 LANG_SPANISH        "Los Aliados tratan de destruir los objetivos en poder del Eje colocando explosivos. El Eje tiene que desactivar los explosivos en caso de conseguir colocarlos."

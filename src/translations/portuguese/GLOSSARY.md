@@ -24,17 +24,15 @@ Check with `python language/check_translation.py --translation <repo>/src/transl
 ## Terms
 | English | Brazilian Portuguese |
 | --- | --- |
-| Deathmatch | Mata-mata |
-| Team Deathmatch | Mata-mata em equipe |
-| Search and Destroy | Buscar e destruir |
-| Capture the Flag | Capture a bandeira |
-| Headquarters | Quartel-general (QG) |
+| Deathmatch / Team Deathmatch | Deathmatch / Team Deathmatch |
+| Search and Destroy / Capture the Flag | Search and Destroy / Capture the Flag |
+| Headquarters | Headquarters (quartel-general, QG in sentences) |
 | Behind Enemy Lines | Atrás das linhas inimigas |
 | Retrieval | Recuperação |
 | Squad Warfare | Guerra de esquadrões |
 | Allies / Axis | Aliados / Eixo |
 | American / British / Russian / German | Americano / Britânico / Russo / Alemão |
-| Team / Squad | Time (equipe in game-mode names) / Esquadrão |
+| Team / Squad | Time / Esquadrão |
 | Spectator / Spectate | Espectador / Assistir |
 | Auto-Assign | Automático |
 | Killcam | Killcam |

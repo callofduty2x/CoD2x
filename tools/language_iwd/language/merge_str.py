@@ -12,9 +12,6 @@ Base: the English files of CoD2 1.3 (every reference of the game). For each refe
 before the LANG_ENGLISH line - a vanilla client would load the last line, english. Translations that are "#same" or
 the same as the english text are left out (the english line is used for them anyway).
 
-The names of the game modes ("Search and Destroy") stay english in every language, players everywhere use them: their
-translations in the sources are left out (GAMETYPE_NAMES in languages.py). Sentences with them are translated.
-
 Sources: --source <language>=<folder>   (more sources of one language: the later one wins, reference by reference)
   language  name of the language (french, german, czech, hungarian, ...), the keyword of its lines LANG_<LANGUAGE>
   folder    folder with the UTF-8 .str files of the translation (directly in it or in localizedstrings/):
@@ -30,7 +27,7 @@ import os
 import sys
 import zipfile
 
-from languages import NAMES, is_gametype_name
+from languages import NAMES
 from strfile import parse, scan
 
 REPO = os.environ.get("COD2X_REPO", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")))  # the CoD2x repository (bin/windows/main, src/embedded, tools/7zip)
@@ -125,7 +122,7 @@ def main():
                 english_value = english[reference].get("ENGLISH")
                 for language in languages:
                     value = translations[language].get(name, {}).get(reference)
-                    if value is None or value == "#same" or value == english_value or is_gametype_name(name, reference):
+                    if value is None or value == "#same" or value == english_value:
                         stats[language][1] += 1
                         continue
                     stats[language][0] += 1

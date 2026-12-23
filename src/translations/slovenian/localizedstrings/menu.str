@@ -1491,32 +1491,17 @@ LANG_SLOVENIAN      "Načini igre"
 REFERENCE           A_GAME_TYPE_WILL_BE_SELECTED_AT_RANDOM
 LANG_SLOVENIAN      "Način igre bo izbran naključno."
 
-REFERENCE           DEATHMATCH
-LANG_SLOVENIAN      "Smrtni boj"
-
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_SLOVENIAN      "Čisto sam si.  Odstrani vse druge."
-
-REFERENCE           TEAM_DEATHMATCH
-LANG_SLOVENIAN      "Ekipni smrtni boj"
 
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_SLOVENIAN      "Sile osi proti zaveznikom.  Odstrani sovražno ekipo."
 
-REFERENCE           CAPTURE_THE_FLAG
-LANG_SLOVENIAN      "Zajemi zastavo"
-
 REFERENCE           CTF_DESC
 LANG_SLOVENIAN      "Pridobi sovražnikovo zastavo in hkrati brani svojo.  Če se s sovražnikovo zastavo dotakneš svoje, si jo zajel."
 
-REFERENCE           HEADQUARTERS
-LANG_SLOVENIAN      "Štab"
-
 REFERENCE           HQ_DESC
 LANG_SLOVENIAN      "Ekipi tekmujeta, katera bo prva postavila radio in ga branila za točke.  Če sovražna ekipa postavi radio, ga moraš uničiti."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_SLOVENIAN      "Poišči in uniči"
 
 REFERENCE           SD_DESC
 LANG_SLOVENIAN      "Zavezniki skušajo z eksplozivom uničiti cilje, ki jih držijo sile osi.  Sile osi morajo postavljen eksploziv onesposobiti."

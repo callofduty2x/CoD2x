@@ -1491,26 +1491,14 @@ LANG_ITALIAN        "Il tipo di partita verrà selezionato casualmente."
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_ITALIAN        "Sei da solo. Elimina tutti gli altri."
 
-REFERENCE           TEAM_DEATHMATCH
-LANG_ITALIAN        "Deathmatch a squadre"
-
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_ITALIAN        "Asse contro Alleati.\nElimina la squadra nemica."
-
-REFERENCE           CAPTURE_THE_FLAG
-LANG_ITALIAN        "Cattura la bandiera"
 
 REFERENCE           CTF_DESC
 LANG_ITALIAN        "Ruba la bandiera nemica difendendo al contempo la tua. La bandiera nemica è catturata se, avendone il possesso, tocchi la tua bandiera."
 
-REFERENCE           HEADQUARTERS
-LANG_ITALIAN        "Quartier generale"
-
 REFERENCE           HQ_DESC
 LANG_ITALIAN        "Le squadre ottengono punti posizionando la radio e difendendola. Se il nemico posiziona a sua volta una radio, questa deve essere distrutta."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_ITALIAN        "Cerca e distruggi"
 
 REFERENCE           SD_DESC
 LANG_ITALIAN        "Gli Alleati cercano di distruggere gli obiettivi controllati dall'Asse con delle cariche esplosive. L'Asse deve disarmare gli esplosivi che vengono piazzati."

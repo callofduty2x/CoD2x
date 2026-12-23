@@ -21,11 +21,9 @@ Check with `python language/check_translation.py --translation <repo>/src/transl
 ## Terms
 | English | Turkish |
 | --- | --- |
-| Deathmatch | Ölüm Maçı |
-| Team Deathmatch | Takım Ölüm Maçı |
-| Search and Destroy | Ara ve Yok Et |
-| Capture the Flag | Bayrak Kapmaca |
-| Headquarters | Karargah |
+| Deathmatch / Team Deathmatch | Deathmatch / Team Deathmatch |
+| Search and Destroy / Capture the Flag | Search and Destroy / Capture the Flag |
+| Headquarters | Headquarters (karargah in sentences) |
 | Behind Enemy Lines | Düşman Hatları Gerisinde |
 | Retrieval | Geri Alma |
 | Allies / Axis | Müttefikler / Mihver |

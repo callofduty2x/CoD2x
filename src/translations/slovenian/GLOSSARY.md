@@ -21,11 +21,9 @@ Check with `python language/check_translation.py --translation <repo>/src/transl
 ## Terms
 | English | Slovenian |
 | --- | --- |
-| Deathmatch | Smrtni boj |
-| Team Deathmatch | Ekipni smrtni boj |
-| Search and Destroy | Poišči in uniči |
-| Capture the Flag | Zajemi zastavo |
-| Headquarters | Štab |
+| Deathmatch / Team Deathmatch | Deathmatch / Team Deathmatch |
+| Search and Destroy / Capture the Flag | Search and Destroy / Capture the Flag |
+| Headquarters | Headquarters (štab in sentences) |
 | Behind Enemy Lines | Za sovražnimi linijami |
 | Retrieval | Pridobitev |
 | Allies / Axis | Zavezniki / Sile osi |

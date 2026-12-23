@@ -8,7 +8,7 @@ and every key of KEYS:
   - the key is in the English text of the game
   - it is translated, or listed in SAME_AS_ENGLISH (and then not translated)
   - the language IWD has the same text as the translation (else run build_language_iwd.py)
-The names of the game modes (GAMETYPE_NAMES) are English in every language: the language IWD has no translation of them.
+The names of the game modes (GAMETYPE_NAMES) stay English in every language, players everywhere use them.
 
 Not checked:
   - the names of weapons (WEAPON_*, MPUI_<n>_<weapon>): most are the same in every language
@@ -27,11 +27,13 @@ import sys
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "language_iwd", "language"))
-from languages import GAMETYPE_NAMES, TRANSLATION_LANGUAGES  # noqa: E402
+from languages import TRANSLATION_LANGUAGES  # noqa: E402
 from strfile import parse  # noqa: E402
 
 TRANSLATIONS = os.path.join(ROOT, "src", "translations")
 IWD_STRINGS = os.path.join(ROOT, "src", "embedded", "localized_CoD2x_01", "localizedstrings")
+
+GAMETYPE_NAMES = ["DEATHMATCH", "TEAM_DEATHMATCH", "CAPTURE_THE_FLAG", "HEADQUARTERS", "SEARCH_AND_DESTROY"]
 
 # {file: references}
 KEYS = {
@@ -44,7 +46,7 @@ KEYS = {
 
 # Texts that are the same as the English one on purpose: {language: {file: references}}, "all" = every language
 SAME_AS_ENGLISH = {
-    "all": {"mp": ["SLASH"], "mpui": ["2_KAR98K"]},     # "/", "2. Kar98k"
+    "all": {"mp": ["SLASH"], "mpui": GAMETYPE_NAMES + ["2_KAR98K"], "menu": GAMETYPE_NAMES},     # "/", "2. Kar98k"
     "french": {"menu": ["OPTIONS"], "mp": ["KILLCAM"]},
     "german": {"mpui": ["TEAMS"], "menu": ["SYSTEM", "SOUND"]},
     "italian": {"mpui": ["2_NO"]},
@@ -89,10 +91,7 @@ def main():
                 name = "%s %s.str %s" % (language, file, reference)
                 text = strings.get(reference, {}).get(language.upper())
                 in_iwd = merged.get(reference, {}).get(language.upper())
-                if reference in GAMETYPE_NAMES:
-                    if in_iwd is not None:
-                        errors.append("%s: the name of a game mode is translated: %r" % (name, in_iwd))
-                elif text is None and reference not in same:
+                if text is None and reference not in same:
                     errors.append(name + ": not translated")
                 elif text is not None and reference in same:
                     errors.append(name + ": translated, but listed in SAME_AS_ENGLISH")

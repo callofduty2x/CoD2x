@@ -1491,26 +1491,14 @@ LANG_POLISH         "Typ gry zostanie wybrany losowo."
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_POLISH         "Jesteś sam. Wyeliminuj wszystkich."
 
-REFERENCE           TEAM_DEATHMATCH
-LANG_POLISH         "Deathmatch drużynowy"
-
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_POLISH         "Siły Osi kontra alianci. Wyeliminuj drużynę nieprzyjaciela."
-
-REFERENCE           CAPTURE_THE_FLAG
-LANG_POLISH         "Zdobycie flagi"
 
 REFERENCE           CTF_DESC
 LANG_POLISH         "Zdobądź flagę wroga i broń swojej. Dotykanie własnej flagi uniemożliwi nieprzyjacielowi jej przejęcie."
 
-REFERENCE           HEADQUARTERS
-LANG_POLISH         "Sztab"
-
 REFERENCE           HQ_DESC
 LANG_POLISH         "Sztaby, oznaczane przez radia, są rozmieszczane losowo. Jedna drużyna musi zdobyć i bronić sztabu, inna musi go odbić."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_POLISH         "Znajdź i zniszcz  "
 
 REFERENCE           SD_DESC
 LANG_POLISH         "Alianci próbują zniszczyć niemieckie cele za pomocą ładunków wybuchowych. Niemcy muszą rozbroić podkładane ładunki."

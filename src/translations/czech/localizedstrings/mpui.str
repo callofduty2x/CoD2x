@@ -3,9 +3,6 @@ VERSION             "1"
 CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
 FILENOTES           ""
 
-REFERENCE           TEAM_DEATHMATCH
-LANG_CZECH          "Týmový Deathmatch"
-
 REFERENCE           MAIN_MENU
 LANG_CZECH          "Hlavní nabídka"
 

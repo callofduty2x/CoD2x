@@ -3,15 +3,6 @@ VERSION             "1"
 CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
 FILENOTES           ""
 
-REFERENCE           TEAM_DEATHMATCH
-LANG_GERMAN         "Team-Deathmatch"
-
-REFERENCE           HEADQUARTERS
-LANG_GERMAN         "Hauptquartier"
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_GERMAN         "Suchen und Zerstören"
-
 REFERENCE           SQUADWARFARE
 LANG_GERMAN         "Truppschlacht"
 

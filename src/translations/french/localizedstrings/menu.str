@@ -1437,26 +1437,14 @@ LANG_FRENCH         "Un type de partie va être choisi aléatoirement."
 REFERENCE           YOU_ARE_ALL_ALONE_ELIMINATE_EVERYONE_ELSE
 LANG_FRENCH         "Vous jouez seul ! Eliminez tous les autres !"
 
-REFERENCE           TEAM_DEATHMATCH
-LANG_FRENCH         "Deathmatch en équipe"
-
 REFERENCE           AXIS_VS_ALLIES_ELIMINATE_THE_ENEMY_TEAM
 LANG_FRENCH         "Axe contre Alliés. Eliminez l'équipe ennemie."
-
-REFERENCE           CAPTURE_THE_FLAG
-LANG_FRENCH         "Capture du drapeau"
 
 REFERENCE           CTF_DESC
 LANG_FRENCH         "Emparez-vous du drapeau ennemi tout en défendant le vôtre. Une capture est validée lorsque vous touchez votre drapeau en tenant celui de vos ennemis."
 
-REFERENCE           HEADQUARTERS
-LANG_FRENCH         "Q.G."
-
 REFERENCE           HQ_DESC
 LANG_FRENCH         "Les équipes s'affrontent pour installer un radio et la protéger afin de gagner des points. Si l'équipe ennemie installe un radio, vous devez la détruire."
-
-REFERENCE           SEARCH_AND_DESTROY
-LANG_FRENCH         "Recherche et destruction"
 
 REFERENCE           SD_DESC
 LANG_FRENCH         "Les Alliés tentent de détruire les objectifs tenus par les forces de l'Axe en y posant des explosifs. Les joueurs de l'Axe doivent désamorcer les explosifs qui ont pu être placés."
