@@ -33,6 +33,9 @@ struct leakyBucket_s
 	leakyBucket_t *prev, *next;
 };
 
+extern struct dvar_s* sv_hideServerIp;
+extern struct dvar_s* sv_matchActive;	// match.activated for the clients (server info)
+
 void server_fix_clip_bug(bool enable);
 void server_init();
 void server_patch();

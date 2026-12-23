@@ -112,6 +112,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - The new text codes work on servers with CoD2x 1.4.7 and newer; on older servers only the original colors (`^1`) work and everybody sees the new codes as plain characters (`$3Name`) - the Player Name menu shows a warning there
 - X-ray and head info for spectators and dead players: teammates glow through walls, with name, weapon and health - `cg_xray*`, `cg_head*`
   - ![alt text](images/cod2-options-teammates.jpg)
+- Options - Interface - Teammates has two pages: Normal (by default only the nation icon like in the original game, so a public server with many players stays clear) and Match (by default the name and the weapon icon through walls instead of the nation icon, and the x-ray when dead), used while an official match (`match create`) is running on the server
 - Player colors in a match: every teammate has their own color over the head and on the compass
   - ![alt text](images/cod2-player-colors.jpg)
 - Own team colors - `cg_teamColorCustom 1`, `cg_teamColorAllies`, `cg_teamColorAxis`
@@ -282,10 +283,10 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 ```
 
 ### X-ray and head info
-`<state>` is `Spectator`, `Dead` or `Alive`.
+`<state>` is `Spectator`, `Dead` or `Alive`; while a match is running on the server it is `DeadMatch` or `AliveMatch` instead of `Dead` or `Alive`.
 ```markdown
-- `cg_xraySpectator`, `cg_xrayDead` - X-ray of players through walls: 0 = none, 1 = outline, 2 = glow.
-- `cg_xrayVisibleSpectator`, `cg_xrayVisibleDead` - 1 = x-ray also around the visible parts of players.
+- `cg_xraySpectator`, `cg_xrayDead`, `cg_xrayDeadMatch` - X-ray of players through walls: 0 = none, 1 = outline, 2 = glow.
+- `cg_xrayVisibleSpectator`, `cg_xrayVisibleDead`, `cg_xrayVisibleDeadMatch` - 1 = x-ray also around the visible parts of players.
 - `cg_xrayColorAllies`, `cg_xrayColorAxis` - X-ray colors, empty = the team color.
 - `cg_xrayHealth`, `cg_xrayHealthColor`, `cg_xrayHealthAlpha` - Hurt players are filled up to their health.
 - `cg_xrayCenterFadeRadius`, `cg_xrayCenterFadeAlpha` - X-ray fades near the center of the screen.
@@ -304,6 +305,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `sv_wallbang` - 1 = rifle bullets go through walls (default 0).
 - `sv_wallbang_depth`, `sv_wallbang_damage`, `sv_wallbang_maxWalls`, `sv_wallbang_debug` - Settings of the wallbang.
 - `sv_hideServerIp` - 1 = the server IP is hidden for all players.
+- `sv_matchActive` - 1 = a match (`match create`) is running, read only.
 - `sv_cracked` - 1 = players with an invalid CD key are accepted.
 - `sv_master1`, `sv_master2`, `sv_master3` - Master servers; the first two are fixed, the third is yours.
 - `sv_update` - 0 = turns off the auto-update of the Linux server.

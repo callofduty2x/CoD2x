@@ -16,7 +16,6 @@
 dvar_t *match_login; // Cvar to store match login hash
 Match match;
 extern bool gsc_allowOneTimeLevelChange;
-extern dvar_t* sv_hideServerIp;
 bool match_hideServerIpWasSet = false; // whether sv_hideServerIp was automatically enabled by the match
 
 
@@ -664,6 +663,7 @@ void match_onStartGameType() {
     if (match.loading) {
         match.loading = false;
         match.activated = true;
+        Dvar_SetBool(sv_matchActive, true);
 
         // Hide the server IP address on the scoreboard if requested by the match data ("hideServerIp": true),
         // so streams do not leak the server address
@@ -730,6 +730,7 @@ bool match_beforeMapChangeOrRestart(bool fromScript, bool bComplete, bool shutdo
         match.uploading = false;
         match.uploadingError = false;
         match.activated = false;
+        Dvar_SetBool(sv_matchActive, false);
         match.loading = false;
         match.downloading = false;
         match.progressData.globalData.clear();

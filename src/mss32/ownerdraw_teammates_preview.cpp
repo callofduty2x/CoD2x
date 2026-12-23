@@ -302,9 +302,10 @@ void ownerdraw_teammates_preview_draw(const ownerDraw_t& draw)
     // color picker is open)
     preview.team = strcmp(Dvar_GetString("ui_options_cvar"), "cg_xrayColorAxis") == 0 ? TEAM_AXIS : TEAM_ALLIES;
 
-    // The settings of the state: a playing player has no x-ray (like CS:GO)
+    // The settings of the open page (normal or match) and of the state: a playing player has no x-ray (like CS:GO)
+    bool match = strcmp(Dvar_GetString("ui_options_section"), "options_interface_teammates_match") == 0;
     bool dead = strcmp(Dvar_GetString("ui_options_previewShown"), "5") == 0;
-    const char* state = dead ? "Dead" : "Alive";
+    const char* state = dead ? (match ? "DeadMatch" : "Dead") : (match ? "AliveMatch" : "Alive");
     static const char* elements[TEAMMATES_ELEMENTS] = { "cg_headNationIcon", "cg_headName", "cg_headWeaponIcon", "cg_headWeaponName" };
     int values[TEAMMATES_ELEMENTS];
     for (int e = 0; e < TEAMMATES_ELEMENTS; e++) {
@@ -314,8 +315,8 @@ void ownerdraw_teammates_preview_draw(const ownerDraw_t& draw)
     }
     int variant = 0;
     if (dead) {
-        int style = (int)ownerdraw_getDvarFloat("cg_xrayDead", 0.0f);     // 1 = outline, 2 = glow
-        bool visibleParts = ownerdraw_getDvarFloat("cg_xrayVisibleDead", 0.0f) != 0.0f;
+        int style = (int)ownerdraw_getDvarFloat(match ? "cg_xrayDeadMatch" : "cg_xrayDead", 0.0f);     // 1 = outline, 2 = glow
+        bool visibleParts = ownerdraw_getDvarFloat(match ? "cg_xrayVisibleDeadMatch" : "cg_xrayVisibleDead", 0.0f) != 0.0f;
         if (style == 1 || style == 2)
             variant = (style - 1) * 2 + (visibleParts ? 2 : 1);
     }

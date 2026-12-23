@@ -9,10 +9,12 @@ of the debug game (tests/testlib.py, tools/game_pipe.py).
      client received (color column of the pipe command "players") with the "EXPECT" lines of the gametype, and saves a
      screenshot of the frame (debug_screenshot - the back buffer, the window stays in the background):
        01 alive      you play, the teammates have their colors (name over the head, compass)
-       02 dead       you follow a teammate, the teammates have their colors
+       02 dead       you follow a teammate, the teammates have their colors; the options menu opens the teammates settings
+                     of a match
        03 spectator  team colors (the colors are still received, the client does not use them)
        04 alive      second map of the match - the same colors as on the first map
-       05 nomatch    after the match ended - no colors
+       05 nomatch    after the match ended - no colors, the normal teammates settings
+       06 dead       after the match ended - no x-ray, names and weapons by default
   4. Quits the game, stops the match server, restores the profile config
 
 Needs a debug build (the pipe, debug_screenshot and the GSC method test_playerSetUserinfo exist only there): make build_win
@@ -91,6 +93,25 @@ def run_scene(pipe, out_dir, scene, map_prefix, shot):
     return received
 
 
+def check_teammates_settings(pipe, out_dir, active, shot):
+    """The teammates settings are the ones of a match (active 1) or the normal ones (0): the state the client reads from the server
+    info and the page of Options - Interface - Teammates that is opened. What is drawn is only on the screenshots."""
+    for name in ("sv_matchActive", "ui_matchActive"):
+        check("value=%d" % active in request(pipe, "!dvar " + name), "%s is %d" % (name, active))
+    page = "options_interface_teammates_match" if active else "options_interface_teammates"
+    request(pipe, "key ESCAPE")
+    time.sleep(1)
+    for button in ("MENU_OPTIONS", "COD2X_INTERFACE", "COD2X_TEAMMATES"):
+        request(pipe, "click " + button)
+        time.sleep(1)
+    section = [line for line in request(pipe, "!dvar ui_options_section") if line.startswith("value=")]
+    check(section == ["value=" + page], "match %d: Teammates opens %s%s" % (active, page, "" if section == ["value=" + page] else " - is %r" % section))
+    screenshot(pipe, out_dir, shot)
+    for _ in range(2):      # the options, the menu of the game
+        request(pipe, "key ESCAPE")
+        time.sleep(1)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=os.path.join(testlib.TEST_DIR, "playercolors_results"))
@@ -109,7 +130,18 @@ def main():
         expected_colors("alive", "mp_toujane", first_logins)
         screenshot(pipe, out_dir, "01_alive_mp_toujane")
 
+        # The default settings: x-ray, names and weapons through walls in a match (the cfg resets the ones of a playing player),
+        # only the nation icon without one
+        for name, value in (("cg_xrayDead", 0), ("cg_headNationIconDead", 1), ("cg_headNameDead", 0), ("cg_headWeaponIconDead", 0),
+                            ("cg_headWeaponNameDead", 0), ("cg_xrayDeadMatch", 2), ("cg_headNationIconDeadMatch", 0),
+                            ("cg_headNameDeadMatch", 2), ("cg_headWeaponIconDeadMatch", 2), ("cg_headWeaponNameDeadMatch", 0),
+                            ("cg_headNationIconAliveMatch", 0), ("cg_headNameAliveMatch", 2), ("cg_headWeaponIconAliveMatch", 2),
+                            ("cg_headWeaponNameAliveMatch", 0)):
+            if "Dead" in name:
+                request(pipe, "reset " + name)
+            check("value=%d" % value in request(pipe, "!dvar " + name), "%s is %d by default" % (name, value))
         run_scene(pipe, out_dir, "dead", "mp_toujane", "02_dead_mp_toujane")
+        check_teammates_settings(pipe, out_dir, 1, "02_menu_match")
         run_scene(pipe, out_dir, "spectator", "mp_toujane", "03_spectator_mp_toujane")
 
         # Second map of the match: the same colors
@@ -137,6 +169,10 @@ def main():
         wait_log(pipe, r"SCENE nomatch READY on mp_burgundy", 120)
         check_colors(pipe, "nomatch", "mp_burgundy")
         screenshot(pipe, out_dir, "05_nomatch_mp_burgundy")
+        check_teammates_settings(pipe, out_dir, 0, "05_menu_nomatch")
+        request(pipe, "set scr_test_scene dead")
+        wait_log(pipe, r"SCENE dead READY on mp_burgundy", 60)
+        screenshot(pipe, out_dir, "06_dead_nomatch_mp_burgundy")
 
     return session.exit_code()
 

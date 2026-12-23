@@ -118,6 +118,7 @@
 	close options_game_general; close options_game_name; \
 	close options_controls_look; close options_controls_move; close options_controls_shoot; close options_controls_interact; \
 	close options_interface_hud; close options_interface_layout; close options_interface_colors; close options_interface_teammates; \
+	close options_interface_teammates_match; \
 	close options_graphics_display; close options_graphics_filmtweaks; close options_graphics_quality; close options_graphics_textures; \
 	close options_graphics_performance; \
 	close options_audio;
@@ -210,15 +211,15 @@
 
 #define OPTIONS_SECTION_END }
 
-// A button of a section in the bar under the top bar, with its lit copy while the section is open. pCenter is the half of
-// the width (the center of the text). The name is given twice, as a name and as a string (no "#" operator).
-#define OPTIONS_SECTION_BUTTON(pX, pWidth, pCenter, pText, pName, pNameString) \
+// A button that opens a section, pY 0 is the bar under the top bar. pCenter is the half of the width (the center of the text),
+// pHover the script while the cursor is on it, pExtra extra keywords.
+#define OPTIONS_SECTION_LINK(pX, pY, pWidth, pCenter, pText, pName, pHover, pExtra) \
 	itemDef \
 	{ \
 		name options_section_button \
 		type ITEM_TYPE_BUTTON \
 		text pText \
-		rect pX 0 pWidth 16 0 0 \
+		rect pX pY pWidth 16 0 0 \
 		origin OPTIONS_TABS_ORIGIN \
 		textstyle OPTIONS_ITEM_TEXT_STYLE \
 		textalign ITEM_ALIGN_CENTER \
@@ -232,14 +233,18 @@
 		backcolor OPTIONS_TAB_BACKCOLOR \
 		forecolor OPTIONS_TAB_COLOR \
 		visible 1 \
-		mouseEnter { play "mouse_over"; } \
+		mouseEnter { pHover } \
 		action { play "mouse_click"; OPTIONS_CLOSE_SECTIONS open pName; } \
-	} \
+		pExtra \
+	}
+
+// The lit copy of the button over it, while one of the sections is open: pNames are their names as strings
+#define OPTIONS_SECTION_LIT(pX, pY, pWidth, pCenter, pText, pNames) \
 	itemDef \
 	{ \
 		name options_section_button_active \
 		text pText \
-		rect pX 0 pWidth 16 0 0 \
+		rect pX pY pWidth 16 0 0 \
 		origin OPTIONS_TABS_ORIGIN \
 		textstyle OPTIONS_ITEM_TEXT_STYLE \
 		textalign ITEM_ALIGN_CENTER \
@@ -254,9 +259,15 @@
 		forecolor OPTIONS_TAB_ACTIVE_COLOR \
 		visible 1 \
 		dvarTest "ui_options_section" \
-		showDvar { pNameString } \
+		showDvar { pNames } \
 		decoration \
 	}
+
+// A button of a section in the bar under the top bar, with its lit copy while the section is open. The name is given twice,
+// as a name and as a string (no "#" operator).
+#define OPTIONS_SECTION_BUTTON(pX, pWidth, pCenter, pText, pName, pNameString) \
+	OPTIONS_SECTION_LINK(pX, 0, pWidth, pCenter, pText, pName, play "mouse_over";, OPTIONS_NO_KEYWORDS) \
+	OPTIONS_SECTION_LIT(pX, 0, pWidth, pCenter, pText, pNameString)
 
 // The section buttons of each tab, in every section of the tab
 #define OPTIONS_TABS_GAME \
@@ -269,11 +280,14 @@
 	OPTIONS_SECTION_BUTTON(148, 70, 35, "@MENU_SHOOT", options_controls_shoot, "options_controls_shoot") \
 	OPTIONS_SECTION_BUTTON(222, 70, 35, "@MENU_INTERACT", options_controls_interact, "options_controls_interact")
 
+// Teammates has two pages (normal, match): the button opens the one that is used now (ui_matchActive: a match runs on the server)
 #define OPTIONS_TABS_INTERFACE \
 	OPTIONS_SECTION_BUTTON(0, 70, 35, "HUD", options_interface_hud, "options_interface_hud") \
 	OPTIONS_SECTION_BUTTON(74, 70, 35, "@COD2X_LAYOUT", options_interface_layout, "options_interface_layout") \
 	OPTIONS_SECTION_BUTTON(148, 70, 35, "@COD2X_COLORS", options_interface_colors, "options_interface_colors") \
-	OPTIONS_SECTION_BUTTON(222, 70, 35, "@COD2X_TEAMMATES", options_interface_teammates, "options_interface_teammates")
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_TEAMMATES", options_interface_teammates, play "mouse_over";, dvarTest "ui_matchActive" hideDvar { "1" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_TEAMMATES", options_interface_teammates_match, play "mouse_over";, dvarTest "ui_matchActive" showDvar { "1" }) \
+	OPTIONS_SECTION_LIT(222, 0, 70, 35, "@COD2X_TEAMMATES", "options_interface_teammates"; "options_interface_teammates_match")
 
 #define OPTIONS_TABS_GRAPHICS \
 	OPTIONS_SECTION_BUTTON(0, 60, 30, "@COD2X_DISPLAY", options_graphics_display, "options_graphics_display") \

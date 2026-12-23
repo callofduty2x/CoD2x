@@ -36,6 +36,7 @@ dvar_t*		sv_playerBroadcastLimit;
 int 		nextIPTime = 0;
 dvar_t*		g_competitive;
 dvar_t*		sv_hideServerIp;
+dvar_t*		sv_matchActive;
 bool		server_ignoreMapChangeThisFrame = false;
 
 
@@ -1329,6 +1330,10 @@ void server_init()
 	// Hide the server IP address at the bottom of the scoreboard on clients, so streams do not leak the server address
 	// It is automatically enabled while a match is running
 	sv_hideServerIp = Dvar_RegisterBool("sv_hideServerIp", false, (dvarFlags_e)(DVAR_SERVERINFO | DVAR_CHANGEABLE_RESET));
+
+	// 1 = a match (match create) runs on the server, set by match.cpp. Clients use their match settings of teammates then.
+	// In the server info, not in the system info: that one is filled by the IWD lists and drops what does not fit.
+	sv_matchActive = Dvar_RegisterBool("sv_matchActive", false, (dvarFlags_e)(DVAR_SERVERINFO | DVAR_ROM));
 
 	// Sets limits on client side for competitive settings
 	dvarFlags_e noWriteForClientFlag = (dedicated->value.integer == 0) ? DEBUG_RELEASE(DVAR_CHEAT, DVAR_NOWRITE) : DVAR_NOFLAG;

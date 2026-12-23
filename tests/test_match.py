@@ -196,6 +196,7 @@ def test_create(s):
     new = match_requests("5v5", "GET")[gets:]
     check(len(new) == 1 and new[0]["token"] == TOKEN and new[0]["status"] == 200, "match data downloaded once with the token: %s" % new)
     check(s.dvar("sv_hideServerIp") == "1", "hideServerIp: sv_hideServerIp = %s" % s.dvar("sv_hideServerIp"))
+    check(s.dvar("sv_matchActive") == "1", "sv_matchActive in the match: %s" % s.dvar("sv_matchActive"))
 
     mark = s.create("5v5")
     s.log.wait(r"Match is already in progress, cancel it first", mark)
@@ -337,6 +338,7 @@ def test_cancel_gsc(s):
           "cancel uploaded: %s" % json.dumps(error))
     check(s.status_inactive(), "match status: no match")
     check(s.dvar("sv_hideServerIp") == "0", "sv_hideServerIp restored: %s" % s.dvar("sv_hideServerIp"))
+    check(s.dvar("sv_matchActive") == "0", "sv_matchActive after the cancel: %s" % s.dvar("sv_matchActive"))
     expect(s.gsc("activated"), {"activated": "0"}, "matchIsActivated after the cancel")
     expect(s.gsc("get match_id"), {"match_id": "0"}, "matchGetData without a match (false)")
     expect(s.gsc("set a b"), {"ok": "0"}, "matchSetData without a match")

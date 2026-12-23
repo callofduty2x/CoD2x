@@ -9,6 +9,7 @@
 #include <d3d9.h>
 
 #include "shared.h"
+#include "cgame.h"
 #include "hook.h"
 #include "drawing.h"
 #include "renderer.h"
@@ -35,8 +36,10 @@
 dvar_t* cg_xray;                    // global override, all players in every state (sv_cheats, demo playback, debug build), 0 = the style of the state
 dvar_t* cg_xraySpectator;           // real spectators and demo playback, all players (like spec_show_xray in CS:GO, the server can control it)
 dvar_t* cg_xrayDead;                // dead players in the spectator session, only teammates
+dvar_t* cg_xrayDeadMatch;           // the same while a match runs on the server (cgame_matchActive)
 dvar_t* cg_xrayVisibleSpectator;    // cg_xrayVisibleSpectator / Dead - outline / glow also around the visible parts of players (also players
 dvar_t* cg_xrayVisibleDead;         // in sight), 0 = only around the hidden parts
+dvar_t* cg_xrayVisibleDeadMatch;    // the same as cg_xrayVisibleDead while a match runs
 dvar_t* cg_xrayCenterFadeRadius;    // x-ray and head info of hidden players fade near the screen center (where we aim), so they do not cover an enemy there.
 dvar_t* cg_xrayCenterFadeAlpha;     // Radius in the 640x480 virtual space (0 = off) and the alpha at the center.
 dvar_t* cg_xrayOutlineWidth;        // outline: width of one ring in pixels (2 rings)
@@ -256,8 +259,8 @@ void xray_frame() {
             style = cg_xraySpectator;
             visible = cg_xrayVisibleSpectator;
         } else if (xray_viewer == XRAY_VIEWER_DEAD) {
-            style = cg_xrayDead;
-            visible = cg_xrayVisibleDead;
+            style = cgame_matchActive ? cg_xrayDeadMatch : cg_xrayDead;
+            visible = cgame_matchActive ? cg_xrayVisibleDeadMatch : cg_xrayVisibleDead;
             all = false;
         } else {
             all = false;
@@ -368,10 +371,12 @@ void xray_init() {
     cg_xray =                   Dvar_RegisterInt("cg_xray", 0, 0, 4, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET | XRAY_CHEAT_FLAG));
     // Styles of the states: 0 = none, 1 = outline, 2 = glow (playing players have no x-ray)
     cg_xraySpectator =          Dvar_RegisterInt("cg_xraySpectator", 2, 0, 2, flags);
-    cg_xrayDead =               Dvar_RegisterInt("cg_xrayDead", 2, 0, 2, deadFlags);
+    cg_xrayDead =               Dvar_RegisterInt("cg_xrayDead", 0, 0, 2, deadFlags);    // off: a public server has many players
+    cg_xrayDeadMatch =          Dvar_RegisterInt("cg_xrayDeadMatch", 2, 0, 2, deadFlags);
     // Outline / glow also around the visible parts of players (players in sight too), 0 = only around the hidden parts
     cg_xrayVisibleSpectator =   Dvar_RegisterBool("cg_xrayVisibleSpectator", false, flags);
     cg_xrayVisibleDead =        Dvar_RegisterBool("cg_xrayVisibleDead", false, deadFlags);
+    cg_xrayVisibleDeadMatch =   Dvar_RegisterBool("cg_xrayVisibleDeadMatch", false, deadFlags);
     // X-ray and head info of hidden players fade near the screen center: radius in the 640x480 virtual space (0 = off), alpha at the center
     cg_xrayCenterFadeRadius =   Dvar_RegisterFloat("cg_xrayCenterFadeRadius", 80.0f, 0.0f, 320.0f, flags);
     cg_xrayCenterFadeAlpha =    Dvar_RegisterFloat("cg_xrayCenterFadeAlpha", 0.15f, 0.0f, 1.0f, flags);
