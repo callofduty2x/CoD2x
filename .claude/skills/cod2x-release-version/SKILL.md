@@ -112,11 +112,20 @@ Final releases only - update both install sections, version appears 3 times in e
 Test builds do not touch the download links.
 
 ### Feature list
-`# Features` (`#### Changes`, `#### Improvements`) and `# GSC functions` should already be updated
-by the feature commits. In the version commit, go through `git log --oneline <last Version commit>..HEAD`
-and add or fix any README entry that a feature commit missed (renamed/removed cvars, new commands,
-new cvars). Describe the user-visible behaviour, one bullet per feature, cvars and commands in
-backticks, sub-options as nested bullets - same style as the existing list.
+`# Features` is a short list for players, in categories (`### Compatibility and updates`, `### Gameplay`,
+`### Mouse and performance`, `### Graphics and window`, `### Menus`, `### HUD and players`,
+`### Languages and chat`, `### Streaming`, `### Console and commands`, `### Servers`,
+`### Mods and scripting`, `### Stability and fixes`). `# Cvars and commands` lists every new or
+changed cvar and command with one line (grouped; `(saved)` = saved to the config), `# GSC functions`
+has the script functions. Pictures are welcome under a feature (`images/cod2-<name>.png|jpg`).
+All should already be updated by the feature commits. In the version commit, go through
+`git log --oneline <last Version commit>..HEAD` and add or fix any README entry that a feature commit
+missed (renamed/removed cvars, new commands, new cvars).
+
+Keep it short: one line per feature saying what the player gets, with the main cvar or command in
+backticks. No lists of values, defaults, limits or how it works inside - the details belong to the
+release notes of the version and to the commit messages. Fixes of a feature that is new in the same
+version are not listed.
 
 ## 5. Commit and tag
 

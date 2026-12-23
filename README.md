@@ -45,266 +45,286 @@ It focuses on fixing bugs and adding new features to the game.
 
 
 # Features
+A short list of what CoD2x changes. The details of each version are in its release notes, linked in the [version history](#version-history).
 
-#### Changes
-- Dialog "Run in safe mode?" is removed
-- Dialog "Set Optimal Settings?" and "Recommended Settings Update" is removed
-- New text in the console to indicate that CoD2x is loaded
-- Changed auto-update server with ability to download the latest version of CoD2x
-  - ![alt text](images/cod2-auto-update.png)
-  - the update check and the download go over HTTPS (UDP is used only as a fallback for the check), the download runs in the background and a failed install is reported; game instances sharing one folder update safely
-- Ability to connect both original 1.3 servers and new 1.4 servers
-- New server errors descriptions when non-compatible clients tried to connect to the server
+With CoD2x you can join CoD2x servers and original 1.3 servers. Features that change the gameplay or what other players see work only on CoD2x servers; on original servers the game plays like the original.
+
+### Compatibility and updates
+- One game for original 1.3 servers and CoD2x 1.4 servers, with a clear error when the versions do not match
   - ![alt text](images/cod2-different-version-error.png)
-- Fixed black screen on startup - caused by missing microphone / sound device
-- Added requirement to run the game as administrator to fix problems with VirtualStore folder and the need to have write access into Program Files folder (as it was possible in Windows XP)
-  - ![alt text](images/cod2-run-as-admin.png)
-- Fixed "+smoke" bug
-- Animations - https://www.youtube.com/watch?v=oQkTuwQnI-8
-  - Reworked the player character animations
-    - Stance animation
-      - crouch-prone peak
-      - crouch-stand peak
-      - prone-crouch peak
-        - ![alt text](images/cod2-stance-fix.gif)
-        - ![alt text](images/cod2-clip-fix.gif)
-    - No leg swing
-    - Nade throwing animation is canceled imidiately when the player crouches / prones
-    - Head movement on ladder - head is rotated according to player's yaw angle
-    - Prone high body fixed
-    - Weapon stabilization
-      - Torso rotation now match the player's yaw angle
-      - It fixes weapon "waving"
-      - It fixes diagonal bug
-- Fixed "iwd/sum name mismatch" error caused by too many iwd files
-- Fixed negative protocol number when formating IP and port
-- Disabled console prints:
-  - localized string warning
-  - Bot warning prints
-  - "==== ShutdownGame ===="
-  - "gamename: Call of Duty 2"
-  - "gamedate: Jun 23 2006"
-- Smaller font size of text
-  - When downloading IWD file
-  - Text "RECORDING" in the left bottom corner when recording demo
-- Behavior tweaks: automatically set `developer 2` and `sv_cheats 1` when playing demos
-- Increased number of visible cvars in console
-- Increased dvar limit from 1280 to 4096
-- DDoS protection via rate limiter for incoming UDP packets
-- Shogun consistent pellet spread
-  - ![alt text](images/pellet_spread.png)
-  - changeable via new cvar `g_shotgun_spread_fix`
-- Bullet penetration through walls (wallbang), off by default - `sv_wallbang 1`
-  - only rifle bullets (weapons with `MOD_RIFLE_BULLET`: rifles, BAR, Bren, MP44, FG42, MG turrets)
-  - each wall uses `thickness / max thickness` of the bullet's penetration power, the bullet stops when it is used up; damage behind the wall is `sv_wallbang_damage * remaining power` (falls linearly to 0)
-  - `sv_wallbang_depth` (24) - max wall thickness in units, multiplied by `sv_wallbang_surface_<type>` per surface type, defaults are relative to wood by real-world bullet protection of the material (`cloth`/`paper`/`foliage` 4, `wood` 1, `plaster` 0.8, `dirt` 0.6, `sand` 0.4, `brick` 0.25, `concrete` 0.15, `metal`/`rock` 0.1, ...), `none` 10 (caulk / nodraw faces without material - as if not there), weapon clip and sky are never penetrable
-  - `sv_wallbang_damage` (0.6), `sv_wallbang_maxWalls` (2), `sv_wallbang_debug` (prints the results to the shooter)
-  - bullet impact effect is spawned on both sides of the wall
-  - damage of a penetrated bullet has flag `64` in `iDFlags` of `CodeCallback_PlayerDamage` (e.g. to skip the hit indicator)
+  - the console says which changes are active on the server:
+  - ![alt text](images/cod2-changes-console.png)
+- Automatic updates of the game and of the Linux server, downloaded in the background over HTTPS
+- No administrator rights needed when the game is outside of Program Files - see [Administrator rights](#administrator-rights)
+- The dialogs "Run in safe mode?" and "Set Optimal Settings?" are removed
+- PunkBuster is never loaded - it is dead and crashed the game
+- The game can be started from web links: `cod2x://`
+- Fixed black screen on startup without a microphone or a sound device
 
-#### Improvements
-- Added windowed and borderless window mode:
-    - windowed mode: `r_fullscreen 0`
-    - borderless mode: `r_fullscreen 0` and `r_mode [screen resolution]`
-    - fullscreen mode: `r_fullscreen 1` (default)
-- Added support for rinput (raw input for mouse movement) 
-    - ![alt text](images/cod2-rinput.png)
-    - `m_rinput 0` - turned off, uses Windows cursor possition to get movement (default)
-    - `m_rinput 1` - raw mouse movement, dedicated thread, as external Rinput application
-    - `m_rinput 2` - raw mouse movement, integrated directly into the game
-    - The game is also measuring the refresh rate of the mouse:
-        - ![alt text](images/cod2-rinput-hz.png)
-        - `m_rinput_hz` - shows the current refresh rate of your mouse in real time
-        - `m_rinput_max` - shows the maximum measured refresh rate
-    - If the external Rinput application is used, the internal `m_rinput` is automatically turned off
-- Added possibility to restrict FPS via mod (like zPAM) into range 125 - 250 using new cvar `com_maxfps_limit` (the cvar is cheat protected and can be set only by the server)
-  - ![alt text](images/cod2-com-max-fps.png)
-- Ignoring custom IWD mods on game start to avoid runtime errors (only files starting with 'iw_' or 'localized_' are loaded)
-- Set sv_cheats 1 on disconnect to allow to play demo without the need to do devmap
-- Improved error message `recursive error after: Can´t create Dvar 'xxx': 1280 dvars already exist`:
-    - ![alt text](images/cod2-error-dvars-1280.png)
-- Added informative texts into console with changes that has been applied when connected to the server:
-    - ![alt text](images/cod2-changes-console.png)
-- Added crash reporter
-  - ![alt text](images/cod2-crash-error.png)
-  - crashes and fatal errors on Windows and the Linux server are caught and a report (stack with function names, registers, system info, GPU and driver) is sent over HTTPS to the CoD2x server for analysis; a report that can not be sent is sent again on the next start
-  - the crash dialog can restart the game or show the crash details; its buttons are blocked for the first 3 seconds, so a key or a click from the game does not close it
-- Added process freeze detection
-  - ![alt text](images/cod2-freeze-error.png)
-  - It can be disabled by setting `/com_freezeWatch 0`
-- Detection of incompatible programs and known cheats loaded into the game - incompatible software that crashes the game (Xfire) is named with an advice how to fix it, known cheat DLLs stop the game with an error
-- PunkBuster is never loaded (client, listen server and Linux server) - it is dead and `pbcl.dll` crashed the game; `cl_punkbuster` / `sv_punkbuster` are always 0 and "Join server" on a server with PunkBuster connects directly
-- Tickrate
+### Gameplay
+- Reworked player animations - [video](https://www.youtube.com/watch?v=oQkTuwQnI-8)
+  - fixed peeking while changing the stance (crouch-prone, crouch-stand, prone-crouch)
+  - no leg swing, no weapon "waving", no diagonal bug - the body turns with the view
+  - ![alt text](images/cod2-stance-fix.gif)
+  - ![alt text](images/cod2-clip-fix.gif)
+- Fixed "+smoke" bug
+- Shotgun with the same pellet spread for every shot - `g_shotgun_spread_fix`
+  - ![alt text](images/pellet_spread.png)
+- Higher tickrate: `sv_fps 40`, `snaps 40`, `cl_maxpackets 125`
   - ![alt text](images/cod2-tick-wireshark.png)
-  - Server FPS maximum increased from 30 to 40 (`sv_fps 40`)
-  - Client max snaps increased from 30 to 40 (`snaps 40`)
-  - Client max packet value increased from 100 to 125 (`cl_maxpackets 125`)
-    - This allows to send exactly 125 packets at 250FPS (instead of ~83.3)
-- HWID
-  - An unique hardware ID is generated for each computer
-  - The HWID is used to ban cheaters on the server via commands `/banClient <clientId>` and `/unbanAll` (bans are saved in file `main\ban.txt`)
-  - The HWID is replacing GUID that was generated by PunkBuster, which is no longer supported
-  - The HWID is an non-zero unsigned 32-bit integer, like `560978975`
-  - You can see your HWID in the game by checking cvar `/cl_hwid`
+- Bullets going through walls (wallbang), off by default - `sv_wallbang 1`, settings `sv_wallbang_*`
+- Fixed missing sounds of players that are out of view
+- Competitive settings for mods like zPAM (`g_competitive 1`): FPS limited to 125 - 250, the same network settings for everybody
+- Third person camera that rotates around the player - `cg_thirdPersonMode 1`
+
+### Mouse and performance
+- Raw mouse input - `m_rinput 1` or `2`, the refresh rate of the mouse is in `m_rinput_hz` and `m_rinput_hz_max`
+  - ![alt text](images/cod2-rinput-hz.png)
+- Scope sensitivity - `sensitivity_scope`
+- Default `com_maxfps` is 250 (was 85)
+- More stable FPS: precise FPS limiter (`com_frameSleepType`), 0.5 ms timer (`com_timerResolution`), process priority (`com_priority`) and processors (`com_affinity`)
+- `fpstune` (button Find Best Settings) - measures these settings on your computer and keeps the best ones
+  - ![alt text](images/cod2-options-performance.jpg)
+- Lagometer (`cg_drawLagometer 1`) that names the cause of a lag: network, server or an FPS drop and the program that caused it; `lagometer` records a report
+
+### Graphics and window
+- Windowed mode (`r_fullscreen 0`) and borderless mode (`r_fullscreen 0` and `r_mode` of the screen resolution)
+- Color settings of the game like in CoD4 (film tweaks): contrast, brightness, gamma, saturation, tints - `r_filmTweak*`
+  - ![alt text](images/cod2-options-filmtweaks.jpg)
+- Better model detail in distance - `r_lodScale`
+- `r_gamma` works in windowed mode too and no longer changes the colors of the desktop
+- The window position is kept right - a minimized window or a window outside of the monitors
+
+### Menus
+- New Options menu: tabs Game, Controls, Interface, Graphics and Audio, with a preview, a description and a reset button for every setting
+  - ![alt text](images/cod2-options-hud.jpg)
+- Demos menu: list of your recorded demos with search, play, rename and delete. Demos are played in a player in the web browser - any time, free camera, all players, export to video
+  - ![alt text](images/cod2-demos.jpg)
+- Server browser: search field, whole server names, bots counted separately (`8 (12) / 64`), up to 32 LAN servers
+- Main menu: CoD2x announcements and events, release notes of all versions, language selection, music with its own volume (`snd_volumeMainMenu`)
+- The main menu is always the one of CoD2x - a mod can not replace it
+- Menu cursor moves by real pixels; edit fields work like in Windows (insert mode, click to place the cursor)
+
+### HUD and players
+- New text codes for names and chat: dark, light and deep colors (`$1`, `&1`, `@1`), rainbow, bold, background - all shown in Options - Game - Player Name
+  - ![alt text](images/cod2-options-player-name.jpg)
+- Player names are colored only on the scoreboard
+- The text codes work on every server; players without CoD2x 1.4.7 see the codes of a name as plain characters (`$3Name`)
+- X-ray and head info for spectators and dead players: teammates glow through walls, with name, weapon and health - `cg_xray*`, `cg_head*`
+  - ![alt text](images/cod2-options-teammates.jpg)
+- Player colors in a match: every teammate has their own color over the head and on the compass
+  - ![alt text](images/cod2-player-colors.jpg)
+- Own team colors - `cg_teamColorCustom 1`, `cg_teamColorAllies`, `cg_teamColorAxis`
+- Crosshair color - `cg_crosshairColor`
+- FPS counter: just the number (`cg_drawFPS Number`), position and size - `cg_drawFPSPositionX`, `cg_drawFPSPositionY`, `cg_drawFPSScale`
+- Killfeed and game messages: position and size - `cg_gameMessageOffsetX`, `cg_gameMessageOffsetY`, `cg_gameMessageScale`
+- Radar for spectators and demos - `cg_drawRadar`
+- HUD settings (compass, chat, game messages) are saved to the config
+
+### Languages and chat
+- Game texts in English, French, German, Italian, Spanish, Russian, Polish, Czech, Hungarian, Portuguese, Croatian, Turkish, Dutch, Slovenian and Danish - for every version of the game (`loc_textLanguage`)
+- Font styles: original, CoD4 or Arial (`cl_fontStyle`), with the letters of all these languages
+- Chat and names in every language (`příšera`, `привет`) on CoD2x servers
+- Emoji in the chat on CoD2x servers - type the shortcode, `:fire:` is sent as 🔥
+
+  <details>
+    <summary>List of the emoji shortcodes</summary>
+
+  | | | | |
+  |-|-|-|-|
+  | 😀 `:grinning:` | 😁 `:grin:` | 😂 `:joy:` | 🤣 `:rofl:` |
+  | 😃 `:smiley:` | 😄 `:smile:` | 😅 `:sweat_smile:` | 😆 `:laughing:` |
+  | 😉 `:wink:` | 😊 `:blush:` | 😋 `:yum:` | 😍 `:heart_eyes:` |
+  | 😎 `:sunglasses:` | 😐 `:neutral_face:` | 😒 `:unamused:` | 😔 `:pensive:` |
+  | 😘 `:kissing_heart:` | 😛 `:tongue:` | 😜 `:tongue_wink:` | 🙂 `:slight_smile:` |
+  | 🙃 `:upside_down:` | 🙄 `:roll_eyes:` | 🤔 `:thinking:` | ☺ `:relaxed:` |
+  | 😠 `:angry:` | 😡 `:rage:` | 🤬 `:cursing:` | 😤 `:triumph:` |
+  | 😢 `:cry:` | 😭 `:sob:` | 😮 `:open_mouth:` | 😱 `:scream:` |
+  | 😴 `:sleeping:` | 😵 `:dizzy_face:` | ☹ `:frowning:` | 🤡 `:clown:` |
+  | 👍 `:thumbsup:` | 👎 `:thumbsdown:` | 👏 `:clap:` | 👋 `:wave:` |
+  | 👌 `:ok_hand:` | ✌ `:v:` | 🙏 `:pray:` | 🤝 `:handshake:` |
+  | 💪 `:muscle:` | 👀 `:eyes:` | ❤ `:heart:` | 💯 `:100:` |
+  | 🔥 `:fire:` | 💥 `:boom:` | 💣 `:bomb:` | 🔫 `:gun:` |
+  | 💀 `:skull:` | ☠ `:skull_crossbones:` | ⚔ `:crossed_swords:` | 🎯 `:dart:` |
+  | 🏆 `:trophy:` | 🎉 `:tada:` | 🍺 `:beer:` | 🍻 `:beers:` |
+  | ⚡ `:zap:` | ☀ `:sunny:` | ❄ `:snowflake:` | 💤 `:zzz:` |
+  | ✅ `:white_check_mark:` | ❌ `:x:` | ✓ `:check:` | ★ `:star:` |
+  | 💩 `:poop:` | | | |
+
+  </details>
+- On original servers the name looks the same as in the game
+- Typed letters follow the keyboard layout
+
+### Streaming
+- `cl_hideServerIp 1` hides the server IP on the scoreboard and masks IP addresses on the screen; a server can force it with `sv_hideServerIp 1`
+- X-ray and head info of all players for spectators
+- vMix support
+
+### Console and commands
+- `/increase` and `/decrease` change the value of a cvar; `/echo <text>` prints a text, also with the value of a cvar: `echo FOV is $(cg_fov)`
+- `/fs_processedList` shows the loaded and ignored IWD files
+- A cvar changed by a menu or the server is printed into the console as `set <cvar> <value>`
+- More cvars visible in the console hints, cvar limit raised from 1280 to 4096, fewer useless prints
+- Numpad 2 and 8 type digits instead of browsing the history
+- `com_writeConfig 0` - changes are not saved to the config
+- Demos can be played without `devmap` (cheats are enabled for them automatically)
+- Bullet trace debugging - `cg_debugBullets`
+
+### Servers
+- Linux and Windows server, Docker image - see the install sections below
+- Protection against DDoS: rate limiter of incoming packets
+- Bans by hardware ID (HWID) in place of the PunkBuster GUID: `/banClient <id>`, `/unbanAll`; the player sees theirs in `cl_hwid`
   - ![alt text](images/cod2-hwid.png)
-- Added possibility to change the master via cvars
-  - client: `cl_masterServer`, `cl_masterPort`
-  - server: `sv_master1`, `sv_master2`, `sv_master3`
-    - `sv_master1` is forced to be `cod2master.activision.com`
-    - `sv_master2` is forced to be `master.cod2x.me`
-    - `sv_master3` is customizable
-- New cvar `sv_cracked` to make the server accept players with invalid CDKEY
-- New cvar `showPacketStrings` to show network communication data
-- New cvar `sv_hideServerIp` to hide the server IP address at the bottom of the scoreboard (hostname stays visible), preventing the server address from leaking on streams
-  - automatically enabled when the match data contains `"hideServerIp": true`, restored when the match ends
-- New client cvar `cl_hideServerIp` for streaming - hides the server IP address on the scoreboard on any server and masks IP addresses in all texts on screen (console, menus, `/connect` while typing) - `connect 94.199.215.103:10405; password abc` is shown as `connect **.***.***.***:*****; password abc`
-  - the server enforces the same with `sv_hideServerIp` while the client is connected, no matter the client setting
-- Search field in the server browser (menu Join Server) - shows only servers with the text in the hostname or the map name (`mp_farmhouse` or `Beltot`), the list updates while typing, upper / lower case and color codes are ignored
-  - cvar `ui_browserFilterText` holds the search text
-- Server names in the server browser are shown whole, as much as fits into the column (vanilla cuts them to 19 bytes, color codes included), in the right letters for UTF-8, Cyrillic and Central European names
-- Bots are counted separately in the server browser, like on [master.cod2x.me](https://master.cod2x.me/): `8 (12) / 64` is 8 players and 12 bots; the list is sorted by the players without the bots
-- Menu Demos in the main menu - list of the recorded demos from `main/demos` and from the folders of mods, also in subfolders, the newest first: name, map, player who recorded it, server, date and length
-  - a click on a column sorts the list, the search field looks in all the names; the details show also the picture of the map, game type, number of players, IWD files, mod and size
-  - Play (also double click or Enter), Rename, Delete (to the Recycle Bin), Open Folder, Refresh
-  - the demo is played in the web browser, in the demo player that is part of CoD2x: go to any time, free camera, all players, movie editor with export to video, list of all your demos to choose another one. It works offline with the files of your game (also of the mod), nothing is downloaded or uploaded. It plays on when the game is closed. The player opens as a window of its own, maximized on the monitor of the game: in the default browser if it is Chrome, Edge, Brave or Vivaldi, else in Edge of Windows (Firefox can not open such a window); without Edge it is a new tab of the default browser. `/demo <name>` still plays a demo in the game
-- New commands `/increase` and `/decrease` to increase or decrease the value of a cvar
-- Reversed function for third person, added new cvar `cg_thirdPersonMode 1` that rotates directly around player without collision with the world
-- Stable FPS - settings of the game process (saved in the config, also in the menu Graphics -> Performance)
-  - `com_affinity` - processors the game runs on: `0` all (default), `1` performance cores (without the efficiency cores), `2` no hyper-threading (one logical processor per core), `3` both; a mode the computer does not have means all processors. `com_affinity` of 1.4.6.8 and older (number of processors) is reset to all processors once
-  - `com_priority` - priority of the process: `0` as the game was started (default), `1` above normal, `2` high; it replaces `r_autopriority` (the game does not drop to idle priority in the background any more)
-  - `com_frameSleepType` - how the FPS limit (`com_maxfps`) waits for the next frame: `0` original (`Sleep(0)`, default), `1` precise clock and busy wait, `2` precise clock, sleep on a high resolution timer, then busy wait - the original clock moves only once per Windows timer tick, so frames are uneven
-  - `com_timerResolution 1` (default) - requests 0.5 ms timer resolution from Windows (`0` = 1 ms) and opts out of the Windows 11 power throttling that ignores it - no need for tools like ISLC; can be changed in game
-  - `fpstune` command (button Find Best Settings in the menu) - loads `mp_toujane` with bots, measures every combination of timer, frame sleep type, priority and processors for about 2 minutes, with and without the FPS limit, and keeps the one that holds the FPS most evenly; `fpstune restore` puts the previous settings back, `fpstune reset` sets the defaults, `fpstune` while measuring stops it
-- Fixed sounds of invisible players caused by PVS
-- Changeable LODs (Level of Detail) for models, also the players
-  - `r_lodScale <value>` (0 - 1, saved in the config), in the menu Graphics -> Quality -> Model Detail
-    - `r_lodScale 1` (default) - original LODs
-    - `r_lodScale 0.5` - better model detail in distance
-    - `r_lodScale 0` - best model detail in distance
-- Color adjustment of the 3D scene (film tweaks, like in CoD4), the same in DX7 and DX9, HUD and menus are not changed
-  - all values are saved and applied immediately, the defaults change nothing
-  - `r_filmTweakEnable 1` (default) - master switch
-  - `r_filmTweakContrast 1` (0 - 4), `r_filmTweakBrightness 0` (-1 - 1), `r_filmTweakGamma 1` (0.5 - 2)
-  - `r_filmTweakSaturation 1` and `r_filmTweakSkySaturation 1` (0 - 2) - separate saturation of the world and the sky
-  - `r_filmTweakColor "1 1 1"` - red, green and blue multipliers (0 - 2)
-  - `r_filmTweakDarkTint "1 1 1"` and `r_filmTweakLightTint "1 1 1"` - color of the dark and bright parts (0 - 2)
-- `r_gamma` works in windowed and borderless mode too - applied to the whole frame by the game itself, the monitor gamma is not changed anymore (no wrong colors on the desktop after alt-tab or a crash)
-- Translations for mods: a `.str` file can have all languages, each player gets the `LANG_` line of his game language (`LANG_ENGLISH` when there is no translation) - vanilla loaded the last `LANG_` line for everybody
-  - works for localized strings in hud elements (`setText(&"...")`, `label`), `iprintln(&"...", ...)` / `iprintlnbold` and menus
-  - a `.str` file of a mod, of zPAM or of the install that replaces a file of the game (`menu.str`, `mp.str`, ...) and does not have the language of the player: the strings whose English text it did not change are translated from the CoD2x language IWD, the changed ones stay as the mod has them
-  - Options -> Game -> General -> Language (shown always, vanilla shows it only with `developer 1`; only the languages of the localized IWDs of the install - grey with the language of the install when it has one language or with other texts; "As installed" = `loc_language auto`), Text Language (`loc_textLanguage`: Same as language / English / the game languages of the CoD2x IWD / the CoD2x translations) and Font Style (Original / CoD4 / Arial = `cl_fontStyle`, grey for the asian languages and thai, which keep the fonts of the game), applied by "Apply language change"
-  - `loc_language` is an enum with the names of the languages: `loc_language czech` (a number like `14` still works), applied by `vid_restart` or the next game start; `loc_language` and `loc_textLanguage` from the config are applied at game start (vanilla waited for a `vid_restart`)
-  - `loc_language auto` (`0`, the default and the value of the vanilla configs) - the language of the localized IWDs of the install, as in vanilla (a polish install stays polish, a chinese one chinese); any other value is the language chosen by the player on an install with more languages (a language without its localized IWDs is `auto`); English texts on a localized install: `loc_textLanguage english` (replaces `loc_forceEnglish`, which is not registered any more - a `loc_forceEnglish 1` of an old config becomes `loc_textLanguage english`; the fonts of the install are kept like in vanilla); `+set loc_language` on the command line wins
-  - texts in another language: `loc_textLanguage english`, `french`, `german`, `italian`, `spanish`, `russian`, `polish`, `czech` (the texts of the game from the CoD2x IWD) and the CoD2x translations of the languages the game does not have: `loc_textLanguage hungarian`, `portuguese` (Brazil), `croatian` (also for Bosnian and Serbian Latin), `turkish`, `dutch`, `slovenian`, `danish` (the menu row Text Language) - only the texts and the fonts (one font with the letters of every language, also the ones the game fonts do not have), `loc_language` stays the language of the game (its voices and localized assets); the menus and the multiplayer texts are translated, the rest is English
-  - the server knows the language of the player: client cvar `cl_language` (read-only, sent in the userinfo, the text language of `loc_textLanguage`, else the game language), GSC `player getLanguage()`
-  - `.str` files can be UTF-8 (with or without BOM) - converted to the code page of the fonts of the player when loaded (cp1252 western, cp1250 czech / polish, cp1251 russian, ...), characters his fonts do not have are shown as `?`
-  - example mod: `tests/mods/test_language`
-- Font styles: `cl_fontStyle original` (default) - the look of the fonts of the game, `cl_fontStyle cod4` - CoD4 fonts, `cl_fontStyle arial` - Arial; applied by an automatic `vid_restart`
-  - one font per style with the letters of every language but the asian ones and thai (`fonts/<style>/<font>` of the CoD2x language IWD); a missing font falls back to the original style, then to the font of the game
-  - the asian languages and thai keep the fonts of the game (`fonts/<language>/<font>`)
-  - the console font is the one of the language too (vanilla used the western console font for the czech game)
-- Game languages for everybody: CoD2x has the texts of the game in English, French, German, Italian, Spanish, Russian, Polish, Czech, and the CoD2x translations to Hungarian, Portuguese, Croatian, Turkish, Dutch, Slovenian and Danish, and fonts with the letters of all these languages (`main/localized_CoD2x_01.iwd`, extracted automatically) - every player can switch in the options menu (Text Language) or with `loc_textLanguage`, also with the English version of the game
-  - a localized IWD - not checked by pure servers, works on every server; vanilla ignores it (`CoD2x` is not a language)
-  - the English localized assets (menu texts, sounds) are the fallback of everything a language does not have
-  - any IWD named `localized_<language>_*.iwd` makes a language selectable too (the localized versions of the game)
-  - world textures that exist only in the localized IWDs of the game (barrels, crates, flags, ...) are used only in their official version - a localized IWD or a loose file in a localized folder (`main/<language>/`) can not replace them, also on pure servers
-  - built from the localized versions of the game (`tools/language_iwd`, its content is in `src/embedded/localized_CoD2x_01`)
-  - sharing of language files, to add more languages: once per game start the client lists the language files of its localized IWDs (`.str` texts, fonts, font materials and images - name, CRC32 and size, read from the zip directory) and sends the list to the master server, which asks only for the files it does not have yet; a list that did not change is not sent again
-- Disabled VirtualStore folder redirection by checking for privileges
-- New GSC functions - list in [GSC functions](#gsc-functions)
-- Match system
-- Automatic demo uploading
-- Detection of uninitialized sound system
-- Radar
-- vMIX support
-- URL protocol to launch the game from web links: `cod2x://`
-- Player names are colored only on the scoreboard - everywhere else (killfeed, chat, name under the crosshair, "You killed ...", "Following ...", "Fragged by ...", rename, disconnect and `iprintln` messages) the name is shown without color codes, double colors (`^^11`) included. For HUD texts made by mods use the new GSC function `stripColorCodes`.
-- Game messages and killfeed
-  - position and size of the game messages (`iprintln` and the killfeed) via `cg_gameMessageOffsetX`, `cg_gameMessageOffsetY` (offset in 640x480 units, default 0) and `cg_gameMessageScale` (0.5 - 3, default 1)
-  - the killfeed line is wrapped by the vanilla cvar `cg_gameMessageWidth` (characters, default 70) like other game messages
-  - extra killfeed icons after the weapon icon (wallbang, no-scope, headshot, ...) - only when the mod turns them on via the extended GSC function `obituary` (see [GSC functions](#gsc-functions)), mods that do not use it have the vanilla killfeed; on servers older than 1.4.7 the killfeed is vanilla
-- Bullet trace debugging (`cg_debugBullets`);
-- Automatic zPAM updates on servers that already have zPAM in `main`, run without `fs_game` and have `sv_wwwDownload` and `sv_wwwBaseURL` set - new version is downloaded in background on server start and regularly while the server is running, and loaded on the next map change or full `map_restart` unless a match is running (an empty server restarts the map on its own). Disable with `sv_updateZpam 0`. Versions are tracked in `main/zpam.json`. A folder can be shared by more servers, each one switches on its own. When CoD2x is rolled back, the zPAM versions the older CoD2x can't run are blocked before the older CoD2x is installed, so they are not loaded after the restart.
-- Added support for `https://` in `sv_wwwBaseURL` (certificates are not verified), `http://` works the same as before.
-- Missing zPAM iwds are downloaded directly from `https://cod2x.me/zpam`, even if the server has `sv_wwwDownload` disabled. If the file is not there, the client asks the server for it as usual. Requires `cl_allowDownload 1` and `cl_wwwDownload 1`.
-- Smarter IWD handling and configs: always use `main/config_mp.cfg`; improved filtering to prevent sum/name mismatch; for demos only IWDs used at record-time are loaded; for listen servers only the latest zPAM files are loaded; assets in `movie` are included for demo playback.
-- CoD2x IWDs (`iw_CoD2x_01.iwd`, `iw_CoD2x_02.iwd`, ..., `localized_CoD2x_01.iwd`) are extracted automatically into `main` and loaded on every server (CoD2x, older CoD2x, vanilla) - they are outside the pure check. A released IWD is never changed, new assets go into the next number. Files with a CoD2x IWD name that are not of the running version are deleted. A Windows dedicated server does not write, delete or load them, so it can share the folder with a client.
-- New command `/fs_processedList` (Windows) - prints the IWD files the game loaded and ignored, for the current and the previous file system session (e.g. before the last disconnect)
-- Listen server (server started from the game menu): zPAM maps and gametypes work on the first map (`+set g_gametype strat +devmap mp_carentan_fix` failed with "Can't find map"), loose `.gsc` scripts are found after every map change
-- The cursor of the menus moves by real pixels (vanilla: by 640x480 units - 2.5 pixels of a 1600 wide screen): in fullscreen one step of the mouse is one pixel like the cursor of Windows, windowed it follows the cursor of Windows exactly; the color picker and a click in an edit field use the exact place
-- Menu files: up to 512 loaded menus instead of 128 (the game stopped with "UI_AddMenu: Maximum number of menus 128 exceeded." - the menus of the game, CoD2x and a mod in a match together reach it)
-- Menu files: `ownerdraw 503` is a box with the color of the cvar of the item (`dvar "con_inputBoxColor"`; a cvar of 3 or 4 numbers 0 - 1 or a text `"r g b"`; a cvar of numbers registered with a max over 1, like the tints `r_filmTweakDarkTint` 0 - 2, goes up to its max - the brightness of the picker goes over 1, a line marks 1; `forecolor` is shown while the cvar is empty). A click opens a color picker popup (square with the saturation and the brightness, a bar with the hue and, for a color of 4 numbers, a bar with the opacity, the color over a checkerboard and the value of the cvar); the cvar changes at once, OK keeps it, Cancel and ESC put back the value it had
-- Menu files: a slider (`ITEM_TYPE_SLIDER`) and its value (`ITEM_TYPE_DECIMALFIELD`) work also with one number of a cvar with more numbers (`dvarfloat "cg_hudChatPosition[1]" 150 20 480`), with a divided value (`dvarfloat "cg_chatTime/1000" 12 1 30`, milliseconds as seconds), with a reversed value (`dvarfloat "1-r_lodScale" 0 0 1` shows `1 - r_lodScale`, the slider goes the other way) and with integer, bool and enum cvars (a slider of an integer cvar crashed the game)
-  - `dvarfloat "<name>" <default> <min> <max>` - the default, min and max are in the numbers the slider shows
-  - the forms can be combined: `"1-name[index]/divisor"` shows `(1 - the number) / divisor`; the offset starts with a digit or `.` (`1-`, `0.5-`, `100-`)
-  - a plain float cvar works like in vanilla; a cvar or a number that does not exist shows 0 and is not set
-- Options of the multiplayer: one menu in place of Options and Multiplayer Options (Game Settings), with the tabs Game, Controls, Interface, Graphics and Audio in the top bar and the sections of a tab under them. The right side shows the preview (the HUD, the console, the player name) and the information about the row under the cursor: a description of the setting (all settings, in all languages), why a grayed out row does nothing, how a change is applied (at once, by Apply with a restart of the renderer or the sound, by Apply Language Change, after a restart of the game) and the cvar it changes; a black gradient over the screen keeps the rows readable; Back and Apply are in the bottom bar; the texts are 10 % smaller than in the vanilla options; with `com_writeConfig 0` a warning says that the changes are not saved. The menus are in `ui_mp/` only - single player has its vanilla options again. The rows are written with the macros of `ui_mp/cod2x_options.h` (one line a row)
-  - Game - General: Language, Text Language, Font Style, Enable Console, Allow Downloading, Hide Server IP (`cl_hideServerIp`) in place of the PunkBuster row, Save Changes to Config (`com_writeConfig`), Enter Key Code
-  - Game - Player Name: the name and the text codes a name can have; the right side shows the name as the scoreboard shows it. The codes (`^0`-`^9`, `$0`-`$9`, `&0`-`&9`, `@0`-`@9`, rainbow, bold and console font, background) are each shown in its color on a transparent black box
-  - Controls: Look (also Machine Gun Sensitivity `sensitivity_MG`, Scope Sensitivity `sensitivity_scope`, Raw Mouse Input `m_rinput`), Move, Shoot, Interact (also the keys of the multiplayer: chat, team chat, quick chat, weapon menu, votes; the voice chat key is grayed out). Set Default Controls is not there
-  - Interface - HUD (with a preview): Draw HUD, Enable Crosshair, Crosshair Color (color picker), Cursor Hints (`cg_cursorHints`: the animation of the "Press F to ..." icon - off, pulse, pulse one way, fade, static), Show FPS (No / Detailed = `cg_drawFPS Simple` / Number only = `cg_drawFPS Number`), Show Lagometer (`cg_drawLagometer`), Lagometer Details (`cg_drawLagometerInfo`: the cause of a lag under the graph, grayed out without the lagometer; the preview shows an example). The preview is a small screen with an example compass, killfeed, chat, FPS, lagometer, the crosshair of a rifle (in its color) and cursor hint (with its animation) at the place and in the size of the settings
-  - Interface - Layout (with the preview): FPS Size and Position X / Y, compass (`cg_hudCompassSize`, `cg_hudCompassOffsetX`, `cg_hudCompassOffsetY`), game messages (`cg_gameMessageScale`, `cg_gameMessageOffsetX`, `cg_gameMessageOffsetY`, time `con_gamemessagetime`), chat (position `cg_hudChatPosition`, time `cg_chatTime`); every slider shows its value
-  - Interface - Colors: Team Colors (Original / Own Colors) with the colors of the teams, Bomb Color (two color pickers, the dark and the bright color `r_objectiveColorDx7Min` and `r_objectiveColorDx7Max` - the glow of the bomb and the other objectives pulses between them; only the DirectX 7 renderer has these cvars, DirectX 9 has its colors in its shader `objective_base.hlsl`, so the row is grayed out without DirectX 7; they are saved to the config now), the colors of the console `con_inputBoxColor`, `con_inputHintBoxColor`, `con_outputWindowColor`, `con_outputBarColor`, `con_outputSliderColor` (the preview shows the console then; its hint list starts where the typed text starts, like in the console)
-  - Interface - Teammates: what a playing player (When Alive) and a dead player following teammates (When Dead) see of their teammates, with a preview of a teammate half behind a wall - When Alive: Nation Icon, Player Name, Weapon Icon, Weapon Name (`cg_headNationIconAlive`, `cg_headNameAlive`, `cg_headWeaponIconAlive`, `cg_headWeaponNameAlive`: Off / When Visible / Through Walls); When Dead: X-ray (`cg_xrayDead`: None / Outline / Glow), Allies X-ray Color and Axis X-ray Color (`cg_xrayColorAllies`, `cg_xrayColorAxis`, empty = the team color; the preview shows the x-ray in the color), Visible Parts Too (`cg_xrayVisibleDead`, grayed out without x-ray) and the same four as alive (`cg_head*Dead`); Sizes: Name Size, Weapon Icon Size, Head Icons Size (`cg_headNameScale`, `cg_headWeaponIconScale`, `cg_headIconScale`). Only on servers with CoD2x 1.4.7 and newer (Head Icons Size on every server). These cvars are saved to the config now; the spectator ones (`cg_xraySpectator`, `cg_head*Spectator`) are not in the menu and not saved - they are meant for the streamer mode
-  - Graphics - the rows keep the order of the vanilla menu; a row that does nothing with the current settings is grayed out and can not be clicked, it is never hidden
-    - Display: Video Mode, Display Mode (Fullscreen / Windowed = `r_fullscreen`), Refresh Rate, Aspect Ratio, Antialiasing, Transparency Antialiasing (`r_aaAlpha`: off / dither / supersample - antialiasing of foliage and fences, grayed out without antialiasing), Rendering Method, Brightness (with its value)
-    - Filmtweaks (with the preview of a map with the settings): Enabled (`r_filmTweakEnable`, the other rows are grayed out without it), contrast, brightness, gamma, saturation, sky saturation, the color and the dark / light tint (`r_filmTweakColor`, `r_filmTweakDarkTint`, `r_filmTweakLightTint`: color pickers, R, G and B 0 - 2 - 1 is no change)
-    - Quality: Texture Filter, Anisotropy Level (`r_anisotropy` 2x - 16x, grayed out without the anisotropic filter), Shadows, Dynamic Lights, Soften Smoke Edges, Model Detail (a slider 0 - 1, more detail to the right = `r_lodScale` 1 - 0), Glow (`r_glow`), Heat Distortion (`r_distortion`), Sun (`r_drawSun`), Polygon Offset Scale and Bias (`r_polygonOffsetScale` -4 - 4, `r_polygonOffsetBias` -16 - 16, sliders with their value - against flickering bullet holes and marks); with DirectX 7 Shadows, Dynamic Lights, Soften Smoke Edges, Glow, Heat Distortion and Sun are grayed out (the renderer does not have them)
-    - Textures: Texture Quality, the texture, normal map and specular map resolutions (grayed out with Automatic)
-    - Performance: Max FPS (`com_maxfps`: 60 - 1000 or Unlimited, a competitive server limits it to 125 - 250; its default is 250 now, vanilla 85), the game process - Frame Sleep Type (`com_frameSleepType`: Sleep(0) (original) / Precise / Precise + Sleep), Timer Resolution (`com_timerResolution`: 1 ms / 0.5 ms), Process Priority (`com_priority`: Normal / Above Normal / High), Processors (`com_affinity`: All / Performance Cores / No Hyper-Threading / both - a choice the computer does not have means all processors), Sync Every Frame, Optimize for SLI (`r_multiGpu`), CPU / GPU Sync (`r_gpuSync`: Adaptive / Frame start / Before present / Off - how far the CPU can be ahead of the GPU, input lag against FPS; grayed out with SLI, the renderer turns it off then), Ejecting Brass (`cg_brass`), Wall Marks (`cg_marks`), Show Blood (`cg_blood`), button Find Best Settings (yellow; runs `fpstune` after a confirmation: it loads `mp_toujane` with bots, measures the FPS with every combination of the game process settings for about 2 minutes and keeps the best values; a bar of buttons under its table has the cursor over the game: Cancel while it measures (`fpstune cancel`, also leaves the map), with the result Save / Close, Restore and Run Again (`fpstune again`); grayed out with a mod, `fs_game`)
-    - Apply (`vid_restart`) is shown after a change on any section of Graphics and applies also the texture resolutions (vanilla: Apply of the Texture Settings page without `vid_restart`); the other rows change their cvar at once
-    - `r_gpuSync` and `r_multiGpu` are saved to the config now
-  - Audio: Master Volume, Main Menu Music (`snd_volumeMainMenu`), Sound Quality, Sound Provider (Apply restarts the sound); the voice chat rows are grayed out - it crashes the game in CoD2x
-  - A row of a setting has a reset button in front of its value (a circular arrow, shown while the setting is not its default; a click sets the default) - in place of the Reset buttons of the pages. Menu files: `ownerdraw 505` with `dvar "<cvar>"` is this button (also `"name[1]"` - one number of a cvar, `"1-name"`); not for `ui_*` cvars
-  - Show Game (the bottom bar, only in a match): turns off the background picture and its darkening behind the Options and hides the preview of the section, so a change (the filmtweaks, the brightness) is seen on the game; Show Background turns them on again. The Options always open with the background
-- Bottom bar of the main menu, also under Options and Start New Server (where vanilla showed the version): the language button at the bottom left (the code of the text language, a click opens the list of the languages - a click sets `loc_textLanguage`) and the version at the bottom right (a click opens the release notes of the versions); on a wide screen they are at the edges of the screen
-- Edit fields of the menus: always in insert mode (cursor `|`) - vanilla switched to overwrite mode at every click; a click puts the cursor at the clicked place, ENTER at the end of the text (vanilla: at the start); the keys of the numeric keypad do not move the cursor with NumLock on or Alt held (Alt codes like Alt+94 = `^`); held left / right arrow and Delete repeat (in vanilla menus only up, down, page up and page down repeated); the arrows move by one character, also over a color code (vanilla jumped over `^1` at once); the cursor of an edit field (menus, console, chat) is drawn at its place also behind letters of 2 bytes like `č` (it was drawn one place further for each); the value is shown as it is typed, its color codes as characters (the Player Name page shows the colored name under it)
-- Typed letters of a keyboard layout of another language than the input language (Czech keyboard with the input language English: "č" was typed as "è") are read in the code page of the keyboard layout
-- A cvar changed by a menu, the game, the server or a script is printed into the console as `set <cvar> <value>`, so the player sees what a setting did (vanilla wrote `dvar set` lines only into `console_mp.log`)
-  - only a real change, once per frame; changes from the console (typed commands, configs, `exec` of menus) and the `ui_*` state of the menus are not printed; the `ui_` copies of cvars the graphics menu edits until Apply (`ui_r_swapinterval`, `ui_r_mode`, ...) are printed
-- Music of the main menu with its volume `snd_volumeMainMenu` (Options - Audio, 0 - 1, `1` = the volume of the game, default `0` - no music, saved in the config); changes apply at once
-- New menuDef keyword `soundloopdvar "<alias>", "<cvar>"`: the `soundloop` of the menu with the volume of the cvar (its value times the volume of the sound alias, `0` = not played, a cvar that does not exist = full volume)
-- Color of the crosshair of the weapons: `cg_crosshairColor "r g b"` (0 - 1, default `"1 1 1"` - the white of vanilla, saved in the config); the opacity stays `cg_crosshairAlpha`, the green crosshair of the game stays green
-- Own team colors: with `cg_teamColorCustom 1` the colors `cg_teamColorAllies` and `cg_teamColorAxis` (`"r g b"`, 0 - 1, saved in the config) replace the colors of the server on the screen of the player - the text colors `^8` and `^9` (also of zPAM streamer mode), names and icons in the color of a team, x-ray and the radar. The server sends its `g_TeamColor_*` (the colors of the nations of the map) at every map start and they overwrote the ones a player set, so players bound `set g_TeamColor_*` to keys
-- FPS counter (`cg_drawFPS`): new modes `cg_drawFPS Number` (4) with just the number of frames per second (`Simple` is `125fps(118-131,2)`) and `cg_drawFPS NumberMin` (5) with the number and the lowest number of the last second (`125fps(98)`), position of the right top corner of the text `cg_drawFPSPositionX` / `cg_drawFPSPositionY` in 640x480 units (default `640 0`, the right top corner of the screen) and size `cg_drawFPSScale` (0.25 - 4, default 1) - for the modes `Simple`, `Number` and `NumberMin`; drawn over the HUD, menus and console, not on the loading screen of a map
-- HUD cvars: `cg_drawCompass`, `cg_hudCompassOffsetX`, `cg_hudCompassOffsetY` and `con_gamemessagetime` are saved to the config now; `cg_hudCompassSize`, `cg_hudChatPosition` and `cg_chatTime` are registered at the game start like cgame does, so they are numbers also out of a match; the background of the chat lines moves with the chat (`cg_hudChatPosition`) - vanilla drew it from the left side of the screen also when the chat was moved
-- Cvar to disable saving changes to config via cvar `com_writeConfig`
-- Allow scanning 32 LAN servers instead of 4
-- Text codes - colors, rainbow, fonts and background in player names and other texts (chat, menus, HUD texts of mods); a digit after a prefix is a color, a symbol picks a style
-  - `^0` - `^9` vanilla colors (`^8` allies, `^9` axis team color), `$0` - `$9` dark, `&0` - `&9` light and `@0` - `@9` deep shades of the color families 0 brown, 1 red, 2 green, 3 yellow, 4 blue, 5 cyan, 6 pink, 7 grey, 8 orange, 9 violet
-  - `$*` / `$-` rainbow on / off, `@+` bold, `@=` console (mono) font, `@-` default font, `&_` / `&-` background bar on / off (in the current color), `^7` ends all of them
-  - to show a code as text, put another code between its characters: `$^75` shows `$5`
-  - `%` can be used in the player name and in the chat on servers since 1.4.7 - the game turned it into `.`; it is sent as the fullwidth percent sign `％` (3 bytes of the name) and drawn as `%`
-  - a player name can not have `&&` followed by a digit (`&&1` is a parameter of the game messages, a name could break them) - the server removes one `&`; a name made of codes only (`$1`) shows nothing and becomes `UnnamedPlayer`
-  - only on servers since 1.4.7 (and in the menus) - on older and vanilla servers only `^0` - `^9` are codes and names look like in vanilla, so their texts stay as they were made ("Rank #1", "$5 per map")
-  - Options -> Game -> Player Name shows all codes with a preview of the name
-- X-ray and head info for spectators (also in demo playback) and dead players (teammates only) - players are outlined or glow through walls and have their name and weapon over the head; only on servers since 1.4.7. X-ray is never shown to a playing player, head info can be (`cg_head*Alive`, teammates only). The dead and alive settings are in Options -> Interface -> Teammates and saved in the config, the spectator ones are not (streamer mode)
-  - `cg_xraySpectator`, `cg_xrayDead` - `0` none, `1` outline, `2` glow (default); `cg_xrayVisibleSpectator`, `cg_xrayVisibleDead` - also around the visible parts of players
-  - x-ray fades near the center of the screen: `cg_xrayCenterFadeRadius` (80, 0 = off), `cg_xrayCenterFadeAlpha` (0.15)
-  - look: `cg_xrayOutlineWidth`, `cg_xrayGlowIntensity`, `cg_xrayGlowCoreIntensity`, `cg_xrayHiddenThreshold`, `cg_xrayColorAllies`, `cg_xrayColorAxis` (empty = team color)
-  - health fill: a hurt player is filled red from the feet up to its health - `cg_xrayHealth` (1), `cg_xrayHealthColor`, `cg_xrayHealthAlpha` (0.8); 1.4.7 servers send the health, weapons and grenades of all players
-  - head info, each for `Spectator`, `Dead` and `Alive` (`0` off, `1` only when the player is visible, `2` also through walls): `cg_headNationIcon<state>`, `cg_headName<state>`, `cg_headWeaponIcon<state>`, `cg_headWeaponName<state>`; size and place `cg_headNameScale`, `cg_headWeaponIconScale`, `cg_headIconScale`, `cg_headOffset`, `cg_headMaxDistance` (0 = no limit)
-- Player colors in a match: every player of a team gets a color by their position in the team of the match data, the same on every map of the match - teammates' names over the head and their arrows on the compass are drawn in it (servers since 1.4.7 with the match system)
-- Lagometer (`cg_drawLagometer 1`) reworked
-  - the graph has a time axis - frames and snapshots in the same column are the same moment, also with 250 FPS
-  - the cause of a lag is written under the graph (`cg_drawLagometerInfo 1`, default): "Network: packet loss", "Network: jitter", "Network: upload lag", "Server: lag", "Settings: rate too low", "Connection: no data", "PC: FPS drop 80 ms (chrome)" - for an FPS drop also whether the game, the graphics or another program took the time, and which program
-  - command `lagometer` starts a recording of every frame (a bar at the bottom of the screen explains small FPS drops in plain words), `lagometer` again stops it and saves a report `lagometer_<date>_<time>.txt`
-- Scope sensitivity: `sensitivity_scope` (default 1 = vanilla, saved in the config) multiplies the sensitivity of a zoomed scope (snipers, binoculars, not the MG), like `zoom_sensitivity_ratio` of CS - it changes linearly while the scope zooms in
-- Window: the position of a minimized window is not saved into `vid_xpos` / `vid_ypos`, a window outside all monitors is moved to the primary monitor
-- Console: numpad 2 and 8 type digits instead of browsing the history
-- Main menu: a panel with the announcements and events of CoD2x, the update dialog shows the changes of the new version, the release notes of all versions are under the version in the bottom bar
-- Menu files of mods: markdown text and pictures from the web
-  - `ownerdraw 501` - markdown text with clickable links (opened in the web browser) and scrolling, from `text` or from a cvar in `dvar` (a mod can set it via `setClientCvar`); a menu file can not have `//` in a string, write the slashes of a link as `\47\47`
-  - `ownerdraw 502` - a picture (uncompressed 24 / 32 bit BMP) downloaded from the url in the cvar of the item; only public http(s) urls that a web browser would load (not the computer or the local network of the player), redirects are followed
-    ```
-    itemDef {
-        ownerdraw   502
-        dvar        "ui_my_picture"   // self setClientCvar("ui_my_picture", "https://example.com/picture.bmp");
-        rect        20 20 128 64
-        visible     1
-        decoration
-    }
-    ```
+- Master servers: `cod2master.activision.com`, `master.cod2x.me` and your own in `sv_master3`
+- `sv_cracked 1` accepts players with an invalid CD key
+- Automatic zPAM updates (`sv_updateZpam 0` turns them off)
+- `https://` in `sv_wwwBaseURL`; missing zPAM files are downloaded by the players directly from cod2x.me
+- Match system and automatic demo uploading
+- Listen server (started from the menu): zPAM maps and gametypes work
+- `showPacketStrings 1` shows the network communication
+
+### Mods and scripting
+- New GSC functions - see [GSC functions](#gsc-functions)
+- Extra killfeed icons (wallbang, headshot, ...) via the extended GSC function `obituary`
+- Translations: one `.str` file can have all languages (also in UTF-8), each player gets theirs; every parameter of a localized message fills its own `&&N` (also an empty one; `undefined` is left out, an array gives its elements); messages inside messages with `localizedMessage(&"KEY", ...)`; HUD texts with parameters `hud setText(&"KEY", ...)` (only the key precached); localized `kick` reasons; game messages up to 1023 bytes; menu cvars set by `setClientCvar(cvar, &"KEY", ...)` are translated; `@` + digit in a menu text is a color code; the language of a player: `player getLanguage()` - see [Translations in mods](#translations-in-mods)
+- Menu files:
+  - `ownerdraw 501` - markdown text with links
+  - `ownerdraw 502` - picture from the web (url in a cvar)
+  - `ownerdraw 503` - color box with a color picker
+  - `ownerdraw 505` - reset button of a cvar
+  - sliders work with integer cvars, one number of a cvar (`"name[1]"`), a divided (`"name/1000"`) and a reversed value (`"1-name"`)
+  - `soundloopdvar "<alias>", "<cvar>"` - menu music with the volume of a cvar
+  - up to 512 loaded menus instead of 128
+- CoD2x has its own IWD files (`iw_CoD2x_*.iwd`, `localized_CoD2x_*.iwd`), extracted automatically and loaded on every server
+- Test mods as examples: [tests/mods](tests/mods/README.md)
+
+### Stability and fixes
+- Crash reporter: a crash is caught, shown in a dialog and the report is sent to the CoD2x developers (also from Linux servers)
+  - ![alt text](images/cod2-crash-error.png)
+- Freeze detection (`com_freezeWatch 0` turns it off)
+  - ![alt text](images/cod2-freeze-error.png)
+- Detection of programs that crash the game (Xfire) and of known cheats
+- Custom IWD files in `main` are ignored at the game start, so they can not break the game; fixed "iwd/sum name mismatch" with too many IWD files
+- Clear error instead of `1280 dvars already exist` when the config has too many cvars
+  - ![alt text](images/cod2-error-dvars-1280.png)
+- Fixed black screen after downloading files when the round restarted during the download
+- Fixed the player name set back to an old one after joining a server with a mod
+- Fixed "Illegible server message" with the character `’` in the name
+- Fixed freeze with OBS game capture
+- Fixed crash "Out of effects memory!"
+
+
+# Cvars and commands
+New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = saved to the config.
+
+### Game and menus
+```markdown
+- `loc_language` - Language of the game (`auto` = as installed, `english`, `czech`, ...). (saved)
+- `loc_textLanguage` - Language of the texts only (`english`, `german`, `hungarian`, ...). (saved)
+- `cl_fontStyle` - Font style: `original`, `cod4`, `arial`. (saved)
+- `cl_language` - Language of the player, sent to the server (read only).
+- `cl_hideServerIp` - 1 = hides the server IP on the scoreboard and masks IP addresses on the screen. (saved)
+- `com_writeConfig` - 0 = changes are not saved to the config.
+- `snd_volumeMainMenu` - Volume of the main menu music, 0 - 1 (0 = no music). (saved)
+- `ui_browserFilterText` - Search text of the server browser.
+- `cl_hwid` - Hardware ID of the computer (read only).
+```
+
+### Mouse
+```markdown
+- `m_rinput` - Raw mouse input: 0 = off, 1 = own thread, 2 = inside the game. (saved)
+- `m_rinput_hz` - Current refresh rate of the mouse (read only).
+- `m_rinput_hz_max` - Highest measured refresh rate of the mouse (read only).
+- `sensitivity_scope` - Multiplier of the sensitivity in a zoomed scope, 1 = original. (saved)
+- `sensitivity_MG` - Multiplier of the sensitivity on a machine gun, 1 = original. (saved)
+```
+
+### Performance
+```markdown
+- `com_maxfps` - Original cvar, default is 250 instead of 85.
+- `com_frameSleepType` - FPS limiter: 0 = original, 1 = precise, 2 = precise with sleep. (saved)
+- `com_timerResolution` - 1 = 0.5 ms timer of Windows (default), 0 = 1 ms. (saved)
+- `com_priority` - Priority of the process: 0 = normal, 1 = above normal, 2 = high. (saved)
+- `com_affinity` - Processors: 0 = all, 1 = performance cores, 2 = no hyper-threading, 3 = both. (saved)
+- `com_freezeWatch` - 0 = turns off the freeze detection.
+- `snaps` - Original cvar, max 40 instead of 30.
+- `cl_maxpackets` - Original cvar, max 125 instead of 100.
+- `cg_drawLagometer` - 1 = shows the lagometer. (saved)
+- `cg_drawLagometerInfo` - 1 = the cause of a lag is written under the lagometer. (saved)
+```
+
+### Graphics and window
+```markdown
+- `r_fullscreen` - 0 = windowed mode; with `r_mode` of the screen resolution it is borderless. (saved)
+- `vid_xpos`, `vid_ypos` - Position of the window. (saved)
+- `r_gamma` - Original cvar, works also in windowed mode.
+- `r_lodScale` - Model detail in distance: 1 = original, 0 = best. (saved)
+- `r_filmTweakEnable` - 1 = the film tweaks below are used. (saved)
+- `r_filmTweakContrast`, `r_filmTweakBrightness`, `r_filmTweakGamma` - Contrast (0 - 4), brightness (-1 - 1), gamma (0.5 - 2). (saved)
+- `r_filmTweakSaturation`, `r_filmTweakSkySaturation` - Saturation of the world and of the sky (0 - 2). (saved)
+- `r_filmTweakColor`, `r_filmTweakDarkTint`, `r_filmTweakLightTint` - Color multipliers "r g b" (0 - 2). (saved)
+```
+
+### HUD
+```markdown
+- `cg_drawFPS` - New modes `Number` (just the FPS) and `NumberMin` (FPS and the lowest FPS).
+- `cg_drawFPSPositionX`, `cg_drawFPSPositionY`, `cg_drawFPSScale` - Position and size of the FPS counter. (saved)
+- `cg_crosshairColor` - Color of the crosshair "r g b" (0 - 1). (saved)
+- `cg_cursorHints` - Animation of the "Press F to ..." icon. (saved)
+- `cg_teamColorCustom` - 1 = own team colors are used in place of the colors of the server. (saved)
+- `cg_teamColorAllies`, `cg_teamColorAxis` - Own team colors "r g b" (0 - 1). (saved)
+- `cg_gameMessageOffsetX`, `cg_gameMessageOffsetY`, `cg_gameMessageScale` - Position and size of the killfeed and game messages. (saved)
+- `cg_drawCompass`, `cg_hudCompassSize`, `cg_hudCompassOffsetX`, `cg_hudCompassOffsetY` - Original compass cvars, now saved. (saved)
+- `cg_hudChatPosition`, `cg_chatTime`, `con_gamemessagetime` - Original chat and message cvars, now saved. (saved)
+- `cg_drawSpectatedPlayerName` - 0 = hides the name of the followed player.
+- `cg_thirdPersonMode` - 1 = third person camera rotates around the player.
+- `cg_debugBullets` - Shows the traces of bullets (cheat).
+```
+
+### X-ray and head info
+`<state>` is `Spectator`, `Dead` or `Alive`.
+```markdown
+- `cg_xraySpectator`, `cg_xrayDead` - X-ray of players through walls: 0 = none, 1 = outline, 2 = glow.
+- `cg_xrayVisibleSpectator`, `cg_xrayVisibleDead` - 1 = x-ray also around the visible parts of players.
+- `cg_xrayColorAllies`, `cg_xrayColorAxis` - X-ray colors, empty = the team color.
+- `cg_xrayHealth`, `cg_xrayHealthColor`, `cg_xrayHealthAlpha` - Hurt players are filled up to their health.
+- `cg_xrayCenterFadeRadius`, `cg_xrayCenterFadeAlpha` - X-ray fades near the center of the screen.
+- `cg_xrayOutlineWidth`, `cg_xrayGlowIntensity`, `cg_xrayGlowCoreIntensity`, `cg_xrayHiddenThreshold` - Look of the x-ray.
+- `cg_headNationIcon<state>`, `cg_headName<state>`, `cg_headWeaponIcon<state>`, `cg_headWeaponName<state>` - Info over the head: 0 = off, 1 = when visible, 2 = through walls.
+- `cg_headNameScale`, `cg_headWeaponIconScale`, `cg_headIconScale` - Sizes of the head info.
+- `cg_headOffset`, `cg_headMaxDistance` - Height over the head and the max distance (0 = no limit).
+- `cg_drawRadar`, `cg_hudRadarScale`, `cg_hudRadarMapImage` - Radar for spectators and demos.
+```
+
+### Server
+```markdown
+- `sv_fps` - Original cvar, max 40 instead of 30.
+- `g_competitive` - 1 = competitive settings on clients (FPS 125 - 250, same network settings), for mods like zPAM.
+- `g_shotgun_spread_fix` - 1 = shotgun has the same pellet spread for every shot.
+- `sv_wallbang` - 1 = rifle bullets go through walls (default 0).
+- `sv_wallbang_depth`, `sv_wallbang_damage`, `sv_wallbang_maxWalls`, `sv_wallbang_debug` - Settings of the wallbang.
+- `sv_hideServerIp` - 1 = the server IP is hidden for all players.
+- `sv_cracked` - 1 = players with an invalid CD key are accepted.
+- `sv_master1`, `sv_master2`, `sv_master3` - Master servers; the first two are fixed, the third is yours.
+- `sv_update` - 0 = turns off the auto-update of the Linux server.
+- `sv_updateZpam` - 0 = turns off the automatic zPAM updates.
+- `sv_rateLimiter` - 0 = turns off the rate limiter of incoming packets (DDoS protection).
+- `sv_playerBroadcastLimit` - With more players than this, only visible players are sent to the clients (default 15).
+- `sv_wwwBaseURL` - Original cvar, `https://` works too.
+- `showPacketStrings` - 1 = prints the network communication.
+```
+
+### Commands
+```markdown
+- `increase <cvar>`, `decrease <cvar>` - Increases or decreases the value of a cvar.
+- `echo <text>` - Prints the text to the console and the game messages, `$(name)` is the value of a cvar.
+- `fpstune` - Measures the performance settings and keeps the best; `fpstune restore`, `fpstune reset`.
+- `lagometer` - Starts or stops the recording of FPS drops into a report.
+- `fs_processedList` - Prints the loaded and ignored IWD files.
+- `banClient <id>`, `unbanAll` - Server: bans a player by the hardware ID, removes all bans (`main/ban.txt`).
+- `match` - Server: commands of the match system.
+- `cmdLine` - Prints the command line of the game.
+```
 
 
 # GSC functions
@@ -315,6 +335,9 @@ It focuses on fixing bugs and adding new features to the game.
 - `obituary` - Extended original function, up to 4 extra killfeed icons can be added after the weapon icon: `obituary(victim, attacker, sWeapon, sMeansOfDeath [, icon1, icon2, icon3, icon4])`. Icons are shaders precached by `precacheShader`, `undefined` and `""` are skipped, e.g. `obituary(self, attacker, sWeapon, sMeansOfDeath, "killiconheadshot", "killiconwallbang")`. With at least one icon the CoD2x client shows the weapon icon followed by the icons - also for `MOD_HEAD_SHOT` and `MOD_MELEE`, where vanilla shows only the headshot / melee icon (pass `"killiconheadshot"` / `"killiconmelee"` to keep it). Without icons the killfeed stays vanilla. Vanilla clients always see the vanilla killfeed.
 
 - `kick(<entity number>, <reason>)` - Original function extended with optional reason. With reason, the reason is shown in the kicked player's disconnect dialog and to all players as "<name> <reason>", and no temporary ban (sv_kickBanTime) is applied. Without reason it works as before. Older CoD2x versions ignore the reason.
+- `kick(<entity number>, &"KEY" [, params...])` - The reason can be a localized string with parameters (like `iprintln`, at most 511 bytes): the kicked player reads it in their own language, e.g. `kick(player getEntityNumber(), &"MYMOD_KICK_AFK", 60)`. Protocol 7.
+
+- `localizedMessage(&"KEY" [, params...])` - Returns a localized message as one value: pass it as a parameter of `iprintln`, `iprintlnbold`, `setClientCvar`, `announcement`, `setHintString`, `kick`, a HUD element's `setText` or another `localizedMessage`. Each player sees it translated in their own language, with its own placeholders `&&1` - `&&9`. At most 4 nested levels and 1023 bytes. Protocol 7 (`getCvarInt("g_cod2x") >= 7`).
 
 - `http_fetch` - Fetches data from an HTTP endpoint asynchronously. Allows specifying HTTP method, data, headers, and callbacks for success or error handling.
 
@@ -348,6 +371,191 @@ It focuses on fixing bugs and adding new features to the game.
 - `matchPlayerSetData` - Sets match-related data for a player using key-value pairs.
 - `matchPlayerIsAllowed` - Checks if a player is allowed to join the match based on their credentials.
 ```
+
+### HUD element
+```markdown
+- `setText(&"KEY" [, params...])` - Original method extended with parameters, like `iprintln`: `hud setText(&"MYMOD_SCORE", &"MYMOD_ALLIES", 3, 5)`. Each player sees the text in their own language. Only `&"KEY"` must be precached, the text can be set at any time of the map. Without parameters it works as before. Protocol 7 (`getCvarInt("g_cod2x") >= 7`), older servers ignore the parameters.
+```
+
+# Translations in mods
+A mod can show every text in each player's own language. The server sends only a key and its parameters, and the
+game of each player translates it with its own `.str` files. Two players on one server see the same message in two
+languages.
+
+### How the game does it (vanilla 1.3)
+- Translations are in `.str` files in the folder `localizedstrings` of an IWD. The file name is the prefix of the
+  key: `REFERENCE SCORE` in `localizedstrings/mymod.str` is `&"MYMOD_SCORE"` in GSC.
+- A localized string `&"..."` in GSC is sent as the key, and the client looks it up. Placeholders `&&1`, `&&2`, ...
+  are filled with the parameters of the message: `iprintln(&"MYMOD_KILLED", attacker, victim)`.
+- Menus: `text "@MYMOD_TITLE"` in a `.menu` file, or a cvar shown by a menu item whose value is `"@MYMOD_TITLE"`.
+- HUD elements: `setText(&"...")` (no parameters), or `label = &"..."` with `setValue` / `setTimer` (the label,
+  then the number).
+
+Limits of vanilla:
+- A `.str` file can have only one language. Every `LANG_` line overwrites the text, so the last one wins for
+  everybody. Mods therefore shipped English only.
+- Plain parameters in a row fill **one** placeholder: `iprintln(&"MYMOD_SCORE", team, 3, 5)` with
+  `"&&1 lead &&2:&&3"` shows `Allies lead 35:&&3`. The game's own `hq.gsc` has this bug (the maximum hold time
+  message).
+- A cvar shown by a menu item and set by `setClientCvar("ui_x", &"MYMOD_TEXT", value)` is drawn untranslated
+  (`MYMOD_TEXT.value`).
+- A placeholder that gets no parameter is shown as text (`&&3`).
+
+### What CoD2x adds
+| | Vanilla | CoD2x |
+|---|---|---|
+| Languages in one `.str` file | the last `LANG_` line for everybody | the line of the player's language, `LANG_ENGLISH` when it has none |
+| File encoding | the code page of the install | also UTF-8, converted to the font of the player |
+| `iprintln(&"KEY", team, 3, 5)` | `3` and `5` fill one placeholder | every parameter fills its own placeholder |
+| `&&3` without a parameter | shown as text | not shown |
+| An empty parameter `""` | lost, the next parameter takes its placeholder | fills its placeholder with nothing |
+| An `undefined` parameter | script error | left out |
+| An array parameter | script error | its elements `[0]` ... `[size - 1]` are the parameters, in order |
+| A message inside a message | not possible | `localizedMessage(&"KEY", ...)`, with its own `&&1` - `&&9` |
+| More than 9 parameters | not possible | nested messages, see below |
+| Menu cvar set by `setClientCvar("ui_x", &"KEY", value)` | drawn untranslated | translated, also in `autowrapped` items |
+| Menu cvar set by `setClientCvar("ui_x", &"KEY")` | shows `KEY` | translated |
+| Menu text `"@7Red text"` | `UNLOCALIZED` warning | a color code (`@` + digit) |
+| `kick(player, &"KEY", ...)` | not possible | the reason in the kicked player's language |
+| `hud setText(&"KEY", ...)` | no parameters, a precached string for every text | parameters like `iprintln`, only the key precached |
+| A game message (`iprintln`) | cut at 149 bytes | up to 1023 bytes |
+| The language of a player on the server | unknown | `player getLanguage()` |
+
+Players choose the language of the texts in Options (`loc_textLanguage`): English, French, German, Italian,
+Spanish, Russian, Polish, Czech, Hungarian, Portuguese, Croatian, Turkish, Dutch, Slovenian, Danish.
+
+### Example
+`localizedstrings/mymod.str` (UTF-8):
+```
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           SCORE
+LANG_ENGLISH        "&&1 lead &&2:&&3"
+LANG_GERMAN         "&&1 führen &&2:&&3"
+LANG_CZECH          "&&1 vedou &&2:&&3"
+
+REFERENCE           KILLED
+LANG_ENGLISH        "&&1 killed &&2"
+LANG_GERMAN         "&&2 wurde von &&1 getötet"
+
+REFERENCE           ALLIES
+LANG_ENGLISH        "Allies"
+LANG_GERMAN         "Alliierte"
+
+REFERENCE           WAITING
+LANG_ENGLISH        "Waiting for &&1 players"
+LANG_GERMAN         "Warte auf &&1 Spieler"
+
+REFERENCE           PLAYERS
+LANG_ENGLISH        "Players: "
+LANG_GERMAN         "Spieler: "
+
+REFERENCE           TIME_LEFT
+LANG_ENGLISH        "Time left: &&1"
+LANG_GERMAN         "Verbleibende Zeit: &&1"
+
+REFERENCE           TITLE
+LANG_ENGLISH        "Match settings"
+LANG_GERMAN         "Matcheinstellungen"
+
+ENDMARKER
+```
+
+GSC:
+```c
+// Messages - every parameter fills one placeholder, in number order
+iprintln(&"MYMOD_SCORE", &"MYMOD_ALLIES", 3, 5);   // Allies lead 3:5 / Alliierte führen 3:5
+iprintln(&"MYMOD_KILLED", attacker, self);           // a player entity gives his name
+
+// A value made of more parts is one parameter: join it in the script
+iprintln(&"MYMOD_TIME_LEFT", minutes + ":" + seconds);
+
+// A variable number of parameters: undefined is left out, an array gives its elements
+iprintln(&"MYMOD_SCORE", &"MYMOD_ALLIES", scores);                  // scores = [3, 5]
+iprintln(&"MYMOD_KILLED", attacker, undefined);                      // like iprintln(&"MYMOD_KILLED", attacker)
+
+// A message inside a message - translated part by part, each with its own &&1 - &&9
+time = localizedMessage(&"MYMOD_TIME_LEFT", "1:30");
+iprintln(&"MYMOD_SCORE", &"MYMOD_ALLIES", 3, time);                  // Allies lead 3:Time left: 1:30
+
+// Kick with a reason in the player's own language
+kick(player getEntityNumber(), &"MYMOD_KICKED_AFK", 60);
+
+// Menu items that show a cvar (dvar "ui_mymod_status")
+self setClientCvar("ui_mymod_title", "@MYMOD_TITLE");                // without parameters
+self setClientCvar("ui_mymod_status", &"MYMOD_WAITING", 4);          // with parameters (CoD2x)
+
+// HUD elements (precacheString first)
+hud setText(&"MYMOD_TITLE");
+hud.label = &"MYMOD_PLAYERS";                                         // "Players: " and the number after it
+hud setValue(4);
+hud setText(&"MYMOD_SCORE", &"MYMOD_ALLIES", 3, 5);                   // with parameters (CoD2x), only the key precached
+
+// Text built on the server (not from a .str file); undefined for bots and clients without CoD2x
+language = self getLanguage();
+if (isDefined(language) && language == "german")
+    self iprintln("Willkommen");
+```
+
+Menu file:
+```
+itemDef
+{
+    text        "@MYMOD_TITLE"
+    ...
+}
+itemDef
+{
+    dvar        "ui_mymod_status"
+    autowrapped
+    ...
+}
+```
+
+### Rules
+- Placeholders are `&&1` - `&&9`, numbered from 1 without gaps. A translation may use them in any order
+  (`"&&2 wurde von &&1 getötet"`).
+- **Each `&&N` may appear only once in a `.str` string**, and `&&` must be followed by a digit. The game's `.str`
+  parser rejects any other string ("Illegal string format") and **stops reading the file there**: every later
+  string of the file is missing. To show a value twice, pass it twice.
+- A parameter can be a localized string, a `localizedMessage`, a string, a number, a vector, a player (their name
+  without colors), `undefined` (left out) or an array of these (no arrays in arrays). Plain strings are not
+  translated: use localized strings for words.
+- A localized string as a parameter is translated and shares the numbering of the message (as in vanilla): with
+  `iprintln(&"A", &"B", x)`, `&&2` means `x` both in `A` and in `B`. A `localizedMessage` is translated on its own,
+  with its own `&&1` - `&&9`, and fills exactly one placeholder - use it to compose a message from parts.
+- Limits: 9 placeholders per message level (up to 32 parameters, the others are added at the end), 4 nested
+  levels, 1023 bytes of
+  the message on the server (with the markers) and of the translated text on the client. A kick reason has at most
+  511 bytes.
+- More parameters than placeholders: the others are added at the end of the text.
+- A cvar set with a localized string contains marker bytes - use it only to show text, not in menu logic or
+  scripts.
+- A game message (`iprintln`, `iprintlnbold`) is shown up to 1023 bytes after the translation, cut at a whole
+  letter. Chat messages stay at 149 bytes. A HUD element shows at most 255 bytes.
+- HUD elements: the key of `setText` and of `label` must be precached (`precacheString`). With parameters (CoD2x),
+  each different text takes one of the 255 localized strings of the map, shared with `precacheString`. The same
+  text shares one, and a text that no HUD element shows any more is reused, so a timer that changes every second
+  keeps using one. All texts with parameters in use have at most 64 KB; a HUD element shows at most 255 bytes.
+  When none is left, the server prints an error and the HUD element shows the key without the parameters.
+- Each change of a HUD text with parameters is sent to every player. At most 32 new texts are sent at once, then 32
+  per second, so that no player is disconnected. A text over this limit is hidden until it is sent, a fraction of a
+  second later. Use `label` + `setValue` for numbers that change very often.
+
+### Compatibility
+- A CoD2x server accepts only CoD2x clients with the same or a newer protocol, so on a server with
+  `getCvarInt("g_cod2x") >= 7` the server and all players support all of the above.
+- On older CoD2x and vanilla servers the parameters behave as in vanilla and the menu cvars are not translated.
+  `localizedMessage`, a localized `kick` reason and `setText` with parameters need protocol 7 - check
+  `getCvarInt("g_cod2x") >= 7` first.
+- Demos recorded on a protocol 7 server need a CoD2x 1.4.7 client to show composed messages; older players show
+  the marker bytes as text.
+  The `.str` files with all languages work there for CoD2x players; vanilla players see the last `LANG_` line, so
+  put `LANG_ENGLISH` last if the mod is also played without CoD2x.
+- A working example of everything above: the test mod `tests/mods/test_language` (`scr_test_case p3`, `mixed`,
+  `empty_mid`, `array`, `nested`, `many`, `long`, `kickplayer`, `menu`, ...).
 
 # How to install (client on Windows)
 1. You need original Call of Duty 2 with version [1.3](https://www.moddb.com/games/call-of-duty-2/downloads/call-of-duty-2-pc-patch-v-13) installed.
