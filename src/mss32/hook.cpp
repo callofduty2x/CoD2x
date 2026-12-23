@@ -140,6 +140,7 @@ void hook_Com_Frame()
             demo_unload();
             demo_browser_unload();
             text_unload();
+            rinput_unload();
             renderer_unload();      // first of the renderer modules - waits for the render thread and removes the hooks
             xray_unload();
             filmtweak_unload();

@@ -246,18 +246,18 @@ void Mouse_ProcessMovement() {
         int32_t y_offset = (cursorPoint.y - mouse_center_y);
 
         // When raw input is enabled, use the raw input offsets
-        if (rinput_is_enabled())
+        if (rinput_isEnabled())
         {
-            long rinput_x, rinput_y;
-            rinput_get_last_offset(&rinput_x, &rinput_y);
-            x_offset = rinput_x;
-            y_offset = rinput_y;
+            long rawX, rawY;
+            rinput_getLastOffset(&rawX, &rawY);
+            x_offset = rawX;
+            y_offset = rawY;
         }
         
         SetCursorPos(mouse_center_x, mouse_center_y);
 
         if (m_debug->value.boolean && (x_offset != 0 || y_offset != 0))
-            Com_Printf("Mouse move offset: (%d %d) (source: %s)\n", x_offset, y_offset, rinput_is_enabled() ? "rinput" : "system");
+            Com_Printf("Mouse move offset: (%d %d) (source: %s)\n", x_offset, y_offset, rinput_isEnabled() ? "rinput" : "system");
 
         // Mouse movement is bypassed
         if (!m_enable->value.boolean) {
@@ -300,7 +300,7 @@ void Mouse_Loop()
     if (!win_hwnd)
         return;
 
-    rinput_mouse_loop();
+    rinput_mouseLoop();
 
     if (mouse_isEnabled)
     {
@@ -396,8 +396,6 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
             win_hwnd = hwnd;
             win_wheelRool = RegisterWindowMessageA("MSWHEEL_ROLLMSG");
 
-            rinput_on_main_window_create();
-
             callOriginal = false;        
             break;
         }
@@ -414,8 +412,7 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 
 
         case WM_DESTROY: {
-            
-            rinput_on_main_window_destory();
+            rinput_onMainWindowDestroy();
 
             win_hwnd = NULL;
 
@@ -525,7 +522,7 @@ LRESULT CALLBACK CoD2WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
         }
 
         case WM_INPUT: {
-            rinput_wm_input(lParam);
+            rinput_onInput(lParam);
             break;
         }
 
