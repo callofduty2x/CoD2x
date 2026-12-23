@@ -90,6 +90,7 @@ struct hudelem
 };
 
 
+
 struct hudElemState
 {
 	hudelem current[31];
@@ -217,14 +218,18 @@ enum sessionState_t
 	SESS_STATE_INTERMISSION
 };
 
-// Game client (gentity_t::client), only the known start: the playerState, the session follows it (ClientEndFrame)
+// Game client (gentity_t::client), only the known start: the playerState, then the session (clientSession_t sess in
+// Binary Ninja, its fields flattened here)
 typedef struct gclient_s
 {
 	playerState_t ps;
-	sessionState_t sessionState;
+	sessionState_t sessionState;    // sess.sessionState (ClientEndFrame)
+	char field_26ac[0xd8];
+	char name[0x20];                // sess.name, the name of the player with its color codes
 } gclient_t;
 static_assert(offsetof(gclient_t, ps) == 0);
 static_assert(offsetof(gclient_t, sessionState) == 0x26a8);
+static_assert(offsetof(gclient_t, name) == 0x2784);
 
 
 

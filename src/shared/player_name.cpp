@@ -148,19 +148,6 @@ void I_CleanStr_Win32() {
 }
 
 
-// The player name of a player entity in the arguments of iprintln, iprintlnbold, setText, ... in Scr_ConstructMessageString:
-// va("%s^7", name)
-char* Scr_ConstructMessageString_va(const char* format, const char* name)
-{
-    // CoD2x: player names are colored only on the scoreboard
-    char cleanName[64];
-    strip_text_codes(name, cleanName, sizeof(cleanName));
-    // CoD2x: End
-
-    return va(format, cleanName);
-}
-
-
 // The message about a dropped player (timed out, kicked, ...) sent to all players in SV_DropClient:
 // SV_SendServerCommand(NULL, SV_CMD_CAN_IGNORE, "%c \"\x15%s^7 %s%s\"", 'e', name, "\x14" or "", reason)
 void SV_DropClient_SendServerCommand(client_t* cl, int type, const char* format, int cmd, const char* name, const char* separator, const char* reason)
@@ -194,6 +181,6 @@ void player_name_patch()
 
     // Player names without color codes - they are colored only on the scoreboard
     patch_call(ADDR(0x00502883, 0x080ff799), (unsigned int)WL(I_CleanStr_Win32, I_CleanStr)); // G_Say
-    patch_call(ADDR(0x0050486d, 0x0811084b), (unsigned int)Scr_ConstructMessageString_va); // Scr_ConstructMessageString
+    // Scr_ConstructMessageString (iprintln, ... with a player entity) is reimplemented in localization.cpp
     patch_call(ADDR(0x0045488b, 0x0808f197), (unsigned int)WL(SV_DropClient_SendServerCommand_Win32, SV_DropClient_SendServerCommand)); // SV_DropClient
 }

@@ -18,6 +18,7 @@
 			level.test_playerAngles = (0, 90, 0);
 			level.test_respawnDelay = 1;						// seconds a killed player waits (default 1)
 			level.test_freeForAll = true;						// no teams (sessionteam "none"), the bots are allies and axis in turns (default: you allies, bots axis)
+			level.test_gameobject = "bombzone";					// keeps the map entities with this script_gameobjectname (default: all are deleted)
 			level.test_onPlayerSpawned = ::onPlayerSpawned;		// self = the spawned player or bot: weapons, ...
 			level.test_onReady = ::onReady;						// self = you, spawned, the bots stand: start the test
 			level.test_onPlayerDamage = ::onPlayerDamage;		// self = the victim (eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, sHitLoc), returns the damage to do
@@ -142,6 +143,8 @@ onStartGameType()
 
 	// No objects of a gametype (bomb zones, flags, radios)
 	allowed[0] = "dm";
+	if(isDefined(level.test_gameobject))
+		allowed[1] = level.test_gameobject;
 	maps\mp\gametypes\_gameobjects::main(allowed);
 
 	// No mounted machine guns, as in a zPAM match (its rules set scr_allow_turrets 0, the base loads no rules)

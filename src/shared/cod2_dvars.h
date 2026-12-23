@@ -10,7 +10,10 @@
 #define net_lanauthorize (*((dvar_s**)( ADDR(0x00c8fb14, 0x081fa514) )))
 #define showpackets (*((dvar_s**)( ADDR(0x00c84ae8, 0x081fa500) )))
 #define dvars_count (*((int*)( ADDR(0x00c5c584, 0x085abe08) )))
+#define loc_warningsAsErrors (*(dvar_t **)(ADDR(0x011972e4, 0x08a6e550)))  // a missing localization is an error
 #if COD2X_WIN32
+    #define loc_translate (*(dvar_t **)0x011972f4)  // the references of the texts are translated
+    #define loc_warnings (*(dvar_t **)0x011972e8)   // a missing localization is reported, "UNLOCALIZED(<reference>)"
     // Flags of the dvars changed since they were cleared (DVAR_USERINFO: CL_CheckUserinfo sends the userinfo to the server)
     #define cvar_modifiedFlags (*((int32_t*)0x00c5c580))
 #endif

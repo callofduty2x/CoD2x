@@ -52,6 +52,7 @@
 #include "chat.h"
 #include "drawing.h"
 #include "font.h"
+#include "language.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_shared.h"
@@ -2130,8 +2131,15 @@ static char* CG_ServerCommand_SEH_LocalizeTextMessage(const char* pszInputBuffer
         pszInputBuffer = escaped;
     // CoD2x: End
 
-    // Call the original function
+    // CoD2x: localized messages of the server the CoD2x way, placeholders without a parameter are not shown
+    // (language_message.cpp)
+    /*
     char* ret = (char*)SEH_LocalizeTextMessage(pszInputBuffer, pszMessageType, errType);
+    */
+    char* ret = language_message_localize(pszInputBuffer, pszMessageType, errType);
+    if (!ret)
+        return ret;
+    // CoD2x: End
 
     // CoD2x: UTF-8 of the chat messages in the code page of the fonts
     ret = (char*)chat_convertMessage(ret);

@@ -57,4 +57,72 @@ LANG_CZECH          "Písmo: Příliš žluťoučký kůň úpěl ďábelské ó
 LANG_POLISH         "Czcionka: Zażółć gęślą jaźń"
 LANG_RUSSIAN        "Шрифт: Съешь же ещё этих мягких французских булок"
 
+// Messages with parameters (scr_test_case, see paramsCases): every plain parameter fills its own placeholder (CoD2x server)
+REFERENCE           P1
+LANG_ENGLISH        "P1 one=[&&1]"
+LANG_GERMAN         "P1 eins=[&&1]"
+
+REFERENCE           P3
+LANG_ENGLISH        "P3 a=[&&1] b=[&&2] c=[&&3]"
+LANG_GERMAN         "P3 c=[&&3] b=[&&2] a=[&&1] (umgekehrt)"
+
+REFERENCE           P8
+LANG_ENGLISH        "P8 &&1-&&2-&&3-&&4-&&5-&&6-&&7-&&8"
+LANG_GERMAN         "P8 DE &&1-&&2-&&3-&&4-&&5-&&6-&&7-&&8"
+
+REFERENCE           TEAM
+LANG_ENGLISH        "Allies"
+LANG_GERMAN         "Alliierte"
+
+REFERENCE           MIXED
+LANG_ENGLISH        "MIXED team=[&&1] player=[&&2] time=[&&3:&&4]"
+LANG_GERMAN         "MIXED Spieler=[&&2] Team=[&&1] Zeit=[&&3:&&4]"
+
+REFERENCE           UNUSED
+LANG_ENGLISH        "UNUSED A[&&1] B[&&2] C[&&3] end"
+LANG_GERMAN         "UNUSED DE A[&&1] B[&&2] C[&&3] Ende"
+
+REFERENCE           MENU
+LANG_ENGLISH        "MENU &&1 has &&2 points"
+LANG_GERMAN         "MENU &&1 hat &&2 Punkte"
+
+// Empty, left out and array parameters, nested messages (localizedMessage), a missing placeholder number
+REFERENCE           EMPTY
+LANG_ENGLISH        "EMPTY [&&1][&&2] end"
+LANG_GERMAN         "EMPTY DE [&&2][&&1] Ende"
+
+REFERENCE           NESTED
+LANG_ENGLISH        "NESTED first={&&1} second={&&2} last=&&3"
+LANG_GERMAN         "NESTED DE zweite={&&2} erste={&&1} letzte=&&3"
+
+REFERENCE           PART
+LANG_ENGLISH        "part(&&1,&&2)"
+LANG_GERMAN         "Teil(&&2,&&1)"
+
+REFERENCE           MANY
+LANG_ENGLISH        "MANY &&1 / &&2"
+LANG_GERMAN         "MANY DE &&2 / &&1"
+
+REFERENCE           GAP
+LANG_ENGLISH        "GAP [&&1] [&&3]"
+LANG_GERMAN         "GAP DE [&&3] [&&1]"
+
+// Game messages longer than 255 bytes after the translation
+REFERENCE           LONG
+LANG_ENGLISH        "LONG start &&1 | &&2 | &&3 | end of the long message"
+LANG_GERMAN         "LONG Anfang &&1 | &&2 | &&3 | Ende der langen Nachricht (äöüß)"
+
+// Over 1023 bytes after the translation: cut before the UTF-8 letter that does not fit whole. A placeholder number can be
+// in a string only once (the game's .str parser: "Illegal string format", the strings after it are not loaded).
+REFERENCE           CUT
+LANG_ENGLISH        "CUT: &&1 &&2 &&3 &&4 END"
+LANG_GERMAN         "CUT DE: &&1 &&2 &&3 &&4 ENDE"
+
+REFERENCE           FILL
+LANG_ENGLISH        "žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž"
+
+REFERENCE           MENU_LONG
+LANG_ENGLISH        "MENU_LONG &&1 waits for &&2 players. This line is long, so the autowrapped menu item breaks it into more lines."
+LANG_GERMAN         "MENU_LONG &&1 wartet auf &&2 Spieler. Diese Zeile ist lang, das umbrochene Menüelement teilt sie in mehrere Zeilen."
+
 ENDMARKER

@@ -321,6 +321,7 @@ typedef struct gentity_s
 	gentity_s *nextFree;
 } gentity_t;
 static_assert((sizeof(gentity_t) == 560));
+static_assert(offsetof(gentity_t, client) == 0x158, "gentity_t::client");
 static_assert(offsetof(gentity_t, health) == 0x194, "gentity_t::health");
 
 

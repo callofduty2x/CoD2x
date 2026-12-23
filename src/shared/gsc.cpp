@@ -8,6 +8,7 @@
 #include "gsc_http.h"
 #include "gsc_websocket.h"
 #include "gsc_player.h"
+#include "localization.h"
 #include "cod2_common.h"
 #include "cod2_script.h"
 #include "cod2_math.h"
@@ -62,6 +63,7 @@ scr_function_t scriptFunctions[] = {
 	#endif
 
 	{"stripColorCodes", gsc_player_stripColorCodes, 0},
+	{"localizedMessage", localization_localizedMessage, 0},
 
 	{"http_fetch", gsc_http_fetch, 0},
 

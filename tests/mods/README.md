@@ -8,7 +8,7 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 | `test_gsc` | GSC functions without a client: values passed between the scripts and CoD2x, player methods on a bot (automated, dedicated server) |
 | `test_killfeed` | the killfeed: extended GSC `obituary` with icons, `cg_gameMessage*` cvars |
 | `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
-| `test_language` | translations per player (`.str` with all languages), GSC `getLanguage()`, font sets `cl_fontStyle` |
+| `test_language` | translations per player (`.str` with all languages), GSC `getLanguage()`, font sets `cl_fontStyle`, localized messages with parameters (`scr_test_case p1`, `p3`, `p8`, `mixed`, `plain`, `unused`, `extra`, `bold`, `menu`), empty / undefined / array parameters (`empty_mid`, `empty_end`, `empty_all`, `undefined`, `array`, `array_mix`, `array_empty`), `localizedMessage` (`nested`, `many`, `nested_bold`, `deep`, `gap`), long game messages (`long`, `cut`), old mods (`objective`, `objective_score`: the scoreboard objective text as the stock gametypes set it), hint strings of a trigger with the key of +activate or parameters (`hint_plant`, `hint_param`, ..., automated: `tests/test_language.py`), `cod2x` |
 | `test_playercolors` | player colors of a match: teammates' names over the head and compass arrows in their match color (automated) |
 | `test_fastreload` | the fast reload fix: time between two shots of the bolt action weapons, normal and with the reload + double weapon switch trick, with the fix and as vanilla (automated) - the model of a test mod on the base |
 | `test_teammates_preview` | not a test: the screenshots of the preview of Options - Interface - Teammates - `python tests/test_teammates_preview.py` places the camera and a british bot behind the corner of a wall on mp_toujane without fog and effects (3/4 of it seen, `--measure` finds the place again), takes the x-ray variants in 5 grays right one after the other with the game time stopped (the preview interpolates each channel of the x-ray color between them, checked against other colors) and writes `ui_mp/cod2x_teammates_preview.bmp` and `src/mss32/ownerdraw_teammates_preview_scene.h` |
@@ -220,6 +220,15 @@ czech, polish, russian in one file), plain strings chosen on the server with `ge
   a language without them falls back to the language of the install.
 - The texts of the languages and the CoD4 fonts are in the CoD2x language IWD (`main/localized_CoD2x_01.iwd`). Run it with
   `+set loc_textLanguage czech`, `french`, `russian`, `hungarian`, ... In the game `F5` = `cl_fontStyle cod4`, `F6` = fonts of the game, `F7` = `cl_fontStyle arial`.
+- Two languages at once: a listen server in english (`+set developer 1` logs every game message as
+  `game message (<bytes>): <text>`) and a second game with `+set loc_textLanguage german` connected to it. The cases
+  run for the host only. `set g_cod2x 6` on the listen server shows the vanilla behaviour on both games.
+- Each `&&N` may appear only once in a `.str` string: the game rejects the string and stops reading the rest of the
+  file (the `FILL` / `CUT` strings are built for this rule).
+- Hint strings (`setHintString`) run automatically: `python tests/test_language.py` binds F to +activate, runs the
+  `hint_*` cases with g_cod2x 7 and 6 and compares the text the game draws (the debug build logs it as
+  `hint string: <text>`): a stock hint shows the key ("Hold USE [F] to plant explosives"), a hint with parameters
+  shows the parameters. Screenshots and logs: `bin/windows/mods/test/language_results/`.
 
 ## test_playercolors
 

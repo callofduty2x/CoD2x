@@ -1,6 +1,6 @@
 /*
  * Languages - the language of the player (loc_language), the language of the texts (loc_textLanguage) and the options
- * menu that sets them. The parts of this module (.str files, localized assets, sharing) are listed in
+ * menu that sets them. The parts of this module (.str files, localized assets, sharing, messages with parameters) are listed in
  * language_internal.h. Other modules of the languages:
  *   font.cpp             the fonts of the texts, the font styles (cl_fontStyle)
  *   charset.cpp          UTF-8 texts
@@ -620,4 +620,5 @@ void language_patch() {
 
     language_str_patch();
     language_assets_patch();
+    language_message_patch();
 }

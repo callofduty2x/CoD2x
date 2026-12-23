@@ -56,8 +56,10 @@ main()
 	level.test_bots = getCvarInt("scr_test_bots");
 	level.test_onPlayerSpawned = ::onPlayerSpawned;
 	level.test_onReady = ::onReady;
+	level.test_gameobject = "bombzone";	// the bomb trigger, for the hint strings
 
 	addEventListener("onStartGameType", ::onStartLanguageTest);
+	addEventListener("onConnecting", ::onConnectingLanguageTest);
 }
 
 onStartLanguageTest()
@@ -72,6 +74,10 @@ onStartLanguageTest()
 	precacheString(&"TEST_LANGUAGE_ONLY_ENGLISH");
 	precacheString(&"TEST_LANGUAGE_FONT_WESTERN");
 	precacheString(&"TEST_LANGUAGE_FONT_LANGUAGE");
+
+	precacheMenu("test_language_params");
+
+	testLog("test_language: map start g_cod2x=" + getCvar("g_cod2x"));
 
 	initPlainTexts();
 
@@ -210,6 +216,166 @@ updateBotsHud()
 
 
 /****************************************************************************************************************
+* Messages with parameters - "scr_test_case <id>" in the console of the server
+*
+* A CoD2x server gives every plain parameter its own placeholder (src/shared/localization.cpp), the CoD2x client
+* removes placeholders without a parameter and translates the localized cvars of menu items
+* (src/mss32/language_message.cpp). Vanilla: plain parameters in a row fill one placeholder.
+****************************************************************************************************************/
+
+// self = you
+paramsCases()
+{
+	self endon("disconnect");
+
+	for(;;)
+	{
+		id = waitCase();
+		testLog("test_language: case " + id);
+
+		switch(id)
+		{
+			case "p1":      iprintln(&"TEST_LANGUAGE_P1", 7); break;
+			case "p3":      iprintln(&"TEST_LANGUAGE_P3", "a", 2, "c"); break;
+			case "p8":      iprintln(&"TEST_LANGUAGE_P8", 1, 2, 3, 4, 5, 6, 7, 8); break;
+			case "mixed":   iprintln(&"TEST_LANGUAGE_MIXED", &"TEST_LANGUAGE_TEAM", self, 2, "05"); break;
+			case "plain":   iprintln("plain ", "only ", 3); break;
+			case "unused":  iprintln(&"TEST_LANGUAGE_UNUSED", "x"); break;
+			case "extra":   iprintln(&"TEST_LANGUAGE_P1", 1, 2, 3); break;
+			case "bold":    self iprintlnbold(&"TEST_LANGUAGE_P3", "a", "b", "c"); break;
+
+			// Empty parameters fill their placeholder with nothing (vanilla client: the next parameter takes it)
+			case "empty_mid":   iprintln(&"TEST_LANGUAGE_EMPTY", "", "b"); break;       // EMPTY [][b] end
+			case "empty_end":   iprintln(&"TEST_LANGUAGE_EMPTY", "a", ""); break;       // EMPTY [a][] end
+			case "empty_all":   iprintln(&"TEST_LANGUAGE_P3", "", "", ""); break;       // P3 a=[] b=[] c=[]
+
+			// Undefined parameters are left out, the elements of an array are parameters
+			case "undefined":   iprintln(&"TEST_LANGUAGE_P3", "a", undefined, "c"); break;  // P3 a=[a] b=[c] c=[]
+			case "array":
+				list = [];
+				list[0] = "a";
+				list[1] = 2;
+				list[2] = self;
+				iprintln(&"TEST_LANGUAGE_P3", list);                // P3 a=[a] b=[2] c=[<your name>]
+				break;
+			case "array_mix":
+				list = [];
+				list[0] = &"TEST_LANGUAGE_TEAM";
+				list[1] = "";
+				iprintln(&"TEST_LANGUAGE_P3", "x", list);           // P3 a=[x] b=[Allies] c=[]
+				break;
+			case "array_empty":
+				list = [];
+				iprintln(&"TEST_LANGUAGE_P3", "a", list, "c");      // P3 a=[a] b=[c] c=[]
+				break;
+
+			// Nested messages: a translated part with its own parameters is one parameter
+			case "nested":
+				iprintln(&"TEST_LANGUAGE_NESTED",
+					localizedMessage(&"TEST_LANGUAGE_PART", "a", 1),
+					localizedMessage(&"TEST_LANGUAGE_PART", &"TEST_LANGUAGE_TEAM", localizedMessage(&"TEST_LANGUAGE_PART", "x", "")),
+					"z");
+				// NESTED first={part(a,1)} second={part(Allies,part(x,))} last=z
+				break;
+			case "many":
+				iprintln(&"TEST_LANGUAGE_MANY",
+					localizedMessage(&"TEST_LANGUAGE_P8", 1, 2, 3, 4, 5, 6, 7, 8),
+					localizedMessage(&"TEST_LANGUAGE_P8", 9, 10, 11, 12, 13, 14, 15, 16));
+				// MANY P8 1-2-3-4-5-6-7-8 / P8 9-10-11-12-13-14-15-16
+				break;
+			case "nested_bold":
+				self iprintlnbold(&"TEST_LANGUAGE_P1", localizedMessage(&"TEST_LANGUAGE_PART", self, &"TEST_LANGUAGE_TEAM"));
+				break;
+			case "deep":
+				self thread deepCase();  // a script error: at most 4 levels
+				break;
+
+			// A missing placeholder number: the parameter without a placeholder goes to the end
+			case "gap":     iprintln(&"TEST_LANGUAGE_GAP", "a", "b", "c"); break;  // GAP [a] [c]b
+
+			// Longer than 255 bytes after the translation, and over 1023 bytes (cut at a whole UTF-8 letter)
+			case "long":
+				part = "0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopq";
+				iprintln(&"TEST_LANGUAGE_LONG", part, part, part);
+				break;
+			case "cut":
+				// 4 nested messages of 150 letters (300 bytes in UTF-8): over 1023 bytes, cut at a whole letter
+				fill = localizedMessage(&"TEST_LANGUAGE_FILL");
+				iprintln(&"TEST_LANGUAGE_CUT", fill, fill, fill, fill);
+				break;
+
+			case "cod2x":
+				testLog("test_language: g_cod2x=" + getCvar("g_cod2x"));
+				break;
+
+			// Hint strings of a trigger: a &&1 without a parameter is the key of +activate, put in by the game of the player
+			case "hint_plant":      self showHint(); level.hintTrigger setHintString(&"PLATFORM_HOLD_TO_PLANT_EXPLOSIVES"); break;
+			case "hint_defuse":     self showHint(); level.hintTrigger setHintString(&"PLATFORM_HOLD_TO_DEFUSE_EXPLOSIVES"); break;
+			case "hint_param":      self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_P1", 7); break;
+			case "hint_params":     self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_P3", "a", 2, "c"); break;
+			case "hint_plain":      self showHint(); level.hintTrigger setHintString("Press &&1 to buy"); break;
+			case "hint_param_key":  self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_P1", "&&1"); break;
+			case "hint_localized":  self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_P1", &"PLATFORM_HOLD_TO_USE"); break;
+			case "hint_nested":     self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_NESTED", localizedMessage(&"PLATFORM_HOLD_TO_USE"), "b", "c"); break;
+			case "hint_missing":    self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_EMPTY"); break; // EMPTY [<key>][] end
+
+			// Old mods run the same: the objective text of the scoreboard as the stock gametypes set it
+			case "objective":       self setClientCvar("cg_objectiveText", &"MP_OBJ_TEXT_NOSCORE"); break;
+			case "objective_score": self setClientCvar("cg_objectiveText", &"MP_OBJ_TEXT", 10); break;
+
+			case "menu":
+				self setClientCvar("ui_test_params", &"TEST_LANGUAGE_MENU", self, 12);
+				self setClientCvar("ui_test_unused", &"TEST_LANGUAGE_UNUSED", "x");
+				self setClientCvar("ui_test_plain", "plain value [&&1]");
+				self setClientCvar("ui_test_at", "@TEST_LANGUAGE_HELLO");
+				self setClientCvar("ui_test_bare", &"TEST_LANGUAGE_HELLO");
+				self setClientCvar("ui_test_long", &"TEST_LANGUAGE_MENU_LONG", self, 4);
+				self setClientCvar("ui_test_empty", &"TEST_LANGUAGE_EMPTY", "", "b");
+				self setClientCvar("ui_test_nested", &"TEST_LANGUAGE_P1", localizedMessage(&"TEST_LANGUAGE_PART", &"TEST_LANGUAGE_TEAM", 3));
+				self setClientCvar("ui_test_at7", "@2Cvar text with the color code @2 (green)");
+				wait 0.5;
+				self openMenu("test_language_params");
+				break;
+
+			case "closemenu":
+				self closeMenu();
+				break;
+		}
+	}
+}
+
+
+// The defuse trigger of the bomb (16x16 units, the player looks at it) in front of the player's eyes
+showHint()
+{
+	if(!isDefined(level.hintTrigger))
+		level.hintTrigger = getent("bombtrigger", "targetname");
+
+	angles = self getPlayerAngles();
+	angles = (0, angles[1], 0);
+	self setPlayerAngles(angles);
+	level.hintTrigger.origin = self.origin + (0, 0, 52) + scaleVector(anglesToForward(angles), 40);
+}
+
+// 5 levels of nested messages - a script error (at most 4)
+deepCase()
+{
+	m = localizedMessage(&"TEST_LANGUAGE_PART", "a", "b");
+	for(i = 0; i < 4; i++)
+		m = localizedMessage(&"TEST_LANGUAGE_PART", m, i);
+	iprintln(&"TEST_LANGUAGE_P1", m);
+	testLog("test_language: deep not stopped");
+}
+
+// The protocol the server and its scripts read while a player connects (on a listen server also while its own
+// client connects - the client must not reset it)
+onConnectingLanguageTest(firstTime)
+{
+	testLog("test_language: connecting " + self.name + " g_cod2x=" + getCvar("g_cod2x"));
+}
+
+
+/****************************************************************************************************************
 * Players and bots
 ****************************************************************************************************************/
 
@@ -239,6 +405,10 @@ onReady()
 	self endon("disconnect");
 
 	self createHud();
+
+	// The cases run for you (the host), not for a second client connected to the listen server
+	if(self == getHuman())
+		self thread paramsCases();
 
 	// Localized message with an argument: every player sees it in his language, &&1 is the name of the player
 	iprintln(&"TEST_LANGUAGE_WELCOME", self);

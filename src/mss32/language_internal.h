@@ -6,6 +6,7 @@
 //   language_str.cpp     the .str files: only the language of the player, UTF-8 files
 //   language_assets.cpp  the localized assets: English fallback, CoD2x language IWD, locked localized IWDs
 //   language_share.cpp   sharing of the language files of the installs
+//   language_message.cpp localized messages of the server with parameters: unused placeholders, menu cvar texts
 
 
 // language.cpp
@@ -47,5 +48,10 @@ void language_assets_patch();
 // language_share.cpp
 
 void language_share_frame();
+
+
+// language_message.cpp
+
+void language_message_patch();
 
 #endif

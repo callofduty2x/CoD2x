@@ -71,6 +71,7 @@
 #include "../shared/common.h"
 #include "../shared/server.h"
 #include "../shared/player_name.h"
+#include "../shared/localization.h"
 #include "../shared/dvar.h"
 #include "../shared/game.h"
 #include "../shared/animation.h"
@@ -454,7 +455,7 @@ bool hook_patch() {
     charset_patch();
     chat_patch();
     editfield_patch();
-    language_patch();   // also language_str and language_assets
+    language_patch();   // also language_str, language_assets and language_message
     font_patch();
     radar_patch();
     lagometer_patch();
@@ -469,6 +470,7 @@ bool hook_patch() {
     common_patch();
     server_patch();
     player_name_patch();
+    localization_patch();
     game_patch();
     dvar_patch();
     animation_patch();

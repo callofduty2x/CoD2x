@@ -20,6 +20,89 @@ typedef void (*xfunction_t)();
 typedef void (*xmethod_t)(scr_entref_t);
 
 
+// Types of the values of the script VM (VariableValue::type, scrVariable_t::status & VAR_MASK)
+enum scrVarType_e
+{
+	VAR_UNDEFINED = 0,
+	VAR_POINTER = 1,       // an object, scrVarGlob[u.pointerValue].status & VAR_MASK is its type (VAR_ENTITY, VAR_ARRAY, ...)
+	VAR_STRING = 2,
+	VAR_ISTRING = 3,       // localized string &"KEY"
+	VAR_VECTOR = 4,
+	VAR_FLOAT = 5,
+	VAR_INTEGER = 6,
+	VAR_ENTITY = 0x15,     // object types
+	VAR_ARRAY = 0x16,
+};
+#define VAR_MASK 0x1f
+
+// A value of the script VM: a parameter on the stack (scrVmPub_top) or the value of a variable
+typedef struct VariableValue_s
+{
+	union {
+		int intValue;
+		float floatValue;
+		unsigned int stringValue;   // SL_ConvertToString
+		const float* vectorValue;
+		unsigned int pointerValue;  // index of scrVarGlob
+	} u;
+	int type;                       // scrVarType_e
+} VariableValue;
+static_assert(sizeof(VariableValue) == 8);
+
+// A variable or object of the script VM (scrVarGlob). The hash slot of the same index holds in 'id' the index of the
+// variable that is stored in it (FindArrayVariable).
+typedef struct scrVariable_s
+{
+	uint16_t id;                    // 0x00 hash slot: the index of the variable in this slot
+	uint16_t pad;
+	union {                         // 0x04 the value of a variable (VariableValue::u)
+		int intValue;
+		float floatValue;
+		unsigned int stringValue;
+		const float* vectorValue;
+		unsigned int pointerValue;
+		struct {
+			uint16_t refCount;
+			uint16_t size;          // 0x06 array: number of elements (GetArraySize); entity: entity number
+		} o;
+	} u;
+	uint32_t status;                // 0x08 type (& VAR_MASK), 0x60: 0x40 = in use, name (>> 8): entity: class number; array
+	                                //      element: (index + 0x800000) & 0xffffff
+	uint16_t nextSibling;           // 0x0c the next variable in the hash chain
+	uint16_t field_e;
+} scrVariable_t;
+static_assert(sizeof(scrVariable_t) == 16);
+
+#define scrVarGlob              ((scrVariable_t*)ADDR(0x00e08f00, 0x08297500))
+#define scrVmPub_top            (*(VariableValue**)ADDR(0x00f4b910, 0x083d8a90))    // the last parameter of the called function
+#define scrVmPub_outparamcount  (*(unsigned int*)ADDR(0x00f4b91c, 0x083d8a9c))      // number of parameters of the called function
+#define scrVarPub_error_index   (*(int*)ADDR(0x00f08f9c, 0x08397514))               // 1-based parameter of the next script error
+
+// The variable of an array element with an integer index, 0 if the array has no such element. Inlined in the Windows
+// build, a port of the Mac build (FindArrayVariable / FindVariableIndexInternal).
+inline unsigned int FindArrayVariable(unsigned int parentId, int index)
+{
+	unsigned int name = ((unsigned int)index + 0x800000) & 0xffffff;
+	unsigned int hash = (unsigned short)((parentId + name) % 0xfffd + 1);
+	scrVariable_t* slot = &scrVarGlob[hash];
+	scrVariable_t* entry = &scrVarGlob[slot->id];
+
+	if ((entry->status & 0x60) != 0x40)
+		return 0;
+	if (name == entry->status >> 8)
+		return slot->id;
+
+	unsigned int guard = 0;
+	for (unsigned int next = entry->nextSibling; &scrVarGlob[next] != slot && guard < 0x10000; guard++) {
+		entry = &scrVarGlob[scrVarGlob[next].id];
+		if (name == entry->status >> 8)
+			return scrVarGlob[next].id;
+		next = entry->nextSibling;
+	}
+	return 0;
+}
+
+
 typedef struct callback_s
 {
 	int *variable;
@@ -186,6 +269,14 @@ inline const char* Scr_GetString(unsigned int param)
 	ASM_CALL(RETURN(ret), ADDR(0x00482ff0, 0x08084bb2), WL(0, 1), WL(EAX, PUSH)(param));
 	return ret;
 }
+// Sets the parameter of the next script error (1-based in the message) and raises the error
+// (Linux 0808545c, inlined in the Windows build)
+inline void Scr_ParamError(unsigned int param, const char* error)
+{
+	scrVarPub_error_index = param + 1;
+	Scr_Error(error);
+}
+
 // Get value of passed parameter at index, e.g. testFunc(&"test")
 inline const char* Scr_GetLocalizedString(unsigned int param)
 {

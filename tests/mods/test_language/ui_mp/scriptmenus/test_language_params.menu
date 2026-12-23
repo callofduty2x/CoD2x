@@ -1,0 +1,80 @@
+#include "ui_mp/menudef.h"
+
+// CoD2x test mod - menu items that show a cvar set by setClientCvar (scr_test_case menu, test_language.gsc).
+// A localized message with parameters is translated by CoD2x (language_message.cpp), a plain value is drawn as it is.
+
+#define PARAMS_LINE(y, cvar) \
+itemDef \
+{ \
+	visible			1 \
+	rect			20 y 600 20 0 0 \
+	forecolor		1 1 1 1 \
+	dvar			cvar \
+	textfont		UI_FONT_NORMAL \
+	textscale		0.3 \
+	textstyle		ITEM_TEXTSTYLE_SHADOWED \
+	textaligny		16 \
+	decoration \
+}
+
+{
+	menuDef
+	{
+		name			"test_language_params"
+		fullscreen		0
+		rect			0 0 640 480
+		style			WINDOW_STYLE_EMPTY
+
+		onEsc
+		{
+			close test_language_params;
+		}
+
+		itemDef
+		{
+			style			WINDOW_STYLE_FILLED
+			rect			0 40 640 360
+			backcolor		0 0 0 0.8
+			visible			1
+			decoration
+		}
+
+		PARAMS_LINE(50,  "ui_test_params")      // &"TEST_LANGUAGE_MENU", self, 12
+		PARAMS_LINE(75,  "ui_test_unused")      // &"TEST_LANGUAGE_UNUSED", "x"
+		PARAMS_LINE(100, "ui_test_plain")       // "plain value [&&1]"
+		PARAMS_LINE(125, "ui_test_at")          // "@TEST_LANGUAGE_HELLO" (vanilla: translated by the menu)
+		PARAMS_LINE(150, "ui_test_bare")        // &"TEST_LANGUAGE_HELLO" without parameters (vanilla: the bare key)
+		PARAMS_LINE(300, "ui_test_empty")       // &"TEST_LANGUAGE_EMPTY", "", "b"
+		PARAMS_LINE(325, "ui_test_nested")      // &"TEST_LANGUAGE_P1", localizedMessage(...)
+		PARAMS_LINE(350, "ui_test_at7")         // "@2Cvar text..." - "@" and a digit is a color code, not a key
+
+		// Static text that starts with a color code "@3" (not a key)
+		itemDef
+		{
+			visible			1
+			rect			20 375 600 20 0 0
+			forecolor		1 1 1 1
+			text			"@3Static text with the color code @3 (light)"
+			textfont		UI_FONT_NORMAL
+			textscale		0.3
+			textstyle		ITEM_TEXTSTYLE_SHADOWED
+			textaligny		16
+			decoration
+		}
+
+		// Long text, wrapped by the item (Item_Text_AutoWrapped_Paint measures the translated text)
+		itemDef
+		{
+			visible			1
+			rect			20 180 300 110 0 0
+			forecolor		1 1 0.6 1
+			dvar			"ui_test_long"
+			textfont		UI_FONT_NORMAL
+			textscale		0.3
+			textstyle		ITEM_TEXTSTYLE_SHADOWED
+			textaligny		16
+			autowrapped
+			decoration
+		}
+	}
+}

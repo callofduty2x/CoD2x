@@ -349,6 +349,34 @@ inline void CG_GameMessage(const char* msg) {
     ASM_CALL(RETURN_VOID, 0x004bf650, 0, ECX(msg));
 }
 
+// Prints a line to the bold game messages of this client (the center of the screen, like iprintlnbold / server command
+// 'g'), split at '\n'. Only while in game (cgame loaded).
+// 004bf770    void CG_BoldGameMessage(char* msg @ ecx)
+inline void CG_BoldGameMessage(const char* msg) {
+    ASM_CALL(RETURN_VOID, 0x004bf770, 0, ECX(msg));
+}
+
+// The text of a localization reference ("EXE_DISCONNECTED") in the language of the game, NULL if it is not found.
+// The text is in the string table. Called only with loc_translate on and a reference of 2+ characters.
+// 004ad2a0    char* SEH_StringEd_GetString(char* pszReference @ eax)
+inline const char* SEH_StringEd_GetString(const char* pszReference) {
+    ASM_CALL_RETURN(const char*, 0x004ad2a0, 0, EAX(pszReference));
+}
+
+// Updates the table of the keys bound to the commands the texts can show ("[{+attack}]"), before
+// CL_GetKeyBindingLocalizedString. Name unknown (Binary Ninja name).
+// 00540310    void sub_540310()
+inline void sub_540310() {
+    ASM_CALL(RETURN_VOID, 0x00540310, 0);
+}
+
+// The names of the keys bound to the command ("+attack") in the language of the game into keyBinding (256 bytes):
+// "MOUSE1", "MOUSE1 or F" for two keys, the text of KEY_UNBOUND for none. Returns the number of the keys.
+// 005406b0    int32_t CL_GetKeyBindingLocalizedString(char* command @ ecx, char* keyBinding @ esi)
+inline int32_t CL_GetKeyBindingLocalizedString(const char* command, char* keyBinding) {
+    ASM_CALL_RETURN(int32_t, 0x005406b0, 0, ECX(command), ESI(keyBinding));
+}
+
 // Returns white with the alpha of a fade out: 1 until the last fadeMsec of totalMsec after startMsec, then down to 0.
 // Returns NULL when totalMsec is over or startMsec is 0. The color is a static buffer.
 // 004c2860    float* CG_FadeColor(int32_t startMsec @ edx, int32_t totalMsec @ ecx, int32_t fadeMsec)
