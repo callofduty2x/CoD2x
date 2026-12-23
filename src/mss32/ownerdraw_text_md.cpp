@@ -68,6 +68,7 @@
 
 #include "shared.h"
 #include "../shared/cod2_shared.h"
+#include "../shared/cod2_cmd.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_math.h"
 #include "ownerdraw_web_image.h"
@@ -304,8 +305,33 @@ void ownerdraw_text_md_draw(textMd_t* view, const ownerDraw_t& draw, float backg
     }
 }
 
+// True if the target of a link is the address of a game server, "1.2.3.4" or "1.2.3.4:28960". Nothing else is accepted:
+// the address becomes a part of a console command.
+static bool ownerdraw_text_md_isServerAddress(const char* url)
+{
+    unsigned int octets[4], port;
+    int length = 0;
+
+    if (strspn(url, "0123456789.:") != strlen(url))
+        return false;
+    if (sscanf(url, "%3u.%3u.%3u.%3u%n", &octets[0], &octets[1], &octets[2], &octets[3], &length) != 4)
+        return false;
+    for (unsigned int octet : octets) {
+        if (octet > 255)
+            return false;
+    }
+
+    // Port, the engine uses 28960 without it
+    url += length;
+    if (!url[0])
+        return true;
+    length = 0;
+    return sscanf(url, ":%5u%n", &port, &length) == 1 && !url[length] && port > 0 && port <= 65535;
+}
+
 // Left mouse button was pressed over the view: takes the thumb of the scrollbar, scrolls by a page (click above or
-// under the thumb) or opens the link under the cursor in the web browser. Returns true if the click was used.
+// under the thumb) or opens the link under the cursor - a web page in the web browser, in the texts of CoD2x also a game
+// server (the game connects to it). Returns true if the click was used.
 static bool ownerdraw_text_md_click(textMd_t* view, float x, float y)
 {
     if (view->track.w > 0.0f && view->track.contains(x, y)) {
@@ -326,6 +352,13 @@ static bool ownerdraw_text_md_click(textMd_t* view, float x, float y)
 
     // Run the action script of the menu item, like a click on a button (plays the sound "mouse_click")
     Item_RunScript(ui_displayContext, view->item, view->item->action);
+
+    // [text](1.2.3.4:28960)
+    if (view->trusted && ownerdraw_text_md_isServerAddress(url)) {
+        Com_Printf("Connecting to %s\n", url);
+        Cbuf_AddText(("connect " + std::string(url) + "\n").c_str());
+        return true;
+    }
 
     // Only web pages, the url is passed to the system
     if (!ownerdraw_web_image_isWebUrl(url)) {

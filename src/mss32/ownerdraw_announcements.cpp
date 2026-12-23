@@ -3,7 +3,9 @@
  * background. The master server sends them in the response of the update check (arrays "announcements" and
  * "events" of POST /api/updater/check, see shared/updater_https.cpp), the updater gives them to
  * ownerdraw_announcements_setContent. An item has a title, dates, a picture, a markdown text and a link (see markdown.cpp for
- * the supported markdown).
+ * the supported markdown). A link in the text can also be the address of a game server, [Play now](1.2.3.4:28960): a click
+ * connects the game to it. The items are shown in the order they were sent in. An announcement sent without
+ * "publishedAt" has no date.
  *
  * The rect of the menu item has two parts with their own background:
  *   - the events at the bottom (ANNOUNCEMENTS_EVENTS_FRACTION of the height), one at a time. After a while the
