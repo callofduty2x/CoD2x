@@ -22,6 +22,7 @@ dvar_t* cl_hideServerIp;
 bool cgame_hideServerIp = false; // cl_hideServerIp or sv_hideServerIp of the connected server, updated every frame
 
 int cgame_clientStateLast = -1;
+static bool cgame_serverRunningLast = false;    // sv_running of the last frame (a local server)
 bool cgame_demoPlayingLast = false;
 int cgame_developerLast = 0;
 
@@ -135,10 +136,15 @@ void cgame_frame() {
 
 
     // Player disconnected from the server, reset the cvar
-    if (g_cod2x->value.integer > 0 && clientState != cgame_clientStateLast && clientState <= CLIENT_STATE_CONNECTED) {
+    // A local server (listen server) keeps its protocol while it runs: the cvar is shared, the server and its scripts read
+    // it also while its own client connects (SV_SpawnServer sets it before). It is reset when the server stops.
+    bool serverRunning = sv_running && sv_running->value.boolean;
+    if (g_cod2x->value.integer > 0 && clientState <= CLIENT_STATE_CONNECTED && !serverRunning &&
+        (clientState != cgame_clientStateLast || cgame_serverRunningLast)) {
         Dvar_SetInt(g_cod2x, 0);
         g_cod2x->modified = true;
     }
+    cgame_serverRunningLast = serverRunning;
     // Player just connected to 1.3 server (g_cod2x == 0)
     // Set the cvar modified so the text is printed in the console again below
     if (g_cod2x->value.integer == 0 && clientState != cgame_clientStateLast && clientState == CLIENT_STATE_ACTIVE && cgame_clientStateLast <= CLIENT_STATE_PRIMED) {
