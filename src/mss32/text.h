@@ -13,6 +13,9 @@ void text_setLiteral(bool literal);
 #define TEXT_RESTORE_CODES_SIZE 16
 void text_getRestoreCodes(const char* before, const char* inserted, char out[TEXT_RESTORE_CODES_SIZE]);
 
+// The codes that are on at the end of the text, to continue it in the same style (wrapped lines), "" if none
+void text_getEndCodes(const char* text, char out[TEXT_RESTORE_CODES_SIZE]);
+
 // True if the CoD2x codes and name rules are used: in the menus and on a server since 1.4.7.x (older servers: vanilla)
 bool text_usesCoD2xCodes();
 

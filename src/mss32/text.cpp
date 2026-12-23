@@ -335,7 +335,7 @@ static void text_codesApply(textCodes_t* codes, const char* text, bool vanillaOn
         char code;
         int codeLen = text_parseCode(p, &code);
         if (!codeLen) {
-            p++;
+            p += charset_getCharLength(p); // the second byte of a double-byte character can be '^' or '@'
             continue;
         }
         bool skipped = vanillaOnly && p[0] != '^';
@@ -364,6 +364,43 @@ static void text_codesApply(textCodes_t* codes, const char* text, bool vanillaOn
     }
 }
 
+// Writes the codes that turn on the state (from the default one), returns their length.
+static int text_codesWrite(const textCodes_t* codes, char* out)
+{
+    int len = 0;
+    if (codes->backgroundColor) {
+        text_colorCodeToString(codes->backgroundColor, out + len);
+        len += 2;
+        out[len++] = '&';
+        out[len++] = '_';
+    }
+    if (codes->color != '7') {
+        text_colorCodeToString(codes->color, out + len);
+        len += 2;
+    }
+    if (codes->font != '-') {
+        out[len++] = '@';
+        out[len++] = codes->font;
+    }
+    if (codes->rainbow) {
+        out[len++] = '$';
+        out[len++] = '*';
+    }
+    out[len] = '\0';
+    return len;
+}
+
+/**
+ * The codes that are on at the end of the text, "" if none. Put in front of the rest of a text that is drawn in parts
+ * (wrapped lines), so it continues in the same style:  "^3The voice chat"  ->  "^3"
+ */
+void text_getEndCodes(const char* text, char out[TEXT_RESTORE_CODES_SIZE])
+{
+    textCodes_t codes = text_codesDefault;
+    text_codesApply(&codes, text, false);
+    text_codesWrite(&codes, out);
+}
+
 /**
  * The codes to put behind a text that was inserted into another text, so its CoD2x codes (colors "$1", fonts, rainbow,
  * background) end with it: the text continues as if the inserted text had only its vanilla "^N" codes. These work on
@@ -387,28 +424,9 @@ void text_getRestoreCodes(const char* before, const char* inserted, char out[TEX
         return;
 
     // "^7" ends everything, then what the text had is turned on again
-    int len = 0;
-    out[len++] = '^';
-    out[len++] = '7';
-    if (wanted.backgroundColor) {
-        text_colorCodeToString(wanted.backgroundColor, out + len);
-        len += 2;
-        out[len++] = '&';
-        out[len++] = '_';
-    }
-    if (wanted.color != '7') {
-        text_colorCodeToString(wanted.color, out + len);
-        len += 2;
-    }
-    if (wanted.font != '-') {
-        out[len++] = '@';
-        out[len++] = wanted.font;
-    }
-    if (wanted.rainbow) {
-        out[len++] = '$';
-        out[len++] = '*';
-    }
-    out[len] = '\0';
+    out[0] = '^';
+    out[1] = '7';
+    text_codesWrite(&wanted, out + 2);
 }
 
 // Color of a color code. "^7" is the base color of the text, every color keeps its alpha.

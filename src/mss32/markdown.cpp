@@ -19,7 +19,8 @@
  *   **bold**   __underline__   ~~strike~~   *emphasis* (color, there is no italic font)   `code`
  *   [text](url) link (colored and underlined)   \* escaped character
  *   The rectangles of the drawn links are returned to the caller, which handles the clicks.
- *   The CoD2x text codes (^1, $5, ...) work too, see text.cpp.
+ *   The CoD2x text codes (^1, $5, ...) work too, see text.cpp. They are on up to the end of the block, also in its next
+ *   lines; links, emphasis and `code` keep their own color, codes inside them end with them.
  *
  * The text is in UTF-8 and stays UTF-8 for the unified fonts; for the fonts of the asian languages and thai it is converted
  * to their code page, or already is in it (the localized strings, texts of mods), see markdown_toGameText.
@@ -44,6 +45,7 @@
 #include "drawing.h"
 #include "language.h"
 #include "renderer.h"
+#include "text.h"
 
 
 #define MARKDOWN_MAX_BLOCKS         512
@@ -710,6 +712,15 @@ static int markdown_fitLength(const char* text, int length, fontHandle_t* font, 
     return ends[low];
 }
 
+// Moves the text codes that are on (codes) behind the first length bytes of the text
+static void markdown_continueCodes(char codes[TEXT_RESTORE_CODES_SIZE], const char* text, int length)
+{
+    static std::string before;
+    before.assign(codes);
+    before.append(text, (size_t)length);
+    text_getEndCodes(before.c_str(), codes);
+}
+
 // Draws the words wrapped into lines between x and the right edge, each line starts at x.
 // extraFlags is added to the style of every word.
 static void markdown_drawWords(markdownDraw_t* draw, const std::vector<markdownWord_t>& words, float x, float scale, int extraFlags, const float* color)
@@ -723,6 +734,7 @@ static void markdown_drawWords(markdownDraw_t* draw, const std::vector<markdownW
         bool spaceBefore;
         bool breakBefore;
         float width;
+        char codes[TEXT_RESTORE_CODES_SIZE];    // text codes that are on in front of it
     };
 
     fontHandle_t* regularFont = UI_GetFontHandle(0, scale);
@@ -739,9 +751,30 @@ static void markdown_drawWords(markdownDraw_t* draw, const std::vector<markdownW
     static std::vector<piece_t> pieces;
     static std::string run;
     pieces.clear();
+
+    // Every line and every run of a style is drawn as its own text, so the text codes ("^3") that are on are put in
+    // front of it. A link, emphasis and `code` have a color of their own: they start without codes and theirs end with them.
+    const int ownColorFlags = MARKDOWN_LINK | MARKDOWN_CODE | MARKDOWN_ITALIC;
+    char textCodes[TEXT_RESTORE_CODES_SIZE] = "";
+    char ownCodes[TEXT_RESTORE_CODES_SIZE] = "";
+    const markdownWord_t* previous = NULL;
+
+    auto measure = [&](const piece_t& piece, fontHandle_t* font) {
+        if (!piece.codes[0])
+            return markdown_textWidth(piece.text, piece.length, font, scale);
+        run.assign(piece.codes);
+        run.append(piece.text, piece.length);
+        return markdown_textWidth(run.c_str(), 0, font, scale);
+    };
+
     for (const markdownWord_t& word : words) {
         if (word.text.empty())
             continue;
+
+        if (!previous || previous->flags != word.flags || previous->link != word.link)
+            ownCodes[0] = '\0';
+        previous = &word;
+        char* codes = (word.flags & ownColorFlags) ? ownCodes : textCodes;
 
         piece_t piece;
         piece.text = word.text.c_str();
@@ -752,7 +785,8 @@ static void markdown_drawWords(markdownDraw_t* draw, const std::vector<markdownW
         piece.breakBefore = word.breakBefore;
 
         fontHandle_t* font = markdown_getFont(piece.flags, regularFont);
-        piece.width = markdown_textWidth(piece.text, piece.length, font, scale);
+        memcpy(piece.codes, codes, sizeof(piece.codes));
+        piece.width = measure(piece, font);
 
         while (piece.width > maxWidth && piece.length > 1) {
             int fit = markdown_fitLength(piece.text, piece.length, font, scale, maxWidth);
@@ -761,16 +795,19 @@ static void markdown_drawWords(markdownDraw_t* draw, const std::vector<markdownW
 
             piece_t head = piece;
             head.length = fit;
-            head.width = markdown_textWidth(head.text, head.length, font, scale);
+            head.width = measure(head, font);
             pieces.push_back(head);
+            markdown_continueCodes(codes, head.text, head.length);
 
             piece.text += fit;
             piece.length -= fit;
             piece.spaceBefore = false;
             piece.breakBefore = false;
-            piece.width = markdown_textWidth(piece.text, piece.length, font, scale);
+            memcpy(piece.codes, codes, sizeof(piece.codes));
+            piece.width = measure(piece, font);
         }
         pieces.push_back(piece);
+        markdown_continueCodes(codes, piece.text, piece.length);
     }
 
     for (size_t i = 0; i < pieces.size(); ) {
@@ -799,7 +836,8 @@ static void markdown_drawWords(markdownDraw_t* draw, const std::vector<markdownW
             int flags = pieces[k].flags;
             const std::string* link = pieces[k].link;
 
-            run.assign(pieces[k].text, pieces[k].length);
+            run.assign(pieces[k].codes);
+            run.append(pieces[k].text, pieces[k].length);
             size_t last = k;
             while (last + 1 < i && pieces[last + 1].flags == flags && *pieces[last + 1].link == *link) {
                 last++;
