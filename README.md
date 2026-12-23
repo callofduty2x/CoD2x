@@ -159,8 +159,10 @@ It focuses on fixing bugs and adding new features to the game.
   - automatically enabled when the match data contains `"hideServerIp": true`, restored when the match ends
 - New client cvar `cl_hideServerIp` for streaming - hides the server IP address on the scoreboard on any server and masks IP addresses in all texts on screen (console, menus, `/connect` while typing) - `connect 94.199.215.103:10405; password abc` is shown as `connect **.***.***.***:*****; password abc`
   - the server enforces the same with `sv_hideServerIp` while the client is connected, no matter the client setting
-- Search field in the server browser (menu Join Server) - shows only servers with the text in the hostname or the map name (`mp_farmhouse` or `Beltot`), the list updates while typing, upper / lower case and color codes are ignored
-  - cvar `ui_browserFilterText` holds the search text
+- Search in Join Server matches the hostname, map name (`mp_farmhouse` or `Beltot`), game type, mod folder and IP address with port. Each word must match somewhere, so `toujane tdm` can match the map and game type together. Results update while typing and ignore case and color codes.
+  - Click the player and ping controls to set a minimum player count and maximum ping in milliseconds. The player count follows the Players column as bot counts arrive. A ping limit hides servers that have not answered yet.
+  - The number next to the title counts the matching servers. Click **X** to clear the search and both limits. The existing game filters still apply.
+  - `ui_browserFilterText` holds the search text. `ui_browserMinPlayers` and `ui_browserMaxPing` default to `0` (no limit).
 - Server names in the server browser are shown whole, as much as fits into the column (vanilla cuts them to 19 bytes, color codes included), in the right letters for UTF-8, Cyrillic and Central European names
 - Bots are counted separately in the server browser, like on [master.cod2x.me](https://master.cod2x.me/): `8 (12) / 64` is 8 players and 12 bots; the list is sorted by the players without the bots
 - Menu Demos in the main menu - list of the recorded demos from `main/demos` and from the folders of mods, also in subfolders, the newest first: name, map, player who recorded it, server, date and length
