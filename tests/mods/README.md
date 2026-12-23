@@ -181,6 +181,9 @@ cg_gameMessageWidth 20                          the victim goes to the next line
 name "^1Very^2Long^3Player^4Name^5With^6Colors"  long names with "e16" (scr_test_case e16)
 ```
 
+`python tests/test_noprint.py` runs this mod with `+set cl_noprint 1`: the game starts and nothing is printed, with
+`cl_noprint 0` the game messages and the killfeed show again (automated).
+
 ## test_match
 
 The match system (`src/shared/match.cpp`, GSC functions in `gsc_match.cpp`) on a dedicated server, run automatically:

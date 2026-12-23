@@ -321,6 +321,7 @@ void hook_CL_Init() {
         ASM_CALL(RETURN_VOID, 0x00410a10);
     }
 
+    console_setup(); // before the first frame, the prints did not set up the console with cl_noprint 1
     text_frame(); // the renderer is loaded, draw the loading screen with CoD2x text codes
 
     logger_add("CL_Init finished.");

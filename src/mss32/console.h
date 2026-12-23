@@ -10,6 +10,7 @@
 size_t console_getLogs(char* buf, size_t bufSize);
 
 void console_init();
+void console_setup();
 void console_patch();
 
 #endif // CONSOLE_H

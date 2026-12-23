@@ -6,6 +6,7 @@
 
 #include "shared.h"
 #include "cod2_shared.h"
+#include "../shared/cod2_client.h"
 
 
 #define S_WCD_HWNDBUFFER_ADDR (*((HWND*)0x00D76AFC))
@@ -291,6 +292,16 @@ size_t console_getLogs(char* buf, size_t bufSize) {
 
 /** Called only once on game start after common initialisation. */
 void console_init() {
+}
+
+/**
+ * Called after the original CL_Init, before the first frame. The engine sets up the console in the first print, but with
+ * cl_noprint 1 every print returns before that and the first SCR_UpdateFrame crashed on the missing message windows.
+ */
+void console_setup() {
+    if (!con_initialized) {
+        Con_OneTimeInit();
+    }
 }
 
 /** Called before the entry point is called. Installs memory patches. */

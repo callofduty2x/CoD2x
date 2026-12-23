@@ -96,7 +96,6 @@ static bool text_literal = false;
 #define cl_consoleBufferSize           (*((uint32_t*)0x00601794))
 #define cl_consoleTotalBuffers         (*((int32_t*)0x00601798))
 #define cl_noprint                     (*((dvar_t**)0x0096b628))
-#define con_initialized                (*((int32_t*)0x005e1780))
 #define con_gamemessagetime            (*((dvar_t**)0x005e1334))
 #define notify_buffer                  (*((void**)0x006017b0)) // message windows, the first one is the game messages
 

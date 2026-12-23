@@ -401,7 +401,11 @@ inline void CG_DrawDisconnect() {
     ASM_CALL(RETURN_VOID, 0x004c7ac0);
 }
 
-// Allocates the console buffers and message windows, called by the first print when the console is not initialized yet.
+// 1 after Con_OneTimeInit
+#define con_initialized (*((int32_t*)0x005e1780))
+
+// Registers the con_* cvars, sets up the message windows (notify_buffer) and the size of the console buffer. The original calls it
+// only from the first print that is not hidden by cl_noprint, CoD2x at the latest after CL_Init (console_setup).
 // 004044a0    int32_t Con_OneTimeInit()
 inline void Con_OneTimeInit() {
     ASM_CALL(RETURN_VOID, 0x004044a0, 0);
