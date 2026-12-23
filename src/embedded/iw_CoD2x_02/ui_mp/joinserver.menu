@@ -67,11 +67,11 @@
 		itemDef
 		{
 			type			ITEM_TYPE_TEXT
-			origin			HEADER_ORIGIN
+			origin			10 16
 			forecolor		1 1 1 1
 			text			"@MENU_JOIN_SERVER"
 			textfont		UI_FONT_NORMAL
-			textscale		HEADER_SIZE
+			textscale		.32
 			visible			1
 			decoration
 		}
@@ -145,14 +145,30 @@
 			mouseExit { hide message_typefilter }
 		}
 	
-		// CoD2x: server search (filters by hostname or map name, see server_browser.cpp)
+		// CoD2x: search and limits on players and ping (see server_browser.cpp)
+		itemDef
+		{
+			name searchcount
+			type ITEM_TYPE_TEXT
+			dvar "ui_browserResultCount"
+			rect 210 3 0 15
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			forecolor 1 1 1 1
+			visible 1
+			decoration
+		}
+
 		itemDef 
 		{
 			name searchfield
 			type ITEM_TYPE_EDITFIELD
 			text "@COD2X_SEARCH"
 			dvar "ui_browserFilterText"
-			maxChars 32
+			maxChars 63
 			maxPaintChars 18
 			rect 10 20 185 15
 			textalign ITEM_ALIGN_LEFT
@@ -190,7 +206,51 @@
 			forecolor 1 1 1 1
 			visible 1 
 			mouseenter { play "mouse_over" }
-			action { play "mouse_click" ; setdvar ui_browserFilterText "" }
+			action { play "mouse_click" ; setdvar ui_browserFilterText "" ; setdvar ui_browserMinPlayers "0" ; setdvar ui_browserMaxPing "0" }
+		}
+
+		itemDef
+		{
+			name minplayers
+			type ITEM_TYPE_MULTI
+			text "@MENU_NUMPLAYERS"
+			dvar "ui_browserMinPlayers"
+			dvarFloatList { "@MENU_ALL" 0 "1+" 1 "2+" 2 "4+" 4 "6+" 6 "8+" 8 "10+" 10 "12+" 12 "16+" 16 "20+" 20 "24+" 24 "32+" 32 }
+			rect 10 39 106 17
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale .23
+			style WINDOW_STYLE_FILLED
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" }
+		}
+
+		itemDef
+		{
+			name maxping
+			type ITEM_TYPE_MULTI
+			text "@MENU_PING"
+			dvar "ui_browserMaxPing"
+			dvarFloatList { "@MENU_ALL" 0 "<= 30" 30 "<= 50" 50 "<= 75" 75 "<= 100" 100 "<= 125" 125 "<= 150" 150 "<= 200" 200 "<= 250" 250 "<= 300" 300 }
+			rect 118 39 92 17
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale .23
+			style WINDOW_STYLE_FILLED
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" }
 		}
 
 		itemDef 

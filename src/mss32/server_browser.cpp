@@ -2,12 +2,12 @@
  * Server browser (menu Join Server, ui_mp/joinserver.menu of iw_CoD2x_02): search and the names of the servers.
  *
  * Search
- * The search text is in the cvar ui_browserFilterText. The list shows only servers with the text in the hostname, in the
- * map name ("mp_farmhouse") or in the map name the list shows ("Beltot, France"). Upper / lower case and text codes are
- * ignored. The search is applied after the filters of the game (full, empty, gametype, ...).
+ * Each word of ui_browserFilterText must match the hostname, map ("mp_farmhouse" or "Beltot, France"), game type,
+ * mod or address. Upper / lower case and text codes are ignored. The search and the limits on players and ping are
+ * applied after the filters of the game (full, empty, gametype, ...).
  *
  * UI_BuildServerDisplayList adds every server that passed the filters of the game by UI_BinaryServerInsertion - the hook
- * skips the others. When the text changes, the list is built again from the servers the client already knows.
+ * skips the others. When a filter changes, the list is built again from the servers the client already knows.
  *
  * The list is built again also when the source changes (Local, Internet, Favorites). Vanilla UI_NetSource_HandleKey
  * (00533ca0) builds it before it sets the new source and for Internet not again. The list is then built again only if
@@ -37,8 +37,10 @@
 #include <string.h>
 #include <wchar.h>
 #include <algorithm>
+#include <sstream>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include "shared.h"
 #include "charset.h"
@@ -61,6 +63,10 @@
 #define STATUS_ATTEMPTS             3
 
 static dvar_t* ui_browserFilterText;
+static dvar_t* ui_browserMinPlayers;
+static dvar_t* ui_browserMaxPing;
+static dvar_t* ui_browserResultCount;
+static std::vector<std::wstring> server_browser_terms;
 
 // What serverInfo_t does not have
 struct serverDetails_t {
@@ -366,7 +372,9 @@ static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
 {
     // CoD2x: the servers told their players after they were sorted by them
     static int sortTime = 0;
-    if (server_browser_playersChanged && item->special == FEEDER_SERVERS && com_frameTime - sortTime > 500) {
+    // With a player limit, server_browser_frame needs the change to rebuild the list first.
+    if (server_browser_playersChanged && item->special == FEEDER_SERVERS && !ui_browserMinPlayers->value.integer &&
+        com_frameTime - sortTime > 500) {
         server_browser_playersChanged = false;
         sortTime = com_frameTime;
         server_browser_sort();
@@ -483,21 +491,59 @@ bool server_browser_contains(const char* text, const wchar_t* filter)
     return wcsstr(normalized, filter) != NULL;
 }
 
-/** True if the server of the current list (ui_netSource) matches the search text. */
-static bool server_browser_isFound(int num)
+/** Split the search once per edit. A word can match a different column than the previous word. */
+static void server_browser_updateSearch()
 {
     wchar_t filter[SERVER_BROWSER_TEXT_MAX];
     server_browser_normalize(ui_browserFilterText->value.string, filter, SERVER_BROWSER_TEXT_MAX);
-    if (filter[0] == L'\0')
+    server_browser_terms.clear();
+    std::wistringstream words(filter);
+    for (std::wstring word; words >> word; )
+        server_browser_terms.push_back(word);
+}
+
+/** True if the server of the current list (ui_netSource) matches the filters. */
+static bool server_browser_isFound(int num)
+{
+    int minPlayers = ui_browserMinPlayers->value.integer;
+    int maxPing = ui_browserMaxPing->value.integer;
+    if (!minPlayers && !maxPing && server_browser_terms.empty())
         return true;
 
     const serverInfo_t* server = LAN_GetServerPtr(num, ui_netSource->value.integer);
     if (!server)
+        return false;
+
+    if (maxPing && (server->ping <= 0 || server->ping > maxPing))
+        return false;
+    if (minPlayers) {
+        int players, bots;
+        server_browser_getPlayers(server, &players, &bots);
+        if (players < minPlayers)
+            return false;
+    }
+    if (server_browser_terms.empty())
         return true;
 
-    return server_browser_contains(server_browser_getDisplayName(server).c_str(), filter) ||
-           server_browser_contains(server->mapName, filter) ||
-           server_browser_contains(UI_GetMapDisplayName(server->mapName), filter);
+    // Normalize each field only once, with spaces so a word cannot span two fields.
+    std::wstring fields;
+    auto append = [&](const char* value) {
+        wchar_t normalized[SERVER_BROWSER_TEXT_MAX];
+        server_browser_normalize(value, normalized, SERVER_BROWSER_TEXT_MAX);
+        fields += normalized;
+        fields += L' ';
+    };
+    append(server_browser_getDisplayName(server).c_str());
+    append(server->mapName);
+    append(UI_GetMapDisplayName(server->mapName));
+    append(server->gameType);
+    append(server->game);
+    append(NET_AdrToString(server->adr));
+    for (const auto& word : server_browser_terms) {
+        if (fields.find(word) == std::wstring::npos)
+            return false;
+    }
+    return true;
 }
 
 
@@ -528,11 +574,37 @@ void server_browser_frame()
     if (ui_netSource == NULL || clientState != CLIENT_STATE_DISCONNECTED)
         return;
 
-    // The search text or the source changed: build the list again
-    if (ui_browserFilterText->modified || ui_netSource->value.integer != lastSource) {
+    // A getstatus reply can change whether the server passes the player limit. Batch the replies like the sort.
+    static int filterTime = 0;
+    bool filtersChanged = ui_browserFilterText->modified || ui_browserMinPlayers->modified ||
+                          ui_browserMaxPing->modified || ui_netSource->value.integer != lastSource;
+    bool playersChanged = ui_browserMinPlayers->value.integer && server_browser_playersChanged && com_frameTime - filterTime > 500;
+    if (filtersChanged || playersChanged) {
+        if (ui_browserFilterText->modified || lastSource == -1)
+            server_browser_updateSearch();
         ui_browserFilterText->modified = false;
+        ui_browserMinPlayers->modified = false;
+        ui_browserMaxPing->modified = false;
         lastSource = ui_netSource->value.integer;
+        server_browser_playersChanged = false;
+        filterTime = com_frameTime;
+
+        // Keep the selected server when a reply adds or removes other rows.
+        int selected = !filtersChanged && ui_currentServer >= 0 && ui_currentServer < ui_numDisplayServers
+                       ? ui_displayServers[ui_currentServer] : -1;
         UI_BuildServerDisplayList(1);
+        if (selected >= 0) {
+            auto end = ui_displayServers + ui_numDisplayServers;
+            auto row = std::find(ui_displayServers, end, selected);
+            if (row != end)
+                ui_currentServer = (int)(row - ui_displayServers);
+        }
+    }
+
+    static int lastCount = -1;
+    if (ui_numDisplayServers != lastCount) {
+        lastCount = ui_numDisplayServers;
+        Dvar_SetString(ui_browserResultCount, ("(" + std::to_string(lastCount) + ")").c_str());
     }
 
     // The servers that did not answer "getstatus"
@@ -554,6 +626,9 @@ void server_browser_frame()
 void server_browser_init()
 {
     ui_browserFilterText = Dvar_RegisterString("ui_browserFilterText", "", (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    ui_browserMinPlayers = Dvar_RegisterInt("ui_browserMinPlayers", 0, 0, 64, DVAR_CHANGEABLE_RESET);
+    ui_browserMaxPing = Dvar_RegisterInt("ui_browserMaxPing", 0, 0, 999, DVAR_CHANGEABLE_RESET);
+    ui_browserResultCount = Dvar_RegisterString("ui_browserResultCount", "", DVAR_ROM);
 }
 
 /** Called before the entry point is called. Used to patch the memory. */
