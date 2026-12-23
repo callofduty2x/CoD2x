@@ -226,10 +226,13 @@ czech, polish, russian in one file), plain strings chosen on the server with `ge
   reason in german). `set g_cod2x 6` on the listen server shows the vanilla behaviour on both games.
 - Each `&&N` may appear only once in a `.str` string: the game rejects the string and stops reading the rest of the
   file (the `FILL` / `CUT` strings are built for this rule).
-- Hint strings (`setHintString`) run automatically: `python tests/test_language.py` binds F to +activate, runs the
-  `hint_*` cases with g_cod2x 7 and 6 and compares the text the game draws (the debug build logs it as
-  `hint string: <text>`): a stock hint shows the key ("Hold USE [F] to plant explosives"), a hint with parameters
-  shows the parameters. Screenshots and logs: `bin/windows/mods/test/language_results/`.
+- `python tests/test_language.py` runs these cases and compares the texts the debug build logs. Screenshots and logs:
+  `bin/windows/mods/test/language_results/`.
+  - `hint_*` with g_cod2x 7 and 6 (`hint string: <text>`): a stock hint shows the key of +activate ("Hold USE [F] to
+    plant explosives"), a hint with parameters shows the parameters.
+  - `name_*` in English and Czech (`game message (<bytes>): <text>`): the name of a player with text codes, given as a
+    string (`self.name`) and as the player entity, is the same: `Hráč Reaper^7 se připojil k Ose`.
+  - `style_*`: the CoD2x text codes of a parameter end behind it, the vanilla `^N` colors the rest like before.
 
 ## test_playercolors
 

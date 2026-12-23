@@ -36,8 +36,13 @@
  *   - names         CL_AddDeathMessageText (killfeed), CG_AddToTeamChat (chat), CG_DrawCrosshairNames,
  *                   CG_Obituary, CG_DrawFollow and the rename message strip the codes from the name
  *   - chat          CG_AddToTeamChat keeps the codes of the message, CG_DrawChatMessages colors the background
- *   - server        G_Say, Scr_ConstructMessageString (iprintln, ...) and SV_DropClient strip the codes
- *                   from player names (see player_name.cpp)
+ *   - server        G_Say and SV_DropClient strip the codes from the player name (player_name.cpp),
+ *                   Scr_ConstructMessageString (iprintln, ... in localization.cpp) from a player entity and, since
+ *                   protocol 7, from a string parameter that is exactly the name of a connected player
+ *                   (iprintln(&"KEY", self.name)). A name joined with other text by the script (self.name + " text")
+ *                   and a name in a string on an older server keep their codes.
+ *   - parameters    the CoD2x codes of a plain parameter end behind it, the rest of the translated message is not
+ *                   restyled (text_getRestoreCodes, used by language_message.cpp on servers since protocol 7)
  */
 
 #include "text.h"
@@ -298,6 +303,100 @@ static void text_colorCodeToString(char code, char out[2])
         out[0] = text_extendedPrefixes[index / 10];
         out[1] = (char)('0' + index % 10);
     }
+}
+
+// The codes that are on at a place of a text, as code characters (textStyle_t has the colors to draw)
+struct textCodes_t {
+    char color;
+    char previousColor;     // the text goes back to it with "&_"
+    char font;              // '-', '+', '='
+    bool rainbow;
+    char backgroundColor;   // 0 = no background
+};
+
+static const textCodes_t text_codesDefault = { '7', '7', '-', false, 0 };
+
+// Applies the codes of the text, like text_styleApplyCode. vanillaOnly: only "^N"
+static void text_codesApply(textCodes_t* codes, const char* text, bool vanillaOnly)
+{
+    for (const char* p = text; *p; ) {
+        char code;
+        int codeLen = text_parseCode(p, &code);
+        if (!codeLen) {
+            p++;
+            continue;
+        }
+        bool skipped = vanillaOnly && p[0] != '^';
+        p += codeLen;
+        if (skipped)
+            continue;
+
+        switch (code)
+        {
+            case '*': codes->rainbow = true; break;
+            case '!': codes->rainbow = false; break;
+            case '+':
+            case '=':
+            case '-': codes->font = code; break;
+            case '_':
+                codes->backgroundColor = codes->color;
+                codes->color = codes->previousColor;
+                break;
+            case '.': codes->backgroundColor = 0; break;
+            case '7': *codes = text_codesDefault; break;
+            default:
+                codes->previousColor = codes->color;
+                codes->color = code;
+                break;
+        }
+    }
+}
+
+/**
+ * The codes to put behind a text that was inserted into another text, so its CoD2x codes (colors "$1", fonts, rainbow,
+ * background) end with it: the text continues as if the inserted text had only its vanilla "^N" codes. These work on
+ * behind it like in vanilla. "" if there is nothing to end.
+ *   before "^1Red ", inserted "@+$2x"  ->  "^7^1"
+ */
+void text_getRestoreCodes(const char* before, const char* inserted, char out[TEXT_RESTORE_CODES_SIZE])
+{
+    out[0] = '\0';
+    if (!text_hasCoD2xCodes(inserted))
+        return;
+
+    textCodes_t wanted = text_codesDefault;
+    text_codesApply(&wanted, before, false);
+    textCodes_t current = wanted;
+    text_codesApply(&current, inserted, false);
+    text_codesApply(&wanted, inserted, true);
+
+    if (current.color == wanted.color && current.font == wanted.font && current.rainbow == wanted.rainbow &&
+        current.backgroundColor == wanted.backgroundColor)
+        return;
+
+    // "^7" ends everything, then what the text had is turned on again
+    int len = 0;
+    out[len++] = '^';
+    out[len++] = '7';
+    if (wanted.backgroundColor) {
+        text_colorCodeToString(wanted.backgroundColor, out + len);
+        len += 2;
+        out[len++] = '&';
+        out[len++] = '_';
+    }
+    if (wanted.color != '7') {
+        text_colorCodeToString(wanted.color, out + len);
+        len += 2;
+    }
+    if (wanted.font != '-') {
+        out[len++] = '@';
+        out[len++] = wanted.font;
+    }
+    if (wanted.rainbow) {
+        out[len++] = '$';
+        out[len++] = '*';
+    }
+    out[len] = '\0';
 }
 
 // Color of a color code. "^7" is the base color of the text, every color keeps its alpha.

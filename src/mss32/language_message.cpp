@@ -18,6 +18,11 @@
  *     parameters of the same message by their number, like vanilla ("&&1 left" + &"MOD_TEAM" "the &&2 team" + "Allies")
  *   - a nested message ("\x17KEY\x15param\x18", localizedMessage on the server) is translated on its own: its key with
  *     its own parameters, the result is one plain parameter of the message around it
+ *   - the CoD2x text codes of a plain parameter or a nested message (colors "$1", fonts, rainbow, background, text.cpp)
+ *     end behind it, so a parameter does not restyle the rest of the translated text: "^1&&1 won" with "@+$2Tom" is
+ *     "^1@+$2Tom^7^1 won". The vanilla "^N" of a parameter colors the text behind it like in vanilla, old mods use it on
+ *     purpose (iprintln(&"KEY", "^1" + score) colors the rest of the line). The parts of a message without a key
+ *     (iprintln("@+", "text")) are one text, their codes work on.
  *   - the result is cut at LOCALIZATION_MESSAGE_MAX - 1 bytes, never in the middle of a UTF-8 letter
  *   A message with 0x16 (vanilla: placeholders not counted) is translated by the original.
  *
@@ -43,6 +48,7 @@
 
 #include "shared.h"
 #include "charset.h"
+#include "text.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/localization.h"
@@ -146,6 +152,27 @@ static void language_message_append(language_message_output_t* out, const char* 
     out->text[out->len] = '\0';
 }
 
+// Adds a plain parameter of a translated text, its CoD2x text codes end behind it
+static void language_message_appendParameter(language_message_output_t* out, const char* text)
+{
+    char restoreCodes[TEXT_RESTORE_CODES_SIZE];
+    if (out->keepKey) {
+        // Hint string: the "&&1" of the key is not the light color "&1"
+        char before[LOCALIZATION_MESSAGE_MAX];
+        char inserted[LOCALIZATION_MESSAGE_MAX];
+        snprintf(before, sizeof(before), "%s", out->text);
+        snprintf(inserted, sizeof(inserted), "%s", text);
+        language_message_removeUnusedPlaceholders(before, false);
+        language_message_removeUnusedPlaceholders(inserted, false);
+        text_getRestoreCodes(before, inserted, restoreCodes);
+    } else {
+        text_getRestoreCodes(out->text, text, restoreCodes);
+    }
+
+    language_message_append(out, text, strlen(text));
+    language_message_append(out, restoreCodes, strlen(restoreCodes));
+}
+
 // Ends the text: a UTF-8 letter cut by the limit is removed
 static void language_message_finish(language_message_output_t* out)
 {
@@ -207,7 +234,7 @@ static void language_message_emit(language_message_output_t* out, const char* te
             if (param->isTemplate)
                 language_message_emit(out, param->text, true, params, count, used, expanding | (1u << number));
             else
-                language_message_append(out, param->text, strlen(param->text));
+                language_message_appendParameter(out, param->text);
             continue;
         }
         t++;
@@ -310,6 +337,10 @@ static bool language_message_render(const char** input, int depth, const char* p
         if (used[i])
             continue;
         used[i] = true;
+        if (head.isTemplate && !params[i].isTemplate) {
+            language_message_appendParameter(out, params[i].text);
+            continue;
+        }
         unsigned int expanding = i < 9 ? 1u << (i + 1) : 0; // only 1 .. 9 have a placeholder
         language_message_emit(out, params[i].text, params[i].isTemplate, params, count, used, expanding);
     }

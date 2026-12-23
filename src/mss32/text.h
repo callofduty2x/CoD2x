@@ -9,6 +9,10 @@ void text_getChatPosition(float* x, float* y);
 // While true, texts are drawn and measured as they are, their codes as characters (the value of an edit field of a menu)
 void text_setLiteral(bool literal);
 
+// The codes that end the CoD2x styles of a text put into another text, "" if nothing has to be ended
+#define TEXT_RESTORE_CODES_SIZE 16
+void text_getRestoreCodes(const char* before, const char* inserted, char out[TEXT_RESTORE_CODES_SIZE]);
+
 // True if the server cleans the player names by the CoD2x rules: in the menus and on a server since 1.4.7.x
 bool text_serverNameRules();
 

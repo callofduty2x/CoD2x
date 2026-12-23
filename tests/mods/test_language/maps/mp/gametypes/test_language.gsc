@@ -60,6 +60,7 @@ main()
 
 	addEventListener("onStartGameType", ::onStartLanguageTest);
 	addEventListener("onConnecting", ::onConnectingLanguageTest);
+	addEventListener("onDisconnect", ::onDisconnectLanguageTest);
 }
 
 onStartLanguageTest()
@@ -319,6 +320,41 @@ paramsCases()
 			// A missing placeholder number: the parameter without a placeholder goes to the end
 			case "gap":     iprintln(&"TEST_LANGUAGE_GAP", "a", "b", "c"); break;  // GAP [a] [c]b
 
+			// Your name (cvar name, with text codes) as a string, the way of the stock scripts, is the same as the entity:
+			// without its codes, "^7" after it. tests/test_language.py
+			case "name_joined":         iprintln(&"MP_JOINED_AXIS", self.name); break;
+			case "name_joined_ent":     iprintln(&"MP_JOINED_AXIS", self); break;
+			case "name_connected":      iprintln(&"MP_CONNECTED", self.name); break;
+			case "name_connected_ent":  iprintln(&"MP_CONNECTED", self); break;
+			case "name_array":
+				list = [];
+				list[0] = self.name;
+				list[1] = self;
+				iprintln(&"TEST_LANGUAGE_P3", list, "x");
+				break;
+			case "name_two":
+				bots = getBots();
+				if(bots.size > 0)
+					iprintln(&"TEST_LANGUAGE_P3", self.name, bots[0].name, self);
+				break;
+			case "name_nested":        iprintln(&"TEST_LANGUAGE_P1", localizedMessage(&"TEST_LANGUAGE_PART", self.name, 1)); break;
+			case "name_plain":          iprintln(self.name, " plain"); break;
+			case "name_other":          iprintln(&"MP_JOINED_AXIS", self.name + "x"); break;  // not a name: keeps its codes
+			case "name_disconnect":     // onDisconnectLanguageTest prints MP_DISCONNECTED
+				bots = getBots();
+				if(bots.size > 0)
+					kick(bots[0] getEntityNumber());
+				break;
+
+			// The CoD2x codes of a parameter end behind it, "^N" works on like in vanilla
+			case "style_param":     iprintln(&"TEST_LANGUAGE_STYLED", "@+$2x"); break;
+			case "style_vanilla":   iprintln(&"TEST_LANGUAGE_STYLED", "^2x"); break;
+			case "style_mixed":     iprintln(&"TEST_LANGUAGE_STYLED", "^2$5x"); break;
+			case "style_ended":     iprintln(&"TEST_LANGUAGE_STYLED", "@+x@-"); break;
+			case "style_bar":       iprintln(&"TEST_LANGUAGE_STYLED_BAR", "@=x"); break;
+			case "style_extra":     iprintln(&"TEST_LANGUAGE_P1", "&3a", "$4b", "c"); break;
+			case "style_plain":     iprintln("@+", "x", " y"); break;
+
 			// Longer than 255 bytes after the translation, and over 1023 bytes (cut at a whole UTF-8 letter)
 			case "long":
 				part = "0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopq";
@@ -470,7 +506,8 @@ paramsCases()
 			case "hint_param_key":  self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_P1", "&&1"); break;
 			case "hint_localized":  self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_P1", &"PLATFORM_HOLD_TO_USE"); break;
 			case "hint_nested":     self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_NESTED", localizedMessage(&"PLATFORM_HOLD_TO_USE"), "b", "c"); break;
-			case "hint_missing":    self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_EMPTY"); break; // EMPTY [<key>][] end
+			case "hint_styled":     self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_EMPTY", "&&1", "$2x"); break; // EMPTY [<key>][$2x^7] end
+			case "hint_missing":   self showHint(); level.hintTrigger setHintString(&"TEST_LANGUAGE_EMPTY"); break; // EMPTY [<key>][] end
 
 			// Old mods run the same: the objective text of the scoreboard as the stock gametypes set it
 			case "objective":       self setClientCvar("cg_objectiveText", &"MP_OBJ_TEXT_NOSCORE"); break;
@@ -525,6 +562,12 @@ deepCase()
 onConnectingLanguageTest(firstTime)
 {
 	testLog("test_language: connecting " + self.name + " g_cod2x=" + getCvar("g_cod2x"));
+}
+
+// Called in Callback_PlayerDisconnect, the name is still the name of a client
+onDisconnectLanguageTest()
+{
+	iprintln(&"MP_DISCONNECTED", self.name);
 }
 
 

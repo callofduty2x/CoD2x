@@ -23,6 +23,9 @@
  *     parameter of another message - its key is translated and its own placeholders filled with its own parameters.
  *     A message gets more than 9 parameters this way, a part of it can be chosen by the script.
  *   - no warning about letters in plain parameters (vanilla: "Non-localized ... string is not allowed to have letters")
+ *   - a string that is exactly the name of a connected player is that player: iprintln(&"MP_JOINED_AXIS", self.name), the
+ *     way of the stock scripts and nearly every mod, is iprintln(&"MP_JOINED_AXIS", self) - the name without its text
+ *     codes, "^7" after it. Only a whole parameter: self.name + " text" stays as it is.
  * The client translates them the CoD2x way on these servers (src/mss32/language_message.cpp). Clients of older protocols
  * can not connect to these servers, demos of them are played right only by clients since this protocol.
  * Older protocols (g_cod2x < LOCALIZATION_PROTOCOL, a listen server set to an older protocol) make the vanilla string.
@@ -163,18 +166,52 @@ static bool localization_appendPlain(localization_message_t* msg, unsigned int p
     return true;
 }
 
-// The name of a player entity, "name^7"
+// The name of a player, "name^7"
+static bool localization_appendPlayerName(localization_message_t* msg, unsigned int param, const char* name)
+{
+    // CoD2x: player names are colored only on the scoreboard
+    char cleanName[64];
+    strip_text_codes(name, cleanName, sizeof(cleanName));
+
+    // The spaces that were next to the codes at the ends of the name ("$7 ^7@+Reaper $7" -> " Reaper ")
+    char* start = cleanName;
+    if (msg->cod2x) {
+        while (*start == ' ')
+            start++;
+        size_t len = strlen(start);
+        while (len > 0 && start[len - 1] == ' ')
+            start[--len] = '\0';
+    }
+    // CoD2x: End
+
+    // Not va(): the callers hold the command of the message in a buffer of va(), two names would overwrite it
+    char text[sizeof(cleanName) + 2];
+    snprintf(text, sizeof(text), "%s^7", start);
+    return localization_appendPlain(msg, param, text);
+}
+
+// A player entity
 static bool localization_appendEntity(localization_message_t* msg, unsigned int param, gentity_t* ent)
 {
     if (!ent->client)
         return localization_error(param, "Entity is not a player");
 
-    // CoD2x: player names are colored only on the scoreboard
-    char cleanName[64];
-    strip_text_codes(((gclient_t*)ent->client)->name, cleanName, sizeof(cleanName));
-    // CoD2x: End
+    return localization_appendPlayerName(msg, param, ((gclient_t*)ent->client)->name);
+}
 
-    return localization_appendPlain(msg, param, va("%s^7", cleanName));
+// True if the text is exactly the name of a client: connecting, connected, or disconnecting (the script callback
+// PlayerDisconnect is called before the client is cleared)
+static bool localization_isPlayerName(const char* text)
+{
+    if (!text[0])
+        return false;
+
+    for (int i = 0; i < sv_maxclients->value.integer; i++) {
+        const gclient_t* client = (const gclient_t*)g_entities[i].client;
+        if (client && client->connected && strcmp(client->name, text) == 0)
+            return true;
+    }
+    return false;
 }
 
 // A string parameter: plain text, or a nested message (localizedMessage)
@@ -222,7 +259,12 @@ static bool localization_appendValue(localization_message_t* msg, unsigned int p
             return localization_appendLocalized(msg, param, SL_ConvertToString(value->u.stringValue));
 
         case VAR_STRING:
-            return localization_appendString(msg, param, SL_ConvertToString(value->u.stringValue));
+        {
+            const char* text = SL_ConvertToString(value->u.stringValue);
+            if (localization_isPlayerName(text))
+                return localization_appendPlayerName(msg, param, text);
+            return localization_appendString(msg, param, text);
+        }
 
         // Converted like the engine converts them to a string (Scr_CastString)
         case VAR_INTEGER:
@@ -282,9 +324,9 @@ static bool localization_appendParam(localization_message_t* msg, unsigned int p
 
     VariableValue* value = scrVmPub_top - param;
 
-    // CoD2x: undefined parameters, arrays and nested messages
+    // CoD2x: undefined parameters, arrays, nested messages and player names
     if (msg->cod2x) {
-        if (value->type == VAR_UNDEFINED || value->type == VAR_ISTRING || value->type == VAR_POINTER)
+        if (value->type == VAR_UNDEFINED || value->type == VAR_ISTRING || value->type == VAR_STRING || value->type == VAR_POINTER)
             return localization_appendValue(msg, param, value, false);
         // Numbers are converted by the engine, like vanilla
         return localization_appendString(msg, param, Scr_GetString(param));

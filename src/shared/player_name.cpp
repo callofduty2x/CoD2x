@@ -208,7 +208,7 @@ void player_name_patch()
 
     // Player names without color codes - they are colored only on the scoreboard
     patch_call(ADDR(0x00502883, 0x080ff799), (unsigned int)WL(I_CleanStr_Win32, I_CleanStr)); // G_Say
-    // Scr_ConstructMessageString (iprintln, ... with a player entity) is reimplemented in localization.cpp
+    // Scr_ConstructMessageString (iprintln, ... with a player entity or the name of a player) is reimplemented in localization.cpp
     patch_call(ADDR(0x0045488b, 0x0808f197), (unsigned int)WL(SV_DropClient_SendServerCommand_Win32, SV_DropClient_SendServerCommand)); // SV_DropClient
 
     // A localized reason of a kick (gsc_player_kick) is translated by the dropped player

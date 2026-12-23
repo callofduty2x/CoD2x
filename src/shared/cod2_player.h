@@ -241,11 +241,14 @@ typedef struct gclient_s
 {
 	playerState_t ps;
 	sessionState_t sessionState;    // sess.sessionState (ClientEndFrame)
-	char field_26ac[0xd8];
+	char field_26ac[0x18];
+	int32_t connected;              // sess.connected: 0 = disconnected, 1 = connecting, 2 = connected. Cleared after the script callback PlayerDisconnect (ClientDisconnect)
+	char field_26c8[0xbc];
 	char name[0x20];                // sess.name, the name of the player with its color codes
 } gclient_t;
 static_assert(offsetof(gclient_t, ps) == 0);
 static_assert(offsetof(gclient_t, sessionState) == 0x26a8);
+static_assert(offsetof(gclient_t, connected) == 0x26c4);
 static_assert(offsetof(gclient_t, name) == 0x2784);
 
 
