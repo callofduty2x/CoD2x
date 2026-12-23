@@ -20,7 +20,7 @@
  *     a '.' (MSG_WriteReliableCommandToBuffer)
  *   - the server cleans the name (ClientCleanName): no leading spaces, at most 3 spaces in a row, 31 characters,
  *     "UnnamedPlayer" for an empty one; a CoD2x server also takes "&&1" out of it (player_name.cpp)
- * On a vanilla or older CoD2x server the name is cleaned by its rules; the codes are drawn the same on every server.
+ * On a vanilla or older CoD2x server the name is cleaned by its rules and the renderer reads only the "^N" codes there.
  */
 
 #include "ownerdraw_name_preview.h"
@@ -56,7 +56,7 @@ void ownerdraw_name_preview_draw(const ownerDraw_t& draw)
     if (!item || !item->dvar || !item->dvar[0])
         return;
 
-    bool cod2xRules = text_serverNameRules();
+    bool cod2xRules = text_usesCoD2xCodes();
     char sent[256];
     ownerdraw_name_preview_getSentName(Dvar_GetString(item->dvar), sent, sizeof(sent), cod2xRules);
 

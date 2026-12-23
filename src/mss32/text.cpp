@@ -21,9 +21,10 @@
  * To show a code as text, put another code between its characters: "$^75" shows "$5".
  * A name can not have "&&1" (a '&' right before a light color): "&&" with a digit is a parameter of a localized
  * message ("&&1 killed &&2"), the server removes one '&' (ClientCleanName in player_name.cpp).
- * All of this is used on every server, also on older and vanilla ones: the options menu and the name of the player
- * look the same everywhere. There a text that was not made for the codes may lose two characters ("$5 per map"), and
- * players without CoD2x 1.4.7.x see the codes of a name as characters.
+ * All of this is used in the menus and on servers since 1.4.7.x (TEXT_PROTOCOL). On older and vanilla servers only "^0" .. "^9"
+ * are codes and names are shown like vanilla, so their texts look as they were made ("Rank #1", "$5 per map") and the
+ * player sees the own name like the players without CoD2x ("$3Name"). The menu Player Name shows a warning there
+ * (ui_textCodes 0), its table of the codes is colored by the menu file, not by the codes.
  * ('%' can not be a prefix: every '%' of a reliable command - the userinfo of a client, the commands of the server -
  * is turned into '.' in MSG_WriteReliableCommandToBuffer, so a text from the network is never a printf format.)
  *
@@ -50,9 +51,11 @@
 #include <float.h>
 #include <limits.h>
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "shared.h"
+#include "cgame.h"
 #include "charset.h"
 #include "chat.h"
 #include "drawing.h"
@@ -67,10 +70,15 @@
 dvar_t* cg_gameMessageOffsetX = NULL;
 dvar_t* cg_gameMessageOffsetY = NULL;
 dvar_t* cg_gameMessageScale = NULL;
-extern bool cgame_hideServerIp;
 
-// Protocol of the server that introduced the CoD2x name rules and the killfeed icons (1.4.7.x)
+// Protocol of the server that introduced the CoD2x codes and name rules (1.4.7.x)
 #define TEXT_PROTOCOL 7
+
+// The CoD2x codes ($N &N @N, styles) and name rules (names without codes, "^^11" on the scoreboard) are used in the menus
+// and on servers since TEXT_PROTOCOL (g_cod2x). Texts of older servers were not made for them ("Rank #1", "$5 per map"),
+// so there only the vanilla "^N" colors are read and names are cleaned like vanilla. Updated every frame in text_frame.
+static bool text_cod2xCodes = true;
+static dvar_t* ui_textCodes = NULL; // the same for the menus
 
 // Text is drawn as it is, its codes as characters (text_setLiteral): the value of an edit field of a menu
 static bool text_literal = false;
@@ -259,6 +267,10 @@ static int text_parseCode(const char* p, char* code)
         return 2;
     }
 
+    // Older server: '$', '&' and '@' are plain characters, like vanilla
+    if (!text_cod2xCodes)
+        return 0;
+
     int shade;
     if (p[0] == '$')
         shade = 0;
@@ -420,10 +432,10 @@ static void text_getColor(char code, const float* baseColor, float* out)
 
 // Vanilla double colors like "^^11Name" were made for the killfeed and chat, which stripped one level of
 // codes ("^^11" -> "^1"). On the scoreboard vanilla shows them as "^1Name"; CoD2x resolves them the same
-// way, so they color the name there. Returns text if nothing changed.
+// way, so they color the name there. Returns text if nothing changed. Older servers keep the vanilla look.
 static const char* text_resolveDoubleColors(const char* text, char* buffer, size_t size)
 {
-    if (!strstr(text, "^^"))
+    if (!text_cod2xCodes || !strstr(text, "^^"))
         return text;
 
     bool changed = false;
@@ -1627,9 +1639,9 @@ uint32_t CL_ConsolePrint_AddLine_Win32(int32_t channel, int32_t duration, int32_
 void CL_AddDeathMessageText(const char* str, int32_t color)
 {
     // CoD2x: player names are colored only on the scoreboard - also the double codes ("^^11" would leave
-    // "^1" in the name) and the CoD2x codes are removed.
+    // "^1" in the name) and the CoD2x codes are removed. Older servers: vanilla, only the "^N" codes are skipped below.
     char cleanName[256];
-    if (color >= 0) {
+    if (color >= 0 && text_cod2xCodes) {
         strip_text_codes(str, cleanName, sizeof(cleanName));
         str = cleanName;
     }
@@ -1775,8 +1787,8 @@ void CL_DeathMessagePrint(const char* attackerName, const float* attackerColor, 
     int32_t lineLimit = cl_consoleBufferSize;
 
     // CoD2x: a line of the game messages keeps only 78 cells (like CL_ConsolePrint_AddLine), the victim name goes to
-    // the next line instead of being cut off when the extra icons make the line longer
-    if (lineLimit > 78)
+    // the next line instead of being cut off when the extra icons make the line longer (older servers: vanilla)
+    if (lineLimit > 78 && text_cod2xCodes)
         lineLimit = 78;
     // CoD2x: End
 
@@ -1811,17 +1823,22 @@ void CL_DeathMessagePrint(const char* attackerName, const float* attackerColor, 
     CL_AddConsoleInfoColor(10, victimColor);
 
     // CoD2x: the name is measured without codes (CL_AddDeathMessageText removes them), it also goes to the next
-    // line when the line would be wider than cg_gameMessageWidth.
+    // line when the line would be wider than cg_gameMessageWidth. Older servers: vanilla.
     /*
     if ((int32_t)(strlen(victimName) + cl_consoleBufferPos + 3) >= lineLimit) {
     */
     char cleanVictimName[256];
-    strip_text_codes(victimName, cleanVictimName, sizeof(cleanVictimName));
-    victimName = cleanVictimName;
-    int32_t victimCells; // bytes, the line keeps lineLimit of them
-    int32_t victimLen = text_printStrlen(victimName, &victimCells);
-    bool wrap = victimCells + (int32_t)cl_consoleBufferPos + 3 >= lineLimit ||
-                text_killfeedLineWidth() + victimLen > cg_gameMessageWidth->value.integer;
+    bool wrap;
+    if (text_cod2xCodes) {
+        strip_text_codes(victimName, cleanVictimName, sizeof(cleanVictimName));
+        victimName = cleanVictimName;
+        int32_t victimCells; // bytes, the line keeps lineLimit of them
+        int32_t victimLen = text_printStrlen(victimName, &victimCells);
+        wrap = victimCells + (int32_t)cl_consoleBufferPos + 3 >= lineLimit ||
+               text_killfeedLineWidth() + victimLen > cg_gameMessageWidth->value.integer;
+    } else {
+        wrap = (int32_t)(strlen(victimName) + cl_consoleBufferPos + 3) >= lineLimit;
+    }
     if (wrap) {
     // CoD2x: End
         Con_Linefeed(1, duration);
@@ -1919,6 +1936,10 @@ void CG_DrawGameMessages()
 // The leading team color and the message are kept.
 static void text_stripChatNameCodes(char* line)
 {
+    // Older servers: the name is kept as the server sent it, like vanilla
+    if (!text_cod2xCodes)
+        return;
+
     char* nameEnd = strstr(line, "^7: ");
     if (!nameEnd)
         return;
@@ -2265,6 +2286,16 @@ static char* CG_ServerCommand_SEH_LocalizeTextMessage(const char* pszInputBuffer
 // ======================================================================================================
 
 // Player names are colored only on the scoreboard, the HUD texts below show them without codes.
+// Older servers (text_cod2xCodes is false): the names are left as vanilla shows them.
+
+/** The name for a HUD text: without codes (written to buffer), on an older server the name as it is. */
+static const char* text_getHudName(const char* name, char* buffer, size_t size)
+{
+    if (!text_cod2xCodes)
+        return name;
+    strip_text_codes(name, buffer, size);
+    return buffer;
+}
 
 // 0044a8d0    void I_CleanStr(char* string @ eax)
 // Hooked only in CG_DrawCrosshairNames, for the name of the player under the crosshair.
@@ -2273,11 +2304,14 @@ void CG_DrawCrosshairNames_I_CleanStr(char* name)
 {
     // CoD2x: all codes are removed, also the double ones and the CoD2x codes; the letters of other languages
     // and emoji are kept (vanilla removes every byte 0x80+)
-    /*
-    ASM_CALL(RETURN_VOID, 0x0044a8d0, 0, EAX(name));
-    */
-    shared_cleanPlayerName(name);
+    if (text_cod2xCodes) {
+        shared_cleanPlayerName(name);
+        return;
+    }
     // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x0044a8d0, 0, EAX(name));
 }
 
 void CG_DrawCrosshairNames_I_CleanStr_Win32()
@@ -2292,24 +2326,21 @@ void CG_DrawCrosshairNames_I_CleanStr_Win32()
 char* CG_Obituary_va(const char* format, const char* name, const char* teammate)
 {
     char cleanName[64];
-    strip_text_codes(name, cleanName, sizeof(cleanName));
-    return va(format, cleanName, teammate);
+    return va(format, text_getHudName(name, cleanName, sizeof(cleanName)), teammate);
 }
 
 // The killer name for "Fragged by %s" in the killcam menu (ownerdraw CG_KILLER), copied in CG_Obituary
 char* CG_Obituary_strncpy(char* dest, const char* name, size_t count)
 {
     char cleanName[64];
-    strip_text_codes(name, cleanName, sizeof(cleanName));
-    return strncpy(dest, cleanName, count); // CG_Obituary terminates it
+    return strncpy(dest, text_getHudName(name, cleanName, sizeof(cleanName)), count); // CG_Obituary terminates it
 }
 
 // "Following" + name of the spectated player, in CG_DrawFollow (codes are not counted in the width the name is centered by)
 void CG_DrawFollow_UI_DrawText(const char* text, int len, fontHandle_t* font, float x, float y, horizontalAlign_e horzAlign, verticalAlign_e vertAlign, float scale, vec4_t color, textStyle_e style)
 {
     char cleanName[64];
-    strip_text_codes(text, cleanName, sizeof(cleanName));
-    UI_DrawText(cleanName, len, font, x, y, horzAlign, vertAlign, scale, color, style);
+    UI_DrawText(text_getHudName(text, cleanName, sizeof(cleanName)), len, font, x, y, horzAlign, vertAlign, scale, color, style);
 }
 
 // 005322c0    void UI_DrawText(char* text, int32_t len, void* font @ esi, float x, float y, int32_t horzAlign @ edi, int32_t vertAlign @ ebx, float scale, float* color, int32_t style)
@@ -2326,9 +2357,8 @@ char* CG_PlayerRenamed_va(const char* format, const char* oldName, const char* r
 {
     char cleanOldName[64];
     char cleanNewName[64];
-    strip_text_codes(oldName, cleanOldName, sizeof(cleanOldName));
-    strip_text_codes(newName, cleanNewName, sizeof(cleanNewName));
-    return va(format, cleanOldName, renamedTo, cleanNewName);
+    return va(format, text_getHudName(oldName, cleanOldName, sizeof(cleanOldName)), renamedTo,
+        text_getHudName(newName, cleanNewName, sizeof(cleanNewName)));
 }
 
 
@@ -2363,11 +2393,10 @@ void text_setLiteral(bool literal)
     text_literal = literal;
 }
 
-/** True if the server cleans the player names by the CoD2x rules (player_name.cpp): a server since 1.4.7.x; in the
- *  menus g_cod2x is 0 (reset on disconnect), there the rules of the newest server are taken. */
-bool text_serverNameRules()
+/** True if the CoD2x codes and name rules are used: in the menus and on a server since 1.4.7.x, see text_cod2xCodes. */
+bool text_usesCoD2xCodes()
 {
-    return clientState < CLIENT_STATE_CONNECTING || g_cod2x->value.integer >= TEXT_PROTOCOL;
+    return text_cod2xCodes;
 }
 
 /** cg_hudChatPosition: the left bottom of the chat in units of the 640x480 screen. */
@@ -2379,9 +2408,28 @@ void text_getChatPosition(float* x, float* y)
     *y = valid ? dvar->value.vec2[1] : 150.0f;
 }
 
+/** Turns the CoD2x codes on / off by the server, see text_cod2xCodes. */
+static void text_updateCodes()
+{
+    if (clientState < CLIENT_STATE_CONNECTING) {
+        // In the menus g_cod2x is 0 (reset on disconnect), but no text comes from a server there
+        text_cod2xCodes = true;
+    } else if (demo_isPlaying) {
+        // A demo does not set the cvars of the server, its g_cod2x is in the recorded system info
+        text_cod2xCodes = clientState >= CLIENT_STATE_CONNECTED &&
+            atoi(Info_ValueForKey(CL_GetConfigString(CS_SYSTEMINFO), "g_cod2x")) >= TEXT_PROTOCOL;
+    } else {
+        text_cod2xCodes = g_cod2x->value.integer >= TEXT_PROTOCOL;
+    }
+
+    if (ui_textCodes && ui_textCodes->value.boolean != text_cod2xCodes)
+        Dvar_SetBool(ui_textCodes, text_cod2xCodes);
+}
+
 /** Called every frame on frame start, and after the client is initialized. */
 void text_frame() {
     text_hookRenderer();
+    text_updateCodes();
 }
 
 /** Called before the DLL is unloaded (hot reload). */
@@ -2398,6 +2446,9 @@ void text_unload() {
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void text_init() {
+    // 0 on a server without the CoD2x codes: the warning of the menu Player Name (ui_mp/cod2x_options_game.menu)
+    ui_textCodes = Dvar_RegisterBool("ui_textCodes", true, (enum dvarFlags_e)0);
+
     // Position and size of the game messages and killfeed, the offsets in 640x480 units
     cg_gameMessageOffsetX = Dvar_RegisterFloat("cg_gameMessageOffsetX", 0.0f, -640.0f, 640.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     cg_gameMessageOffsetY = Dvar_RegisterFloat("cg_gameMessageOffsetY", 0.0f, -480.0f, 480.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));

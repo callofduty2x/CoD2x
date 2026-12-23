@@ -109,7 +109,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - New text codes for names and chat: dark, light and deep colors (`$1`, `&1`, `@1`), rainbow, bold, background - all shown in Options - Game - Player Name
   - ![alt text](images/cod2-options-player-name.jpg)
 - Player names are colored only on the scoreboard
-- The text codes work on every server; players without CoD2x 1.4.7 see the codes of a name as plain characters (`$3Name`)
+- The new text codes work on servers with CoD2x 1.4.7 and newer; on older servers only the original colors (`^1`) work and everybody sees the new codes as plain characters (`$3Name`) - the Player Name menu shows a warning there
 - X-ray and head info for spectators and dead players: teammates glow through walls, with name, weapon and health - `cg_xray*`, `cg_head*`
   - ![alt text](images/cod2-options-teammates.jpg)
 - Player colors in a match: every teammate has their own color over the head and on the compass

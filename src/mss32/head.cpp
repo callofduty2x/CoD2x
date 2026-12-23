@@ -14,6 +14,7 @@
 #include "drawing.h"
 #include "teamcolor.h"
 #include "xray.h"
+#include "text.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_entity.h"
@@ -373,7 +374,7 @@ static void head_draw() {
         if (info.element[HEAD_NAME]) {
             if (head_beginElement(&info, HEAD_NAME, point, &marked)) {
                 char name[sizeof(ci->name)];
-                strip_text_codes(ci->name, name, sizeof(name));
+                strip_text_codes(ci->name, name, sizeof(name), text_usesCoD2xCodes());
                 vec4_t teamColor;
                 if (!teamcolor_getPlayerColor(cent->currentState.clientNum, teamColor))
                     xray_getTeamColor(ci->team, teamColor);
@@ -409,7 +410,7 @@ static void head_draw() {
         if (weaponDef && info.element[HEAD_WEAPON_NAME] && weaponDef->displayName[0]) {
             if (head_beginElement(&info, HEAD_WEAPON_NAME, point, &marked)) {
                 char name[64];
-                strip_text_codes(SEH_LocalizeTextMessage(weaponDef->displayName, "weapon name", 0), name, sizeof(name));
+                strip_text_codes(SEH_LocalizeTextMessage(weaponDef->displayName, "weapon name", 0), name, sizeof(name), text_usesCoD2xCodes());
                 float nameWidth = (float)UI_TextWidth(name, INT_MAX, fontNormal, scale * 0.8f);
                 vec4_t color = { 1.0f, 1.0f, 1.0f, alpha * head_fade(&info, HEAD_WEAPON_NAME, x - nameWidth / 2, y - lineHeight * 0.8f, x + nameWidth / 2, y) };
                 UI_DrawText(name, INT_MAX, fontNormal, x - nameWidth / 2, y, HORIZONTAL_ALIGN_CENTER, VERTICAL_ALIGN_CENTER, scale * 0.8f, color, TEXT_STYLE_SHADOWED);

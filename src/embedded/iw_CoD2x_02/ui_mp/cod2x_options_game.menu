@@ -41,38 +41,61 @@ OPTIONS_SECTION_END
 // Player Name: the name (kept in ui_name while the page is open, set by onClose) and the text codes of CoD2x (text.cpp). The
 // right side shows the name as the scoreboard shows it (the frame, preview 3).
 
-// A code of a name: its text and an example (a code is shown as a text by a code without an effect between its
-// characters: "^$-1" is "^1" - "$-" ends the rainbow, "$@-1" is "$1" - "@-" is the default font)
-#define OPTIONS_NAME_TEXT(pY, pText) \
+// The CoD2x codes are off on a server older than 1.4.7.x (ui_textCodes 0, text.cpp): only the row of the original colors
+// is shown there, with a warning under it. The colors of the other rows are the ones of text_extendedColors in text.cpp.
+// A code is shown as a text by "^7" (the color of the item) between its characters: "$^71" is "$1", "^^7^71" is "^1"
+// ("^^71" would be a double color). A text can not start with '@' (a localized text): "^7@^71".
+
+// A text in the table: the columns are 18 wide, from x 100 (the text of the edit field)
+#define OPTIONS_NAME_TEXT(pX, pY, pText, pColor, pExtra) \
 	itemDef \
 	{ \
 		name options_name_text \
 		type ITEM_TYPE_TEXT \
 		text pText \
-		rect 0 pY OPTIONS_BIND_SIZE 0 0 \
+		rect pX pY 18 13 0 0 \
 		OPTIONS_ROW_STYLE \
-		textalignx 100 \
+		textalignx 0 \
 		style WINDOW_STYLE_EMPTY \
+		forecolor pColor \
+		pExtra \
 		decoration \
 	}
-#define OPTIONS_NAME_CODE(pY, pText, pExample) \
-	OPTIONS_LABEL(pY, pText, OPTIONS_NO_KEYWORDS) \
-	OPTIONS_NAME_TEXT(pY, pExample)
+// Shown only while the CoD2x codes work / do not work
+#define OPTIONS_NAME_CODES_ON  dvarTest "ui_textCodes" showDvar { "1" }
+#define OPTIONS_NAME_CODES_OFF dvarTest "ui_textCodes" showDvar { "0" }
+#define OPTIONS_NAME_COLOR(pX, pY, pText, pColor) \
+	OPTIONS_NAME_TEXT(pX, pY, pText, pColor, OPTIONS_NAME_CODES_ON)
+// An original color, colored by its code (^8 and ^9 are the colors of the teams)
+#define OPTIONS_NAME_ORIGINAL(pX, pText) \
+	OPTIONS_NAME_TEXT(pX, 30, pText, 1 1 1 1, OPTIONS_NO_KEYWORDS)
+// A style: the code that turns it on, an example, the code that ends it
+#define OPTIONS_NAME_STYLE(pY, pText, pCode, pCodeEnd, pExample, pExtra) \
+	OPTIONS_LABEL(pY, pText, OPTIONS_NAME_CODES_ON) \
+	OPTIONS_NAME_TEXT(100, pY, pCode, 1 1 1 1, OPTIONS_NAME_CODES_ON) \
+	OPTIONS_NAME_TEXT(118, pY, pExample, 1 1 1 1, OPTIONS_NAME_CODES_ON pExtra) \
+	OPTIONS_NAME_TEXT(190, pY, pCodeEnd, 1 1 1 1, OPTIONS_NAME_CODES_ON)
+// The transparent black box behind the name and the codes
+#define OPTIONS_NAME_BOX(pHeight, pExtra) \
+	itemDef \
+	{ \
+		name options_name_box \
+		rect -6 -3 316 pHeight 0 0 \
+		origin OPTIONS_ROWS_ORIGIN \
+		style WINDOW_STYLE_FILLED \
+		backcolor 0 0 0 .6 \
+		visible 1 \
+		pExtra \
+		decoration \
+	}
 
 OPTIONS_SECTION_EX2(options_game_name, game, "3", exec "setfromdvar ui_name name";, exec "setfromdvar name ui_name";)
 	OPTIONS_TABS_GAME
 
-	// A transparent black box behind the name and the codes, the box of the edit field (its text starts at the column of
-	// the codes)
-	itemDef
-	{
-		rect -6 -3 316 208
-		origin OPTIONS_ROWS_ORIGIN
-		style WINDOW_STYLE_FILLED
-		backcolor 0 0 0 .6
-		visible 1
-		decoration
-	}
+	OPTIONS_NAME_BOX(157, OPTIONS_NAME_CODES_ON)
+	OPTIONS_NAME_BOX(52, OPTIONS_NAME_CODES_OFF)
+
+	// The box of the edit field (its text starts at the column of the codes)
 	itemDef
 	{
 		rect 96 -1 202 15
@@ -97,14 +120,99 @@ OPTIONS_SECTION_EX2(options_game_name, game, "3", exec "setfromdvar ui_name name
 		mouseEnter { OPTIONS_HOVER_SCRIPT("@COD2X_DESCRIPTION_NAME", "ui_name", "") }
 	}
 
-	OPTIONS_NAME_CODE(30, "@COD2X_NAME_COLORS", " ^0^$-0 ^1^$-1 ^2^$-2 ^3^$-3 ^4^$-4 ^5^$-5 ^6^$-6 ^7^$-7 ^8^$-8 ^9^$-9^7")
-	OPTIONS_NAME_CODE(45, "@COD2X_NAME_COLORS_DARK", " $0$@-0 $1$@-1 $2$@-2 $3$@-3 $4$@-4 $5$@-5 $6$@-6 $7$@-7 $8$@-8 $9$@-9^7")
-	OPTIONS_NAME_CODE(60, "@COD2X_NAME_COLORS_LIGHT", " &0&@-0 &1&@-1 &2&@-2 &3&@-3 &4&@-4 &5&@-5 &6&@-6 &7&@-7 &8&@-8 &9&@-9^7")
-	OPTIONS_NAME_CODE(75, "@COD2X_NAME_COLORS_DEEP", " @0@$-0 @1@$-1 @2@$-2 @3@$-3 @4@$-4 @5@$-5 @6@$-6 @7@$-7 @8@$-8 @9@$-9^7")
-	OPTIONS_NAME_CODE(90, "@COD2X_NAME_RAINBOW", " $@-*   $*Player 1$-   $@--")
-	OPTIONS_NAME_CODE(105, "@COD2X_NAME_BOLD", " @$-+   @+Player 1@-   @$--")
-	OPTIONS_NAME_CODE(120, "@COD2X_NAME_MONO", " @$-=   @=Player 1@-   @$--")
-	OPTIONS_NAME_CODE(135, "@COD2X_NAME_BACKGROUND", " &@-_   @4&_Player 1&-^7   &@--")
-	OPTIONS_TEXT(165, "@COD2X_NAME_HINT")
-	OPTIONS_TEXT(180, "@COD2X_NAME_HINT_END")
+	// The original colors work on every server
+	OPTIONS_LABEL(30, "@COD2X_NAME_COLORS", OPTIONS_NO_KEYWORDS)
+	OPTIONS_NAME_ORIGINAL(100, "^0^^0^00")
+	OPTIONS_NAME_ORIGINAL(118, "^1^^1^11")
+	OPTIONS_NAME_ORIGINAL(136, "^2^^2^22")
+	OPTIONS_NAME_ORIGINAL(154, "^3^^3^33")
+	OPTIONS_NAME_ORIGINAL(172, "^4^^4^44")
+	OPTIONS_NAME_ORIGINAL(190, "^5^^5^55")
+	OPTIONS_NAME_ORIGINAL(208, "^6^^6^66")
+	OPTIONS_NAME_ORIGINAL(226, "^7^^7^77")
+	OPTIONS_NAME_ORIGINAL(244, "^8^^8^88")
+	OPTIONS_NAME_ORIGINAL(262, "^9^^9^99")
+
+	OPTIONS_LABEL(45, "@COD2X_NAME_COLORS_DARK", OPTIONS_NAME_CODES_ON)
+	OPTIONS_NAME_COLOR(100, 45, "$^70", .25 .13 .07 1)
+	OPTIONS_NAME_COLOR(118, 45, "$^71", .45 .05 .10 1)
+	OPTIONS_NAME_COLOR(136, 45, "$^72", .05 .35 .15 1)
+	OPTIONS_NAME_COLOR(154, 45, "$^73", .50 .47 .10 1)
+	OPTIONS_NAME_COLOR(172, 45, "$^74", .05 .10 .40 1)
+	OPTIONS_NAME_COLOR(190, 45, "$^75", 0 .45 .45 1)
+	OPTIONS_NAME_COLOR(208, 45, "$^76", .45 .10 .40 1)
+	OPTIONS_NAME_COLOR(226, 45, "$^77", .30 .30 .30 1)
+	OPTIONS_NAME_COLOR(244, 45, "$^78", .60 .25 .05 1)
+	OPTIONS_NAME_COLOR(262, 45, "$^79", .25 .10 .50 1)
+
+	OPTIONS_LABEL(60, "@COD2X_NAME_COLORS_LIGHT", OPTIONS_NAME_CODES_ON)
+	OPTIONS_NAME_COLOR(100, 60, "&^70", .80 .62 .42 1)
+	OPTIONS_NAME_COLOR(118, 60, "&^71", 1 .50 .45 1)
+	OPTIONS_NAME_COLOR(136, 60, "&^72", .65 .95 .20 1)
+	OPTIONS_NAME_COLOR(154, 60, "&^73", 1 .95 .65 1)
+	OPTIONS_NAME_COLOR(172, 60, "&^74", .45 .70 1 1)
+	OPTIONS_NAME_COLOR(190, 60, "&^75", .70 .95 1 1)
+	OPTIONS_NAME_COLOR(208, 60, "&^76", 1 .65 .85 1)
+	OPTIONS_NAME_COLOR(226, 60, "&^77", .80 .80 .80 1)
+	OPTIONS_NAME_COLOR(244, 60, "&^78", 1 .75 .55 1)
+	OPTIONS_NAME_COLOR(262, 60, "&^79", .75 .65 1 1)
+
+	OPTIONS_LABEL(75, "@COD2X_NAME_COLORS_DEEP", OPTIONS_NAME_CODES_ON)
+	OPTIONS_NAME_COLOR(100, 75, "^7@^70", .55 .30 .12 1)
+	OPTIONS_NAME_COLOR(118, 75, "^7@^71", .80 .05 .20 1)
+	OPTIONS_NAME_COLOR(136, 75, "^7@^72", 0 .72 .40 1)
+	OPTIONS_NAME_COLOR(154, 75, "^7@^73", .95 .75 .10 1)
+	OPTIONS_NAME_COLOR(172, 75, "^7@^74", .15 .35 .95 1)
+	OPTIONS_NAME_COLOR(190, 75, "^7@^75", .10 .80 .85 1)
+	OPTIONS_NAME_COLOR(208, 75, "^7@^76", .95 .15 .60 1)
+	OPTIONS_NAME_COLOR(226, 75, "^7@^77", .50 .50 .50 1)
+	OPTIONS_NAME_COLOR(244, 75, "^7@^78", 1 .50 0 1)
+	OPTIONS_NAME_COLOR(262, 75, "^7@^79", .55 .15 .95 1)
+
+	OPTIONS_NAME_STYLE(90, "@COD2X_NAME_RAINBOW", "$^7*", "$^7-", "$*Player 1", OPTIONS_NO_KEYWORDS)
+	OPTIONS_NAME_STYLE(105, "@COD2X_NAME_BOLD", "^7@^7+", "^7@^7-", "Player 1", textfont UI_FONT_BOLD)
+	OPTIONS_NAME_STYLE(120, "@COD2X_NAME_MONO", "^7@^7=", "^7@^7-", "Player 1", textfont UI_FONT_CONSOLE)
+	itemDef
+	{
+		rect 118 136 36 11
+		origin OPTIONS_ROWS_ORIGIN
+		style WINDOW_STYLE_FILLED
+		backcolor .15 .35 .95 .5
+		visible 1
+		OPTIONS_NAME_CODES_ON
+		decoration
+	}
+	OPTIONS_NAME_STYLE(135, "@COD2X_NAME_BACKGROUND", "&^7_", "&^7-", "Player 1", OPTIONS_NO_KEYWORDS)
+
+	// The warning on an older server, under the original colors: 2 lines in every language. The game wraps a text wider than
+	// its rect into lines of a similar length, a text that fits stays on one line: the texts are 360 - 490 wide.
+	itemDef
+	{
+		name options_name_warning_box
+		rect -6 55 316 30
+		origin OPTIONS_ROWS_ORIGIN
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordersize 1
+		bordercolor 1 .55 .1 1
+		backcolor 0 0 0 .6
+		visible 1
+		OPTIONS_NAME_CODES_OFF
+		decoration
+	}
+	itemDef
+	{
+		name options_name_warning
+		type ITEM_TYPE_TEXT
+		text "@COD2X_NAME_OLD_SERVER"
+		rect 0 58 350 26
+		OPTIONS_ROW_STYLE
+		style WINDOW_STYLE_EMPTY
+		textalignx 0
+		textscale .21
+		forecolor 1 .7 .3 1
+		autowrapped
+		OPTIONS_NAME_CODES_OFF
+		decoration
+	}
 OPTIONS_SECTION_END

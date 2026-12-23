@@ -13,8 +13,8 @@ void text_setLiteral(bool literal);
 #define TEXT_RESTORE_CODES_SIZE 16
 void text_getRestoreCodes(const char* before, const char* inserted, char out[TEXT_RESTORE_CODES_SIZE]);
 
-// True if the server cleans the player names by the CoD2x rules: in the menus and on a server since 1.4.7.x
-bool text_serverNameRules();
+// True if the CoD2x codes and name rules are used: in the menus and on a server since 1.4.7.x (older servers: vanilla)
+bool text_usesCoD2xCodes();
 
 void text_frame();
 void text_unload();

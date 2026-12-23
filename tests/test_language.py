@@ -11,6 +11,8 @@ Every case is started with scr_test_case, the text the game shows is compared (l
     name given as a string (self.name, the way of the stock scripts) is the same as the player entity - without its text
     codes, "^7" after it, no spaces left from the codes
   - the CoD2x text codes of a parameter end behind it
+  - the CoD2x text codes are off on servers older than 1.4.7.x, the menu Player Name shows a warning there (screenshots of
+    the scoreboard and of the menu)
 
 Needs a debug build (the pipe, the log of the texts; g_cod2x can be changed only there): make build_win
 
@@ -129,6 +131,31 @@ def set_protocol(pipe, protocol):
     time.sleep(0.5)
 
 
+def run_text_codes(pipe, out):
+    """The CoD2x text codes are off on a server older than 1.4.7.x: ui_textCodes, the scoreboard and the menu Player Name."""
+    for protocol, expected in ((6, "0"), (7, "1")):
+        set_protocol(pipe, protocol)
+        value = [line for line in request(pipe, "!dvar ui_textCodes") if line.startswith("value=")]
+        check(value == ["value=" + expected], "g_cod2x %d: ui_textCodes %s%s" % (protocol, expected, "" if value == ["value=" + expected] else " - is %r" % value))
+
+        request(pipe, "+scores")
+        screenshot(pipe, out, "codes_%d_scoreboard" % protocol)
+        request(pipe, "-scores")
+
+        request(pipe, "key ESCAPE")
+        time.sleep(1)
+        request(pipe, "click MENU_OPTIONS")
+        time.sleep(1)
+        request(pipe, "click MENU_PLAYER_NAME")
+        time.sleep(1)
+        shown = any("COD2X_NAME_OLD_SERVER" in line for line in request(pipe, "menus"))
+        check(shown == (protocol < 7), "g_cod2x %d: the menu Player Name %s the warning" % (protocol, "has" if protocol < 7 else "does not have"))
+        screenshot(pipe, out, "codes_%d_menu" % protocol)
+        for _ in range(2):      # the options, the menu of the game
+            request(pipe, "key ESCAPE")
+            time.sleep(1)
+
+
 def run_language(language, out, keep):
     with testlib.Session("test_language", out, keep=keep) as session:
         pipe = session.start_game("+set", "loc_textLanguage", language)
@@ -141,6 +168,8 @@ def run_language(language, out, keep):
             run_cases(pipe, out, language, protocol, cases, MESSAGE)
 
         if language == "english":
+            run_text_codes(pipe, out)
+
             request(pipe, "unbindall")      # one key for +activate (the config is restored at the end)
             request(pipe, "bind F +activate")
             request(pipe, "set cg_cursorHints 4")

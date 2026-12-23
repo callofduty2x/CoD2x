@@ -194,8 +194,9 @@ int shared_getTextCodeLength(const char* p) {
  * Removes all color and style codes from text (player names are shown without them everywhere but the scoreboard), see
  * shared_getTextCodeLength. Writes at most size - 1 characters to out, out can be the same buffer as text.
  * Repeated until no code is left: the text around a removed code can be a new code ("^$19Tom" -> "^9Tom" -> "Tom").
+ * With cod2xCodes false only the "^1" codes are removed ("$1", "@+" ... are plain text on older servers).
  */
-void strip_text_codes(const char* text, char* out, size_t size) {
+void strip_text_codes(const char* text, char* out, size_t size, bool cod2xCodes) {
     if (size == 0)
         return;
 
@@ -204,7 +205,7 @@ void strip_text_codes(const char* text, char* out, size_t size) {
         removed = false;
         size_t len = 0;
         for (const char* p = text; *p && len < size - 1; ) {
-            int codeLen = shared_getTextCodeLength(p);
+            int codeLen = (cod2xCodes || *p == '^') ? shared_getTextCodeLength(p) : 0;
             if (codeLen) {
                 p += codeLen;
                 removed = true;
