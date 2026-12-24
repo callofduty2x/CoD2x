@@ -393,6 +393,18 @@ inline float* CG_FadeColor(int32_t startMsec, int32_t totalMsec, int32_t fadeMse
     return ret;
 }
 
+#define hud_fade_compass              (*((dvar_t**)0x0166e060)) // seconds the compass stays on the screen, 0 = always
+#define cg_compassFadeTime            (*((int32_t*)0x0151a640)) // cg.time the compass was shown last (cg + 0x2c5c0)
+
+// Alpha of a part of the HUD: 0 when the HUD is hidden (hud_enable 0, no snapshot to draw), 1 when the fade cvar is 0, else the fade out of
+// durationMsec after startMsec (the last 700 ms).
+// 004c3800    float CG_FadeHudMenu(struct dvar_s* fadeDvar, int32_t startMsec @ edx, int32_t durationMsec)
+inline float CG_FadeHudMenu(struct dvar_s* fadeDvar, int32_t startMsec, int32_t durationMsec) {
+    float ret;
+    ASM_CALL(RETURN_ST0_FLOAT(ret), 0x004c3800, 2, EDX(startMsec), PUSH(fadeDvar), PUSH(durationMsec));
+    return ret;
+}
+
 // Draws the "Connection Interrupted" text (CGAME_CONNECTIONINTERUPTED, centered at y 100) and the blinking net_disconnect icon
 // (48x48 at 296, 416, shown every other 512 ms) when the oldest user command of the command buffer (current - 127) is newer than the
 // last snapshot - the server did not acknowledge any command for a long time. Does nothing otherwise.

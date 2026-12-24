@@ -16,8 +16,8 @@
  * It changes only the screen of the player, so it is not tied to the version of the server.
  *
  * Player colors - in a match every player of a team has its own color, sent in the entity state of the player (see playercolor.h). Used for
- * teammates of a dead or playing player: the name over the head (head.cpp) and the arrow on the compass (drawing.cpp). Spectators (and demo
- * playback) see both teams, they keep the team colors.
+ * teammates of a dead or playing player: the name over the head (head.cpp) and the arrow on the compass (drawing.cpp). The player sees his
+ * own color as an arrow in the middle of the compass. Spectators (and demo playback) see both teams, they keep the team colors.
  */
 
 #include "teamcolor.h"
@@ -43,8 +43,8 @@ static const float teamcolor_playerPalette[][3] = {
     { 1.00f, 0.20f, 0.20f },    // red
     { 0.20f, 0.90f, 0.20f },    // green
     { 0.20f, 0.50f, 1.00f },    // blue
-    { 1.00f, 0.90f, 0.10f },    // yellow
-    { 1.00f, 0.55f, 0.10f },    // orange
+    { 1.00f, 1.00f, 0.30f },    // yellow
+    { 0.90f, 0.45f, 0.00f },    // orange
     { 0.75f, 0.40f, 1.00f },    // purple
     { 1.00f, 0.45f, 0.75f },    // pink
     { 0.20f, 0.95f, 0.85f },    // cyan
@@ -86,8 +86,8 @@ static dvar_t* teamcolor_getDvarByName(const char* name)
 }
 
 /**
- * Color of the player if it's a teammate of a dead or playing player and has a color in the match, alpha 1. False otherwise, then the caller
- * uses its usual color.
+ * Color of the player if it's a teammate of a dead or playing player (or the player himself) and has a color in the match, alpha 1. False
+ * otherwise, then the caller uses its usual color.
  */
 bool teamcolor_getPlayerColor(int clientNum, vec4_t color)
 {
@@ -112,8 +112,9 @@ bool teamcolor_getPlayerColor(int clientNum, vec4_t color)
 
 
 /**
- * Reads the colors of the players in the snapshot from their entity state, once per frame. A player out of the snapshot keeps its last color
- * until he leaves the server: the compass shows also far teammates, their position comes in ps.iCompassFriendInfo without an entity.
+ * Reads the colors of the players in the snapshot from their entity state (the own one from the playerState), once per frame. A player out of
+ * the snapshot keeps its last color until he leaves the server: the compass shows also far teammates, their position comes in
+ * ps.iCompassFriendInfo without an entity.
  * Nobody has a color when not in game or on a server older than PLAYERCOLOR_PROTOCOL (vanilla and older CoD2x servers look like vanilla).
  */
 void teamcolor_frame()
@@ -128,9 +129,16 @@ void teamcolor_frame()
         if (!(cent->currentValid & 1) || cent->currentState.eType != ET_PLAYER)
             continue;
         // A value that is not 0 and has no index is from the killcam (see playercolor_unpack), the last color is still right
-        int index = playercolor_unpack(&cent->currentState);
+        int index = playercolor_unpack(cent->currentState.playerColor);
         if (index != PLAYERCOLOR_NONE || cent->currentState.playerColor == 0)
             teamcolor_playerIndex[i] = index;
+    }
+
+    // The player himself, or the one he follows: his entity is not in the snapshot
+    if (server && cg.snap) {
+        int clientNum = cg.snap->ps.clientNum;
+        if (clientNum >= 0 && clientNum < MAX_CLIENTS && clientInfo[clientNum].infoValid)
+            teamcolor_playerIndex[clientNum] = playercolor_unpack(cg.snap->ps.playerColor);
     }
 }
 

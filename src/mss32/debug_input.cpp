@@ -396,7 +396,12 @@ static void debug_input_cmdPlayers() {
         }
 
         char color[16] = "-";
-        int colorIndex = inSnapshot ? playercolor_unpack(&cent->currentState) : PLAYERCOLOR_NONE;
+        int colorIndex = PLAYERCOLOR_NONE;
+        if (i == cg.snap->ps.clientNum) { // you or the player you follow, not in the snapshot
+            colorIndex = playercolor_unpack(cg.snap->ps.playerColor);
+        } else if (inSnapshot) {
+            colorIndex = playercolor_unpack(cent->currentState.playerColor);
+        }
         if (colorIndex != PLAYERCOLOR_NONE) {
             snprintf(color, sizeof(color), "%d", colorIndex);
         }

@@ -13,6 +13,8 @@
 #include "window.h"
 #include "shared.h"
 
+#define cg_hudCompassSize           (*((dvar_t**)0x0166bb34))
+
 vec4_t colWhite			    = { 1, 1, 1, 1 };
 vec4_t colBlack			    = { 0, 0, 0, 1 };
 vec4_t colGreen			    = { 0, 1, 0, 1 };
@@ -77,6 +79,33 @@ void CG_DrawPlayerCompassObjectives(compass_hud_data* data, vec4_t* color) {
     ASM_CALL(RETURN_VOID, 0x004c5620, 2, PUSH(data), PUSH(color));
 }
 
+/**
+ * Arrow of the player himself in the middle of the compass, in his color of the match - the teammates see it over his head and on their
+ * compass, he had no way to know it. Only in a match (see teamcolor.cpp). Smaller than the arrows of teammates, it always points up: the
+ * compass turns with the player. When following a teammate it is the arrow of the teammate.
+ */
+static void drawing_ownCompassArrow(const compass_hud_data* data, float colorAlpha) {
+    vec4_t color;
+    if (!cg.snap || !teamcolor_getPlayerColor(cg.snap->ps.clientNum, color))
+        return;
+
+    float alpha = CG_FadeHudMenu(hud_fade_compass, cg_compassFadeTime, (int32_t)(hud_fade_compass->value.decimal * 1000.0f));
+    if (alpha > colorAlpha)
+        alpha = colorAlpha;
+    if (alpha <= 0.0f)
+        return;
+    color[3] = alpha;
+
+    // The compass grows up and to the right with cg_hudCompassSize, the arrow of a teammate is 10 x 10
+    float scale = cg_hudCompassSize->value.decimal;
+    float centerX = data->x + data->w * scale * 0.5f;
+    float centerY = data->y + data->h - data->h * scale * 0.5f;
+    float size = 7.0f * scale;
+    materialHandle_t* material = CG_RegisterMaterialNoMip("compass_friendly_w", MATERIAL_TYPE_DEFAULT);
+    UI_DrawHandlePic(centerX - size * 0.5f, centerY - size * 0.5f, size, size,
+        data->horizontalAlign, data->verticalAlign, color, material);
+}
+
 /** Drawing of the players on the compass. */
 void CG_DrawCompassFriendlies(compass_hud_data* data, vec4_t* color) {
     if (!cg_drawCompass->value.boolean)
@@ -86,6 +115,8 @@ void CG_DrawCompassFriendlies(compass_hud_data* data, vec4_t* color) {
     data->y += cg_hudCompassOffsetY->value.decimal;
 
     ASM_CALL(RETURN_VOID, 0x004dafe0, 2, PUSH(data), PUSH(color));
+
+    drawing_ownCompassArrow(data, (*color)[3]); // over the arrows of the teammates, they are bigger
 }
 
 // 004c2300    void CG_DrawRotatedPicPhysical(float x, float y, float w, float h, float rotation, float* color, void* material)

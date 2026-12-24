@@ -68,8 +68,8 @@ Every test mod is built on the base, in one of two ways (the first line of its `
 
 | Start | What the base does | Test mods |
 |---|---|---|
-| `init("<name>")` | you and the bots play: spawn, row of bots, damage, obituary, respawn - the mod sets options and hooks (`level.test_bots`, `level.test_onReady`, `level.test_onPlayerSpawned`, `level.test_onPlayerDamage`, `level.test_obituary`, ...) | `test_fastreload`, `test_killfeed`, `test_language` |
-| `initSpectators("<name>")` | only zPAM's systems: everyone who connects is a spectator, nobody is hurt, no bots. A mod with its own players replaces the callbacks it needs after it (`level.onAfterConnected = ::...`) | `test_gsc`, `test_match` (dedicated server), `test_playercolors`, `test_teammates_preview` (own places and scenes) |
+| `init("<name>")` | you and the bots play: spawn, row of bots, damage, obituary, respawn - the mod sets options and hooks (`level.test_bots`, `level.test_onReady`, `level.test_onPlayerSpawned`, `level.test_onPlayerDamage`, `level.test_obituary`, ...) | `test_fastreload`, `test_killfeed`, `test_language`, `test_playercolors` |
+| `initSpectators("<name>")` | only zPAM's systems: everyone who connects is a spectator, nobody is hurt, no bots. A mod with its own players replaces the callbacks it needs after it (`level.onAfterConnected = ::...`) | `test_gsc`, `test_match` (dedicated server), `test_teammates_preview` (own places and scenes) |
 
 GSC names are case-insensitive and shared with the included files: a function of the mod must not have a name of
 `_test.gsc` (`spawnPlayer`, `addBots`, `onStartGameType`, ...) - a compile error `function already defined`.
@@ -250,15 +250,11 @@ python tests/test_playercolors.py --keep    the game stays open at the end
 ```
 
 The runner starts the local match server (`tools/match_server`, match `5v5`), the game creates
-the match (`match create`) and logs you in as the first player of team 1. Six allies bots (five logged in, one not) and
-three axis bots get their `match_login` with the debug GSC method `test_playerSetUserinfo`. The bots stand on the allies' search and
-destroy spawnpoints (`mp_sd_spawn_attacker`), each with another weapon, and face the camera spot: a place in front of them,
-found with traces, from which all of them are in the view. Names and weapon icons are on over the head
-(`cg_headWeaponIconAlive 2` in the cfg). Scenes (`scr_test_scene`): `alive` (you at the camera spot), `dead` (you follow a
-teammate standing at the camera spot), `spectator` (free look from the camera spot), then the second map of the match and
-`nomatch` after `match cancel`.
+the match (`match create`, mp_toujane) and logs you in as the first player of team 1. You stand on a spawnpoint of the allies,
+8 bots in a row in front of you, each with another weapon: six allies (five logged in, one not) and two axis, their
+`match_login` is set with the debug GSC method `test_playerSetUserinfo`.
 
-For each scene the gametype writes the expected color of every player (`EXPECT <scene> <map> <name> <color> <login>`) and
-the runner compares it with what the client received (the `color` column of the pipe command `players`), checks that every
-login keeps its color on the second map, and saves a screenshot with `debug_screenshot` (the back buffer - works with the
-window in the background). Screenshots and logs: `bin/windows/mods/test/playercolors_results/`.
+The gametype writes the expected color of every bot (`EXPECT <name> <color>`) and the runner compares it with what the
+client received (the `color` column of the pipe command `players`): while you play, when you follow a teammate
+(`scr_test_case dead`), and after `match cancel`, when nobody has a color. It also checks the default teammates settings and
+`sv_matchActive`. Two screenshots (playing, following) and the logs: `bin/windows/mods/test/playercolors_results/`.
