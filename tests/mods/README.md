@@ -107,6 +107,9 @@ starts the local match server, starts the debug game (or a dedicated server) and
 (`tools/game_pipe.py`), and at the end quits the game and restores the config; `check`, `request`, `wait_log`,
 `screenshot` and `match_control` do the rest. Model: `tests/test_match.py`.
 
+The environment variable `COD2X_GAME_DIR` runs the tests in another game folder than `bin/windows`, for example while another game runs
+from it: a copy with its own `mss32.dll`, without the `*_CoD2x_*.iwd` files (the DLL writes them).
+
 A test with a match uses the local match server `tools/match_server/match_server.py` (port 28999): the predefined
 match data are `tools/match_server/matches/<id>.json` (`5v5`: two maps, two teams of 5 + 1 substitute with the logins
 `tc-a1` .. `tc-a6`, `tc-b1` .. `tc-b6`), created with `match create "http://127.0.0.1:28999/match/<id>"`. Its control

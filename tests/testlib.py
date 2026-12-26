@@ -34,7 +34,8 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.dont_write_bytecode = True
 import game_pipe  # noqa: E402
 
-GAME_DIR = os.path.join(ROOT, "bin", "windows")
+# COD2X_GAME_DIR = a copy of the game folder, for a test while another game runs from bin/windows (its mss32.dll is not replaced then)
+GAME_DIR = os.path.abspath(os.environ.get("COD2X_GAME_DIR") or os.path.join(ROOT, "bin", "windows"))
 TEST_DIR = os.path.join(GAME_DIR, "mods", "test")
 GAMES_LOG = os.path.join(TEST_DIR, "games_mp.log")
 CONSOLE_LOG = os.path.join(TEST_DIR, "console_mp.log")

@@ -11,6 +11,8 @@
     select_test_mod.ps1 -Run                also starts the game (without the debugger)
     select_test_mod.ps1 -Run -Dedicated     starts a dedicated server instead
     select_test_mod.ps1 -Run -GameArgs "+set scr_test_interval 1"   extra arguments for the game
+
+    The environment variable COD2X_GAME_DIR is another game folder instead of bin/windows (tests/testlib.py)
 #>
 param(
     [string]$Mod = "",
@@ -23,7 +25,7 @@ $ErrorActionPreference = "Stop"
 
 $root     = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $testsDir = Join-Path $root "tests\mods"
-$gameDir  = Join-Path $root "bin\windows"
+$gameDir  = if ($env:COD2X_GAME_DIR) { $env:COD2X_GAME_DIR } else { Join-Path $root "bin\windows" }
 $outDir   = Join-Path $gameDir "mods\test"
 $zip      = Join-Path $root "tools\7zip\7za.exe"
 $lastFile = Join-Path $outDir "last_test_mod.txt"
