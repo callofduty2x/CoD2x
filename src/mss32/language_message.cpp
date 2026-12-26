@@ -58,6 +58,8 @@
 #define LANGUAGE_MESSAGE_PARAMS_MAX     32      // parameters of one message (only 1 .. 9 have a placeholder)
 #define LANGUAGE_MESSAGE_RENDER_DEPTH   8       // nested messages read (the server allows LOCALIZATION_MAX_DEPTH)
 #define LANGUAGE_MESSAGE_ARENA          16384   // the translated parts of one message
+#define LANGUAGE_MESSAGE_EMIT_MAX       256     // parts written for one message, a parameter in more placeholders more times
+#define LANGUAGE_MESSAGE_KEY_MAX        256     // bytes of a key of a .str file
 
 static char language_message_buffers[LANGUAGE_MESSAGE_BUFFERS][LOCALIZATION_MESSAGE_MAX];
 static int language_message_bufferIndex = 0;
@@ -65,6 +67,7 @@ static int language_message_bufferIndex = 0;
 // The translated parts of the message that is being translated
 static char language_message_arena[LANGUAGE_MESSAGE_ARENA];
 static size_t language_message_arenaUsed = 0;
+static int language_message_emitted = 0;        // parts written, see language_message_emit
 
 // A game message, translated (CG_TranslateHudElemMessage in CG_ServerCommand) for CG_GameMessage / CG_BoldGameMessage
 static char language_message_gameMessage[LOCALIZATION_MESSAGE_MAX];
@@ -155,6 +158,8 @@ static void language_message_append(language_message_output_t* out, const char* 
 // Adds a plain parameter of a translated text, its CoD2x text codes end behind it
 static void language_message_appendParameter(language_message_output_t* out, const char* text)
 {
+    if (out->truncated)         // full, nothing more fits
+        return;
     char restoreCodes[TEXT_RESTORE_CODES_SIZE];
     if (out->keepKey) {
         // Hint string: the "&&1" of the key is not the light color "&1"
@@ -205,6 +210,10 @@ static const char* language_message_store(const char* text)
 static void language_message_emit(language_message_output_t* out, const char* text, bool isTemplate,
     const language_message_part_t* params, int count, bool* used, unsigned int expanding)
 {
+    // Nine parameters that have each other's placeholders would be written almost a million times
+    if (++language_message_emitted > LANGUAGE_MESSAGE_EMIT_MAX || out->truncated)
+        return;
+
     const char* run = text;
     const char* t = text;
 
@@ -308,7 +317,11 @@ static bool language_message_render(const char** input, int depth, const char* p
             memcpy(token, start, len);
             token[len] = '\0';
 
-            if (localized) {
+            if (localized && len > LANGUAGE_MESSAGE_KEY_MAX) {
+                // Not a key, the original would return the same text. "UNLOCALIZED(...)" around it is longer than its buffer.
+                part.text = language_message_store(token);
+                part.isTemplate = true;
+            } else if (localized) {
                 // The original translates one key (with the warnings and "UNLOCALIZED(...)" of loc_warnings)
                 const char* translated = SEH_LocalizeTextMessage(token, pszMessageType, errType);
                 if (!translated)
@@ -357,6 +370,7 @@ static char* language_message_localizeCoD2x(const char* pszInputBuffer, const ch
     buffer[0] = '\0';
 
     language_message_arenaUsed = 0;
+    language_message_emitted = 0;
     language_message_output_t out = { buffer, sizeof(language_message_buffers[0]), 0, false, keepKey };
 
     const char* p = pszInputBuffer;

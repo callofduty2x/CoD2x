@@ -39,6 +39,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <algorithm>
+
 #include "shared.h"
 #include "../shared/cod2_math.h"
 #include "charset.h"
@@ -50,6 +52,7 @@
 
 #define MARKDOWN_MAX_BLOCKS         512
 #define MARKDOWN_MAX_INDENT         8
+#define MARKDOWN_MAX_WORD           1024    // drawn bytes of a word, a much longer one would be measured too many times
 #define MARKDOWN_LINE_HEIGHT       1.25f   // line height in text heights
 
 static const float markdown_headingScales[6] = { 2.0f, 1.6f, 1.3f, 1.15f, 1.0f, 1.0f };
@@ -778,7 +781,7 @@ static void markdown_drawWords(markdownDraw_t* draw, const std::vector<markdownW
 
         piece_t piece;
         piece.text = word.text.c_str();
-        piece.length = (int)word.text.size();
+        piece.length = (int)std::min(word.text.size(), (size_t)MARKDOWN_MAX_WORD);
         piece.link = &word.link;
         piece.flags = word.flags | extraFlags;
         piece.spaceBefore = word.spaceBefore;
