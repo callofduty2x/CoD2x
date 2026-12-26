@@ -6,6 +6,7 @@
 #include "cod2_server.h"
 #include "cod2_player.h"
 #include "localization.h"
+#include "server.h"
 
 // Bytes of a kick reason - the message about the dropped player (the name and the reason) must fit into one server
 // command (MAX_STRING_CHARS)
@@ -209,6 +210,21 @@ void gsc_player_isUsingTurret(scr_entref_t ref) {
 		Scr_AddBool(true);
 	else
 		Scr_AddBool(false);
+}
+
+
+/** Get the player's ping in milliseconds, the number of the scoreboard of the game. 999 for a bot, -1 while the player is connecting. */
+void gsc_player_getPing(scr_entref_t ref) {
+	int id = ref.entnum;
+
+	if ( ref.classnum != 0 || id >= MAX_CLIENTS )
+	{
+		Scr_Error(va("entity %d is not a player", id));
+		Scr_AddUndefined();
+		return;
+	}
+
+	Scr_AddInt(server_getPing(id));
 }
 
 

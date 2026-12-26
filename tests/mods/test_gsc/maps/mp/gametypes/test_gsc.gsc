@@ -9,7 +9,7 @@
 	  - stripColorCodes
 	  - bulletTrace through a model before the first server frame (crashed on the first map)
 	  - player methods on a bot: test_playerGetName, getIp, getHWID, getCDKeyHash, getAuthorizationStatus, getViewOrigin,
-	    getStance, isUsingTurret
+	    getStance, isUsingTurret, getPing
 
 	The checks start with "TESTS START", every check writes "CHECK PASS <text>" or "CHECK FAIL <text>", at the end
 	"TESTS DONE checks=<n> failed=<n>" (console and games_mp.log). zPAM changes the map once after the first load, which
@@ -152,6 +152,8 @@ testPlayer()
 	checkDefined(bot getStance(), "getStance");
 	v = bot isUsingTurret();
 	check(isDefined(v) && !v, "isUsingTurret: " + toText(v));
+	v = bot getPing();
+	check(isDefined(v) && v == 999, "getPing of a bot: " + toText(v));
 
 	kick(bot getEntityNumber());
 }

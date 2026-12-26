@@ -370,6 +370,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `getViewOrigin` - Retrieves the player's current view origin as a 3D vector.
 - `getStance` - Retrieves the player's current stance (e.g., stand, crouch, prone).
 - `isUsingTurret` - Checks if the player is currently using a turret.
+- `getPing` - Ping of the player, -1 while connecting. A bot has 999, like in the original scoreboard.
 
 - `matchPlayerGetData` - Retrieves match-related data for a player using a specified key.
 - `matchPlayerSetData` - Sets match-related data for a player using key-value pairs.

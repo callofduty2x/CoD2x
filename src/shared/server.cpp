@@ -1251,6 +1251,12 @@ static void server_freeKickedBots() {
 	}
 }
 
+/** Ping of the player in milliseconds as the game counts it, -1 while he is connecting. A bot has 999, it does not answer the snapshots. */
+int server_getPing(int clientNum) {
+	const client_t* client = &svs_clients[clientNum];
+	return client->state == CS_ACTIVE ? client->ping : -1;
+}
+
 void G_RunFrame(int time) {
 	// Kicked bots free their slot (before the game frame, a script may add a bot in it)
 	server_freeKickedBots();
