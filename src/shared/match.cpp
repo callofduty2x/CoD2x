@@ -11,6 +11,7 @@
 #include "cod2_server.h"
 #include "server.h"
 #include "json.h"
+#include "iwd.h"
 #include "playercolor.h"
 
 dvar_t *match_login; // Cvar to store match login hash
@@ -577,8 +578,19 @@ void match_cmd() {
                 }
                 //Com_Printf("GET succeeded: %s\n", res.body.c_str());
 
+                // No server is running yet (match create in the menu or in the startup config): load the IWD files of the
+                // listen server like the map command does, otherwise the maps of zpam_maps_vX.iwd do not exist
+                #if COD2X_WIN32
+                    iwd_beforeMapCommand();
+                #endif
+
                 match.data = MatchData{};
                 bool status = match_parse_json_match_data(res.body.c_str(), &match.data);
+
+                #if COD2X_WIN32
+                    iwd_afterMapCommand();
+                #endif
+
                 if (!status) {
                     Com_Printf("Match creating error, failed to parse match data:\n%s\n%s\n", res.body.c_str(), match.data.error.c_str());
                     match_upload_error("Failed to parse match data", match.data.error.c_str());

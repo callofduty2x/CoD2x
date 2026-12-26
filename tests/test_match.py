@@ -14,6 +14,8 @@ tests/mods/test_match, the local match server (tools/match_server, match "5v5", 
   7. Map change: the match and its progress data stay
   8. matchCancel(reason) -> fast_restart, error "Match canceled" uploaded, the match functions return false afterwards
   9. match cancel (console command), matchFinish (players kicked, nothing uploaded)
+ 10. A client (a window, not with --keep): match create in the startup config with maps of zpam_maps_vX.iwd in main, a
+     missing map is still refused
 
 Needs a debug build (the pipe and the GSC method test_playerSetUserinfo exist only there): make build_win
 
@@ -29,6 +31,7 @@ import copy
 import json
 import os
 import re
+import socket
 import sys
 import time
 
@@ -169,7 +172,10 @@ def test_create_errors(s, match):
               "%s: error uploaded %s" % (match_id, json.dumps(error)))
         check(s.status_inactive(), "%s: no match" % match_id)
 
-    mark = s.create("5v5", url="http://127.0.0.1:%d/match/5v5" % (testlib.MATCH_SERVER_PORT - 1))
+    with socket.socket() as sock:       # a free port, nobody listens on it after it is closed
+        sock.bind(("127.0.0.1", 0))
+        free_port = sock.getsockname()[1]
+    mark = s.create("5v5", url="http://127.0.0.1:%d/match/5v5" % free_port)
     s.log.wait(r"Match creating error while downloading data", mark)
     check(s.status_inactive(), "no match server: no match")
 
@@ -380,6 +386,47 @@ def test_finish(s):
     check(count_posts("5v5", "error") == before, "matchFinish uploads no error")
 
 
+def test_client_startup(match, out_dir):
+    """A client creates the match in its startup config, before any map is loaded: only the stock IWD files are loaded in
+    the menu, the maps are in zpam_maps_vX.iwd in main (not loaded there). Returns the session."""
+    print("--- client: match create in the startup config, maps of zPAM", flush=True)
+    maps = dict(match, maps=["mp_toujane_fix", "mp_burgundy_fix"])
+    missing = dict(match, maps=["mp_toujane_fix", "mp_nonexistent"])
+
+    with testlib.Session("test_match", out_dir, match_server=True, match_token=TOKEN) as session:
+        match_control("PUT", "zpam-maps", "data", json.dumps(maps))
+        match_control("PUT", "zpam-missing", "data", json.dumps(missing))
+        startup_cfg = os.path.join(testlib.TEST_DIR, "test_match_startup.cfg")
+        with open(startup_cfg, "w") as f:
+            f.write('match create "%s" "%s"\n' % (match_url("zpam-maps"), TOKEN_HEADER))
+
+        if os.path.exists(testlib.CONSOLE_LOG):
+            os.remove(testlib.CONSOLE_LOG)      # the log of the previous session
+        log = ConsoleLog(testlib.CONSOLE_LOG)
+        s = Server(session.start_game("+exec", "test_match_startup.cfg"), log)
+        found = log.wait(r"^READY map=(\w+) activated=1|failed to parse match data", 0, 60)
+        os.remove(startup_cfg)
+        check(found.group(1) == "mp_toujane_fix", "startup config: the match started on mp_toujane_fix (%s)" % found.group(0))
+        check(count_posts("zpam-maps", "error") == 0, "startup config: no error uploaded")
+
+        # Back in the menu: the files of the listen server are loaded again, only the missing map is refused
+        s.cmd("match cancel")
+        s.log.wait(r"^READY map=mp_toujane_fix activated=0", 0, 60)
+        try:
+            s.cmd("disconnect")
+        except RuntimeError:
+            pass    # the server of the game is shut down with Com_Error ("command aborted")
+        time.sleep(2)
+        mark = s.create("zpam-missing")
+        s.log.wait(r"Match creating error, failed to parse match data", mark)
+        error = last_post("zpam-missing", "error", 0) or {}
+        check(error.get("errorMessage") == "Map 'mp_nonexistent' does not exist on the server",
+              "menu: only the missing map is refused: %s" % json.dumps(error))
+        check(s.status_inactive(), "menu: no match")
+
+    return session
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=os.path.join(testlib.TEST_DIR, "match_results"))
@@ -404,6 +451,10 @@ def main():
         test_cancel_gsc(s)
         test_cancel_console(s)
         test_finish(s)
+
+    # The kept (or crashed) server still uses the ports and the log
+    if not args.keep and not session.crashed:
+        session = test_client_startup(match, os.path.join(args.out, "client"))
 
     return session.exit_code()
 

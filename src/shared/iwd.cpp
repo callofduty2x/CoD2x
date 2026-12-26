@@ -960,7 +960,8 @@ void FS_AddCommands() {
 
 
 
-// Called by the map / devmap command before it checks the map (cmd_map in server.cpp).
+// Called by the map / devmap command before it checks the map (cmd_map in server.cpp) and by match create before it
+// checks the maps of the match (match_cmd in match.cpp).
 // Without a running server the client has loaded only the original and CoD2x IWD files (see Sys_ListFiles). When
 // the command starts the server of this game (listen server), the files of the listen server (newest zPAM and
 // zPAM maps) are loaded first, so the map, the gametype (checked in SV_SpawnServer before its FS_Restart) and the

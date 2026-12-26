@@ -206,6 +206,8 @@ what the match server received:
   answers 500), `matchClearData`
 - `matchRedownloadData`: a player added to the match data, a changed match id / map rotation refused
 - a map change keeps the match and its data; `matchCancel(reason)`, `match cancel` and `matchFinish`
+- then a client (a window): `match create` in the startup config with maps of `zpam_maps_vX.iwd` in `main`, which is not
+  loaded in the menu; a map that is really missing is still refused
 
 The gametype runs the GSC match functions on command: the runner sets `scr_test_cmd` to `<seq> <command> <args>`, the
 gametype writes `RESULT <seq> <key>=<value>` lines and `DONE <seq>` (commands: see `test_match.gsc`). It also logs zPAM's events, e.g. CoD2x's `CodeCallback_StopGameType`
