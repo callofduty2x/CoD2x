@@ -7,6 +7,7 @@
 	  - values passed between the scripts and CoD2x: the debug functions test_return* (each type read with Scr_Get* and
 	    returned with Scr_Add*) and test_getAll (every parameter type, a function pointer that CoD2x runs)
 	  - stripColorCodes
+	  - bulletTrace through a model before the first server frame (crashed on the first map)
 	  - player methods on a bot: test_playerGetName, getIp, getHWID, getCDKeyHash, getAuthorizationStatus, getViewOrigin,
 	    getStance, isUsingTurret
 
@@ -29,7 +30,20 @@ main()
 
 onStartTests()
 {
+	traceModel();
 	level thread runTests();
+}
+
+// A bulletTrace through a model before the first server frame crashed the server on the first map after its start. As the retrieval of
+// zPAM does it on mp_toujane: next to the cannon, that is in the map (the base has deleted it).
+traceModel()
+{
+	model = spawn("script_model", (2843, 1634, 45));
+	model.angles = (359.898, 179.992, 0.555071);
+	model setModel("xmodel/german_artillery_flak88_destroy");
+	trace = bulletTrace((3016, 1830, 94), (3016, 1830, 64), false, undefined);
+	level.testTraceFraction = trace["fraction"];
+	model delete();
 }
 
 check(ok, text)
@@ -56,6 +70,7 @@ runTests()
 	wait 0.05;
 	testLog("TESTS START map=" + getCvar("mapname"));
 
+	check(isDefined(level.testTraceFraction), "bulletTrace through a model before the first server frame");
 	testValues();
 	testStrings();
 	testPlayer();

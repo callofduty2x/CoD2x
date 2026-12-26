@@ -1213,6 +1213,10 @@ void SV_SpawnServer(char* mapname) {
     // Fix animation time from crouch to stand
     animation_changeFix(true);
 
+    // The memory for the bones of models is set only before the first server frame, but the gametype script runs sooner: its bulletTrace
+    // through a model crashed on the first map after the start of the game (retrieval of zPAM on mp_toujane)
+    SV_ResetSkeletonCache();
+
     // Call the original function
     ((void (*)(char* mapname))ADDR(0x00458a40, 0x08093520))(mapname);
 

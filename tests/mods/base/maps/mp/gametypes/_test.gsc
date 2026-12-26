@@ -238,8 +238,8 @@ deleteTurrets(classname)
 }
 
 // Your place: the sd spawnpoint of the allies with the most free room in front of it, for the row of bots - the same
-// one every run. Without such spawnpoints the intermission point of the map. Searched at the first use: traces need
-// the first server frame (bulletTrace in onStartGameType crashes in the skeleton cache, G_DObjCalcPose).
+// one every run. Without such spawnpoints the intermission point of the map. Searched at the first use: a
+// bulletTrace in onStartGameType of the first map crashes the game without CoD2x and with its older versions.
 getTestSpawnpoint()
 {
 	if(isDefined(level.test_spawnpoint))

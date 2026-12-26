@@ -223,6 +223,13 @@ inline void SV_DropClient(client_t* client, char const* reason) {
     );
 }
 
+// Throws away the bones of all models the server has calculated and gives it its empty memory for new ones. The game does it before every
+// server frame (inlined in the Windows build).
+// 00456e50    int32_t SV_ResetSkeletonCache()
+inline void SV_ResetSkeletonCache() {
+    ASM_CALL(RETURN_VOID, ADDR(0x00456e50, 0x08091edc), 0);
+}
+
 #define MAX_CONFIGSTRINGS 2048
 #define sv_configstrings (*((char* (*)[MAX_CONFIGSTRINGS])(ADDR(0x00cd6598, 0x08440618))))
 

@@ -214,6 +214,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - Fixed "Illegible server message" with the character `’` in the name
 - Fixed freeze with OBS game capture
 - Fixed crash "Out of effects memory!"
+- Fixed crash on the first map after the start of the game or server when the gametype script uses `bulletTrace` (retrieval of zPAM on mp_toujane)
 
 
 # Cvars and commands
