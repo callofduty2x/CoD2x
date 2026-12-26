@@ -62,12 +62,12 @@ void ClientCleanName(const char* in, char* out, int outSize)
     if ((int)strlen(in) >= outSize && shared_isUtf8(in))
         shared_removeCutUtf8(out);
 
-    // The bytes 0x14 - 0x16 turn the localization of a message on / off (SEH_LocalizeTextMessage), the text after a 0x14
-    // in a name would be read as the name of a localized text. They are replaced like the engine does for the texts of
+    // The bytes 0x14 - 0x18 are the markers of localized messages (localization.h, SEH_LocalizeTextMessage), the text after
+    // a 0x14 in a name would be read as the name of a localized text. They are replaced like the engine does for the texts of
     // scripts (Scr_ConstructMessageString). A '%' left (a name that is not UTF-8) is a '.' like in every reliable command
     // (MSG_WriteReliableCommandToBuffer), so the name is the same no matter how it got here.
     for (char* p = out; *p; p++) {
-        if (*p == 0x14 || *p == 0x15 || *p == 0x16 || *p == '%')
+        if ((*p >= LOCALIZATION_MARKER_LOCALIZED && *p <= LOCALIZATION_MARKER_CLOSE) || *p == '%')
             *p = '.';
     }
 
