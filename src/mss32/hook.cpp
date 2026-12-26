@@ -498,6 +498,11 @@ bool hook_patch() {
     patch_jump(0x004664d3, 0x4664fc);   // 7e27 (jle 0x4664fc)  ->  eb27 (jmp 0x4664fc)
 
 
+    // No videos on game startup: "legal" (does not exist in the multiplayer) and, when com_introPlayed is 0 (first start of
+    // the game, new player profile), atvi -> IW_logo -> cod_intro
+    patch_nop(0x004349a8, 5);           // e803f6ffff call unskipable_cinematic (Com_Init)
+
+
     // Default of com_maxfps 250 instead of 85 (the default of competitive servers; the reset button of the options sets it)
     patch_int32(0x004340d1 + 1, 250);   // 004340d1  bf55000000  mov edi, 85 (Com_RegisterDvars)
 

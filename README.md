@@ -57,6 +57,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - Automatic updates of the game and of the Linux server, downloaded in the background over HTTPS
 - No administrator rights needed when the game is outside of Program Files - see [Administrator rights](#administrator-rights)
 - The dialogs "Run in safe mode?" and "Set Optimal Settings?" are removed
+- No intro videos on the first start of the game or with a new player profile
 - PunkBuster is never loaded - it is dead and crashed the game
 - The game can be started from web links: `cod2x://`
 - Fixed black screen on startup without a microphone or a sound device
