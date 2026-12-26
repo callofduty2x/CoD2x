@@ -329,8 +329,30 @@ const char* CL_GetServerIPAddress() {
 }
 
 
+/**
+ * The system info of the server came (connect, map change, a changed cvar): the original sets its cvars on the client, but not
+ * during demo playback. So g_cod2x was 0 in a demo until the server sent it again (SV_ClientBegin, the next round start).
+ */
+// 004139e0    void CL_SystemInfoChanged()
+static void CL_SystemInfoChanged() {
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x004139e0, 0);
+
+    // CoD2x: a demo is played with the protocol of the server it was recorded on. Not there (vanilla, older CoD2x) = stays as it is.
+    if (demo_isPlaying) {
+        int protocol = atoi(Info_ValueForKey(CL_GetConfigString(CS_SYSTEMINFO), "g_cod2x"));
+        if (protocol > 0)
+            Dvar_SetInt(g_cod2x, protocol < APP_VERSION_PROTOCOL ? protocol : APP_VERSION_PROTOCOL);
+    }
+    // CoD2x: End
+}
+
+
 /** Called before the entry point is called. Used to patch the memory. */
 void cgame_patch() {
+
+    patch_call(0x00413dc5, (unsigned int)CL_SystemInfoChanged); // CL_ParseGamestate
+    patch_call(0x004016f6, (unsigned int)CL_SystemInfoChanged); // CL_ConfigstringModified
 
     patch_call(0x004cfb27, (unsigned int)CG_OffsetThirdPersonView);
 

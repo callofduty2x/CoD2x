@@ -19,7 +19,7 @@
 //       bits 28-31  signature        (0xC)
 //
 // A valid word is always 0xC1xxxxxx. Stock servers (and older CoD2x servers) leave both fields 0 for players, so the data is used only with
-// the signature - not by g_cod2x, which is 0 in demo playback.
+// the signature - not by g_cod2x, a demo might not have it.
 //
 // Introduced in CoD2x protocol 7 (1.4.7.x): the server sends it to every client, and protocol 7 servers accept only protocol >= 7 clients.
 

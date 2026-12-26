@@ -2431,10 +2431,6 @@ static void text_updateCodes()
     if (clientState < CLIENT_STATE_CONNECTING) {
         // In the menus g_cod2x is 0 (reset on disconnect), but no text comes from a server there
         text_cod2xCodes = true;
-    } else if (demo_isPlaying) {
-        // A demo does not set the cvars of the server, its g_cod2x is in the recorded system info
-        text_cod2xCodes = clientState >= CLIENT_STATE_CONNECTED &&
-            atoi(Info_ValueForKey(CL_GetConfigString(CS_SYSTEMINFO), "g_cod2x")) >= TEXT_PROTOCOL;
     } else {
         text_cod2xCodes = g_cod2x->value.integer >= TEXT_PROTOCOL;
     }

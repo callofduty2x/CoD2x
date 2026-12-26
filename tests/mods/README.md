@@ -244,6 +244,8 @@ czech, polish, russian in one file), plain strings chosen on the server with `ge
   - old mods in Czech, only screenshots to look at: `objective_scoreboard` (the wrapped objective text has no word twice),
     `menu_names` (player names in an edit field with `decoration`, like the weapon menu of zPAM: in their colors, one per
     line).
+- `python tests/test_demo.py` records two demos with this mod (within one round, over a `fast_restart`) and plays them:
+  `g_cod2x` is the one of the server from the start of the demo to its end and the messages are translated the same way.
 
 ## test_playercolors
 

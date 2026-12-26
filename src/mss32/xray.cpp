@@ -189,7 +189,7 @@ bool xray_getCvarColor(const char* name, vec4_t color) {
  * Health, weapons and grenades of the player from its entity state in the current snapshot (sent by CoD2x servers, also in demos recorded on them,
  * see playerinfo.h). False if the player is not in the snapshot or the server does not send it.
  * Our own player (or the followed one) is rebuilt from the playerState by the client, use cg.snap->ps for it.
- * Sent since protocol 7; not gated by g_cod2x (0 in demo playback), the 0xC1 signature tells the data apart.
+ * Sent since protocol 7; not gated by g_cod2x, the 0xC1 signature tells the data apart.
  */
 bool xray_getPlayerInfo(int clientNum, playerInfo_t* info) {
     if (clientNum < 0 || clientNum >= 64)
@@ -203,8 +203,8 @@ bool xray_getPlayerInfo(int clientNum, playerInfo_t* info) {
 /**
  * True if the server sends the player info (CoD2x protocol 7+), so the health fill is used. Older CoD2x servers and stock servers do not send it - then
  * no player is filled, not even the followed one (its health is in the playerState), so x-ray looks the same for all players and as before the fill.
- * Live it's known by the protocol of the server (g_cod2x); in demo playback (g_cod2x is 0) by a player with player info in a snapshot since the client
- * became active (connect, map change and demo start go through the loading states).
+ * It's known by the protocol of the server (g_cod2x), in a demo without it in the recorded system info by a player with player info in a snapshot since
+ * the client became active (connect, map change and demo start go through the loading states).
  */
 static bool xray_playerInfoAvailable() {
     if (clientState != CLIENT_STATE_ACTIVE) {
