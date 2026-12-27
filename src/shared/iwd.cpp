@@ -1039,11 +1039,22 @@ void FS_RegisterDvars() {
     // Menus_FindByName on the freed menus, in Con_DrawInput on the NULL console font).
     if (dedicated == NULL) {
 
+        #if COD2X_LINUX
+            // The value of the command line (+set dedicated 1), before it is lost: the Linux server registers the
+            // cvar as read only with the value 2
+            int dedicatedRequested = Dvar_GetInt("dedicated");
+        #endif
+
         // We moved loading cvars like dedicated, com_, etc here to be able to detect if its server or not
         // Com_RegisterDvars()
         ASM_CALL(RETURN_VOID, ADDR(0x00434040, 0x08061d90));
 
         #if COD2X_LINUX
+            // The Linux server is always an internet server (dedicated 2, sends heartbeats to the master servers).
+            // Like on Windows, +set dedicated 1 starts a LAN server, which is not announced to the master servers.
+            if (dedicatedRequested == 1)
+                Dvar_SetInt(dedicated, 1);
+
             // The server has no CoD2x IWD files, delete the files of older versions
             iwd_deleteOtherCoD2xIwds();
         #endif
