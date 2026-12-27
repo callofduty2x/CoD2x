@@ -503,6 +503,32 @@ char* time_to_iso8601(uint64_t ms_epoch, char* buf, size_t buf_size) {
 }
 
 /*
+ * Convert an ISO 8601 UTC timestamp ("2026-11-20T19:00:00.000Z") into the seconds since the Unix epoch (its seconds
+ * are not read, the minute is enough for what is shown to the player).
+ *
+ * Returns: false if the text is not such a timestamp.
+ */
+bool time_iso8601_to_seconds(const char* iso, int64_t* seconds) {
+    struct tm tm_utc = {};
+    size_t length = strlen(iso);
+    if (length == 0 || iso[length - 1] != 'Z' ||
+        sscanf(iso, "%4d-%2d-%2dT%2d:%2d", &tm_utc.tm_year, &tm_utc.tm_mon, &tm_utc.tm_mday, &tm_utc.tm_hour, &tm_utc.tm_min) != 5)
+        return false;
+    tm_utc.tm_year -= 1900;
+    tm_utc.tm_mon -= 1;
+
+#if defined(_WIN32)
+    time_t utc = _mkgmtime(&tm_utc);
+#else
+    time_t utc = timegm(&tm_utc);
+#endif
+    if (utc == (time_t)-1)
+        return false;
+    *seconds = (int64_t)utc;
+    return true;
+}
+
+/*
  * Convert an ISO 8601 UTC timestamp ("2026-11-20T19:00:00.000Z") into the local time of this computer:
  * "2026-11-20 20:00", or only the day "2026-11-20" (withTime = false).
  * A text that is not such a timestamp is copied as it is.
@@ -512,22 +538,17 @@ char* time_to_iso8601(uint64_t ms_epoch, char* buf, size_t buf_size) {
 char* time_iso8601_to_local(const char* iso, bool withTime, char* buf, size_t buf_size) {
     snprintf(buf, buf_size, "%s", iso);
 
-    struct tm tm_utc = {};
-    size_t length = strlen(iso);
-    if (length == 0 || iso[length - 1] != 'Z' ||
-        sscanf(iso, "%4d-%2d-%2dT%2d:%2d", &tm_utc.tm_year, &tm_utc.tm_mon, &tm_utc.tm_mday, &tm_utc.tm_hour, &tm_utc.tm_min) != 5)
+    int64_t utc;
+    if (!time_iso8601_to_seconds(iso, &utc))
         return buf;
-    tm_utc.tm_year -= 1900;
-    tm_utc.tm_mon -= 1;
 
     struct tm tm_local;
+    time_t seconds = (time_t)utc;
 #if defined(_WIN32)
-    time_t seconds = _mkgmtime(&tm_utc);
-    if (seconds == (time_t)-1 || localtime_s(&tm_local, &seconds) != 0)
+    if (localtime_s(&tm_local, &seconds) != 0)
         return buf;
 #else
-    time_t seconds = timegm(&tm_utc);
-    if (seconds == (time_t)-1 || localtime_r(&seconds, &tm_local) == NULL)
+    if (localtime_r(&seconds, &tm_local) == NULL)
         return buf;
 #endif
 

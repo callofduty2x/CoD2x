@@ -5,7 +5,8 @@
  * ownerdraw_announcements_setContent. An item has a title, dates, a picture, a markdown text and a link (see markdown.cpp for
  * the supported markdown). A link in the text can also be the address of a game server, [Play now](1.2.3.4:28960): a click
  * connects the game to it. The items are shown in the order they were sent in. An announcement sent without
- * "publishedAt" has no date.
+ * "publishedAt" has no date. An event shows the time left behind its dates, in the language of the player:
+ * "2026-12-28 19:00 (in 1 day)" before its start, then "2026-12-29 22:00 (ends in 3 hours)" till its end.
  *
  * The rect of the menu item has two parts with their own background:
  *   - the events at the bottom (ANNOUNCEMENTS_EVENTS_FRACTION of the height), one at a time. After a while the
@@ -40,6 +41,8 @@
 
 static textMd_t ownerdraw_announcements_news;  // all announcements
 static std::vector<textMd_t> ownerdraw_announcements_events; // every event has its own text
+static std::vector<UpdaterContentItem> ownerdraw_announcements_eventItems; // the events as they were sent (without the files of their pictures)
+static int64_t ownerdraw_announcements_eventsMinute = -1; // minute (of the UTC time) the time left of the events was written in
 
 // The events part of the panel shows one event at a time
 static struct {
@@ -68,8 +71,74 @@ static std::string ownerdraw_announcements_date(const std::string& date, bool wi
     return time_iso8601_to_local(date.c_str(), withTime, text, sizeof(text));
 }
 
-// Markdown of an item: its picture at the left side and next to it the title, dates, text and link
-static std::string ownerdraw_announcements_itemText(const UpdaterContentItem& item, bool event)
+// Form of a count in the language of the player ("ONE", "TWO", "FEW" or "MANY", the end of the reference of its
+// string), by the rule the language has in the string COD2X_TIME_PLURAL_RULE: "1 day", "2 days", in czech "1 den",
+// "2 dny", "5 dní"
+static const char* ownerdraw_announcements_pluralForm(int count)
+{
+    const char* rule = UI_SafeTranslateString("COD2X_TIME_PLURAL_RULE");
+    int ones = count % 10;
+    int tens = count % 100;
+    bool few = ones >= 2 && ones <= 4 && (tens < 12 || tens > 14); // 2 - 4, 22 - 24, ... but not 12 - 14
+
+    if (strcmp(rule, "czech") == 0)
+        return count == 1 ? "ONE" : (count >= 2 && count <= 4) ? "FEW" : "MANY";
+    if (strcmp(rule, "polish") == 0)
+        return count == 1 ? "ONE" : few ? "FEW" : "MANY";
+    if (strcmp(rule, "russian") == 0)
+        return (ones == 1 && tens != 11) ? "ONE" : few ? "FEW" : "MANY";
+    if (strcmp(rule, "slovenian") == 0)
+        return tens == 1 ? "ONE" : tens == 2 ? "TWO" : (tens == 3 || tens == 4) ? "FEW" : "MANY";
+    return count == 1 ? "ONE" : "MANY";
+}
+
+// Text with the first "&&1" replaced by the value
+static std::string ownerdraw_announcements_fill(std::string text, const std::string& value)
+{
+    size_t at = text.find("&&1");
+    if (at != std::string::npos)
+        text.replace(at, 3, value);
+    return text;
+}
+
+// Time left to a date in the language of the player: "in 45 minutes", "in 3 hours", "in 2 days" (whole units,
+// at least one minute)
+static std::string ownerdraw_announcements_timeLeft(int64_t seconds)
+{
+    // The largest unit that fits
+    static const struct { const char* name; int seconds; } units[] = { { "DAYS", 86400 }, { "HOURS", 3600 }, { "MINUTES", 60 } };
+    int unit = seconds >= 86400 ? 0 : seconds >= 3600 ? 1 : 2;
+    int count = (int)(seconds / units[unit].seconds);
+    if (count < 1)
+        count = 1;
+
+    std::string reference = std::string("COD2X_TIME_IN_") + units[unit].name + "_" + ownerdraw_announcements_pluralForm(count);
+    return ownerdraw_announcements_fill(UI_SafeTranslateString(reference.c_str()), std::to_string(count));
+}
+
+// Dates of an event with the time left to the one that comes next: " (in 2 days)" behind its start, after the start
+// " (ends in 3 hours)" behind its end. Nothing for an event that ended and for a date that can not be read.
+static std::string ownerdraw_announcements_eventDates(const UpdaterContentItem& item, bool withTimeLeft)
+{
+    std::string start = ownerdraw_announcements_date(item.startsAt, true);
+    std::string end = ownerdraw_announcements_date(item.endsAt, true);
+
+    if (withTimeLeft) {
+        int64_t now = (int64_t)(time_utc_ms() / 1000);
+        int64_t startsAt, endsAt;
+        if (time_iso8601_to_seconds(item.startsAt.c_str(), &startsAt) && startsAt > now) {
+            start += " (" + ownerdraw_announcements_timeLeft(startsAt - now) + ")";
+        } else if (time_iso8601_to_seconds(item.endsAt.c_str(), &endsAt) && endsAt > now) {
+            end += " (" + ownerdraw_announcements_fill(UI_SafeTranslateString("COD2X_EVENT_ENDS"), ownerdraw_announcements_timeLeft(endsAt - now)) + ")";
+        }
+    }
+
+    return start + (!start.empty() && !end.empty() ? " - " : "") + end;
+}
+
+// Markdown of an item: its picture at the left side and next to it the title, dates, text and link. An event can have
+// the time left behind its dates (withTimeLeft), such a text is good only for the minute it was made in.
+static std::string ownerdraw_announcements_itemText(const UpdaterContentItem& item, bool event, bool withTimeLeft)
 {
     std::string text;
     std::string title = markdown_oneLine(item.title);
@@ -87,10 +156,7 @@ static std::string ownerdraw_announcements_itemText(const UpdaterContentItem& it
 
     // When an event takes place, the day an announcement was published (its end only hides it)
     if (event && (!item.startsAt.empty() || !item.endsAt.empty())) {
-        text += "*" + ownerdraw_announcements_date(item.startsAt, true);
-        if (!item.startsAt.empty() && !item.endsAt.empty())
-            text += " - ";
-        text += ownerdraw_announcements_date(item.endsAt, true) + "*\n";
+        text += "*" + ownerdraw_announcements_eventDates(item, withTimeLeft) + "*\n";
     } else if (!event && !item.publishedAt.empty()) {
         text += "*" + ownerdraw_announcements_date(item.publishedAt, false) + "*\n";
     }
@@ -107,6 +173,27 @@ static std::string ownerdraw_announcements_itemText(const UpdaterContentItem& it
     return text;
 }
 
+// Writes the texts of the events with the time left as it is now, once a minute. An event keeps its scroll position.
+static void ownerdraw_announcements_updateTimeLeft()
+{
+    int64_t minute = (int64_t)(time_utc_ms() / 60000);
+    if (minute == ownerdraw_announcements_eventsMinute)
+        return;
+    ownerdraw_announcements_eventsMinute = minute;
+
+    for (size_t i = 0; i < ownerdraw_announcements_events.size(); i++) {
+        textMd_t* view = &ownerdraw_announcements_events[i];
+        std::string text = ownerdraw_announcements_itemText(ownerdraw_announcements_eventItems[i], true, true);
+        if (text == view->text)
+            continue;
+
+        float scroll = view->scroll, scrollTarget = view->scrollTarget;
+        ownerdraw_text_md_setText(view, text);
+        view->scroll = scroll;
+        view->scrollTarget = scrollTarget;
+    }
+}
+
 /**
  * Sets the content of the panel of the main menu: the events and announcements the master server sent with the
  * update check. Called by the updater on the main thread, after every finished check.
@@ -118,28 +205,29 @@ void ownerdraw_announcements_setContent(const std::vector<UpdaterContentItem>& e
     for (const UpdaterContentItem& item : announcements) {
         if (!text.empty())
             text += "\n\n---\n";
-        text += ownerdraw_announcements_itemText(item, false);
+        text += ownerdraw_announcements_itemText(item, false, false);
     }
     ownerdraw_announcements_news.trusted = true;
     ownerdraw_text_md_setText(&ownerdraw_announcements_news, text);
 
-    // The same events stay as they are (the shown one, its scroll position)
-    std::vector<std::string> texts;
-    for (const UpdaterContentItem& item : events)
-        texts.push_back(ownerdraw_announcements_itemText(item, true));
-
-    bool same = texts.size() == ownerdraw_announcements_events.size();
-    for (size_t i = 0; same && i < texts.size(); i++)
-        same = texts[i] == ownerdraw_announcements_events[i].text;
+    // The same events stay as they are (the shown one, its scroll position); the time left is not a change of them
+    const std::vector<UpdaterContentItem>& shown = ownerdraw_announcements_eventItems;
+    bool same = events.size() == shown.size();
+    for (size_t i = 0; same && i < events.size(); i++)
+        same = ownerdraw_announcements_itemText(events[i], true, false) == ownerdraw_announcements_itemText(shown[i], true, false);
     if (same)
         return;
 
+    ownerdraw_announcements_eventItems = events;
+    for (UpdaterContentItem& item : ownerdraw_announcements_eventItems)
+        item.imageData.clear();
+
     ownerdraw_announcements_events.clear();
-    ownerdraw_announcements_events.resize(texts.size());
-    for (size_t i = 0; i < texts.size(); i++) {
-        ownerdraw_announcements_events[i].trusted = true;
-        ownerdraw_text_md_setText(&ownerdraw_announcements_events[i], texts[i]);
-    }
+    ownerdraw_announcements_events.resize(events.size());
+    for (textMd_t& view : ownerdraw_announcements_events)
+        view.trusted = true;
+    ownerdraw_announcements_eventsMinute = -1;
+    ownerdraw_announcements_updateTimeLeft();
 
     ownerdraw_announcements_slider.current = 0;
     ownerdraw_announcements_slider.previous = -1;
@@ -304,6 +392,8 @@ static bool ownerdraw_announcements_handleEventsKey(menuDef_t* menu, int key, in
 /** Draws the panel into the rect of the menu item: the events in the bottom part, the announcements at the top. */
 void ownerdraw_announcements_draw(const ownerDraw_t& draw)
 {
+    ownerdraw_announcements_updateTimeLeft();
+
     // A part is only as high as its text: the events (all as high as the highest one, so the part does not change
     // with the shown event) up to their fraction of the panel, the announcements up to the rest
     float eventsHeight = 0.0f;

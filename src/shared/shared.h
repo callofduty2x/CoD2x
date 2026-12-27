@@ -101,6 +101,7 @@ int base64_decode(const char* input, uint8_t* output, size_t out_size);
 uint64_t time_utc_ms(void);
 uint64_t ticks_ms(void);
 char* time_to_iso8601(uint64_t ms_epoch, char* buf, size_t buf_size);
+bool time_iso8601_to_seconds(const char* iso, int64_t* seconds);
 char* time_iso8601_to_local(const char* iso, bool withTime, char* buf, size_t buf_size);
 #endif
 
