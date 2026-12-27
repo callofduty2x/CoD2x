@@ -100,7 +100,9 @@ It focuses on fixing bugs and adding new features to the game.
   - adjust overall brightness with `sv_v_smoke_brightness` and darkening at the base with `sv_v_smoke_height_gradient`
   - the client includes the renderer and assets in `mss32.dll`. Older servers can opt in with `sets sv_v_smoke_policy "v1"`
   - check `/v_smoke_status` and set `/v_smoke_resolution` to `half` (default), `quarter` or `full`
-  - each grenade expands independently of walls and impacts. Stock and custom maps need no baking.
+  - smoke expands downward by half the dome height as it blooms. The cloud grows independently of walls and impacts. Stock and custom maps need no baking.
+  - overlapping clouds share one volume pass in groups of up to four. Additional groups draw separately.
+  - during smoke, `/v_smoke_status` shows the last view and depth texture sizes, MSAA type, weapon mask and cloud count for the last pass. `mask=per-sample` indicates that the weapon edges use the game's AA sample coverage.
   - clients without a compatible renderer keep the original smoke effect
 - Bullet penetration through walls (wallbang), off by default - `sv_wallbang 1`
   - only rifle bullets (weapons with `MOD_RIFLE_BULLET`: rifles, BAR, Bren, MP44, FG42, MG turrets)

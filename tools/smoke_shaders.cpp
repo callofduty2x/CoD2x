@@ -24,7 +24,10 @@ static HRESULT compile(const char* path, const char* entry, bool shadow, bool wi
     const auto probe_width = std::to_string(weapon_probe_texture_width);
     const auto probe_lines = std::to_string(weapon_probe_lines);
     const auto probe_height = std::to_string(weapon_probe_texture_height);
+    const bool group = std::string_view(entry).starts_with("group_");
+    if (group) entry += 6;
     const D3D_SHADER_MACRO macros[]{{"SMOKE_SELF_SHADOW", shadow ? "1" : "0"},
+        {"SMOKE_GROUP", group ? "1" : "0"},
         {"SMOKE_RISING_WISPS", wisps ? "1" : "0"},
         {"SMOKE_WEAPON_PROBES", probe_count.c_str()}, {"SMOKE_WEAPON_TEXTURE_WIDTH", probe_width.c_str()},
         {"SMOKE_WEAPON_LINES", probe_lines.c_str()}, {"SMOKE_WEAPON_TEXTURE_HEIGHT", probe_height.c_str()},

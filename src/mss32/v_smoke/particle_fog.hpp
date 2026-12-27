@@ -11,13 +11,15 @@ struct ParticleFogRegion {
 
     // Match the shader's inward taper at the probe, without the animated noise.
     float fringe(const float (&uvw)[3], float width) const {
-        if (width <= 0) return 1.f;
+        const float h = uvw[2] * VolumeLayout::vertical_span - VolumeLayout::base_offset;
+        const float base = std::clamp(4.f * (1.f + h / VolumeLayout::lower_height), 0.f, 1.f);
+        const float taper = base * base * (3.f - 2.f * base);
+        if (width <= 0 || !taper) return taper;
         const float x = (uvw[0] - .5f) * 2.5f, y = (uvw[1] - .5f) * 2.5f;
-        const float h = std::max(0.f, uvw[2] * VolumeLayout::vertical_span - VolumeLayout::base_offset);
-        const float z = h * (.65f + .35f * h);
+        const float z = VolumeLayout::profile(h);
         const float inward = 1.f - (x*x + y*y + z*z) * inverse_front;
         const float t = std::clamp(inward / width, 0.f, 1.f);
-        return std::lerp(1.f, .018f + .982f * t*t*t, std::min(1.f, width * 5.f));
+        return taper * std::lerp(1.f, .018f + .982f * t*t*t, std::min(1.f, width * 5.f));
     }
 };
 struct ParticleFog {

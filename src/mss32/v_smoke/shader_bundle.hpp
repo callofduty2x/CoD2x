@@ -13,9 +13,10 @@ inline uint64_t hash_bytes(const void* bytes, size_t size, uint64_t value = 1469
     for (size_t i = 0; i < size; ++i) { value ^= input[i]; value *= 1099511628211ull; }
     return value;
 }
-inline constexpr std::array<const char*, 9> shader_entries{
-    "main", "composite", "main_cached", "composite_cached", "weapon_mask", "weapon_probe", "weapon_integrate", "merge_depth", "composite_cached_fast"};
-inline constexpr uint32_t shader_bundle_magic = 0x42535350, shader_bundle_version = 2;
+inline constexpr std::array<const char*, 12> shader_entries{
+    "main", "composite", "main_cached", "composite_cached", "weapon_mask", "weapon_probe", "weapon_integrate", "merge_depth", "composite_cached_fast",
+    "group_main", "group_main_cached", "group_weapon_probe"};
+inline constexpr uint32_t shader_bundle_magic = 0x42535350, shader_bundle_version = 3;
 inline constexpr uint32_t shader_variant_count = uint32_t(shader_entries.size()) * 4; // Two styles, each with and without lighting.
 inline constexpr uint32_t maximum_shader_bytes = 1024 * 1024;
 #pragma pack(push, 1)

@@ -26,6 +26,22 @@ sampler2D weapon_silhouette : register(s6);
 sampler2D weapon_probe_texture : register(s7);
 sampler2D weapon_fog_texture : register(s8);
 sampler2D native_scene_depth : register(s9);
+#if SMOKE_GROUP
+// The six remaining SM3 samplers hold three more density/lighting pairs.
+sampler3D density1 : register(s10);
+sampler3D light1 : register(s11);
+sampler3D density2 : register(s12);
+sampler3D light2 : register(s13);
+sampler3D density3 : register(s14);
+sampler3D light3 : register(s15);
+float4 anchor1 : register(c10);
+float4 extent1 : register(c11);
+float4 anchor2 : register(c12);
+float4 extent2 : register(c13);
+float4 anchor3 : register(c14);
+float4 extent3 : register(c15);
+#endif
+float4 group_info : register(c16); // cloud count, base offset in texture coordinates, lower height fraction
 float4 eye : register(c0);
 float4 forward : register(c1);
 float4 right : register(c2);
@@ -49,14 +65,20 @@ float4 ambient_tint : register(c26); // optional RGB tint, blend
 float4 animation : register(c27); // billow speed, wisp speed, inverse bloom fraction, inward fringe width
 
 float4 cod2_depth : register(c28); // reciprocal projection Z scale, near plane
-float4 cod2_weapon : register(c29); // mask enabled, viewport scale, probe fog ready
+float4 cod2_weapon : register(c29); // 0 world, 1 texture mask, 2 weapon pass; depth-to-mask scale; probe fog ready
 float4 weapon_line : register(c30); // approximate eye-to-muzzle vector, world length
 float4 weapon_profile : register(c31); // vertical spread, forward distance, vertical offset
 float4 native_depth_info : register(c32); // enabled, float-Z-to-native UV scale, float-Z refreshed
 
+bool weapon_sample(float2 depth_coord)
+{
+    // A resolved depth sample can come from the gun even at partial coverage.
+    return cod2_weapon.x > .5 && tex2Dlod(weapon_silhouette, float4(depth_coord * cod2_weapon.yz, 0, 0)).r > 0;
+}
+
 bool is_weapon(float2 uv)
 {
-    return cod2_weapon.x > .5 && tex2Dlod(weapon_silhouette, float4(uv * cod2_weapon.yz + depth_uv.zw, 0, 0)).r > .5;
+    return cod2_weapon.x > 1.5 || weapon_sample(uv * depth_uv.xy + depth_uv.zw);
 }
 
 float combined_raw_z(float2 p)
@@ -69,7 +91,7 @@ float combined_raw_z(float2 p)
     {
         // Native depth includes opaque rigid/skinned meshes and alpha-tested
         // cutouts. Exclude the depth-hacked weapon; it has its own near-eye fog.
-        bool weapon = cod2_weapon.x > .5 && tex2Dlod(weapon_silhouette, float4(p, 0, 0)).r > .5;
+        bool weapon = weapon_sample(p);
         float z = tex2Dlod(native_scene_depth, float4(p * native_depth_info.yz, 0, 0)).r;
         float a = 1 / cod2_depth.x, b = -cod2_depth.y * a;
         if (!weapon && z >= 0 && z < a - 1e-7)
@@ -107,13 +129,21 @@ float scene_z(float2 uv, bool reduced)
     return (d * cod2_depth.x + cod2_depth.y) * settings.w;
 }
 
-float density_at(float3 p, float footprint, out float2 drift)
+float density_sample(int index, float4 coord)
+{
+#if SMOKE_GROUP
+    [branch] if (index == 1) return tex3Dlod(density1, coord).r;
+    [branch] if (index == 2) return tex3Dlod(density2, coord).r;
+    [branch] if (index == 3) return tex3Dlod(density3, coord).r;
+#endif
+    return tex3Dlod(density_volume, coord).r;
+}
+
+float density_at(float3 p, float footprint, out float2 drift, int index, float4 cloud, float3 uvw, float front)
 {
     drift = 0;
-    float4 cloud = anchor;
-    float3 uvw = (p - field_min.xyz) / field_extent.xyz;
     if (any(uvw < 0) || any(uvw > 1)) return -1;
-    float near_density = tex3Dlod(density_volume, float4(uvw, 2.5)).r;
+    float near_density = density_sample(index, float4(uvw, 2.5));
     if (near_density <= 0) return -1;
     float gate = saturate(near_density * detail.w * 4);
     float3 local = p - cloud.xyz;
@@ -133,7 +163,7 @@ float density_at(float3 p, float footprint, out float2 drift)
     drift = flow.zx;
     float3 warp = clamp(flow * float3(.075, .075, -.16) * strength, -.105, .085);
     warp.xy = clamp(warp.xy, -.04, .04) - float2(c, s) * (.02 * shape.y * lift * lift);
-    warp.z *= saturate(z * 2);
+    warp.z *= saturate(abs(z) * 2);
 #else
     float lod = max(0, log2(max(footprint * 128 / shape.x, 1)));
     float4 n = tex3Dlod(noise_volume, float4(q / shape.x, lod));
@@ -142,7 +172,9 @@ float density_at(float3 p, float footprint, out float2 drift)
     float3 warp = clamp(n.gba - .5, -.4, .4) * float3(.035, .035, .051) * shape.y;
     warp.z *= saturate(abs(local.z) / max(1, cloud.w - cloud.z) * 4);
 #endif
-    float body = saturate(tex3Dlod(density_volume, float4(uvw + warp, 1.5)).r * detail.w);
+    // Keep the original world-space displacement as the grid grows downwards.
+    warp.z *= 1.6 / shape.w;
+    float body = saturate(density_sample(index, float4(uvw + warp, 1.5)) * detail.w);
     float base_surface = (body - .5) * 4;
     float softness = clamp(footprint * .12, shape.z, 1.5);
     if (base_surface + (abs(shape.y) + abs(detail.y)) * gate < -softness) return 0;
@@ -174,14 +206,14 @@ float density_at(float3 p, float footprint, out float2 drift)
     // A grazing ray can cross dozens of samples. Thin the whole outer layer
     // so the accumulated opacity builds gradually toward the dense center.
     [branch] if (animation.w > 0) {
-        float3 dome = float3((uvw.xy + warp.xy - .5) * 2.5, max(0, z + warp.z * shape.w));
-        dome.z *= .65 + .35 * dome.z;
-        float inward = 1 - dot(dome, dome) * animation.z + .12 * displacement * gate;
+        float3 dome = float3((uvw.xy + warp.xy - .5) * 2.5, z + warp.z * shape.w);
+        dome.z *= dome.z < 0 ? 1 / group_info.z : .65 + .35 * dome.z;
+        float inward = 1 - dot(dome, dome) * front + .12 * displacement * gate;
         float t = saturate(inward / animation.w);
         density *= lerp(1, .018 + .982 * t * t * t, saturate(animation.w * 5));
     }
-    // Fade the underside before filtering can bleed smoke below the skirt.
-    return density * smoothstep(-.125, -.055, z);
+    // Keep filtering inside the rounded underside, including for high noise strengths.
+    return density * smoothstep(-group_info.z, -.75 * group_info.z, z);
 }
 
 float3 smoke_colour(float3 p, float height, float2 drift)
@@ -211,16 +243,66 @@ float smoke_phase(float3 ray)
 #endif
 }
 
-float3 smoke_lighting(float3 p, float phase)
+float3 smoke_lighting(float3 uvw, float phase, int index)
 {
 #if SMOKE_SELF_SHADOW
     // One cached lookup: RGB reuses the map's existing baked light grid, alpha
     // carries smoke self-transmittance. Shared by world rays and weapon probes.
-    float4 cache = tex3Dlod(light_volume, float4((p - field_min.xyz) / field_extent.xyz, 0));
+    float4 cache;
+#if SMOKE_GROUP
+    [branch] if (index == 1) cache = tex3Dlod(light1, float4(uvw, 0));
+    else if (index == 2) cache = tex3Dlod(light2, float4(uvw, 0));
+    else if (index == 3) cache = tex3Dlod(light3, float4(uvw, 0));
+    else
+#endif
+    cache = tex3Dlod(light_volume, float4(uvw, 0));
     return cache.rgb * lerp(1, lighting.x + lighting.y * cache.a * phase, sun.w);
 #else
     return 1;
 #endif
+}
+
+// Integrate a single medium. Use the densest cloud at each point, as for particle
+// attenuation, and blend local lighting by density before applying extinction.
+float4 medium(float3 p, float footprint, float phase)
+{
+    float3 colour = 0;
+    float weight = 0, peak = -1;
+#if SMOKE_GROUP
+    [loop] for (int i = 0; i < int(group_info.x); ++i)
+#else
+    const int i = 0;
+#endif
+    {
+        float4 cloud = anchor;
+        float3 uvw = (p - field_min.xyz) / field_extent.xyz;
+        float front = animation.z;
+#if SMOKE_GROUP
+        if (i > 0) {
+            cloud = i == 1 ? anchor1 : (i == 2 ? anchor2 : anchor3);
+            float4 size = i == 1 ? extent1 : (i == 2 ? extent2 : extent3);
+            uvw = (p - cloud.xyz) / size.xyz + float3(.5, .5, group_info.y);
+            front = size.w;
+        }
+#endif
+        float2 drift;
+        float density = density_at(p, footprint, drift, i, cloud, uvw, front);
+        peak = max(peak, density);
+        if (density > 0) {
+            float height = saturate((p.z - cloud.z) / max(1, cloud.w - cloud.z));
+            float3 lit = smoke_colour(p, height, drift) * smoke_lighting(uvw, phase, i);
+#if SMOKE_GROUP
+            colour += density * lit;
+            weight += density;
+#else
+            colour = lit;
+#endif
+        }
+    }
+#if SMOKE_GROUP
+    colour /= max(weight, 1e-6);
+#endif
+    return float4(colour, peak);
 }
 
 float weapon_line_index(float2 uv)
@@ -239,11 +321,8 @@ float4 weapon_probe(float2 uv : TEXCOORD0) : COLOR0
     float index = min(floor(uv.x * SMOKE_WEAPON_PROBES), SMOKE_WEAPON_PROBES - 1);
     float3 probe_ray = weapon_probe_line(weapon_line_index(uv));
     float3 p = eye.xyz + probe_ray * ((index + .5) / SMOKE_WEAPON_PROBES);
-    float2 drift;
-    float density = max(0, density_at(p, length(probe_ray) / (2 * SMOKE_WEAPON_PROBES), drift));
-    float height = saturate((p.z - anchor.z) / max(1, anchor.w - anchor.z));
-    float3 light = smoke_lighting(p, smoke_phase(normalize(probe_ray)));
-    return float4(smoke_colour(p, height, drift) * light * lerp(1, ambient_tint.rgb, ambient_tint.w), density);
+    float4 fog = medium(p, length(probe_ray) / (2 * SMOKE_WEAPON_PROBES), smoke_phase(normalize(probe_ray)));
+    return float4(fog.rgb * lerp(1, ambient_tint.rgb, ambient_tint.w), max(0, fog.a));
 }
 
 // Build thirteen cumulative values, including clear air at distance zero.
@@ -286,6 +365,7 @@ float4 march(float2 uv, bool reduced, bool weapon, out float depth)
     float3 lo = min(a, b), hi = max(a, b);
     float start = max(0, max(lo.x, max(lo.y, lo.z)));
     float end = min(hi.x, min(hi.y, hi.z));
+#if !SMOKE_GROUP
     // Bound the march to the dome plus its soft fringe. In normalized coordinates
     // the lower lobe fits inside the same ellipsoid as the upper half.
     float3 scale = float3(2.5, 2.5, shape.w) / field_extent.xyz;
@@ -298,6 +378,7 @@ float4 march(float2 uv, bool reduced, bool weapon, out float depth)
     float half_span = sqrt(disc);
     start = max(start, (-bb - half_span) / aa);
     end = min(end, (-bb + half_span) / aa);
+#endif
     // Keep the world sampling grid independent of opaque scene depth. Otherwise
     // a wall changes dt, jitter and density LOD for all smoke in front of it,
     // imprinting its silhouette into the cloud's colour even at full opacity.
@@ -324,16 +405,14 @@ float4 march(float2 uv, bool reduced, bool weapon, out float depth)
     {
         if (distance >= end || transmission <= (weapon ? .004 : opaque_transmission + opaque_tolerance)) break;
         float3 p = eye.xyz + ray * distance;
-        float2 drift;
-        float density = density_at(p, max(dt * .5, distance * pixel_cone), drift);
+        float4 fog = medium(p, max(dt * .5, distance * pixel_cone), phase);
+        float density = fog.a;
         if (density < 0 && dt <= 10) { distance += dt * 4; continue; }
         if (density > 0)
         {
             float opacity = 1 - exp(-density * settings.y * min(dt, end - distance));
             if (!weapon) opacity = min(opacity, max(0, 1 - opaque_transmission / transmission));
-            float height = saturate((p.z - anchor.z) / max(1, anchor.w - anchor.z));
-            float3 light = smoke_lighting(p, phase);
-            colour += transmission * opacity * smoke_colour(p, height, drift) * light;
+            colour += transmission * opacity * fog.rgb;
             transmission *= 1 - opacity;
         }
         distance += dt;

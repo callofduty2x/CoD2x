@@ -13,20 +13,25 @@ struct SplitResolve {
 
     void reset() { stencil.Reset(); description = {}; unavailable = false; }
 
-    template<class Draw> HRESULT draw(IDirect3DDevice9* device, IDirect3DSurface9* target,
-        const RECT& rectangle, IDirect3DPixelShader9* fast, IDirect3DPixelShader9* repair, Draw&& draw_quad) {
-        D3DSURFACE_DESC desc{};
-        if (FAILED(target->GetDesc(&desc))) return E_FAIL;
+    bool ensure(IDirect3DDevice9* device, const D3DSURFACE_DESC& desc) {
         if (description.Width != desc.Width || description.Height != desc.Height
             || description.MultiSampleType != desc.MultiSampleType
             || description.MultiSampleQuality != desc.MultiSampleQuality || description.Format != desc.Format) {
             reset(); description = desc;
         }
         if (!stencil && !unavailable) {
+            // With MSAA the depth plane holds weapon samples across target changes.
             unavailable = FAILED(device->CreateDepthStencilSurface(desc.Width, desc.Height, D3DFMT_D24S8,
-                desc.MultiSampleType, desc.MultiSampleQuality, TRUE, &stencil, nullptr));
+                desc.MultiSampleType, desc.MultiSampleQuality, desc.MultiSampleType == D3DMULTISAMPLE_NONE, &stencil, nullptr));
         }
-        if (!stencil) { ++fallbacks; return S_FALSE; }
+        return stencil != nullptr;
+    }
+
+    template<class Draw> HRESULT draw(IDirect3DDevice9* device, IDirect3DSurface9* target,
+        const RECT& rectangle, IDirect3DPixelShader9* fast, IDirect3DPixelShader9* repair, Draw&& draw_quad) {
+        D3DSURFACE_DESC desc{};
+        if (FAILED(target->GetDesc(&desc))) return E_FAIL;
+        if (!ensure(device, desc)) { ++fallbacks; return S_FALSE; }
         Microsoft::WRL::ComPtr<IDirect3DSurface9> saved;
         const auto original = device->GetDepthStencilSurface(&saved);
         if (FAILED(original) && original != D3DERR_NOTFOUND) return original;

@@ -16,12 +16,16 @@
 namespace cod2_smoke {
 constexpr int shadow_update_ticks = 8; // 125 ms at 64 Hz; density is prepared independently.
 struct VolumeLayout {
-    // Reserve six slices below the detonation plane for the base and filter padding.
-    static constexpr float vertical_span = 1.6f, base_offset = .3f;
-    int dims[3]{32, 32, 32};
+    // Eight extra slices keep the original upper dome's spacing and filter padding.
+    static constexpr float lower_height = .5f, vertical_span = 2.f, base_offset = .7f;
+    static constexpr float profile(float h) {
+        return h < 0 ? h / lower_height : h * (.65f + .35f * h);
+    }
+    int dims[3]{32, 32, 40};
     float minimum[3]{}, extent[3]{};
     bool operator==(const VolumeLayout& other) const {
-        return std::equal(minimum, minimum + 3, other.minimum) && std::equal(extent, extent + 3, other.extent);
+        return std::equal(dims, dims + 3, other.dims) && std::equal(minimum, minimum + 3, other.minimum)
+            && std::equal(extent, extent + 3, other.extent);
     }
     size_t cells() const { return size_t(dims[0]) * dims[1] * dims[2]; }
 };
@@ -90,12 +94,11 @@ inline std::vector<uint8_t> prepare_density(const VolumeSnapshot& input) {
     const auto& grid = c.layout;
     std::vector<uint8_t> pixels(grid.cells());
     const float fade = c.fade > 0 ? std::clamp((c.duration - input.age) / c.fade, 0.f, 1.f) : 1.f;
-    // Put most of the volume above the grenade. A shallow skirt covers uneven ground
-    // while keeping the widest part at foot level without querying the map.
+    // The lower ellipsoid fills downwards on the same bloom clock as the upper dome.
     size_t index = 0;
     for (int z = 0; z < grid.dims[2]; ++z) {
         const float h = (z + .5f) / grid.dims[2] * grid.vertical_span - grid.base_offset;
-        const float dz = h < 0 ? h * 8.f : h * (.65f + .35f * h);
+        const float dz = grid.profile(h);
         for (int y = 0; y < grid.dims[1]; ++y) {
             const float dy = ((y + .5f) / grid.dims[1] - .5f) * 2.5f;
             for (int x = 0; x < grid.dims[0]; ++x, ++index) {

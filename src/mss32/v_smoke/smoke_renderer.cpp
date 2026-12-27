@@ -24,9 +24,11 @@
 #include "shader_bundle.hpp"
 #include "projected_scissor.hpp"
 #include "split_resolve.hpp"
+#include "weapon_mask.hpp"
 #include "depth_resolve.hpp"
 #include "policy.hpp"
 #include "volume_prepare.hpp"
+#include "cloud_group.hpp"
 #include "preparation_retry.hpp"
 #include "fx_order.hpp"
 #include "particle_state.hpp"
@@ -115,6 +117,7 @@ namespace
     std::string map_name;
     int scene_time = 0;
     ComPtr<IDirect3DPixelShader9> shader, composite_shader, cached_shader, cached_composite_shader, fast_composite_shader;
+    ComPtr<IDirect3DPixelShader9> group_shader, group_cached_shader, group_probe_shader;
     ComPtr<IDirect3DPixelShader9> weapon_mask_shader;
     ComPtr<IDirect3DPixelShader9> merge_depth_shader;
     ComPtr<IDirect3DTexture9> merged_scene_depth;
@@ -124,18 +127,18 @@ namespace
     constexpr float weapon_forward = 30.f, weapon_right = 4.f, weapon_up = -6.f, weapon_spread = 8.f;
     // The shader integrates the weapon silhouette over this fixed eye depth (smoke_cod2.hlsl: depth = weapon ? 14).
     constexpr float weapon_depth = 14.f;
-    ComPtr<IDirect3DTexture9> weapon_mask;
+    cod2_smoke::WeaponMask weapon_mask;
     ComPtr<IDirect3DStateBlock9> weapon_state, draw_state;
     std::atomic<bool> need_weapon_mask{false};
-    unsigned weapon_mask_serial = 0;
     bool weapon_viewport = false;
     thread_local bool capturing_weapon = false;
     using DrawIndexed = HRESULT(WINAPI*)(IDirect3DDevice9*, D3DPRIMITIVETYPE, INT, UINT, UINT, UINT, UINT);
     DrawIndexed original_draw_indexed = nullptr;
     HRESULT WINAPI indexed_hook(IDirect3DDevice9*, D3DPRIMITIVETYPE, INT, UINT, UINT, UINT, UINT);
-    ComPtr<IDirect3DVolumeTexture9> volume, noise, lighting;
+    ComPtr<IDirect3DVolumeTexture9> noise;
     ComPtr<IDirect3DTexture9> half_colour, half_depth;
     unsigned half_width = 0, half_height = 0, render_targets = 1, max_volume_extent = 0;
+    bool power_of_two_volumes = false;
     IDirect3DDevice9* renderer_device{};
     using SetViewport = HRESULT(WINAPI*)(IDirect3DDevice9*, const D3DVIEWPORT9*);
     SetViewport original_set_viewport = nullptr;
@@ -152,27 +155,20 @@ namespace
     std::atomic<bool> map_reload_requested{false};
     int last_tick = -1;
 
-    float minimum[3]{}, extent[3]{};
     constexpr char safe_name_characters[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-";
 
     struct VolumeSlot {
         cod2_smoke::LocalCloud cloud;
         float phase = -1.f;
         ComPtr<IDirect3DVolumeTexture9> density, light, density_back, light_back;
-        float world_min[3]{}, world_size[3]{};
         uint64_t revision = 1;
         bool dirty = true;
         cod2_smoke::PreparationRetry retry;
         std::shared_ptr<cod2_smoke::VolumeJob> job;
         std::shared_ptr<const cod2_smoke::PreparedVolume> prepared;
         ~VolumeSlot() { if (job) job->cancelled.store(true); }
-        void exchange() {
-            volume.Swap(density); lighting.Swap(light);
-            for (int i = 0; i < 3; ++i) {
-                std::swap(minimum[i], world_min[i]); std::swap(extent[i], world_size[i]);
-            }
-        }
     };
+    using CloudGroup = cod2_smoke::CloudGroup<VolumeSlot>;
     std::vector<std::shared_ptr<VolumeSlot>> volume_slots;
     std::shared_ptr<const cod2_smoke::VolumeEnvironment> volume_environment;
     // Never join worker threads in DllMain. Hot reload stops them after R_SyncRenderThread.
@@ -190,6 +186,10 @@ namespace
     std::deque<std::string> console_queue;
     std::string last_status, status_map;
     const char* status_depth = "inactive";
+    struct DrawStatus {
+        unsigned width = 0, height = 0, depth_width = 0, depth_height = 0, msaa = 0, clouds = 0;
+        const char* mask = "none";
+    } last_draw;
 
     void console(const char* format, ...)
     {
@@ -221,6 +221,11 @@ namespace
         weapon_mask_shader = mask;
         merge_depth_shader = merge;
         weapon_probe_shader = probe; weapon_integrate_shader = integrate;
+        if (!compile("group_main", group_shader) || !compile("group_main_cached", group_cached_shader)
+            || !compile("group_weapon_probe", group_probe_shader)) {
+            group_shader.Reset(); group_cached_shader.Reset(); group_probe_shader.Reset();
+            console("group shaders unavailable, drawing clouds separately");
+        }
         return true;
     }
 
@@ -268,7 +273,8 @@ namespace
         scene_depth_resolve.reset(renderer_device); merged_scene_depth.Reset();
         half_colour.Reset(); half_depth.Reset(); split_compositor.reset();
         draw_state.Reset(); weapon_state.Reset();
-        weapon_mask.Reset(); weapon_mask_serial = 0;
+        weapon_mask = {};
+        { std::lock_guard guard(console_mutex); last_draw = {}; }
         weapon_probe_samples.Reset(); weapon_probe_integral.Reset(); weapon_probe_targets_failed = false;
     }
 
@@ -279,7 +285,8 @@ namespace
         volume_slots.clear(); particle_materials.clear();
         shader.Reset(); composite_shader.Reset(); cached_shader.Reset(); cached_composite_shader.Reset(); fast_composite_shader.Reset();
         weapon_mask_shader.Reset(); merge_depth_shader.Reset(); weapon_probe_shader.Reset(); weapon_integrate_shader.Reset();
-        volume.Reset(); noise.Reset(); lighting.Reset();
+        group_shader.Reset(); group_cached_shader.Reset(); group_probe_shader.Reset();
+        noise.Reset();
         renderer_device = nullptr;
         gpu_failed = false;
     }
@@ -307,6 +314,7 @@ namespace
             return false;
         D3DCAPS9 caps{}; device->GetDeviceCaps(&caps);
         max_volume_extent = caps.MaxVolumeExtent;
+        power_of_two_volumes = (caps.TextureCaps & D3DPTEXTURECAPS_VOLUMEMAP_POW2) != 0;
         render_targets = std::min(4u, unsigned(caps.NumSimultaneousRTs));
         independent_rt_bits = (caps.PrimitiveMiscCaps & D3DPMISCCAPS_MRTINDEPENDENTBITDEPTHS) != 0;
         if (caps.PixelShaderVersion < D3DPS_VERSION(3, 0) || caps.MaxVolumeExtent < 128)
@@ -348,7 +356,7 @@ namespace
         map_name = current;
         { std::lock_guard guard(console_mutex); status_map = current; }
         volume_slots.clear(); volume_environment.reset();
-        last_tick = -1; volume.Reset(); lighting.Reset();
+        last_tick = -1;
         { std::lock_guard lock(event_mutex); events.clear(); known_events.clear(); }
         particle_materials.clear(); particle_fog.reset(); early_fx_serial = 0;
         auto environment = std::make_shared<cod2_smoke::VolumeEnvironment>();
@@ -455,8 +463,6 @@ namespace
         if (density_changed) { slot.density.Swap(slot.density_back); }
         if (light_changed) { slot.light.Swap(slot.light_back); }
         if (!result->light) slot.light.Reset();
-        std::copy(layout.minimum, layout.minimum + 3, slot.world_min);
-        std::copy(layout.extent, layout.extent + 3, slot.world_size);
         slot.prepared = result;
         return true;
     }
@@ -520,7 +526,8 @@ namespace
     {
         struct Vertex { float x, y, z, rhw, u, v; };
         const float x = float(viewport.X) - .5f, y = float(viewport.Y) - .5f, w = float(viewport.Width), h = float(viewport.Height);
-        const Vertex vertices[]{{x,y,0,1,0,0},{x+w,y,0,1,1,0},{x,y+h,0,1,0,1},{x+w,y+h,0,1,1,1}};
+        // Mid-depth separates the weapon replay (MaxZ < .5) from uncovered samples (1).
+        const Vertex vertices[]{{x,y,.5f,1,0,0},{x+w,y,.5f,1,1,0},{x,y+h,.5f,1,0,1},{x+w,y+h,.5f,1,1,1}};
         device->SetFVF(D3DFVF_XYZRHW | D3DFVF_TEX1);
         device->SetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
         device->SetTextureStageState(0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
@@ -554,7 +561,7 @@ namespace
         return SUCCEEDED(status);
     }
 
-    bool draw_weapon_probes(IDirect3DDevice9* device, const D3DVIEWPORT9& viewport)
+    bool draw_weapon_probes(IDirect3DDevice9* device, const D3DVIEWPORT9& viewport, bool grouped)
     {
         if (!weapon_probes || !weapon_fog || weapon_probe_targets_failed) return false;
         if (!weapon_probe_samples || !weapon_probe_integral) {
@@ -592,7 +599,7 @@ namespace
         const D3DVIEWPORT9 integral_view{0, 0, cod2_smoke::weapon_probe_count + 1, cod2_smoke::weapon_probe_lines, 0, 1};
         HRESULT result = device->SetRenderTarget(0, samples.Get());
         if (SUCCEEDED(result)) result = device->SetViewport(&probe_view);
-        if (SUCCEEDED(result)) result = device->SetPixelShader(weapon_probe_shader.Get());
+        if (SUCCEEDED(result)) result = device->SetPixelShader(grouped ? group_probe_shader.Get() : weapon_probe_shader.Get());
         if (SUCCEEDED(result)) result = draw_quad(device, probe_view);
         if (SUCCEEDED(result)) result = device->SetRenderTarget(0, integral.Get());
         if (SUCCEEDED(result)) result = device->SetTexture(7, weapon_probe_samples.Get());
@@ -623,7 +630,7 @@ namespace
     }
 
     HRESULT draw_reduced(IDirect3DDevice9* device, const D3DVIEWPORT9& viewport,
-        const cod2_smoke::ScissorPlan& scissor)
+        const cod2_smoke::ScissorPlan& scissor, bool sample_coverage, bool grouped)
     {
         const unsigned w = promod_smoke::cod4::reduced_dimension(viewport.Width, render_divisor);
         const unsigned h = promod_smoke::cod4::reduced_dimension(viewport.Height, render_divisor);
@@ -648,15 +655,18 @@ namespace
         if (!saved[0] || FAILED(half_colour->GetSurfaceLevel(0, &target))) return S_FALSE;
         device->SetTexture(4, nullptr); device->SetTexture(5, nullptr);
         for (unsigned i = 1; i < render_targets; ++i) device->SetRenderTarget(i, nullptr);
+        if (sample_coverage) device->SetRenderState(D3DRS_ZENABLE, FALSE);
         device->SetDepthStencilSurface(nullptr);
         const auto restore = [&] {
             for (unsigned i = 0; i < render_targets; ++i) device->SetRenderTarget(i, saved[i].Get());
             device->SetDepthStencilSurface(saved_depth.Get()); device->SetViewport(&viewport);
+            if (sample_coverage) device->SetRenderState(D3DRS_ZENABLE, TRUE);
         };
         if (FAILED(device->SetRenderTarget(0, target.Get()))) { restore(); return S_FALSE; }
         bool cached = depth_cache && half_depth && SUCCEEDED(half_depth->GetSurfaceLevel(0, &depth_target));
         if (cached && FAILED(device->SetRenderTarget(1, depth_target.Get()))) cached = false;
         if (!cached && render_targets >= 2) device->SetRenderTarget(1, nullptr);
+        if (grouped && (!cached || !split_resolve)) { restore(); return S_FALSE; }
         const D3DVIEWPORT9 reduced{0, 0, w, h, 0, 1};
         device->SetViewport(&reduced);
         const float half_info[4]{1.f / w, 1.f / h, float(w), float(h)};
@@ -665,11 +675,13 @@ namespace
         device->SetPixelShaderConstantF(25, half_mode, 1);
         device->SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
         device->SetRenderState(D3DRS_COLORWRITEENABLE1, 15);
-        device->SetPixelShader(cached ? cached_shader.Get() : shader.Get());
+        device->SetPixelShader(grouped ? group_cached_shader.Get() : cached ? cached_shader.Get() : shader.Get());
         auto march = apply_smoke_scissor(device, scissor.reduced, reduced, scissor.reason);
         if (SUCCEEDED(march)) march = draw_quad(device, reduced);
         restore();
         if (FAILED(march)) {
+            device->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+            device->SetRenderState(D3DRS_COLORWRITEENABLE1, 0);
             return S_FALSE;
         }
         device->SetTexture(4, half_colour.Get());
@@ -689,9 +701,10 @@ namespace
             composite = device->SetPixelShaderConstantF(25, full_mode, 1);
             if (SUCCEEDED(composite)) {
                 const RECT rect{scissor.full.left, scissor.full.top, scissor.full.right, scissor.full.bottom};
-                composite = split_compositor.draw(device, saved[0].Get(), rect, fast_composite_shader.Get(), shader.Get(),
+                composite = split_compositor.draw(device, saved[0].Get(), rect, fast_composite_shader.Get(),
+                    grouped ? group_shader.Get() : shader.Get(),
                     [&] { return draw_quad(device, viewport); });
-                if (composite != S_FALSE) return composite;
+                if (composite != S_FALSE || grouped) return composite;
                 // Unsupported/setup failure before any colour write: use the
                 // original cached reconstruction, with no change in opacity.
                 composite = device->SetPixelShader(cached_composite_shader.Get());
@@ -702,14 +715,13 @@ namespace
     }
 
     bool draw_volume(IDirect3DDevice9* device, const PassView* rendered, const Refdef& view,
-        IDirect3DBaseTexture9* depth, bool float_z_fresh, const cod2_smoke::LocalCloud* cloud)
+        IDirect3DBaseTexture9* depth, bool float_z_fresh, const CloudGroup& group)
     {
-            // Without clouds (and no debug view of an existing volume) only the depth path is
-            // exercised, so readiness never depends on a march over absent volume/lighting.
-            const bool prewarm = !cloud && !(debug_depth && volume);
-            if (cloud && (!volume || ((shadow_strength > 0 || lightgrid_strength > 0) && !lighting))) {
-                replacement_ready = false; return false;
-            }
+            const auto* first = group.members[0];
+            const auto* cloud = first ? &first->cloud : nullptr;
+            const bool prewarm = !first;
+            const bool grouped = group.count > 1;
+            auto* march_shader = grouped ? group_shader.Get() : shader.Get();
             // One reusable full-state block; released with the other Reset-sensitive resources.
             if (!draw_state && FAILED(device->CreateStateBlock(D3DSBT_ALL, &draw_state))) { replacement_ready = false; return false; }
             if (FAILED(draw_state->Capture())) { replacement_ready = false; return false; }
@@ -717,7 +729,7 @@ namespace
             // State blocks do not capture render targets; this pass keeps all target bindings.
             D3DVIEWPORT9 viewport{}; device->GetViewport(&viewport);
             D3DSURFACE_DESC depth_desc{};
-            if (depth && depth->GetType() == D3DRTYPE_TEXTURE) {
+            if (float_z_fresh && depth && depth->GetType() == D3DRTYPE_TEXTURE) {
                 if (FAILED(static_cast<IDirect3DTexture9*>(depth)->GetLevelDesc(0, &depth_desc))) { replacement_ready = false; return false; }
             } else {
                 ComPtr<IDirect3DSurface9> native_depth;
@@ -732,12 +744,25 @@ namespace
             for (int i = 0; i < 3; ++i) constants[2][i] = -view.axis[1][i];
             constants[2][3] = view.tan_x;
             std::copy(view.axis[2], view.axis[2] + 3, constants[3]); constants[3][3] = view.tan_y;
-            std::copy(minimum, minimum + 3, constants[4]); std::copy(extent, extent + 3, constants[5]);
-            for (int i = 0; i < 3; ++i) { constants[6][i] = minimum[i]; constants[7][i] = minimum[i] + extent[i]; }
+            std::copy_n(group.minimum, 3, constants[6]);
+            std::copy_n(group.maximum, 3, constants[7]);
             constants[8][0] = frozen_time >= 0 ? frozen_time : view.time * .001f; constants[8][1] = extinction; constants[8][2] = step_length; constants[8][3] = depth_scale;
             if (cloud) {
+                std::copy_n(cloud->layout.minimum, 3, constants[4]);
+                std::copy_n(cloud->layout.extent, 3, constants[5]);
                 std::copy_n(cloud->origin, 3, constants[9]);
                 constants[9][3] = cloud->origin[2] + cloud->height;
+            }
+            constants[16][0] = float(group.count);
+            constants[16][1] = cod2_smoke::VolumeLayout::base_offset / cod2_smoke::VolumeLayout::vertical_span;
+            constants[16][2] = cod2_smoke::VolumeLayout::lower_height;
+            for (unsigned n = 1; n < group.count; ++n) {
+                const auto& other = group.members[n]->cloud;
+                const unsigned reg = 10 + (n - 1) * 2;
+                std::copy_n(other.origin, 3, constants[reg]);
+                constants[reg][3] = other.origin[2] + other.height;
+                std::copy_n(other.layout.extent, 3, constants[reg + 1]);
+                constants[reg + 1][3] = cod2_smoke::inverse_front(other, other.phase(view.time));
             }
             constants[17][0] = billow_size; constants[17][1] = billow_strength; constants[17][2] = edge_softness;
             constants[17][3] = cod2_smoke::VolumeLayout::vertical_span;
@@ -759,26 +784,39 @@ namespace
             }
             constants[28][0] = 1.f / rendered->projection[10];
             constants[28][1] = -rendered->projection[14] / rendered->projection[10];
-            constants[29][0] = weapon_mask && weapon_mask_serial == backend_serial ? 1.f : 0.f;
-            constants[29][1] = float(viewport.Width) / depth_desc.Width;
-            constants[29][2] = float(viewport.Height) / depth_desc.Height;
+            const bool has_mask = weapon_mask.resolve(device, backend_serial);
+            if (has_mask) {
+                constants[29][0] = 1.f;
+                constants[29][1] = float(depth_desc.Width) / weapon_mask.target.Width;
+                constants[29][2] = float(depth_desc.Height) / weapon_mask.target.Height;
+            }
             // Approximate eye-to-muzzle line: 30 inches forward, four right, six down.
             // Exact animated silhouette coverage is retained; only its fog is coarse.
             for (int i = 0; i < 3; ++i)
                 constants[30][i] = view.axis[0][i] * weapon_forward - view.axis[1][i] * weapon_right + view.axis[2][i] * weapon_up;
             constants[30][3] = std::sqrt(weapon_forward * weapon_forward + weapon_right * weapon_right + weapon_up * weapon_up);
             constants[31][0] = weapon_spread; constants[31][1] = weapon_forward; constants[31][2] = weapon_up;
-            device->SetVertexShader(nullptr); device->SetPixelShader(shader.Get());
+            device->SetVertexShader(nullptr); device->SetPixelShader(march_shader);
             device->SetPixelShaderConstantF(0, &constants[0][0], constant_count);
-            device->SetTexture(0, volume.Get()); device->SetTexture(1, noise.Get()); device->SetTexture(2, depth); device->SetTexture(3, lighting.Get());
-            device->SetTexture(6, weapon_mask.Get());
-            for (unsigned sampler = 0; sampler < 10; ++sampler)
+            device->SetTexture(0, first ? first->density.Get() : nullptr);
+            device->SetTexture(1, noise.Get()); device->SetTexture(2, depth);
+            device->SetTexture(3, first ? first->light.Get() : nullptr);
+            device->SetTexture(6, has_mask ? weapon_mask.texture.Get() : nullptr);
+            // Bind all declared 3D samplers, even if the game left 2D textures in unused slots.
+            for (unsigned n = 1; grouped && n < group.members.size(); ++n) {
+                const unsigned sampler = 10 + (n - 1) * 2;
+                const auto* slot = n < group.count ? group.members[n] : first;
+                device->SetTexture(sampler, slot->density.Get());
+                device->SetTexture(sampler + 1, slot->light.Get());
+            }
+            for (unsigned sampler = 0; sampler < (grouped ? 16u : 10u); ++sampler)
             {
                 for (auto axis : {D3DSAMP_ADDRESSU, D3DSAMP_ADDRESSV, D3DSAMP_ADDRESSW}) device->SetSamplerState(sampler, axis, sampler == 1 ? D3DTADDRESS_WRAP : D3DTADDRESS_CLAMP);
-                const auto filter = sampler == 2 || (sampler >= 4 && sampler != 8) ? D3DTEXF_POINT : D3DTEXF_LINEAR;
+                const auto filter = sampler == 2 || (sampler >= 4 && sampler < 10 && sampler != 8) ? D3DTEXF_POINT : D3DTEXF_LINEAR;
                 device->SetSamplerState(sampler, D3DSAMP_MINFILTER, filter);
                 device->SetSamplerState(sampler, D3DSAMP_MAGFILTER, filter);
-                device->SetSamplerState(sampler, D3DSAMP_MIPFILTER, sampler < 2 ? D3DTEXF_LINEAR : D3DTEXF_NONE);
+                const bool mips = sampler < 2 || (sampler >= 10 && sampler % 2 == 0);
+                device->SetSamplerState(sampler, D3DSAMP_MIPFILTER, mips ? D3DTEXF_LINEAR : D3DTEXF_NONE);
                 device->SetSamplerState(sampler, D3DSAMP_SRGBTEXTURE, FALSE);
                 device->SetSamplerState(sampler, D3DSAMP_MAXMIPLEVEL, 0);
                 device->SetSamplerState(sampler, D3DSAMP_MIPMAPLODBIAS, 0);
@@ -790,6 +828,7 @@ namespace
             device->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE); device->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
             device->SetRenderState(D3DRS_STENCILENABLE, FALSE); device->SetRenderState(D3DRS_FOGENABLE, FALSE);
             device->SetRenderState(D3DRS_COLORWRITEENABLE, 15); device->SetRenderState(D3DRS_SRGBWRITEENABLE, FALSE);
+            device->SetRenderState(D3DRS_MULTISAMPLEMASK, 0xffffffff);
             // Bound/aliased depth: a texture cannot be sampled while it is the depth-stencil, so the
             // game's binding comes back when this pass returns (state blocks do not cover it).
             struct RebindDepth { IDirect3DDevice9* device; ComPtr<IDirect3DSurface9> surface;
@@ -836,7 +875,7 @@ namespace
                 return false;
             }
             device->SetTexture(9, nullptr);
-            constants[29][3] = constants[29][0] > .5f && draw_weapon_probes(device, viewport) ? 1.f : 0.f;
+            constants[29][3] = constants[29][0] > .5f && draw_weapon_probes(device, viewport, grouped) ? 1.f : 0.f;
             device->SetPixelShaderConstantF(29, constants[29], 1);
             device->SetTexture(8, constants[29][3] > .5f ? weapon_probe_integral.Get() : nullptr);
             const cod2_smoke::ScissorViewport scissor_view{viewport.X, viewport.Y, viewport.Width, viewport.Height};
@@ -858,18 +897,52 @@ namespace
                     + (std::abs(weapon_up) + weapon_spread) * (std::abs(weapon_up) + weapon_spread));
                 const float fallback_radius = weapon_depth * std::sqrt(1 + view.tan_x * view.tan_x + view.tan_y * view.tan_y);
                 camera.eye_radius = constants[29][0] > .5f ? std::max(probe_radius, fallback_radius) : 0;
-                const float maximum[3]{minimum[0] + extent[0], minimum[1] + extent[1], minimum[2] + extent[2]};
-                scissor = cod2_smoke::projected_scissors(minimum, maximum, camera, scissor_view, reduced_w, reduced_h);
+                scissor = cod2_smoke::projected_scissors(group.minimum, group.maximum, camera, scissor_view, reduced_w, reduced_h);
             }
             last_scissor_plan = scissor; ++scissor_groups;
-            HRESULT result = render_divisor == 1 || debug_depth ? S_FALSE : draw_reduced(device, viewport, scissor);
+            // A filtered mask would blend background colour back across the gun edge.
+            // Use the replay's private depth for complementary per-sample tests instead.
+            ComPtr<IDirect3DSurface9> scene_surface, colour;
+            D3DSURFACE_DESC target{};
+            const bool sample_coverage = has_mask && weapon_mask.coverage
+                && SUCCEEDED(device->GetRenderTarget(0, &colour)) && SUCCEEDED(colour->GetDesc(&target))
+                && weapon_mask.matches(target) && SUCCEEDED(device->GetDepthStencilSurface(&scene_surface))
+                && SUCCEEDED(device->SetDepthStencilSurface(weapon_mask.coverage.Get()));
+            {
+                std::lock_guard guard(console_mutex);
+                status_depth = scene_depth_resolve.mode_name();
+                last_draw = {viewport.Width, viewport.Height, depth_desc.Width, depth_desc.Height,
+                    unsigned(scene_depth_resolve.sample_type), group.count, sample_coverage ? "per-sample" : has_mask ? "texture" : "none"};
+            }
+            if (sample_coverage) {
+                constants[29][0] = 0;
+                device->SetPixelShaderConstantF(29, constants[29], 1);
+                device->SetRenderState(D3DRS_MULTISAMPLEANTIALIAS, TRUE);
+                device->SetRenderState(D3DRS_ZENABLE, TRUE);
+                device->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+                device->SetRenderState(D3DRS_DEPTHBIAS, 0);
+                device->SetRenderState(D3DRS_SLOPESCALEDEPTHBIAS, 0);
+            }
+            HRESULT result = render_divisor == 1 || debug_depth ? S_FALSE : draw_reduced(device, viewport, scissor, sample_coverage, grouped);
             if (result == S_FALSE)
             {
                 constants[25][0] = 0;
                 device->SetPixelShaderConstantF(25, constants[25], 1);
-                device->SetPixelShader(shader.Get());
+                device->SetPixelShader(march_shader);
                 result = apply_smoke_scissor(device, scissor.full, viewport, scissor.reason);
                 if (SUCCEEDED(result)) result = draw_quad(device, viewport);
+            }
+            if (sample_coverage) {
+                if (SUCCEEDED(result) && weapon_fog) {
+                    constants[29][0] = 2;
+                    constants[25][0] = 0;
+                    device->SetPixelShaderConstantF(29, constants[29], 1);
+                    device->SetPixelShaderConstantF(25, constants[25], 1);
+                    device->SetRenderState(D3DRS_ZFUNC, D3DCMP_GREATER);
+                    result = device->SetPixelShader(march_shader);
+                    if (SUCCEEDED(result)) result = draw_quad(device, viewport);
+                }
+                if (FAILED(device->SetDepthStencilSurface(scene_surface.Get()))) result = E_FAIL;
             }
             state->Apply();
             occlusion_ready = SUCCEEDED(result);
@@ -929,6 +1002,7 @@ namespace
             for (const auto& event : due) {
                 auto slot = std::make_shared<VolumeSlot>();
                 slot->cloud = cod2_smoke::LocalCloud(event.p, event.time + 62, cloud_policy);
+                if (power_of_two_volumes) slot->cloud.layout.dims[2] = 32;
                 volume_slots.push_back(std::move(slot));
             }
             std::erase_if(volume_slots, [](const auto& slot) {
@@ -937,7 +1011,7 @@ namespace
             need_weapon_mask = !volume_slots.empty();
             if (volume_slots.empty()) {
                 if (!debug_depth && occlusion_ready) replacement_ready = true;
-                else draw_volume(device, rendered, view, depth, float_z_fresh, nullptr);
+                else draw_volume(device, rendered, view, depth, float_z_fresh, {});
                 return false;
             }
             for (auto& slot : volume_slots) {
@@ -949,20 +1023,13 @@ namespace
                 }
             }
             service_volumes(device);
-            const auto distance = [&](const auto& slot) {
-                const float* p = slot->cloud.origin;
-                return (p[0]-view.eye[0])*view.axis[0][0] + (p[1]-view.eye[1])*view.axis[0][1] + (p[2]-view.eye[2])*view.axis[0][2];
-            };
-            // Preserve worker scheduling order while compositing far to near.
-            auto ordered = volume_slots;
-            std::stable_sort(ordered.begin(), ordered.end(), [&](const auto& a, const auto& b) { return distance(a) > distance(b); });
+            std::vector<const VolumeSlot*> visible;
+            for (const auto& slot : volume_slots)
+                if (volume_ready(slot)) visible.push_back(slot.get());
             bool ready = true, composited = false;
-            for (auto& slot : ordered) {
-                if (!volume_ready(slot)) continue;
-                slot->exchange();
-                try { composited |= draw_volume(device, rendered, view, depth, float_z_fresh, &slot->cloud); }
-                catch (...) { slot->exchange(); throw; }
-                ready &= replacement_ready.load(); slot->exchange();
+            for (const auto& group : cod2_smoke::group_clouds(std::move(visible), view.eye, group_shader != nullptr)) {
+                composited |= draw_volume(device, rendered, view, depth, float_z_fresh, group);
+                ready &= replacement_ready.load();
             }
             replacement_ready = ready;
             return ready && composited;
@@ -1052,7 +1119,7 @@ namespace {
         if (FAILED(device->GetViewport(&viewport)) || viewport.MaxZ < .5f
             || FAILED(device->GetRenderTarget(0, &target)) || !target || FAILED(target->GetDesc(&description))
             || description.Format == D3DFMT_R32F || description.Format == D3DFMT_A32B32G32R32F) return false;
-        const bool weapon_ready = weapon_mask && weapon_mask_serial == backend_serial;
+        const bool weapon_ready = weapon_mask.current(backend_serial);
         if (!pending) {
             if (early_fx_serial != backend_serial) return false;
             DWORD blend = FALSE;
@@ -1142,37 +1209,35 @@ namespace {
             return original_result;
         }
         std::array<ComPtr<IDirect3DSurface9>, 4> saved_targets;
-        ComPtr<IDirect3DSurface9> saved_depth, mask_surface;
+        ComPtr<IDirect3DSurface9> saved_depth;
         for (unsigned i = 0; i < render_targets; ++i) device->GetRenderTarget(i, &saved_targets[i]);
         if (!saved_targets[0]) return original_result;
-        D3DSURFACE_DESC description{}, mask_description{};
-        saved_targets[0]->GetDesc(&description);
+        D3DSURFACE_DESC description{};
+        if (FAILED(saved_targets[0]->GetDesc(&description))) return original_result;
         if (description.Format == D3DFMT_R32F) return original_result;
-        if (weapon_mask) weapon_mask->GetLevelDesc(0, &mask_description);
-        if (!weapon_mask || mask_description.Width != description.Width || mask_description.Height != description.Height) {
-            weapon_state.Reset(); weapon_mask.Reset(); weapon_mask_serial = 0;
-            const HRESULT allocated = device->CreateTexture(description.Width, description.Height, 1,
-                D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &weapon_mask, nullptr);
-            if (FAILED(allocated)) { replacement_ready = false; return original_result; }
-        }
+        if (!weapon_mask.ensure(device, description, split_compositor)) return original_result;
         if (!weapon_state && FAILED(device->CreateStateBlock(D3DSBT_ALL, &weapon_state))) return original_result;
-        if (FAILED(weapon_state->Capture()) || FAILED(weapon_mask->GetSurfaceLevel(0, &mask_surface))) return original_result;
+        if (FAILED(weapon_state->Capture())) return original_result;
         device->GetDepthStencilSurface(&saved_depth);
         capturing_weapon = true;
         device->SetTexture(6, nullptr);
         for (unsigned i = 1; i < render_targets; ++i) device->SetRenderTarget(i, nullptr);
         device->SetDepthStencilSurface(nullptr);
-        const HRESULT bound = device->SetRenderTarget(0, mask_surface.Get());
+        const bool msaa = weapon_mask.msaa != nullptr;
+        HRESULT bound = device->SetRenderTarget(0, msaa ? weapon_mask.msaa.Get() : weapon_mask.surface.Get());
+        if (SUCCEEDED(bound) && msaa) bound = device->SetDepthStencilSurface(weapon_mask.coverage.Get());
+        if (SUCCEEDED(bound) && !weapon_mask.current(backend_serial)) {
+            device->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
+            bound = device->Clear(0, nullptr, D3DCLEAR_TARGET | (msaa ? D3DCLEAR_ZBUFFER : 0), 0, 1, 0);
+        }
         if (SUCCEEDED(bound)) {
-            const unsigned serial = backend_serial;
-            if (weapon_mask_serial != serial) {
-                device->Clear(0, nullptr, D3DCLEAR_TARGET, 0, 1, 0);
-                weapon_mask_serial = serial;
-            }
             device->SetViewport(&viewport);
             device->SetPixelShader(weapon_mask_shader.Get());
-            device->SetRenderState(D3DRS_ZENABLE, FALSE);
-            device->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+            device->SetRenderState(D3DRS_ZENABLE, msaa);
+            device->SetRenderState(D3DRS_ZWRITEENABLE, msaa);
+            device->SetRenderState(D3DRS_ZFUNC, D3DCMP_ALWAYS);
+            device->SetRenderState(D3DRS_DEPTHBIAS, 0);
+            device->SetRenderState(D3DRS_SLOPESCALEDEPTHBIAS, 0);
             device->SetRenderState(D3DRS_STENCILENABLE, FALSE);
             device->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
             device->SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
@@ -1182,12 +1247,12 @@ namespace {
             device->SetRenderState(D3DRS_CLIPPLANEENABLE, 0);
             device->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
             device->SetRenderState(D3DRS_FILLMODE, D3DFILL_SOLID);
-            device->SetRenderState(D3DRS_MULTISAMPLEMASK, 0xffffffff);
             device->SetRenderState(D3DRS_SRGBWRITEENABLE, FALSE);
-            const HRESULT result = original_draw_indexed(device, type, base, minimum_vertex, vertices, start, primitives);
-            if (FAILED(result)) weapon_mask_serial = 0;
-
+            bound = original_draw_indexed(device, type, base, minimum_vertex, vertices, start, primitives);
         }
+        weapon_mask.serial = SUCCEEDED(bound) ? backend_serial : 0;
+        weapon_mask.dirty = msaa;
+        if (msaa) device->SetDepthStencilSurface(nullptr);
         for (unsigned i = 0; i < render_targets; ++i) device->SetRenderTarget(i, saved_targets[i].Get());
         device->SetDepthStencilSurface(saved_depth.Get());
         weapon_state->Apply();
@@ -1288,11 +1353,13 @@ int Smoke_PopConsole(char* buffer, unsigned size) {
 int Smoke_Status(char* buffer, unsigned size) {
     if (!buffer || size == 0) return 0;
     std::lock_guard guard(console_mutex);
-    return std::max(0, snprintf(buffer, size, "gpu=\"%s\" depth=%s map=%s policy=%s ready=%d last=\"%s\"",
+    return std::max(0, snprintf(buffer, size, "gpu=\"%s\" depth=%s map=%s policy=%s ready=%d "
+        "last_draw=%ux%u depth_tex=%ux%u msaa=%u mask=%s group=%u last=\"%s\"",
         adapter_name.empty() ? "not initialised" : adapter_name.c_str(), status_depth,
         status_map.empty() ? "(none)" : status_map.c_str(),
         policy_valid ? "valid" : "inactive",
-        int(replacement_ready.load()), last_status.c_str()));
+        int(replacement_ready.load()), last_draw.width, last_draw.height, last_draw.depth_width, last_draw.depth_height,
+        last_draw.msaa, last_draw.mask, last_draw.clouds, last_status.c_str()));
 }
 
 void Smoke_Init(uintptr_t base) {
