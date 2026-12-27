@@ -24,6 +24,7 @@
 #include "cgame.h"
 #include "updater.h"
 #include "hwid.h"
+#include "zipcache.h"
 #include "radar.h"
 #include "lagometer.h"
 #include "system_load.h"
@@ -373,6 +374,7 @@ void hook_Com_Init(const char* cmdline) {
     Com_Printf("Command line: '%s'\n", cmdline);
 
     exception_init();   // sending thru NET will work after Com_Init is called and updater is initialized
+    hwid_preload();     // reads the hardware in a thread while the files are loaded, hwid_init (CL_Init) waits for it
     module_detection_init();
     affinity_init();
     timer_init();
@@ -478,6 +480,7 @@ bool hook_patch() {
     animation_patch();
     gsc_patch();
     iwd_patch();
+    zipcache_patch();
     punkbuster_patch();
 
 
@@ -490,6 +493,11 @@ bool hook_patch() {
 
     // Disable call to CL_VoicePacket, as voice chat is not working becaused the Windows Mixer fix above
     patch_nop(0x0040e94e, 5);
+
+
+    // Faster game start: the speed of the processor ("Measured CPU speed is %.2lf GHz") is measured for 10 ms instead
+    // of 250 ms, before the splash screen is shown. The timer of Windows is exact enough for it (QueryPerformanceCounter).
+    patch_int32(0x004643a9 + 1, 10);    // 004643a9  68fa000000  push 250 (Sleep in Sys_BenchmarkGHz)
 
 
     // Turn off "Run in safe mode?" dialog

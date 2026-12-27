@@ -49,6 +49,11 @@ char hwid_disk_model[MAX_WMI_BUFFER_SIZE] = {};
 char hwid_disk_serial[MAX_WMI_BUFFER_SIZE] = {};
 char hwid_gpuName[MAX_WMI_BUFFER_SIZE] = {};
 
+// Result of reading the WMI properties (hwid_loadProperties), and the thread that reads them while the game starts (hwid_preload)
+static HRESULT hwid_loadResult = E_FAIL;
+static char    hwid_loadError[512] = {};
+static HANDLE  hwid_preloadHandle = NULL;
+
 // WMI enumeration safety: avoid infinite blocking waits
 static const ULONG WMI_NEXT_TIMEOUT_MS = 3000;      // per-iteration timeout for IEnumWbemClassObject::Next
 static const int   WMI_NEXT_MAX_TRIES   = 3;        // total ~15s worst-case before giving up
@@ -96,7 +101,8 @@ static HRESULT hwid_WMI_readFirstString(IWbemServices* pServices, const wchar_t*
     out[0] = '\0';
 
     wchar_t query[256];
-    swprintf(query, sizeof(query)/sizeof(wchar_t), L"SELECT * FROM %ls", wmiClass);
+    // Only the needed property: "SELECT *" of Win32_Processor takes ~1 second (WMI measures the CPU load for it)
+    swprintf(query, sizeof(query)/sizeof(wchar_t), L"SELECT %ls FROM %ls", prop, wmiClass);
     BSTR bstrWQL = SysAllocString(L"WQL");
     BSTR bstrQuery = SysAllocString(query);
     HRESULT hr = pServices->ExecQuery(bstrWQL,
@@ -1021,13 +1027,46 @@ void hwid_frame()
     }
 }
 
+/** Reads the WMI properties, the result is in hwid_loadResult and hwid_loadError. */
+static void hwid_loadProperties()
+{
+    hwid_loadError[0] = '\0';
+    hwid_loadResult = hwid_WMI_loadProperties(hwid_loadError, sizeof(hwid_loadError));
+}
+
+/** Thread of hwid_preload: reads the WMI properties, it uses nothing of the game. */
+static DWORD WINAPI hwid_preloadThread(LPVOID parameter)
+{
+    thread_setName(GetCurrentThread(), L"CoD2x HwidPreload");
+    hwid_loadProperties();
+    return 0;
+}
+
+/**
+ * Called at the start of Com_Init. Reads the WMI properties (~150 ms) in a thread while the game loads its files,
+ * hwid_init waits for the result. A dedicated server never asks for it (hwid_init is called only by the client).
+ */
+void hwid_preload()
+{
+    if (!hwid_preloadHandle) {
+        hwid_preloadHandle = CreateThread(NULL, 0, hwid_preloadThread, NULL, 0, NULL);
+    }
+}
+
 /** Called once at game start after common initialization. Used to initialize variables, cvars, etc. */
 void hwid_init()
 {
-    HRESULT hr;
-    char errorBuffer[512];
-    while ((hr = hwid_WMI_loadProperties(errorBuffer, sizeof(errorBuffer))) != S_OK) {
-        showErrorMessage("Fatal Error", "Error while generating HWID.\n\nUnable to load WMI properties.\nError: 0x%08X %s", hr, errorBuffer);
+    // The properties read by hwid_preload; without the thread (hot reload) or after an error they are read here
+    if (hwid_preloadHandle) {
+        WaitForSingleObject(hwid_preloadHandle, INFINITE);
+        CloseHandle(hwid_preloadHandle);
+        hwid_preloadHandle = NULL;
+    } else {
+        hwid_loadProperties();
+    }
+
+    for (; hwid_loadResult != S_OK; hwid_loadProperties()) {
+        showErrorMessage("Fatal Error", "Error while generating HWID.\n\nUnable to load WMI properties.\nError: 0x%08X %s", hwid_loadResult, hwid_loadError);
         int result = MessageBoxA(NULL, 
             "Do you want to retry or exit?\n\nIf the problem persists, please restart your computer and try again.", 
             "Retry or Exit", 
