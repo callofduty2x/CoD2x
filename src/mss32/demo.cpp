@@ -259,25 +259,27 @@ void demo_frame() {
         }
         if (demoName && demoName[0] != '\0') {
             
+            char validName[MAX_OSPATH - 32]; // space for the folder, suffix and extension
             char newDemoName[MAX_OSPATH];
             char qpath[MAX_OSPATH];
             int suffix = 0;
 
             // Replace invalid characters in the demo name with underscores
             const char* invalidChars = "\\/:*?\"<>|";
-            strncpy(newDemoName, demoName, sizeof(newDemoName) - 1);
-            newDemoName[sizeof(newDemoName) - 1] = '\0';
+            strncpy(validName, demoName, sizeof(validName) - 1);
+            validName[sizeof(validName) - 1] = '\0';
 
-            for (char* p = newDemoName; *p; ++p) {
+            for (char* p = validName; *p; ++p) {
                 if (strchr(invalidChars, *p)) {
                     *p = '_';
                 }
             }
 
             // Check for existing file and add suffix if necessary
+            strcpy(newDemoName, validName);
             do {
                 if (suffix > 0) {
-                    snprintf(newDemoName, sizeof(newDemoName), "%s_%d", demoName, suffix);
+                    snprintf(newDemoName, sizeof(newDemoName), "%s_%d", validName, suffix);
                 }
                 snprintf(qpath, sizeof(qpath), "demos/%s.dm_1", newDemoName);
                 suffix++;

@@ -8,6 +8,8 @@ cgame.cpp). Two demos are recorded on the listen server and played:
   2. restart   recorded over a fast_restart: the server sent it again (SV_ClientBegin)
 In both g_cod2x is 7 from the first game message to the end, the messages are translated the CoD2x way (a "^7" behind the
 parameter with color codes), and it is 0 again after the demo.
+Before them, demos recorded by the mod (cl_demoAutoRecordName) with characters a file can not have in its name: the second one of
+the same name gets a suffix.
 
 Needs a debug build (the pipe and the logged messages exist only there): make build_win
 
@@ -33,6 +35,8 @@ NAME = "$7 ^7@+Reaper $7"
 MESSAGE = NAME + "x^7 Joined Axis"      # vanilla: without the ^7
 DEMOS_DIR = os.path.join(testlib.GAME_DIR, "main", "demos")
 RECORDED_DIR = os.path.join(testlib.TEST_DIR, "demos")
+AUTO_NAME = "test_demo_a/b:c"
+AUTO_FILES = ["test_demo_a_b_c", "test_demo_a_b_c_1"]
 
 
 def state(pipe):
@@ -64,6 +68,15 @@ def record(pipe, demo, restart):
         print_messages(pipe)
     request(pipe, "stoprecord")
     time.sleep(0.5)
+
+
+def record_auto(pipe):
+    for demo in AUTO_FILES:
+        request(pipe, 'set cl_demoAutoRecordName "%s"' % AUTO_NAME)
+        path = os.path.join(RECORDED_DIR, demo + ".dm_1")
+        check(wait_until(lambda: os.path.exists(path), 5), "a demo named %s by the mod is recorded into %s.dm_1" % (AUTO_NAME, demo))
+        request(pipe, 'set cl_demoAutoRecordName ""')
+        time.sleep(0.5)
 
 
 def play(pipe, demo, messages):
@@ -108,6 +121,7 @@ def main():
             wait_log(pipe, r"READY .* with 2 bots", 90)
             request(pipe, 'set name "%s"' % NAME)
             time.sleep(1)
+            record_auto(pipe)
             for demo, (restart, _) in demos.items():
                 record(pipe, demo, restart)
 
@@ -117,7 +131,7 @@ def main():
                 shutil.copy2(os.path.join(RECORDED_DIR, demo + ".dm_1"), DEMOS_DIR)
                 play(pipe, demo, messages)
     finally:
-        for demo in demos:
+        for demo in [*demos, *AUTO_FILES]:
             for folder in (DEMOS_DIR, RECORDED_DIR):
                 path = os.path.join(folder, demo + ".dm_1")
                 if os.path.exists(path):
