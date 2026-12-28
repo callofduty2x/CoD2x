@@ -355,6 +355,13 @@ paramsCases()
 			case "style_extra":     iprintln(&"TEST_LANGUAGE_P1", "&3a", "$4b", "c"); break;
 			case "style_plain":     iprintln("@+", "x", " y"); break;
 
+			// A placeholder in a plain parameter is filled by a parameter after it, like vanilla (the game's own
+			// "You killed" of a teammate, old mods). Not its own number, not in a nested message.
+			case "fill_plain":      iprintln(&"TEST_LANGUAGE_P1", "^1&&2^7 x", &"TEST_LANGUAGE_TEAM"); break;
+			case "fill_text":       iprintln(&"TEST_LANGUAGE_P1", "a &&2 b", "c"); break;
+			case "fill_self":       iprintln(&"TEST_LANGUAGE_P3", "a", "&&1 &&2", "c"); break;
+			case "fill_nested":     iprintln(&"TEST_LANGUAGE_P1", localizedMessage(&"TEST_LANGUAGE_P1", "&&2"), "z"); break;
+
 			// Longer than 255 bytes after the translation, and over 1023 bytes (cut at a whole UTF-8 letter)
 			case "long":
 				part = "0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopq";

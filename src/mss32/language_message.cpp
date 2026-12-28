@@ -13,7 +13,9 @@
  *     placeholder is missing is added at the end (vanilla: the parameters without a placeholder)
  *   - placeholders that got no parameter are removed (also on older servers: with the CoD2x text codes "&3" would be
  *     the light color 3, text.cpp)
- *   - plain parameters are put in as they are, a player name with "&&2" is not filled
+ *   - a placeholder in a plain parameter is filled by a parameter after it, like vanilla (the game's own "You killed"
+ *     of a teammate: "CGAME_YOUKILLED\x15^1&&2^7 name\x14CGAME_TEAMMATE"); a player name can not have "&&2", the
+ *     server removes one '&' (ClientCleanName)
  *   - a localized parameter (&"KEY" after the first) is a part of the text: its placeholders are filled with the
  *     parameters of the same message by their number, like vanilla ("&&1 left" + &"MOD_TEAM" "the &&2 team" + "Allies")
  *   - a nested message ("\x17KEY\x15param\x18", localizedMessage on the server) is translated on its own: its key with
@@ -84,6 +86,7 @@ typedef struct language_message_part_s
 {
     const char* text;
     bool isTemplate;
+    bool isNested;      // the result of a nested message: a plain text whose placeholders are not filled
 } language_message_part_t;
 
 // A text that is being written
@@ -155,26 +158,24 @@ static void language_message_append(language_message_output_t* out, const char* 
     out->text[out->len] = '\0';
 }
 
-// Adds a plain parameter of a translated text, its CoD2x text codes end behind it
-static void language_message_appendParameter(language_message_output_t* out, const char* text)
+// Ends a plain parameter that was written from the offset start of the text: its CoD2x text codes end behind it
+static void language_message_endParameter(language_message_output_t* out, size_t start)
 {
     if (out->truncated)         // full, nothing more fits
         return;
-    char restoreCodes[TEXT_RESTORE_CODES_SIZE];
+
+    char before[LOCALIZATION_MESSAGE_MAX];
+    char inserted[LOCALIZATION_MESSAGE_MAX];
+    snprintf(before, sizeof(before), "%.*s", (int)start, out->text);
+    snprintf(inserted, sizeof(inserted), "%s", out->text + start);
     if (out->keepKey) {
         // Hint string: the "&&1" of the key is not the light color "&1"
-        char before[LOCALIZATION_MESSAGE_MAX];
-        char inserted[LOCALIZATION_MESSAGE_MAX];
-        snprintf(before, sizeof(before), "%s", out->text);
-        snprintf(inserted, sizeof(inserted), "%s", text);
         language_message_removeUnusedPlaceholders(before, false);
         language_message_removeUnusedPlaceholders(inserted, false);
-        text_getRestoreCodes(before, inserted, restoreCodes);
-    } else {
-        text_getRestoreCodes(out->text, text, restoreCodes);
     }
 
-    language_message_append(out, text, strlen(text));
+    char restoreCodes[TEXT_RESTORE_CODES_SIZE];
+    text_getRestoreCodes(before, inserted, restoreCodes);
     language_message_append(out, restoreCodes, strlen(restoreCodes));
 }
 
@@ -203,6 +204,46 @@ static const char* language_message_store(const char* text)
     copy[len] = '\0';
     language_message_arenaUsed += len + 1;
     return copy;
+}
+
+static void language_message_emit(language_message_output_t* out, const char* text, bool isTemplate,
+    const language_message_part_t* params, int count, bool* used, unsigned int expanding);
+
+// Writes the plain parameter number (1 .. count), its CoD2x text codes end behind it. Like vanilla, a placeholder
+// in it is filled by a parameter after it: the game's own "You killed" of a teammate is
+// "CGAME_YOUKILLED\x15^1&&2^7 name\x14CGAME_TEAMMATE", old mods can do the same. Vanilla fills the parameters in
+// order, so a placeholder of the parameter itself or of one before it stays as text. A nested message is not filled.
+static void language_message_emitParameter(language_message_output_t* out, int number,
+    const language_message_part_t* params, int count, bool* used, unsigned int expanding)
+{
+    if (++language_message_emitted > LANGUAGE_MESSAGE_EMIT_MAX || out->truncated)
+        return;
+
+    const language_message_part_t* param = &params[number - 1];
+    size_t start = out->len;
+    const char* run = param->text;
+    const char* t = param->text;
+
+    while (*t) {
+        int filled = t[0] == '&' && t[1] == '&' && t[2] >= '1' && t[2] <= '9' ? t[2] - '0' : 0;
+        if (param->isNested || filled <= number || filled > count || (expanding & (1u << filled))) {
+            t++;
+            continue;
+        }
+
+        language_message_append(out, run, t - run);
+        t += 3;
+        run = t;
+
+        used[filled - 1] = true;
+        if (params[filled - 1].isTemplate)
+            language_message_emit(out, params[filled - 1].text, true, params, count, used, expanding | (1u << filled));
+        else
+            language_message_emitParameter(out, filled, params, count, used, expanding | (1u << filled));
+    }
+
+    language_message_append(out, run, t - run);
+    language_message_endParameter(out, start);
 }
 
 // Writes the text of a part: the placeholders of a translated text are filled with the parameters of the message
@@ -243,7 +284,7 @@ static void language_message_emit(language_message_output_t* out, const char* te
             if (param->isTemplate)
                 language_message_emit(out, param->text, true, params, count, used, expanding | (1u << number));
             else
-                language_message_appendParameter(out, param->text);
+                language_message_emitParameter(out, number, params, count, used, expanding | (1u << number));
             continue;
         }
         t++;
@@ -256,7 +297,7 @@ static void language_message_emit(language_message_output_t* out, const char* te
 // False when a key is not found and errType is 1.
 static bool language_message_render(const char** input, int depth, const char* pszMessageType, int32_t errType, language_message_output_t* out)
 {
-    language_message_part_t head = { "", false };
+    language_message_part_t head = { "", false, false };
     language_message_part_t params[LANGUAGE_MESSAGE_PARAMS_MAX];
     int count = 0;
     bool first = true;
@@ -264,7 +305,7 @@ static bool language_message_render(const char** input, int depth, const char* p
     const char* p = *input;
     while (*p) {
         unsigned char c = (unsigned char)*p;
-        language_message_part_t part;
+        language_message_part_t part = { "", false, false };
 
         // The end of the nested message (a close marker of no nested message is skipped)
         if (c == LOCALIZATION_MARKER_CLOSE) {
@@ -294,6 +335,7 @@ static bool language_message_render(const char** input, int depth, const char* p
 
             part.text = language_message_store(nested);
             part.isTemplate = false;
+            part.isNested = true;
 
         } else {
             // A key (the first part of a message is a key without a marker) or a plain text, up to the next marker
@@ -350,11 +392,11 @@ static bool language_message_render(const char** input, int depth, const char* p
         if (used[i])
             continue;
         used[i] = true;
+        unsigned int expanding = i < 9 ? 1u << (i + 1) : 0; // only 1 .. 9 have a placeholder
         if (head.isTemplate && !params[i].isTemplate) {
-            language_message_appendParameter(out, params[i].text);
+            language_message_emitParameter(out, i + 1, params, count, used, expanding);
             continue;
         }
-        unsigned int expanding = i < 9 ? 1u << (i + 1) : 0; // only 1 .. 9 have a placeholder
         language_message_emit(out, params[i].text, params[i].isTemplate, params, count, used, expanding);
     }
 

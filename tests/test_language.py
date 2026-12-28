@@ -84,10 +84,16 @@ MESSAGE_CASES = {
             ("style_bar", "@4&_$*bar @=x^7@4&_$* bar"),
             ("style_extra", "P1 one=[&3a^7]$4b^7c"),
             ("style_plain", "@+x y"),
+            ("fill_plain", "P1 one=[^1Allies^7 x]"),        # a placeholder in a plain parameter, like vanilla
+            ("fill_text", "P1 one=[a c b]"),
+            # Not filled: its own number or one before it, a nested message ("&2" left as text is a color code, ended by "^7")
+            ("fill_self", "P3 a=[a] b=[&&1 &&2^7] c=[c]"),
+            ("fill_nested", "P1 one=[P1 one=[&&2^7]]z"),
         ],
         6: [
             ("name_joined", NAME + " Joined Axis"),         # older servers: as before
             ("style_param", "^1red @+$2x red"),
+            ("fill_plain", "P1 one=[^1Allies^7 x]"),
         ],
     },
     "czech": {
