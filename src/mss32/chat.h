@@ -1,6 +1,12 @@
 #ifndef CHAT_H
 #define CHAT_H
 
+#include <string>
+
+// A ';' in the text of a bind of the options (say, say_team, echo) is kept as this character (U+037E, it looks the same)
+#define CHAT_BIND_SEMICOLON "\xCD\xBE"
+std::string chat_restoreSemicolons(std::string text);
+
 // True on servers whose players send chat messages in UTF-8 (CoD2x since 1.4.7.x)
 bool chat_isUtf8Server();
 // Chat message from the server in the code page of the texts (UTF-8 of CoD2x players converted), returns text if

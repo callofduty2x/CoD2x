@@ -16,6 +16,8 @@
 #define UI_OWNERDRAW_COD2X_NAME_PREVIEW     408
 #define UI_OWNERDRAW_COD2X_DEMO_DETAILS     409
 #define UI_OWNERDRAW_COD2X_DEMO_POPUP       410
+#define UI_OWNERDRAW_COD2X_BIND_INFO        411
+#define UI_OWNERDRAW_COD2X_BIND_POPUP       412
 
 // 501 ..: universal items, also for the menus of mods
 #define UI_OWNERDRAW_COD2X_TEXT_MD          501

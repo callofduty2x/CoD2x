@@ -52,6 +52,7 @@
 
 #include "shared.h"
 #include "charset.h"
+#include "menu_binds.h"
 #include "text.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
@@ -527,7 +528,7 @@ static void language_message_replaceKeyBindings(char* text, size_t size)
         command[commandLen] = '\0';
 
         char keyBinding[256];
-        sub_540310();
+        Controls_GetConfig();
         if (!CL_GetKeyBindingLocalizedString(command, keyBinding)) {
             strncpy(keyBinding, UI_SafeTranslateString("KEY_UNBOUND"), sizeof(keyBinding) - 1);
             keyBinding[sizeof(keyBinding) - 1] = '\0';

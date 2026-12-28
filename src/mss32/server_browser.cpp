@@ -43,9 +43,11 @@
 #include "shared.h"
 #include "charset.h"
 #include "chat.h"
+#include "custom_binds.h"
 #include "demo_browser.h"
 #include "drawing.h"
 #include "language.h"
+#include "menu_helper.h"
 #include "text.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
@@ -328,38 +330,6 @@ static std::string server_browser_getDisplayName(const serverInfo_t* server)
     return server_browser_convertName(name);
 }
 
-/** Cuts the text to the width (units of the menu), a text that is longer ends with "...". */
-void server_browser_fitText(std::string& text, float width, fontHandle_t* font, float scale)
-{
-    if (UI_TextWidth(text.c_str(), 0, font, scale) <= width)
-        return;
-
-    // Places where the text can be cut: behind a character, not inside of a text code or a UTF-8 character
-    int cuts[SERVER_BROWSER_TEXT_MAX];
-    int count = 0;
-    for (const char* p = text.c_str(); *p && count < SERVER_BROWSER_TEXT_MAX; ) {
-        int codeLen = shared_getTextCodeLength(p);
-        if (codeLen) {
-            p += codeLen;
-            continue;
-        }
-        p += charset_isUtf8() ? charset_getUtf8Length(p) : 1;
-        if (p[-1] != ' ') // no space before the "..."
-            cuts[count++] = (int)(p - text.c_str());
-    }
-
-    // The longest one that fits
-    int low = 0, high = count;
-    while (low < high) {
-        int mid = (low + high) / 2;
-        if (UI_TextWidth((text.substr(0, cuts[mid]) + "...").c_str(), 0, font, scale) <= width)
-            low = mid + 1;
-        else
-            high = mid;
-    }
-    text = text.substr(0, low > 0 ? cuts[low - 1] : 0) + "...";
-}
-
 
 // 00540d40    void Item_ListBox_Paint(void* dc, void* item)
 static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
@@ -398,6 +368,11 @@ static const char* UI_FeederItemText(int column, int index, float feederID, void
         *handle = NULL;
         return demo_browser_itemText(server_browser_listBox, column, index);
     }
+    // The list of the custom binds
+    if (feederID == FEEDER_CUSTOM_BINDS) {
+        *handle = NULL;
+        return custom_binds_itemText(server_browser_listBox, column, index);
+    }
     // CoD2x: End
 
     // Call the original function
@@ -427,10 +402,7 @@ static const char* UI_FeederItemText(int column, int index, float feederID, void
         static std::string name; // drawn after the return
         // Without a ping the list shows the address
         name = column == COLUMN_HOSTNAME && server->ping > 0 ? server_browser_getDisplayName(server) : text;
-        float scale = server_browser_listBox->textScale;
-        fontHandle_t* font = UI_GetFontHandle(server_browser_listBox->textFont, scale);
-        // The text starts 5 units behind the left side of the column (Item_ListBox_Paint)
-        server_browser_fitText(name, (float)listBox->columnInfo[column].width - 5.0f, font, scale);
+        menu_helper_fitColumn(name, server_browser_listBox, column);
         return name.c_str();
     }
     // CoD2x: End

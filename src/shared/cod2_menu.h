@@ -91,7 +91,7 @@ struct editFieldDef_t {
     char field_0[0x10];
     int32_t maxChars;               // 0x10 "maxChars", 0 = no limit
     char field_14[0x4];
-    int32_t maxPaintChars;          // 0x18 "maxPaintChars", bytes drawn from paintOffset, 0 = all
+    int32_t maxPaintChars;          // 0x18 "maxPaintChars", bytes drawn from paintOffset, 0 = all, -1 (CoD2x) = what fits into the width
     int32_t paintOffset;            // 0x1c the first byte drawn
 };                                  // the end is not known
 
@@ -114,6 +114,24 @@ struct listBoxDef_t {
 // Item types (itemDef_t::type) of ui/menudef.h CoD2x uses
 #define ITEM_TYPE_BUTTON            1
 #define ITEM_TYPE_EDITFIELD         4       // the value of "dvar" is edited
+#define ITEM_TYPE_BIND              14      // a key of the command "dvar"
+
+// Non-zero while a bind item of the options (ITEM_TYPE_BIND) waits for its new key (Quake 3 g_waitingForKey)
+#define g_waitingForKey             (*((int32_t*)0x019a1c90))
+
+// A command of the bind items with its keys (Quake 3 bind_t)
+struct bind_t {
+    const char* command;
+    int32_t defaultbind1;           // key number, -1 = none
+    int32_t defaultbind2;
+    int32_t bind1;                  // the keys bound now, set by Controls_GetConfig
+    int32_t bind2;
+};
+static_assert(sizeof(bind_t) == 0x14, "bind_t");
+
+// The commands of the game - CoD2x uses its own longer table in place of it (menu_binds.cpp)
+#define G_BINDINGS_COUNT            56
+#define g_bindings                  ((bind_t*)0x005dcd60)
 
 // The edit field of a menu being edited (Quake 3 g_editingField, g_editItem): set when the editing starts (click,
 // ENTER, setfocus), the item gets the keys until ENTER / ESC / a click elsewhere
@@ -244,7 +262,11 @@ static_assert(sizeof(keywordHash_t) == 0xc, "keywordHash_t");
 // Keys of the menus
 // ======================================================================================================
 
+#define K_ENTER                     13
 #define K_ESCAPE                    27
+#define K_TAB                       9
+#define K_UPARROW                   154
+#define K_DOWNARROW                 155
 #define K_LEFTARROW                 156
 #define K_RIGHTARROW                157
 #define K_DEL                       162
@@ -252,6 +274,7 @@ static_assert(sizeof(keywordHash_t) == 0xc, "keywordHash_t");
 #define K_PGUP                      164
 #define K_HOME                      165
 #define K_END                       166
+#define K_F5                        171
 #define K_MOUSE1                    200
 #define K_MOUSE2                    201
 #define K_MWHEELDOWN                205

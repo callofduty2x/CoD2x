@@ -1,5 +1,6 @@
 // CoD2x: Options - Controls: Look, Move, Shoot, Interact (the vanilla pages ui/options_look, _move, _shoot, _misc and the
-// keys of the multiplayer). The keys are loaded by "uiScript loadControls".
+// keys of the multiplayer). The keys are loaded by "uiScript loadControls". The keys with other commands are in the section
+// Custom (cod2x_options_binds.menu): a command that gets a row here disappears from its list.
 
 // Look: the mouse and the keys of the view. Invert Mouse is ui_mousePitch, the engine sets m_pitch from it.
 OPTIONS_SECTION_EX(options_controls_look, controls, "0", uiScript loadControls;)
@@ -78,4 +79,16 @@ OPTIONS_SECTION_EX(options_controls_interact, controls, "0", uiScript loadContro
 	OPTIONS_BIND(120, "@MENU_VOTE_NO", "vote no")
 	// OPTIONS_BIND(135, "@MENU_VOICE_CHAT_BUTTON", "+talk")
 	OPTIONS_LABEL(135, "@MENU_VOICE_CHAT_BUTTON", forecolor OPTIONS_DISABLED_COLOR)
+
+	// The cheats, they work on a map started by devmap. A row can have any command (menu_binds.cpp).
+	// "give ammo" fills every weapon, with a count only the one in the hands. give frag and give smoke are of CoD2x (game.cpp).
+	OPTIONS_HEADING(150, "@COD2X_CHEATS")
+	OPTIONS_BIND(172, "@COD2X_CHEAT_NOCLIP", "noclip")
+	OPTIONS_BIND(187, "@COD2X_CHEAT_GOD", "god")
+	OPTIONS_BIND(202, "@COD2X_CHEAT_DEMIGOD", "demigod")
+	OPTIONS_BIND(217, "@COD2X_CHEAT_GIVE_ALL", "give all")
+	OPTIONS_BIND(232, "@COD2X_CHEAT_GIVE_AMMO", "give ammo")
+	OPTIONS_BIND(247, "@COD2X_CHEAT_GIVE_AMMO_WEAPON", "give ammo 999")
+	OPTIONS_BIND(262, "@COD2X_CHEAT_GIVE_FRAG", "give frag")
+	OPTIONS_BIND(277, "@COD2X_CHEAT_GIVE_SMOKE", "give smoke")
 OPTIONS_SECTION_END

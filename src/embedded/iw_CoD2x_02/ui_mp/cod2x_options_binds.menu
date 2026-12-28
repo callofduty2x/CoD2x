@@ -1,0 +1,377 @@
+// CoD2x: Options - Controls - Custom: the keys with a chat message or a command that has no row in the other sections of
+// Controls, and the popups to change them (custom_binds.cpp). The buttons run the command custom_binds.
+// The rules of the macros of the menu files are in ui_mp/cod2x_options.h.
+
+#define BINDS_FEEDER			51		// FEEDER_CUSTOM_BINDS
+#define BINDS_LINE_COLOR		.5 .5 .5 .5
+
+// Header of a column of the list
+#define BINDS_COLUMN(pX, pWidth, pText) \
+	itemDef \
+	{ \
+		name binds_column \
+		type ITEM_TYPE_TEXT \
+		text pText \
+		style WINDOW_STYLE_FILLED \
+		rect pX 0 pWidth 15 0 0 \
+		origin OPTIONS_ROWS_ORIGIN \
+		backcolor .35 .4 .2 .4 \
+		textstyle OPTIONS_ITEM_TEXT_STYLE \
+		textalign ITEM_ALIGN_LEFT \
+		textalignx 10 \
+		textaligny 12 \
+		textscale OPTIONS_TEXT_SCALE \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		decoration \
+	}
+
+// Button under the list
+#define BINDS_BUTTON_STYLE(pX) \
+	type ITEM_TYPE_BUTTON \
+	style UI_BUTTON_STYLE \
+	textstyle UI_BUTTON_TEXT_STYLE \
+	rect pX 281 100 16 0 0 \
+	origin OPTIONS_ROWS_ORIGIN \
+	textalign ITEM_ALIGN_CENTER \
+	textscale OPTIONS_BUTTON_SCALE \
+	textalignx 50 \
+	textaligny 12 \
+	forecolor UI_BUTTON_TEXT_COLOR \
+	backcolor UI_BUTTON_BACK_COLOR \
+	border 1 \
+	bordersize 1 \
+	bordercolor OPTIONS_TAB_BORDERCOLOR \
+	visible 1 \
+	textfont UI_FONT_NORMAL \
+	mouseEnter { play "mouse_over"; }
+#define BINDS_BUTTON(pName, pX, pText, pAction) \
+	itemDef \
+	{ \
+		name pName \
+		text pText \
+		BINDS_BUTTON_STYLE(pX) \
+		action { play "mouse_click"; pAction } \
+	}
+
+// A popup, it ends with "}". The window is an item: the background of a menu is drawn transparent.
+#define BINDS_POPUP(pName, pX, pY, pWidth, pHeight) \
+	menuDef \
+	{ \
+		name pName \
+		visible 0 \
+		fullscreen 0 \
+		rect pX pY pWidth pHeight 0 0 \
+		focusColor GLOBAL_FOCUSED_COLOR \
+		style WINDOW_STYLE_FILLED \
+		popup \
+		itemDef \
+		{ \
+			name binds_window \
+			rect 0 0 pWidth pHeight 0 0 \
+			style WINDOW_STYLE_FILLED \
+			border 1 \
+			bordercolor .6 .6 .6 .6 \
+			backcolor .025 .025 .025 1 \
+			visible 1 \
+			decoration \
+		}
+
+// Text of a question or a message (ownerdraw 412: the text and the bind under it)
+#define BINDS_POPUP_TEXT \
+	itemDef \
+	{ \
+		ownerdraw 412 \
+		rect 10 12 340 60 0 0 \
+		textfont UI_FONT_NORMAL \
+		textscale .25 \
+		textstyle ITEM_TEXTSTYLE_SHADOWED \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		decoration \
+	}
+
+#define BINDS_POPUP_BUTTON(pName, pText, pX, pY, pAction) \
+	itemDef \
+	{ \
+		name pName \
+		text pText \
+		type ITEM_TYPE_BUTTON \
+		textfont UI_FONT_NORMAL \
+		textscale .27 \
+		textstyle UI_BUTTON_TEXT_STYLE \
+		style UI_BUTTON_STYLE \
+		rect pX pY 90 19 0 0 \
+		textalign ITEM_ALIGN_CENTER \
+		textalignx 45 \
+		textaligny 14 \
+		border 1 \
+		bordersize 1 \
+		bordercolor OPTIONS_TAB_BORDERCOLOR \
+		backcolor UI_BUTTON_BACK_COLOR \
+		forecolor UI_BUTTON_TEXT_COLOR \
+		visible 1 \
+		mouseEnter { play "mouse_over"; } \
+		action { play "mouse_click"; pAction } \
+	}
+
+// Popup Edit: a text without a control
+#define BINDS_EDIT_LABEL(pX, pY, pWidth, pScale, pText, pColor, pExtra) \
+	itemDef \
+	{ \
+		name binds_label \
+		type ITEM_TYPE_TEXT \
+		text pText \
+		rect pX pY pWidth 18 0 0 \
+		textalign ITEM_ALIGN_LEFT \
+		textalignx 0 \
+		textaligny 15 \
+		textstyle ITEM_TEXTSTYLE_SHADOWED \
+		textfont UI_FONT_NORMAL \
+		textscale pScale \
+		forecolor pColor \
+		visible 1 \
+		pExtra \
+		decoration \
+	}
+
+// Popup Edit: the look of a button with its text in the middle (pCenter is the half of the width), dark or lit. The colors of
+// the popups are dark numbers: they are drawn brighter by the gamma of the game.
+#define BINDS_EDIT_BUTTON_STYLE(pX, pY, pWidth, pCenter) \
+	rect pX pY pWidth 18 0 0 \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx pCenter \
+	textaligny 13 \
+	textstyle ITEM_TEXTSTYLE_SHADOWED \
+	textfont UI_FONT_NORMAL \
+	textscale .25 \
+	style WINDOW_STYLE_FILLED \
+	border 1 \
+	bordersize 1 \
+	visible 1
+
+#define BINDS_EDIT_DARK \
+	bordercolor .6 .6 .6 .6 \
+	backcolor .09 .09 .09 1 \
+	forecolor OPTIONS_TAB_COLOR
+
+#define BINDS_EDIT_LIT \
+	bordercolor .93 .76 .31 .8 \
+	backcolor .14 .1 .02 1 \
+	forecolor OPTIONS_TAB_ACTIVE_COLOR
+
+// Popup Edit: one of the types (bindType_e), a button with its lit copy over it while it is the selected one
+#define BINDS_EDIT_TYPE(pName, pX, pY, pText, pType, pCommand) \
+	itemDef \
+	{ \
+		name pName \
+		type ITEM_TYPE_BUTTON \
+		text pText \
+		BINDS_EDIT_BUTTON_STYLE(pX, pY, 116, 58) \
+		BINDS_EDIT_DARK \
+		mouseEnter { play "mouse_over"; } \
+		action { play "mouse_click"; exec pCommand; } \
+	} \
+	itemDef \
+	{ \
+		name binds_type_active \
+		text pText \
+		BINDS_EDIT_BUTTON_STYLE(pX, pY, 116, 58) \
+		BINDS_EDIT_LIT \
+		dvarTest "ui_customBindType" \
+		showDvar { pType } \
+		decoration \
+	}
+
+// Popup Edit: an edit field of the types of pCondition. maxPaintChars -1 (CoD2x): as much of the text as fits into the field,
+// with "..." where it goes on. Without a text (" ") the value would be drawn also as the label, the value is behind it.
+#define BINDS_EDIT_FIELD(pName, pDvar, pY, pMaxChars, pCondition) \
+	itemDef \
+	{ \
+		name pName \
+		type ITEM_TYPE_EDITFIELD \
+		dvar pDvar \
+		text " " \
+		maxChars pMaxChars \
+		maxPaintChars -1 \
+		rect 90 pY 356 18 0 0 \
+		textalign ITEM_ALIGN_LEFT \
+		textalignx -5 \
+		textaligny 13 \
+		textstyle ITEM_TEXTSTYLE_SHADOWED \
+		textfont UI_FONT_NORMAL \
+		textscale .25 \
+		style WINDOW_STYLE_FILLED \
+		border 1 \
+		bordercolor .6 .6 .6 .6 \
+		backcolor 0 0 0 1 \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		dvarTest "ui_customBindType" \
+		pCondition \
+		mouseEnter { play "mouse_over"; } \
+	}
+
+// The types with a cvar and a value (Toggle, Set), the others have a text
+#define BINDS_CVAR_TYPES showDvar { "3" ; "4" }
+#define BINDS_TEXT_TYPES hideDvar { "3" ; "4" }
+
+// The section uses the whole width of the screen, not only the left side: the commands are long. The right side of the frame
+// is empty (no description, no preview) and the separator is hidden.
+OPTIONS_SECTION_EX2(options_controls_custom, controls, "0", uiScript loadControls; setdvar ui_separator_show "0";, setdvar ui_separator_show "1";)
+	rect 0 66 640 382 0 0
+	OPTIONS_TABS_CONTROLS
+
+	BINDS_COLUMN(0, 75, "@COD2X_BINDS_KEY")
+	BINDS_COLUMN(75, 95, "@COD2X_BINDS_TYPE")
+	BINDS_COLUMN(170, 405, "@COD2X_BINDS_TEXT")
+
+	itemDef
+	{
+		name		binds_list
+		type		ITEM_TYPE_LISTBOX
+		style		WINDOW_STYLE_FILLED
+		rect		0 15 575 257 0 0
+		origin		OPTIONS_ROWS_ORIGIN
+		elementwidth 120
+		elementheight 15
+		elementtype	LISTBOX_TEXT
+		feeder		BINDS_FEEDER
+		textfont	UI_FONT_NORMAL
+		textscale	OPTIONS_TEXT_SCALE
+		textalign	1
+		textalignx	1
+		textaligny	-1
+		border		1
+		bordercolor	BINDS_LINE_COLOR
+		forecolor	1 1 1 1
+		backcolor	0 0 0 .35
+		outlinecolor .19 .3 .2 .45
+		visible		1
+		// number	x (from the list), width, characters: the texts are cut to the width
+		columns	3	3	75	255
+					78	95	255
+					173	386	255
+		doubleClick { play "mouse_click"; exec "custom_binds edit"; }
+	}
+
+	BINDS_BUTTON(binds_add, 0, "@COD2X_BINDS_ADD", exec "custom_binds add";)
+	BINDS_BUTTON(binds_edit, 106, "@COD2X_BINDS_EDIT", exec "custom_binds edit";)
+	BINDS_BUTTON(binds_delete, 212, "@MENU_DELETE", exec "custom_binds delete";)
+
+	itemDef
+	{
+		name		binds_description
+		type		ITEM_TYPE_TEXT
+		text		"@COD2X_DESCRIPTION_BINDS"
+		rect		325 279 250 36 0 0
+		origin		OPTIONS_ROWS_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	ITEM_ALIGN_LEFT
+		textalignx	0
+		textaligny	8
+		textscale	.18
+		forecolor	.85 .85 .8 1
+		autowrapped
+		visible		1
+		decoration
+	}
+OPTIONS_SECTION_END
+
+BINDS_POPUP(cod2x_binds_edit, 90, 120, 460, 240)
+	onESC { close cod2x_binds_edit; }
+
+	// Title bar: Add or Edit
+	itemDef
+	{
+		name		binds_title
+		dvar		"ui_customBindTitle"
+		rect		1 1 458 22
+		style		WINDOW_STYLE_FILLED
+		backcolor	.1 .12 .05 1
+		textalign	ITEM_ALIGN_LEFT
+		textalignx	12
+		textaligny	16
+		textstyle	ITEM_TEXTSTYLE_SHADOWED
+		textfont	UI_FONT_NORMAL
+		textscale	.27
+		forecolor	1 1 1 1
+		visible		1
+		decoration
+	}
+
+	// The key: a button, a click waits for a new key. It is lit while it waits (ui_customBindCapture).
+	BINDS_EDIT_LABEL(14, 36, 74, .25, "@COD2X_BINDS_KEY", 1 1 1 1, OPTIONS_NO_KEYWORDS)
+	itemDef
+	{
+		name		binds_key
+		type		ITEM_TYPE_BUTTON
+		dvar		"ui_customBindKey"
+		BINDS_EDIT_BUTTON_STYLE(90, 36, 150, 75)
+		BINDS_EDIT_DARK
+		dvarTest	"ui_customBindCapture"
+		showDvar	{ "0" }
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; exec "custom_binds capture"; }
+	}
+	itemDef
+	{
+		name		binds_key
+		type		ITEM_TYPE_BUTTON
+		dvar		"ui_customBindKey"
+		BINDS_EDIT_BUTTON_STYLE(90, 36, 150, 75)
+		BINDS_EDIT_LIT
+		dvarTest	"ui_customBindCapture"
+		showDvar	{ "1" }
+	}
+	BINDS_EDIT_LABEL(250, 36, 200, .2, "@COD2X_BINDS_KEY_HINT", .7 .7 .7 1, dvarTest "ui_customBindCapture" showDvar { "0" })
+
+	// The type: all of them next to each other, the selected one is lit
+	BINDS_EDIT_LABEL(14, 62, 74, .25, "@COD2X_BINDS_TYPE", 1 1 1 1, OPTIONS_NO_KEYWORDS)
+	BINDS_EDIT_TYPE(binds_type_chat, 90, 62, "@MENU_CHAT", "0", "custom_binds type 0")
+	BINDS_EDIT_TYPE(binds_type_team, 210, 62, "@MENU_TEAM_CHAT", "1", "custom_binds type 1")
+	BINDS_EDIT_TYPE(binds_type_echo, 330, 62, "Echo", "2", "custom_binds type 2")
+	BINDS_EDIT_TYPE(binds_type_toggle, 90, 84, "Toggle", "3", "custom_binds type 3")
+	BINDS_EDIT_TYPE(binds_type_set, 210, 84, "Set", "4", "custom_binds type 4")
+	BINDS_EDIT_TYPE(binds_type_command, 330, 84, "@COD2X_BINDS_COMMAND", "5", "custom_binds type 5")
+
+	// The text, or the cvar and its value
+	BINDS_EDIT_LABEL(14, 110, 74, .25, "@COD2X_BINDS_TEXT", 1 1 1 1, dvarTest "ui_customBindType" BINDS_TEXT_TYPES)
+	BINDS_EDIT_FIELD(binds_text, "ui_customBindText", 110, 250, BINDS_TEXT_TYPES)
+	BINDS_EDIT_LABEL(14, 110, 74, .25, "Cvar", 1 1 1 1, dvarTest "ui_customBindType" BINDS_CVAR_TYPES)
+	BINDS_EDIT_FIELD(binds_cvar, "ui_customBindCvar", 110, 60, BINDS_CVAR_TYPES)
+	BINDS_EDIT_LABEL(14, 134, 74, .25, "@COD2X_BINDS_VALUE", 1 1 1 1, dvarTest "ui_customBindType" BINDS_CVAR_TYPES)
+	BINDS_EDIT_FIELD(binds_value, "ui_customBindValue", 134, 180, BINDS_CVAR_TYPES)
+
+	// The message in its colors, the value of the cvar now, what is wrong or what the key is used for
+	BINDS_EDIT_LABEL(14, 130, 74, .2, "@COD2X_PREVIEW", .7 .7 .7 1, dvarTest "ui_customBindType" hideDvar { "3" ; "4" ; "5" })
+	itemDef
+	{
+		name		binds_info
+		ownerdraw	411
+		rect		95 130 351 78
+		textfont	UI_FONT_NORMAL
+		textscale	.22
+		textstyle	ITEM_TEXTSTYLE_SHADOWED
+		forecolor	1 1 1 1
+		visible		1
+		decoration
+	}
+
+	BINDS_POPUP_BUTTON(binds_ok, "@MENU_OK", 135, 212, exec "custom_binds ok";)
+	BINDS_POPUP_BUTTON(binds_cancel, "@MENU_CANCEL", 235, 212, close cod2x_binds_edit;)
+}
+
+BINDS_POPUP(cod2x_binds_confirm, 140, 165, 360, 110)
+	onESC { close cod2x_binds_confirm; }
+	BINDS_POPUP_TEXT
+	BINDS_POPUP_BUTTON(binds_yes, "@MENU_YES", 85, 82, exec "custom_binds yes";)
+	BINDS_POPUP_BUTTON(binds_no, "@MENU_NO", 185, 82, close cod2x_binds_confirm;)
+}
+
+BINDS_POPUP(cod2x_binds_message, 140, 165, 360, 110)
+	onESC { close cod2x_binds_message; }
+	BINDS_POPUP_TEXT
+	BINDS_POPUP_BUTTON(binds_message_ok, "@MENU_OK", 135, 82, close cod2x_binds_message;)
+}
+// CoD2x: End

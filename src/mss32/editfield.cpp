@@ -13,13 +13,18 @@
  *   - the keys of the numeric keypad with digits are ignored with NumLock or Alt held (an Alt code), they only type
  *   - held left / right arrow and Delete repeat like in the console - vanilla passed their repeats only to the console
  *   - the value is drawn as it is typed, its codes as characters ("^1Name" - the field edits the codes, not their look)
+ *   - maxPaintChars -1 (vanilla: a count of characters, whatever their width is): as much of the value as fits into the
+ *     field, with "..." on the side where the rest of it is ("...go go go everybody...")
  */
 
 #include "editfield.h"
 
 #include <windows.h>
+#include <limits.h>
 #include <math.h>
 #include <string.h>
+#include <algorithm>
+#include <string>
 
 #include "shared.h"
 #include "charset.h"
@@ -304,10 +309,20 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     }
     // CoD2x: End
 
+    // CoD2x: a field that is drawn by its width moves its drawn part itself (editfield_fitPart)
+    editFieldDef_t* fittedDef = Item_GetEditFieldDef(item);
+    int fittedOffset = fittedDef ? fittedDef->paintOffset : 0;
+    // CoD2x: End
+
     // Call the original function
     int ret = 0;
     for (int i = 0; i < count; i++)
         ASM_CALL(RETURN(ret), 0x0053d590, 3, PUSH(dc), PUSH(item), PUSH(key));
+
+    // CoD2x: a field that is drawn by its width
+    if (fittedDef && fittedDef->maxPaintChars < 0)
+        fittedDef->paintOffset = fittedOffset;
+    // CoD2x: End
 
     // CoD2x: insert mode also after Insert; UTF-8 texts - the first drawn byte at the start of a character
     key_overstrikeMode = 0;
@@ -347,6 +362,106 @@ static void editfield_beginEdit(itemDef_t* item)
     editDef->paintOffset = offset;
 }
 
+#define EDITFIELD_CUT "..."         // drawn on the side where a part of the value is hidden (maxPaintChars -1)
+#define EDITFIELD_PADDING 5.0f      // free space at the right edge of the field, for the cursor too
+
+// The value of the field that is drawn now with its EDITFIELD_CUT, only for maxPaintChars -1
+static std::string editfield_partText;
+static bool editfield_isPartDrawn = false;
+static int editfield_partPrefix = 0;    // bytes in front of the value
+static const itemDef_t* editfield_partItem = NULL;  // the last edited one and its paintOffset: a click sets it to 0 (vanilla)
+static int editfield_partOffset = 0;
+
+/** x of the value of an edit field, like Item_TextField_Paint: behind the label. */
+static float editfield_getValueX(const itemDef_t* item)
+{
+    return item->textRect.x + item->textRect.w + (item->text && item->text[0] ? 8.0f : 0.0f);
+}
+
+/** Moves the drawn part of the value (paintOffset) so it shows the cursor, and makes the text of it for the width of the field. */
+static void editfield_fitPart(itemDef_t* item, editFieldDef_t* editDef, const char* value)
+{
+    fontHandle_t* font = UI_GetFontHandle(item->textFont, item->textScale);
+    int len = (int)strlen(value);
+    bool isEdited = g_editingField && g_editItem == item;
+    int cursor = isEdited ? std::max(0, std::min((int)item->cursorPos, len)) : 0;
+    int offset = isEdited ? std::max(0, std::min((int)editDef->paintOffset, cursor)) : 0;
+    if (charset_isUtf8())
+        offset = editfield_getCharStart(value, offset);
+
+    text_setLiteral(true);
+    float cutWidth = (float)UI_TextWidth(EDITFIELD_CUT, INT_MAX, font, item->textScale);
+    float width = item->window.rect.x + item->window.rect.w - EDITFIELD_PADDING - editfield_getValueX(item);
+    auto isFitting = [&](int start, int end) {
+        float partWidth = end > start ? (float)UI_TextWidth(value + start, end - start, font, item->textScale) : 0.0f;
+        return partWidth + (start > 0 ? cutWidth : 0.0f) + (end < len ? cutWidth : 0.0f) <= width;
+    };
+    while (offset < cursor && !isFitting(offset, cursor))
+        offset += editfield_getStepAt(value, offset);
+    while (offset > 0 && isFitting(offset - editfield_getStepBefore(value, offset), len)) // free space behind the end
+        offset -= editfield_getStepBefore(value, offset);
+    int end = len;
+    if (!isFitting(offset, len)) {
+        end = std::max(offset, cursor);
+        while (end < len && isFitting(offset, end + editfield_getStepAt(value, end)))
+            end += editfield_getStepAt(value, end);
+    }
+    text_setLiteral(false);
+
+    editDef->paintOffset = offset;
+    if (isEdited) {
+        editfield_partItem = item;
+        editfield_partOffset = offset;
+    } else if (editfield_partItem == item) {
+        editfield_partItem = NULL;
+    }
+    editfield_partPrefix = offset > 0 ? (int)strlen(EDITFIELD_CUT) : 0;
+    editfield_partText = (offset > 0 ? EDITFIELD_CUT : "") + std::string(value + offset, end - offset) + (end < len ? EDITFIELD_CUT : "");
+}
+
+// 005322c0    int32_t UI_DrawText(char* text, int32_t len, void* font @ esi, float x, float y, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx, float scale, float* color, int32_t style)
+// The value of a text field that is not edited, called by Item_TextField_Paint
+static void editfield_drawValue_Win32(const char* text, int len, float x, float y, float scale, float* color, int32_t style)
+{
+    fontHandle_t* font;
+    int32_t horzAlign, vertAlign;
+    ASM( movr, font, "esi" );
+    ASM( movr, horzAlign, "edi" );
+    ASM( movr, vertAlign, "ebx" );
+
+    // CoD2x: the part that fits into the field
+    if (editfield_isPartDrawn) {
+        text = editfield_partText.c_str();
+        len = INT_MAX;
+    }
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x005322c0, 7, PUSH(text), PUSH(len), ESI(font), PUSH(x), PUSH(y), EDI(horzAlign), EBX(vertAlign), PUSH(scale), PUSH(color), PUSH(style));
+}
+
+// 00532360    int32_t UI_DrawTextWithCursor(char* text, int32_t len, void* font @ esi, float x, float y, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx, float scale, float* color, int32_t style, int32_t cursorPos, int32_t cursorChar)
+// The value of the edited text field, called by Item_TextField_Paint. cursorPos is from the start of the text.
+static void editfield_drawValueWithCursor_Win32(const char* text, int len, float x, float y, float scale, float* color, int32_t style, int32_t cursorPos, int32_t cursorChar)
+{
+    fontHandle_t* font;
+    int32_t horzAlign, vertAlign;
+    ASM( movr, font, "esi" );
+    ASM( movr, horzAlign, "edi" );
+    ASM( movr, vertAlign, "ebx" );
+
+    // CoD2x: the part that fits into the field
+    if (editfield_isPartDrawn) {
+        text = editfield_partText.c_str();
+        len = INT_MAX;
+        cursorPos += editfield_partPrefix;
+    }
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x00532360, 9, PUSH(text), PUSH(len), ESI(font), PUSH(x), PUSH(y), EDI(horzAlign), EBX(vertAlign), PUSH(scale), PUSH(color), PUSH(style), PUSH(cursorPos), PUSH(cursorChar));
+}
+
 /**
  * The place in the text of the edited field nearest to the cursor of the menus (the click): the byte index of a character
  * boundary in the drawn part (from paintOffset, maxPaintChars bytes). Measured like the value is drawn (Item_TextField_Paint):
@@ -355,11 +470,15 @@ static void editfield_beginEdit(itemDef_t* item)
 static int editfield_getClickedPos(itemDef_t* item, editFieldDef_t* editDef, const char* value)
 {
     int len = (int)strlen(value);
+    if (editDef->maxPaintChars < 0)
+        editDef->paintOffset = editfield_partItem == item ? editfield_partOffset : 0;
     int offset = editDef->paintOffset > 0 && editDef->paintOffset <= len ? editDef->paintOffset : 0;
     int end = editDef->maxPaintChars > 0 && offset + editDef->maxPaintChars < len ? offset + editDef->maxPaintChars : len;
 
-    float x = item->textRect.x + item->textRect.w + (item->text && item->text[0] ? 8.0f : 0.0f);
+    float x = editfield_getValueX(item);
     fontHandle_t* font = UI_GetFontHandle(item->textFont, item->textScale);
+    if (editDef->maxPaintChars < 0 && offset > 0)
+        x += (float)UI_TextWidth(EDITFIELD_CUT, INT_MAX, font, item->textScale);
     float cursorX, cursorY;
     drawing_getMenuCursor(&cursorX, &cursorY);
 
@@ -440,6 +559,12 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
         editfield_beginEdit(item);
     }
 
+    // The part of the value that fits into the field
+    editFieldDef_t* editDef = item->type == ITEM_TYPE_EDITFIELD && item->dvar ? Item_GetEditFieldDef(item) : NULL;
+    editfield_isPartDrawn = editDef && editDef->maxPaintChars < 0;
+    if (editfield_isPartDrawn)
+        editfield_fitPart(item, editDef, Dvar_GetString(item->dvar));
+
     // The value of an edit field is drawn as it is, its codes as characters
     text_setLiteral(editfield_isValueLiteral(item));
     // CoD2x: End
@@ -448,6 +573,7 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
     ASM_CALL(RETURN_VOID, 0x0053fb80, 2, PUSH(dc), PUSH(item));
 
     // CoD2x: End of the edit field
+    editfield_isPartDrawn = false;
     text_setLiteral(false);
     // CoD2x: End
 }
@@ -471,6 +597,8 @@ void editfield_patch()
     patch_call(0x00541d65, (unsigned int)Item_TextField_HandleKey); // sub_541940 - key 0x9b to the edited field
     patch_call(0x00541ffd, (unsigned int)Item_TextField_Paint); // Item_Paint (sub_541940)
     patch_call(0x0053fbb2, (unsigned int)editfield_paintLabel_Win32); // Item_TextField_Paint - the label
+    patch_call(0x0053fdde, (unsigned int)editfield_drawValueWithCursor_Win32); // Item_TextField_Paint - UI_DrawTextWithCursor
+    patch_call(0x0053fe2f, (unsigned int)editfield_drawValue_Win32); // Item_TextField_Paint - UI_DrawText
 
     // CL_KeyEvent: the repeats of a held key go to the menus only for the keys 0x9a .. 0xa4 with 0 in this table (up,
     // down, page down, page up); the left / right arrow and Delete get 0 too, so they repeat in the edit fields (and

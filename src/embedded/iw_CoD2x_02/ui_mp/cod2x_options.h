@@ -117,6 +117,7 @@
 #define OPTIONS_CLOSE_SECTIONS \
 	close options_game_general; close options_game_name; \
 	close options_controls_look; close options_controls_move; close options_controls_shoot; close options_controls_interact; \
+	close options_controls_custom; \
 	close options_interface_hud; close options_interface_layout; close options_interface_colors; close options_interface_teammates; \
 	close options_interface_teammates_match; \
 	close options_graphics_display; close options_graphics_filmtweaks; close options_graphics_quality; close options_graphics_textures; \
@@ -274,11 +275,13 @@
 	OPTIONS_SECTION_BUTTON(0, 80, 40, "@COD2X_GENERAL", options_game_general, "options_game_general") \
 	OPTIONS_SECTION_BUTTON(84, 80, 40, "@MENU_PLAYER_NAME", options_game_name, "options_game_name")
 
+// The widths are from the longest texts: Look in Polish, Move and Interact in Russian
 #define OPTIONS_TABS_CONTROLS \
-	OPTIONS_SECTION_BUTTON(0, 70, 35, "@MENU_LOOK", options_controls_look, "options_controls_look") \
-	OPTIONS_SECTION_BUTTON(74, 70, 35, "@MENU_MOVE", options_controls_move, "options_controls_move") \
-	OPTIONS_SECTION_BUTTON(148, 70, 35, "@MENU_SHOOT", options_controls_shoot, "options_controls_shoot") \
-	OPTIONS_SECTION_BUTTON(222, 70, 35, "@MENU_INTERACT", options_controls_interact, "options_controls_interact")
+	OPTIONS_SECTION_BUTTON(0, 64, 32, "@MENU_LOOK", options_controls_look, "options_controls_look") \
+	OPTIONS_SECTION_BUTTON(67, 66, 33, "@MENU_MOVE", options_controls_move, "options_controls_move") \
+	OPTIONS_SECTION_BUTTON(136, 54, 27, "@MENU_SHOOT", options_controls_shoot, "options_controls_shoot") \
+	OPTIONS_SECTION_BUTTON(193, 74, 37, "@MENU_INTERACT", options_controls_interact, "options_controls_interact") \
+	OPTIONS_SECTION_BUTTON(270, 48, 24, "@COD2X_BINDS_TAB", options_controls_custom, "options_controls_custom")
 
 // Teammates has two pages (normal, match): the button opens the one that is used now (ui_matchActive: a match runs on the server)
 #define OPTIONS_TABS_INTERFACE \

@@ -44,8 +44,8 @@ void playerinfo_serverFrame() {
         info.health = ent->health;
         info.primaryWeapon = (unsigned char)ps->weaponslots[1];
         info.secondaryWeapon = (unsigned char)ps->weaponslots[2];
-        info.fragGrenades = playerinfo_countOffhand(ps, PLAYERINFO_OFFHAND_FRAG);
-        info.smokeGrenades = playerinfo_countOffhand(ps, PLAYERINFO_OFFHAND_SMOKE);
+        info.fragGrenades = playerinfo_countOffhand(ps, OFFHAND_CLASS_FRAG);
+        info.smokeGrenades = playerinfo_countOffhand(ps, OFFHAND_CLASS_SMOKE);
         playerinfo_pack(&ent->s, &info);
     }
 }

@@ -28,6 +28,7 @@
 #include <string.h>
 
 #include "shared.h"
+#include "menu_binds.h"
 #include "../shared/cod2_common.h"
 #include "../shared/cod2_shared.h"
 
@@ -92,6 +93,11 @@ static void UI_AddMenuList(displayContextDef_t* dc, menuList_t* menuList)
     if (!menuList)
         return;
 
+    // CoD2x: the menus are loaded again (UI_Init), the commands of the key rows of the old ones are not used any more
+    if (dc == ui_displayContext && dc->menuCount == 0)
+        menu_binds_reset();
+    // CoD2x: End
+
     for (int i = 0; i < menuList->menuCount; i++) {
         menuDef_t* menu = menuList->menus[i];
 
@@ -104,10 +110,16 @@ static void UI_AddMenuList(displayContextDef_t* dc, menuList_t* menuList)
         if (dc->menuCount >= MENU_LIST_MAX)
             Com_Error(ERR_DROP, "UI_AddMenu: Maximum number of menus %d exceeded.", MENU_LIST_MAX);
         menu_list_get(dc)[dc->menuCount] = menu;
+        if (dc == ui_displayContext)
+            menu_binds_addMenu(menu);
         // CoD2x: End
 
         dc->menuCount++;
     }
+
+    // CoD2x: the key rows
+    menu_binds_update();
+    // CoD2x: End
 }
 
 static void UI_AddMenuList_Win32()

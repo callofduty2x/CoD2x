@@ -383,6 +383,23 @@ inline int G_ShaderIndex(const char* name) {
     return ret;
 }
 
+// True if the player can use a cheat command: sv_cheats is 1 (devmap) and he is alive. Else he gets the message why not.
+// 00501540    int32_t CheatsOk(struct gentity_s* ent @ eax)
+inline int CheatsOk(gentity_t* ent) {
+    int ret;
+    ASM_CALL(RETURN(ret), ADDR(0x00501540, 0x080fe102), WL(0, 1), WL(EAX, PUSH)(ent));
+    return ret;
+}
+
+// Adds count rounds to the reserve of the weapon of the player, up to the limits of the weapon file; with fillClip the clip
+// is filled from it. A weapon that has only a clip (grenades) is also given to him. Returns the count of the added rounds.
+// 0051dba0    int32_t Add_Ammo(struct gentity_s* ent @ eax, int32_t weapon, int32_t count, int32_t fillClip)
+inline int Add_Ammo(gentity_t* ent, int weapon, int count, int fillClip) {
+    int ret;
+    ASM_CALL(RETURN(ret), ADDR(0x0051dba0, 0x08104b94), WL(3, 4), WL(EAX, PUSH)(ent), PUSH(weapon), PUSH(count), PUSH(fillClip));
+    return ret;
+}
+
 // Returns 1 if both entities are players in the same team (team none is never the same team)
 // 00520b10    int32_t OnSameTeam(struct gentity_s* ent1 @ eax, struct gentity_s* ent2 @ ecx)
 inline int OnSameTeam(gentity_t* ent1, gentity_t* ent2) {

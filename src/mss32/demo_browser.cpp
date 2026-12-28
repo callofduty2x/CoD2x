@@ -38,9 +38,11 @@
 #include "shared.h"
 #include "charset.h"
 #include "chat.h"
+#include "custom_binds.h"
 #include "demo_files.h"
 #include "drawing.h"
 #include "language.h"
+#include "menu_helper.h"
 #include "ownerdraw.h"
 #include "server_browser.h"
 #include "text.h"
@@ -55,11 +57,6 @@
 #define DEMO_MENU_CONFIRM       "cod2x_demos_confirm"
 #define DEMO_MENU_MESSAGE       "cod2x_demos_message"
 #define DEMO_MENU_RENAME        "cod2x_demos_rename"
-
-#define K_ENTER                 13
-#define K_UPARROW               154
-#define K_DOWNARROW             155
-#define K_F5                    171
 
 enum demoColumn_e {
     DEMO_COLUMN_NAME,
@@ -384,37 +381,10 @@ static void demo_browser_updateEntry(demoEntry_t& entry)
 // Menu
 // ======================================================================================================
 
-/** The open menu with the name, NULL if it is not open. */
-static menuDef_t* demo_browser_getOpenMenu(const char* name)
-{
-    displayContextDef_t* dc = ui_displayContext;
-    if (!dc)
-        return NULL;
-    for (int i = 0; i < dc->openMenuCount && i < 16; i++) {
-        menuDef_t* menu = dc->menuStack[i];
-        if (menu && menu->window.name && _stricmp(menu->window.name, name) == 0)
-            return menu;
-    }
-    return NULL;
-}
-
 /** The list of the open menu, NULL if it is not open. */
 static itemDef_t* demo_browser_getList()
 {
-    menuDef_t* menu = demo_browser_getOpenMenu(DEMO_MENU);
-    for (int i = 0; menu && i < menu->itemCount; i++) {
-        if (menu->items[i]->special == FEEDER_DEMOS && menu->items[i]->listBoxData)
-            return menu->items[i];
-    }
-    return NULL;
-}
-
-/** Runs the script commands ("open ...") in the open menu. */
-static void demo_browser_runScript(const char* menuName, const char* script)
-{
-    menuDef_t* menu = demo_browser_getOpenMenu(menuName);
-    if (menu && menu->itemCount > 0)
-        Item_RunScript(ui_displayContext, menu->items[0], script);
+    return menu_helper_getList(DEMO_MENU, FEEDER_DEMOS);
 }
 
 /** The selected demo, NULL if there is none. */
@@ -434,17 +404,10 @@ static void demo_browser_selectRow(int row)
     demo_browser_selectedPath = row < (int)demo_browser_rows.size() ? demo_browser_entries[demo_browser_rows[row]].file.path : L"";
 
     itemDef_t* item = demo_browser_getList();
-    if (!item)
-        return;
-    listBoxDef_t* listBox = (listBoxDef_t*)item->listBoxData;
-    int visible = listBox->elementHeight > 0.0f ? (int)(item->window.rect.h / listBox->elementHeight) : 1;
-    item->cursorPos = row;
-    listBox->cursorPos = row;
-    if (row < listBox->startPos)
-        listBox->startPos = row;
-    else if (row >= listBox->startPos + visible)
-        listBox->startPos = row - visible + 1;
-    listBox->startPos = std::max(std::min(listBox->startPos, (int)demo_browser_rows.size() - visible), 0);
+    if (item) {
+        menu_helper_selectRow(item, row, (int)demo_browser_rows.size());
+        menu_helper_updateHoveredRow(item, (int)demo_browser_rows.size());
+    }
 }
 
 static int demo_browser_getSelectedRow()
@@ -473,9 +436,24 @@ static bool demo_browser_isBefore(const demoEntry_t& a, const demoEntry_t& b, in
     return (column == DEMO_COLUMN_DATE && !demo_browser_sortDescending ? -diff : diff) < 0;
 }
 
-/** Makes the rows of the list: the demos with the search text, sorted. The selected demo stays selected. */
-static void demo_browser_updateRows()
+/** The first shown row if the list was scrolled away from the selected one by the wheel, else -1. */
+static int demo_browser_getScrolledPos()
 {
+    const itemDef_t* item = demo_browser_getList();
+    if (!item)
+        return -1;
+    int startPos = ((const listBoxDef_t*)item->listBoxData)->startPos;
+    bool isSelectedShown = item->cursorPos >= startPos && item->cursorPos < startPos + menu_helper_getVisibleRows(item);
+    return isSelectedShown ? -1 : startPos;
+}
+
+/**
+ * Makes the rows of the list: the demos with the search text, sorted. The selected demo stays selected and the list is
+ * scrolled to it. isRefresh: the thread read more of the files, a list scrolled away by the player stays where it is.
+ */
+static void demo_browser_updateRows(bool isRefresh = false)
+{
+    int scrolledPos = isRefresh ? demo_browser_getScrolledPos() : -1;
     int oldRow = demo_browser_getSelectedRow();
     demo_browser_rowsChanged = false;
     demo_browser_rowsTime = com_frameTime;
@@ -514,6 +492,8 @@ static void demo_browser_updateRows()
     // A demo that is not in the list anymore: the one in its row
     int row = demo_browser_getSelectedRow();
     demo_browser_selectRow(row >= 0 ? row : oldRow);
+    if (row >= 0 && scrolledPos >= 0)
+        menu_helper_scrollTo(demo_browser_getList(), scrolledPos, (int)demo_browser_rows.size());
 }
 
 /** The folders of the game: fs_basepath, fs_homepath if it is another one. Without a backslash at the end. */
@@ -556,35 +536,20 @@ static void demo_browser_showMessage(const char* reference, const std::string& n
 {
     demo_browser_popupText = demo_browser_translate(reference);
     demo_browser_popupName = name;
-    demo_browser_runScript(DEMO_MENU, "open " DEMO_MENU_MESSAGE);
+    menu_helper_runScript(DEMO_MENU, "open " DEMO_MENU_MESSAGE);
 }
 
 static void demo_browser_showConfirm(const char* reference, const std::string& name)
 {
     demo_browser_popupText = demo_browser_translate(reference);
     demo_browser_popupName = name;
-    demo_browser_runScript(DEMO_MENU, "open " DEMO_MENU_CONFIRM);
+    menu_helper_runScript(DEMO_MENU, "open " DEMO_MENU_CONFIRM);
 }
 
 
 // ======================================================================================================
 // Drawing
 // ======================================================================================================
-
-/** Draws the text from x, y (its baseline), cut to the width. isLiteral: a file name, "^1" in it are its letters. */
-static void demo_browser_drawText(const ownerDraw_t& draw, const std::string& text, float x, float y, float width, const float* color, bool isLiteral, bool centered)
-{
-    fontHandle_t* font = UI_GetFontHandle(draw.item->textFont, draw.scale);
-    std::string fitted = text;
-    text_setLiteral(isLiteral);
-    server_browser_fitText(fitted, width, font, draw.scale);
-    if (centered)
-        x += (width - (float)UI_TextWidth(fitted.c_str(), INT_MAX, font, draw.scale)) / 2.0f;
-    vec4_t textColor = { color[0], color[1], color[2], color[3] };
-    UI_DrawText(fitted.c_str(), INT_MAX, font, x, y, (horizontalAlign_e)draw.horzAlign, (verticalAlign_e)draw.vertAlign, draw.scale, textColor,
-        (textStyle_e)draw.textStyle);
-    text_setLiteral(false);
-}
 
 // Text of a column of the list, called by UI_FeederItemText
 const char* demo_browser_itemText(const itemDef_t* item, int column, int index)
@@ -598,7 +563,7 @@ const char* demo_browser_itemText(const itemDef_t* item, int column, int index)
     // A file name has no text codes, until the next text or the end of the list (Item_ListBox_Paint in server_browser.cpp)
     text_setLiteral(column == DEMO_COLUMN_NAME);
     text = demo_browser_entries[demo_browser_rows[index]].texts[column];
-    server_browser_fitText(text, (float)listBox->columnInfo[column].width - 5.0f, UI_GetFontHandle(item->textFont, item->textScale), item->textScale);
+    menu_helper_fitColumn(text, item, column);
     return text.c_str();
 }
 
@@ -659,7 +624,7 @@ void demo_browser_drawDetails(const ownerDraw_t& draw)
     const demoEntry_t* entry = demo_browser_getSelected();
     if (!entry) {
         const char* reference = !demo_browser_entries.empty() ? "COD2X_DEMOS_NOT_FOUND" : demo_browser_isReading ? "COD2X_DEMOS_READING" : "COD2X_DEMOS_NONE";
-        demo_browser_drawText(draw, demo_browser_translate(reference), draw.x, draw.y + draw.h / 2.0f, draw.w, draw.color, false, true);
+        menu_helper_drawText(draw, demo_browser_translate(reference), draw.x, draw.y + draw.h / 2.0f, draw.w, draw.color, false, true);
         return;
     }
     const demoFile_t& file = entry->file;
@@ -724,8 +689,8 @@ void demo_browser_drawDetails(const ownerDraw_t& draw)
         // The long texts have the whole width under the right column
         if (row.column == 0 && lines[0] > 5)
             rowWidth = width;
-        demo_browser_drawText(draw, demo_browser_translate(row.reference), x, y, labelWidths[row.column] - 4.0f, labelColor, false, false);
-        demo_browser_drawText(draw, row.value.empty() ? "-" : row.value, x + labelWidths[row.column], y, rowWidth - labelWidths[row.column], draw.color,
+        menu_helper_drawText(draw, demo_browser_translate(row.reference), x, y, labelWidths[row.column] - 4.0f, labelColor, false, false);
+        menu_helper_drawText(draw, row.value.empty() ? "-" : row.value, x + labelWidths[row.column], y, rowWidth - labelWidths[row.column], draw.color,
             row.isLiteral, false);
     }
 }
@@ -733,26 +698,7 @@ void demo_browser_drawDetails(const ownerDraw_t& draw)
 // ownerdraw 410: text of a popup, broken into lines, with the name of the demo under it
 void demo_browser_drawPopup(const ownerDraw_t& draw)
 {
-    fontHandle_t* font = UI_GetFontHandle(draw.item->textFont, draw.scale);
-    float lineHeight = (float)UI_TextHeight(font, draw.scale) + 4.0f;
-    float y = draw.y + lineHeight;
-
-    std::string line;
-    for (size_t pos = 0; pos < demo_browser_popupText.size(); ) {
-        size_t end = std::min(demo_browser_popupText.find(' ', pos), demo_browser_popupText.size());
-        std::string word = demo_browser_popupText.substr(pos, end - pos);
-        if (!line.empty() && UI_TextWidth((line + " " + word).c_str(), INT_MAX, font, draw.scale) > draw.w) {
-            demo_browser_drawText(draw, line, draw.x, y, draw.w, draw.color, false, true);
-            y += lineHeight;
-            line.clear();
-        }
-        line += (line.empty() ? "" : " ") + word;
-        pos = end + 1;
-    }
-    demo_browser_drawText(draw, line, draw.x, y, draw.w, draw.color, false, true);
-
-    static const float nameColor[4] = { 0.98f, 0.827f, 0.58f, 1.0f }; // GLOBAL_FOCUSED_COLOR
-    demo_browser_drawText(draw, demo_browser_popupName, draw.x, y + lineHeight * 1.3f, draw.w, nameColor, true, true);
+    menu_helper_drawPopupText(draw, demo_browser_popupText, demo_browser_popupName);
 }
 
 
@@ -838,25 +784,17 @@ static void demo_browser_openRename()
     std::wstring name = demo_browser_getBaseName(entry->file);
     size_t slash = name.rfind(L'/');
     Dvar_SetString(ui_demoBrowserName, demo_browser_toText(slash == std::wstring::npos ? name : name.substr(slash + 1)).c_str());
-    demo_browser_runScript(DEMO_MENU, "open " DEMO_MENU_RENAME);
+    menu_helper_runScript(DEMO_MENU, "open " DEMO_MENU_RENAME);
 
     // The name is edited at once
-    menuDef_t* menu = demo_browser_getOpenMenu(DEMO_MENU_RENAME);
-    for (int i = 0; menu && i < menu->itemCount; i++) {
-        if (menu->items[i]->type == ITEM_TYPE_EDITFIELD) {
-            g_editItem = menu->items[i];
-            g_editItem->cursorPos = (int)strlen(ui_demoBrowserName->value.string); // a key before the first drawing
-            g_editingField = 1;
-        }
-    }
+    menu_helper_editField(DEMO_MENU_RENAME);
 }
 
 static void demo_browser_rename()
 {
     demoEntry_t* entry = demo_browser_getSelected();
-    g_editingField = 0;
-    g_editItem = NULL;
-    demo_browser_runScript(DEMO_MENU_RENAME, "close " DEMO_MENU_RENAME);
+    menu_helper_endEdit();
+    menu_helper_runScript(DEMO_MENU_RENAME, "close " DEMO_MENU_RENAME);
     if (!entry)
         return;
 
@@ -933,7 +871,7 @@ static void demo_browser_command()
 {
     std::string action = Cmd_Argv(1);
 
-    if (!demo_browser_getOpenMenu(DEMO_MENU)) {
+    if (!menu_helper_getOpenMenu(DEMO_MENU)) {
         Com_Printf("demo_browser: used by the menu Demos\n");
         return;
     }
@@ -953,28 +891,17 @@ static void demo_browser_command()
     } else if (action == "rename") {
         demo_browser_openRename();
     } else if (action == "rename_ok") {
-        if (demo_browser_getOpenMenu(DEMO_MENU_RENAME))
+        if (menu_helper_getOpenMenu(DEMO_MENU_RENAME))
             demo_browser_rename();
     } else if (action == "delete") {
         if (const demoEntry_t* entry = demo_browser_getSelected())
             demo_browser_showConfirm("COD2X_DEMOS_CONFIRM_DELETE", entry->texts[DEMO_COLUMN_NAME]);
     } else if (action == "yes") {
-        if (!demo_browser_getOpenMenu(DEMO_MENU_CONFIRM))
+        if (!menu_helper_getOpenMenu(DEMO_MENU_CONFIRM))
             return;
-        demo_browser_runScript(DEMO_MENU_CONFIRM, "close " DEMO_MENU_CONFIRM);
+        menu_helper_runScript(DEMO_MENU_CONFIRM, "close " DEMO_MENU_CONFIRM);
         demo_browser_delete();
     }
-}
-
-/** A button under the cursor: Enter runs its action. */
-static bool demo_browser_isButtonFocused(const menuDef_t* menu)
-{
-    for (int i = 0; i < menu->itemCount; i++) {
-        const itemDef_t* item = menu->items[i];
-        if (item->type == ITEM_TYPE_BUTTON && (item->window.flags & (WINDOW_HASFOCUS | WINDOW_VISIBLE)) == (WINDOW_HASFOCUS | WINDOW_VISIBLE))
-            return true;
-    }
-    return false;
 }
 
 // Key of the open menu: the list gets the keys wherever the cursor is
@@ -982,42 +909,23 @@ bool demo_browser_handleKey(menuDef_t* menu, int key, int down)
 {
     if (!down || !menu || !menu->window.name)
         return false;
-    bool isEnter = key == K_ENTER || key == K_KP_ENTER;
     if (_stricmp(menu->window.name, DEMO_MENU_RENAME) == 0) {
-        if (key == K_ESCAPE) // the game would only end the editing
-            g_editingField = 0;
-        if (!isEnter || (!g_editingField && demo_browser_isButtonFocused(menu)))
+        if (!menu_helper_handleEditKey(menu, key))
             return false;
         demo_browser_rename();
         return true;
     }
-    if (_stricmp(menu->window.name, DEMO_MENU_CONFIRM) == 0 || _stricmp(menu->window.name, DEMO_MENU_MESSAGE) == 0) {
-        if (!isEnter || demo_browser_isButtonFocused(menu))
-            return false;
-        if (_stricmp(menu->window.name, DEMO_MENU_CONFIRM) == 0)
-            Cbuf_AddText("demo_browser yes\n");
-        else
-            demo_browser_runScript(DEMO_MENU_MESSAGE, "close " DEMO_MENU_MESSAGE);
+    if (menu_helper_handlePopupKey(menu, key, DEMO_MENU_CONFIRM, "demo_browser yes\n", DEMO_MENU_MESSAGE))
         return true;
-    }
     if (_stricmp(menu->window.name, DEMO_MENU) != 0 || g_editingField)
         return false;
 
     itemDef_t* item = demo_browser_getList();
     if (!item)
         return false;
+    if (menu_helper_handleListKey(item, key, (int)demo_browser_rows.size()))
+        return true;
     switch (key) {
-        case K_UPARROW:
-        case K_DOWNARROW:
-        case K_PGUP:
-        case K_PGDN:
-        case K_HOME:
-        case K_END:
-        case K_MWHEELUP:
-        case K_MWHEELDOWN:
-            if (!demo_browser_rows.empty())
-                Item_ListBox_HandleKey(item, ui_displayContext, key, 1);
-            return true;
         case K_DEL:
             Cbuf_AddText("demo_browser delete\n");
             return true;
@@ -1026,7 +934,7 @@ bool demo_browser_handleKey(menuDef_t* menu, int key, int down)
             return true;
         case K_ENTER:
         case K_KP_ENTER:
-            if (demo_browser_isButtonFocused(menu))
+            if (menu_helper_isButtonFocused(menu))
                 return false;
             Cbuf_AddText("demo_browser play\n");
             return true;
@@ -1040,6 +948,9 @@ static int UI_FeederCount(float feederID)
     // CoD2x: the list of demos
     if (feederID == FEEDER_DEMOS)
         return (int)demo_browser_rows.size();
+    // The list of the custom binds
+    if (feederID == FEEDER_CUSTOM_BINDS)
+        return custom_binds_getRowCount();
     // CoD2x: End
 
     // Call the original function
@@ -1079,7 +990,7 @@ static void demo_browser_takeResults()
             demo_browser_updateEntry(demo_browser_entries.back());
         }
         demo_browser_isReading = !isDone;
-        demo_browser_updateRows();
+        demo_browser_updateRows(true);
         if (!demo_browser_rows.empty() && row > 0 && demo_browser_getSelectedRow() == 0)
             demo_browser_selectRow(row);
     }
@@ -1093,7 +1004,7 @@ static void demo_browser_takeResults()
     }
     if (demo_browser_isReading && isDone) {
         demo_browser_isReading = false;
-        demo_browser_updateRows();
+        demo_browser_updateRows(true);
     }
     if (hasDeleteResult && FAILED(deleteResult)) {
         demo_browser_showMessage(
@@ -1126,7 +1037,7 @@ void demo_browser_frame()
         demo_browser_updateRows();
     }
     if (demo_browser_rowsChanged && com_frameTime - demo_browser_rowsTime > 250)
-        demo_browser_updateRows();
+        demo_browser_updateRows(true);
 }
 
 /** Stops the thread, its code goes away with the DLL. */

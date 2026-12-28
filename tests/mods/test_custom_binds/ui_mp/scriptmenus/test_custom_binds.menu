@@ -1,0 +1,50 @@
+#include "ui_mp/menudef.h"
+
+// CoD2x test mod - key rows of a mod with its own commands (src/mss32/menu_binds.cpp), opened by "scr_test_menu 1".
+// Vanilla: only the last row works, its command is one of the game.
+
+#define BIND_ROW(pName, pY, pText, pCommand) \
+itemDef \
+{ \
+	name			pName \
+	type			ITEM_TYPE_BIND \
+	text			pText \
+	dvar			pCommand \
+	rect			100 pY 440 20 0 0 \
+	textfont		UI_FONT_NORMAL \
+	textscale		0.3 \
+	textstyle		ITEM_TEXTSTYLE_SHADOWED \
+	textalign		ITEM_ALIGN_RIGHT \
+	textalignx		220 \
+	textaligny		16 \
+	forecolor		1 1 1 1 \
+	visible			1 \
+	action { play "mouse_click"; } \
+}
+
+{
+	menuDef
+	{
+		name			"test_custom_binds"
+		fullscreen		0
+		rect			0 0 640 480
+		focusColor		1 .8 .3 1
+		style			WINDOW_STYLE_EMPTY
+
+		onOpen { uiScript loadControls; }
+		onEsc { close test_custom_binds; }
+
+		itemDef
+		{
+			style			WINDOW_STYLE_FILLED
+			rect			80 80 480 160
+			backcolor		0 0 0 0.8
+			visible			1
+			decoration
+		}
+
+		BIND_ROW(row_menu, 100, "Menu of the mod:", "openscriptmenu test_custom_binds bind")
+		BIND_ROW(row_say, 130, "Chat of the mod:", "say mod key")
+		BIND_ROW(row_vote, 160, "Vote yes (vanilla):", "vote yes")
+	}
+}

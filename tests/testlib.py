@@ -149,6 +149,7 @@ class Session:
             os.remove(GAMES_LOG)
         if os.path.exists(CONFIG):
             shutil.copy2(CONFIG, self.config_backup)
+        self.has_config = os.path.exists(self.config_backup)
         if self.match_server:
             try:
                 self._start_match_server()
@@ -176,11 +177,12 @@ class Session:
                     raise RuntimeError("the match server does not listen on port %d" % MATCH_SERVER_PORT)
                 time.sleep(0.2)
 
-    def start_game(self, *args):
-        """Starts the game windowed (or the dedicated server) with the test mod (+ args), returns its pipe once it replies."""
+    def start_game(self, *args, mod=True):
+        """Starts the game windowed (or the dedicated server) with the test mod (+ args), returns its pipe once it replies.
+        mod=False: without the mod, the game stays in the main menu."""
         mode = ["+set", "dedicated", "1"] if self.dedicated else ["+set", "r_fullscreen", "0"]
         self.game = subprocess.Popen([os.path.join(GAME_DIR, "CoD2MP_s.exe")] + mode +
-                                     ["+set", "fs_game", "mods/test", "+exec", "test.cfg"] + list(args), cwd=GAME_DIR)
+                                     (["+set", "fs_game", "mods/test", "+exec", "test.cfg"] if mod else []) + list(args), cwd=GAME_DIR)
         print("game pid %d" % self.game.pid, flush=True)
         pipe = game_pipe.GamePipe(self.game.pid, connect_timeout=60, reply_timeout=30)
         request(pipe, "!ping")
@@ -210,6 +212,8 @@ class Session:
             self.server_log.close()
         if os.path.exists(self.config_backup) and not self.keep:
             shutil.copy2(self.config_backup, CONFIG)
+        elif not self.has_config and not self.keep and os.path.exists(CONFIG):
+            os.remove(CONFIG)       # there was none (a new worktree): the one of the test has its binds and cvars
         for f in (GAMES_LOG, CONSOLE_LOG):
             if os.path.exists(f):
                 shutil.copy2(f, self.out_dir)

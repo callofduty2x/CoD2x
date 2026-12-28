@@ -60,22 +60,14 @@ void Cmd_Increase_Decrease() {
 }
 
 /**
- * echo <text> - prints the text to the console and, when in game, to the game messages (only for this player).
- * $(name) is replaced by the value of the dvar, bool dvars as "on" / "off", an unknown dvar as "?", so a menu or
- * bind can report a change:
- *   toggle cg_fov; echo ^3FOV is now ^1$(cg_fov)
- * The arguments are joined by one space (the tokenizer drops the original spacing).
+ * The text of the command echo: $(name) is replaced by the value of the dvar, bool dvars as "on" / "off", an unknown dvar
+ * as "?". The ';' of a bind of the options (custom_binds.cpp) is restored.
  */
-void cgame_cmdEcho() {
-    char text[1024] = "";
-    for (int i = 1; i < Cmd_Argc(); i++) {
-        if (i > 1) strncat(text, " ", sizeof(text) - strlen(text) - 1);
-        strncat(text, Cmd_Argv(i), sizeof(text) - strlen(text) - 1);
-    }
-
+std::string cgame_getEchoText(const char* text) {
+    std::string source = chat_restoreSemicolons(text);
     char out[1024];
     size_t len = 0;
-    for (const char* p = text; *p && len < sizeof(out) - 1; ) {
+    for (const char* p = source.c_str(); *p && len < sizeof(out) - 1; ) {
         const char* end = (p[0] == '$' && p[1] == '(') ? strchr(p + 2, ')') : NULL;
         if (end == NULL) {
             out[len++] = *p++;
@@ -102,10 +94,26 @@ void cgame_cmdEcho() {
         p = end + 1;
     }
     out[len] = '\0';
+    return out;
+}
 
-    Com_Printf("%s\n", out);
+/**
+ * echo <text> - prints the text to the console and, when in game, to the game messages (only for this player), with the
+ * values of the dvars (cgame_getEchoText), so a menu or bind can report a change:
+ *   toggle cg_fov; echo ^3FOV is now ^1$(cg_fov)
+ * The arguments are joined by one space (the tokenizer drops the original spacing).
+ */
+void cgame_cmdEcho() {
+    char text[1024] = "";
+    for (int i = 1; i < Cmd_Argc(); i++) {
+        if (i > 1) strncat(text, " ", sizeof(text) - strlen(text) - 1);
+        strncat(text, Cmd_Argv(i), sizeof(text) - strlen(text) - 1);
+    }
+
+    std::string out = cgame_getEchoText(text);
+    Com_Printf("%s\n", out.c_str());
     if (clientState == CLIENT_STATE_ACTIVE)
-        CG_GameMessage(out);
+        CG_GameMessage(out.c_str());
 }
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */

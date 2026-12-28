@@ -27,9 +27,6 @@
 #define PLAYERINFO_SIGNATURE        0xC1                // bits 24-31 of es.playerInfo: signature 0xC + version 1
 #define PLAYERINFO_MAX_HEALTH       100                 // max health is not sent, the stock value
 
-#define PLAYERINFO_OFFHAND_FRAG     1                   // weaponDef offhandClass (BUTTON_FRAG in PM_Weapon_CheckForOffHand)
-#define PLAYERINFO_OFFHAND_SMOKE    2                   // weaponDef offhandClass (BUTTON_SMOKE)
-
 struct playerInfo_t {
     int health;             // 0 .. 255
     int primaryWeapon;      // weapon index, 0 = none

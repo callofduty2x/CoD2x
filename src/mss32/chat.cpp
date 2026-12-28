@@ -180,6 +180,16 @@ static bool chat_isChatWithLetters(const char* cmd)
     return false;
 }
 
+// The text of a bind with its CHAT_BIND_SEMICOLON as ';'. A real ';' would end the command when the bind is read from the
+// config: Cbuf_Execute splits the lines at a ';' that is not in quotes, but it counts also the escaped ones, so in
+// bind K "say \"a; b\"" the ';' is not in quotes.
+std::string chat_restoreSemicolons(std::string text)
+{
+    for (size_t pos = 0; (pos = text.find(CHAT_BIND_SEMICOLON, pos)) != std::string::npos; pos++)
+        text.replace(pos, strlen(CHAT_BIND_SEMICOLON), ";");
+    return text;
+}
+
 // 0040c000    void CL_AddReliableCommand(char* cmd)
 // Hooked in Message_Key (the chat field), CL_ForwardCommandToServer (say typed into the console, binds) and
 // CL_ForwardToServer_f (the command "cmd", its arguments joined with spaces: a text typed without a slash).
@@ -230,6 +240,12 @@ static void CL_ForwardCommandToServer(const char* cmd)
     if (chat_isChatWithLetters(cmd) && chat_quoteText(cmd, quoted, sizeof(quoted))) {
         Cmd_TokenizeString(quoted);
         cmd = quoted;
+    }
+    // The ';' of a chat bind of the Options (custom_binds.cpp)
+    std::string restored;
+    if (chat_isChatCommand(cmd)) {
+        restored = chat_restoreSemicolons(cmd);
+        cmd = restored.c_str();
     }
     // CoD2x: End
 

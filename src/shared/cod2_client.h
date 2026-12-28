@@ -444,15 +444,32 @@ inline const char* SEH_SafeTranslateString(const char* pszReference) {
     ASM_CALL_RETURN(const char*, 0x004ab560, 0, ESI(pszReference));
 }
 
-// Updates the table of the keys bound to the commands the texts can show ("[{+attack}]"), before
-// CL_GetKeyBindingLocalizedString. Name unknown (Binary Ninja name).
-// 00540310    void sub_540310()
-inline void sub_540310() {
-    ASM_CALL(RETURN_VOID, 0x00540310, 0);
+// The keys of the client by their number (qkey_t in Quake 3)
+struct qkey_t {
+    int32_t down;
+    int32_t repeats;                // > 1 while the key is held
+    const char* binding;            // the command, NULL or "" for none
+};
+#define KEY_COUNT                     256
+#define playerKeys                    (*((qkey_t**)0x005cdd30)) // [KEY_COUNT]
+
+// Name of the key: "F", "MOUSE1" as bind writes it into the config. With translate the reference of its localized name for a
+// key with a longer name ("KEY_MOUSE1", see SEH_StringEd_GetString). A key without a name is "0x1f". In a static buffer.
+// 0040afb0    char* Key_KeynumToString(int32_t keynum @ eax, int32_t translate @ edi)
+inline const char* Key_KeynumToString(int32_t keynum, int32_t translate) {
+    ASM_CALL_RETURN(const char*, 0x0040afb0, 0, EAX(keynum), EDI(translate));
+}
+
+// Binds the key to a copy of the command, "" removes the bind. The config is saved in the next frame (dvar_modifiedFlags).
+// Nothing is done for the key -1.
+// 0040b0b0    void Key_SetBinding(int32_t keynum @ eax, char* binding @ ecx)
+inline void Key_SetBinding(int32_t keynum, const char* binding) {
+    ASM_CALL(RETURN_VOID, 0x0040b0b0, 0, EAX(keynum), ECX(binding));
 }
 
 // The names of the keys bound to the command ("+attack") in the language of the game into keyBinding (256 bytes):
 // "MOUSE1", "MOUSE1 or F" for two keys, the text of KEY_UNBOUND for none. Returns the number of the keys.
+// The keys are the ones of the last Controls_GetConfig (menu_binds.cpp).
 // 005406b0    int32_t CL_GetKeyBindingLocalizedString(char* command @ ecx, char* keyBinding @ esi)
 inline int32_t CL_GetKeyBindingLocalizedString(const char* command, char* keyBinding) {
     ASM_CALL_RETURN(int32_t, 0x005406b0, 0, ECX(command), ESI(keyBinding));

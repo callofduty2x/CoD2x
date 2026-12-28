@@ -60,6 +60,8 @@
 #include "downloading.h"
 #include "demo.h"
 #include "demo_browser.h"
+#include "custom_binds.h"
+#include "menu_binds.h"
 #include "vmix.h"
 #include "debug.h"
 #include "debug_pipe.h"
@@ -180,6 +182,7 @@ void hook_Com_Frame()
         context_menu_frame();
         server_browser_frame();
         demo_browser_frame();
+        custom_binds_frame();
         menu_background_frame();
         menu_files_frame();
         xray_frame();
@@ -322,6 +325,7 @@ void hook_CL_Init() {
     ownerdraw_color_picker_init();
     demo_init();
     demo_browser_init();
+    custom_binds_init();
     vmix_init();
     xray_init();
     lagometer_init();
@@ -461,6 +465,7 @@ bool hook_patch() {
     ownerdraw_patch();
     menu_dvar_patch();
     menu_list_patch();
+    menu_binds_patch();
     menu_keyword_patch();
     teamcolor_patch();
     client_data_patch();

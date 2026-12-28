@@ -5,6 +5,10 @@
 
 #include "shared.h"
 
+// weaponDef_t::offhandClass, 0 = not an offhand weapon
+#define OFFHAND_CLASS_FRAG			1		// BUTTON_FRAG in PM_Weapon_CheckForOffHand
+#define OFFHAND_CLASS_SMOKE			2		// BUTTON_SMOKE
+
 // Weapon definition loaded from a weapon file (weapons/mp/kar98k_mp), the fields are in the order of the
 // weapon field table (0x005db8a4 on Windows). Mirrors struct weaponDef of the Binary Ninja databases.
 typedef struct weaponDef_s
@@ -20,7 +24,7 @@ typedef struct weaponDef_s
 	int weaponType;						// 3 = binoculars
 	int weaponClass;
 	unsigned int weaponSlot;
-	int offhandClass;					// 0 = not an offhand weapon, 1 = frag, 2 = smoke
+	int offhandClass;					// OFFHAND_CLASS_*
 	int slotStackable;
 	int stance;
 	const char *viewFlashEffect;

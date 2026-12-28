@@ -99,6 +99,8 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 ### Menus
 - New Options menu: tabs Game, Controls, Interface, Graphics and Audio, with a preview, a description and a reset button for every setting
   - ![alt text](images/cod2-options-hud.jpg)
+- Own key binds in Options - Controls - Custom: a key sends a chat message (`Rush B; go go`), prints a text only for you (`FOV is $(cg_fov)`), switches a cvar between values (`cg_fov`: `80 95`), sets a cvar or runs any console command (`+scores ; r_gamma 1`), without editing `config_mp.cfg`
+- Keys for the cheats of `devmap` in Options - Controls - Interact: noclip, god, demigod, give everything, ammo (all weapons or the current one), grenades, smoke grenades
 - Demos menu: list of your recorded demos with search, play, rename and delete. Demos are played in a player in the web browser - any time, free camera, all players, export to video
   - ![alt text](images/cod2-demos.jpg)
 - Server browser: search field, whole server names, bots counted separately (`8 (12) / 64`), up to 32 LAN servers
@@ -201,6 +203,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
   - sliders work with integer cvars, one number of a cvar (`"name[1]"`), a divided (`"name/1000"`) and a reversed value (`"1-name"`)
   - `soundloopdvar "<alias>", "<cvar>"` - menu music with the volume of a cvar
   - up to 512 loaded menus instead of 128
+  - key rows (`type ITEM_TYPE_BIND`) with any command, like `dvar "openscriptmenu ingame mymenu"` - vanilla has only its own 56 commands, the row of another one shows no key and can not be changed. Use `uiScript loadControls` in `onOpen` to show the current keys
 - CoD2x has its own IWD files (`iw_CoD2x_*.iwd`, `localized_CoD2x_*.iwd`), extracted automatically and loaded on every server
 - Test mods as examples: [tests/mods](tests/mods/README.md)
 
@@ -326,6 +329,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 ```markdown
 - `increase <cvar>`, `decrease <cvar>` - Increases or decreases the value of a cvar.
 - `echo <text>` - Prints the text to the console and the game messages, `$(name)` is the value of a cvar.
+- `give frag`, `give smoke` - Cheats (`devmap`): fills your grenades or smoke grenades.
 - `fpstune` - Measures the performance settings and keeps the best; `fpstune restore`, `fpstune reset`.
 - `lagometer` - Starts or stops the recording of FPS drops into a report.
 - `fs_processedList` - Prints the loaded and ignored IWD files.
