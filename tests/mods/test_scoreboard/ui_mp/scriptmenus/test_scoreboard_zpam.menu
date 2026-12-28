@@ -1,0 +1,82 @@
+#include "ui_mp/menudef.h"
+
+// CoD2x test mod - the scoreboard of zPAM in the ESC menu (its scoreboard_sd.menu) with ownerdraw 506 instead of the items of the lines
+// and columns: the same heading, the window is wider for the column with the names of the match
+
+#define ITEM_LINE(line_x, line_y, line_w, line_h) \
+		itemDef \
+		{ \
+			style			WINDOW_STYLE_FILLED \
+			rect			line_x line_y line_w line_h 0 0 \
+			backcolor		1 1 1 .125 \
+			visible			1 \
+			decoration \
+		}
+
+{
+	menuDef
+	{
+		name			"test_scoreboard_zpam"
+		fullscreen		0
+		rect			81 20 477 430
+		style			WINDOW_STYLE_EMPTY
+		focuscolor		1 1 1 1
+
+		onEsc
+		{
+			close test_scoreboard_zpam;
+		}
+
+		itemDef
+		{
+			style			WINDOW_STYLE_FILLED
+			rect			0 0 477 430
+			backcolor		0 0 0 .8
+			visible			1
+			decoration
+		}
+
+		// Frame, separator
+		ITEM_LINE(3, 3, 471, 2)
+		ITEM_LINE(472, 5, 2, 420)
+		ITEM_LINE(3, 425, 471, 2)
+		ITEM_LINE(3, 5, 2, 420)
+		ITEM_LINE(5, 30, 467, 1)
+
+		itemDef
+		{
+			text			"@MPUI_SEARCH_AND_DESTROY"
+			textfont		UI_FONT_BIG
+			textscale		0.4
+			textstyle		ITEM_TEXTSTYLE_SHADOWED
+			textalign		ITEM_ALIGN_LEFT
+			textaligny		0
+			visible			1
+			origin			10 26
+			decoration
+		}
+
+		itemDef
+		{
+			text			"Toujane"
+			textfont		UI_FONT_BIG
+			textscale		0.4
+			textstyle		ITEM_TEXTSTYLE_SHADOWED
+			textalign		ITEM_ALIGN_RIGHT
+			textaligny		0
+			visible			1
+			origin			467 26
+			decoration
+		}
+
+		itemDef
+		{
+			name			"scoreboard"
+			ownerdraw		506
+			rect			9 32 459 392
+			forecolor		1 1 1 1
+			visible			1
+			decoration
+		}
+	}
+}

@@ -14,6 +14,7 @@
 #include "gsc.h"
 #include "gsc_match.h"
 #include "gsc_context_menu.h"
+#include "gsc_scoreboard.h"
 #include "gsc_teams.h"
 #include "gsc_http.h"
 #include "gsc_websocket.h"
@@ -1239,6 +1240,8 @@ void SV_Shutdown(const char* error) {
 
 	// Call the original function
 	ASM_CALL(RETURN_VOID, ADDR(0x0045a130, 0x080942f8), 1, PUSH(error));
+
+	gsc_scoreboard_onServerShutdown();
 }
 
 
@@ -1273,9 +1276,11 @@ void G_RunFrame(int time) {
 	// Health, weapons and grenades of all players into their entity states, for CoD2x clients (x-ray health fill) and demos
 	playerinfo_serverFrame();
 
+	// Teams defined by the scripts first, the others use them: colors of the mates, context menus and scoreboard
 	gsc_teams_serverFrame();
 	playercolor_serverFrame();
 	gsc_context_menu_serverFrame();
+	gsc_scoreboard_serverFrame();
 	server_data_serverFrame();		// sends the texts that have changed
 
 	// Update rate limiter statistics (request count and unique IPs in last second)

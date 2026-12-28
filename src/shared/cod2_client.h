@@ -719,6 +719,13 @@ inline const char* UI_GetMapDisplayName(const char* map) {
     ASM_CALL_RETURN(const char*, 0x00532cd0, 1, PUSH(map));
 }
 
+// Returns the name of the gametype the menus show, a reference of a localized string ("sd" -> "MPUI_SEARCH_AND_DESTROY"), or the given
+// name if the gametype is not in the list of gametypes of the client.
+// 00532d90    char* UI_GetGameTypeDisplayName(char* gametype @ edi)
+inline const char* UI_GetGameTypeDisplayName(const char* gametype) {
+    ASM_CALL_RETURN(const char*, 0x00532d90, 0, EDI(gametype));
+}
+
 // Fills the displayed list of the server browser with the known servers of ui_netSource that pass the filters:
 // force 1 = clears the list and adds all servers again, 0 = adds only the new ones, at most once in a while,
 // 2 = like 0 but always at once.

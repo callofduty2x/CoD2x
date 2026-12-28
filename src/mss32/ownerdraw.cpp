@@ -20,6 +20,7 @@
  *   ownerdraw 503   Color box of a cvar, opens the color picker              ownerdraw_color_picker.cpp
  *   ownerdraw 504   Color picker (of the popup menu cod2x_color_picker)      ownerdraw_color_picker.cpp
  *   ownerdraw 505   Reset button of a cvar (shown while it is not default)  ownerdraw_reset.cpp
+ *   ownerdraw 506   Scoreboard defined by the scripts of the server          ownerdraw_scoreboard.cpp
  *
  * The menu item gives the position, size, padding of the text (textalignx / textaligny), text scale, color and
  * visibility.
@@ -43,6 +44,7 @@
 #include "ownerdraw_options_info.h"
 #include "ownerdraw_release_notes.h"
 #include "ownerdraw_reset.h"
+#include "ownerdraw_scoreboard.h"
 #include "ownerdraw_teammates_preview.h"
 #include "ownerdraw_text_md.h"
 #include "ownerdraw_web_image.h"
@@ -130,6 +132,7 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
         case UI_OWNERDRAW_COD2X_COLOR_BOX:      ownerdraw_color_picker_drawBox(draw); return;
         case UI_OWNERDRAW_COD2X_COLOR_PICKER:   ownerdraw_color_picker_drawPicker(draw); return;
         case UI_OWNERDRAW_COD2X_RESET:          ownerdraw_reset_draw(draw); return;
+        case UI_OWNERDRAW_COD2X_SCOREBOARD:     ownerdraw_scoreboard_draw(draw); return;
     }
     // CoD2x: End
 
@@ -178,6 +181,7 @@ void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
     used |= ownerdraw_release_notes_handleKey(menu, key, down);
     used |= ownerdraw_color_picker_handleKey(menu, key, down);
     used |= ownerdraw_reset_handleKey(menu, key, down);
+    used |= ownerdraw_scoreboard_handleKey(key, down);
     used |= demo_browser_handleKey(menu, key, down);
     if (used)
         return NULL;

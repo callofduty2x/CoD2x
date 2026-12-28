@@ -1,0 +1,38 @@
+#include "ui_mp/menudef.h"
+
+// CoD2x test mod - the scoreboard in a menu (ownerdraw 506), a click on a player opens the actions of the script (test_scoreboard.gsc)
+
+{
+	menuDef
+	{
+		name			"test_scoreboard_menu"
+		fullscreen		0
+		rect			0 0 640 480
+		style			WINDOW_STYLE_EMPTY
+		focuscolor		1 1 1 1
+
+		onEsc
+		{
+			close test_scoreboard_menu;
+		}
+
+		itemDef
+		{
+			style			WINDOW_STYLE_FILLED
+			rect			190 70 430 350
+			backcolor		0 0 0 0.75
+			visible			1
+			decoration
+		}
+
+		itemDef
+		{
+			name			"scoreboard"
+			ownerdraw		506
+			rect			200 76 410 338
+			forecolor		1 1 1 1
+			visible			1
+			decoration
+		}
+	}
+}

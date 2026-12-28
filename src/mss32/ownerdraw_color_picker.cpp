@@ -89,7 +89,6 @@ static struct {
 } ownerdraw_color_picker;
 
 // Gradients drawn over the square and the hue bar
-static picture_t* ownerdraw_color_picker_whitePicture = NULL;   // white, opaque on the left side
 static picture_t* ownerdraw_color_picker_blackPicture = NULL;   // black, opaque at the bottom
 static picture_t* ownerdraw_color_picker_huePicture = NULL;     // the hues from the top
 
@@ -163,10 +162,6 @@ static void ownerdraw_color_picker_loadPictures()
         return;
 
     const int size = 64;
-    ownerdraw_color_picker_whitePicture = ownerdraw_color_picker_makePicture(size, 2, [](int x, int, uint8_t* bgra) {
-        bgra[0] = bgra[1] = bgra[2] = 255;
-        bgra[3] = (uint8_t)(255 - x * 255 / (size - 1));
-    });
     ownerdraw_color_picker_blackPicture = ownerdraw_color_picker_makePicture(2, size, [](int, int y, uint8_t* bgra) {
         bgra[0] = bgra[1] = bgra[2] = 0;
         bgra[3] = (uint8_t)(y * 255 / (size - 1));
@@ -518,7 +513,7 @@ void ownerdraw_color_picker_drawPicker(const ownerDraw_t& draw)
         ownerdraw_color_picker_hsvToRgb(pure, hueColor);
         ownerdraw_color_picker_frame(rect, line, black);
         ownerdraw_color_picker_fill(rect.x, rect.y, rect.w, rect.h, hueColor);
-        picture_draw(ownerdraw_color_picker_whitePicture, draw.x, draw.y, squareSize, draw.h, draw.horzAlign, draw.vertAlign);
+        picture_draw(picture_getGradient(), draw.x, draw.y, squareSize, draw.h, draw.horzAlign, draw.vertAlign);
         float blackH = draw.h / range;
         picture_draw(ownerdraw_color_picker_blackPicture, draw.x, draw.y + draw.h - blackH, squareSize, blackH, draw.horzAlign, draw.vertAlign);
         if (range > 1.0f) {

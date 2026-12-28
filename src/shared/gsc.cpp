@@ -10,6 +10,7 @@
 #include "gsc_player.h"
 #include "gsc_hudelem.h"
 #include "gsc_context_menu.h"
+#include "gsc_scoreboard.h"
 #include "gsc_struct.h"
 #include "gsc_teams.h"
 #include "localization.h"
@@ -56,6 +57,8 @@ scr_method_t scriptMethods[] =
 	{"matchPlayerIsAllowed", gsc_match_playerIsAllowed, 0},
 
 	{"teamsSetTeam", gsc_teams_playerSetTeam, 0},
+	{"scoreboardSetColumnValue",gsc_scoreboard_playerSetColumnValue, 0},
+	{"scoreboardSetBackground", gsc_scoreboard_playerSetBackground, 0},
 	{"contextMenuSetState", gsc_context_menu_playerSetState, 0},
 
 	{NULL, NULL, 0} // Terminator
@@ -97,6 +100,28 @@ scr_function_t scriptFunctions[] = {
 	{"teamsAdd", gsc_teams_add, 0},
 	{"teamsGet", gsc_teams_get, 0},
 	{"teamsRemove", gsc_teams_remove, 0},
+
+	{"scoreboardReset",gsc_scoreboard_reset, 0},
+	{"scoreboardAddColumnText", gsc_scoreboard_addColumnText, 0},
+	{"scoreboardAddColumnIcon", gsc_scoreboard_addColumnIcon, 0},
+	{"scoreboardAddColumnNick", gsc_scoreboard_addColumnNick, 0},
+	{"scoreboardAddColumnPing", gsc_scoreboard_addColumnPing, 0},
+	{"scoreboardAddBackground", gsc_scoreboard_addBackground, 0},
+	{"scoreboardSetSort", gsc_scoreboard_setSort, 0},
+	{"scoreboardSetTeamOrder", gsc_scoreboard_setTeamOrder, 0},
+	{"scoreboardSetWidth", gsc_scoreboard_setWidth, 0},
+	{"scoreboardSetFontSize", gsc_scoreboard_setFontSize, 0},
+	{"scoreboardSetFooter", gsc_scoreboard_setFooter, 0},
+	{"scoreboardSetContextMenu", gsc_scoreboard_setContextMenu, 0},
+	{"scoreboardAddRow", gsc_scoreboard_addRow, 0},
+	{"scoreboardSetRowValue", gsc_scoreboard_setRowValue, 0},
+	{"scoreboardSetRowBackground", gsc_scoreboard_setRowBackground, 0},
+	{"scoreboardRemoveRow", gsc_scoreboard_removeRow, 0},
+	{"scoreboardShowProgress", gsc_scoreboard_showProgress, 0},
+	{"scoreboardAddProgress", gsc_scoreboard_addProgress, 0},
+	{"scoreboardClearProgress", gsc_scoreboard_clearProgress, 0},
+	{"scoreboardSaveSnapshot", gsc_scoreboard_saveSnapshot, 0},
+	{"scoreboardRemoveSnapshots", gsc_scoreboard_removeSnapshots, 0},
 
 	{"contextMenuReset", gsc_context_menu_reset, 0},
 	{"contextMenuAddItem", gsc_context_menu_addItem, 0},
@@ -198,6 +223,7 @@ void GScr_LoadGameTypeScript() {
 void Scr_ShutdownSystem(uint8_t sys, int bComplete) {
 	Com_Printf("Shutting down script system (complete: %d)\n", bComplete);
 
+	gsc_scoreboard_onScriptShutdown(bComplete != 0);
 	gsc_context_menu_onScriptShutdown(bComplete != 0);
 	gsc_teams_onScriptShutdown(bComplete != 0);
 	playercolor_onScriptShutdown(bComplete != 0);
@@ -317,6 +343,7 @@ static void ClientDisconnect(int clientNum)
 	ASM_CALL(RETURN_VOID, ADDR(0x004fe890, 0x080f94ce), 1, PUSH(clientNum));
 
 	// CoD2x: Nothing of him is left for the next one in the slot
+	gsc_scoreboard_onClientDisconnect(clientNum);
 	gsc_context_menu_onClientDisconnect(clientNum);
 	gsc_teams_onClientDisconnect(clientNum);
 	playercolor_onClientDisconnect(clientNum);
@@ -335,6 +362,7 @@ static void Cmd_MenuResponse_f(gentity_t* ent)
 			Com_DPrintf("Context menu: the clicked player has left, '%s' is ignored\n", Cmd_Argv(3));
 			return;
 		}
+		gsc_scoreboard_sendSoon();	// what the script changes by it
 	}
 	// CoD2x: End
 

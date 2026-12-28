@@ -1,0 +1,63 @@
+#include "ui_mp/menudef.h"
+
+// CoD2x test mod - the scoreboard (ownerdraw 506) in a submenu, as in the ESC menu of zPAM: the last opened menu has only the keys and gets the
+// focus, the menu with the scoreboard is not focused. The place of the scoreboard is the same as in test_scoreboard_menu.menu.
+
+{
+	menuDef
+	{
+		name			"test_scoreboard_submenu"
+		fullscreen		0
+		rect			0 0 640 480
+		style			WINDOW_STYLE_EMPTY
+		focuscolor		1 1 1 1
+
+		onOpen
+		{
+			open test_scoreboard_submenu_table;
+			open test_scoreboard_submenu_keys;
+		}
+		onClose
+		{
+			close test_scoreboard_submenu_table;
+			close test_scoreboard_submenu_keys;
+		}
+	}
+
+	menuDef
+	{
+		name			"test_scoreboard_submenu_table"
+		rect			190 70 430 350
+		style			WINDOW_STYLE_EMPTY
+		focuscolor		1 1 1 1
+
+		itemDef
+		{
+			style			WINDOW_STYLE_FILLED
+			rect			0 0 430 350
+			backcolor		0 0 0 0.75
+			visible			1
+			decoration
+		}
+
+		itemDef
+		{
+			name			"scoreboard"
+			ownerdraw		506
+			rect			10 6 410 338
+			forecolor		1 1 1 1
+			visible			1
+			decoration
+		}
+	}
+
+	menuDef
+	{
+		name			"test_scoreboard_submenu_keys"
+		rect			0 0 1 1
+		style			WINDOW_STYLE_EMPTY
+		focuscolor		1 1 1 1
+
+		execKey "1" { close test_scoreboard_submenu; }
+	}
+}

@@ -329,6 +329,18 @@ static bool ownerdraw_text_md_isServerAddress(const char* url)
     return sscanf(url, ":%5u%n", &port, &length) == 1 && !url[length] && port > 0 && port <= 65535;
 }
 
+// Opens the web page in the web browser. Only web pages, the url is passed to the system.
+void ownerdraw_text_md_openLink(const char* url)
+{
+    if (!ownerdraw_web_image_isWebUrl(url)) {
+        Com_Printf("^3Link '%s' is not a http(s) url\n", url);
+        return;
+    }
+
+    Com_Printf("Opening %s\n", url);
+    ShellExecuteA(NULL, "open", url, NULL, NULL, SW_SHOWNORMAL);
+}
+
 // Left mouse button was pressed over the view: takes the thumb of the scrollbar, scrolls by a page (click above or
 // under the thumb) or opens the link under the cursor - a web page in the web browser, in the texts of CoD2x also a game
 // server (the game connects to it). Returns true if the click was used.
@@ -360,14 +372,7 @@ static bool ownerdraw_text_md_click(textMd_t* view, float x, float y)
         return true;
     }
 
-    // Only web pages, the url is passed to the system
-    if (!ownerdraw_web_image_isWebUrl(url)) {
-        Com_Printf("^3Link '%s' is not a http(s) url\n", url);
-        return true;
-    }
-
-    Com_Printf("Opening %s\n", url);
-    ShellExecuteA(NULL, "open", url, NULL, NULL, SW_SHOWNORMAL);
+    ownerdraw_text_md_openLink(url);
     return true;
 }
 

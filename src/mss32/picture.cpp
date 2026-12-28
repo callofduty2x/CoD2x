@@ -49,6 +49,7 @@ struct pictureData_t : picture_t {
 struct picture_cmdData_t {
     pictureData_t* picture;
     int32_t x, y, w, h;     // rectangle in real screen pixels
+    D3DCOLOR color;         // the picture is multiplied by it
 };
 
 static int picture_cmdType = -1;                // our render command (renderer_registerCmd)
@@ -182,6 +183,22 @@ picture_t* picture_loadPixels(const uint8_t* bgra, int width, int height)
     return picture;
 }
 
+/** A white picture that fades out from the left side (opaque) to the right one, for picture_draw with a color. It is never freed. */
+picture_t* picture_getGradient()
+{
+    static picture_t* gradient = NULL;
+    if (!gradient) {
+        const int width = 64, height = 2;       // the GPU makes the values between the pixels
+        uint8_t pixels[width * height * 4];
+        for (int i = 0; i < width * height; i++) {
+            pixels[i * 4] = pixels[i * 4 + 1] = pixels[i * 4 + 2] = 255;
+            pixels[i * 4 + 3] = (uint8_t)(255 - i % width * 255 / (width - 1));
+        }
+        gradient = picture_loadPixels(pixels, width, height);
+    }
+    return gradient;
+}
+
 /**
  * Frees the picture. The render commands added in this frame can still draw it, so the memory and the
  * texture are freed at the start of the next frame (picture_frame).
@@ -208,7 +225,8 @@ void picture_free(picture_t* picture)
 // Renderer backend
 // ======================================================================================================
 
-// States of the quad: the texture as it is, blended by its alpha, works on both the shader and the fixed function (DX7) renderer.
+// States of the quad: the texture multiplied by the color (white = as it is), blended by its alpha, works on both the shader and the fixed
+// function (DX7) renderer. The color of the picture is set into the texture factor before the quad is drawn.
 // Also the states saved and restored by the state block.
 static const struct { D3DRENDERSTATETYPE state; DWORD value; } picture_renderStates[] = {
     { D3DRS_ZENABLE, D3DZB_FALSE }, { D3DRS_ZWRITEENABLE, FALSE },
@@ -219,11 +237,12 @@ static const struct { D3DRENDERSTATETYPE state; DWORD value; } picture_renderSta
     { D3DRS_FOGENABLE, FALSE }, { D3DRS_SPECULARENABLE, FALSE }, { D3DRS_CULLMODE, D3DCULL_NONE }, { D3DRS_FILLMODE, D3DFILL_SOLID },
     { D3DRS_SRGBWRITEENABLE, FALSE },   // the scissor test is kept, a picture is cut by the clip rectangle (renderer_setClip)
     { D3DRS_DEPTHBIAS, 0 }, { D3DRS_SLOPESCALEDEPTHBIAS, 0 }, { D3DRS_CLIPPLANEENABLE, 0 },
+    { D3DRS_TEXTUREFACTOR, 0xffffffff },
 };
 
 static const struct { DWORD stage; D3DTEXTURESTAGESTATETYPE state; DWORD value; } picture_stageStates[] = {
-    { 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1 }, { 0, D3DTSS_COLORARG1, D3DTA_TEXTURE },
-    { 0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1 }, { 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE },
+    { 0, D3DTSS_COLOROP, D3DTOP_MODULATE }, { 0, D3DTSS_COLORARG1, D3DTA_TEXTURE }, { 0, D3DTSS_COLORARG2, D3DTA_TFACTOR },
+    { 0, D3DTSS_ALPHAOP, D3DTOP_MODULATE }, { 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE }, { 0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR },
     { 0, D3DTSS_TEXCOORDINDEX, 0 }, { 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE },
     { 1, D3DTSS_COLOROP, D3DTOP_DISABLE }, { 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE },
 };
@@ -280,8 +299,8 @@ static void picture_createTexture(IDirect3DDevice9* device, pictureData_t* pictu
     picture->textureFailed = false;
 }
 
-/** Draws the picture into the rectangle of the render target (real pixels). */
-static void picture_drawQuad(IDirect3DDevice9* device, pictureData_t* picture, int x, int y, int w, int h)
+/** Draws the picture multiplied by the color into the rectangle of the render target (real pixels). */
+static void picture_drawQuad(IDirect3DDevice9* device, pictureData_t* picture, int x, int y, int w, int h, D3DCOLOR color)
 {
     if (!picture->texture && !picture->textureFailed)
         picture_createTexture(device, picture);
@@ -294,6 +313,7 @@ static void picture_drawQuad(IDirect3DDevice9* device, pictureData_t* picture, i
     D3DVIEWPORT9 viewport = { 0, 0, (DWORD)dx_targetWidth, (DWORD)dx_targetHeight, 0.0f, 1.0f };
     device->SetViewport(&viewport);
     picture_setStates(device);
+    device->SetRenderState(D3DRS_TEXTUREFACTOR, color);
     device->SetTexture(0, picture->texture);
 
     renderer_drawQuad(device, (float)x, (float)y, (float)(x + w), (float)(y + h), 0, 0, 0, 1, 1);
@@ -332,7 +352,7 @@ static void picture_releaseResources()
 static void picture_cmd(const void* data)
 {
     const picture_cmdData_t* cmd = (const picture_cmdData_t*)data;
-    picture_drawQuad(d3d9_device, cmd->picture, cmd->x, cmd->y, cmd->w, cmd->h);
+    picture_drawQuad(d3d9_device, cmd->picture, cmd->x, cmd->y, cmd->w, cmd->h, cmd->color);
 }
 
 /** Backend function of the release command: releases the textures of the deleted pictures. */
@@ -350,9 +370,10 @@ static void picture_releaseCmd(const void* data)
 
 /**
  * Draws the picture into a rectangle of the 640x480 screen (placed by the aligns like a menu item).
- * The picture is stretched to the rectangle and blended by its alpha channel.
+ * The picture is stretched to the rectangle and blended by its alpha channel. color = r, g, b, a (0 .. 1) the picture is
+ * multiplied by, NULL = as it is.
  */
-void picture_draw(picture_t* picture, float x, float y, float w, float h, int horzAlign, int vertAlign)
+void picture_draw(picture_t* picture, float x, float y, float w, float h, int horzAlign, int vertAlign, const float* color)
 {
     CalcScreenPlacement(&x, &y, &w, &h, horzAlign, vertAlign);
 
@@ -372,6 +393,7 @@ void picture_draw(picture_t* picture, float x, float y, float w, float h, int ho
     cmd->y = py;
     cmd->w = pw;
     cmd->h = ph;
+    cmd->color = color ? D3DCOLOR_COLORVALUE(color[0], color[1], color[2], color[3]) : 0xffffffff;
 }
 
 

@@ -23,6 +23,7 @@
 #define UI_OWNERDRAW_COD2X_COLOR_BOX        503
 #define UI_OWNERDRAW_COD2X_COLOR_PICKER     504
 #define UI_OWNERDRAW_COD2X_RESET            505
+#define UI_OWNERDRAW_COD2X_SCOREBOARD       506
 
 // Where and how a menu item is drawn: the arguments of UI_OwnerDraw
 struct ownerDraw_t {

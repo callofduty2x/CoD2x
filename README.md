@@ -188,6 +188,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 ### Mods and scripting
 - New GSC functions - see [GSC functions](#gsc-functions)
 - Teams defined by the script: any number of teams with own names, colors, icons and scores, alliances, groups of spectators; used by the scoreboard, the context menu and the player colors - see [Teams](#teams)
+- Scoreboard defined by the script: own columns of texts and icons, progress of the match, text under the players; mods that do not use it keep the original one - see [Scoreboard](#scoreboard)
 - Context menu of a player clicked in the scoreboard, with icons and submenus - see [Context menu](#context-menu)
 - Extra killfeed icons (wallbang, headshot, ...) via the extended GSC function `obituary`
 - Translations: one `.str` file can have all languages (also in UTF-8), each player gets theirs; every parameter of a localized message fills its own `&&N` (also an empty one; `undefined` is left out, an array gives its elements); messages inside messages with `localizedMessage(&"KEY", ...)`; HUD texts with parameters `hud setText(&"KEY", ...)` (only the key precached); localized `kick` reasons; game messages up to 1023 bytes; menu cvars set by `setClientCvar(cvar, &"KEY", ...)` are translated; `@` + digit in a menu text is a color code; the language of a player: `player getLanguage()` - see [Translations in mods](#translations-in-mods)
@@ -196,6 +197,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
   - `ownerdraw 502` - picture from the web (url in a cvar)
   - `ownerdraw 503` - color box with a color picker
   - `ownerdraw 505` - reset button of a cvar
+  - `ownerdraw 506` - the scoreboard with clickable players, see [Scoreboard](#scoreboard)
   - sliders work with integer cvars, one number of a cvar (`"name[1]"`), a divided (`"name/1000"`) and a reversed value (`"1-name"`)
   - `soundloopdvar "<alias>", "<cvar>"` - menu music with the volume of a cvar
   - up to 512 loaded menus instead of 128
@@ -343,7 +345,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `kick(<entity number>, <reason>)` - Original function extended with optional reason. With reason, the reason is shown in the kicked player's disconnect dialog and to all players as "<name> <reason>", and no temporary ban (sv_kickBanTime) is applied. Without reason it works as before. Older CoD2x versions ignore the reason.
 - `kick(<entity number>, &"KEY" [, params...])` - The reason can be a localized string with parameters (like `iprintln`, at most 511 bytes): the kicked player reads it in their own language, e.g. `kick(player getEntityNumber(), &"MYMOD_KICK_AFK", 60)`. Protocol 7.
 
-- `localizedMessage(&"KEY" [, params...])` - Returns a localized message as one value: pass it as a parameter of `iprintln`, `iprintlnbold`, `setClientCvar`, `announcement`, `setHintString`, `kick`, a HUD element's `setText` or another `localizedMessage`. Each player sees it translated in their own language, with its own placeholders `&&1` - `&&9`. At most 4 nested levels and 1023 bytes. Protocol 7 (`getCvarInt("g_cod2x") >= 7`).
+- `localizedMessage(&"KEY" [, params...])` - Returns a localized message as one value: pass it as a parameter of `iprintln`, `iprintlnbold`, `setClientCvar`, `announcement`, `setHintString`, `kick`, a HUD element's `setText` or another `localizedMessage`, or use it in place of `&"KEY"` in the [teams](#teams), the [scoreboard](#scoreboard) (values, headings, footer) and the texts of the [context menu](#context-menu). Each player sees it translated in their own language, with its own placeholders `&&1` - `&&9`. At most 4 nested levels and 1023 bytes. Protocol 7 (`getCvarInt("g_cod2x") >= 7`).
 
 - `http_fetch` - Fetches data from an HTTP endpoint asynchronously. Allows specifying HTTP method, data, headers, and callbacks for success or error handling.
 
@@ -449,6 +451,184 @@ Fields of a team (a wrong one is printed into the console):
 - `player teamsSetTeam(name)` - Moves the player, `undefined` = back to the one of his game team. It stays until he leaves or the scripts start again.
 ```
 The players do not get the relations of the teams, only what they may see: the values of the scoreboard, items of the context menu and player colors. Every player gets the colors of his mates and his own one. A spectator who follows a player gets what the followed player has.
+
+### Scoreboard
+The first column replaces the scoreboard of the game (TAB, end of the map) with one defined by the script. A mod that does not add any keeps the original. Protocol 7 (`getCvarInt("g_cod2x") >= 7`); older clients see the original scoreboard.
+
+CoD2x fills in the names and pings of the players, everything else is what the script gives it, also the players that left. Add the columns from left to right in the gametype start of every map and round, and set their fields:
+```c
+scoreboardReset();
+
+level.sbMark = scoreboardAddColumnIcon("mark");
+
+scoreboardAddColumnNick();                       // left, over the rest of the scoreboard
+
+level.sbKills = scoreboardAddColumnText("kills");
+level.sbKills.heading = "Kills";
+level.sbKills.width = 32;
+
+level.sbNades = scoreboardAddColumnText("grenades");
+level.sbNades.heading = "Nades";
+level.sbNades.visibility = "team";               // enemies see "-"
+
+column = scoreboardAddColumnPing();
+column.heading = &"CGAME_SB_PING";
+
+scoreboardSetSort("kills desc, name asc");
+```
+Then set the values of the players whenever they change:
+```c
+self scoreboardSetColumnValue(level.sbKills, self.pers["kills"]);
+self scoreboardSetColumnValue(level.sbMark, "^1my_icon_sniper");
+```
+A value can have its own color, visibility and size, for example a status column: a dead player has the skull for everybody, a living one a smaller arrow in his player color only for his mates, the cell is empty for the enemies:
+```c
+level.sbStatus = scoreboardAddColumnIcon("status");      // with the other columns
+
+if(self.sessionstate == "dead")
+	self scoreboardSetColumnValue(level.sbStatus, "hud_status_dead");
+else
+	self scoreboardSetColumnValue(level.sbStatus, "compass_friendly_w", self getPlayerColor(), "team", 0.7);
+```
+Two columns can share one place, for example the mark of an enemy and the arrow of a teammate. In every row the player sees the first value he may see, in the order the columns were added:
+```c
+level.sbMark = scoreboardAddColumnIcon("mark");
+level.sbMark.visibility = "enemy";
+level.sbColor = scoreboardAddColumnIcon("color");
+level.sbColor.cell = level.sbMark;                       // drawn in the place of the marks
+
+self scoreboardSetColumnValue(level.sbMark, "^1my_icon_sniper");
+self scoreboardSetColumnValue(level.sbColor, "compass_friendly_w", self getPlayerColor(), "team");
+```
+The scoreboard opened with TAB, in a menu and at the end of the map can have different columns and texts, for example a short one for TAB and everything in the menu:
+```c
+level.sbNades.showTab = false;                   // only in the menu and at the end of the map
+
+footer = scoreboardSetFooter("click", "Click a player for more.");
+footer.showTab = false;
+footer.showIntermission = false;                 // only in the menu
+
+scoreboardSetWidth(382, "tab");
+scoreboardSetWidth(540, "intermission");
+```
+A player without any value set by the script is not in the table, a player that leaves disappears. The table is sent once per second when something has changed, right away after a click in a context menu or a changed icon.
+
+Fields of a column (they can be changed at any time, a wrong one is printed into the console):
+
+| Field | Value |
+|---|---|
+| `width` | number (382 = the whole original scoreboard) or `"auto"`; default 40, icon 13 |
+| `align` | `"left"`, `"center"` (default), `"right"` |
+| `margin` | space between the edge of the column and its content on the side of the `align`, 0 - 20, default 4 (the screen is 640x480). It moves the values, the heading and the `line`, also in icon columns; with `"center"` it does nothing |
+| `heading` | string or `&"KEY"` |
+| `headingRow` | 1 (default) or 2 - lower, for wide headings of narrow columns |
+| `headingFontSize` | font size of the heading, 0.05 - 1; default: `"headings"` of `scoreboardSetFontSize` |
+| `fontSize` | font size of the values of a text column, 0.05 - 1; default: `"players"` of `scoreboardSetFontSize` |
+| `line` | `true` = vertical line from the heading to the first player |
+| `visibility` | `"all"` (default), `"team"` = only for mates, `"enemy"` = only for enemies, see [Teams](#teams). It hides information from the enemies during the game: spectators (`seesAll`) and everyone at the end of the map see the column of all players. For a value that is only for somebody use the `visibility` of `scoreboardSetColumnValue` |
+| `autohide` | `true` = the column is not there while nobody has a value in it |
+| `showTab`, `showMenu`, `showIntermission` | `false` = the column is not in the scoreboard opened with TAB, in a menu, at the end of the map; default `true`. With all three `false` its values are only for the texts of the [context menu](#context-menu) |
+| `cell` | another column (its structure) in whose place this one is drawn. That column has to be added before, be of the same kind (text or icon) and have no `cell` itself; a wrong one is printed into the console and the column keeps its own place. More columns can have the same `cell`. A row shows the first value the player may see: of the column with the place, then of the others in the order they were added. So somebody who may see more of them (`seesAll`, the end of the map) sees only the first one. The `-` of a hidden text is shown only when there is no other value. The place looks as its column says: `width`, `align`, `margin`, `heading`, `headingRow`, `headingFontSize`, `fontSize` and `line` of the others are not used. Every column keeps its own `visibility`, `autohide` and `showTab`, `showMenu`, `showIntermission`, the place is there while at least one of its columns is. Sorting and the context menu work with each column separately |
+
+```markdown
+- `scoreboardReset()` - Removes the columns, values, rows and settings. The progress of the match is kept.
+- `scoreboardAddColumnText(name)`, `scoreboardAddColumnIcon(name)` - Adds a column behind the last one and returns its structure. `name` is for `scoreboardSetSort` and for the texts of the context menu.
+- `scoreboardAddColumnNick([name])`, `scoreboardAddColumnPing([name])` - Text columns CoD2x fills in for the players: their names (default `width` `"auto"`, `align` `"left"`) and pings (empty while connecting). `name` is `"name"` and `"ping"` when it is left out. A value set by the script goes first; the rows of `scoreboardAddRow` have only the values of the script.
+- `player scoreboardSetColumnValue(column, value [, color [, visibility [, size]]])` - Value of the player, `undefined` = empty. Text: string (with color codes), `&"KEY"`, `localizedMessage(&"KEY", ...)` with parameters, number (whole as it is, others with one decimal). Icon: name of a precached shader, `"^1name"` = in the color of the code. The client draws only icons with a name of at most 53 characters and 256 different ones on a map (all icons of the scoreboard, teams and context menus together). A call sets all of it, a left out or `undefined` parameter is the default:
+  - `color` - `(r, g, b)` 0 - 1 of an icon, it goes before the color code of the name; default none
+  - `visibility` - for whom the value is: `"all"` (default), `"team"` = only the mates of the player and himself, `"enemy"` = only his enemies. The others see an empty cell and the value is not sent to them. It is the same at the end of the map and in the saved scoreboards. A spectator sees what the player he follows does. A spectator who follows nobody and the other teams with `seesAll` (streamers) see only the values for all. The `visibility` of the column must allow the value too
+  - `size` - 0.1 - 1 of the size of an icon in the column, default 1. The icon stays in the middle of its cell, the column and the row do not change
+
+- `scoreboardAddRow(team)` - Row that is not a connected player (somebody who left, ...), returns its structure with the field `team`, the name of any [team](#teams). Its background is set with `scoreboardSetRowBackground`, see [Backgrounds of rows](#backgrounds-of-rows).
+- `scoreboardSetRowValue(row, column, value [, color [, visibility [, size]]])` - Value of the row, the same as the one of a player.
+- `scoreboardRemoveRow(row)`
+
+- `scoreboardAddBackground(name)` - Adds a background of the rows over the ones added before and returns its structure, see [Backgrounds of rows](#backgrounds-of-rows). At most 4.
+- `player scoreboardSetBackground(background, color [, visibility [, alpha]])` - Color of the background in the row of the player, `(r, g, b)` 0 - 1, `undefined` = none. `visibility` is the same as in `scoreboardSetColumnValue`, `alpha` 0 - 1 is used in place of the one of the background.
+- `scoreboardSetRowBackground(row, background, color [, visibility [, alpha]])` - The same for a row of `scoreboardAddRow`.
+
+- `scoreboardSetSort("kills desc, name asc")` - Order of the rows by the names of the columns: numbers by their value (also in a text with a color code, `"^310.5"`), other texts by the alphabet, rows without a value are the last. Default: by the client number.
+- `scoreboardSetTeamOrder(order)` - Order of the [teams](#teams) with the same field `order`: `"score"` (default) the leading team first, the ones without a score behind them; `"own"` the team of the player first, the others by their score; `"fixed"` as they were added, the team that started the match as allies stays first after the half time.
+- `scoreboardSetWidth(width [, target])` - Width of the scoreboard, 300 - 620, 382 = as the original. `target`: `"tab"` or `"intermission"` = only this one, both when it is left out. In a menu the scoreboard is as wide as the `rect` of the menu item. The columns keep their widths, the `"auto"` ones get the rest. The other columns get at most three quarters of the scoreboard, wider ones are made narrower.
+- `scoreboardSetFontSize(part, size)` - Font size of a part of the scoreboard, 0.05 - 1: `"players"` (default 0.22), `"headings"` of the columns (0.21), `"teams"` = headings of the teams (0.31), `"footer"` (0.2). The rows and the icons in them grow and shrink with the largest font of the columns, so a smaller one shows more players without scrolling, e.g. `scoreboardSetFontSize("players", 0.18)`. An icon is never wider than its column. A text wider than its column is made smaller to fit, so set also a larger `width` with a larger font. A text aligned to the left first goes on over the cells to its right that are empty in its row, up to the next value (also a hidden one, `-`) or the edge of the scoreboard: a row of `scoreboardAddRow` with only a name can have a long text there.
+- `scoreboardSetFooter(name, text)` - Section of the text under the players: markdown with links, a string or `&"KEY"`. The sections are in the order they were set for the first time and divided by lines, at most 16. `undefined` removes the text, a new one is at the same place. Returns its structure with the fields `showTab`, `showMenu` and `showIntermission`, as a column has. All sections together take at most a half of the scoreboard, the players are scrolled in the rest.
+- `scoreboardSetContextMenu(menu)` - The context menu of a player clicked in a menu with the scoreboard, see [Context menu](#context-menu).
+
+- `scoreboardShowProgress(rounds [, team, team])` - Shows the row with the played rounds, `rounds` = rounds of a half (0 = the row grows). The two teams are `"allies"` and `"axis"` when they are left out; only these two swap at the half time.
+- `scoreboardAddProgress("win", team [, icon])` - A played round, `team` is one of the two or `"draw"`. `icon` = material of the mod (a bomb, a defuse, ...), drawn dark on the color of the team. CoD2x has no icons of its own, precache them.
+- `scoreboardAddProgress("timeout", team [, icon])` - A time-out, the icon is drawn in the color of the team (use a white one), without it there is a thin bar.
+- `scoreboardAddProgress("halftime")`, `scoreboardAddProgress("overtime", rounds)`
+- `scoreboardClearProgress()` - The match starts again.
+
+- `scoreboardSaveSnapshot(name, label)` - Saves the scoreboard as it is now, see [Previous maps](#previous-maps). `label` = text of its button, a string or `&"KEY"`. The same `name` replaces the old one, which keeps its place. At most 10, then the oldest one is removed.
+- `scoreboardRemoveSnapshots()` - Removes all of them.
+```
+
+The scoreboard in a menu is an item with `ownerdraw 506`:
+```c
+itemDef
+{
+	name "scoreboard"
+	rect 129 60 382 380
+	ownerdraw 506
+	forecolor 1 1 1 1
+	visible 1
+	decoration
+}
+```
+The item can also be in a submenu (`open` in a menu script), another open menu can have the focus.
+
+#### Backgrounds of rows
+The rows can be marked by their background, for each viewer a different one. A background is defined with the columns, its values are drawn behind the row:
+```c
+level.sbLeft = scoreboardAddBackground("left");          // full, for everyone
+
+level.sbMarkBg = scoreboardAddBackground("mark");
+level.sbMarkBg.style = "gradient";
+level.sbMarkBg.length = 0.4;
+level.sbMarkBg.alpha = 0.35;
+level.sbMarkBg.visibility = "enemy";                     // the mates do not see it
+level.sbMarkBg.showTab = false;                          // only in the menu and at the end of the map
+
+self scoreboardSetBackground(level.sbMarkBg, (1, 0.2, 0.2));
+self scoreboardSetBackground(level.sbMarkBg, undefined); // removed
+
+row = scoreboardAddRow("allies");                        // a player who left
+scoreboardSetRowBackground(row, level.sbLeft, (1, 0.2, 0.2));
+```
+
+| Field | Value |
+|---|---|
+| `style` | `"full"` (default) = the whole row, `"gradient"` = from the left edge of the row, where it has its full `alpha`, evenly down to nothing |
+| `length` | part of the row the gradient fades out over, 0.1 - 1, default 0.5 |
+| `alpha` | 0 - 1, default 0.3 |
+| `visibility` | `"all"` (default), `"team"`, `"enemy"`, the same as the field of a column |
+| `showTab`, `showMenu`, `showIntermission` | `false` = not drawn there, the same as the fields of a column |
+
+- The backgrounds are drawn in the order they were added, a later one over the earlier ones.
+- The light bar of the player's own row is drawn over them.
+- Who sees a value is decided as for the values of the columns: the `visibility` of the background must allow the value too, a spectator sees what the player he follows does, a spectator who follows nobody and the teams with `seesAll` see only the values for all. It is the same at the end of the map and in the saved scoreboards.
+- A wrong field is printed into the console and the default is used. A fifth background is printed too and `scoreboardAddBackground` returns `undefined`.
+
+#### Previous maps
+In a match over more maps the script can save the scoreboard at the end of each map. The scoreboard in a menu then has a line of buttons at the bottom, `[Toujane 13:7] [Burgundy 10:13] [Carentan]`: the saved maps and the one that is played now. A click shows the old scoreboard.
+```c
+// End of the map, after the last change of the statistics
+scoreboardSaveSnapshot("map" + mapNumber, "Toujane 13:7");
+
+// Start of a map: another match is played
+if(matchId != getCvar("my_last_match_id"))
+{
+	scoreboardRemoveSnapshots();
+	setCvar("my_last_match_id", matchId);
+}
+```
+- Saved are the columns, players, teams with their scores and colors, progress and footer, also the columns that are hidden for enemies. Later changes of the script do not change it.
+- A value with the `visibility` `"team"` or `"enemy"` is shown only to the players it was for when the scoreboard was saved, also after they start the game again. Who was not there sees only the values for all.
+- The columns and sections of the footer with `showMenu = false` are not shown. Change a text like "Click a player for more." before saving, there is no context menu in an old scoreboard.
+- The scoreboard opened with TAB and at the end of the map is always the current one, a menu starts with it too.
+- The server keeps the snapshots over changes and restarts of the map and gives them also to the players that connect later. They are lost when the server is stopped.
+- The labels should be short, all buttons are made narrower when they do not fit.
 
 ### Context menu
 Items the player gets after a click on a player in the scoreboard: with icons, submenus and texts that only inform. Set it in the gametype start of every map and round:

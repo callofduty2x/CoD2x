@@ -48,6 +48,7 @@ struct windowDef_t {
 
 // windowDef_t::staticFlags
 #define WINDOW_DECORATION           0x100000    // "decoration", the item never gets the focus
+#define WINDOW_POPUP                0x1000000   // "popup", a focused menu with it takes the mouse from the other menus (Display_MouseMove)
 
 
 // ======================================================================================================

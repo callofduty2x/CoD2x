@@ -47,6 +47,7 @@
 #include "teams.h"
 #include "client_data.h"
 #include "context_menu.h"
+#include "scoreboard.h"
 #include "ownerdraw_color_picker.h"
 #include "ownerdraw_release_notes.h"
 #include "fps.h"
@@ -175,6 +176,7 @@ void hook_Com_Frame()
         cgame_frame();
         client_data_frame();    // before the modules that use the data
         teams_frame();
+        scoreboard_frame();
         context_menu_frame();
         server_browser_frame();
         demo_browser_frame();
@@ -312,6 +314,7 @@ void hook_CL_Init() {
     teamcolor_init();
     client_data_init();
     teams_init();
+    scoreboard_init();
     context_menu_init();
     crosshair_init();
     menu_soundloopdvar_init();
@@ -461,6 +464,7 @@ bool hook_patch() {
     menu_keyword_patch();
     teamcolor_patch();
     client_data_patch();
+    scoreboard_patch();
     crosshair_patch();
     menu_soundloopdvar_patch();
     menu_background_patch();
