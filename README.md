@@ -187,6 +187,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 
 ### Mods and scripting
 - New GSC functions - see [GSC functions](#gsc-functions)
+- Teams defined by the script: any number of teams with own names, colors, icons and scores, alliances, groups of spectators; used by the scoreboard, the context menu and the player colors - see [Teams](#teams)
 - Extra killfeed icons (wallbang, headshot, ...) via the extended GSC function `obituary`
 - Translations: one `.str` file can have all languages (also in UTF-8), each player gets theirs; every parameter of a localized message fills its own `&&N` (also an empty one; `undefined` is left out, an array gives its elements); messages inside messages with `localizedMessage(&"KEY", ...)`; HUD texts with parameters `hud setText(&"KEY", ...)` (only the key precached); localized `kick` reasons; game messages up to 1023 bytes; menu cvars set by `setClientCvar(cvar, &"KEY", ...)` are translated; `@` + digit in a menu text is a color code; the language of a player: `player getLanguage()` - see [Translations in mods](#translations-in-mods)
 - Menu files:
@@ -381,6 +382,69 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 ```markdown
 - `setText(&"KEY" [, params...])` - Original method extended with parameters, like `iprintln`: `hud setText(&"MYMOD_SCORE", &"MYMOD_ALLIES", 3, 5)`. Each player sees the text in their own language. Only `&"KEY"` must be precached, the text can be set at any time of the map. Without parameters it works as before. Protocol 7 (`getCvarInt("g_cod2x") >= 7`), older servers ignore the parameters.
 ```
+
+### Teams
+A mod can divide the players into its own teams. They are used by the [scoreboard](#scoreboard), the [context menu](#context-menu) and the player colors (`setPlayerColor`). The team in the game (`self.sessionteam`: damage, compass, spawns, chat) is not changed. Protocol 7 (`getCvarInt("g_cod2x") >= 7`).
+
+`allies`, `axis`, `spectator` and `none` (players without a team) are always there, as in the game. Without a definition every player is in the one of his game team. Set the teams in the gametype start of every map and round.
+
+A mod with 4 teams, the script sets the scores and puts the players into them:
+```c
+level.red = teamsAdd("red");
+level.red.heading = "Red team";
+level.red.icon = "my_icon_red";
+level.red.color = (1, 0.3, 0.3);
+level.red.score = 0;
+// blue, green, yellow in the same way ...
+
+self teamsSetTeam("red");                        // a player, for example after he spawns
+level.red.score++;                               // a field can be changed at any time
+```
+Two against two, the allied teams see the hidden columns and player colors of each other:
+```c
+level.red.group = "a";
+level.blue.group = "a";
+level.green.group = "b";
+level.yellow.group = "b";
+```
+A group of rows made by the script, always under the playing teams:
+```c
+missing = teamsAdd("missing");
+missing.heading = "Missing players";
+missing.order = 1;
+row = scoreboardAddRow("missing");
+scoreboardSetRowValue(row, level.sbName, "Karel");       // level.sbName = scoreboardAddColumnNick();
+```
+Streamers: spectators with their own group under the spectators, they see everything:
+```c
+streamer = teamsAdd("streamer");
+streamer.heading = "Streamers";
+streamer.order = 3;
+streamer.seesAll = true;
+```
+
+Fields of a team (a wrong one is printed into the console):
+
+| Field | Value |
+|---|---|
+| `heading` | string or `&"KEY"`; default the name of the team, the teams of the game have the ones of the game |
+| `icon` | round icon in front of the heading, name of a precached shader; default none, `allies` and `axis` have the one of the nation |
+| `color` | `(r, g, b)` 0 - 1 of the heading and of the won rounds in the progress of the match; default white, `allies` and `axis` have the team colors |
+| `score` | number behind the heading; default none, `allies` and `axis` have the score of the game (`setTeamScore`). `""` = none also for them |
+| `order` | the lower ones are higher in the scoreboard; default 0, `none` 1, `spectator` 2. The teams with the same number are ordered by `scoreboardSetTeamOrder` |
+| `showEmpty` | `true` = the heading is there also without players. By default `allies` and `axis` are there when one of them has a player, the others when they have a player or a row |
+| `group` | the teams with the same group are mates of each other, all others are enemies (except the ones with `seesAll`); default the name of the team |
+| `solo` | `true` = the players of the team are not mates of each other, everybody has only himself; default only `none` (deathmatch) |
+| `seesAll` | `true` = the players of the team see the columns of everybody, also the ones hidden for enemies, and are nobody's enemies (spectators, streamers); default only `spectator` |
+
+```markdown
+- `teamsAdd(name)` - Adds a team and returns its structure. The name has letters, digits and `_`. At most 64 teams (one for every player) and the 4 ones of the game.
+- `teamsGet(name)` - The structure of a team, also of `"allies"`, `"axis"`, `"spectator"` and `"none"`: `teamsGet("allies").heading = "eSuba"`.
+- `teamsRemove(name)` - Removes a team of `teamsAdd`. Its players are in their game teams again, the rows of the scoreboard in `"none"`.
+- `teamsReset()` - Removes all teams and changes, as after the start of the scripts.
+- `player teamsSetTeam(name)` - Moves the player, `undefined` = back to the one of his game team. It stays until he leaves or the scripts start again.
+```
+The players do not get the relations of the teams, only what they may see: the values of the scoreboard, items of the context menu and player colors. Every player gets the colors of his mates and his own one. A spectator who follows a player gets what the followed player has.
 
 # Translations in mods
 A mod can show every text in each player's own language. The server sends only a key and its parameters, and the

@@ -3,6 +3,8 @@
 
 #include "cod2_script.h"
 
+bool gsc_player_check(scr_entref_t ref);
+
 void gsc_player_getip(scr_entref_t id);
 void gsc_player_playerGetHWID(scr_entref_t ref);
 void gsc_player_playerGetCDKeyHash(scr_entref_t ref);

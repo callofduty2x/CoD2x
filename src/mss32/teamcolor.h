@@ -7,6 +7,7 @@
 
 struct dvar_s;
 
+struct dvar_s* teamcolor_getOwnDvar(int team);
 struct dvar_s* teamcolor_getDvar(int team);
 bool teamcolor_getPlayerColor(int clientNum, vec4_t color);
 

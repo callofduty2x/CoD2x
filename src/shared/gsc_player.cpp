@@ -13,6 +13,16 @@
 #define GSC_PLAYER_KICK_REASON_MAX 512
 
 
+/** True when the method is called on a player, else it is a script error. */
+bool gsc_player_check(scr_entref_t ref)
+{
+	if (ref.classnum == 0 && ref.entnum < MAX_CLIENTS)
+		return true;
+	Scr_Error(va("entity %d is not a player", ref.entnum));
+	return false;
+}
+
+
 /* Get the IP address of a player */
 void gsc_player_getip(scr_entref_t id)
 {

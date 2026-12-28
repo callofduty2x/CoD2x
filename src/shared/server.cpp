@@ -13,6 +13,7 @@
 #include "cod2_dvars.h"
 #include "gsc.h"
 #include "gsc_match.h"
+#include "gsc_teams.h"
 #include "gsc_http.h"
 #include "gsc_websocket.h"
 #include "match.h"
@@ -1270,6 +1271,7 @@ void G_RunFrame(int time) {
 	// Health, weapons and grenades of all players into their entity states, for CoD2x clients (x-ray health fill) and demos
 	playerinfo_serverFrame();
 
+	gsc_teams_serverFrame();
 	server_data_serverFrame();		// sends the texts that have changed
 
 	// Update rate limiter statistics (request count and unique IPs in last second)

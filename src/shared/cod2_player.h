@@ -245,14 +245,24 @@ typedef struct gclient_s
 {
 	playerState_t ps;
 	sessionState_t sessionState;    // sess.sessionState (ClientEndFrame)
-	char field_26ac[0x18];
+	char field_26ac[0x4];
+	int32_t statusIcon;             // sess.statusIcon: 0 = none, else configstring CS_STATUS_ICONS + statusIcon - 1 (GSC self.statusicon)
+	char field_26b4[0x4];
+	int32_t score;                  // sess.score (GSC self.score)
+	int32_t deaths;                 // sess.deaths (GSC self.deaths)
+	char field_26c0[0x4];
 	int32_t connected;              // sess.connected: 0 = disconnected, 1 = connecting, 2 = connected. Cleared after the script callback PlayerDisconnect (ClientDisconnect)
-	char field_26c8[0xbc];
+	char field_26c8[0x84];
+	int32_t team;                   // sess.state.team: team_t (GSC self.sessionteam)
+	char field_2750[0x34];
 	char name[0x20];                // sess.name, the name of the player with its color codes
 } gclient_t;
 static_assert(offsetof(gclient_t, ps) == 0);
 static_assert(offsetof(gclient_t, sessionState) == 0x26a8);
+static_assert(offsetof(gclient_t, statusIcon) == 0x26b0);
+static_assert(offsetof(gclient_t, score) == 0x26b8);
 static_assert(offsetof(gclient_t, connected) == 0x26c4);
+static_assert(offsetof(gclient_t, team) == 0x274c);
 static_assert(offsetof(gclient_t, name) == 0x2784);
 
 

@@ -63,6 +63,7 @@ typedef enum
 
 #define g_entities 			(*((gentity_t (*)[MAX_GENTITIES])(ADDR(0x01744380, 0x08716400))))
 #define level_time 			(*((int*)(ADDR(0x0193a96c, 0x0864c56c))))
+#define level_teamScores	((int*)(ADDR(0x0193a97c, 0x0864c57c)))	// level.teamScores[team_t], GSC setTeamScore
 
 #define MAX_HUDELEMS		1024
 #define g_hudelems 			(*((game_hudelem_t (*)[MAX_HUDELEMS])(ADDR(0x0194cf80, 0x08628f80))))

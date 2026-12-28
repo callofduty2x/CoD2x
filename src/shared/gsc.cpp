@@ -9,6 +9,8 @@
 #include "gsc_websocket.h"
 #include "gsc_player.h"
 #include "gsc_hudelem.h"
+#include "gsc_struct.h"
+#include "gsc_teams.h"
 #include "localization.h"
 #include "cod2_common.h"
 #include "cod2_script.h"
@@ -48,6 +50,7 @@ scr_method_t scriptMethods[] =
 	{"matchPlayerSetData", gsc_match_playerSetData, 0},
 	{"matchPlayerIsAllowed", gsc_match_playerIsAllowed, 0},
 
+	{"teamsSetTeam", gsc_teams_playerSetTeam, 0},
 	{NULL, NULL, 0} // Terminator
 };
 
@@ -82,6 +85,11 @@ scr_function_t scriptFunctions[] = {
 	{"matchIsActivated", gsc_match_isActivated, 0},
 	{"matchCancel", gsc_match_cancel, 0},
 	{"matchFinish", gsc_match_finish, 0},
+
+	{"teamsReset", gsc_teams_reset, 0},
+	{"teamsAdd", gsc_teams_add, 0},
+	{"teamsGet", gsc_teams_get, 0},
+	{"teamsRemove", gsc_teams_remove, 0},
 
 	{NULL, NULL, 0}
 };
@@ -179,6 +187,9 @@ void GScr_LoadGameTypeScript() {
 // Called on map restart / fast restart (bComplete is 1), and for gsc map restart with persist variables (bComplete is 0)
 void Scr_ShutdownSystem(uint8_t sys, int bComplete) {
 	Com_Printf("Shutting down script system (complete: %d)\n", bComplete);
+
+	gsc_teams_onScriptShutdown(bComplete != 0);
+	gsc_struct_onScriptShutdown();
 
 	WL(
 		ASM_CALL(RETURN_VOID, 0x00482870, 1, PUSH(bComplete)),
@@ -294,6 +305,7 @@ static void ClientDisconnect(int clientNum)
 	ASM_CALL(RETURN_VOID, ADDR(0x004fe890, 0x080f94ce), 1, PUSH(clientNum));
 
 	// CoD2x: Nothing of him is left for the next one in the slot
+	gsc_teams_onClientDisconnect(clientNum);
 	server_data_onClientDisconnect(clientNum);
 	// CoD2x: End
 }
@@ -321,6 +333,7 @@ void gsc_patch()
 	patch_call(ADDR(0x5043fa, 0x0811048c), (int)GScr_LoadGameTypeScript);
 	patch_call(ADDR(0x00507e9b, 0x08113186), (int)GScr_Obituary_G_TempEntity); // GScr_Obituary
 	gsc_hudelem_patch();
+	gsc_struct_patch();
 	patch_call(ADDR(0x00453b7d, 0x0808e21b), (int)ClientDisconnect); // SV_FreeClient
 	patch_call(ADDR(0x004fc874, 0x08109572), (int)WL(Scr_ShutdownSystem_Win32, Scr_ShutdownSystem));
 

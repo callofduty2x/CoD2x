@@ -30,10 +30,12 @@ enum scrVarType_e
 	VAR_VECTOR = 4,
 	VAR_FLOAT = 5,
 	VAR_INTEGER = 6,
-	VAR_ENTITY = 0x15,     // object types
+	VAR_STRUCT = 0x13,     // object types: spawnstruct()
+	VAR_ENTITY = 0x15,
 	VAR_ARRAY = 0x16,
 };
 #define VAR_MASK 0x1f
+#define VAR_FIRST_OBJECT 0x0f    // this type and the higher ones are objects, not variables
 
 // A value of the script VM: a parameter on the stack (scrVmPub_top) or the value of a variable
 typedef struct VariableValue_s
@@ -69,7 +71,7 @@ typedef struct scrVariable_s
 	uint32_t status;                // 0x08 type (& VAR_MASK), 0x60: 0x40 = in use, name (>> 8): entity: class number; array
 	                                //      element: (index + 0x800000) & 0xffffff
 	uint16_t nextSibling;           // 0x0c the next variable in the hash chain
-	uint16_t field_e;
+	uint16_t sibling;               // 0x0e hash slot of the next variable of the same object, the last one has the slot of the object
 } scrVariable_t;
 static_assert(sizeof(scrVariable_t) == 16);
 
@@ -78,11 +80,14 @@ static_assert(sizeof(scrVariable_t) == 16);
 #define scrVmPub_outparamcount  (*(unsigned int*)ADDR(0x00f4b91c, 0x083d8a9c))      // number of parameters of the called function
 #define scrVarPub_error_index   (*(int*)ADDR(0x00f08f9c, 0x08397514))               // 1-based parameter of the next script error
 
-// The variable of an array element with an integer index, 0 if the array has no such element. Inlined in the Windows
-// build, a port of the Mac build (FindArrayVariable / FindVariableIndexInternal).
-inline unsigned int FindArrayVariable(unsigned int parentId, int index)
+// Only while the scripts are compiled (Scr_BeginLoadScripts .. Scr_EndLoadScripts): the name of a field variable (scrVariable_t::status >> 8)
+// by its string (index = string id, 0x10000 of them), 0 = no field of that name
+#define scrCompileGlob_canonicalStrings (*(uint16_t**)ADDR(0x00d777a8, 0x08205c98))
+
+// The variable of an object by its name (a field: scrCompileGlob_canonicalStrings), 0 if the object has no such variable. Inlined
+// in the Windows build, a port of the Mac build (FindVariable / FindVariableIndexInternal).
+inline unsigned int FindVariable(unsigned int parentId, unsigned int name)
 {
-	unsigned int name = ((unsigned int)index + 0x800000) & 0xffffff;
 	unsigned int hash = (unsigned short)((parentId + name) % 0xfffd + 1);
 	scrVariable_t* slot = &scrVarGlob[hash];
 	scrVariable_t* entry = &scrVarGlob[slot->id];
@@ -100,6 +105,28 @@ inline unsigned int FindArrayVariable(unsigned int parentId, int index)
 		next = entry->nextSibling;
 	}
 	return 0;
+}
+
+// The variable of an array element with an integer index, 0 if the array has no such element (Mac: FindArrayVariable).
+inline unsigned int FindArrayVariable(unsigned int parentId, int index)
+{
+	return FindVariable(parentId, ((unsigned int)index + 0x800000) & 0xffffff);
+}
+
+
+// The variables of an object one after another: the first one after the object itself, the next one after a variable, 0 = no more.
+// Inlined in the Windows build, a port of the Mac build (FindNextSibling 0x88404).
+inline unsigned int FindNextSibling(unsigned int id)
+{
+	unsigned int next = scrVarGlob[scrVarGlob[id].sibling].id;
+	return next != id && (scrVarGlob[next].status & VAR_MASK) < VAR_FIRST_OBJECT ? next : 0;
+}
+
+// One more reference to the object, it is freed when the last one is removed (RemoveRefToObject). Inlined in the Windows build
+// (Mac: AddRefToObject 0x88508).
+inline void AddRefToObject(unsigned int id)
+{
+	scrVarGlob[id].u.o.refCount++;
 }
 
 
@@ -190,6 +217,13 @@ inline void Scr_FreeThread(unsigned short thread_id)
 	ASM_CALL(RETURN_VOID, ADDR(0x00479660, 0x080841D6), WL(0, 1), WL(EAX, PUSH)(id));
 }
 
+// Removes one reference to an object (a struct, a thread, ...), the last one frees it with its variables
+// 00479660    void RemoveRefToObject(uint32_t id @ eax)
+inline void RemoveRefToObject(unsigned int id)
+{
+	ASM_CALL(RETURN_VOID, ADDR(0x00479660, 0x0807be2c), WL(0, 1), WL(EAX, PUSH)(id));
+}
+
 inline int Scr_IsSystemActive()
 {
 	int ret;
@@ -235,6 +269,13 @@ inline void Scr_AddString(const char *string)
 inline void Scr_AddVector(float* vec)
 {
 	ASM_CALL(RETURN_VOID, ADDR(0x004838b0, 0x08085306), WL(0, 1), WL(ESI, PUSH)(vec));
+}
+// Creates an empty struct (as spawnstruct() of the scripts) and adds it to the stack as the returned value. The script has the only
+// reference to it: scrVmPub_top->u.pointerValue is its object, valid until the script forgets it (AddRefToObject).
+// 00483740    void Scr_AddStruct()
+inline void Scr_AddStruct(void)
+{
+	ASM_CALL(RETURN_VOID, ADDR(0x00483740, 0x0808523c), 0);
 }
 // Creates array variable, must be called before Scr_AddArray
 inline void Scr_MakeArray(void)

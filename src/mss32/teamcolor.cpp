@@ -55,6 +55,14 @@ static const float teamcolor_playerPalette[][3] = {
 
 static int teamcolor_playerIndex[MAX_CLIENTS];   // last known color index of every client, PLAYERCOLOR_NONE = none (team color)
 
+/** The cvar with the color the player has set for the team (cg_teamColorCustom), NULL = he has not. */
+dvar_t* teamcolor_getOwnDvar(int team)
+{
+    if (!cg_teamColorCustom || !cg_teamColorCustom->value.boolean)
+        return NULL;
+    dvar_t* own = team == TEAM_ALLIES ? cg_teamColorAllies : team == TEAM_AXIS ? cg_teamColorAxis : NULL;
+    return own && own->value.string[0] ? own : NULL;
+}
 
 /**
  * The cvar with the color of the team ("r g b", read with Dvar_StringToColor): the own one with cg_teamColorCustom, else
@@ -62,11 +70,8 @@ static int teamcolor_playerIndex[MAX_CLIENTS];   // last known color index of ev
  */
 dvar_t* teamcolor_getDvar(int team)
 {
-    if (cg_teamColorCustom && cg_teamColorCustom->value.boolean) {
-        dvar_t* own = team == TEAM_ALLIES ? cg_teamColorAllies : team == TEAM_AXIS ? cg_teamColorAxis : NULL;
-        if (own && own->value.string[0])
-            return own;
-    }
+    if (dvar_t* own = teamcolor_getOwnDvar(team))
+        return own;
     if (team == TEAM_ALLIES)
         return Dvar_GetDvarByName("g_TeamColor_Allies");
     if (team == TEAM_AXIS)

@@ -48,6 +48,8 @@
 
 #include <string.h>
 
+#include <algorithm>
+
 #include "shared.h"
 #include "charset.h"
 #include "text.h"
@@ -544,9 +546,8 @@ static void language_message_replaceKeyBindings(char* text, size_t size)
     }
 }
 
-// The rest of CG_TranslateHudElemMessage for a translated text: copied into text (size bytes, cut at a whole UTF-8
-// letter), the key binding directives replaced, its first 255 bytes (a whole letter) into hudElemString (256 bytes)
-static void language_message_writeHudText(const char* translated, char* text, size_t size, char* hudElemString)
+// Copies the translated text into text (size bytes, cut at a whole UTF-8 letter), the key binding directives replaced
+static void language_message_copyWithKeys(const char* translated, char* text, size_t size)
 {
     if (!translated)
         translated = "";
@@ -558,6 +559,30 @@ static void language_message_writeHudText(const char* translated, char* text, si
     text[len] = '\0';
 
     language_message_replaceKeyBindings(text, size);
+}
+
+void language_message_localizeWithKeys(const char* message, const char* messageType, char* text, size_t size)
+{
+    language_message_copyWithKeys(language_message_localize(message, messageType, 0), text, size);
+}
+
+std::string language_message_localizeText(const std::string& text, const char* messageType)
+{
+    if (text.empty() || (text[0] != LOCALIZATION_MARKER_LOCALIZED && text[0] != LOCALIZATION_MARKER_OPEN))
+        return text;
+    // Never the original: it copies a part of any length into 2048 bytes of the stack, and these texts are longer than a server command.
+    // 0x16 is only for the original, our server does not send it.
+    std::string message = text;
+    message.erase(std::remove(message.begin(), message.end(), (char)LOCALIZATION_MARKER_NOCOUNT), message.end());
+    const char* localized = language_message_localizeCoD2x(message.c_str(), messageType, 0, false);
+    return localized ? localized : "";
+}
+
+// The rest of CG_TranslateHudElemMessage for a translated text: copied into text (size bytes) with the keys, its first
+// 255 bytes (a whole letter) into hudElemString (256 bytes)
+static void language_message_writeHudText(const char* translated, char* text, size_t size, char* hudElemString)
+{
+    language_message_copyWithKeys(translated, text, size);
 
     size_t shortLen = language_message_utf8Length(text, strnlen(text, 255));
     memcpy(hudElemString, text, shortLen);
