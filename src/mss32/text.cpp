@@ -54,6 +54,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <algorithm>
+
 #include "shared.h"
 #include "cgame.h"
 #include "charset.h"
@@ -703,6 +705,69 @@ static int text_getCharLength(const char* p)
     const char* next = p;
     SEH_ReadCharFromString(&next);
     return (int)(next - p);
+}
+
+int text_getColorCode(const char* text, float color[4])
+{
+    static const float white[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+    Vector4Copy(white, color);
+    char code;
+    int length = text_parseCode(text, &code);
+    if (!length || text_isStyleCode(code))
+        return 0;
+    text_getColor(code, white, color);
+    return length;
+}
+
+// The longest start of the text that fits into the width: whole letters and codes, at least one letter
+static size_t text_getFittingLength(const std::string& text, float maxWidth, fontHandle_t* font, float scale)
+{
+    size_t length = 0;
+    while (length < text.size()) {
+        char code;
+        int next = text_parseCode(text.c_str() + length, &code);
+        if (!next) {
+            next = text_getCharLength(text.c_str() + length);
+            if (length && (float)UI_TextWidth(text.substr(0, length + next).c_str(), 0, font, scale) > maxWidth)
+                break;
+        }
+        length += next;
+    }
+    return std::min(length, text.size());
+}
+
+std::string text_shorten(const std::string& text, float maxWidth, void** font, float scale)
+{
+    if ((float)UI_TextWidth(text.c_str(), 0, font, scale) <= maxWidth)
+        return text;
+    float dots = (float)UI_TextWidth("...", 0, font, scale);
+    return text.substr(0, text_getFittingLength(text, maxWidth - dots, font, scale)) + "...";
+}
+
+std::vector<std::string> text_wrap(const std::string& text, float maxWidth, void** font, float scale)
+{
+    std::vector<std::string> lines;
+    std::string rest = text;
+    while ((float)UI_TextWidth(rest.c_str(), 0, font, scale) > maxWidth) {
+        size_t length = text_getFittingLength(rest, maxWidth, font, scale);
+        if (length >= rest.size())
+            break;
+        size_t space = rest.rfind(' ', length);
+        size_t next = length;
+        if (space != std::string::npos && space > 0) {
+            length = space;
+            next = space + 1;
+        }
+        lines.push_back(rest.substr(0, length));
+        char codes[TEXT_RESTORE_CODES_SIZE];
+        text_getEndCodes(lines.back().c_str(), codes);
+        size_t before = rest.size();
+        rest = codes + rest.substr(next);
+        if (rest.size() >= before)      // too narrow, it would never end
+            break;
+    }
+    lines.push_back(rest);
+    return lines;
 }
 
 // Draws text with CoD2x codes. With cursorPos >= 0 (index in text, codes included, like the engine)

@@ -188,6 +188,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 ### Mods and scripting
 - New GSC functions - see [GSC functions](#gsc-functions)
 - Teams defined by the script: any number of teams with own names, colors, icons and scores, alliances, groups of spectators; used by the scoreboard, the context menu and the player colors - see [Teams](#teams)
+- Context menu of a player clicked in the scoreboard, with icons and submenus - see [Context menu](#context-menu)
 - Extra killfeed icons (wallbang, headshot, ...) via the extended GSC function `obituary`
 - Translations: one `.str` file can have all languages (also in UTF-8), each player gets theirs; every parameter of a localized message fills its own `&&N` (also an empty one; `undefined` is left out, an array gives its elements); messages inside messages with `localizedMessage(&"KEY", ...)`; HUD texts with parameters `hud setText(&"KEY", ...)` (only the key precached); localized `kick` reasons; game messages up to 1023 bytes; menu cvars set by `setClientCvar(cvar, &"KEY", ...)` are translated; `@` + digit in a menu text is a color code; the language of a player: `player getLanguage()` - see [Translations in mods](#translations-in-mods)
 - Menu files:
@@ -448,6 +449,46 @@ Fields of a team (a wrong one is printed into the console):
 - `player teamsSetTeam(name)` - Moves the player, `undefined` = back to the one of his game team. It stays until he leaves or the scripts start again.
 ```
 The players do not get the relations of the teams, only what they may see: the values of the scoreboard, items of the context menu and player colors. Every player gets the colors of his mates and his own one. A spectator who follows a player gets what the followed player has.
+
+### Context menu
+Items the player gets after a click on a player in the scoreboard: with icons, submenus and texts that only inform. Set it in the gametype start of every map and round:
+```c
+contextMenuReset();
+
+item = contextMenuAddItem("player", "title");
+item.text = "^3{name}";                          // value of the column "name" of the clicked player
+item.state = "info";                             // only a text, a long one is wrapped
+contextMenuAddItem("player", "-");               // separator
+
+item = contextMenuAddItem("player", "sniper");
+item.text = "Mark as sniper";
+item.icon = "my_icon_sniper";
+item.who = "enemy";                              // only when he clicked an enemy
+
+item = contextMenuAddItem("player", "admin");
+item.text = "Admin";
+item.state = "hidden";
+item = contextMenuAddItem("player", "admin/kick");   // an item of the submenu "admin"
+item.text = "Kick {name}";
+
+scoreboardSetContextMenu("player");
+```
+
+```markdown
+- `contextMenuAddItem(menu, item)` - Adds an item under the last one and returns its structure with the fields `text` (string or `&"KEY"`), `icon` (name of a precached shader, `"^1name"` = in the color of the code), `who` (`"all"` default, `"team"` / `"enemy"` = on mates / enemies - a spectator or a streamer is neither, `"spectator"` = shown to spectators and other [teams](#teams) with `seesAll`; none of these on himself) and `state` (`"enabled"` default, `"disabled"` = gray, `"hidden"`, `"info"` = only a text).
+- `contextMenuReset([menu])` - Removes the items of the menu, or of all menus.
+- `player contextMenuSetState(menu, item, state [, target])` - The state of the item only for this player, `undefined` = as the item has it. With `target` (a player or an entity number) only when he clicks this player. The states are removed by `contextMenuReset` and a restart of the scripts. After `map_restart(true)` with the same menus the players keep the old states for 1 second, so set them again in that time and an open menu does not blink.
+```
+
+A clicked item comes as the menu response `contextmenu:<menu>:<item>:<entity number>`, e.g. `contextmenu:player:admin/kick:5`. When the clicked player left meanwhile, the response is dropped. The states only say what is shown and a client can send any response, so the script has to check the rights of the player again. Recognize the item by the response alone: the name of the menu is `-1` when the scoreboard is in a submenu, because the game knows only the precached menus.
+```c
+player contextMenuSetState("player", "admin", "enabled");     // after he logged in as an admin
+
+self waittill("menuresponse", menu, response);
+parts = strTok(response, ":");
+if(parts.size == 4 && parts[0] == "contextmenu" && parts[2] == "admin/kick" && isAdmin(self))
+	kick(int(parts[3]));
+```
 
 # Translations in mods
 A mod can show every text in each player's own language. The server sends only a key and its parameters, and the

@@ -252,6 +252,7 @@ static_assert(sizeof(keywordHash_t) == 0xc, "keywordHash_t");
 #define K_HOME                      165
 #define K_END                       166
 #define K_MOUSE1                    200
+#define K_MOUSE2                    201
 #define K_MWHEELDOWN                205
 #define K_MWHEELUP                  206
 #define K_KP_HOME                   182     // the first key of the numeric keypad (7), K_KP_HOME .. K_KP_DEL are the keys of the digits and the dot

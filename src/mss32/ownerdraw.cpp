@@ -31,6 +31,7 @@
 #include <stdlib.h>
 
 #include "shared.h"
+#include "context_menu.h"
 #include "demo_browser.h"
 #include "drawing.h"
 #include "editfield.h"
@@ -164,6 +165,11 @@ void Item_Text_Paint_Win32(void* dc)
 // Quake 3, the functions are not named in the Windows build.
 void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
 {
+    // CoD2x: An open context menu is over all menus
+    if (context_menu_handleKey(key, down))
+        return NULL;
+    // CoD2x: End
+
     // CoD2x: Mouse and scroll keys over the CoD2x texts (links, scrolling), the color pickers and the reset buttons (their
     // click before the row under them). The game gives the mouse wheel only to a list box. Every module gets the key (a
     // released mouse button lets go of a held scrollbar).

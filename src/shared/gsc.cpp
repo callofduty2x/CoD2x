@@ -9,10 +9,12 @@
 #include "gsc_websocket.h"
 #include "gsc_player.h"
 #include "gsc_hudelem.h"
+#include "gsc_context_menu.h"
 #include "gsc_struct.h"
 #include "gsc_teams.h"
 #include "localization.h"
 #include "playercolor.h"
+#include "cod2_cmd.h"
 #include "cod2_common.h"
 #include "cod2_script.h"
 #include "cod2_math.h"
@@ -54,6 +56,8 @@ scr_method_t scriptMethods[] =
 	{"matchPlayerIsAllowed", gsc_match_playerIsAllowed, 0},
 
 	{"teamsSetTeam", gsc_teams_playerSetTeam, 0},
+	{"contextMenuSetState", gsc_context_menu_playerSetState, 0},
+
 	{NULL, NULL, 0} // Terminator
 };
 
@@ -93,6 +97,9 @@ scr_function_t scriptFunctions[] = {
 	{"teamsAdd", gsc_teams_add, 0},
 	{"teamsGet", gsc_teams_get, 0},
 	{"teamsRemove", gsc_teams_remove, 0},
+
+	{"contextMenuReset", gsc_context_menu_reset, 0},
+	{"contextMenuAddItem", gsc_context_menu_addItem, 0},
 
 	{NULL, NULL, 0}
 };
@@ -191,6 +198,7 @@ void GScr_LoadGameTypeScript() {
 void Scr_ShutdownSystem(uint8_t sys, int bComplete) {
 	Com_Printf("Shutting down script system (complete: %d)\n", bComplete);
 
+	gsc_context_menu_onScriptShutdown(bComplete != 0);
 	gsc_teams_onScriptShutdown(bComplete != 0);
 	playercolor_onScriptShutdown(bComplete != 0);
 	gsc_struct_onScriptShutdown();
@@ -309,10 +317,29 @@ static void ClientDisconnect(int clientNum)
 	ASM_CALL(RETURN_VOID, ADDR(0x004fe890, 0x080f94ce), 1, PUSH(clientNum));
 
 	// CoD2x: Nothing of him is left for the next one in the slot
+	gsc_context_menu_onClientDisconnect(clientNum);
 	gsc_teams_onClientDisconnect(clientNum);
 	playercolor_onClientDisconnect(clientNum);
 	server_data_onClientDisconnect(clientNum);
 	// CoD2x: End
+}
+
+
+// Command "mr <serverId> <menu index> <response>" of a client: the scripts get it as the notify "menuresponse"
+// 00503920    void Cmd_MenuResponse_f(void* ent)
+static void Cmd_MenuResponse_f(gentity_t* ent)
+{
+	// CoD2x: A clicked item of a context menu
+	if (Cmd_Argc() == 4 && gsc_context_menu_isResponse(Cmd_Argv(3))) {
+		if (!gsc_context_menu_checkResponse(cmd_argv[3])) {
+			Com_DPrintf("Context menu: the clicked player has left, '%s' is ignored\n", Cmd_Argv(3));
+			return;
+		}
+	}
+	// CoD2x: End
+
+	// Call the original function
+	ASM_CALL(RETURN_VOID, ADDR(0x00503920, 0x08100d16), 1, PUSH(ent));
 }
 
 
@@ -339,6 +366,7 @@ void gsc_patch()
 	patch_call(ADDR(0x00507e9b, 0x08113186), (int)GScr_Obituary_G_TempEntity); // GScr_Obituary
 	gsc_hudelem_patch();
 	gsc_struct_patch();
+	patch_call(ADDR(0x00503c03, 0x08100f81), (int)Cmd_MenuResponse_f); // ClientCommand
 	patch_call(ADDR(0x00453b7d, 0x0808e21b), (int)ClientDisconnect); // SV_FreeClient
 	patch_call(ADDR(0x004fc874, 0x08109572), (int)WL(Scr_ShutdownSystem_Win32, Scr_ShutdownSystem));
 

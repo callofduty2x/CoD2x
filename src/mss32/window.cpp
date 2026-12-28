@@ -8,6 +8,7 @@
 #include "rinput.h"
 #include "demo.h"
 #include "charset.h"
+#include "context_menu.h"
 #include "drawing.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_client.h"
@@ -113,17 +114,21 @@ void Mouse_SetMenuCursorPos(float x, float y) {
     menu_cursorY = (int)y;
 
     if (menu_loaded) {
-        // Original function to process mouse movement
-        Display_MouseMove(ui_displayContext, nullptr, menu_cursorX, menu_cursorY);
+        // Original function to process mouse movement. An open context menu is over the menus: what is under it is not hovered.
+        bool covered = context_menu_hasMouse();
+        Display_MouseMove(ui_displayContext, nullptr, covered ? -1 : menu_cursorX, covered ? -1 : menu_cursorY);
     }
 }
 
 /**
  * Called instead of UI_DrawHandlePic in UI_Refresh for the cursor of the menus (32 x 32 units around the cursor, the
- * fullscreen aligns): drawn at the place with the fractions, so it moves by real pixels.
+ * fullscreen aligns): drawn at the place with the fractions, so it moves by real pixels. All menus are drawn already, the
+ * open context menu is over them.
  */
 // 00546620    void UI_DrawHandlePic(float x, float y, float w, float h, int horzAlign @ edi, int vertAlign @ ebx, float* color, void* shader)
 static void window_drawMenuCursor(float x, float y, float w, float h, float* color, void* shader) {
+    context_menu_draw();
+
     float cursorX, cursorY;
     window_getMenuCursor(&cursorX, &cursorY);
     UI_DrawHandlePic(cursorX - w / 2.0f, cursorY - h / 2.0f, w, h, HORIZONTAL_ALIGN_FULLSCREEN, VERTICAL_ALIGN_FULLSCREEN, color, shader);

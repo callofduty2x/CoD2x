@@ -13,6 +13,7 @@
 #include "cod2_dvars.h"
 #include "gsc.h"
 #include "gsc_match.h"
+#include "gsc_context_menu.h"
 #include "gsc_teams.h"
 #include "gsc_http.h"
 #include "gsc_websocket.h"
@@ -1274,6 +1275,7 @@ void G_RunFrame(int time) {
 
 	gsc_teams_serverFrame();
 	playercolor_serverFrame();
+	gsc_context_menu_serverFrame();
 	server_data_serverFrame();		// sends the texts that have changed
 
 	// Update rate limiter statistics (request count and unique IPs in last second)
