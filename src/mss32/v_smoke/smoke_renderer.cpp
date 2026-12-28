@@ -557,7 +557,6 @@ namespace
         for (unsigned i=0;i<render_targets;++i) device->SetRenderTarget(i,saved[i].Get());
         device->SetDepthStencilSurface(depth.Get()); device->SetViewport(&viewport);
         device->SetRenderState(D3DRS_ALPHABLENDENABLE,TRUE);
-        if (SUCCEEDED(status)) device->SetTexture(2,merged_scene_depth.Get());
         return SUCCEEDED(status);
     }
 
@@ -716,7 +715,8 @@ namespace
     }
 
     bool draw_volume(IDirect3DDevice9* device, const PassView* rendered, const Refdef& view,
-        IDirect3DBaseTexture9* depth, bool float_z_fresh, const CloudGroup& group, unsigned render_divisor)
+        IDirect3DBaseTexture9* depth, bool float_z_fresh, const CloudGroup& group, unsigned render_divisor,
+        bool reuse_depth = false)
     {
             const auto* first = group.members[0];
             const auto* cloud = first ? &first->cloud : nullptr;
@@ -841,7 +841,10 @@ namespace
                         device->SetTexture(9, nullptr);
                     device->SetDepthStencilSurface(surface.Get());
                 } } rebind{device, {}};
-            if (model_depth) {
+            // All groups in this view share the same opaque scene and weapon mask.
+            // Smoke never writes scene depth. Repeating the native MSAA resolve
+            // after a smoke pass can stall the driver.
+            if (model_depth && !reuse_depth) {
                 const auto depth_status = scene_depth_resolve.capture(device, weapon_mask_shader.Get(), viewport);
                 if (SUCCEEDED(depth_status)) {
                     if (scene_depth_resolve.sampled_depth_must_unbind()) {
@@ -862,9 +865,12 @@ namespace
                     }
                     state->Apply(); replacement_ready = false; return false;
                 }
+                device->SetPixelShaderConstantF(32, constants[32], 1);
+                if (!merge_scene_depth(device, viewport, depth_desc)) {
+                    state->Apply(); replacement_ready = false; return false;
+                }
             }
-            device->SetPixelShaderConstantF(32, constants[32], 1);
-            if (model_depth && !merge_scene_depth(device, viewport, depth_desc)) {
+            if (model_depth && FAILED(device->SetTexture(2, merged_scene_depth.Get()))) {
                 state->Apply(); replacement_ready = false; return false;
             }
             if (prewarm) {
@@ -1033,7 +1039,7 @@ namespace
             { std::lock_guard guard(camera_mutex); resolution = requested_resolution; }
             for (const auto& group : cod2_smoke::group_clouds(std::move(visible), view.eye, group_shader != nullptr)) {
                 const unsigned divisor = cod2_smoke::group_resolution(resolution, view, group);
-                composited |= draw_volume(device, rendered, view, depth, float_z_fresh, group, divisor);
+                composited |= draw_volume(device, rendered, view, depth, float_z_fresh, group, divisor, composited);
                 ready &= replacement_ready.load();
             }
             replacement_ready = ready;
