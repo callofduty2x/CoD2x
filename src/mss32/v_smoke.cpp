@@ -8,6 +8,7 @@
 #include "v_smoke.h"
 #include "v_smoke_policy.h"
 #include "v_smoke/smoke_backend.h"
+#include "v_smoke/resolution.hpp"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_common.h"
 #include "../shared/patch.h"
@@ -24,16 +25,16 @@ bool policyActive = false;
 std::string activeMap;
 int beginSceneCmd = -1;
 int endSceneCmd = -1;
-const char* qualities[] = {"full", "half", "quarter", nullptr};
+const char* qualities[] = {"full", "half", "quarter", "auto", nullptr};
 dvar_t* quality = nullptr;
 
 int qualityIndex() {
-    const int index = quality ? quality->value.integer : 1;
-    return index >= 0 && index < 3 ? index : 1;
+    const int index = quality ? quality->value.integer : cod2_smoke::auto_resolution_index;
+    return index >= 0 && index <= cod2_smoke::auto_resolution_index ? index : cod2_smoke::auto_resolution_index;
 }
 
 unsigned resolution() {
-    return 1u << qualityIndex();
+    return cod2_smoke::resolution_divisor(qualityIndex());
 }
 
 const std::string& serverPolicy() {
@@ -113,7 +114,7 @@ void v_smoke_init() {
     endSceneCmd = renderer_registerCmd(finishScene);
     renderer_addSceneCallback(afterScene);
     renderer_addReleaseCallback(Smoke_ReleaseDevice);
-    quality = Dvar_RegisterEnum("v_smoke_resolution", qualities, 1, DVAR_ARCHIVE);
+    quality = Dvar_RegisterEnum("v_smoke_resolution", qualities, cod2_smoke::auto_resolution_index, DVAR_ARCHIVE);
     Cmd_AddCommand("v_smoke_status", status);
 }
 
