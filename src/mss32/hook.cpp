@@ -60,6 +60,7 @@
 #include "downloading.h"
 #include "demo.h"
 #include "demo_browser.h"
+#include "config_editor.h"
 #include "custom_binds.h"
 #include "menu_binds.h"
 #include "vmix.h"
@@ -183,6 +184,7 @@ void hook_Com_Frame()
         server_browser_frame();
         demo_browser_frame();
         custom_binds_frame();
+        config_editor_frame();
         menu_background_frame();
         menu_files_frame();
         xray_frame();
@@ -326,6 +328,7 @@ void hook_CL_Init() {
     demo_init();
     demo_browser_init();
     custom_binds_init();
+    config_editor_init();
     vmix_init();
     xray_init();
     lagometer_init();

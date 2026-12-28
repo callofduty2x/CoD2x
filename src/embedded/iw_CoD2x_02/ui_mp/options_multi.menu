@@ -4,6 +4,7 @@
 // CoD2x: the Options menu of the multiplayer, in place of the Options (ui_mp/options.menu with the pages of ui/, shared with
 // the single player) and the Multiplayer Options of the game. Tabs in the top bar, the sections of a tab under them:
 //   Game        General, Player Name                                (cod2x_options_game.menu)
+//               Config (lines of the config, with its popups)       (cod2x_options_config.menu)
 //   Controls    Look, Move, Shoot, Interact                         (cod2x_options_controls.menu)
 //               Custom (own binds, with its popups)                 (cod2x_options_binds.menu)
 //   Interface   HUD, Layout, Colors                                 (cod2x_options_interface.menu)
@@ -19,6 +20,7 @@
 #include "ui_mp/cod2x_options_game.menu"
 #include "ui_mp/cod2x_options_controls.menu"
 #include "ui_mp/cod2x_options_binds.menu"
+#include "ui_mp/cod2x_options_config.menu"
 #include "ui_mp/cod2x_options_interface.menu"
 #include "ui_mp/cod2x_options_graphics.menu"
 #include "ui_mp/cod2x_options_audio.menu"

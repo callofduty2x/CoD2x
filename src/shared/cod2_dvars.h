@@ -107,6 +107,10 @@ typedef struct dvar_s
 
 
 
+#if COD2X_WIN32
+    #define sortedDvars (*((dvar_t**)0x00c5c5c4))   // the first of all the dvars in alphabetical order, linked by next
+#endif
+
 inline dvar_t* Dvar_RegisterBool(const char* name, bool value, enum dvarFlags_e flags) {
     return ((dvar_t* (__cdecl*)(const char*, int, unsigned short))ADDR(0x00438040, 0x080b3fd2))(name, value, flags);
 }

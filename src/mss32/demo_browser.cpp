@@ -38,6 +38,7 @@
 #include "shared.h"
 #include "charset.h"
 #include "chat.h"
+#include "config_editor.h"
 #include "custom_binds.h"
 #include "demo_files.h"
 #include "drawing.h"
@@ -951,6 +952,9 @@ static int UI_FeederCount(float feederID)
     // The list of the custom binds
     if (feederID == FEEDER_CUSTOM_BINDS)
         return custom_binds_getRowCount();
+    // The lines of the config
+    if (feederID == FEEDER_CONFIG)
+        return config_editor_getRowCount();
     // CoD2x: End
 
     // Call the original function

@@ -1,6 +1,6 @@
 /*
  * Shared parts of the menus of CoD2x with a list and popups: the menu Demos (demo_browser.cpp), the custom binds
- * (custom_binds.cpp) of the Options.
+ * (custom_binds.cpp) and the config (config_editor.cpp) of the Options.
  */
 
 #include "menu_helper.h"

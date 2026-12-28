@@ -324,4 +324,5 @@ client predicts - must behave like the connected server, or prediction and the p
 - [ ] Hook calls its original by address (`// Call the original function` + `ASM_CALL`)
 - [ ] `patch_call` on every call site (or `patch_jump` with a reason)
 - [ ] Shared game logic gated with `g_cod2x`, runtime patches revertible
+- [ ] Skipped or replaced engine code registers no cvar, new cvars are registered in `_init()` (skill `cod2x-cvars`)
 - [ ] Builds without warnings; behavior checked in game

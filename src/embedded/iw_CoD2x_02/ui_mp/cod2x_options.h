@@ -115,7 +115,7 @@
 
 // Every section menu of the Options menu, closed before another one is opened
 #define OPTIONS_CLOSE_SECTIONS \
-	close options_game_general; close options_game_name; \
+	close options_game_general; close options_game_name; close options_game_config; \
 	close options_controls_look; close options_controls_move; close options_controls_shoot; close options_controls_interact; \
 	close options_controls_custom; \
 	close options_interface_hud; close options_interface_layout; close options_interface_colors; close options_interface_teammates; \
@@ -273,7 +273,8 @@
 // The section buttons of each tab, in every section of the tab
 #define OPTIONS_TABS_GAME \
 	OPTIONS_SECTION_BUTTON(0, 80, 40, "@COD2X_GENERAL", options_game_general, "options_game_general") \
-	OPTIONS_SECTION_BUTTON(84, 80, 40, "@MENU_PLAYER_NAME", options_game_name, "options_game_name")
+	OPTIONS_SECTION_BUTTON(84, 80, 40, "@MENU_PLAYER_NAME", options_game_name, "options_game_name") \
+	OPTIONS_SECTION_BUTTON(168, 80, 40, "Config", options_game_config, "options_game_config")
 
 // The widths are from the longest texts: Look in Polish, Move and Interact in Russian
 #define OPTIONS_TABS_CONTROLS \

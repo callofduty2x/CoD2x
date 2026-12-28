@@ -1,0 +1,249 @@
+// CoD2x: Options - Game - Config: the lines of config_mp.cfg, the ones of cvars nobody uses in red, and the popups to change
+// them (config_editor.cpp). The buttons run the command config_editor.
+// The popups and buttons have the look of the ones in cod2x_options_binds.menu, this file uses its macros (BINDS_*) and is
+// included after it. The rules of the macros of the menu files are in ui_mp/cod2x_options.h.
+
+#define CONFIG_FEEDER			52		// FEEDER_CONFIG
+
+// One of the views over the list (configView_e), its text has the number of its lines; with its lit copy while it is selected
+#define CONFIG_VIEW_STYLE(pX, pDvar) \
+	dvar pDvar \
+	rect pX 0 122 15 0 0 \
+	origin OPTIONS_ROWS_ORIGIN \
+	textstyle OPTIONS_ITEM_TEXT_STYLE \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx 61 \
+	textaligny 12 \
+	textscale .2 \
+	style WINDOW_STYLE_FILLED \
+	border 1 \
+	bordersize 1 \
+	bordercolor OPTIONS_TAB_BORDERCOLOR \
+	visible 1
+#define CONFIG_VIEW(pName, pX, pDvar, pView, pCommand) \
+	itemDef \
+	{ \
+		name pName \
+		type ITEM_TYPE_BUTTON \
+		CONFIG_VIEW_STYLE(pX, pDvar) \
+		backcolor OPTIONS_TAB_BACKCOLOR \
+		forecolor OPTIONS_TAB_COLOR \
+		mouseEnter { play "mouse_over"; } \
+		action { play "mouse_click"; exec pCommand; } \
+	} \
+	itemDef \
+	{ \
+		name config_view_active \
+		CONFIG_VIEW_STYLE(pX, pDvar) \
+		backcolor OPTIONS_TAB_ACTIVE_BACKCOLOR \
+		forecolor OPTIONS_TAB_ACTIVE_COLOR \
+		dvarTest "ui_configView" \
+		showDvar { pView } \
+		decoration \
+	}
+
+// Text of a question or a message (ownerdraw 414: the text and a name under it)
+#define CONFIG_POPUP_TEXT \
+	itemDef \
+	{ \
+		ownerdraw 414 \
+		rect 10 8 380 66 0 0 \
+		textfont UI_FONT_NORMAL \
+		textscale .24 \
+		textstyle ITEM_TEXTSTYLE_SHADOWED \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		decoration \
+	}
+
+// The section uses the whole width of the screen like Controls - Custom: the lines are long
+OPTIONS_SECTION_EX2(options_game_config, game, "0", setdvar ui_separator_show "0";, setdvar ui_separator_show "1";)
+	rect 0 66 640 382 0 0
+	OPTIONS_TABS_GAME
+
+	CONFIG_VIEW(config_view_all, 0, "ui_configViewAll", "0", "config_editor view 0")
+	CONFIG_VIEW(config_view_removed, 126, "ui_configViewRemoved", "1", "config_editor view 1")
+	CONFIG_VIEW(config_view_missing, 252, "ui_configViewMissing", "2", "config_editor view 2")
+
+	itemDef
+	{
+		name		config_search
+		type		ITEM_TYPE_EDITFIELD
+		text		"@COD2X_SEARCH"
+		dvar		"ui_configFilterText"
+		maxChars	40
+		maxPaintChars -1
+		rect		390 0 170 15 0 0
+		origin		OPTIONS_ROWS_ORIGIN
+		textalign	ITEM_ALIGN_LEFT
+		textalignx	3
+		textaligny	12
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textfont	UI_FONT_NORMAL
+		textscale	OPTIONS_TEXT_SCALE
+		style		WINDOW_STYLE_FILLED
+		border		1
+		bordercolor	BINDS_LINE_COLOR
+		backcolor	0 0 0 .6
+		forecolor	1 1 1 1
+		visible		1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name		config_search_clear
+		type		ITEM_TYPE_BUTTON
+		text		"X"
+		rect		560 0 15 15 0 0
+		origin		OPTIONS_ROWS_ORIGIN
+		textalign	ITEM_ALIGN_CENTER
+		textalignx	7
+		textaligny	12
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textfont	UI_FONT_NORMAL
+		textscale	OPTIONS_TEXT_SCALE
+		style		WINDOW_STYLE_FILLED
+		border		1
+		bordercolor	BINDS_LINE_COLOR
+		backcolor	0 0 0 .6
+		forecolor	1 1 1 1
+		visible		1
+		mouseEnter { play "mouse_over"; }
+		action { play "mouse_click"; setdvar ui_configFilterText ""; }
+	}
+
+	// Which file it is: every profile has its own
+	itemDef
+	{
+		name		config_path
+		dvar		"ui_configPath"
+		rect		0 17 575 14 0 0
+		origin		OPTIONS_ROWS_ORIGIN
+		textalign	ITEM_ALIGN_LEFT
+		textalignx	3
+		textaligny	11
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textfont	UI_FONT_NORMAL
+		textscale	.2
+		forecolor	.7 .7 .7 1
+		visible		1
+		decoration
+	}
+
+	itemDef
+	{
+		name		config_list
+		type		ITEM_TYPE_LISTBOX
+		style		WINDOW_STYLE_FILLED
+		rect		0 33 575 223 0 0
+		origin		OPTIONS_ROWS_ORIGIN
+		elementwidth 120
+		elementheight 13
+		elementtype	LISTBOX_TEXT
+		feeder		CONFIG_FEEDER
+		textfont	UI_FONT_NORMAL
+		textscale	.205
+		textalign	1
+		textalignx	1
+		textaligny	-2
+		border		1
+		bordercolor	BINDS_LINE_COLOR
+		forecolor	1 1 1 1
+		backcolor	0 0 0 .5
+		outlinecolor .19 .3 .2 .45
+		visible		1
+		// number	x (from the list), width, characters: the texts are cut to the width
+		columns	3	0	28	255
+					26	12	255
+					36	520	255
+		doubleClick { play "mouse_click"; exec "config_editor edit"; }
+	}
+
+	// What the selected line is
+	itemDef
+	{
+		name		config_info
+		ownerdraw	413
+		rect		0 259 575 16 0 0
+		origin		OPTIONS_ROWS_ORIGIN
+		textfont	UI_FONT_NORMAL
+		textscale	.21
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		forecolor	1 1 1 1
+		visible		1
+		decoration
+	}
+
+	BINDS_BUTTON(config_edit, 0, "@COD2X_CONFIG_EDIT", exec "config_editor edit";)
+	itemDef
+	{
+		name		config_toggle
+		dvar		"ui_configToggle"
+		BINDS_BUTTON_STYLE(106)
+		action { play "mouse_click"; exec "config_editor toggle"; }
+	}
+	BINDS_BUTTON(config_folder, 212, "@COD2X_DEMOS_OPEN_FOLDER", exec "config_editor folder";)
+	BINDS_BUTTON(config_clean, 475, "@COD2X_CONFIG_CLEAN", exec "config_editor clean";)
+OPTIONS_SECTION_END
+
+BINDS_POPUP(cod2x_config_edit, 10, 180, 620, 100)
+	onESC { close cod2x_config_edit; }
+
+	itemDef
+	{
+		name		config_title
+		text		"@COD2X_CONFIG_EDIT"
+		rect		1 1 618 22
+		style		WINDOW_STYLE_FILLED
+		backcolor	.1 .12 .05 1
+		textalign	ITEM_ALIGN_LEFT
+		textalignx	12
+		textaligny	16
+		textstyle	ITEM_TEXTSTYLE_SHADOWED
+		textfont	UI_FONT_NORMAL
+		textscale	.27
+		forecolor	1 1 1 1
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name		config_line
+		type		ITEM_TYPE_EDITFIELD
+		dvar		"ui_configLine"
+		text		" "		// without a text the value would be drawn also as the label
+		maxChars	250		// CONFIG_LINE_MAX
+		maxPaintChars -1
+		rect		14 38 592 18 0 0
+		textalign	ITEM_ALIGN_LEFT
+		textalignx	-5
+		textaligny	13
+		textstyle	ITEM_TEXTSTYLE_SHADOWED
+		textfont	UI_FONT_NORMAL
+		textscale	.25
+		style		WINDOW_STYLE_FILLED
+		border		1
+		bordercolor	.6 .6 .6 .6
+		backcolor	0 0 0 1
+		forecolor	1 1 1 1
+		visible		1
+		mouseEnter { play "mouse_over"; }
+	}
+	BINDS_POPUP_BUTTON(config_ok, "@MENU_OK", 215, 72, exec "config_editor ok";)
+	BINDS_POPUP_BUTTON(config_cancel, "@MENU_CANCEL", 315, 72, close cod2x_config_edit;)
+}
+
+BINDS_POPUP(cod2x_config_confirm, 120, 165, 400, 110)
+	onESC { close cod2x_config_confirm; }
+	CONFIG_POPUP_TEXT
+	BINDS_POPUP_BUTTON(config_yes, "@MENU_YES", 105, 82, exec "config_editor yes";)
+	BINDS_POPUP_BUTTON(config_no, "@MENU_NO", 205, 82, close cod2x_config_confirm;)
+}
+
+BINDS_POPUP(cod2x_config_message, 120, 165, 400, 110)
+	onESC { close cod2x_config_message; }
+	CONFIG_POPUP_TEXT
+	BINDS_POPUP_BUTTON(config_message_ok, "@MENU_OK", 155, 82, close cod2x_config_message;)
+}
+// CoD2x: End

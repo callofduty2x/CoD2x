@@ -43,6 +43,7 @@
 #include "shared.h"
 #include "charset.h"
 #include "chat.h"
+#include "config_editor.h"
 #include "custom_binds.h"
 #include "demo_browser.h"
 #include "drawing.h"
@@ -372,6 +373,11 @@ static const char* UI_FeederItemText(int column, int index, float feederID, void
     if (feederID == FEEDER_CUSTOM_BINDS) {
         *handle = NULL;
         return custom_binds_itemText(server_browser_listBox, column, index);
+    }
+    // The lines of the config
+    if (feederID == FEEDER_CONFIG) {
+        *handle = NULL;
+        return config_editor_itemText(server_browser_listBox, column, index);
     }
     // CoD2x: End
 

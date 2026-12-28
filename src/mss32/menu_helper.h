@@ -7,7 +7,7 @@
 #include "ownerdraw.h"
 #include "../shared/cod2_menu.h"
 
-// Shared parts of the menus of CoD2x with a list and popups (demo_browser.cpp, custom_binds.cpp), see
+// Shared parts of the menus of CoD2x with a list and popups (demo_browser.cpp, custom_binds.cpp, config_editor.cpp), see
 // menu_helper.cpp. menu_helper_fitColumn also for the list of the servers (server_browser.cpp).
 
 menuDef_t* menu_helper_getOpenMenu(const char* name);
