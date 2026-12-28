@@ -36,6 +36,7 @@
 #include "editfield.h"
 #include "font.h"
 #include "renderer.h"
+#include "v_smoke.h"
 #include "filmtweak.h"
 #include "picture.h"
 #include "ownerdraw.h"
@@ -140,6 +141,7 @@ void hook_Com_Frame()
             demo_browser_unload();
             text_unload();
             renderer_unload();      // first of the renderer modules - waits for the render thread and removes the hooks
+            v_smoke_unload();
             xray_unload();
             filmtweak_unload();
             lagometer_unload();
@@ -231,6 +233,7 @@ int hook_gfxDll() {
     window_rendered();
     updater_renderer();
     renderer_rendered();
+    v_smoke_rendered(gfx_module_addr);
     xray_rendered();
     filmtweak_rendered();
 
@@ -295,6 +298,8 @@ void hook_CL_Init() {
     text_init();
     fps_init();         // before filmtweak: end frame callbacks run in this order, r_gamma must cover the FPS counter
     filmtweak_init();
+    // Grade sky and world before compositing smoke. Smoke does not write scene depth.
+    v_smoke_init();
     picture_init();
     ownerdraw_release_notes_init();
     language_init();
@@ -433,6 +438,7 @@ bool hook_patch() {
     console_patch();
     debug_pipe_patch(); // debug builds only
     cgame_patch();
+    v_smoke_patch();
     updater_patch();
     master_server_patch();
     server_browser_patch();

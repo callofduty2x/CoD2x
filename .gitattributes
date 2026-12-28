@@ -14,3 +14,5 @@ src/embedded/localized_CoD2x_01/** -text
 # Original font files of the CoD2x language IWD build (binary files without an extension)
 tools/language_iwd/sources/*/fonts/** binary
 tools/language_iwd/sources/*/images/** binary
+
+src/embedded/noise128.rgba binary

@@ -47,6 +47,7 @@
 #include "shared.h"
 #include "hook.h"
 #include "renderer.h"
+#include "v_smoke.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_client.h"
 #include "filmtweak_ps.h"
@@ -284,7 +285,9 @@ static void filmtweak_apply(IDirect3DDevice9* device, const filmtweak_cmdData_t*
     filmtweak_setPassStates(device);    // depth test off
 
     float w = (float)targetDesc.Width, h = (float)targetDesc.Height;
-    if (cmd->splitSky && filmtweak_hasSceneDepth(device, &targetDesc)) {
+    // Particle ordering can require an early smoke composite. In that case the
+    // original sky depth behind opaque smoke must not reveal a silhouette.
+    if (cmd->splitSky && !v_smoke_earlyComposite() && filmtweak_hasSceneDepth(device, &targetDesc)) {
         // Sky: the depth is still 1.0 from the clear (quad depth 1.0 <= scene depth)
         device->SetRenderState(D3DRS_ZENABLE, D3DZB_TRUE);
         device->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);

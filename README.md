@@ -94,6 +94,17 @@ It focuses on fixing bugs and adding new features to the game.
 - Shogun consistent pellet spread
   - ![alt text](images/pellet_spread.png)
   - changeable via new cvar `g_shotgun_spread_fix`
+- Volumetric smoke grenades (Windows DX7 and DX9), off by default
+  - enable with `set sv_v_smoke 1` in the server config and keep the mod's smoke type
+  - `sv_v_smoke_width` scales the horizontal radius (default 1.8), `sv_v_smoke_height` adjusts height (default 1.5) and `sv_v_smoke_bloom_time` sets expansion time in seconds (0 uses `sv_v_smoke_bloom_rate`)
+  - adjust overall brightness with `sv_v_smoke_brightness` and darkening at the base with `sv_v_smoke_height_gradient`
+  - the client includes the renderer and assets in `mss32.dll`. Older servers can opt in with `sets sv_v_smoke_policy "v1"`
+  - the client defaults to `/v_smoke_resolution auto`. Each cloud group renders at half resolution until its estimated screen coverage reaches 55%, then at quarter resolution until coverage drops below 40%. The weapon mask stays at full resolution.
+  - saved `half`, `quarter` and `full` settings still apply. Use `/v_smoke_resolution auto` to enable adaptive resolution on an existing profile.
+  - smoke expands downward by half the dome height as it blooms. The cloud grows independently of walls and impacts. Stock and custom maps need no baking.
+  - overlapping clouds share one volume pass in groups of up to four. Additional groups draw separately.
+  - during smoke, `/v_smoke_status` shows the selected mode and the last pass's view size, depth texture size, MSAA type, weapon mask, cloud count and actual resolution (`rendered=`). `mask=per-sample` indicates that the weapon edges use the game's AA sample coverage.
+  - clients without a compatible renderer keep the original smoke effect
 - Bullet penetration through walls (wallbang), off by default - `sv_wallbang 1`
   - only rifle bullets (weapons with `MOD_RIFLE_BULLET`: rifles, BAR, Bren, MP44, FG42, MG turrets)
   - each wall uses `thickness / max thickness` of the bullet's penetration power, the bullet stops when it is used up; damage behind the wall is `sv_wallbang_damage * remaining power` (falls linearly to 0)
