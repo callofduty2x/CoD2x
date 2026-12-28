@@ -140,7 +140,7 @@ static void teams_parse(const std::string& text)
 }
 
 #if DEBUG
-/** Console command "teams" (debug builds): the teams and the players in them, for the tests. */
+/** Console command "teams" (debug builds): the teams, the players in them and the received player colors of the mates, for the tests. */
 static void teams_cmdPrint()
 {
     for (const teamsTeam_t& team : teams_list) {
@@ -152,7 +152,7 @@ static void teams_cmdPrint()
     }
     for (int i = 0; i < MAX_CLIENTS; i++) {
         if (teams_players[i] >= 0)
-            Com_Printf("player %d team %s\n", i, teams_list[teams_players[i]].name.c_str());
+            Com_Printf("player %d team %s color %s\n", i, teams_list[teams_players[i]].name.c_str(), teamcolor_getPlayerText(i).c_str());
     }
 }
 #endif

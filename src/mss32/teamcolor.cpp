@@ -15,45 +15,33 @@
  * x-ray (its team colors are also the names over the head, head.cpp) and the radar.
  * It changes only the screen of the player, so it is not tied to the version of the server.
  *
- * Player colors - in a match every player of a team has its own color, sent in the entity state of the player (see playercolor.h). Used for
- * teammates of a dead or playing player: the name over the head (head.cpp) and the arrow on the compass (drawing.cpp). The player sees his
- * own color as an arrow in the middle of the compass. Spectators (and demo playback) see both teams, they keep the team colors.
+ * Player colors - the scripts of the server can give every player his own color (see playercolor.h). The server sends the ones of the mates of
+ * the player, who they are is only its decision. Used by a dead or playing player: the name over the head (head.cpp) and the arrow on the compass
+ * (drawing.cpp). The player sees his own color as an arrow in the middle of the compass. Spectators (and demo playback) see both teams, they
+ * keep the team colors.
  */
 
 #include "teamcolor.h"
 
+#include <stdio.h>
 #include <string.h>
 
 #include "shared.h"
+#include "client_data.h"
 #include "xray.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_player.h"
 #include "../shared/cod2_server.h"
-#include "../shared/game.h"
-#include "../shared/playercolor.h"
+#include "../shared/data_format.h"
 
 
 static dvar_t* cg_teamColorCustom = NULL;  // 0 = the colors of the server (original), 1 = the own colors below
 static dvar_t* cg_teamColorAllies = NULL;  // own color of allies ("r g b" 0 .. 1)
 static dvar_t* cg_teamColorAxis = NULL;    // own color of axis
 
-// Colors of the indexes sent by the server, the most distinct first (a team has usually 5 players), then for substitutes
-static const float teamcolor_playerPalette[][3] = {
-    { 1.00f, 0.20f, 0.20f },    // red
-    { 0.20f, 0.90f, 0.20f },    // green
-    { 0.20f, 0.50f, 1.00f },    // blue
-    { 1.00f, 1.00f, 0.30f },    // yellow
-    { 0.90f, 0.45f, 0.00f },    // orange
-    { 0.75f, 0.40f, 1.00f },    // purple
-    { 1.00f, 0.45f, 0.75f },    // pink
-    { 0.20f, 0.95f, 0.85f },    // cyan
-    { 1.00f, 1.00f, 1.00f },    // white
-    { 0.70f, 0.50f, 0.30f },    // brown
-};
-#define TEAMCOLOR_PLAYER_PALETTE (int)(sizeof(teamcolor_playerPalette) / sizeof(teamcolor_playerPalette[0]))
+static struct { bool set; float rgb[3]; } teamcolor_players[MAX_CLIENTS];   // colors of the mates, not set = the color of the team
 
-static int teamcolor_playerIndex[MAX_CLIENTS];   // last known color index of every client, PLAYERCOLOR_NONE = none (team color)
 
 /** The cvar with the color the player has set for the team (cg_teamColorCustom), NULL = he has not. */
 dvar_t* teamcolor_getOwnDvar(int team)
@@ -91,59 +79,47 @@ static dvar_t* teamcolor_getDvarByName(const char* name)
 }
 
 /**
- * Color of the player if it's a teammate of a dead or playing player (or the player himself) and has a color in the match, alpha 1. False
+ * Color of the player if it's a mate of a dead or playing player (or the player himself) and the server has given him one, alpha 1. False
  * otherwise, then the caller uses its usual color.
  */
 bool teamcolor_getPlayerColor(int clientNum, vec4_t color)
 {
-    if (clientNum < 0 || clientNum >= MAX_CLIENTS || teamcolor_playerIndex[clientNum] == PLAYERCOLOR_NONE)
+    if (clientNum < 0 || clientNum >= MAX_CLIENTS || !teamcolor_players[clientNum].set || clientInfo[clientNum].infoValid != qtrue)
         return false;
     if (xray_viewer != XRAY_VIEWER_DEAD && xray_viewer != XRAY_VIEWER_PLAYER)
         return false;
-    int localTeam = clientInfo[cg.clientNum].team;
-    if (localTeam != TEAM_AXIS && localTeam != TEAM_ALLIES)
-        return false;
-    clientInfo_t* ci = &clientInfo[clientNum];
-    if (ci->infoValid != qtrue || ci->team != localTeam)
-        return false;
-
-    const float* rgb = teamcolor_playerPalette[teamcolor_playerIndex[clientNum] % TEAMCOLOR_PLAYER_PALETTE];
-    color[0] = rgb[0];
-    color[1] = rgb[1];
-    color[2] = rgb[2];
+    memcpy(color, teamcolor_players[clientNum].rgb, sizeof(teamcolor_players[clientNum].rgb));
     color[3] = 1.0f;
     return true;
 }
 
+#if DEBUG
+/** Color the server sent for the player as "rrggbb", "-" = he has none or he is not a mate. Printed by the commands for the tests. */
+std::string teamcolor_getPlayerText(int clientNum)
+{
+    if (clientNum < 0 || clientNum >= MAX_CLIENTS || !teamcolor_players[clientNum].set)
+        return "-";
+    return data_format_makeColor(teamcolor_players[clientNum].rgb);
+}
+#endif
+
 
 /**
- * Reads the colors of the players in the snapshot from their entity state (the own one from the playerState), once per frame. A player out of
- * the snapshot keeps its last color until he leaves the server: the compass shows also far teammates, their position comes in
- * ps.iCompassFriendInfo without an entity.
- * Nobody has a color when not in game or on a server older than PLAYERCOLOR_PROTOCOL (vanilla and older CoD2x servers look like vanilla).
+ * Reads the colors of the mates when the server sent new ones (SERVER_DATA_TEAM_COLORS, teams_format.h). Nobody has a color in the menus and on
+ * a server that does not send them (vanilla and older CoD2x).
  */
 void teamcolor_frame()
 {
-    bool server = clientState == CLIENT_STATE_ACTIVE && g_cod2x->value.integer >= PLAYERCOLOR_PROTOCOL;
-    for (int i = 0; i < MAX_CLIENTS; i++) {
-        if (!server || !clientInfo[i].infoValid) {
-            teamcolor_playerIndex[i] = PLAYERCOLOR_NONE;
-            continue;
-        }
-        centity_t* cent = &cg_entities[i];
-        if (!(cent->currentValid & 1) || cent->currentState.eType != ET_PLAYER)
-            continue;
-        // A value that is not 0 and has no index is from the killcam (see playercolor_unpack), the last color is still right
-        int index = playercolor_unpack(cent->currentState.playerColor);
-        if (index != PLAYERCOLOR_NONE || cent->currentState.playerColor == 0)
-            teamcolor_playerIndex[i] = index;
-    }
-
-    // The player himself, or the one he follows: his entity is not in the snapshot
-    if (server && cg.snap) {
-        int clientNum = cg.snap->ps.clientNum;
-        if (clientNum >= 0 && clientNum < MAX_CLIENTS && clientInfo[clientNum].infoValid)
-            teamcolor_playerIndex[clientNum] = playercolor_unpack(cg.snap->ps.playerColor);
+    static int change = -1;         // also in the first frame
+    if (!client_data_isNew(SERVER_DATA_TEAM_COLORS, &change))
+        return;
+    for (auto& player : teamcolor_players)
+        player.set = false;
+    for (const std::string& record : data_format_split(client_data_get(SERVER_DATA_TEAM_COLORS), ',')) {
+        std::vector<std::string> fields = data_format_split(record, '.');
+        int clientNum;
+        if (fields.size() >= 2 && sscanf(fields[0].c_str(), "%d", &clientNum) == 1 && clientNum >= 0 && clientNum < MAX_CLIENTS)
+            teamcolor_players[clientNum].set = data_format_parseColor(fields[1], teamcolor_players[clientNum].rgb);
     }
 }
 

@@ -114,7 +114,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - X-ray and head info for spectators and dead players: teammates glow through walls, with name, weapon and health - `cg_xray*`, `cg_head*`
   - ![alt text](images/cod2-options-teammates.jpg)
 - Options - Interface - Teammates has two pages: Normal (by default only the nation icon like in the original game, so a public server with many players stays clear) and Match (by default the name and the weapon icon through walls instead of the nation icon, and the x-ray when dead), used while an official match (`match create`) is running on the server
-- Player colors in a match: every teammate has their own color over the head and on the compass, your own color is the arrow in the middle of the compass
+- Player colors set by the mod (`setPlayerColor`): a teammate has his own color over the head and on the compass, your own color is the arrow in the middle of the compass. The server sends them only to the mates, a mod can change who they are - see [Teams](#teams)
   - ![alt text](images/cod2-player-colors.jpg)
 - Own team colors - `cg_teamColorCustom 1`, `cg_teamColorAllies`, `cg_teamColorAxis`
 - Crosshair color - `cg_crosshairColor`
@@ -372,6 +372,9 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `getStance` - Retrieves the player's current stance (e.g., stand, crouch, prone).
 - `isUsingTurret` - Checks if the player is currently using a turret.
 - `getPing` - Ping of the player, -1 while connecting. A bot has 999, like in the original scoreboard.
+
+- `setPlayerColor((r, g, b))` - Color of the player, 0 - 1, `undefined` = none (the color of his team), e.g. `self setPlayerColor((1, 0.1, 0.2))`. His mates (see [Teams](#teams)) see it as his name over the head and his arrow on the compass, he sees it as his arrow in the middle of the compass. The colors of enemies are not sent. It stays until it is set again, the player leaves or the map changes; `map_restart(true)` keeps it. Without a call nobody has a color, also in a match. Protocol 7 (`getCvarInt("g_cod2x") >= 7`).
+- `getPlayerColor()` - The color set by `setPlayerColor`, `undefined` = none.
 
 - `matchPlayerGetData` - Retrieves match-related data for a player using a specified key.
 - `matchPlayerSetData` - Sets match-related data for a player using key-value pairs.

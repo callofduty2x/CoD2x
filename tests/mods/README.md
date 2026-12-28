@@ -9,7 +9,7 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 | `test_killfeed` | the killfeed: extended GSC `obituary` with icons, `cg_gameMessage*` cvars |
 | `test_match` | the match system: `match create`, match data, logins, progress uploads, redownload, cancel / finish (automated, dedicated server) |
 | `test_language` | translations per player (`.str` with all languages), GSC `getLanguage()`, font sets `cl_fontStyle`, localized messages with parameters (`scr_test_case p1`, `p3`, `p8`, `mixed`, `plain`, `unused`, `extra`, `bold`, `menu`), empty / undefined / array parameters (`empty_mid`, `empty_end`, `empty_all`, `undefined`, `array`, `array_mix`, `array_empty`), `localizedMessage` (`nested`, `many`, `nested_bold`, `deep`, `gap`), long game messages (`long`, `cut`), localized kick reasons (`kickbot`, `kickplain`, `kickplayer`, `kickplayerplain`), old mods (`objective`, `objective_score`: the scoreboard objective text as the stock gametypes set it), HUD `setText` with parameters (`hud`, `hud_all` one element for all players in their languages, `hud_timer` 300 changes keep one localized string, `hud_plain` setText / setValue / setTimer without parameters, `hud_overflow` 300 texts: sent 32 per second, then the error, `hud_reuse` new elements do not get the waiting text of destroyed ones, `hud_destroy`), hint strings of a trigger with the key of +activate or parameters (`hint_plant`, `hint_param`, ..., automated: `tests/test_language.py`), `cod2x`. Also used by `tests/test_iwd_replace.py`: the IWD files can be replaced while a game runs |
-| `test_playercolors` | player colors of a match: teammates' names over the head and compass arrows in their match color; the teammates settings in a match and without one, `sv_matchActive` (automated) |
+| `test_playercolors` | player colors set by the script (`setPlayerColor`): teammates' names over the head and compass arrows in their color, removed and kept over a restart; the teammates settings in a match and without one, `sv_matchActive` (automated) |
 | `test_fastreload` | the fast reload fix: time between two shots of the bolt action weapons, normal and with the reload + double weapon switch trick, with the fix and as vanilla (automated) - the model of a test mod on the base |
 | `test_teammates_preview` | not a test: the screenshots of the preview of Options - Interface - Teammates - `python tests/test_teammates_preview.py` places the camera and a british bot behind the corner of a wall on mp_toujane without fog and effects (3/4 of it seen, `--measure` finds the place again), takes the x-ray variants in 5 grays right one after the other with the game time stopped (the preview interpolates each channel of the x-ray color between them, checked against other colors) and writes `ui_mp/cod2x_teammates_preview.bmp` and `src/mss32/ownerdraw_teammates_preview_scene.h` |
 
@@ -274,7 +274,9 @@ the match (`match create`, mp_toujane) and logs you in as the first player of te
 8 bots in a row in front of you, each with another weapon: six allies (five logged in, one not) and two axis, their
 `match_login` is set with the debug GSC method `test_playerSetUserinfo`.
 
-The gametype writes the expected color of every bot (`EXPECT <name> <color>`) and the runner compares it with what the
-client received (the `color` column of the pipe command `players`): while you play, when you follow a teammate
-(`scr_test_case dead`), and after `match cancel`, when nobody has a color. It also checks the default teammates settings and
+The gametype gives the players of a match their colors (`setPlayerColor`) and writes the expected color of every bot
+(`EXPECT <name> <color>`), the runner compares it with what the client received (the `color` column of the pipe command
+`players`, `rrggbb` or `-`; the two axis have `-`, the colors of enemies are not sent): while you play, when you follow a teammate
+(`scr_test_case dead`), without the colors of you and a teammate (`remove`), after `map_restart(true)`, when CoD2x keeps the colors
+(`restart`), and after `match cancel`, when nobody has a color. It also checks the default teammates settings and
 `sv_matchActive`. Two screenshots (playing, following) and the logs: `bin/windows/mods/test/playercolors_results/`.

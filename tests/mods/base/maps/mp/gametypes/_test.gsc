@@ -32,7 +32,8 @@
 	   (they run after the ones of the base).
 
 	Helpers: testLog(text), setDefaultCvar(name, value), getHuman(), getBots(), isTestBot(player), addBots(),
-	placeBots(player), waitForBots(), getTestSpawnpoint(), spawnSpectator(), waitCase(), scaleVector(vec, scale).
+	placeBots(player), waitForBots(), getTestSpawnpoint(), spawnSpectator(), waitCase(), scaleVector(vec, scale),
+	getTestColor(index).
 	The base logs "READY ...", "BOT ..." and "DAMAGE ..." lines (init() only). testLog writes to the console and to
 	games_mp.log, where the runner (tests/test_<name>.py) reads it.
 
@@ -177,6 +178,20 @@ testLog(text)
 {
 	println(text);
 	logPrint(text + "\n");
+}
+
+// Color for setPlayerColor, the same ones are in PLAYER_COLORS in tests/testlib.py
+getTestColor(index)
+{
+	switch(index)
+	{
+		case 0: return (1, 0.2, 0.2);
+		case 1: return (0.2, 0.8, 0.2);
+		case 2: return (0.2, 0.4, 1);
+		case 3: return (1, 1, 0.4);
+		case 4: return (1, 0.6, 0);
+	}
+	return (0.8, 0.4, 1);
 }
 
 // pers["isBot"] is set by zPAM's _bots.gsc

@@ -1,6 +1,4 @@
 #include "playerinfo.h"
-#include "playercolor.h"
-#include "match.h"
 
 #include "shared.h"
 #include "cod2_entity.h"
@@ -34,14 +32,8 @@ void playerinfo_serverFrame() {
         if (!ent->client || !ent->r.inuse)
             continue;
 
-        // Color in a match (see playercolor.h), also for dead players and spectators (a following spectator shows the followed player)
-        ent->s.playerColor = playercolor_pack(ent->s.eType == ET_PLAYER ? match_getPlayerColor(i) : PLAYERCOLOR_NONE);
-
-        gclient_t* client = (gclient_t*)ent->client;
+        gclient_t* client = ent->client;
         playerState_t* ps = &client->ps;
-
-        // The player does not get his own entity: his color, or the one of the player he follows (ps->clientNum), is in his playerState
-        ps->playerColor = playercolor_pack(match_getPlayerColor(ps->clientNum));
 
         if (ent->s.eType != ET_PLAYER || client->sessionState != SESS_STATE_PLAYING || ent->health <= 0) {
             playerinfo_clear(&ent->s);

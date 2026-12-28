@@ -194,10 +194,7 @@ typedef struct playerState
 	int ammoclip[128];
 	int weapons[2];
 	int oldweapons[2];
-	char weaponslots[4];	// 1 = primary, 2 = secondary weapon. The original has 8 slots and sends them as 2 ints, but uses only these 2
-	// CoD2x: the slots 4 - 7 are never used, the server sends the player color of clientNum in them (see playercolor.h)
-	int playerColor;
-	// CoD2x: End
+	char weaponslots[8];	// 1 = primary, 2 = secondary weapon, the others are not used. Sent as 2 ints
 	int weaponrechamber[2];
 	int oldweaponrechamber[2];
 	vec3_t mins;
@@ -229,7 +226,7 @@ typedef struct playerState
 } playerState_t;
 static_assert((sizeof(playerState_t) == 0x26a8));
 static_assert(offsetof(playerState_t, weaponslots) == 0x554);
-static_assert(offsetof(playerState_t, playerColor) == 0x558);
+static_assert(offsetof(playerState_t, weaponrechamber) == 0x55c);
 
 enum sessionState_t
 {

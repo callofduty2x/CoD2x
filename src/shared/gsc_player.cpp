@@ -5,7 +5,9 @@
 #include "cod2_script.h"
 #include "cod2_server.h"
 #include "cod2_player.h"
+#include "gsc_struct.h"
 #include "localization.h"
+#include "playercolor.h"
 #include "server.h"
 
 // Bytes of a kick reason - the message about the dropped player (the name and the reason) must fit into one server
@@ -225,16 +227,46 @@ void gsc_player_isUsingTurret(scr_entref_t ref) {
 
 /** Get the player's ping in milliseconds, the number of the scoreboard of the game. 999 for a bot, -1 while the player is connecting. */
 void gsc_player_getPing(scr_entref_t ref) {
-	int id = ref.entnum;
-
-	if ( ref.classnum != 0 || id >= MAX_CLIENTS )
+	if (!gsc_player_check(ref))
 	{
-		Scr_Error(va("entity %d is not a player", id));
 		Scr_AddUndefined();
 		return;
 	}
 
-	Scr_AddInt(server_getPing(id));
+	Scr_AddInt(server_getPing(ref.entnum));
+}
+
+
+/**
+ * player setPlayerColor((r, g, b)): color of the player for his mates (name over the head, arrow on the compass) and for himself (arrow in the
+ * middle of the compass), 0 - 1. undefined = none, he has the color of the team. See playercolor.h.
+ */
+void gsc_player_setPlayerColor(scr_entref_t ref) {
+	if (!gsc_player_check(ref))
+		return;
+
+	VariableValue value = gsc_struct_getParamValue(0);
+	if (value.type != VAR_VECTOR && value.type != VAR_UNDEFINED)
+	{
+		Scr_ParamError(0, "the color of a player is (r, g, b) or undefined");
+		return;
+	}
+	playercolor_set(ref.entnum, value.type == VAR_VECTOR ? value.u.vectorValue : NULL);
+}
+
+/** player getPlayerColor(): (r, g, b) from setPlayerColor, undefined = none. */
+void gsc_player_getPlayerColor(scr_entref_t ref) {
+	if (!gsc_player_check(ref))
+	{
+		Scr_AddUndefined();
+		return;
+	}
+
+	vec3_t color;
+	if (playercolor_get(ref.entnum, color))
+		Scr_AddVector(color);
+	else
+		Scr_AddUndefined();
 }
 
 

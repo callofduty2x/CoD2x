@@ -1,8 +1,8 @@
 /*
 	CoD2x test mod - player colors
 
-	Tests the player colors of a match: every player of a team has its own color, by its position in the team list of the
-	match data, sent by the server (see src/shared/playercolor.h). The client draws teammates of a playing or dead player in
+	Tests the player colors: this script gives every player of a match his own color (setPlayerColor, getTestColor of the base).
+	The server sends it only to his mates (see src/shared/playercolor.h). The client draws teammates of a playing or dead player in
 	that color (name over the head, arrow on the compass) and your own color as the arrow in the middle of the compass.
 
 	The match comes from the local match server (tools/match_server, the predefined match matches/5v5.json). You are logged
@@ -10,12 +10,14 @@
 	you (the base, _test.gsc). Bots by slot, their match_login is set with test_playerSetUserinfo (debug build):
 		0 .. 4   allies tc-a2 .. tc-a6, colors 1 .. 5
 		5        allies without a login, no color (team color)
-		6, 7     axis tc-b1, tc-b2, colors 0 and 1 (drawn for nobody of the allies)
+		6, 7     axis tc-b1, tc-b2, colors 0 and 1, not sent to you
 
 	The runner tests/test_playercolors.py waits for "SCENE <scene> READY" in the console and compares the colors the client
 	received with the lines "EXPECT <name> <color>" (-1 = none). Scenes:
-		alive   after the start
-		dead    scr_test_case dead: you are dead and follow the first bot (color 1), who stands at your place
+		alive      after the start
+		dead       scr_test_case dead: you are dead and follow the first bot (color 1), who stands at your place
+		remove     scr_test_case remove: the second bot and you have no color any more
+		restarted  scr_test_case restart: map_restart(true), the colors are not set again, CoD2x keeps them
 */
 
 #include maps\mp\gametypes\global\_global;
@@ -73,8 +75,12 @@ onAfterConnectedColors()
 
 	if(isTestBot(self))
 	{
-		self.testSlot = level.botSlots % level.botLogins.size;
-		level.botSlots++;
+		if(!isDefined(self.pers["testSlot"]))		// kept over map_restart(true)
+		{
+			self.pers["testSlot"] = level.botSlots % level.botLogins.size;
+			level.botSlots++;
+		}
+		self.testSlot = self.pers["testSlot"];
 
 		if(self.testSlot < 6)
 			self.pers["team"] = "allies";
@@ -83,7 +89,32 @@ onAfterConnectedColors()
 		self test_playerSetUserinfo("match_login", level.botLogins[self.testSlot]);
 	}
 
+	// Only once: CoD2x keeps the color over map_restart(true)
+	if(matchIsActivated() && !isDefined(self.pers["testColor"]))
+		self setTestColor(self getColorIndex());
+
 	self maps\mp\gametypes\_test::onAfterConnected();
+}
+
+// The players of a team have different colors, -1 = none
+getColorIndex()
+{
+	if(!isTestBot(self))
+		return 0;
+	if(self.testSlot < 5)
+		return self.testSlot + 1;
+	if(self.testSlot == 5)
+		return -1;
+	return self.testSlot - 6;
+}
+
+setTestColor(index)
+{
+	self.pers["testColor"] = index;
+	if(index >= 0)
+		self setPlayerColor(getTestColor(index));
+	else
+		self setPlayerColor(undefined);
 }
 
 onColorPlayerSpawned()
@@ -127,14 +158,56 @@ onColorsReady()
 	self endon("disconnect");
 
 	wait 1.5;	// the bots are frozen on their places
+	if(isDefined(game["colorsRestarted"]))
+	{
+		testLog("SCENE restarted READY");
+		return;
+	}
 	logExpectedColors();
+	self logGetPlayerColor();
 	testLog("SCENE alive READY");
 
 	for(;;)
 	{
-		if(waitCase() == "dead")
-			self followFirstBot();
+		switch(waitCase())
+		{
+			case "dead":
+				self followFirstBot();
+				break;
+
+			case "remove":
+				self setTestColor(-1);
+				getBotOfSlot(1) setTestColor(-1);
+				logExpectedColors();
+				testLog("SCENE remove READY");
+				break;
+
+			case "restart":
+				game["colorsRestarted"] = true;
+				map_restart(true);
+				return;
+		}
 	}
+}
+
+getBotOfSlot(slot)
+{
+	bots = getBots();
+	for(i = 0; i < bots.size; i++)
+	{
+		if(bots[i].testSlot == slot)
+			return bots[i];
+	}
+	return undefined;
+}
+
+// getPlayerColor returns what was set, also of an enemy, undefined of a player without a color
+logGetPlayerColor()
+{
+	enemy = getBotOfSlot(7);
+	none = getBotOfSlot(5);
+	testLog("GET you " + (self getPlayerColor() == getTestColor(0)) + " enemy " + (enemy getPlayerColor() == getTestColor(1)) +
+		" none " + !isDefined(none getPlayerColor()));
 }
 
 // You are dead and follow the first bot, it stands at your place, so you see the others as before
@@ -166,19 +239,15 @@ followFirstBot()
 	testLog("FAIL test_playercolors: the first bot is not in the game");
 }
 
-// The color of a login is its index in the team list of the match data
+// The colors of the bots you get
 logExpectedColors()
 {
 	bots = getBots();
 	for(i = 0; i < bots.size; i++)
 	{
-		slot = bots[i].testSlot;
-		if(slot < 5)
-			color = slot + 1;
-		else if(slot == 5)
-			color = -1;
-		else
-			color = slot - 6;
+		color = bots[i].pers["testColor"];
+		if(bots[i].testSlot >= 6)
+			color = -1;		// the ones of the enemies are not sent
 		testLog("EXPECT " + bots[i].name + " " + color);
 	}
 }

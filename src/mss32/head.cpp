@@ -374,7 +374,8 @@ static void head_draw() {
             y -= nationHeight + 2;
         }
 
-        // Player name in the team color (in a match teammates in their player color), without its color codes (player names are colored only on the scoreboard)
+        // Player name in the team color (teammates in their player color when they have one), without its color codes
+        // (player names are colored only on the scoreboard)
         if (info.element[HEAD_NAME]) {
             if (head_beginElement(&info, HEAD_NAME, point, &marked)) {
                 char name[sizeof(ci->name)];

@@ -17,6 +17,7 @@
 #include "gsc_http.h"
 #include "gsc_websocket.h"
 #include "match.h"
+#include "playercolor.h"
 #include "playerinfo.h"
 #include "server_data.h"
 #include "iwd.h"
@@ -1272,6 +1273,7 @@ void G_RunFrame(int time) {
 	playerinfo_serverFrame();
 
 	gsc_teams_serverFrame();
+	playercolor_serverFrame();
 	server_data_serverFrame();		// sends the texts that have changed
 
 	// Update rate limiter statistics (request count and unique IPs in last second)

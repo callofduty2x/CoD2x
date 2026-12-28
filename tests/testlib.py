@@ -42,6 +42,7 @@ CONSOLE_LOG = os.path.join(TEST_DIR, "console_mp.log")
 CONFIG = os.path.join(GAME_DIR, "main", "players", "default", "config_mp.cfg")
 MATCH_SERVER = os.path.join(ROOT, "tools", "match_server", "match_server.py")
 MATCH_SERVER_PORT = 28999
+PLAYER_COLORS = ["ff3333", "33cc33", "3366ff", "ffff66", "ff9900", "cc66ff"]     # getTestColor() of the base (_test.gsc)
 
 results = []        # (ok, text)
 

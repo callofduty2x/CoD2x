@@ -80,9 +80,9 @@ void CG_DrawPlayerCompassObjectives(compass_hud_data* data, vec4_t* color) {
 }
 
 /**
- * Arrow of the player himself in the middle of the compass, in his color of the match - the teammates see it over his head and on their
- * compass, he had no way to know it. Only in a match (see teamcolor.cpp). Smaller than the arrows of teammates, it always points up: the
- * compass turns with the player. When following a teammate it is the arrow of the teammate.
+ * Arrow of the player himself in the middle of the compass, in his player color - the teammates see it over his head and on their
+ * compass, he had no way to know it. Only when the script has given him one (see teamcolor.cpp). Smaller than the arrows of
+ * teammates, it always points up: the compass turns with the player. When following a teammate it is the arrow of the teammate.
  */
 static void drawing_ownCompassArrow(const compass_hud_data* data, float colorAlpha) {
     vec4_t color;

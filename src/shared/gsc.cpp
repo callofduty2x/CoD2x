@@ -12,6 +12,7 @@
 #include "gsc_struct.h"
 #include "gsc_teams.h"
 #include "localization.h"
+#include "playercolor.h"
 #include "cod2_common.h"
 #include "cod2_script.h"
 #include "cod2_math.h"
@@ -45,6 +46,8 @@ scr_method_t scriptMethods[] =
 	{"getStance", gsc_player_getStance, 0},
 	{"isUsingTurret", gsc_player_isUsingTurret, 0},
 	{"getPing", gsc_player_getPing, 0},
+	{"setPlayerColor", gsc_player_setPlayerColor, 0},
+	{"getPlayerColor", gsc_player_getPlayerColor, 0},
 
 	{"matchPlayerGetData", gsc_match_playerGetData, 0},
 	{"matchPlayerSetData", gsc_match_playerSetData, 0},
@@ -189,6 +192,7 @@ void Scr_ShutdownSystem(uint8_t sys, int bComplete) {
 	Com_Printf("Shutting down script system (complete: %d)\n", bComplete);
 
 	gsc_teams_onScriptShutdown(bComplete != 0);
+	playercolor_onScriptShutdown(bComplete != 0);
 	gsc_struct_onScriptShutdown();
 
 	WL(
@@ -306,6 +310,7 @@ static void ClientDisconnect(int clientNum)
 
 	// CoD2x: Nothing of him is left for the next one in the slot
 	gsc_teams_onClientDisconnect(clientNum);
+	playercolor_onClientDisconnect(clientNum);
 	server_data_onClientDisconnect(clientNum);
 	// CoD2x: End
 }

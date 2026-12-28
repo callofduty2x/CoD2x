@@ -14,6 +14,8 @@ void gsc_player_getViewOrigin(scr_entref_t ref);
 void gsc_player_getStance(scr_entref_t ref);
 void gsc_player_isUsingTurret(scr_entref_t ref);
 void gsc_player_getPing(scr_entref_t ref);
+void gsc_player_setPlayerColor(scr_entref_t ref);
+void gsc_player_getPlayerColor(scr_entref_t ref);
 void gsc_player_stripColorCodes();
 
 void gsc_player_kick();

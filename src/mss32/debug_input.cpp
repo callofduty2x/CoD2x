@@ -5,8 +5,8 @@
  * They are normal console commands - type them in the console or send them through the control pipe
  * (debug_pipe.cpp, tools/game_pipe.py). Nothing focuses the window or sends Windows input:
  *
- *   players                          players with id, team, health, distance, state, match color (index sent by the server,
- *                                    see playercolor.h) and name
+ *   players                          players with id, team, health, distance, state, player color (rrggbb sent by the server
+ *                                    for you and your mates, see playercolor.h) and name
  *   bones <id|name>                  which body parts / bones of the player can be aimed at
  *   headpoint <id|name>              the head info point of the player (drawing.cpp): world, screen (640x480 units from
  *                                    the center) and its distance in front of the camera
@@ -47,7 +47,7 @@
 #include "debug_pipe.h"
 #include "charset.h"
 #include "menu_list.h"
-#include "../shared/playercolor.h"
+#include "teamcolor.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_math.h"
@@ -367,7 +367,7 @@ static void debug_input_cmdPlayers() {
     static const char* teams[TEAM_NUM_TEAMS] = { "free", "axis", "allies", "spectator" };
     bool playing = cg.snap->ps.clientNum == cg.clientNum && !(cg.snap->ps.pm_flags & PMF_SPECTATING);
 
-    Com_Printf(" id  team       hp  dist  state    color  name\n");
+    Com_Printf(" id  team       hp  dist  state    color   name\n");
     for (int i = 0; i < MAX_CLIENTS; i++) {
         clientInfo_t* ci = &clientInfo[i];
         if (!ci->infoValid) {
@@ -395,21 +395,10 @@ static void debug_input_cmdPlayers() {
             snprintf(dist, sizeof(dist), "%d", (int)VectorLength(d));
         }
 
-        char color[16] = "-";
-        int colorIndex = PLAYERCOLOR_NONE;
-        if (i == cg.snap->ps.clientNum) { // you or the player you follow, not in the snapshot
-            colorIndex = playercolor_unpack(cg.snap->ps.playerColor);
-        } else if (inSnapshot) {
-            colorIndex = playercolor_unpack(cent->currentState.playerColor);
-        }
-        if (colorIndex != PLAYERCOLOR_NONE) {
-            snprintf(color, sizeof(color), "%d", colorIndex);
-        }
-
         char name[64];
         debug_input_cleanText(ci->name, name, sizeof(name), false);
         const char* team = (ci->team >= 0 && ci->team < TEAM_NUM_TEAMS) ? teams[ci->team] : "?";
-        Com_Printf("%3d  %-9s %4s %5s  %-7s  %-5s  %s%s\n", i, team, hp, dist, state, color, name, self ? "  (you)" : "");
+        Com_Printf("%3d  %-9s %4s %5s  %-7s  %-6s  %s%s\n", i, team, hp, dist, state, teamcolor_getPlayerText(i).c_str(), name, self ? "  (you)" : "");
     }
 }
 
