@@ -57,7 +57,6 @@
 #define DEMO_MENU_RENAME        "cod2x_demos_rename"
 
 #define K_ENTER                 13
-#define K_ESCAPE                27
 #define K_UPARROW               154
 #define K_DOWNARROW             155
 #define K_F5                    171

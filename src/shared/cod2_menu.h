@@ -243,6 +243,7 @@ static_assert(sizeof(keywordHash_t) == 0xc, "keywordHash_t");
 // Keys of the menus
 // ======================================================================================================
 
+#define K_ESCAPE                    27
 #define K_LEFTARROW                 156
 #define K_RIGHTARROW                157
 #define K_DEL                       162

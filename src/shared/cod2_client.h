@@ -16,6 +16,7 @@
 #define cl_serverId                   (*((int*)0x0098fdf8)) // sv_serverid of the gamestate, sent in every packet to the server
 #define clc_serverCommandSequence     (*((int*)0x0062a124)) // number of the last command received from the server
 #define clc_serverCommands            ((char (*)[1024])0x0062a12c) // [128] received commands, index = sequence & 127
+#define cl_recording                  (*((int*)0x0064a16c)) // a demo is being recorded
 #define demo_isPlaying                (*((int*)0x0064a170))
 #define sv_cheats                     (*((dvar_t**)0x00c5c5cc))
 
@@ -209,7 +210,14 @@ typedef struct
 
 	refdef_t refdef;
 	vec3_t refdefViewAngles;
-	int padding2[3582];
+	int padding2[2314];
+	char objectiveText[1024]; // objective of the player (GSC setClientCvar("cg_objectiveText", ...)), a localized message, "" = none
+	int padding2a[462];
+	int showScores; // the scoreboard is on the screen (+scores)
+	int scoreFadeTime; // cg.time when it was closed, it fades out
+	int scoreboardScroll; // first shown item of the scoreboard (a heading or a row), moved by the keys (page up / down, mouse wheel)
+	int scoreboardOverflow; // the last scoreboard did not fit, only then the keys scroll it down
+	int padding2b[546];
 	int crosshairClientNum;
 	int crosshairClientTime;
 	int padding3[3];
@@ -229,10 +237,76 @@ static_assert(offsetof(cg_t, zoomTransition) == 0x0110);
 static_assert(offsetof(cg_t, predictedPlayerState) == 0x025bc4);
 static_assert(offsetof(cg_t, bPositionToADS) == 0x028494);
 static_assert(offsetof(cg_t, refdef) == 0x028570);
+static_assert(offsetof(cg_t, objectiveText) == 0x02a9fc);
+static_assert(offsetof(cg_t, showScores) == 0x02b534);
+static_assert(offsetof(cg_t, scoreFadeTime) == 0x02b538);
+static_assert(offsetof(cg_t, scoreboardScroll) == 0x02b53c);
+static_assert(offsetof(cg_t, scoreboardOverflow) == 0x02b540);
 static_assert(offsetof(cg_t, kick_angles) == 0x02c098);
 static_assert(offsetof(cg_t, compassWeaponFireEndTime) == 0x02c5d8);
 static_assert(offsetof(cg_t, padding1) == 0x02ccd8);
 
+typedef void* materialHandle_t;
+typedef void* fontHandle_t;
+
+#define CHAT_MESSAGE_SIZE 271 // a line of the chat with its color codes
+
+// Materials and fonts registered by cgame (CG_Init, CG_RegisterGraphics)
+typedef struct
+{
+	materialHandle_t* whiteMaterial; // "white"
+	byte padding1[8];
+	materialHandle_t* chatBackgroundShader;
+	byte padding2[20];
+	materialHandle_t* lagometerMaterial; // "lagometer"
+	byte padding3[548];
+	materialHandle_t* shaderObjective; // yellow star icon
+	materialHandle_t* shaderObjectiveFriendly; // green friendly arrow icon
+	materialHandle_t* shaderObjectiveFriendlyChat; // red exclamation mark icon
+	byte padding4[8];
+	fontHandle_t* smallDevFont; // "fonts/smallDevFont"
+	fontHandle_t* bigDevFont; // "fonts/bigDevFont", font of the developer texts (CG_DrawBigDevString)
+} cgMedia_t;
+
+// Data of cgame that are kept for the whole map, not only for a snapshot (CG_Init clears them)
+typedef struct
+{
+	byte padding1[139296];
+	int localServer; // the server runs in this process
+	char gametype[32]; // "sd"
+	char szHostName[256]; // sv_hostname
+	byte padding2[4];
+	char mapname[64]; // "maps/mp/mp_toujane.bsp"
+	byte padding3[20852];
+	char chatMessages[8][CHAT_MESSAGE_SIZE]; // ring buffer of cg_chatHeight lines
+	int chatRingTimestamps[8]; // cg.time when the line was added
+	int chatRingWriteIndex;
+	int chatRingReadIndex;
+	cgMedia_t media;
+	byte padding4[1412];
+	float menu_hud_compass_w; // size and position of the compass
+	float menu_hud_compass_h;
+	float menu_hud_compass_y;
+	byte padding5[9664];
+} cgs_t;
+static_assert(sizeof(cgs_t) == 0x2a954);
+static_assert(offsetof(cgs_t, localServer) == 0x22020);
+static_assert(offsetof(cgs_t, gametype) == 0x22024);
+static_assert(offsetof(cgs_t, szHostName) == 0x22044);
+static_assert(offsetof(cgs_t, mapname) == 0x22148);
+static_assert(offsetof(cgs_t, chatMessages) == 0x272fc);
+static_assert(offsetof(cgs_t, chatRingTimestamps) == 0x27b74);
+static_assert(offsetof(cgs_t, chatRingWriteIndex) == 0x27b94);
+static_assert(offsetof(cgs_t, chatRingReadIndex) == 0x27b98);
+static_assert(offsetof(cgs_t, media.whiteMaterial) == 0x27b9c);
+static_assert(offsetof(cgs_t, media.chatBackgroundShader) == 0x27ba8);
+static_assert(offsetof(cgs_t, media.lagometerMaterial) == 0x27bc0);
+static_assert(offsetof(cgs_t, media.shaderObjective) == 0x27de8);
+static_assert(offsetof(cgs_t, media.bigDevFont) == 0x27e00);
+static_assert(offsetof(cgs_t, menu_hud_compass_h) == 0x2838c);
+static_assert(offsetof(cgs_t, menu_hud_compass_y) == 0x28390);
+
+#define cgs (*((cgs_t*)0x014c3700))
 
 
 // Adds a debug text drawn in the world by the local client (does nothing when the renderer is not initialized - dedicated server).
@@ -583,9 +657,6 @@ static_assert(sizeof(lagometer_t) == 0x608, "sizeof(lagometer_t)");
 #define cg_drawLagometer            (*((dvar_t**)0x0166bb7c))           // bool
 #define cg_nopredict                (*((dvar_t**)0x0166bafc))           // bool
 #define cg_synchronousClients       (*((dvar_t**)0x0166bb08))           // bool, dvar g_synchronousClients of the server
-#define cgs_localServer             (*((int*)0x014e5720))               // cgs.localServer, the server runs in this process
-#define cgs_media_whiteMaterial     (*((void**)0x014eb29c))             // cgs.media.whiteMaterial, "white"
-#define cgs_media_lagometerMaterial (*((void**)0x014eb2c0))             // cgs.media.lagometerMaterial, "lagometer"
 
 // Colors of the engine (q_shared.c)
 #define colorRed                    ((float*)0x0059cf68)

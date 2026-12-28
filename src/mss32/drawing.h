@@ -4,12 +4,10 @@
 #include <stdint.h>
 
 #include "../shared/assembly.h"
+#include "../shared/cod2_client.h"
 #include "../shared/cod2_definitions.h"
 #include "hook.h"
 
-
-typedef void* materialHandle_t;
-typedef void* fontHandle_t;
 
 // Glyph of a font of the renderer (24 bytes, the font file without the header)
 struct fontGlyph_t {
@@ -61,16 +59,11 @@ extern vec4_t colBlue;
 #define fontBig			        *((fontHandle_t**)0x01979110)
 #define fontConsole		        *((fontHandle_t**)0x01979118)
 #define fontExtraBig            *((fontHandle_t**)0x01979124)
-#define bigDevFont              *((fontHandle_t**)0x014eb500)   // cgs.media.bigDevFont, font of the developer texts (CG_DrawBigDevString)
 
 #define shaderWhite             *((materialHandle_t**)0x00966bfc)
 #define shaderConsole           *((materialHandle_t**)0x00966c00)
 #define cls_consoleFont         *((fontHandle_t**)0x00966c04) // console font of the language, CL_InitRenderer
 #define shaderCursor            *((materialHandle_t**)0x00d5290c)
-
-#define shaderObjective                 *((materialHandle_t**)0x014eb4e8)   // yellow star icon
-#define shaderObjectiveFriendly         *((materialHandle_t**)0x014eb4ec)   // green friendly arrow icon
-#define shaderObjectiveFriendlyChat     *((materialHandle_t**)0x014eb4f0)   // red exclamation mark icon
 
 
 // Edge relative placement values for rect->h_align and rect->v_align
@@ -265,7 +258,7 @@ inline int CG_DrawDevString(float y, const float* color, int align, int style, c
 inline int CG_DrawBigDevString(float x, float y, const char* text, float alpha, int align) {
     vec4_t color = { 1.0f, 1.0f, 1.0f, alpha };
     (void)x;
-    return CG_DrawDevString(y, color, align, 0, text, bigDevFont);
+    return CG_DrawDevString(y, color, align, 0, text, cgs.media.bigDevFont);
 }
 
 void drawing_getMenuCursor(float* x, float* y);

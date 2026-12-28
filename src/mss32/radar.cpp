@@ -346,11 +346,11 @@ void radar_draw()
 
         materialHandle_t* shader;
         if (obj.icon <= 0) {
-            shader = shaderObjective;
+            shader = cgs.media.shaderObjective;
         } else {
             char buffer[0x40];
             if (!CG_GetShaderConfigString(obj.icon, buffer, sizeof(buffer) - 1))
-                shader = shaderObjective;
+                shader = cgs.media.shaderObjective;
             else
                 shader = CG_RegisterMaterialNoMip(buffer, MATERIAL_TYPE_DEFAULT);
         }

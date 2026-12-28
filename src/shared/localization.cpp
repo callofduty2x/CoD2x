@@ -196,7 +196,7 @@ static bool localization_appendEntity(localization_message_t* msg, unsigned int 
     if (!ent->client)
         return localization_error(param, "Entity is not a player");
 
-    return localization_appendPlayerName(msg, param, ((gclient_t*)ent->client)->name);
+    return localization_appendPlayerName(msg, param, ent->client->name);
 }
 
 // True if the text is exactly the name of a client: connecting, connected, or disconnecting (the script callback
@@ -207,7 +207,7 @@ static bool localization_isPlayerName(const char* text)
         return false;
 
     for (int i = 0; i < sv_maxclients->value.integer; i++) {
-        const gclient_t* client = (const gclient_t*)g_entities[i].client;
+        const gclient_t* client = g_entities[i].client;
         if (client && client->connected && strcmp(client->name, text) == 0)
             return true;
     }

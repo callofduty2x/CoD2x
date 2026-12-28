@@ -715,24 +715,24 @@ static void lagometer_drawGraph(float ax, float ay, float aw, float ah)
             if (v > 0) {
                 if (v > frameRange) v = frameRange;
                 v = lagometer_getBarPixels(v);
-                R_AddCmdDrawStretchPic(cx, frameMid - v, columnWidth, v, 0, 0, 0, 0, colorYellow, cgs_media_whiteMaterial);
+                R_AddCmdDrawStretchPic(cx, frameMid - v, columnWidth, v, 0, 0, 0, 0, colorYellow, cgs.media.whiteMaterial);
             } else if (v < 0) {
                 v = -v;
                 if (v > frameRange) v = frameRange;
                 v = lagometer_getBarPixels(v);
-                R_AddCmdDrawStretchPic(cx, frameMid, columnWidth, v, 0, 0, 0, 0, colorBlue, cgs_media_whiteMaterial);
+                R_AddCmdDrawStretchPic(cx, frameMid, columnWidth, v, 0, 0, 0, 0, colorBlue, cgs.media.whiteMaterial);
             }
         }
 
         // snapshot latency / drop graph
         if (slice->snapState == LAGOMETER_SNAP_DROPPED) {
-            R_AddCmdDrawStretchPic(cx, y + h - pingRange, columnWidth, pingRange, 0, 0, 0, 0, colorRed, cgs_media_whiteMaterial);
+            R_AddCmdDrawStretchPic(cx, y + h - pingRange, columnWidth, pingRange, 0, 0, 0, 0, colorRed, cgs.media.whiteMaterial);
         } else if (slice->snapState != LAGOMETER_SNAP_NONE && slice->ping > 0) {
             v = slice->ping * pingScale;
             if (v > pingRange) v = pingRange;
             v = lagometer_getBarPixels(v);
             R_AddCmdDrawStretchPic(cx, bottom - v, columnWidth, v, 0, 0, 0, 0,
-                slice->snapState == LAGOMETER_SNAP_RATE_DELAYED ? colorYellow : colorGreen, cgs_media_whiteMaterial);
+                slice->snapState == LAGOMETER_SNAP_RATE_DELAYED ? colorYellow : colorGreen, cgs.media.whiteMaterial);
         }
     }
 }
@@ -798,7 +798,7 @@ static void CG_DrawLagometer(void)
 {
     float ax, ay, aw, ah;
 
-    if (!cg_drawLagometer->value.boolean || cgs_localServer) {
+    if (!cg_drawLagometer->value.boolean || cgs.localServer) {
         CG_DrawDisconnect();
         return;
     }
@@ -811,7 +811,7 @@ static void CG_DrawLagometer(void)
     aw = 48.0;
     ah = 48.0;
 
-    UI_DrawHandlePic(ax, ay, aw, ah, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, NULL, cgs_media_lagometerMaterial);
+    UI_DrawHandlePic(ax, ay, aw, ah, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, NULL, cgs.media.lagometerMaterial);
 
     // CoD2x: both rows are drawn on one time axis, from own samples
     lagometer_drawGraph(ax, ay, aw, ah);
@@ -836,13 +836,13 @@ static void CG_DrawLagometer(void)
             if (v > range) {
                 v = range;
             }
-            CL_DrawStretchPic(ax + aw - a, mid - v, 1, v, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, 0, 0, 0, 0, colorYellow, cgs_media_whiteMaterial);
+            CL_DrawStretchPic(ax + aw - a, mid - v, 1, v, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, 0, 0, 0, 0, colorYellow, cgs.media.whiteMaterial);
         } else if (v < 0) {
             v = -v;
             if (v > range) {
                 v = range;
             }
-            CL_DrawStretchPic(ax + aw - a, mid, 1, v, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, 0, 0, 0, 0, colorBlue, cgs_media_whiteMaterial);
+            CL_DrawStretchPic(ax + aw - a, mid, 1, v, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, 0, 0, 0, 0, colorBlue, cgs.media.whiteMaterial);
         }
     }
 
@@ -863,10 +863,10 @@ static void CG_DrawLagometer(void)
             if (v > range) {
                 v = range;
             }
-            CL_DrawStretchPic(ax + aw - a, ay + ah - v, 1, v, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, 0, 0, 0, 0, color, cgs_media_whiteMaterial);
+            CL_DrawStretchPic(ax + aw - a, ay + ah - v, 1, v, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, 0, 0, 0, 0, color, cgs.media.whiteMaterial);
         } else if (v < 0) {
             // RED for dropped snapshots
-            CL_DrawStretchPic(ax + aw - a, ay + ah - range, 1, range, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, 0, 0, 0, 0, colorRed, cgs_media_whiteMaterial);
+            CL_DrawStretchPic(ax + aw - a, ay + ah - range, 1, range, HORIZONTAL_ALIGN_RIGHT, VERTICAL_ALIGN_BOTTOM, 0, 0, 0, 0, colorRed, cgs.media.whiteMaterial);
         }
     }
     */
@@ -1004,7 +1004,7 @@ void lagometer_frame() {
 
     if (lagometer_canDiagnose(now)) {
         // The cause of a drop is searched only while the text is drawn
-        bool details = cg_drawLagometer->value.boolean && cg_drawLagometerInfo->value.boolean && !cgs_localServer;
+        bool details = cg_drawLagometer->value.boolean && cg_drawLagometerInfo->value.boolean && !cgs.localServer;
         if (details) {
             system_load_keepAlive();
             lagometer_updateDrops(now);

@@ -288,7 +288,7 @@ typedef struct gentity_s
 {
 	entityState_t s;
 	entityShared_t r;
-	void *client;
+	struct gclient_s *client;	// cod2_player.h, NULL = not a player
 	void *pTurretInfo;
 	byte physicsObject;
 	byte takedamage;

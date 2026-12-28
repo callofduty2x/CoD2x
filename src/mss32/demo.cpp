@@ -14,8 +14,6 @@
 #include "drawing.h"
 
 
-#define cl_recording (*(int*)0x0064a16c)
-
 dvar_t*        cl_demoAutoRecordName;
 dvar_t*        cl_demoAutoRecordUploadUrl;
 dvar_t*        cl_demoAutoRecordUploadTimeout;

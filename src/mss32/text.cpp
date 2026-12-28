@@ -106,21 +106,11 @@ static bool text_literal = false;
 
 #define cg_gameMessageWidth            (*((dvar_t**)0x0166ba9c))
 #define cg_hudCompassSize              (*((dvar_t**)0x0166bb34))
-#define menu_hud_compass_y             (*((float*)0x014eba90))
-#define menu_hud_compass_h             (*((float*)0x014eba8c))
-#define cg_showScores                  (*((int32_t*)0x015195b4))
-#define cg_scoreFadeTime               (*((int32_t*)0x015195b8))
 
 #define cg_chatHeightDvar              (*((dvar_t**)0x014c3684))
 #define cg_hudChatPositionDvar         (*((dvar_t**)0x014c362c))
 #define cg_chatSayFadeTimeDvar         (*((dvar_t**)0x0166bb40))
 #define cg_subtitleCharHeight          (*((dvar_t**)0x0166bb88))
-#define cg_chatMessagesBase            ((char*)0x014ea9fc)
-#define cg_chatRingTimestamps          ((int32_t*)0x014eb274)
-#define cg_chatRingWriteIndex          (*((int32_t*)0x014eb294))
-#define cg_chatRingReadIndex           (*((int32_t*)0x014eb298))
-#define cg_chatBackgroundShader        (*((void**)0x014eb2a8))
-#define CHAT_MESSAGE_SIZE              271
 
 // Renderer functions, copied by the engine into the table gfx_funcs (0x0068a1e8) after the renderer is loaded
 typedef void  (__cdecl *R_AddCmdDrawStretchPic_t)(float x, float y, float w, float h, float s0, float t0, float s1, float t1, const float* color, void* material);
@@ -1915,11 +1905,11 @@ void CG_Obituary_Win32()
  */
 void CG_DrawGameMessages()
 {
-    int32_t y = (int32_t)floorf(menu_hud_compass_y - (cg_hudCompassSize->value.decimal - 1.0f) * menu_hud_compass_h + 12.0f + 0.5f);
+    int32_t y = (int32_t)floorf(cgs.menu_hud_compass_y - (cg_hudCompassSize->value.decimal - 1.0f) * cgs.menu_hud_compass_h + 12.0f + 0.5f);
 
     float alpha = 1.0f;
-    if (cg_showScores) {
-        const float* color = CG_FadeColor(cg_scoreFadeTime, 100, 100);
+    if (cg.showScores) {
+        const float* color = CG_FadeColor(cg.scoreFadeTime, 100, 100);
         if (!color)
             return;
         alpha = color[3];
@@ -2059,8 +2049,8 @@ void CG_AddToTeamChat(const char* str)
 
     int32_t chatHeight = cg_chatHeightDvar->value.integer;
     if (!chatHeight || cg_chatSayFadeTimeDvar->value.integer <= 0) {
-        cg_chatRingReadIndex = 0;
-        cg_chatRingWriteIndex = 0;
+        cgs.chatRingReadIndex = 0;
+        cgs.chatRingWriteIndex = 0;
         return;
     }
 
@@ -2072,7 +2062,7 @@ void CG_AddToTeamChat(const char* str)
     chatCodes_t lastSpaceCodes = codes; // the codes at lastSpace, the text behind it is read again on wrap
     // CoD2x: End
 
-    char* p = cg_chatMessagesBase + CHAT_MESSAGE_SIZE * (cg_chatRingWriteIndex % chatHeight);
+    char* p = cgs.chatMessages[cgs.chatRingWriteIndex % chatHeight];
     *p = '\0';
 
     // CoD2x: codes do not count into the line length, so a line full of codes could overflow the message
@@ -2092,9 +2082,9 @@ void CG_AddToTeamChat(const char* str)
             *p = '\0';
             len = 0;
 
-            cg_chatRingTimestamps[cg_chatRingWriteIndex % chatHeight] = cg.time;
-            cg_chatRingWriteIndex++;
-            p = cg_chatMessagesBase + CHAT_MESSAGE_SIZE * (cg_chatRingWriteIndex % chatHeight);
+            cgs.chatRingTimestamps[cgs.chatRingWriteIndex % chatHeight] = cg.time;
+            cgs.chatRingWriteIndex++;
+            p = cgs.chatMessages[cgs.chatRingWriteIndex % chatHeight];
 
             // CoD2x: a wrapped line continues with all codes
             /*
@@ -2154,10 +2144,10 @@ void CG_AddToTeamChat(const char* str)
     }
 
     *p = '\0';
-    cg_chatRingTimestamps[cg_chatRingWriteIndex % chatHeight] = cg.time;
-    cg_chatRingWriteIndex++;
-    if (cg_chatRingWriteIndex - cg_chatRingReadIndex > chatHeight)
-        cg_chatRingReadIndex = cg_chatRingWriteIndex - chatHeight;
+    cgs.chatRingTimestamps[cgs.chatRingWriteIndex % chatHeight] = cg.time;
+    cgs.chatRingWriteIndex++;
+    if (cgs.chatRingWriteIndex - cgs.chatRingReadIndex > chatHeight)
+        cgs.chatRingReadIndex = cgs.chatRingWriteIndex - chatHeight;
 }
 
 // 004d0e10    void CG_AddToTeamChat(char* str @ ecx)
@@ -2179,19 +2169,19 @@ void CG_DrawChatMessages()
     int32_t chatX = (int32_t)cg_hudChatPositionDvar->value.vec2[0];
     int32_t chatY = (int32_t)cg_hudChatPositionDvar->value.vec2[1];
 
-    if (cg_chatRingReadIndex == cg_chatRingWriteIndex)
+    if (cgs.chatRingReadIndex == cgs.chatRingWriteIndex)
         return;
 
-    if (cg.time - cg_chatRingTimestamps[cg_chatRingReadIndex % chatHeight] > cg_chatSayFadeTimeDvar->value.integer)
-        cg_chatRingReadIndex++;
+    if (cg.time - cgs.chatRingTimestamps[cgs.chatRingReadIndex % chatHeight] > cg_chatSayFadeTimeDvar->value.integer)
+        cgs.chatRingReadIndex++;
 
     const float scale = 0.20833333f; // 10 / 48, line height 10
     fontHandle_t* font = UI_GetFontHandle(0, scale); // inlined in vanilla
 
-    for (int32_t i = cg_chatRingWriteIndex - 1; i >= cg_chatRingReadIndex; i--)
+    for (int32_t i = cgs.chatRingWriteIndex - 1; i >= cgs.chatRingReadIndex; i--)
     {
         int32_t slot = i % chatHeight;
-        float fade = (float)cg_chatSayFadeTimeDvar->value.integer - (float)(cg.time - cg_chatRingTimestamps[slot]);
+        float fade = (float)cg_chatSayFadeTimeDvar->value.integer - (float)(cg.time - cgs.chatRingTimestamps[slot]);
         float alpha = 1.0f;
         if (fade <= 200.0f) {
             alpha = fade * 0.005f;
@@ -2199,8 +2189,8 @@ void CG_DrawChatMessages()
                 continue;
         }
 
-        const char* text = cg_chatMessagesBase + CHAT_MESSAGE_SIZE * slot;
-        float y = (float)(chatY + (i - cg_chatRingWriteIndex) * 10);
+        const char* text = cgs.chatMessages[slot];
+        float y = (float)(chatY + (i - cgs.chatRingWriteIndex) * 10);
 
         // The background has the color of the code the line starts with
         vec4_t color = { 1.0f, 1.0f, 1.0f, 1.0f };
@@ -2221,8 +2211,8 @@ void CG_DrawChatMessages()
         float width = (float)(UI_TextWidth(text, 0, font, scale) + 24);
         // CoD2x: the background moves with the text (cg_hudChatPosition), vanilla draws it from the left side of the screen
         // also when the chat is moved to the right. The default position (x 5) is the same.
-        //UI_DrawHandlePic(0.0f, y, width, 10.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, color, cg_chatBackgroundShader);
-        UI_DrawHandlePic((float)(chatX - 5), y, width, 10.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, color, cg_chatBackgroundShader);
+        //UI_DrawHandlePic(0.0f, y, width, 10.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, color, cgs.media.chatBackgroundShader);
+        UI_DrawHandlePic((float)(chatX - 5), y, width, 10.0f, HORIZONTAL_ALIGN_LEFT, VERTICAL_ALIGN_TOP, color, cgs.media.chatBackgroundShader);
         // CoD2x: End
 
         vec4_t textColor = { 1.0f, 1.0f, 1.0f, alpha };
