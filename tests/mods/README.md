@@ -116,6 +116,19 @@ match data are `tools/match_server/matches/<id>.json` (`5v5`: two maps, two team
 API lets a test serve other match data, answer with errors or late, and read what the game uploaded (`match_control`).
 The same server works for manual testing; the uploads of the game are printed and saved (see its `--help`).
 
+## Unit tests (no game)
+
+Code without the engine is tested directly in C++, `tests/unit/test_<name>.cpp`. The runner builds it with the sources it
+tests and runs it, in a few seconds, on Windows and Linux:
+
+```
+python tests/test_data_delta.py    exit 0 = passed, 1 = a check failed, 2 = not built or crashed
+```
+
+`test_data_delta` - the changes of the texts the server sends to the clients (`src/shared/data_delta.cpp`, used by the
+scoreboard and the context menu) and their escaping: exact deltas, all lengths, names with UTF-8 letters and colors, random
+edits, wrong deltas. What can be changed after a release, so older clients, servers and demos still work, is in `src/shared/server_data.cpp`.
+
 ## test_gsc
 
 The GSC functions of CoD2x that need no client, on a dedicated server, run automatically:

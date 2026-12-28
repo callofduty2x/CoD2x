@@ -15,6 +15,7 @@
 #include "cod2_math.h"
 #include "cod2_server.h"
 #include "server.h"
+#include "server_data.h"
 #include "match.h"
 #include "http_client.h"
 
@@ -285,6 +286,19 @@ gentity_t* GScr_Obituary_G_TempEntity(const float* origin, int event)
 }
 
 
+// 004fe890    void ClientDisconnect(int32_t clientNum)
+// Hooked in SV_FreeClient (Linux 0808e1ea), the only place that calls it: a client left, his slot can have another one in the same frame.
+static void ClientDisconnect(int clientNum)
+{
+	// Call the original function (runs CodeCallback_PlayerDisconnect of the scripts)
+	ASM_CALL(RETURN_VOID, ADDR(0x004fe890, 0x080f94ce), 1, PUSH(clientNum));
+
+	// CoD2x: Nothing of him is left for the next one in the slot
+	server_data_onClientDisconnect(clientNum);
+	// CoD2x: End
+}
+
+
 /** Called every frame on frame start. */
 void gsc_frame() {
 	gsc_player_frame();
@@ -307,6 +321,7 @@ void gsc_patch()
 	patch_call(ADDR(0x5043fa, 0x0811048c), (int)GScr_LoadGameTypeScript);
 	patch_call(ADDR(0x00507e9b, 0x08113186), (int)GScr_Obituary_G_TempEntity); // GScr_Obituary
 	gsc_hudelem_patch();
+	patch_call(ADDR(0x00453b7d, 0x0808e21b), (int)ClientDisconnect); // SV_FreeClient
 	patch_call(ADDR(0x004fc874, 0x08109572), (int)WL(Scr_ShutdownSystem_Win32, Scr_ShutdownSystem));
 
 	WL(

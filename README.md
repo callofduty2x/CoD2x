@@ -723,6 +723,7 @@ In registry, when the game runs with administrator rights, we are moving old val
     - 📁 **other** - *reversed / testing code*
 - 📁 **tests**
     - 📁 **mods** - *test mods for testing features in the game, see [tests/mods/README.md](tests/mods/README.md)*
+    - 📁 **unit** - *unit tests in C++, no game is needed*
 - 📁 **tools** - *contains external tools for coding, compiling, etc..*
 - 📁 **zip** - *zip files are generated here*
 

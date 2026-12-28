@@ -553,7 +553,8 @@ static size_t demo_info_readHeader(HANDLE file, int64_t offset, int64_t fileSize
 }
 
 /**
- * True if messages start at pos of the end of the file: a chain of headers with rising sequence numbers up to the end.
+ * True if messages start at pos of the end of the file: a chain of headers with rising sequence numbers up to the end. The message written by
+ * CoD2x (demo_writeCommands) has the same number as the next one.
  * offsets = the places of the whole messages. steps = how many more headers can be read, against files made to be slow.
  */
 static bool demo_info_isMessageChain(const std::vector<uint8_t>& data, size_t pos, int sequence, std::vector<size_t>* offsets, int* steps)
@@ -567,7 +568,7 @@ static bool demo_info_isMessageChain(const std::vector<uint8_t>& data, size_t po
         size_t left = data.size() - pos - DEMO_HEADER_SIZE;
         if (next == -1 && size == 0xffffffff)
             return left == 0 && !offsets->empty();
-        if (size < 4 || size > DEMO_MAX_MSGLEN || next <= sequence)
+        if (size < 4 || size > DEMO_MAX_MSGLEN || next < sequence)
             return false;
         // Not stopped right: the last message is not whole. A longer chain is needed, it did not lead to a known end
         if (size > left)

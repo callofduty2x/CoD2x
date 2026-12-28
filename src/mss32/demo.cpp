@@ -4,6 +4,7 @@
 #include <unordered_set>
 #include <dirent.h>
 #include <string>
+#include <vector>
 
 #include "shared.h"
 #include "../shared/cod2_dvars.h"
@@ -11,6 +12,7 @@
 #include "../shared/cod2_shared.h"
 #include "../shared/cod2_file.h"
 #include "../shared/cod2_client.h"
+#include "client_data.h"
 #include "drawing.h"
 
 
@@ -58,6 +60,75 @@ void cmd_StopRecord() {
     }
 
     ASM_CALL(RETURN_VOID, 0x0040c0c0); // stoprecord
+}
+
+static bool demo_isFirstMessage = false;    // the recording has started, but no message of the server was written yet
+
+// Console command "record", also of the automatic recording (demo_frame). It writes the gamestate, the messages follow from the first whole snapshot.
+// 0040c140    void cmd_Record()
+void cmd_Record() {
+    bool wasRecording = cl_recording;
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x0040c140);
+
+    // CoD2x: see CL_WriteDemoMessage
+    if (cl_recording && !wasRecording)
+        demo_isFirstMessage = true;
+    // CoD2x: End
+}
+
+// Writes a message of the server into the demo without its first headerBytes.
+// 0040c060    void CL_WriteDemoMessage(struct msg* msg @ ebx, int32_t headerBytes @ edi)
+static void demo_writeMessage(msg_t* msg, int32_t headerBytes) {
+    ASM_CALL(RETURN_VOID, 0x0040c060, 0, EBX(msg), EDI(headerBytes));
+}
+
+/**
+ * Writes server commands with the number 0 into the demo, as own messages before the first one of the server. The original game ignores commands
+ * with a number it already has, CoD2x reads them in CL_ParseCommandString. reliableAcknowledge = the first 4 bytes of a message, they are not packed.
+ */
+static void demo_writeCommands(const std::vector<std::string>& commands, const uint8_t* reliableAcknowledge) {
+    std::vector<uint8_t> data;
+    for (size_t i = 0; i < commands.size(); i++) {
+        data.push_back(svc_serverCommand);
+        data.insert(data.end(), 4, 0);                          // the number
+        data.insert(data.end(), commands[i].c_str(), commands[i].c_str() + commands[i].size() + 1);
+        if (data.size() < MAX_MSGLEN && i + 1 < commands.size())
+            continue;
+
+        data.push_back(svc_EOF);
+        std::vector<uint8_t> packed(4 + data.size() * 8);       // the code of a rare byte is longer than the byte
+        memcpy(packed.data(), reliableAcknowledge, 4);
+        msg_t msg = {};
+        msg.data = packed.data();
+        msg.maxsize = (int)packed.size();
+        msg.cursize = 4 + MSG_WriteBitsCompress(data.data(), packed.data() + 4, (int)data.size());
+        demo_writeMessage(&msg, 0);
+        data.clear();
+    }
+}
+
+// 0040c060    void CL_WriteDemoMessage(struct msg* msg @ ebx, int32_t headerBytes @ edi)
+static void CL_WriteDemoMessage(msg_t* msg, int32_t headerBytes) {
+    // CoD2x: the demo has no commands from before its start, so write the data of the CoD2x features the client already has
+    if (demo_isFirstMessage) {
+        demo_isFirstMessage = false;
+        demo_writeCommands(client_data_getCommands(), msg->data + headerBytes);
+    }
+    // CoD2x: End
+
+    // Call the original function
+    demo_writeMessage(msg, headerBytes);
+}
+
+static void CL_WriteDemoMessage_Win32() {
+    msg_t* msg;
+    int32_t headerBytes;
+    ASM( movr, msg, "ebx" );
+    ASM( movr, headerBytes, "edi" );
+
+    CL_WriteDemoMessage(msg, headerBytes);
 }
 
 // Called from console on command "quit"
@@ -569,6 +640,8 @@ void demo_patch() {
     patch_call(0x0041448a, (unsigned int)&MSG_ReadBitsCompress_Win32); // in CL_ParseServerMessage
 
     patch_int32(0x004346b1 + 1, (int32_t)&cmd_quit);
+    patch_int32(0x00411421 + 1, (int32_t)&cmd_Record);
+    patch_call(0x0040f45d, (unsigned int)&CL_WriteDemoMessage_Win32); // CL_PacketEvent
     patch_int32(0x00411430 + 1, (int32_t)&cmd_StopRecord);
     patch_call(0x0040cd2e, (unsigned int)&cmd_StopRecord_onDisconnect);
 }

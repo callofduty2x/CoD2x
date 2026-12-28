@@ -50,6 +50,13 @@ typedef struct
 	int bit;
 } msg_t;
 
+// Parts of a message of the server (CL_ParseServerMessage), only the ones we write
+enum svc_e
+{
+	svc_serverCommand = 4,		// int32 number, string
+	svc_EOF = 7
+};
+
 enum netsrc_e
 {
 	NS_CLIENT,
@@ -248,6 +255,12 @@ inline char* MSG_ReadString(msg_t* msg) {
 // 0043cec0    void Huff_offsetReceive(void* node @ eax, int32_t* ch, uint8_t const* fin @ edi, int32_t* offset @ ebx)
 inline void Huff_offsetReceive(void* node, int32_t* ch, const uint8_t* fin, int32_t* offset) {
     ASM_CALL(RETURN_VOID, 0x0043cec0, 1, EAX(node), PUSH(ch), EDI(fin), EBX(offset));
+}
+
+// Packs size bytes with the Huffman codes, returns the number of the written bytes. The codes have to be prepared (MSG_InitHuffman).
+// 00444000    int32_t MSG_WriteBitsCompress(uint8_t const* from @ eax, uint8_t* to @ ebx, int32_t size @ ecx)
+inline int32_t MSG_WriteBitsCompress(const uint8_t* from, uint8_t* to, int32_t size) {
+    ASM_CALL_RETURN(int32_t, 0x00444000, 0, EAX(from), EBX(to), ECX(size));
 }
 #endif
 
