@@ -156,6 +156,7 @@ bool demo_getDemoForUpload(char* demoFileNameBuffer, size_t bufferSize, char* de
         }
     }
 
+    closedir(dir);
     Com_Printf("No demo upload marker files found.\n");
 
     return false;
