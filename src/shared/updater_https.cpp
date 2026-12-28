@@ -197,7 +197,8 @@ bool updater_https_checkForUpdate(const UpdaterHttpsRequest& request) {
     bool periodic = request.periodic;
     bool downloadImages = request.downloadImages;
     std::string testResponseFile = request.testResponseFile;
-    std::thread([json, periodic, downloadImages, testResponseFile]() {
+    std::string testUrl = request.testUrl;
+    std::thread([json, periodic, downloadImages, testResponseFile, testUrl]() {
         UpdaterHttpsResult result;
         result.error = "No response";
 
@@ -221,11 +222,11 @@ bool updater_https_checkForUpdate(const UpdaterHttpsRequest& request) {
         }
 
         HttpClient client;
-        client.verifyTls = true;
+        client.verifyTls = testUrl.empty();
         client.postJson(
-            SERVER_UPDATE_HTTPS_URL,
+            testUrl.empty() ? SERVER_UPDATE_HTTPS_URL : testUrl.c_str(),
             json.c_str(),
-            [&result](const HttpClient::Response& res) {
+            [&result, &testUrl](const HttpClient::Response& res) {
                 if (res.status < 200 || res.status >= 300) {
                     result.error = "HTTP " + std::to_string(res.status);
                     logger_add("[UPDATER-HTTPS] Request rejected by endpoint (HTTP %d): %s", res.status, res.body.c_str());
@@ -240,6 +241,7 @@ bool updater_https_checkForUpdate(const UpdaterHttpsRequest& request) {
                 }
 
                 parsed.ok = true;
+                parsed.zpam.insecure = !testUrl.empty();
                 result = parsed;
                 logger_add("[UPDATER-HTTPS] available=%d version='%s' url='%s'",
                     parsed.available, parsed.version.c_str(), parsed.url.c_str());
@@ -275,9 +277,24 @@ bool updater_https_pollResult(UpdaterHttpsResult* out) {
 }
 
 
+#if DEBUG
+static bool updater_https_checkRequested = false;
+
+void updater_https_requestCheck() {
+    updater_https_checkRequested = true;
+}
+#endif
+
 bool updater_https_isPeriodicCheckDue() {
     static uint64_t nextCheck = 0;
     uint64_t now = ticks_ms();
+
+    #if DEBUG
+    if (updater_https_checkRequested) {
+        updater_https_checkRequested = false;
+        return true;
+    }
+    #endif
 
     bool due = nextCheck != 0 && now >= nextCheck;
     if (nextCheck == 0 || due) {

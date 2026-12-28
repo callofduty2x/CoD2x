@@ -1,6 +1,7 @@
 #include "iwd.h"
 #include "shared.h"
 #include "zpam.h"
+#include "install_dir.h"
 
 #if COD2X_WIN32
     #include <windows.h>
@@ -100,20 +101,48 @@ static const iwd_cod2xIwd_t iwd_cod2xLocalizedIwds[] = {
 dvar_t* com_writeConfig = NULL;
 
 
-/**
- * Deletes the files in main with the name of a CoD2x IWD (iw_CoD2x_*, localized_CoD2x_*) that are not files of this
- * version: a higher number, another test version, another name. On the Linux server all of them, it has none.
- */
-static void iwd_deleteOtherCoD2xIwds() {
-    dvar_t* fs_basePath = Dvar_GetDvarByName("fs_basepath");
-    if (!fs_basePath || !fs_basePath->value.string || fs_basePath->value.string[0] == '\0') {
-        Com_Printf("CoD2x IWD cleanup: fs_basepath not set, skipping.\n");
-        return;
-    }
+/** A file name of a CoD2x IWD of any version: iw_CoD2x_*, localized_CoD2x_* */
+static bool iwd_isCoD2xIwdName(const char* fileName) {
+    return I_strnicmp(fileName, IWD_COD2X_PREFIX, (int)strlen(IWD_COD2X_PREFIX)) == 0 ||
+           I_strnicmp(fileName, IWD_LOCALIZED_COD2X_PREFIX, (int)strlen(IWD_LOCALIZED_COD2X_PREFIX)) == 0;
+}
 
+/**
+ * Moves the CoD2x IWD files (iw_CoD2x_*, localized_CoD2x_*) to the end of a file list and returns the number of
+ * files without them. The names are allocated by the engine, it frees the whole list.
+ */
+static int iwd_hideCoD2xIwds(char** files, int numFiles) {
+    int count = 0;
+    for (int i = 0; i < numFiles; i++) {
+        if (iwd_isCoD2xIwdName(files[i]))
+            continue;
+        char* file = files[count];
+        files[count] = files[i];
+        files[i] = file;
+        count++;
+    }
+    return count;
+}
+
+#if COD2X_WIN32
+// The main folder the client writes its CoD2x IWD files into (fs_cod2xInstallPath, install_dir.h), chosen when the file
+// system starts. Kept: it is compared for every file the game opens on a pure server (FS_IwdIsPure).
+static std::string iwd_cod2xMainDir;
+
+static const std::string& iwd_getCoD2xMainDir() {
+    if (iwd_cod2xMainDir.empty()) // after a hot reload of mss32.dll
+        iwd_cod2xMainDir = install_dir_getMain();
+    return iwd_cod2xMainDir;
+}
+#endif
+
+/**
+ * Deletes the files of a main folder with the name of a CoD2x IWD (iw_CoD2x_*, localized_CoD2x_*) that are not files
+ * of this version: a higher number, another test version, another name. All of them in a folder the files are not
+ * installed in, and on the Linux server - it has none.
+ */
+static void iwd_deleteOtherCoD2xIwdsOf(const char* mainDir, bool isInstallDir) {
     const char* sep = WL("\\", "/");
-    char mainDir[MAX_OSPATH * 2] = {0};
-    snprintf(mainDir, sizeof(mainDir), "%s%smain", (const char*)fs_basePath->value.string, sep);
 
     // Testing version of an IWD: iw_CoD2x_xx_1.4.5.1-test.1.iwd  vs  iw_CoD2x_xx.iwd
     // CI builds: iw_CoD2x_xx_1.4.6.9-dev.abc1234.iwd, iw_CoD2x_xx_1.4.6.9-language.abc1234.iwd, iw_CoD2x_xx_1.4.6.9-pr.12.iwd
@@ -126,10 +155,13 @@ static void iwd_deleteOtherCoD2xIwds() {
         return true; // if it does not end with .iwd, delete it (it's a testing version)
     };
 
-    auto shouldDelete = [&isOtherTestVersion](const char* filename) -> bool {
+    auto shouldDelete = [&isOtherTestVersion, isInstallDir](const char* filename) -> bool {
         // Only consider IWD files
         const char* dot = strrchr(filename, '.');
         if (!dot || FS_FilenameCompare(dot, ".iwd") != 0) return false;
+
+        // A copy from the time the files were installed in this folder
+        if (!isInstallDir) return iwd_isCoD2xIwdName(filename);
 
         // Must start with iw_CoD2x_ or localized_CoD2x_
         const char* prefix = IWD_COD2X_PREFIX;
@@ -177,18 +209,33 @@ static void iwd_deleteOtherCoD2xIwds() {
         if (shouldDelete(name)) {
             if (remove(fullPath) == 0) {
                 Com_Printf("Deleted CoD2x IWD: %s\n", fullPath);
-            } else if (COD2X_WIN32 && I_strnicmp(name, IWD_COD2X_PREFIX, (int)strlen(IWD_COD2X_PREFIX)) == 0) {
-                // Opened by another running client of another version - harmless, Sys_ListFiles of the client loads
-                // only the iw_CoD2x files of this version
-                Com_Printf("^3Warning: Failed to delete CoD2x IWD: %s (errno=%d)\n", fullPath, errno);
-            } else {
+            } else if (COD2X_WIN32 && isInstallDir && I_strnicmp(name, IWD_COD2X_PREFIX, (int)strlen(IWD_COD2X_PREFIX)) != 0) {
                 // A localized_CoD2x file of another version could be loaded (FS_iwIwd)
                 Com_Error(ERR_FATAL, "Failed to delete CoD2x IWD: %s (errno=%d)\n", fullPath, errno);
+            } else {
+                // Harmless, the file is not loaded (Sys_ListFiles): an iw_CoD2x file opened by another running client
+                // of another version, a file of a folder that can not be written (the client loads the CoD2x IWD
+                // files only from the folder it writes them into, the server loads none)
+                Com_Printf("^3Warning: Failed to delete CoD2x IWD: %s (errno=%d)\n", fullPath, errno);
             }
         }
     }
     closedir(dir);
 
+}
+
+/**
+ * Deletes the CoD2x IWD files of other versions in the main folders of fs_basepath and fs_homepath.
+ * installDir is the folder the files of this version are in, NULL if there are none (server).
+ */
+static void iwd_deleteOtherCoD2xIwds(const char* installDir) {
+    std::string base = install_dir_getMainOf("fs_basepath");
+    std::string home = install_dir_getMainOf("fs_homepath");
+
+    if (!base.empty())
+        iwd_deleteOtherCoD2xIwdsOf(base.c_str(), installDir && FS_FilenameCompare(base.c_str(), installDir) == 0);
+    if (!home.empty() && FS_FilenameCompare(home.c_str(), base.c_str()) != 0)
+        iwd_deleteOtherCoD2xIwdsOf(home.c_str(), installDir && FS_FilenameCompare(home.c_str(), installDir) == 0);
 }
 
 
@@ -274,18 +321,17 @@ static void iwd_writeEmbeddedFile(const char* out_path, const unsigned char* sta
 }
 
 /**
- * Path of a CoD2x IWD file in the main folder, false if fs_basepath is not set
+ * Path of a CoD2x IWD file in the main folder the client writes them into, false if fs_basepath is not set
  *   path/main/iw_CoD2x_01.iwd
  *   path/main/iw_CoD2x_01_1.4.5.1-test.1.iwd - for test versions, file will be deleted
  */
 static bool iwd_getCoD2xIwdPath(const char* iwdFileName, char* path, size_t size) {
-    dvar_t* fs_basePath = Dvar_GetDvarByName("fs_basepath"); // installation directory of the game
-    if (!fs_basePath || !fs_basePath->value.string || fs_basePath->value.string[0] == '\0')
+    const std::string& mainDir = iwd_getCoD2xMainDir();
+    if (mainDir.empty())
         return false;
 
-    const char* pathSeparator = WL("\\", "/");
     const char* testVersion = APP_VERSION_IS_TEST ? "_" APP_VERSION : "";
-    snprintf(path, size, "%s%smain%s%s%s.iwd", (const char*)fs_basePath->value.string, pathSeparator, pathSeparator, iwdFileName, testVersion);
+    snprintf(path, size, "%s%s%s%s.iwd", mainDir.c_str(), WL("\\", "/"), iwdFileName, testVersion);
     return true;
 }
 
@@ -300,24 +346,6 @@ static void iwd_extractCoD2xIwd(const iwd_cod2xIwd_t& iwd) {
     }
 
     iwd_writeEmbeddedFile(newFile, iwd.start, iwd.end);
-}
-
-/**
- * Moves the CoD2x IWD files (iw_CoD2x_*, localized_CoD2x_*) to the end of a file list and returns the number of
- * files without them. The names are allocated by the engine, it frees the whole list.
- */
-static int iwd_hideCoD2xIwds(char** files, int numFiles) {
-    int count = 0;
-    for (int i = 0; i < numFiles; i++) {
-        if (I_strnicmp(files[i], IWD_COD2X_PREFIX, (int)strlen(IWD_COD2X_PREFIX)) == 0 ||
-            I_strnicmp(files[i], IWD_LOCALIZED_COD2X_PREFIX, (int)strlen(IWD_LOCALIZED_COD2X_PREFIX)) == 0)
-            continue;
-        char* file = files[count];
-        files[count] = files[i];
-        files[i] = file;
-        count++;
-    }
-    return count;
 }
 
 /**
@@ -345,7 +373,7 @@ static bool iwd_isCoD2xIwdLoaded(int index) {
 }
 
 /**
- * True if the loaded IWD is a CoD2x IWD file written by this client: main/iw_CoD2x_NN.iwd in fs_basepath.
+ * True if the loaded IWD is a CoD2x IWD file written by this client: main/iw_CoD2x_NN.iwd in the folder it writes them into.
  * Not a file with that name in a mod folder or another path - those are checked by pure servers like any other IWD.
  */
 static bool iwd_isCoD2xIwd(iwd_t* iwd) {
@@ -689,6 +717,12 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
                     snprintf(reason, sizeof(reason), "CoD2x file");
                 }
             }
+            // The localized CoD2x IWD files also only from the folder the client writes them into: a copy of another
+            // version in a folder that can not be written is not loaded
+            else if (I_strnicmp(result[i], IWD_LOCALIZED_COD2X_PREFIX, strlen(IWD_LOCALIZED_COD2X_PREFIX)) == 0 &&
+                     FS_FilenameCompare(directory, iwd_getCoD2xMainDir().c_str()) != 0) {
+                snprintf(reason, sizeof(reason), "CoD2x file of another folder");
+            }
             // Is file "iw_00" - "iw_15" or starts with "localized_"
             else if (FS_iwIwd(iwIwdName, "")) {
                 allowFileToBeLoaded = true;
@@ -1012,8 +1046,10 @@ char** Sys_ListFiles_Linux(char* directory, char* extension, char* filter, int32
     char** result;
     ASM_CALL(RETURN(result), 0x080d6198, 5, PUSH(directory), PUSH(extension), PUSH(filter), PUSH(numFiles), PUSH(wantsubs));
 
-    // Load all IWD files, only the zPAM version is selected
+    // Load all IWD files, only the zPAM version is selected. The CoD2x IWD files are files of the client: one that
+    // could not be deleted (FS_RegisterDvars) is not loaded
     if (*numFiles > 0) {
+        *numFiles = iwd_hideCoD2xIwds(result, *numFiles);
         *numFiles = zpam_filterIwds(directory, result, *numFiles);
     }
 
@@ -1027,6 +1063,9 @@ char** Sys_ListFiles_Linux(char* directory, char* extension, char* filter, int32
 // Is called everytime FS system is restarted (every map change)
 void FS_RegisterDvars() {
     ASM_CALL(RETURN_VOID, ADDR(0x00425110, 0x080a2c3c));
+
+    // The zPAM version of the server is chosen again, before the folders are listed
+    zpam_fsStartup();
 
     #if COD2X_WIN32
         // Move the processed-file log of the finished FS session into 'previous' and
@@ -1057,8 +1096,11 @@ void FS_RegisterDvars() {
                 Dvar_SetInt(dedicated, 1);
 
             // The server has no CoD2x IWD files, delete the files of older versions
-            iwd_deleteOtherCoD2xIwds();
+            iwd_deleteOtherCoD2xIwds(NULL);
         #endif
+
+        // A folder chosen with fs_cod2xInstallPath has to be writable
+        install_dir_check();
     }
 
     #if COD2X_WIN32
@@ -1067,7 +1109,8 @@ void FS_RegisterDvars() {
         // again. Not a dedicated server - it does not need them and can share the folder with a running client: it
         // does not write, delete or load them (Sys_ListFiles).
         if (Dvar_GetInt("dedicated") == 0) {
-            iwd_deleteOtherCoD2xIwds();
+            iwd_cod2xMainDir = install_dir_getMain();
+            iwd_deleteOtherCoD2xIwds(iwd_cod2xMainDir.c_str());
 
             for (int i = 0; i < NUM_IW_COD2X_IWDS; i++)
                 iwd_extractCoD2xIwd(iwd_cod2xIwds[i]);
@@ -1104,6 +1147,7 @@ void iwd_frame() {
 void iwd_init() {
     com_writeConfig = Dvar_RegisterBool("com_writeConfig", true, DVAR_ARCHIVE);
 
+    install_dir_init();
     zpam_init();
 
     #if COD2X_WIN32

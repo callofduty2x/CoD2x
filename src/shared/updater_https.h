@@ -30,6 +30,7 @@ struct UpdaterHttpsRequest {
     std::string hwid2Diff;      // description of what changed in HWID2
     std::string systemInfo;     // short system info string
     std::string testResponseFile;   // test: this JSON file is the response, the master server is not asked (path relative to the game folder)
+    std::string testUrl;            // test: asked instead of the master server, without a certificate check; its zPAM files can be on a http server
     bool        downloadImages = false; // client: the pictures of the content are downloaded with the check (UpdaterContentItem::imageData)
 };
 
@@ -68,5 +69,10 @@ bool updater_https_pollResult(UpdaterHttpsResult* out);
 
 // Main thread: returns true when a running dedicated server should check for updates again.
 bool updater_https_isPeriodicCheckDue();
+
+#if DEBUG
+// Main thread: the next updater_https_isPeriodicCheckDue() returns true (command sv_updateCheck)
+void updater_https_requestCheck();
+#endif
 
 #endif // UPDATER_HTTPS_H

@@ -18,15 +18,15 @@
  * magic: the file must start with these bytes, for hosts returning a html page with status 200 (NULL = any file)
  *
  * The file is downloaded only over https from a host with a valid certificate, also after a redirect. A http url is
- * asked over https. start() with verify = false takes any url and certificate, for files of a game server.
+ * asked over https. verify = false takes any url and certificate, for files of a game server.
  */
 class HttpDownload {
   public:
     enum State { Idle, Running, Finished, Failed };
 
-    bool download(const std::string& url, const std::string& path, const char* magic) {
+    bool download(const std::string& url, const std::string& path, const char* magic, bool verify = true) {
         reset();
-        verifyTls = true;
+        verifyTls = verify;
         return run(url, path, magic);
     }
 

@@ -7,6 +7,8 @@
 
 #if COD2X_WIN32
     #include <windows.h>
+#else
+    #include <unistd.h>
 #endif
 #include <dirent.h>
 #include <sys/stat.h>
@@ -14,6 +16,7 @@
 #include <climits>
 #include <cstdio>
 #include <ctime>
+#include <map>
 #include <string>
 #include <vector>
 #include <thread>
@@ -22,11 +25,13 @@
 #include "cod2_common.h"
 #include "cod2_dvars.h"
 #include "cod2_cmd.h"
+#include "cod2_file.h"
 #include "cod2_shared.h"
 #include "cod2_server.h"
 #include "match.h"
 #include "error.h"
 #include "files.h"
+#include "install_dir.h"
 
 
 #define ZPAM_PREFIX             "zpam"
@@ -36,23 +41,36 @@
 #define ZPAM_IDLE_TIME_MS       60000                   // server must be empty for this long before switching
 #define ZPAM_CLEANUP_AGE_SEC    (7 * 24 * 60 * 60)      // old versions are kept this long for other server instances
 
+// The two groups of zPAM iwd files, one file of each is loaded
+#define ZPAM_GROUPS             2
+static const char* const zpam_prefixes[ZPAM_GROUPS] = { ZPAM_PREFIX, ZPAM_MAPS_PREFIX };
+
 // Content of main/zpam.json
 struct ZpamState {
     std::string zpam;
     std::string maps;
     std::vector<std::string> block;
-    long long updated = 0;
+    long long updated = 0;          // when the versions or the block list changed, old versions are removed 7 days later
+    long long blockUpdated = 0;     // when the block list changed: with a file in two folders the newer list is used
 };
 
 static dvar_t* sv_updateZpam = NULL;
 
 // Versions loaded by this process (other instances sharing main/ can have different ones)
-static std::string zpam_loaded;
-static std::string zpam_loadedMaps;
+static std::string zpam_loaded[ZPAM_GROUPS];
 
 // This process does not run the newest version
 static bool zpam_switchPending = false;
 static uint64_t zpam_idleSince = 0;
+
+// What is loaded is chosen once for all the main folders when the file system starts, the engine then lists
+// the folders one after the other. A file that another server instance adds in between must not change it.
+static bool zpam_selectionValid = false;
+static bool zpam_selectionManaged = false;                      // a zpam.json exists, the files are chosen
+static std::vector<std::string> zpam_selectionDirs;             // the main folders, lowest priority first
+static std::vector<std::vector<std::string>> zpam_selectionNames;   // zPAM iwd files of each folder
+static std::string zpam_selected[ZPAM_GROUPS];                  // the file to load, empty = all files of the group
+static bool zpam_selectedKept[ZPAM_GROUPS];                     // it was already passed to the engine in one folder
 
 // Background install. The result is written by the worker before Done and read by the main thread before Idle.
 enum ZpamWorkerState { ZPAM_WORKER_IDLE, ZPAM_WORKER_RUNNING, ZPAM_WORKER_DONE };
@@ -108,18 +126,38 @@ static std::string zpam_findNewest(const char* prefix, const std::vector<std::st
     return newest;
 }
 
-static std::string zpam_getMainDir() {
-    dvar_t* fs_basePath = Dvar_GetDvarByName("fs_basepath");
-    if (!fs_basePath || !fs_basePath->value.string || fs_basePath->value.string[0] == '\0')
-        return "";
-    return std::string((const char*)fs_basePath->value.string) + WL("\\", "/") + "main";
-}
-
 static std::string zpam_path(const std::string& dirPath, const std::string& name) {
     return dirPath + WL("\\", "/") + name;
 }
 
-static std::vector<std::string> zpam_listDirectory(const std::string& dirPath) {
+// The engine builds the path of a folder with its own separators, compared like the engine does
+static bool zpam_isSamePath(const std::string& a, const std::string& b) {
+    return FS_FilenameCompare(a.c_str(), b.c_str()) == 0;
+}
+
+
+// The main folders the engine loads iwd files from, in its order: a file of a later folder is found first.
+// On Windows fs_homepath is fs_basepath unless it is set, there is only one folder then.
+static std::vector<std::string> zpam_getMainDirs() {
+    std::vector<std::string> dirs;
+    for (const char* pathDvar : { "fs_cdpath", "fs_basepath", "fs_homepath" }) {
+        std::string dir = install_dir_getMainOf(pathDvar);
+        if (dir.empty())
+            continue;
+
+        bool known = false;
+        for (const std::string& other : dirs) {
+            if (zpam_isSamePath(other, dir))
+                known = true;
+        }
+        if (!known)
+            dirs.push_back(dir);
+    }
+    return dirs;
+}
+
+// zPAM iwd files of the folder
+static std::vector<std::string> zpam_listIwds(const std::string& dirPath) {
     std::vector<std::string> names;
     DIR* dir = opendir(dirPath.c_str());
     if (!dir)
@@ -127,11 +165,35 @@ static std::vector<std::string> zpam_listDirectory(const std::string& dirPath) {
 
     struct dirent* ent;
     while ((ent = readdir(dir)) != nullptr) {
-        names.push_back(ent->d_name);
+        if (zpam_isIwdName(ent->d_name))
+            names.push_back(ent->d_name);
     }
     closedir(dir);
     return names;
 }
+
+// zPAM iwd files of all the folders, a name that is in more folders only once
+static std::vector<std::string> zpam_listAllIwds(const std::vector<std::string>& dirs, std::vector<std::vector<std::string>>* namesOfDirs = NULL) {
+    std::vector<std::string> all;
+    for (const std::string& dir : dirs) {
+        std::vector<std::string> names = zpam_listIwds(dir);
+        for (const std::string& name : names) {
+            if (!zpam_isInList(name, all))
+                all.push_back(name);
+        }
+        if (namesOfDirs)
+            namesOfDirs->push_back(names);
+    }
+    return all;
+}
+
+// The folder zPAM is installed in, where the updates are written (fs_cod2xInstallPath, install_dir.h): fs_basepath/main,
+// fs_homepath/main if the game folder can not be written (the read-only game folder of a hosting). Also when the
+// admin has the zPAM in the other folder: the newest version of both is loaded.
+static std::string zpam_getZpamDir() {
+    return install_dir_getMain();
+}
+
 
 static bool zpam_readState(const std::string& dirPath, ZpamState* state) {
     std::string path = zpam_path(dirPath, ZPAM_STATE_FILE);
@@ -148,12 +210,33 @@ static bool zpam_readState(const std::string& dirPath, ZpamState* state) {
     if (json_get_str(content, "$.zpam", buf, sizeof(buf))) state->zpam = buf;
     if (json_get_str(content, "$.maps", buf, sizeof(buf))) state->maps = buf;
 
-    double updated = 0;
-    if (json_get_num(content, "$.updated", &updated)) state->updated = (long long)updated;
+    double number = 0;
+    if (json_get_num(content, "$.updated", &number)) state->updated = (long long)number;
+
+    // A file without the time of the block list: the list was written with the rest
+    state->blockUpdated = state->updated;
+    if (json_get_num(content, "$.blockUpdated", &number)) state->blockUpdated = (long long)number;
 
     json_get_str_array(content, "$.block", &state->block);
 
     return !state->zpam.empty();
+}
+
+// The state that decides what is loaded. Only the zPAM folder is written, but the other folder can have a file
+// from the time zPAM was installed there: then the block list that was written later is used, so a block the
+// master server has removed since does not stay in a file that can not be written anymore.
+// Returns false if no folder has the file, zPAM iwd files are not touched then.
+static bool zpam_readEffectiveState(const std::vector<std::string>& dirs, ZpamState* state) {
+    bool found = false;
+    for (const std::string& dir : dirs) {
+        ZpamState current;
+        if (!zpam_readState(dir, &current))
+            continue;
+        if (!found || current.blockUpdated >= state->blockUpdated)
+            *state = current;
+        found = true;
+    }
+    return found;
 }
 
 // Atomically replaces the file, so other server instances see either the old or the new one
@@ -178,7 +261,7 @@ static bool zpam_writeState(const std::string& dirPath, const ZpamState& state) 
     for (size_t i = 0; i < state.block.size(); i++) {
         fprintf(f, "%s\"%s\"", i > 0 ? "," : "", json_escape_string(state.block[i]).c_str());
     }
-    fprintf(f, "],\"updated\":%lld}\n", state.updated);
+    fprintf(f, "],\"updated\":%lld,\"blockUpdated\":%lld}\n", state.updated, state.blockUpdated);
     bool written = !ferror(f);
     if (fclose(f) != 0)
         written = false;
@@ -217,12 +300,39 @@ static std::string zpam_hashFile(const std::string& path) {
     return hex;
 }
 
+// SHA-256 of a file that is already in a main folder. The map pack has about 180 MB and every update check asks
+// for it, so the hash is kept until the file is replaced. Runs only on the background thread.
+static std::string zpam_hashInstalledFile(const std::string& path) {
+    static std::map<std::string, std::pair<std::string, std::string>> known; // path -> stamp, hash
+
+    std::string stamp = files_getStamp(path.c_str());
+    auto it = known.find(path);
+    if (it != known.end() && it->second.first == stamp)
+        return it->second.second;
+
+    std::string hash = zpam_hashFile(path);
+    known[path] = std::make_pair(stamp, hash);
+    return hash;
+}
+
+// The file of the manifest is in one of the main folders. Also the content is compared: a folder the server does
+// not write (the game folder of a hosting) can have another or a damaged file of this name and size.
+static bool zpam_isFileInstalled(const std::vector<std::string>& dirs, const ZpamManifestFile& file) {
+    for (const std::string& dir : dirs) {
+        std::string path = zpam_path(dir, file.name);
+        struct stat st;
+        if (stat(path.c_str(), &st) == 0 && (size_t)st.st_size == file.size && zpam_hashInstalledFile(path) == file.sha256)
+            return true;
+    }
+    return false;
+}
+
 // Downloads the file and verifies its size and hash. Runs on the background thread.
-static bool zpam_downloadFile(const ZpamManifestFile& file, const std::string& outputPath, std::string* error) {
+static bool zpam_downloadFile(const ZpamManifestFile& file, const std::string& outputPath, bool verifyTls, std::string* error) {
     HttpDownload download;
     std::string result;
 
-    if (!download.download(file.url, outputPath, "PK"))
+    if (!download.download(file.url, outputPath, "PK", verifyTls))
         result = file.name + ": " + download.getError();
     else if (download.getDownloaded() != file.size)
         result = file.name + ": received " + std::to_string(download.getDownloaded()) + " of " + std::to_string(file.size) + " bytes";
@@ -237,54 +347,52 @@ static bool zpam_downloadFile(const ZpamManifestFile& file, const std::string& o
     return true;
 }
 
-// Removes versions that no server instance should need anymore. Runs on the background thread.
+// Removes versions of the zPAM folder that no server instance should need anymore. Runs on the background thread.
 // Deleting can fail on Windows if another instance has the file open, it is tried again next time.
-static void zpam_cleanup(const std::string& mainDir, const ZpamState& state, const std::string& loaded, const std::string& loadedMaps) {
+static void zpam_cleanup(const std::string& zpamDir, const ZpamState& state, const std::vector<std::string>& loaded) {
     if (time(NULL) - state.updated < ZPAM_CLEANUP_AGE_SEC)
         return;
 
-    std::vector<std::string> names = zpam_listDirectory(mainDir);
+    std::vector<std::string> names = zpam_listIwds(zpamDir);
 
-    std::vector<std::string> keep;
-    keep.push_back(loaded);
-    keep.push_back(loadedMaps);
-    for (const char* prefix : { ZPAM_PREFIX, ZPAM_MAPS_PREFIX }) {
+    std::vector<std::string> keep = loaded;
+    for (const char* prefix : zpam_prefixes) {
         std::string newest = zpam_findNewest(prefix, names, state.block);
         keep.push_back(newest);
         keep.push_back(zpam_findNewest(prefix, names, state.block, zpam_parseVersion(newest.c_str(), prefix)));
     }
 
     for (const std::string& name : names) {
-        if (zpam_isIwdName(name.c_str()) && !zpam_isInList(name, keep))
-            remove(zpam_path(mainDir, name).c_str());
+        if (!zpam_isInList(name, keep))
+            remove(zpam_path(zpamDir, name).c_str());
     }
 }
 
-// Downloads the files missing in main/ next to their final name with the .part suffix
-static bool zpam_downloadMissing(const std::string& mainDir, const ZpamManifest& manifest, std::vector<const ZpamManifestFile*>* downloaded, std::string* error) {
+// Downloads the files that are in no main folder into the zPAM folder, next to their final name with the .part suffix
+static bool zpam_downloadMissing(const std::vector<std::string>& dirs, const std::string& zpamDir, const ZpamManifest& manifest,
+                                 std::vector<const ZpamManifestFile*>* downloaded, std::string* error) {
     for (const ZpamManifestFile& file : manifest.files) {
-        struct stat st;
-        if (stat(zpam_path(mainDir, file.name).c_str(), &st) == 0 && (size_t)st.st_size == file.size)
+        if (zpam_isFileInstalled(dirs, file))
             continue;
 
         logger_add("[ZPAM] Downloading %s", file.url.c_str());
-        if (!zpam_downloadFile(file, zpam_path(mainDir, file.name) + ".part", error))
+        if (!zpam_downloadFile(file, zpam_path(zpamDir, file.name) + ".part", !manifest.insecure, error))
             return false;
         downloaded->push_back(&file);
     }
     return true;
 }
 
-// Moves the downloaded files into main/. The mappack goes first, new zPAM might need new maps.
-static bool zpam_moveDownloaded(const std::string& mainDir, const std::vector<const ZpamManifestFile*>& downloaded, std::string* installed, std::string* error) {
+// Moves the downloaded files into the zPAM folder. The mappack goes first, new zPAM might need new maps.
+static bool zpam_moveDownloaded(const std::string& zpamDir, const std::vector<const ZpamManifestFile*>& downloaded, std::string* installed, std::string* error) {
     for (const char* prefix : { ZPAM_MAPS_PREFIX, ZPAM_PREFIX }) {
         for (const ZpamManifestFile* file : downloaded) {
             if (zpam_parseVersion(file->name.c_str(), prefix) < 0)
                 continue;
 
-            std::string path = zpam_path(mainDir, file->name);
+            std::string path = zpam_path(zpamDir, file->name);
             if (!zpam_replaceFile(path + ".part", path)) {
-                *error = "Failed to move " + file->name + " into main";
+                *error = "Failed to move " + file->name + " into " + zpamDir;
                 return false;
             }
             *installed += (installed->empty() ? "" : ", ") + file->name;
@@ -293,18 +401,27 @@ static bool zpam_moveDownloaded(const std::string& mainDir, const std::vector<co
     return true;
 }
 
-// Writes the state of the manifest. The file (and its time) is kept if nothing changed.
+// Writes the state of the manifest into the zPAM folder. The file (and its time) is kept if nothing changed.
 // The block list is written by zpam_saveBlock() before the install, it is only taken from the manifest
-// when the file is created. A slow install of an older manifest must not overwrite a newer block list.
-static bool zpam_saveState(const std::string& mainDir, const ZpamManifest& manifest, ZpamState* state, std::string* error) {
+// when no folder has a file yet. A slow install of an older manifest must not overwrite a newer block list.
+static bool zpam_saveState(const std::vector<std::string>& dirs, const std::string& zpamDir, const ZpamManifest& manifest, ZpamState* state, std::string* error) {
     for (const ZpamManifestFile& file : manifest.files) {
         if (zpam_parseVersion(file.name.c_str(), ZPAM_PREFIX) >= 0)      state->zpam = file.name;
         if (zpam_parseVersion(file.name.c_str(), ZPAM_MAPS_PREFIX) >= 0) state->maps = file.name;
     }
 
-    ZpamState current;
-    bool hasCurrent = zpam_readState(mainDir, &current);
-    state->block = hasCurrent ? current.block : manifest.block;
+    ZpamState current, effective;
+    bool hasCurrent = zpam_readState(zpamDir, &current);
+    if (hasCurrent) {
+        state->block = current.block;
+        state->blockUpdated = current.blockUpdated;
+    } else if (zpam_readEffectiveState(dirs, &effective)) {
+        state->block = effective.block;             // of the other folder, zPAM was installed there before
+        state->blockUpdated = effective.blockUpdated;
+    } else {
+        state->block = manifest.block;
+        state->blockUpdated = time(NULL);
+    }
 
     if (hasCurrent && current.zpam == state->zpam && current.maps == state->maps) {
         state->updated = current.updated;
@@ -312,31 +429,32 @@ static bool zpam_saveState(const std::string& mainDir, const ZpamManifest& manif
     }
 
     state->updated = time(NULL);
-    if (!zpam_writeState(mainDir, *state)) {
-        *error = "Failed to write " ZPAM_STATE_FILE;
+    if (!zpam_writeState(zpamDir, *state)) {
+        *error = "Failed to write " ZPAM_STATE_FILE " into " + zpamDir;
         return false;
     }
     return true;
 }
 
-// Installs the manifest into main/, all or nothing. Runs on the background thread.
+// Installs the manifest into the zPAM folder, all or nothing. Runs on the background thread.
 // New files are only added, so nothing changes for server instances that are already running.
-static void zpam_install(const std::string& mainDir, const ZpamManifest& manifest, const std::string& loaded, const std::string& loadedMaps, std::string* installed, std::string* error) {
-    FileLock lock = files_lockFolder(mainDir, "zpam");
+static void zpam_install(const std::vector<std::string>& dirs, const std::string& zpamDir, const ZpamManifest& manifest,
+                         const std::vector<std::string>& loaded, std::string* installed, std::string* error) {
+    FileLock lock = files_lockFolder(zpamDir, "zpam");
     if (lock == FILE_LOCK_NONE)
         return; // other server instance is installing, the result is picked up by the next check
 
     std::vector<const ZpamManifestFile*> downloaded;
-    bool ok = zpam_downloadMissing(mainDir, manifest, &downloaded, error)
-        && zpam_moveDownloaded(mainDir, downloaded, installed, error);
+    bool ok = zpam_downloadMissing(dirs, zpamDir, manifest, &downloaded, error)
+        && zpam_moveDownloaded(zpamDir, downloaded, installed, error);
 
     for (const ZpamManifestFile* file : downloaded) {
-        remove((zpam_path(mainDir, file->name) + ".part").c_str());
+        remove((zpam_path(zpamDir, file->name) + ".part").c_str());
     }
 
     ZpamState state;
-    if (ok && zpam_saveState(mainDir, manifest, &state, error))
-        zpam_cleanup(mainDir, state, loaded, loadedMaps);
+    if (ok && zpam_saveState(dirs, zpamDir, manifest, &state, error))
+        zpam_cleanup(zpamDir, state, loaded);
 
     files_unlockFolder(lock);
 }
@@ -346,31 +464,37 @@ static std::vector<std::string> zpam_sorted(std::vector<std::string> names) {
     return names;
 }
 
-// Writes the block list to zpam.json right away on the main thread, before the CoD2x update from the same
-// response is processed. A CoD2x downgrade takes effect on restart and the newer zPAM it can't run must be
-// blocked by then, even if the install of the older zPAM fails. Returns false if the list could not be written.
-// Sets 'changed' if the list was written.
-static bool zpam_saveBlock(const std::string& mainDir, const std::vector<std::string>& block, bool* changed) {
+// Writes the block list to zpam.json of the zPAM folder right away on the main thread, before the CoD2x update
+// from the same response is processed. A CoD2x downgrade takes effect on restart and the newer zPAM it can't run
+// must be blocked by then, even if the install of the older zPAM fails. Returns false if the list could not be
+// written. Sets 'changed' if the list was written.
+static bool zpam_saveBlock(const std::vector<std::string>& dirs, const std::string& zpamDir, const std::vector<std::string>& block, bool* changed) {
     *changed = false;
 
-    ZpamState state;
-    if (!zpam_readState(mainDir, &state))
-        return true; // zPAM in main is not managed yet, the first install creates the file with this list
+    ZpamState effective;
+    if (!zpam_readEffectiveState(dirs, &effective))
+        return true; // zPAM is not managed yet, the first install creates the file with this list
 
-    // The order of the list is not stable, rewriting the file would postpone the cleanup
+    // Compared with the list in use, whichever folder it is from: if it is wrong, the file of the zPAM folder
+    // is written and becomes the newer one. The order of the list is not stable, rewriting the file for the
+    // same list would postpone the cleanup.
     std::vector<std::string> sorted = zpam_sorted(block);
-    if (zpam_sorted(state.block) == sorted)
+    if (zpam_sorted(effective.block) == sorted)
         return true;
 
-    FileLock lock = files_lockFolder(mainDir, "zpam");
+    FileLock lock = files_lockFolder(zpamDir, "zpam");
     if (lock == FILE_LOCK_NONE)
         return false; // install is running (in this or other server instance), tried again on the next check
 
-    // Read again under the lock, the other instance could have changed it in the meantime
-    zpam_readState(mainDir, &state);
+    // Read again under the lock, the other instance could have changed it in the meantime. Without a file in the
+    // zPAM folder (zPAM was installed in the other folder before) it starts with the versions of the other one.
+    ZpamState state;
+    if (!zpam_readState(zpamDir, &state))
+        state = effective;
     state.block = sorted;
     state.updated = time(NULL);
-    *changed = zpam_writeState(mainDir, state);
+    state.blockUpdated = std::max<long long>(state.updated, effective.blockUpdated + 1); // newer also with a wrong clock
+    *changed = zpam_writeState(zpamDir, state);
 
     files_unlockFolder(lock);
 
@@ -413,9 +537,9 @@ static bool zpam_canAutoUpdate() {
 }
 
 std::string zpam_getInstalled() {
-    if (!zpam_loaded.empty())
-        return zpam_loaded;
-    return zpam_findNewest(ZPAM_PREFIX, zpam_listDirectory(zpam_getMainDir()), {});
+    if (!zpam_loaded[0].empty())
+        return zpam_loaded[0];
+    return zpam_findNewest(ZPAM_PREFIX, zpam_listAllIwds(zpam_getMainDirs()), {});
 }
 
 bool zpam_isUpdateCheckNeeded() {
@@ -424,17 +548,30 @@ bool zpam_isUpdateCheckNeeded() {
 
 
 // Checks if this process loads the newest not blocked versions, otherwise it switches when possible
-static void zpam_updateSwitchPending(const std::string& mainDir) {
+static void zpam_updateSwitchPending() {
+    std::vector<std::string> dirs = zpam_getMainDirs();
+
     ZpamState state;
-    if (!zpam_readState(mainDir, &state))
+    if (!zpam_readEffectiveState(dirs, &state))
         return;
 
-    std::vector<std::string> names = zpam_listDirectory(mainDir);
-    std::string newest = zpam_findNewest(ZPAM_PREFIX, names, state.block);
-    std::string newestMaps = zpam_findNewest(ZPAM_MAPS_PREFIX, names, state.block);
     // Empty if all versions are blocked, zpam_filterIwds() then keeps the files and there is nothing to switch to
-    zpam_switchPending = (!newest.empty() && !zpam_isSameName(newest, zpam_loaded))
-        || (!newestMaps.empty() && !zpam_isSameName(newestMaps, zpam_loadedMaps));
+    std::vector<std::string> names = zpam_listAllIwds(dirs);
+    zpam_switchPending = false;
+    for (int group = 0; group < ZPAM_GROUPS; group++) {
+        std::string newest = zpam_findNewest(zpam_prefixes[group], names, state.block);
+        if (!newest.empty() && !zpam_isSameName(newest, zpam_loaded[group]))
+            zpam_switchPending = true;
+    }
+}
+
+// Tells the admin where the updates go, at the start and again if it changes (the game folder became read-only)
+static void zpam_printZpamDir(const std::string& zpamDir) {
+    static std::string printed;
+    if (zpamDir.empty() || printed == zpamDir)
+        return;
+    printed = zpamDir;
+    Com_Printf("zPAM: Automatic updates are installed into %s\n", zpamDir.c_str());
 }
 
 bool zpam_applyManifest(const ZpamManifest& manifest) {
@@ -443,18 +580,20 @@ bool zpam_applyManifest(const ZpamManifest& manifest) {
         return true;
 
     // Only servers that already use zPAM are updated
-    std::string mainDir = zpam_getMainDir();
-    if (mainDir.empty() || !zpam_isUpdateCheckNeeded())
+    std::vector<std::string> dirs = zpam_getMainDirs();
+    std::string zpamDir = zpam_getZpamDir();
+    if (zpamDir.empty() || !zpam_isUpdateCheckNeeded())
         return true;
+    zpam_printZpamDir(zpamDir);
 
     // Also without www download, the server can have a version from an earlier automatic update
     bool blockChanged;
-    if (!zpam_saveBlock(mainDir, manifest.block, &blockChanged)) {
-        Com_Printf("zPAM: Failed to save blocked versions to " ZPAM_STATE_FILE ", CoD2x update postponed\n");
+    if (!zpam_saveBlock(dirs, zpamDir, manifest.block, &blockChanged)) {
+        Com_Printf("zPAM: Failed to save blocked versions to " ZPAM_STATE_FILE " in %s, CoD2x update postponed\n", zpamDir.c_str());
         return false;
     }
     if (blockChanged)
-        zpam_updateSwitchPending(mainDir);
+        zpam_updateSwitchPending();
 
     // The name from the response is used as a file name
     for (const ZpamManifestFile& file : manifest.files) {
@@ -473,16 +612,25 @@ bool zpam_applyManifest(const ZpamManifest& manifest) {
         return true;
     }
 
+    // No folder can be written: the files are managed by the admin, like the game itself
+    if (!install_dir_isWritable(zpamDir)) {
+        static std::string printed;
+        if (printed != zpamDir) {
+            printed = zpamDir;
+            Com_Printf("zPAM: The folder %s is read-only, automatic update skipped\n", zpamDir.c_str());
+        }
+        return true;
+    }
+
     int expected = ZPAM_WORKER_IDLE;
     if (!zpam_workerState.compare_exchange_strong(expected, ZPAM_WORKER_RUNNING))
         return true;
 
-    std::string loaded = zpam_loaded;
-    std::string loadedMaps = zpam_loadedMaps;
+    std::vector<std::string> loaded(zpam_loaded, zpam_loaded + ZPAM_GROUPS);
 
-    std::thread([mainDir, manifest, loaded, loadedMaps]() {
+    std::thread([dirs, zpamDir, manifest, loaded]() {
         std::string installed, error;
-        zpam_install(mainDir, manifest, loaded, loadedMaps, &installed, &error);
+        zpam_install(dirs, zpamDir, manifest, loaded, &installed, &error);
 
         zpam_workerError = error;
         zpam_workerInstalled = installed;
@@ -493,12 +641,12 @@ bool zpam_applyManifest(const ZpamManifest& manifest) {
 }
 
 
-// Picks the iwd file of one group that this process loads and hides the others
-static void zpam_selectVersion(const char* prefix, std::string& loaded, bool canSwitch,
-                               const std::vector<std::string>& names, const std::vector<std::string>& block, std::vector<bool>& hidden) {
+// Picks the iwd file of one group that this process loads, empty if there is nothing to choose from
+static std::string zpam_selectVersion(const char* prefix, std::string& loaded, bool canSwitch,
+                                      const std::vector<std::string>& names, const std::vector<std::string>& block) {
     std::string newest = zpam_findNewest(prefix, names, block);
     if (newest.empty())
-        return; // nothing to choose from
+        return "";
 
     std::string selected = newest;
     if (!loaded.empty() && !canSwitch && zpam_isInList(loaded, names))
@@ -510,17 +658,7 @@ static void zpam_selectVersion(const char* prefix, std::string& loaded, bool can
     if (!zpam_isSameName(selected, loaded))
         Com_Printf("zPAM: Loading %s\n", selected.c_str());
     loaded = selected;
-
-    for (size_t i = 0; i < names.size(); i++) {
-        if (zpam_parseVersion(names[i].c_str(), prefix) >= 0 && !zpam_isSameName(names[i], selected))
-            hidden[i] = true;
-    }
-}
-
-static void zpam_rememberNewest(const char* prefix, std::string& loaded, const std::vector<std::string>& names) {
-    std::string newest = zpam_findNewest(prefix, names, {});
-    if (!newest.empty())
-        loaded = newest;
+    return selected;
 }
 
 static bool zpam_isMatchRunning() {
@@ -545,45 +683,90 @@ std::string zpam_getDownloadUrl(const char* remoteName) {
     return std::string(ZPAM_WWW_BASE_URL "/") + remoteName;
 }
 
-int zpam_filterIwds(const char* directory, char** files, int numFiles) {
-    if (!zpam_isEnabled())
-        return numFiles;
+// Chooses the files this process loads from all the main folders together
+static void zpam_select() {
+    zpam_selectionValid = true;
+    zpam_selectionDirs = zpam_getMainDirs();
+    zpam_selectionNames.clear();
+    std::vector<std::string> names = zpam_listAllIwds(zpam_selectionDirs, &zpam_selectionNames);
 
-    // Only the main folder
-    size_t len = strlen(directory);
-    if (len < 5 || I_strnicmp(directory + len - 4, "main", 4) != 0 || (directory[len - 5] != '/' && directory[len - 5] != '\\'))
-        return numFiles;
-
-    std::vector<std::string> names(files, files + numFiles);
+    for (int group = 0; group < ZPAM_GROUPS; group++) {
+        zpam_selected[group].clear();
+        zpam_selectedKept[group] = false;
+    }
 
     // Without the state file all versions are loaded. The newest one is remembered, otherwise the
     // first install would look like an unknown version and could be switched during a match.
     ZpamState state;
-    if (!zpam_readState(directory, &state)) {
-        // fs_homepath/main of a server with the state file in fs_basepath/main, it must not change the selected version
-        ZpamState managed;
-        if (zpam_readState(zpam_getMainDir().c_str(), &managed))
-            return numFiles;
-
-        zpam_rememberNewest(ZPAM_PREFIX, zpam_loaded, names);
-        zpam_rememberNewest(ZPAM_MAPS_PREFIX, zpam_loadedMaps, names);
-        return numFiles;
+    zpam_selectionManaged = zpam_readEffectiveState(zpam_selectionDirs, &state);
+    if (!zpam_selectionManaged) {
+        for (int group = 0; group < ZPAM_GROUPS; group++) {
+            std::string newest = zpam_findNewest(zpam_prefixes[group], names, {});
+            if (!newest.empty())
+                zpam_loaded[group] = newest;
+        }
+        return;
     }
-
-    std::vector<bool> hidden(numFiles, false);
 
     // Files are listed on server start, map change and full map_restart (not on round restarts).
     // Connected players download the new version as part of the map change.
     bool canSwitch = !zpam_isMatchRunning() && zpam_canAutoUpdate();
     zpam_switchPending = false;
-    zpam_selectVersion(ZPAM_PREFIX, zpam_loaded, canSwitch, names, state.block, hidden);
-    zpam_selectVersion(ZPAM_MAPS_PREFIX, zpam_loadedMaps, canSwitch, names, state.block, hidden);
+    for (int group = 0; group < ZPAM_GROUPS; group++) {
+        zpam_selected[group] = zpam_selectVersion(zpam_prefixes[group], zpam_loaded[group], canSwitch, names, state.block);
+    }
+}
+
+void zpam_fsStartup() {
+    zpam_selectionValid = false;
+}
+
+int zpam_filterIwds(const char* directory, char** files, int numFiles) {
+    if (!zpam_isEnabled())
+        return numFiles;
+
+    if (!zpam_selectionValid)
+        zpam_select();
+
+    // Only the main folders
+    int dirIndex = -1;
+    for (size_t i = 0; i < zpam_selectionDirs.size(); i++) {
+        if (zpam_isSamePath(zpam_selectionDirs[i], directory))
+            dirIndex = (int)i;
+    }
+    if (dirIndex < 0 || !zpam_selectionManaged)
+        return numFiles;
+
+    std::vector<bool> hidden(numFiles, false);
+
+    for (int group = 0; group < ZPAM_GROUPS; group++) {
+        const std::string& selected = zpam_selected[group];
+        if (selected.empty())
+            continue; // nothing to choose from, the files are kept
+
+        // A file with the same name in more folders is loaded once, from the folder the engine prefers: the one
+        // listed last. It is also the file the server sends to the players (FS_SV_FOpenFileRead).
+        bool inLaterDir = false;
+        for (size_t i = dirIndex + 1; i < zpam_selectionNames.size(); i++) {
+            if (zpam_isInList(selected, zpam_selectionNames[i]))
+                inLaterDir = true;
+        }
+
+        for (int i = 0; i < numFiles; i++) {
+            if (zpam_parseVersion(files[i], zpam_prefixes[group]) < 0)
+                continue;
+            if (zpam_isSameName(files[i], selected) && !inLaterDir && !zpam_selectedKept[group])
+                zpam_selectedKept[group] = true;
+            else
+                hidden[i] = true;
+        }
+    }
 
     // The strings are allocated by the engine, so hidden entries are only moved to the end of the list
     int writeIndex = 0;
     for (int i = 0; i < numFiles; i++) {
         if (hidden[i]) {
-            Com_Printf("zPAM: Ignoring %s\n", names[i].c_str());
+            Com_Printf("zPAM: Ignoring %s%s%s\n", directory, WL("\\", "/"), files[i]);
             continue;
         }
         char* temp = files[writeIndex];
@@ -608,11 +791,13 @@ void zpam_frame() {
         }
         if (!zpam_workerInstalled.empty())
             Com_Printf("zPAM: Installed %s\n", zpam_workerInstalled.c_str());
+        else if (error.empty())
+            Com_DPrintf("zPAM: Nothing to install\n");
         zpam_workerState = ZPAM_WORKER_IDLE;
 
         // Also when other server instance installed it
         if (error.empty())
-            zpam_updateSwitchPending(zpam_getMainDir());
+            zpam_updateSwitchPending();
     }
 
     if (!zpam_switchPending || !sv_running->value.boolean || !zpam_isServerIdle() || !zpam_canAutoUpdate()) {
@@ -635,4 +820,7 @@ void zpam_frame() {
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void zpam_init() {
     sv_updateZpam = Dvar_RegisterBool("sv_updateZpam", true, (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+
+    if (Dvar_GetInt("dedicated") > 0 && zpam_isUpdateCheckNeeded())
+        zpam_printZpamDir(zpam_getZpamDir());
 }

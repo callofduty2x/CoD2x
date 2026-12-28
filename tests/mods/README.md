@@ -113,6 +113,30 @@ starts the local match server, starts the debug game (or a dedicated server) and
 The environment variable `COD2X_GAME_DIR` runs the tests in another game folder than `bin/windows`, for example while another game runs
 from it: a copy with its own `mss32.dll`, without the `*_CoD2x_*.iwd` files (the DLL writes them).
 
+`tests/test_zpam.py` is a test without a test mod: the automatic zPAM updates are off on a server with `fs_game`.
+It runs the same 11 cases on the Linux server and on the Windows server (debug builds), and on Linux a 12th one:
+the CoD2x update of `libCoD2x.so` from the fake master server, with a read-only and a writable game folder:
+
+```
+# Linux, not as root; GAME_DIR = game folder with cod2_lnxded and main/ on a Linux file system (not /mnt/c of WSL)
+GAME_DIR=/home/cod2 python3 tests/test_zpam.py
+# Windows, the game folder is bin/windows
+python tests/test_zpam.py
+```
+
+It runs one or two dedicated servers in a copy of the game folder with small zip files as zPAM and a fake master
+server, which the servers ask instead of `master.cod2x.me`. It checks the request of a server, a failing master
+server, the folder a new version is installed into (game folder or home path - on Linux the usual `~/.callofduty2`),
+a read-only game folder (the home path is used; with a CoD2x iwd file the server can not delete), no writable
+folder, `fs_cod2xInstallPath`, a file with another content, two servers with a shared game folder (read-only with a home
+path each, and writable), the block list and an empty server restarting its map to load the new version.
+
+`tools/fake_master.py` is the fake master server, for any test of something the game sends to the master server:
+`fake_master.FakeMaster` records every request, answers a path with the status and body the test sets and has files
+to download. A debug server asks it with `+set sv_updateUrl http://127.0.0.1:<port>/api/updater/check` (the command
+`sv_updateCheck` asks again); the other urls of the master server are constants of the source code. It also runs
+standalone for manual testing: `python tools/fake_master.py` (port 8080), every request is printed.
+
 A test with a match uses the local match server `tools/match_server/match_server.py` (port 28999): the predefined
 match data are `tools/match_server/matches/<id>.json` (`5v5`: two maps, two teams of 5 + 1 substitute with the logins
 `tc-a1` .. `tc-a6`, `tc-b1` .. `tc-b6`), created with `match create "http://127.0.0.1:28999/match/<id>"`. Its control

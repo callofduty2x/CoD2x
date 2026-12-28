@@ -116,6 +116,7 @@ static void updater_sendHttpsRequest(bool periodic) {
     UpdaterHttpsRequest request;
     request.type = "server";
     request.periodic = periodic;
+    request.testUrl = updater_server_getTestUrl();
 
     if (updater_https_checkForUpdate(request)) {
         Com_Printf("Checking for updates...\n");

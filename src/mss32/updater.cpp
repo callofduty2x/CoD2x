@@ -203,6 +203,7 @@ static bool updater_sendHttpsRequest(bool periodic, bool downloadImages = false)
         #endif
     } else {
         request.type = "server";
+        request.testUrl = updater_server_getTestUrl();
     }
 
     if (!updater_https_checkForUpdate(request))

@@ -182,7 +182,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
   - ![alt text](images/cod2-hwid.png)
 - Master servers: `cod2master.activision.com`, `master.cod2x.me` and your own in `sv_master3`
 - `sv_cracked 1` accepts players with an invalid CD key
-- Automatic zPAM updates (`sv_updateZpam 0` turns them off)
+- Automatic zPAM updates (`sv_updateZpam 0` turns them off), installed into `main` of the game folder, or of `fs_homepath` if the game folder is read-only (`fs_cod2xInstallPath`)
 - `https://` in `sv_wwwBaseURL`; missing zPAM files are downloaded by the players directly from cod2x.me
 - Match system and automatic demo uploading
 - Listen server (started from the menu): zPAM maps and gametypes work
@@ -319,7 +319,8 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `sv_cracked` - 1 = players with an invalid CD key are accepted.
 - `sv_master1`, `sv_master2`, `sv_master3` - Master servers; the first two are fixed, the third is yours.
 - `sv_update` - 0 = turns off the auto-update of the Linux server.
-- `sv_updateZpam` - 0 = turns off the automatic zPAM updates.
+- `sv_updateZpam` - 0 = turns off the automatic zPAM updates. A new version is installed into the folder of `fs_cod2xInstallPath`. The newest version of the game folder and of `fs_homepath` is loaded.
+- `fs_cod2xInstallPath` - The `main` folder CoD2x installs its files into (zPAM updates of the server, CoD2x iwd files of the client). 0 = chosen by the game (default): `main` of the game folder, `main` of `fs_homepath` if the game folder can not be written. 1 = the game folder (`fs_basepath`). 2 = `fs_homepath`. With 1 or 2 the game does not start if the folder can not be written.
 - `sv_rateLimiter` - 0 = turns off the rate limiter of incoming packets (DDoS protection).
 - `sv_playerBroadcastLimit` - With more players than this, only visible players are sent to the clients (default 15).
 - `sv_wwwBaseURL` - Original cvar, `https://` works too.
@@ -904,6 +905,11 @@ itemDef
     - `LD_PRELOAD=./libCoD2x.so ./cod2_lnxded +set dedicated 2 +exec server.cfg`
     - 🛈 Its not common that server providers support adding this, only server administrators can do that.
 7. Auto-update is enabled by default, it needs outgoing HTTPS (TCP port 443) and HTTP (TCP port 80), with UDP port 20720 as a fallback for the update check. If you want to disable auto-update, set `sv_update "0"`. Everything about installing an update is written to `libCoD2x.so.log`. On server start, the server will check for the latest version of CoD2x and download it if available. File libCoD2x.so will be replaced with the latest version. Process restart is needed to apply the update. 
+8. Folders the server writes into:
+    - `libCoD2x.so` is updated in the Call of Duty 2 folder, the auto-update needs that folder writable. With a read-only folder set `sv_update "0"` and replace the file yourself.
+    - zPAM updates are installed into `main` of the Call of Duty 2 folder. If that folder is read-only (rented server, read-only image, files of another user), they are installed into `~/.callofduty2/main` of the user who runs the server (`fs_homepath`). Nothing has to be set, the console says where: `zPAM: Automatic updates are installed into ...`
+    - To choose the folder yourself, add `+set fs_cod2xInstallPath 1` (Call of Duty 2 folder) or `+set fs_cod2xInstallPath 2` (`fs_homepath`) to the command line. The server does not start if the chosen folder can not be written.
+    - More in [How to run zPAM on a server](#how-to-run-zpam-on-a-server) and [Where CoD2x installs its files](#where-cod2x-installs-its-files).
 
 # How to run server in Docker (Linux)
 The image is built from the source in this repository (`libCoD2x.so` + original `cod2_lnxded` 1.3).
@@ -929,6 +935,74 @@ The image is built from the source in this repository (`libCoD2x.so` + original 
 2. Navigate to the Call of Duty 2 folder
 3. Run the server with following command:
     - `LD_PRELOAD=./libCoD2x.so ./cod2_lnxded +set dedicated 2 +exec server.cfg`
+
+# How to run zPAM on a server
+[zPAM](https://github.com/eyza-cod2/zpam3) is two files in a `main` folder: the mod `zpamNNN.iwd` and the map pack `zpam_maps_vN.iwd`. You install it once, the server then keeps it up to date.
+1. Put both files into the `main` folder of the server:
+    - 📁 Call of Duty 2
+        - 📁 main
+            - 📄 iw_00.iwd ... iw_15.iwd
+            - 📄 **zpam412.iwd**
+            - 📄 **zpam_maps_v7.iwd**
+            - 📄 server.cfg
+2. Start the server without `fs_game` (zPAM is not a mod folder).
+3. Let the players download the files, in `server.cfg`:
+    ```
+    set sv_wwwDownload 1
+    set sv_wwwBaseURL "https://your-web.com/cod2"
+    ```
+    Players with CoD2x get the zPAM files directly from cod2x.me, your web is used for the other files of your server. Without `sv_wwwDownload 1` and `sv_wwwBaseURL` zPAM is not updated.
+4. That is all. The server asks for a new version when it starts and then every 30 minutes (outgoing HTTPS, TCP port 443):
+    - A new version is downloaded next to the old one and loaded with the next map, or after a minute when the server is empty. A match of the match system keeps its version until it ends.
+    - The server loads one zPAM and one map pack, the newest ones. Old versions are deleted after 7 days.
+    - `zpam.json` in the folder belongs to the updater, do not edit it.
+
+Other setups:
+- **The updates are installed into the game folder**, also when your zPAM is in `main` of `fs_homepath`. The console says where: `zPAM: Automatic updates are installed into ...`.
+- **A game folder the server can not write** (a rented server with only your own folder, a read-only image, files of another user): put the two files into `main` of `fs_homepath`, or use the ones of the game folder. The updates are installed into `main` of `fs_homepath`. If that folder can not be written either, zPAM is not updated (`zPAM: The folder ... is read-only, automatic update skipped`), update the files yourself.
+- **More servers from one game folder**: they share the zPAM files, each server switches to the new version on its own. For another version on each server start them with `+set fs_cod2xInstallPath 2` and a `fs_homepath` each.
+- **You want to choose the folder yourself**: `+set fs_cod2xInstallPath 1` (game folder) or `+set fs_cod2xInstallPath 2` (`fs_homepath`) on the command line, see [Where CoD2x installs its files](#where-cod2x-installs-its-files).
+- **Docker** (the image of this repository): `main` is your folder next to `compose.yaml`, zPAM in it is updated.
+- **You want to stay on a version**: `set sv_updateZpam 0`. Keep only that one `zpamNNN.iwd` and one map pack in `main`, the server then loads all the files it finds.
+
+# Where CoD2x installs its files
+CoD2x writes some files by itself: the zPAM updates on a server (`zpamNNN.iwd`, `zpam_maps_vN.iwd`, `zpam.json`) and its own iwd files on a client (`iw_CoD2x_NN.iwd`, `localized_CoD2x_NN.iwd`).
+
+The game loads iwd files from two `main` folders, so the files can be installed into one of them:
+
+| Folder | Cvar | Default |
+| --- | --- | --- |
+| Game folder | `fs_basepath` | The folder of `CoD2MP_s.exe` / `cod2_lnxded` |
+| Home folder | `fs_homepath` | Windows: the game folder. Linux: `~/.callofduty2` of the user who runs the server |
+
+The cvar `fs_cod2xInstallPath` chooses the folder:
+
+| `fs_cod2xInstallPath` | Files are installed into |
+| --- | --- |
+| `0` (default) | `main` of the game folder. If it can not be written: `main` of the home folder |
+| `1` | `main` of the game folder |
+| `2` | `main` of the home folder |
+
+- With `0` nothing has to be set. A server that owns its game folder gets the files there. A server with a read-only game folder (rented server, read-only image, files of another user) gets them into its home folder.
+- With `1` or `2` the folder has to be writable, otherwise the game does not start: `fs_cod2xInstallPath 1: the folder ... can not be written`.
+- Set it on the command line, it is read when the game starts:
+    ```
+    LD_PRELOAD=./libCoD2x.so ./cod2_lnxded +set dedicated 2 +set fs_cod2xInstallPath 2 +exec server.cfg
+    ```
+- Files in the other folder are still loaded. The server loads the newest zPAM of both folders, so a zPAM you installed in one folder and an update in the other work together.
+- A server tells the folder in its console: `zPAM: Automatic updates are installed into /home/cod2/.callofduty2/main`. If no folder can be written, zPAM is not updated: `zPAM: The folder ... is read-only, automatic update skipped`.
+- On Windows both folders are the same one unless `fs_homepath` is set, there is nothing to choose then.
+- `libCoD2x.so` and `mss32.dll` are not part of this. They are always next to the game, their auto-update needs a writable game folder.
+
+Example, two servers of one read-only game folder, each with its own zPAM version:
+```
+/opt/cod2/                      game folder, read-only, shared
+    main/iw_00.iwd ... iw_15.iwd
+/home/server1/.callofduty2/     home folder of server 1
+    main/zpam412.iwd, zpam_maps_v7.iwd, zpam.json
+/home/server2/.callofduty2/     home folder of server 2
+    main/zpam413.iwd, zpam_maps_v7.iwd, zpam.json
+```
 
 
 # Administrator rights

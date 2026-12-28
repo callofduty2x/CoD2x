@@ -31,6 +31,11 @@
 struct netaddr_s updater_server_address = { NA_INIT, {0}, 0, {0} };
 
 static dvar_t*      sv_update = NULL;
+// Debug builds: url the update check of the server is sent to instead of the master server, for a test master server
+// ("http://127.0.0.1:8080/api/updater/check"). The command sv_updateCheck checks again right away. See tools/fake_master.py.
+#if DEBUG
+static dvar_t*      sv_updateUrl = NULL;
+#endif
 static HttpDownload updater_server_download;                // runs in background, a running match must not freeze
 static char         updater_server_downloadingVersion[64];  // version of the running download
 static time_t       updater_server_downloadStartTime;
@@ -124,7 +129,8 @@ static void updater_server_startDownload(const char* url, const char* version) {
 
     snprintf(updater_server_downloadingVersion, sizeof(updater_server_downloadingVersion), "%s", version);
     updater_server_downloadStartTime = time(NULL);
-    updater_server_download.start(url, newPath, WL("MZ", "\x7f" "ELF"));
+    // Debug builds with sv_updateUrl: the file of a local test master server (http) is taken too
+    updater_server_download.start(url, newPath, WL("MZ", "\x7f" "ELF"), updater_server_getTestUrl().empty());
 }
 
 /** Server: an update is available, the download starts unless it is already running or installed. */
@@ -232,6 +238,21 @@ bool updater_server_isCheckEnabled() {
     return updater_server_isUpdateEnabled() || zpam_isUpdateCheckNeeded();
 }
 
+#if DEBUG
+// Console command "sv_updateCheck": a running server checks for updates right away
+static void updater_server_cmdUpdateCheck() {
+    updater_https_requestCheck();
+}
+#endif
+
+std::string updater_server_getTestUrl() {
+    #if DEBUG
+    if (sv_updateUrl)
+        return sv_updateUrl->value.string;
+    #endif
+    return "";
+}
+
 /** Called on the main thread when the HTTPS update check has finished. A Windows client always applies the result. */
 void updater_server_processHttpsResult(const UpdaterHttpsResult& result)
 {
@@ -269,6 +290,11 @@ void updater_server_unload() {
 /** Called only once on game start after common inicialization. */
 void updater_server_init() {
     sv_update = Dvar_RegisterBool("sv_update", true, (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+
+    #if DEBUG
+    sv_updateUrl = Dvar_RegisterString("sv_updateUrl", "", (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    Cmd_AddCommand("sv_updateCheck", updater_server_cmdUpdateCheck);
+    #endif
 
     // Interrupted downloads, the process id in the name is different after a restart (Windows: also the file of the client)
     #if COD2X_WIN32

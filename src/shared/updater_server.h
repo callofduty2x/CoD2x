@@ -19,6 +19,7 @@ extern struct netaddr_s updater_server_address;     // of the legacy UDP update 
 
 bool updater_server_isUpdateEnabled();
 bool updater_server_isCheckEnabled();
+std::string updater_server_getTestUrl();    // debug builds: sv_updateUrl, empty otherwise
 void updater_server_processHttpsResult(const UpdaterHttpsResult& result);
 void updater_server_updatePacketResponse(struct netaddr_s addr);
 void updater_server_startUpdate(const char* url, const char* version);
