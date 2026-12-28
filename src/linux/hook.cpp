@@ -8,6 +8,7 @@
 #include "../shared/common.h"
 #include "../shared/weapons.h"
 #include "../shared/wallbang.h"
+#include "../shared/antiwallhack.h"
 #include "../shared/server.h"
 #include "../shared/player_name.h"
 #include "../shared/localization.h"
@@ -52,6 +53,7 @@ void hook_SV_Init() {
     common_init();
     weapons_init();
     wallbang_init();
+    antiwallhack_init();
     server_init();
     dvar_init();
     updater_init();

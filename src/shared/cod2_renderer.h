@@ -243,6 +243,15 @@ inline void RB_EndSurface() {
     ASM_CALL(RETURN_VOID, (gfx_module_addr + 0x0003ad30), 0);
 }
 
+// Renderer backend: draws the debug drawings of the frame in the world - debug polygons, the debug lines of the renderer and
+// of the game (CL_AddDebugLine, given by R_LocateDebugLines) and the debug texts (CL_AddDebugString). RB_ExecuteRenderCommands
+// calls it after all the render commands (so over the HUD), only with a drawn scene (backEnd.viewParms) and developer 1 / 2.
+// It can be called more than once in a frame. The name is the one of CoD4, the function has no name in Binary Ninja yet.
+// 10034d00 (gfx)    int32_t sub_10034d00(struct GfxViewParms* viewParms @ eax)
+inline void RB_DrawDebug(GfxViewParms* viewParms) {
+    ASM_CALL(RETURN_VOID, (gfx_module_addr + 0x00034d00), 0, EAX(viewParms));
+}
+
 // Renderer frontend: waits until the render thread (r_smp_backend) has finished the frame it is drawing, once per frame
 // (the engine's wait function, cod2_funcs, at most 4 s). Does nothing before the renderer is initialized.
 // 10020fc0 (gfx)    void R_SyncRenderThread()

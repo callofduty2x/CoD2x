@@ -815,6 +815,9 @@ inline int SV_GetPlayerStance(int num) {
 }
 
 
+// Name of a tag as a script string (scr_const)
+#define scr_const_tag_flash         (*((uint16_t*)ADDR(0x019439ac, 0x088532ac)))    // end of the barrel of a weapon model
+
 inline void G_GetPlayerViewOrigin(gentity_s* ent, float* origin) {
 	WL(
 		ASM_CALL(RETURN_VOID, 0x004fdd30, 1, ESI(origin), PUSH(ent)),

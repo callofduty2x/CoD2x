@@ -4,6 +4,7 @@
 
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
+#include "antiwallhack_client.h"
 #include "demo.h"
 #include "error.h"
 #include "fpstune.h"
@@ -200,6 +201,8 @@ void drawing_end(int num) {
     demo_drawing();
     lagometer_record_draw();    // bar of the recording (command "lagometer"), in the game and in the menus, over the HUD
     fpstune_draw();             // state of the tuning (command "fpstune")
+
+    antiwallhack_client_draw(); // cost of the anti-wallhack test and the received players (sv_antiWallhack_debug 2, cg_antiWallhack_debug)
 
     uint32_t addr = *(uint32_t*)0x0068a2b8;
     ASM_CALL(RETURN_VOID, addr, 1, PUSH(num));

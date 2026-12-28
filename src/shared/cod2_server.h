@@ -256,4 +256,95 @@ inline int SV_MapExists(const char* mapName)
     );
     return ret;
 }
+
+
+// Entity states of the snapshots of all clients, a ring: SV_BuildClientSnapshot copies the entities of a snapshot to
+// svs_snapshotEntities[svs_nextSnapshotEntities++ % svs_numSnapshotEntities], the snapshot keeps the index of its first one.
+struct entityState_s;
+#define svs_numSnapshotEntities     (*((int*)ADDR(0x00d35710, 0x08423090)))
+#define svs_nextSnapshotEntities    (*((int*)ADDR(0x00d35718, 0x08423098)))
+#define svs_snapshotEntities        (*((struct entityState_s**)ADDR(0x00d35720, 0x084230a0)))
+
+// Collision map of the loaded map (cm): the fields of the visibility between the parts of the map (PVS).
+// A cluster is a group of leafs of the BSP tree, the map file says for every cluster which clusters can be seen from it.
+#define cm_leafs            (*((char**)ADDR(0x00b01428, 0x08188de8)))       // cLeaf_t, 0x2c bytes each, int16 cluster at 0x28
+#define cm_numClusters      (*((int*)ADDR(0x00b01484, 0x08188e44)))
+#define cm_clusterBytes     (*((int*)ADDR(0x00b01488, 0x08188e48)))         // bytes of the visibility of one cluster
+#define cm_visibility       (*((uint8_t**)ADDR(0x00b0148c, 0x08188e4c)))    // cm_clusterBytes for every cluster, a bit per cluster
+#define cm_vised            (*((int*)ADDR(0x00b01490, 0x08188e50)))         // 0 = the map has no visibility, everything is seen
+
+// Traces a line (mins = maxs = origin) or a box from start to end against the brushes of the map only (model 0), no
+// entities and no static models: the first part of SV_Trace. results->fraction is 1 when nothing is hit; entityNum is not set.
+// 0041d6b0    void CM_BoxTrace(struct trace_t* results, float const* start, float const* end, float const* mins, float const* maxs, int32_t model, int32_t brushmask)
+inline void CM_BoxTrace(trace_t* results, const float* start, const float* end, const float* mins, const float* maxs, int model, int brushmask) {
+    ASM_CALL(RETURN_VOID, ADDR(0x0041d6b0, 0x0805b894), 7, PUSH(results), PUSH(start), PUSH(end), PUSH(mins), PUSH(maxs), PUSH(model), PUSH(brushmask));
+}
+
+// Material of the collision map. The structs of the collision map are not in the Binary Ninja database yet, the names
+// are the ones of CoD4 (dmaterial_t, cbrushside_t, cbrush_t).
+struct dmaterial_t {
+    char material[64];
+    int surfaceFlags;
+    int contentFlags;
+};
+static_assert(sizeof(dmaterial_t) == 0x48);
+
+// Side of a brush that is not one of the 6 sides of its box
+struct cbrushside_t {
+    void* plane;
+    int materialNum;            // index to cm_materials
+};
+static_assert(sizeof(cbrushside_t) == 0x8);
+
+// Brush of the collision map: a box (mins, maxs) cut by its sides
+struct cbrush_t {
+    float mins[3];
+    int contents;
+    float maxs[3];
+    int numsides;
+    cbrushside_t* sides;
+    int16_t axialMaterialNum[6];    // index to cm_materials for the 6 sides of the box
+};
+static_assert(sizeof(cbrush_t) == 0x30);
+static_assert(offsetof(cbrush_t, numsides) == 0x1c);
+static_assert(offsetof(cbrush_t, axialMaterialNum) == 0x24);
+
+// Collision data of the map (clipMap_t), for what CM_BoxSightTrace returns
+#define cm_materials        (*((dmaterial_t**)ADDR(0x00b01410, 0x08188dd0)))
+#define cm_aabbTrees        (*((uint8_t**)ADDR(0x00b01470, 0x08188e30)))    // collision trees of patches and terrain, 0x20 each: material index @0x18
+#define cm_numBrushes       (*((int*)ADDR(0x00b0147c, 0x08188e3c)))
+#define cm_brushes          (*((cbrush_t**)ADDR(0x00b01480, 0x08188e40)))
+
+// Is the line (mins = maxs = origin) or box from start to end blocked by the map (model 0)? Returns 0 when it is free,
+// else a number of what blocks it: brush index + 1, or the number of brushes + index of the patch / terrain collision tree + 1.
+// Unlike CM_BoxTrace it stops at the first thing found (not the nearest) and fills no trace_t: no fraction, no surface flags.
+// oldHitNum is the number returned for this line last time (0 = none): when it is a brush, that brush is tested first and
+// its number returned at once if it still blocks, without walking the tree.
+// 0041e7f0    int32_t CM_BoxSightTrace(int32_t oldHitNum, float const* start, float const* end, float const* mins, float const* maxs, int32_t model, int32_t brushmask)
+inline int CM_BoxSightTrace(int oldHitNum, const float* start, const float* end, const float* mins, const float* maxs, int model, int brushmask) {
+    int ret;
+    ASM_CALL(RETURN(ret), ADDR(0x0041e7f0, 0x0805cefe), 7, PUSH(oldHitNum), PUSH(start), PUSH(end), PUSH(mins), PUSH(maxs), PUSH(model), PUSH(brushmask));
+    return ret;
+}
+
+// Leaf of the BSP tree the point is in, searched from the node num down (0 = the whole map).
+// 0041b250    int32_t CM_PointLeafnum_r(int32_t num @ ecx, float const* p @ edi)
+inline int CM_PointLeafnum_r(const float* p, int num) {
+    int ret;
+    ASM_CALL(RETURN(ret), ADDR(0x0041b250, 0x08058b90), WL(0, 2), WL(EDI, PUSH)(p), WL(ECX, PUSH)(num));
+    return ret;
+}
+
+// Cluster of the leaf, -1 for a leaf inside a solid or outside of the map (CM_LeafCluster, inlined in the Windows build).
+inline int CM_LeafCluster(int leafnum) {
+    return *(int16_t*)(cm_leafs + leafnum * 0x2c + 0x28);
+}
+
+// Visibility of the cluster: bit c is set when the cluster c can be seen from it. A map without visibility has all
+// bits set (CM_ClusterPVS, inlined in the Windows build).
+inline uint8_t* CM_ClusterPVS(int cluster) {
+    if (cluster < 0 || cluster >= cm_numClusters || !cm_vised)
+        return cm_visibility;
+    return cm_visibility + cluster * cm_clusterBytes;
+}
 #endif

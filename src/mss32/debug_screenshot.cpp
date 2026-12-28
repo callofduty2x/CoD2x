@@ -6,7 +6,8 @@
  *   debug_screenshot <file.bmp>      saves the next rendered frame (with the HUD) as a 24-bit BMP, path relative to the game folder;
  *                                    read from the back buffer, so it works while the window is in the background (the game's
  *                                    screenshot / screenshotJPEG are black then). Prints "debug_screenshot: wrote <file>" when the
- *                                    file is written (next frame).
+ *                                    file is written (next frame). With developer 1 / 2 the debug lines and texts of the game
+ *                                    (CL_AddDebugLine, CL_AddDebugString) are in it too.
  *
  * The command (main thread) stores the request, the end frame callback (frontend) turns it into the last render command of the
  * frame - after the HUD - with the path in the command data, the backend (render thread) runs the command and writes the file,
@@ -37,6 +38,7 @@ static char debug_screenshot_request[MAX_OSPATH];       // main thread: path of 
 static char debug_screenshot_resultPath[MAX_OSPATH];    // backend -> main thread: path of the written / failed screenshot
 static char debug_screenshot_resultError[128];          // backend -> main thread: why it failed
 static volatile LONG debug_screenshot_result = 0;       // backend -> main thread: 1 = written, -1 = failed, 0 = nothing new
+static dvar_t* debug_screenshot_developer = NULL;       // dvar developer: the game draws its debug lines and texts only with 1 / 2
 
 /** Prints the error and makes the reply of the pipe request an error. */
 static void debug_screenshot_error(const char* msg) {
@@ -97,6 +99,13 @@ static void debug_screenshot_cmd(const void* data) {
     IDirect3DSurface9* memory = NULL;
     bool ok = false;
     debug_screenshot_resultError[0] = '\0';
+
+    // The debug drawings (debug lines and texts of the game, developer 1 / 2) are drawn after all the render commands, so
+    // after this one: they are drawn now to be in the screenshot (and once more by the game)
+    if (backEnd.viewParms && debug_screenshot_developer && debug_screenshot_developer->value.integer) {
+        renderer_flushTess();
+        RB_DrawDebug(backEnd.viewParms);
+    }
 
     D3DSURFACE_DESC desc;
     if (!device || FAILED(device->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &back)) || !back || FAILED(back->GetDesc(&desc))) {
@@ -179,6 +188,7 @@ void debug_screenshot_unload() {
 /** Called once on client start (and after hot reload). */
 void debug_screenshot_init() {
     Cmd_AddCommand("debug_screenshot", debug_screenshot_cmdScreenshot);
+    debug_screenshot_developer = Dvar_GetDvarByName("developer");
     debug_screenshot_cmdType = renderer_registerCmd(debug_screenshot_cmd);
     renderer_addEndFrameCallback(debug_screenshot_endFrame);
 }

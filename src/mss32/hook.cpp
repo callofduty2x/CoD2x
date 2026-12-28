@@ -80,6 +80,8 @@
 #include "../shared/match.h"
 #include "../shared/weapons.h"
 #include "../shared/wallbang.h"
+#include "../shared/antiwallhack.h"
+#include "antiwallhack_client.h"
 #include "../shared/punkbuster.h"
 
 HMODULE hModule;
@@ -177,6 +179,8 @@ void hook_Com_Frame()
         lagometer_frame();
         fpstune_frame();
         dvar_print_frame();
+        antiwallhack_frame();
+        antiwallhack_client_frame();
         debug_input_frame();    // debug builds only
         debug_screenshot_frame();   // debug builds only
     }
@@ -311,6 +315,7 @@ void hook_CL_Init() {
     demo_browser_init();
     vmix_init();
     xray_init();
+    antiwallhack_client_init();
     lagometer_init();
     system_trace_init();    // stops a kernel trace left by a game that crashed while recording the lagometer
     fpstune_init();
@@ -346,6 +351,7 @@ void hook_SV_Init() {
     freeze_init();
     weapons_init();
     wallbang_init();
+    antiwallhack_init();
     common_init();
     server_init();
     dvar_init();

@@ -1,5 +1,7 @@
 #include "server.h"
 
+#include <chrono>
+
 #include "shared.h"
 #include "animation.h"
 #include "cod2_common.h"
@@ -17,6 +19,7 @@
 #include "gsc_websocket.h"
 #include "match.h"
 #include "playerinfo.h"
+#include "antiwallhack.h"
 #include "iwd.h"
 #include "game.h"
 #include "updater_server.h"
@@ -1257,22 +1260,62 @@ int server_getPing(int clientNum) {
 	return client->state == CS_ACTIVE ? client->ping : -1;
 }
 
+// Collects the entities a client gets in his snapshot: every linked entity that is broadcast or that the map visibility
+// (PVS) lets be seen from the origin. eNums is the count and then the entity numbers; clientNum is the player the client
+// looks through. Called by SV_BuildClientSnapshot (not for the archived snapshots of a killcam).
+// 0045dc70    int32_t SV_AddEntitiesVisibleFromPoint(float* origin, int32_t clientNum, int32_t* eNums)
+void SV_AddEntitiesVisibleFromPoint(float* origin, int clientNum, int* eNums) {
+    // Call the original function
+    ASM_CALL(RETURN_VOID, ADDR(0x0045dc70, 0x08098b98), 3, PUSH(origin), PUSH(clientNum), PUSH(eNums));
+
+    // CoD2x: players the client can not see are hidden (anti-wallhack, sv_antiWallhack)
+    antiwallhack_filterSnapshot(clientNum, eNums);
+    // CoD2x: End
+}
+
+// Builds the snapshot of the client for this server frame: his player state, the states of the entities he gets
+// (SV_AddEntitiesVisibleFromPoint, or the archived ones of a killcam) copied to svs_snapshotEntities, and the client states.
+// 0045eeb0    void SV_BuildClientSnapshot(struct client_s* client)
+void SV_BuildClientSnapshot(client_t* client) {
+    // CoD2x: anti-wallhack, the states of hidden players are changed in the copies of this client
+    antiwallhack_snapshotBegin(client - &svs_clients[0]);
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, ADDR(0x0045eeb0, 0x0809a408), 1, PUSH(client));
+
+    // CoD2x: anti-wallhack
+    antiwallhack_snapshotEnd();
+    // CoD2x: End
+}
+
 void G_RunFrame(int time) {
 	// Kicked bots free their slot (before the game frame, a script may add a bot in it)
 	server_freeKickedBots();
 
     // Call the original function
+    auto gameFrameStart = std::chrono::steady_clock::now();
     ASM_CALL(RETURN_VOID, ADDR(0x004fd1b0, 0x0810a13a), WL(0, 1), WL(EAX, PUSH)(time));
+    // How long the game frame of the engine took, to compare the anti-wallhack test with (antiwallhack_perf)
+    antiwallhack_gameFrameTime(std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - gameFrameStart).count());
 
 	server_ignoreMapChangeThisFrame = false;
 
 	// Health, weapons and grenades of all players into their entity states, for CoD2x clients (x-ray health fill) and demos
 	playerinfo_serverFrame();
 
+	// Who can see who (anti-wallhack)
+	antiwallhack_serverFrame();
+
 	// Update rate limiter statistics (request count and unique IPs in last second)
 	SVC_UpdateRateLimiterStats();
 
-	if (sv_playerBroadcastLimit->value.integer > 0) {
+	// CoD2x: with the anti-wallhack all players are always broadcast, whatever the limit says: a hidden player is sent as
+	// a small frozen copy only for his sounds, and the client plays them only for a player it gets all the time
+	bool broadcastAll = antiwallhack_isEnabled();
+	// CoD2x: End
+
+	if (sv_playerBroadcastLimit->value.integer > 0 || broadcastAll) {
 
 		// Count number of players
 		int numPlayers = 0;
@@ -1287,7 +1330,7 @@ void G_RunFrame(int time) {
 
 		// If there are less than 15 players, send all players to all clients
 		// This is to prevent sending too many players to clients when there are many players, which can cause performance issues
-		if (numPlayers <= sv_playerBroadcastLimit->value.integer)
+		if (numPlayers <= sv_playerBroadcastLimit->value.integer || broadcastAll)
 		{
 			// Loop all gentities and set broadcastTime that will force to send info about all clients to all players
 			// The game by default sends only "visible" (related to portaling / PVS) entities to the clients.
@@ -1371,6 +1414,10 @@ void server_patch()
 
     // Hook the SV_ConnectionlessPacket function
     patch_call(ADDR(0x0045bbc2, 0x08096126), (unsigned int)SV_ConnectionlessPacket);
+
+    // Anti-wallhack: the entities of a snapshot, in SV_BuildClientSnapshot, and the snapshot itself, in SV_SendClientSnapshot
+    patch_call(ADDR(0x0045f01e, 0x0809a67d), (unsigned int)SV_AddEntitiesVisibleFromPoint);
+    patch_call(ADDR(0x0045f545, 0x0809ae2a), (unsigned int)SV_BuildClientSnapshot);
 
 	// Hook SV_PacketEvent in Com_EventLoop
 	patch_call(ADDR(0x0045bd06, 0x080963bd), (unsigned int)WL(NET_OutOfBandPrint_SV_PacketEvent_Win32, NET_OutOfBandPrint_SV_PacketEvent));

@@ -7,6 +7,7 @@
 
 #include "shared.h"
 #include "weapons.h"
+#include "antiwallhack.h"
 #include "cod2_common.h"
 #include "cod2_math.h"
 #include "cod2_dvars.h"
@@ -556,6 +557,10 @@ static void CL_FlushDebugData(int fromServer)
 
 	// CoD2x: Wallbang damage labels stay visible longer than one server frame
 	wallbang_debugLabelsFrame();
+	// CoD2x: End
+
+	// CoD2x: Anti-wallhack overlay, drawn again every server frame
+	antiwallhack_debugDraw();
 	// CoD2x: End
 }
 #endif
