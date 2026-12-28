@@ -1,6 +1,7 @@
 /*
  * Demo player in the web browser. The player is CoD2-Web built for CoD2x: one gzipped HTML file that is part of this DLL
- * (src/embedded/cod2web.html.gz, see cod2web.md there). Nothing is downloaded, it works offline.
+ * (src/embedded/cod2web.html.gz, see cod2web.md there). The page downloads nothing, it works offline; only the IWD files
+ * of a demo's map that is not there are downloaded by the server when the page asks (/movie-downloads/).
  *
  * Process
  * A page can not read the files of the game by itself, a local web server gives them to it. The server is another process,
@@ -18,9 +19,14 @@
  *   /demo-player                 the page with the list of all the demos
  *   /demo-player?demo=<name>     the page with the demo: "match.dm_1" of main, "mods/test/match.dm_1" of a mod
  *   /movie-editor, /analysis     the same page in its other modes (the movie editor, the Analysis mode)
- *   /files.json?demo=<name>      files for the demo: the IWD files it was recorded with and the list of all the demos
- *   /game/<IWD file>             read in parts (Range)
- *   /game/demos/<name>
+ *   /files.json?demo=<name>      folders for the demo in the order of the search path, each with its files: main (the IWD
+ *                                files it was recorded with, the list of all the demos), the mod's, the folder movie
+ *   /game/<folder>/files.json    the files of a folder of the last list
+ *   /game/<folder>/<IWD file>    read in parts (Range): /game/main/, /game/mods/<mod>/, /game/movie/
+ *   /game/main/demos/<name>
+ *   /movie-downloads/<IWD file>  GET the state of its download into main, POST starts it, DELETE stops it:
+ *                                {"state":"running"|"done"|"failed","received":0,"total":0,"error":"..."}. The page asks
+ *                                for the IWD files of a demo's map that is not there, from WEB_DEMO_DOWNLOAD_URL
  *   /favicon.ico                 the icon of the game's exe, browsers ask for it by themselves
  *   /alive                       the WebSocket
  * Only the files of the lists can be read, never a path from the address.
@@ -44,6 +50,7 @@
 #include <map>
 
 #include "demo_files.h"
+#include "../shared/http_download.h"
 
 #define WEB_DEMO_ARGUMENT       L"--web-demo"       // CoD2MP_s.exe --web-demo <demo> <window of the game> <folder of the game> <another folder of the game>
 #define WEB_DEMO_BROWSER_CLASS  L"Chrome_WidgetWin_1" // windows of the browsers made of Chromium
@@ -53,7 +60,7 @@
 #define WEB_DEMO_IDLE_TIME      (5 * 60 * 1000)
 #define WEB_DEMO_MUTEX          L"Local\\CoD2x_web_demo"
 #define WEB_DEMO_WM_GETPORT     (WM_APP + 1)
-#define WEB_DEMO_MOD_PREFIX     "zzzz_"             // the files are loaded by their names, the ones of the mod as last
+#define WEB_DEMO_DOWNLOAD_URL   "https://cod2x.me/zpam/main/"   // the IWD files of the maps of demos, the same as zpam_getDownloadUrl
 
 // The page, src/embedded/cod2web.html.gz (CMakeLists.txt)
 extern "C" {
@@ -63,7 +70,13 @@ extern "C" {
 
 static std::vector<std::wstring> web_demo_rootPaths;            // of the game: fs_basepath, fs_homepath
 static std::map<std::string, demoFile_t> web_demo_demos;        // by the name in the address
-static std::map<std::string, std::string> web_demo_iwds;        // name in the address -> path in UTF-8
+struct web_demo_folder_t {
+    std::string url;                                            // in the address after /game/: "main/", "mods/test/", "movie/"
+    std::vector<std::string> files;
+};
+
+static std::map<std::string, std::string> web_demo_iwds;        // "main/iw_00.iwd" in the address -> path in UTF-8
+static std::vector<web_demo_folder_t> web_demo_folders;         // of the last list (/files.json)
 static int web_demo_port = 0;
 static DWORD web_demo_lastUse = 0;
 static HWND web_demo_gameWindow = NULL;                         // of the game that opened the demo, it can be closed already
@@ -151,11 +164,51 @@ static std::vector<std::wstring> web_demo_listIwds(const std::wstring& folder)
 /** IWD files that every demo needs: "iw_00.iwd", "localized_english_iw00.iwd", "iw_CoD2x_01.iwd". The name is in lower case. */
 static bool web_demo_isGameIwd(const std::string& name)
 {
-    return name.compare(0, 3, "iw_") == 0 || name.compare(0, 10, "localized_") == 0;
+    bool isStock = name.size() == 9 && name.compare(0, 3, "iw_") == 0 && isdigit((unsigned char)name[3]) && isdigit((unsigned char)name[4]);
+    return isStock || name.compare(0, 9, "iw_cod2x_") == 0 || name.compare(0, 10, "localized_") == 0;
 }
 
-/** Finds the IWD files for the demo: of the game, and those the server had. All of main if demo is NULL. */
-static std::vector<std::string> web_demo_findIwds(const demoFile_t* demo)
+/** Address of a folder of the game after /game/: "mods/test/" for <folder of the game>\mods\test, else its name. */
+static std::string web_demo_getFolderUrl(const std::wstring& path)
+{
+    std::wstring relative = path.substr(path.rfind(L'\\') + 1);
+    for (const std::wstring& rootPath : web_demo_rootPaths) {
+        if (path.size() > rootPath.size() + 1 && _wcsnicmp(path.c_str(), rootPath.c_str(), rootPath.size()) == 0 && path[rootPath.size()] == L'\\') {
+            relative = path.substr(rootPath.size() + 1);
+            break;
+        }
+    }
+    std::replace(relative.begin(), relative.end(), L'\\', L'/');
+    return web_demo_toUtf8(relative) + "/";
+}
+
+/** Adds a folder of IWD files to the list, the files can be read then. */
+static void web_demo_addFolder(std::vector<web_demo_folder_t>& folders, const std::wstring& path, const std::vector<std::wstring>& files)
+{
+    web_demo_folder_t folder = { web_demo_getFolderUrl(path), {} };
+    for (const std::wstring& file : files) {
+        std::string name = web_demo_toUtf8(file);
+        web_demo_iwds[folder.url + name] = web_demo_toUtf8(path + L"\\" + file);
+        folder.files.push_back(name);
+    }
+    folders.push_back(folder);
+}
+
+/** The version of zPAM of a name in lower case: 408 of "zpam408.iwd", 400 of "zpam400_test2.iwd", else -1 (also for "zpam_maps_v7.iwd"). */
+static int web_demo_getZpamVersion(const std::string& name)
+{
+    return name.compare(0, 4, "zpam") == 0 && name.size() > 4 && isdigit((unsigned char)name[4]) ? atoi(name.c_str() + 4) : -1;
+}
+
+/**
+ * Finds the folders for the demo in the order of the search path, the later ones over the others: main with the IWD
+ * files of the game and those the server had, the mod's with those the server had, and the folder movie with all of its
+ * IWD files, as the game does when it plays a demo (iwd.cpp). From main and the mod no other files, also not a newer
+ * version of one; movie is for the player's own modifications. Only main with all of its IWD files if demo is NULL.
+ * The one exception: if the demo's version of zPAM is not in main, the newest one there plays it, else it would have
+ * no zPAM at all (the page downloads the demo's version with the files of a missing map).
+ */
+static std::vector<web_demo_folder_t> web_demo_findFolders(const demoFile_t* demo)
 {
     demoInfo_t info;
     if (demo)
@@ -165,62 +218,222 @@ static std::vector<std::string> web_demo_findIwds(const demoFile_t* demo)
     for (size_t pos = 0; pos < serverNames.size(); ) {
         size_t end = std::min(serverNames.find(' ', pos), serverNames.size());
         if (end > pos)
-            wanted.push_back(serverNames.substr(pos, end - pos) + ".iwd");
+            wanted.push_back(serverNames.substr(pos, end - pos) + ".");
         pos = end + 1;
     }
-    auto isWanted = [&](const std::string& name) { return wanted.empty() || std::find(wanted.begin(), wanted.end(), name) != wanted.end(); };
+    // As the game (iwd.cpp): "name.iwd" or "name.<checksum>.iwd", a file downloaded from the server
+    auto isWanted = [&](const std::string& name) {
+        return !demo || std::any_of(wanted.begin(), wanted.end(), [&](const std::string& prefix) { return name.compare(0, prefix.size(), prefix) == 0; });
+    };
 
     std::wstring mainPath = web_demo_rootPaths[0] + L"\\main";
+
     std::vector<std::wstring> mainFiles = web_demo_listIwds(mainPath);
-
-    // The zPAM of the demo is not here: the player loads the newest one of the others
-    bool isZpamMissing = false;
-    for (const std::string& name : wanted) {
-        if (name.compare(0, 4, "zpam") == 0)
-            isZpamMissing |= std::none_of(mainFiles.begin(), mainFiles.end(), [&](const std::wstring& file) { return web_demo_toLower(web_demo_toUtf8(file)) == name; });
-    }
-
-    std::vector<std::string> names;
+    std::vector<std::wstring> mainIwds;
+    bool hasZpam = false;
     for (const std::wstring& file : mainFiles) {
-        std::string name = web_demo_toUtf8(file);
-        std::string lower = web_demo_toLower(name);
-        if (web_demo_isGameIwd(lower) || isWanted(lower) || (isZpamMissing && lower.compare(0, 4, "zpam") == 0)) {
-            web_demo_iwds[name] = web_demo_toUtf8(mainPath + L"\\" + file);
-            names.push_back(name);
+        std::string lower = web_demo_toLower(web_demo_toUtf8(file));
+        if (web_demo_isGameIwd(lower) || isWanted(lower)) {
+            mainIwds.push_back(file);
+            hasZpam |= web_demo_getZpamVersion(lower) >= 0;
         }
     }
-    std::wstring modPath = demo ? demo_files_getModPath(*demo, info) : L"";
-    if (!modPath.empty()) {
-        std::string prefix = WEB_DEMO_MOD_PREFIX + web_demo_toUtf8(modPath.substr(modPath.rfind(L'\\') + 1)) + "_";
-        for (const std::wstring& file : web_demo_listIwds(modPath)) {
-            std::string name = web_demo_toUtf8(file);
-            if (isWanted(web_demo_toLower(name))) {
-                web_demo_iwds[prefix + name] = web_demo_toUtf8(modPath + L"\\" + file);
-                names.push_back(prefix + name);
+    bool wantsZpam = std::any_of(wanted.begin(), wanted.end(), [](const std::string& prefix) { return web_demo_getZpamVersion(prefix) >= 0; });
+    if (demo && wantsZpam && !hasZpam) {
+        const std::wstring* newest = NULL;
+        int newestVersion = -1;
+        for (const std::wstring& file : mainFiles) {
+            int version = web_demo_getZpamVersion(web_demo_toLower(web_demo_toUtf8(file)));
+            if (version > newestVersion) {
+                newest = &file;
+                newestVersion = version;
             }
         }
+        if (newest)
+            mainIwds.push_back(*newest);
     }
-    return names;
+    std::vector<web_demo_folder_t> folders;
+    web_demo_addFolder(folders, mainPath, mainIwds);
+    if (!demo)
+        return folders;
+
+    std::wstring modPath = demo_files_getModPath(*demo, info);
+    if (!modPath.empty()) {
+        std::vector<std::wstring> modIwds;
+        for (const std::wstring& file : web_demo_listIwds(modPath)) {
+            if (isWanted(web_demo_toLower(web_demo_toUtf8(file))))
+                modIwds.push_back(file);
+        }
+        if (!modIwds.empty())
+            web_demo_addFolder(folders, modPath, modIwds);
+    }
+    std::wstring moviePath = web_demo_rootPaths[0] + L"\\movie";
+    std::vector<std::wstring> movieIwds = web_demo_listIwds(moviePath);
+    if (!movieIwds.empty())
+        web_demo_addFolder(folders, moviePath, movieIwds);
+    return folders;
 }
 
-/** {"files":["iw_00.iwd",...,"demos/match.dm_1",...],"demoTimes":{"demos/match.dm_1":1766000000000,...}} */
+/** "files":["iw_00.iwd",...] of a folder, in main also the demos: "demos/match.dm_1" */
+static std::string web_demo_getFilesList(const web_demo_folder_t& folder)
+{
+    std::string files;
+    for (const std::string& name : folder.files)
+        web_demo_addJson(files, name);
+    return "\"files\":[" + files + "]";
+}
+
+/**
+ * Finds the folders for the demo again (web_demo_findFolders), the demos into main:
+ * {"folders":[{"url":"main/","files":["iw_00.iwd",...,"demos/match.dm_1",...]},{"url":"movie/","files":[...]}],
+ *  "demoTimes":{"demos/match.dm_1":1766000000000,...}}
+ */
 static std::string web_demo_getFilesJson(const std::string& demoName)
 {
     web_demo_findDemos();
     auto demo = web_demo_demos.find(web_demo_toDemoKey(demoName));
-    std::string files, times;
-    for (const std::string& name : web_demo_findIwds(demo != web_demo_demos.end() ? &demo->second : NULL))
-        web_demo_addJson(files, name);
+    web_demo_folders = web_demo_findFolders(demo != web_demo_demos.end() ? &demo->second : NULL);
+    std::string times;
     for (auto& [key, file] : web_demo_demos) {
-        std::string name = web_demo_getDemoName(file);
-        web_demo_addJson(files, "demos/" + name);
-        web_demo_addJson(times, "demos/" + name);
+        std::string name = "demos/" + web_demo_getDemoName(file);
+        web_demo_folders[0].files.push_back(name);
+        web_demo_addJson(times, name);
         // 100 ns since 1601 -> ms since 1970
         uint64_t time = (uint64_t)file.time.dwHighDateTime << 32 | file.time.dwLowDateTime;
         times += ":" + std::to_string((int64_t)(time / 10000) - 11644473600000LL);
     }
-    return "{\"files\":[" + files + "],\"demoTimes\":{" + times + "}}";
+    std::string folders;
+    for (const web_demo_folder_t& folder : web_demo_folders) {
+        std::string url;
+        web_demo_addJson(url, folder.url);
+        folders += (folders.empty() ? "{\"url\":" : ",{\"url\":") + url + "," + web_demo_getFilesList(folder) + "}";
+    }
+    return "{\"folders\":[" + folders + "],\"demoTimes\":{" + times + "}}";
 }
+
+/** The folder of the last list whose list is at the address ("/game/main/files.json"), NULL if none. Without a list yet the one without a demo. */
+static const web_demo_folder_t* web_demo_getListedFolder(const std::string& uri)
+{
+    if (uri.compare(0, 6, "/game/") != 0)
+        return NULL;
+    if (web_demo_folders.empty())
+        web_demo_getFilesJson("");
+    for (const web_demo_folder_t& folder : web_demo_folders) {
+        if (uri == "/game/" + folder.url + "files.json")
+            return &folder;
+    }
+    return NULL;
+}
+
+// ======================================================================================================
+// Downloads
+// ======================================================================================================
+
+struct web_demo_download_t {
+    HttpDownload download;
+    std::wstring path;                                          // in main, while downloading with ".part"
+    std::string state = "running";                              // "running", "done", "failed"
+    std::string error;
+    size_t received = 0, total = 0;
+};
+
+static std::map<std::string, web_demo_download_t*> web_demo_downloads; // by the name of the file in lower case
+
+/** A name of an IWD file without a folder: "mp_toujane_fix_v2.iwd". */
+static bool web_demo_isIwdName(const std::string& name)
+{
+    if (name.size() < 5 || web_demo_toLower(name.substr(name.size() - 4)) != ".iwd")
+        return false;
+    return std::all_of(name.begin(), name.end(), [](char c) { return isalnum((unsigned char)c) || c == '_' || c == '-' || c == '.'; });
+}
+
+/**
+ * Path of a downloaded file: in main, as the game downloads from a server. Only the demos recorded with it load it
+ * there, not in the folder movie, where it would be over the other files for every demo.
+ */
+static std::wstring web_demo_getDownloadPath(const std::string& name)
+{
+    return web_demo_rootPaths[0] + L"\\main\\" + std::wstring(name.begin(), name.end());   // only ASCII, web_demo_isIwdName
+}
+
+/** Moves the finished downloads to their names, the failed ones are deleted. Called in the loop of the server. */
+static void web_demo_updateDownloads()
+{
+    for (auto& [key, d] : web_demo_downloads) {
+        if (d->state != "running")
+            continue;
+        web_demo_lastUse = GetTickCount();
+        d->received = d->download.getDownloaded();
+        d->total = d->download.getTotal();
+        HttpDownload::State state = d->download.getState();
+        if (state == HttpDownload::Running)
+            continue;
+        std::wstring part = d->path + L".part";
+        if (state == HttpDownload::Finished && (d->total == 0 || d->download.isComplete()) && MoveFileExW(part.c_str(), d->path.c_str(), 0)) {    // never over a file of the game
+            d->state = "done";
+        } else {
+            d->state = "failed";
+            d->error = state == HttpDownload::Failed ? d->download.getError() : "The file is not complete";
+            DeleteFileW(part.c_str());
+        }
+        d->download.join();
+    }
+}
+
+/** {"state":"running","received":0,"total":0} of a download, "done" if the file is there: a downloaded one can be deleted. */
+static std::string web_demo_getDownloadJson(const std::string& name)
+{
+    auto found = web_demo_downloads.find(web_demo_toLower(name));
+    std::string state = "failed", error = "Not downloaded";
+    size_t received = 0, total = 0;
+    if (found != web_demo_downloads.end()) {
+        state = found->second->state;
+        received = found->second->received;
+        total = found->second->total;
+        if (state == "failed")
+            error = found->second->error;
+    }
+    if (state != "running") {
+        if (GetFileAttributesW(web_demo_getDownloadPath(name).c_str()) != INVALID_FILE_ATTRIBUTES)
+            state = "done";
+        else if (state == "done")
+            state = "failed";
+    }
+    std::string json = "{\"state\":\"" + state + "\",\"received\":" + std::to_string(received) + ",\"total\":" + std::to_string(total);
+    if (state == "failed") {
+        std::string text;
+        web_demo_addJson(text, error);
+        json += ",\"error\":" + text;
+    }
+    return json + "}";
+}
+
+/** Starts the download of the IWD file into main, a running one or a file that is there stays. */
+static void web_demo_startDownload(const std::string& name)
+{
+    if (web_demo_getDownloadJson(name).find("\"failed\"") == std::string::npos)
+        return;
+    std::string key = web_demo_toLower(name);
+    web_demo_download_t*& d = web_demo_downloads[key];
+    delete d;
+    d = new web_demo_download_t();
+    d->path = web_demo_getDownloadPath(name);
+    d->download.start(WEB_DEMO_DOWNLOAD_URL + name, web_demo_toUtf8(d->path + L".part"), "PK");
+}
+
+/** Stops the download, the part is deleted. */
+static void web_demo_cancelDownload(const std::string& name)
+{
+    auto found = web_demo_downloads.find(web_demo_toLower(name));
+    if (found == web_demo_downloads.end() || found->second->state != "running")
+        return;
+    web_demo_download_t* d = found->second;
+    d->download.cancel();
+    DeleteFileW((d->path + L".part").c_str());
+    d->state = "failed";
+    d->error = "Cancelled";
+}
+
 
 // Reading of the files for mongoose, its own one is not compiled (MG_ENABLE_POSIX_FS=0)
 
@@ -366,7 +579,11 @@ static bool web_demo_isAllowed(mg_http_message* hm)
     value = mg_http_get_header(hm, "Origin");
     if (value && mg_strcmp(*value, mg_str((std::string("http://") + host).c_str())) != 0)
         return false;
-    return mg_strcmp(hm->method, mg_str("GET")) == 0 || mg_strcmp(hm->method, mg_str("HEAD")) == 0;
+    for (const char* method : { "GET", "HEAD", "POST", "DELETE" }) {
+        if (mg_strcmp(hm->method, mg_str(method)) == 0)
+            return true;
+    }
+    return false;
 }
 
 static void web_demo_handleRequest(mg_connection* c, mg_http_message* hm)
@@ -388,12 +605,25 @@ static void web_demo_handleRequest(mg_connection* c, mg_http_message* hm)
         web_demo_replyIcon(c);
     } else if (uri == "/") {
         mg_http_reply(c, 302, "Location: /demo-player\r\n" WEB_DEMO_HEADERS, "");
-    } else if (uri == "/files.json" || uri == "/game/files.json") {
+    } else if (uri.compare(0, 17, "/movie-downloads/") == 0 && web_demo_isIwdName(uri.substr(17))) {
+        std::string name = uri.substr(17);
+        if (mg_strcmp(hm->method, mg_str("POST")) == 0)
+            web_demo_startDownload(name);
+        else if (mg_strcmp(hm->method, mg_str("DELETE")) == 0)
+            web_demo_cancelDownload(name);
+        std::string json = web_demo_getDownloadJson(name);
+        mg_http_reply(c, 200, "Content-Type: application/json\r\n" WEB_DEMO_HEADERS, "%.*s", (int)json.size(), json.c_str());
+    } else if (mg_strcmp(hm->method, mg_str("GET")) != 0 && mg_strcmp(hm->method, mg_str("HEAD")) != 0) {
+        mg_http_reply(c, 405, WEB_DEMO_HEADERS, "Method not allowed\n");
+    } else if (uri == "/files.json") {
         length = mg_http_get_var(&hm->query, "demo", text, sizeof(text));
         std::string json = web_demo_getFilesJson(length > 0 ? std::string(text, length) : "");
         mg_http_reply(c, 200, "Content-Type: application/json\r\n" WEB_DEMO_HEADERS, "%.*s", (int)json.size(), json.c_str());
-    } else if (uri.compare(0, 12, "/game/demos/") == 0 && web_demo_demos.count(web_demo_toDemoKey(uri.substr(12)))) {
-        web_demo_replyFile(c, hm, web_demo_toUtf8(web_demo_demos[web_demo_toDemoKey(uri.substr(12))].path));
+    } else if (const web_demo_folder_t* folder = web_demo_getListedFolder(uri)) {
+        std::string json = "{" + web_demo_getFilesList(*folder) + "}";
+        mg_http_reply(c, 200, "Content-Type: application/json\r\n" WEB_DEMO_HEADERS, "%.*s", (int)json.size(), json.c_str());
+    } else if (uri.compare(0, 17, "/game/main/demos/") == 0 && web_demo_demos.count(web_demo_toDemoKey(uri.substr(17)))) {
+        web_demo_replyFile(c, hm, web_demo_toUtf8(web_demo_demos[web_demo_toDemoKey(uri.substr(17))].path));
     } else if (uri.compare(0, 6, "/game/") == 0 && web_demo_iwds.count(uri.substr(6))) {
         web_demo_replyFile(c, hm, web_demo_iwds[uri.substr(6)]);
     } else {
@@ -666,6 +896,7 @@ void web_demo_runServer()
 
     while (GetTickCount() - web_demo_lastUse < WEB_DEMO_IDLE_TIME) {
         mg_mgr_poll(&mgr, 20);
+        web_demo_updateDownloads();
         for (mg_connection* c = mgr.conns; c; c = c->next) {
             if (c->is_websocket)
                 web_demo_lastUse = GetTickCount();

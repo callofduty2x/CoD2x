@@ -776,7 +776,8 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
             }
 
             // Runned with fs_game, but not connecting to server yet, allow loading IWD files for that folder
-            if (allowFileToBeLoaded == false && isFsGameFolder) {
+            // Not when playing a demo: only the files it was recorded with
+            if (allowFileToBeLoaded == false && isFsGameFolder && !(COD2X_WIN32 && demo_isPlaying)) {
                 allowFileToBeLoaded = true;
                 snprintf(reason, sizeof(reason), "fs_game folder");
             }
