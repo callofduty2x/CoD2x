@@ -111,9 +111,9 @@ static void frame_limiter_wait(DWORD msec) {
     }
 
     if (frame_limiter_mode == FRAME_LIMITER_SLEEP && frame_limiter_timer != NULL) {
-        // The same frame time as Com_Frame
+        // The same frame time as Com_Frame: a dedicated server does not use com_maxfps, its frame has 1 ms
         int frameMsec = 1;
-        if (com_maxfps->value.integer > 0) {
+        if (com_maxfps->value.integer > 0 && dedicated->value.integer == 0) {
             frameMsec = 1000 / com_maxfps->value.integer;
             if (frameMsec == 0) frameMsec = 1;
         }
