@@ -50,7 +50,7 @@
  * CoD2x diagnosis: own measuring, every snapshot is compared with the previous one by three clocks - the sequence
  * number of the server message, the server time and the real time it was received:
  *      sequence gap                            -> the packet was lost on the way       "Network: packet loss"
- *      no gap, the server time jumped          -> the server did not send a snapshot   "Server: lag" / "Settings: rate too low"
+ *      no gap, the server time jumped          -> the server did not send a snapshot   "Server: lag" / "Settings: rate 5000 is low" / "Server: rate limit"
  *      server time ok, received late           -> the packet was delayed on the way    "Network: jitter"
  *      received in time, the ping jumped       -> our packets are late / lost          "Network: upload lag"
  *      nothing received                        ->                                      "Connection: no data"
@@ -88,7 +88,9 @@
 #define LAGOMETER_WARMUP_MS         3000    // nothing is reported after the game becomes active (loading)
 #define LAGOMETER_CAUSE_HOLD_MS     3000    // a cause stays visible this long after it was seen for the last time
 #define LAGOMETER_CAUSE_FADE_MS     500     // fade out at the end of the hold time
-#define LAGOMETER_CAUSE_LINES       2       // causes written at once, a third line would be over the grenades of the HUD
+#define LAGOMETER_CAUSE_SEEN        8       // times a cause was seen that are kept (more than the highest minCount)
+#define LAGOMETER_RATE_MAX          25000   // highest rate of the game
+#define LAGOMETER_CAUSE_LINES       2      // causes written at once, a third line would be over the grenades of the HUD
 #define LAGOMETER_FPS_DROP_MS       20      // frame of at least this time and LAGOMETER_FPS_DROP_RATIO times the average
 #define LAGOMETER_FPS_DROP_RATIO    3
 #define LAGOMETER_FPS_LOW_MS        40      // average frame time of less than 25 FPS
@@ -125,7 +127,8 @@ enum {
     LAGOMETER_CAUSE_SERVER,
     LAGOMETER_CAUSE_JITTER,
     LAGOMETER_CAUSE_UPLOAD,
-    LAGOMETER_CAUSE_RATE,
+    LAGOMETER_CAUSE_RATE,           // the rate of the player delays the snapshots
+    LAGOMETER_CAUSE_RATE_SERVER,    // the one of the server (sv_maxRate) does
     LAGOMETER_CAUSE_COUNT
 };
 
@@ -161,21 +164,27 @@ typedef struct {
 typedef struct {
     const char* text;               // printf format with the value
     vec4_t color;                   // color of the category
-    int time;                       // lagometer_milliseconds() it was seen for the last time
+    int minCount;                   // it is written when it was seen this many times in LAGOMETER_CAUSE_HOLD_MS,
+    int severe;                     // or once with a value of at least this (0 = never by the value)
+    int time;                       // lagometer_milliseconds() it was written for the last time
     int value;                      // highest value of the hold time
     int active;
     int valueTime;                  // time the value was taken
+    int seen[LAGOMETER_CAUSE_SEEN]; // times it was seen for the last times, a ring
+    int seenCount;
 } lagometer_cause_t;
 
-// Categories: PC orange, network red, server violet, settings yellow
+// Categories: PC orange, network red, server violet, settings yellow.
+// One short lag is not felt by the player: a cause is written when it repeats or is big.
 static lagometer_cause_t lagometer_causes[LAGOMETER_CAUSE_COUNT] = {
-    { "PC: FPS drop %i ms",             { 1.0f, 0.6f, 0.2f, 1.0f }, 0, 0, 0, 0 },
-    { "Connection: no data %i ms",      { 1.0f, 0.3f, 0.3f, 1.0f }, 0, 0, 0, 0 },
-    { "Network: packet loss %i%%",      { 1.0f, 0.3f, 0.3f, 1.0f }, 0, 0, 0, 0 },
-    { "Server: lag %i ms",              { 0.8f, 0.5f, 1.0f, 1.0f }, 0, 0, 0, 0 },
-    { "Network: jitter %i ms",          { 1.0f, 0.3f, 0.3f, 1.0f }, 0, 0, 0, 0 },
-    { "Network: upload lag %i ms",      { 1.0f, 0.3f, 0.3f, 1.0f }, 0, 0, 0, 0 },
-    { "Settings: rate too low",         { 1.0f, 1.0f, 0.3f, 1.0f }, 0, 0, 0, 0 },
+    { "PC: FPS drop %i ms",             { 1.0f, 0.6f, 0.2f, 1.0f }, 2, 50,  0, 0, 0, 0, { 0 }, 0 },
+    { "Connection: no data %i ms",      { 1.0f, 0.3f, 0.3f, 1.0f }, 1, 0,   0, 0, 0, 0, { 0 }, 0 },
+    { "Network: packet loss %i%%",      { 1.0f, 0.3f, 0.3f, 1.0f }, 2, 0,   0, 0, 0, 0, { 0 }, 0 },
+    { "Server: lag %i ms",              { 0.8f, 0.5f, 1.0f, 1.0f }, 2, 100, 0, 0, 0, 0, { 0 }, 0 },
+    { "Network: jitter %i ms",          { 1.0f, 0.3f, 0.3f, 1.0f }, 3, 100, 0, 0, 0, 0, { 0 }, 0 },
+    { "Network: upload lag %i ms",      { 1.0f, 0.3f, 0.3f, 1.0f }, 3, 100, 0, 0, 0, 0, { 0 }, 0 },
+    { "Settings: rate %i is low",       { 1.0f, 1.0f, 0.3f, 1.0f }, 6, 0,   0, 0, 0, 0, { 0 }, 0 },
+    { "Server: rate limit",             { 0.8f, 0.5f, 1.0f, 1.0f }, 6, 0,   0, 0, 0, 0, { 0 }, 0 },
 };
 
 dvar_t* cg_drawLagometerInfo = NULL;
@@ -293,6 +302,7 @@ static void lagometer_reset()
     memset(lagometer_slices, 0, sizeof(lagometer_slices));
     for (int i = 0; i < LAGOMETER_CAUSE_COUNT; i++) {
         lagometer_causes[i].active = 0;
+        lagometer_causes[i].seenCount = 0;
     }
     lagometer_activeTime = 0;
     lagometer_frameMsecAverage = 0;
@@ -323,11 +333,21 @@ static bool lagometer_canDiagnose(int now)
     return lagometer_activeTime && now - lagometer_activeTime >= LAGOMETER_WARMUP_MS && !demo_isPlaying;
 }
 
-// The cause was seen right now, it is shown under the graph for LAGOMETER_CAUSE_HOLD_MS.
-// Returns true when the value is the one that is shown (the highest of the hold time).
+// The cause was seen right now. When it repeats or is big (minCount, severe) it is shown under the graph for
+// LAGOMETER_CAUSE_HOLD_MS. Returns true when the value is the one that is shown (the highest of the hold time).
 static bool lagometer_report(int index, int value, int now)
 {
     lagometer_cause_t* cause = &lagometer_causes[index];
+
+    cause->seen[cause->seenCount++ % LAGOMETER_CAUSE_SEEN] = now;
+    int count = 0;
+    for (int i = 0; i < LAGOMETER_CAUSE_SEEN && i < cause->seenCount; i++) {
+        if (now - cause->seen[i] < LAGOMETER_CAUSE_HOLD_MS)
+            count++;
+    }
+    if (count < cause->minCount && !(cause->severe && value >= cause->severe))
+        return false;
+
     // A value is kept for the hold time, then the current one is taken - a cause that is seen all the time would
     // otherwise show its highest value for ever. An old cause that was never drawn (lagometer off) counts as not active.
     bool shown = !cause->active || now - cause->time >= LAGOMETER_CAUSE_HOLD_MS || value > cause->value ||
@@ -638,7 +658,9 @@ static void lagometer_snapshot()
                 lagometer_causes[LAGOMETER_CAUSE_LOSS].value = 0;
                 lagometer_report(LAGOMETER_CAUSE_LOSS, loss > 0 ? loss : 1, now);
             } else if (state == LAGOMETER_SNAP_RATE_DELAYED) {
-                lagometer_report(LAGOMETER_CAUSE_RATE, 0, now);
+                // The lower of the rate of the player and sv_maxRate of the server: with the highest rate it is the server
+                int rate = Dvar_GetInt("rate");
+                lagometer_report(rate < LAGOMETER_RATE_MAX ? LAGOMETER_CAUSE_RATE : LAGOMETER_CAUSE_RATE_SERVER, rate, now);
             } else if (skipped) {
                 lagometer_report(LAGOMETER_CAUSE_SERVER, serverMsec - interval, now);
             }
