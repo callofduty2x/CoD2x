@@ -344,6 +344,10 @@ void wallbang_penetrate(gentity_t* source, gentity_t* attacker, const float* sta
     const trace_t* face = tr; // trace of the surface where the bullet entered the current solid
     char surfName[64]; // materials of the wall for debug, "plaster+brick"
 
+    // The flags have 5 bits for the surface type, a map can have one the game does not know: not penetrable
+    if (surfType >= SURF_TYPECOUNT)
+        return;
+
     VectorCopy(hitPos, entry);
     Q_strncpyz(surfName, wallbang_surfaces[surfType].name, sizeof(surfName));
 
@@ -441,7 +445,7 @@ void wallbang_penetrate(gentity_t* source, gentity_t* attacker, const float* sta
         VectorCopy(next, entry);
         face = &solidTrace;
         int nextSurfType = SURF_TYPEINDEX(solidTrace.surfaceFlags);
-        if (nextSurfType != SURF_TYPE_NONE && nextSurfType != surfType) {
+        if (nextSurfType != SURF_TYPE_NONE && nextSurfType < SURF_TYPECOUNT && nextSurfType != surfType) {
             surfType = nextSurfType;
             Q_strncpyz(surfName + strlen(surfName), va("+%s", wallbang_surfaces[surfType].name), sizeof(surfName) - strlen(surfName));
         }
