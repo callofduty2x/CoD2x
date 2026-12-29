@@ -42,6 +42,7 @@
 
 #include "shared.h"
 #include "drawing.h"
+#include "menu_helper.h"
 #include "picture.h"
 #include "xray.h"
 #include "../shared/cod2_cmd.h"
@@ -49,6 +50,7 @@
 
 
 #define COLOR_PICKER_MENU           "cod2x_color_picker"    // the popup menu with the picker
+#define COLOR_PICKER_CANCEL_MS      500     // how long after the popup was closed its colorpicker_cancel still works
 #define COLOR_PICKER_BAR_WIDTH      14.0f   // of the hue and the opacity bar, units of the 640x480 screen
 #define COLOR_PICKER_GAP            6.0f    // between the parts
 #define COLOR_PICKER_TEXT_WIDTH     80.0f   // of the text of a color box, a wider one is drawn smaller
@@ -350,6 +352,17 @@ void ownerdraw_color_picker_drawBox(const ownerDraw_t& draw)
     if (!item || !item->dvar || !item->dvar[0] || draw.w <= 0.0f || draw.h <= 0.0f)
         return;
 
+    // The popup was closed: a later colorpicker_cancel, which a server can run on the client too, has nothing to set
+    // back. Not at once - the command of its Cancel button runs after the popup is closed.
+    static int closedTime = 0;
+    int now = ui_displayContext->realTime;
+    if (!ownerdraw_color_picker.dvar[0] || menu_helper_getOpenMenu(COLOR_PICKER_MENU))
+        closedTime = 0;
+    else if (closedTime == 0)
+        closedTime = now;
+    else if (now - closedTime > COLOR_PICKER_CANCEL_MS)
+        ownerdraw_color_picker.dvar[0] = '\0';
+
     colorBox_t* box = ownerdraw_color_picker_getBox(item);
     box->drawTime = ui_displayContext->realTime;
     box->rect = drawing_screenRect(draw.x, draw.y, draw.w, draw.h, draw.horzAlign, draw.vertAlign);
@@ -580,6 +593,7 @@ static void ownerdraw_color_picker_cmdCancel()
 {
     if (ownerdraw_color_picker.dvar[0])
         Dvar_SetFromStringByName(ownerdraw_color_picker.dvar, ownerdraw_color_picker.original);
+    ownerdraw_color_picker.dvar[0] = '\0';      // only once for an opened popup
 }
 
 
