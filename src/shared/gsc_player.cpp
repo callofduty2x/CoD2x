@@ -15,10 +15,13 @@
 #define GSC_PLAYER_KICK_REASON_MAX 512
 
 
-/** True when the method is called on a player, else it is a script error. */
+/**
+ * True when the method is called on a player, else it is a script error. Also for a player who left (a script kept
+ * his entity): what would be set for his slot would be of the next player who gets it.
+ */
 bool gsc_player_check(scr_entref_t ref)
 {
-	if (ref.classnum == 0 && ref.entnum < MAX_CLIENTS)
+	if (ref.classnum == 0 && ref.entnum < MAX_CLIENTS && g_entities[ref.entnum].client && g_entities[ref.entnum].r.inuse)
 		return true;
 	Scr_Error(va("entity %d is not a player", ref.entnum));
 	return false;
