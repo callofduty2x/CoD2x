@@ -338,6 +338,24 @@ const char* CL_GetServerIPAddress() {
 
 
 /**
+ * Console commands "demo" and "timedemo". The original disconnects from the server and reads the demo up to its gamestate
+ * in this one call, so no frame sees the client disconnected: cgame_frame did not reset g_cod2x, and a demo without it
+ * (vanilla, older CoD2x) was played with the protocol of the server the player had been on.
+ */
+// 0040c710    void cmd_demo()
+static void cmd_demo() {
+    // CoD2x: the protocol is 0 until the demo sets its own (CL_SystemInfoChanged). Not when the original only prints
+    // its usage or refuses the demo on a listen server: the client stays where it is.
+    if (Cmd_Argc() == 2 && !(sv_running && sv_running->value.boolean) && g_cod2x->value.integer != 0)
+        Dvar_SetInt(g_cod2x, 0);
+    // CoD2x: End
+
+    // Call the original function
+    ASM_CALL(RETURN_VOID, 0x0040c710);
+}
+
+
+/**
  * The system info of the server came (connect, map change, a changed cvar): the original sets its cvars on the client, but not
  * during demo playback. So g_cod2x was 0 in a demo until the server sent it again (SV_ClientBegin, the next round start).
  */
@@ -361,6 +379,8 @@ void cgame_patch() {
 
     patch_call(0x00413dc5, (unsigned int)CL_SystemInfoChanged); // CL_ParseGamestate
     patch_call(0x004016f6, (unsigned int)CL_SystemInfoChanged); // CL_ConfigstringModified
+    patch_int32(0x00411442 + 1, (int32_t)&cmd_demo); // command "demo"
+    patch_int32(0x00411451 + 1, (int32_t)&cmd_demo); // command "timedemo"
 
     patch_call(0x004cfb27, (unsigned int)CG_OffsetThirdPersonView);
 
