@@ -4,7 +4,8 @@ name: Build
 # definition of how the binaries are built, so PR/test builds are byte-for-byte the same pipeline as
 # releases; they differ only in the version string and whether a GitHub Release is published.
 #
-# NOTE: the vendored tools/mingw is gitignored, so Windows CI installs its own toolchain via MSYS2.
+# NOTE: the vendored tools/mingw is gitignored, so Windows CI downloads the same toolchain (a pinned
+# winlibs release, checked by its sha256) into tools/mingw.
 # The Windows symbol step runs via PowerShell (present on the runner); Linux uses bash. If anything
 # in the symbol step misbehaves on the first run, add -DGENERATE_SYMBOLS=OFF to that build step to
 # ship placeholder symbols and iterate.
@@ -66,23 +67,42 @@ jobs:
     runs-on: windows-latest
     defaults:
       run:
-        shell: msys2 {0}
+        shell: bash
+    env:
+      # The toolchain of the local builds and of the tests (README "How to compile"), with its gcc, cmake, ninja and nasm.
+      # It must stay the same one: 1.4.7.1-test.1 was built with the latest gcc of MSYS2 (16.2) and that one compiled
+      # an ASM_CALL into a crash (scoreboard on TAB) that no local build had.
+      MINGW_RELEASE: 14.2.0posix-19.1.1-12.0.0-msvcrt-r2
+      MINGW_FILE: winlibs-i686-posix-dwarf-gcc-14.2.0-mingw-w64msvcrt-12.0.0-r2.7z
+      MINGW_SHA256: ddaecd73ddd33f7fbb8c4ac05edc8a8691845feee523d6b5149f887e2a60c800
+      MINGW_GCC: "MinGW-W64 i686-msvcrt-posix-dwarf, built by Brecht Sanders, r2) 14.2.0"
     steps:
       - uses: actions/checkout@v4
-      - uses: msys2/setup-msys2@v2
+      - name: Toolchain (cache)
+        id: mingw
+        uses: actions/cache@v4
         with:
-          msystem: MINGW32            # 32-bit mingw-w64 (mss32.dll is a 32-bit DLL)
-          update: false
-          # nasm: MSYS2 dropped mingw-w64-i686-nasm (msys2/MINGW-packages#33405), the msys one is used.
-          # Any nasm works, CMake passes "-f win32" (CMakeLists.txt).
-          install: >-
-            mingw-w64-i686-gcc mingw-w64-i686-cmake mingw-w64-i686-ninja
-            nasm mingw-w64-i686-binutils zip
+          path: tools/mingw
+          key: mingw-${{ env.MINGW_SHA256 }}
+      - name: Toolchain (download)
+        if: steps.mingw.outputs.cache-hit != 'true'
+        run: |
+          set -eux
+          curl -fsSL -o mingw.7z "https://github.com/brechtsanders/winlibs_mingw/releases/download/$MINGW_RELEASE/$MINGW_FILE"
+          echo "$MINGW_SHA256  mingw.7z" | sha256sum -c -
+          7z x mingw.7z -omingw.tmp > /dev/null
+          rm -rf tools/mingw
+          mv mingw.tmp/mingw32 tools/mingw
+          rm -rf mingw.7z mingw.tmp
       - name: Generate version headers
         run: bash .github/scripts/gen-version.sh "${{ inputs.version }}"
       - name: Build (Release, two-pass for symbols)
         run: |
           set -eux
+          export PATH="$PWD/tools/mingw/bin:$PATH"
+          export CC="$PWD/tools/mingw/bin/gcc.exe" CXX="$PWD/tools/mingw/bin/g++.exe"
+          "$CXX" --version | grep -F "$MINGW_GCC"
+          cmake --version && ninja --version && nasm -v
           cmake -S . -B build/win-Release -G Ninja -DCMAKE_BUILD_TYPE=Release -DEXCEPTION_TEST=OFF
           cmake --build build/win-Release --target mss32 --parallel
           cmake --build build/win-Release --target mss32 --parallel
