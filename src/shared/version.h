@@ -3,4 +3,4 @@
 #define APP_VERSION_PROTOCOL 7
 #define APP_VERSION_PATCH 1
 #define APP_VERSION_IS_TEST 1
-#define APP_VERSION "1.4.7.1-test.1"
+#define APP_VERSION "1.4.7.1-test.2"
