@@ -655,8 +655,11 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
         folder = lastSlash ? lastSlash + 1 : directory;
     }
 
-    // This is fs_game folder
-    bool isFsGameFolder = fs_game && fs_game[0] != '\0' && pathEndsWith(directory, fs_game);
+    // This is fs_game folder. Not main: a server can run with fs_game "main", which is no mod (the game does not add
+    // its folder again). All the IWD files of main would be loaded on it, also the ones the server does not have -
+    // and a file that is only in them is the error "Impure client detected" (FS_FOpenFileRead), with zpam412.iwd in
+    // main on a server with zPAM 3.34.
+    bool isFsGameFolder = fs_game && fs_game[0] != '\0' && stricmp(fs_game, "main") != 0 && pathEndsWith(directory, fs_game);
 
 
     {
