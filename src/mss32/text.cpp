@@ -34,8 +34,8 @@
  *   - console       CL_ConsolePrint_AddLine stores the codes as the color byte of each character
  *   - killfeed      CL_DeathMessagePrint adds the weapon icon and the extra icons the mod passed to obituary(),
  *                   CG_DrawGameMessages moves and scales the game messages (cg_gameMessage*)
- *   - names         CL_AddDeathMessageText (killfeed), CG_AddToTeamChat (chat), CG_DrawCrosshairNames,
- *                   CG_Obituary, CG_DrawFollow and the rename message strip the codes from the name
+ *   - names         CL_AddDeathMessageText (killfeed), CG_DrawCrosshairNames, CG_Obituary, CG_DrawFollow and the
+ *                   rename message strip the codes from the name (in the chat the server does it, see below)
  *   - chat          CG_AddToTeamChat keeps the codes of the message, CG_DrawChatMessages colors the background
  *   - server        G_Say and SV_DropClient strip the codes from the player name (player_name.cpp),
  *                   Scr_ConstructMessageString (iprintln, ... in localization.cpp) from a player entity and, since
@@ -2002,37 +2002,9 @@ void CG_DrawGameMessages()
 // Chat
 // ======================================================================================================
 
-// Removes the codes from the player name of a chat line, so the name shows in the team color.
-// G_Say builds the line as team color ("^8" / "^9") + cleaned name + "^7: " + message; a CoD2x server
-// removes all codes from the name, servers without it leave the double colors ("^^11" -> "^1").
-// The leading team color and the message are kept.
-static void text_stripChatNameCodes(char* line)
-{
-    // Older servers: the name is kept as the server sent it, like vanilla
-    if (!text_cod2xCodes)
-        return;
-
-    char* nameEnd = strstr(line, "^7: ");
-    if (!nameEnd)
-        return;
-
-    char code;
-    char* out = line;
-    const char* p = line;
-    if (text_parseCode(p, &code) == 2 && p[0] == '^') { // team color
-        out += 2;
-        p += 2;
-    }
-    while (p < nameEnd) {
-        int codeLen = text_parseCode(p, &code);
-        if (codeLen && p + codeLen <= nameEnd) {
-            p += codeLen;
-            continue;
-        }
-        *out++ = *p++;
-    }
-    memmove(out, nameEnd, strlen(nameEnd) + 1);
-}
+// The player name of a chat line (G_Say: team color "^8" / "^9" + name + "^7: " + message) has no codes, so it shows in
+// the team color: a CoD2x server removes them in G_Say (I_CleanStr in player_name.cpp). The client does not touch the
+// line - it can not know it from a line a mod made itself ("^1[PM] ^3Player^7: hi"), the colors of which stay as they are.
 
 // Codes a wrapped chat line continues with (vanilla continues only with the last "^N")
 struct chatCodes_t {
@@ -2104,14 +2076,6 @@ static int text_chatCodesWrite(const chatCodes_t* codes, char* out)
  */
 void CG_AddToTeamChat(const char* str)
 {
-    // CoD2x: player names are colored only on the scoreboard, in the chat the name has the team color
-    char line[1024];
-    strncpy(line, str, sizeof(line) - 1);
-    line[sizeof(line) - 1] = '\0';
-    text_stripChatNameCodes(line);
-    str = line;
-    // CoD2x: End
-
     int32_t chatHeight = cg_chatHeightDvar->value.integer;
     if (!chatHeight || cg_chatSayFadeTimeDvar->value.integer <= 0) {
         cgs.chatRingReadIndex = 0;
