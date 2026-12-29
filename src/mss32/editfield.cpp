@@ -314,10 +314,30 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     int fittedOffset = fittedDef ? fittedDef->paintOffset : 0;
     // CoD2x: End
 
+    // CoD2x: the text and the cursor before a typed character or a backspace, see below
+    bool isTyped = (key & K_CHAR_FLAG) && (key & ~K_CHAR_FLAG) >= 0x20;
+    bool isBackspace = key == (K_CHAR_FLAG | 8);
+    int beforeLen = (isTyped || isBackspace) && item->dvar ? (int)strlen(Dvar_GetString(item->dvar)) : -1;
+    int beforeCursor = item->cursorPos;
+    // CoD2x: End
+
     // Call the original function
     int ret = 0;
     for (int i = 0; i < count; i++)
         ASM_CALL(RETURN(ret), 0x0053d590, 3, PUSH(dc), PUSH(item), PUSH(key));
+
+    // CoD2x: the cursor is right behind the typed character and at the place of the deleted one - vanilla moved it
+    // over a color code ("^1") that was next to it, the codes are shown as characters now: a character typed in front
+    // of "^1Joe" was followed by the next one behind the code ("[AB]" was "[^1AB]Joe", a letter of 2 bytes was cut)
+    if (beforeLen >= 0 && beforeCursor >= 0 && beforeCursor <= beforeLen && item->dvar) {
+        int moved = (int)strlen(Dvar_GetString(item->dvar)) - beforeLen;
+        if (moved == (isTyped ? 1 : -count)) {
+            item->cursorPos = beforeCursor + moved;
+            if (fittedDef && fittedDef->maxPaintChars >= 0 && fittedDef->paintOffset > item->cursorPos)
+                fittedDef->paintOffset = item->cursorPos;
+        }
+    }
+    // CoD2x: End
 
     // CoD2x: a field that is drawn by its width
     if (fittedDef && fittedDef->maxPaintChars < 0)
