@@ -11,7 +11,11 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <sys/uio.h>
+#include <dirent.h>
+#include <algorithm>
+#include <string>
 #include <thread>
+#include <vector>
 #ifndef __USE_GNU
     #define __USE_GNU
 #endif
@@ -26,6 +30,8 @@
 // (and the same text to stderr, so it is in the docker / screen log): signal, fault address, registers, the stack
 // (glibc backtrace and the EBP chain, which is reliable for cod2_lnxded) and the memory map.
 // Then the default action runs, so a core dump is still created when enabled.
+
+#define EXCEPTION_KEEP_REPORTS 20   // newest crash logs and newest reports to send that are kept, see exception_cleanupOldFiles
 
 static char exception_altStack[64 * 1024];
 static volatile sig_atomic_t exception_inHandler = 0;
@@ -282,6 +288,31 @@ void exception_patch() {
         sigaction(signals[i], &sa, NULL);
 }
 
+// Deletes the oldest files "cod2x_crash.*<suffix>" of the working directory, the newest ones are kept (the time in
+// the name sorts them). A server that crashes at every start (it is started again by Docker / systemd) would fill
+// the disk: every crash writes a log and a report, and the reports are deleted only when they were sent.
+static void exception_cleanupOldFiles(const char* suffix, size_t keep) {
+    static const char prefix[] = "cod2x_crash.";
+    size_t prefixLen = sizeof(prefix) - 1;
+    size_t suffixLen = strlen(suffix);
+
+    std::vector<std::string> names;
+    DIR* dir = opendir(".");
+    if (!dir)
+        return;
+    struct dirent* ent;
+    while ((ent = readdir(dir)) != NULL) {
+        size_t len = strlen(ent->d_name);
+        if (len >= prefixLen + suffixLen && strncmp(ent->d_name, prefix, prefixLen) == 0 && strcmp(ent->d_name + len - suffixLen, suffix) == 0)
+            names.push_back(ent->d_name);
+    }
+    closedir(dir);
+
+    std::sort(names.begin(), names.end());
+    for (size_t i = 0; i + keep < names.size(); i++)
+        remove(names[i].c_str());
+}
+
 /** Called once on server start, after the network is up. Sends any crash reports queued from earlier runs. */
 void exception_init() {
 #if EXCEPTION_TEST
@@ -289,6 +320,9 @@ void exception_init() {
     if (exception_testStart())
         return; // do NOT send the pending queue in test mode - test crashes must not reach production
 #endif
+    exception_cleanupOldFiles(".log", EXCEPTION_KEEP_REPORTS);
+    exception_cleanupOldFiles(EXCEPTION_PENDING_SUFFIX, EXCEPTION_KEEP_REPORTS);
+
     std::thread([]() {
         // A dedicated server auto-restarts under Docker/systemd, so a crash is reported shortly after it
         // comes back up. Runs on a normal thread (heap/OpenSSL are fine here), never in the handler.
