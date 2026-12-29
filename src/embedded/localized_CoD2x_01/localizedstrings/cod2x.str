@@ -6183,6 +6183,23 @@ LANG_DUTCH          "Gegevens van een mod (je login of voortgang). De regel blij
 LANG_SLOVENIAN      "Podatki moda (tvoja prijava ali napredek). Vrstica ostane."
 LANG_DANISH         "Data fra et mod (dit login eller fremskridt). Linjen bliver."
 
+REFERENCE           CONFIG_INFO_SCRIPT
+LANG_ENGLISH        "Your script: a key or another line runs this cvar by vstr. The line stays."
+LANG_FRENCH         "Votre script : une touche ou une autre ligne lance cette cvar par vstr. La ligne reste."
+LANG_GERMAN         "Dein Skript: Eine Taste oder eine andere Zeile führt diese Cvar mit vstr aus. Die Zeile bleibt."
+LANG_ITALIAN        "Il tuo script: un tasto o un'altra riga esegue questa cvar con vstr. La riga resta."
+LANG_SPANISH        "Tu script: una tecla u otra línea ejecuta esta cvar con vstr. La línea se queda."
+LANG_RUSSIAN        "Ваш скрипт: клавиша или другая строка запускает эту cvar через vstr. Строка останется."
+LANG_POLISH         "Twój skrypt: klawisz lub inny wiersz uruchamia tę cvar przez vstr. Wiersz zostaje."
+LANG_CZECH          "Tvůj skript: klávesa nebo jiný řádek spouští tuto cvar přes vstr. Řádek zůstane."
+LANG_HUNGARIAN      "A te szkripted: egy billentyű vagy egy másik sor futtatja ezt a cvart a vstr paranccsal. A sor marad."
+LANG_PORTUGUESE     "O teu script: uma tecla ou outra linha executa esta cvar com vstr. A linha fica."
+LANG_CROATIAN       "Tvoja skripta: tipka ili drugi redak pokreće ovu cvar preko vstr. Redak ostaje."
+LANG_TURKISH        "Senin betiğin: bir tuş veya başka bir satır bu cvar'ı vstr ile çalıştırır. Satır kalır."
+LANG_DUTCH          "Je script: een toets of een andere regel voert deze cvar uit met vstr. De regel blijft."
+LANG_SLOVENIAN      "Tvoj skript: tipka ali druga vrstica zažene to cvar z vstr. Vrstica ostane."
+LANG_DANISH         "Dit script: en tast eller en anden linje kører denne cvar med vstr. Linjen bliver."
+
 REFERENCE           CONFIG_INFO_BIND
 LANG_ENGLISH        "A key and its command. The line stays."
 LANG_FRENCH         "Une touche et sa commande. La ligne reste."

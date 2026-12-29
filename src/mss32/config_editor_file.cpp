@@ -174,6 +174,51 @@ configLine_t config_editor_parseLine(const std::string& raw)
     return line;
 }
 
+/** The names of the cvars the text runs by vstr: bind F9 "vstr fps1", seta fps1 "com_maxfps 125; bind F9 vstr fps2". */
+static std::vector<std::string> config_editor_findVstr(const std::string& text)
+{
+    static const char separators[] = " \t;\"";
+    std::vector<std::string> names;
+    for (size_t pos = 0; pos + 4 < text.size(); pos++) {
+        if (_strnicmp(text.c_str() + pos, "vstr", 4) != 0 || (pos > 0 && !strchr(separators, text[pos - 1])) || (text[pos + 4] != ' ' && text[pos + 4] != '\t'))
+            continue;
+        size_t start = text.find_first_not_of(" \t", pos + 4);
+        if (start == std::string::npos)
+            break;
+        size_t end = text.find_first_of(separators, start);
+        end = end == std::string::npos ? text.size() : end;
+        if (end > start)
+            names.push_back(text.substr(start, end - start));
+        pos = end - 1;
+    }
+    return names;
+}
+
+/**
+ * The scripts of the player: a cvar that nobody registers is not unknown when a line that stays runs it by vstr - a key,
+ * a cvar of the game, a command, or another such cvar (a switch of two cvars runs each other).
+ */
+static void config_editor_findScripts(std::vector<configLine_t>& lines)
+{
+    std::vector<size_t> found;      // lines that stay, the cvars of their vstr are not looked up yet
+    for (size_t i = 0; i < lines.size(); i++) {
+        if (lines[i].type != CONFIG_LINE_UNKNOWN)
+            found.push_back(i);
+    }
+    while (!found.empty()) {
+        std::vector<std::string> names = config_editor_findVstr(lines[found.back()].text);
+        found.pop_back();
+        for (const std::string& name : names) {
+            for (size_t i = 0; i < lines.size(); i++) {
+                if (lines[i].type == CONFIG_LINE_UNKNOWN && _stricmp(lines[i].cvar.c_str(), name.c_str()) == 0) {
+                    lines[i].type = CONFIG_LINE_SCRIPT;
+                    found.push_back(i);
+                }
+            }
+        }
+    }
+}
+
 std::vector<configLine_t> config_editor_parse(const std::string& content)
 {
     std::vector<configLine_t> lines;
@@ -183,6 +228,7 @@ std::vector<configLine_t> config_editor_parse(const std::string& content)
         lines.push_back(config_editor_parseLine(content.substr(pos, end - pos)));
         pos = end;
     }
+    config_editor_findScripts(lines);
     return lines;
 }
 

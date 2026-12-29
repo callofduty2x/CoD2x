@@ -51,6 +51,9 @@ LINES = [
     'seta test_keep "5"',                       # unknown
     'seta j4lLogin "abc"',                      # a mod
     'seta com_introPlayed "1"',                 # else the game starts with the intro video
+    'bind F9 "vstr test_fps1"',                 # a script of the player: the cvars a key runs by vstr are not unknown,
+    'seta test_fps1 "com_maxfps 125; bind F9 vstr test_fps2"',      # also the ones they run
+    'seta test_fps2 "com_maxfps 250; bind F9 vstr test_fps1"',
 ]
 
 
@@ -279,6 +282,16 @@ def test_edit_lines(pipe, out, lines):
     check(dvar(pipe, "test_renamed") == "5", "the new cvar is set")
     change("test_renamed", 'seta test_renamed "5"', 'seta test_keep "5"', "the name is changed back")
 
+    # The cursor of the edit field stays at the typed and the deleted character, also next to a color code
+    old = 'seta test_old_cvar "1 ^1red"'
+    search(pipe, "old_cvar")
+    step(pipe, "click config_edit", "key HOME", *["key RIGHTARROW"] * old.index("^1"))
+    step(pipe, 'type "AB"')
+    check(dvar(pipe, "ui_configLine") == old.replace("^1", "AB^1"), "typed in front of a color code: %s" % dvar(pipe, "ui_configLine"))
+    step(pipe, 'type "\x08\x08"')
+    check(dvar(pipe, "ui_configLine") == old, "and deleted again: %s" % dvar(pipe, "ui_configLine"))
+    step(pipe, "key ESCAPE")
+
     # Without a text the line is removed, but not of a cvar the game writes again
     edit_line(pipe, "sensitivity", "")
     check_open(pipe, MESSAGE, True, "the line of a cvar of the game can not be emptied")
@@ -333,6 +346,7 @@ def test_clean(pipe, out, lines):
     check(bool(wait_until(lambda: 'sensitivity "5"' in read_config(), 5)), "the game wrote the config")
     check(not has_cvar("test_old_cvar") and not has_cvar("TEST_typo"), "the removed cvars are not written again")
     check(has_cvar("test_keep") and has_cvar("j4lLogin"), "the kept ones are")
+    check(has_cvar("test_fps1") and has_cvar("test_fps2"), "the cvars run by vstr are")
     wait_until(lambda: counts(pipe)[0] > 100, 3)
     check(counts(pipe)[0] > 100, "the list shows the new file: %d lines" % counts(pipe)[0])
     check(counts(pipe)[1] == 0, "nothing to remove in it")

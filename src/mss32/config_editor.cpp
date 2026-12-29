@@ -7,8 +7,10 @@
  * The game loads every cvar of the config and writes it back, also the ones it does not know: cvars of mods, of old
  * versions of CoD2x, typing errors. They stay in the config forever (and take a place of the 1280 cvars). A cvar is
  * unknown when it is not registered (DVAR_EXTERNAL) and it is not in the lists of config_editor_cvars.cpp: all the cvars of
- * the original game, also the ones registered later, and the logins of the jump mods. The player can keep an unknown line,
- * or remove a line of a mod (until the game is closed).
+ * the original game, also the ones registered later, and the logins of the jump mods. The scripts of the player stay too:
+ * a cvar that a key, another line that stays or another script runs by vstr (bind F9 "vstr fps1", seta fps1 "com_maxfps
+ * 125; bind F9 vstr fps2"). The player can keep an unknown line, or remove a line of a mod or a script (until the game is
+ * closed).
  *
  * Clean Config
  * Copies the config, writes it without the marked lines and takes DVAR_ARCHIVE from their cvars - else the game would write
@@ -108,7 +110,7 @@ static std::string config_editor_popupName;
 /** True if Clean Config removes the line. */
 static bool config_editor_isRemoved(const configLine_t& line)
 {
-    if (line.type != CONFIG_LINE_UNKNOWN && line.type != CONFIG_LINE_MOD)
+    if (line.type != CONFIG_LINE_UNKNOWN && line.type != CONFIG_LINE_MOD && line.type != CONFIG_LINE_SCRIPT)
         return false;
     auto choice = config_editor_choices.find(line.cvar);
     return choice != config_editor_choices.end() ? choice->second : line.type == CONFIG_LINE_UNKNOWN;
@@ -139,6 +141,7 @@ static const configInfo_t& config_editor_getInfo(const configLine_t& line)
     static const configInfo_t removed = { "COD2X_CONFIG_INFO_REMOVED", { 1.0f, 0.38f, 0.33f, 1.0f } };  // red
     static const configInfo_t game = { "COD2X_CONFIG_INFO_GAME", { 1.0f, 1.0f, 1.0f, 1.0f } };          // white
     static const configInfo_t mod = { "COD2X_CONFIG_INFO_MOD", { 0.6f, 0.95f, 0.55f, 1.0f } };          // green
+    static const configInfo_t script = { "COD2X_CONFIG_INFO_SCRIPT", { 0.55f, 0.9f, 0.9f, 1.0f } };     // cyan
     static const configInfo_t kept = { "COD2X_CONFIG_INFO_KEPT", { 1.0f, 0.8f, 0.3f, 1.0f } };          // yellow
     static const configInfo_t bind = { "COD2X_CONFIG_INFO_BIND", { 0.6f, 0.8f, 1.0f, 1.0f } };          // blue
     static const configInfo_t missing = { "COD2X_CONFIG_INFO_MISSING", { 0.62f, 0.62f, 0.62f, 1.0f } }; // gray
@@ -149,6 +152,7 @@ static const configInfo_t& config_editor_getInfo(const configLine_t& line)
     switch (line.type) {
         case CONFIG_LINE_GAME:      return game;
         case CONFIG_LINE_MOD:       return mod;
+        case CONFIG_LINE_SCRIPT:    return script;
         case CONFIG_LINE_UNKNOWN:   return kept;
         case CONFIG_LINE_BIND:      return bind;
         case CONFIG_LINE_MISSING:   return missing;
@@ -305,7 +309,7 @@ static void config_editor_toggle()
     const configLine_t* line = config_editor_getSelected();
     if (!line)
         return;
-    if (line->type != CONFIG_LINE_UNKNOWN && line->type != CONFIG_LINE_MOD) {
+    if (line->type != CONFIG_LINE_UNKNOWN && line->type != CONFIG_LINE_MOD && line->type != CONFIG_LINE_SCRIPT) {
         config_editor_showInfo(*line);
         return;
     }

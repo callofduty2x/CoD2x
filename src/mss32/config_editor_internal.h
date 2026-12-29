@@ -18,6 +18,7 @@ struct configLess_t {
 enum configLineType_e {
     CONFIG_LINE_GAME,       // set / seta of a cvar of the game
     CONFIG_LINE_MOD,        // set / seta of a cvar where a known mod keeps its data
+    CONFIG_LINE_SCRIPT,     // set / seta of a cvar nobody registers, but a line that stays runs it by vstr
     CONFIG_LINE_UNKNOWN,    // set / seta of a cvar nobody uses, removed by Clean Config
     CONFIG_LINE_BIND,
     CONFIG_LINE_OTHER,      // a comment, unbindall, another command, an empty line
