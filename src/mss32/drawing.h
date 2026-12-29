@@ -148,6 +148,33 @@ inline int UI_TextHeight(fontHandle_t* font, float scale) {
 }
 
 /**
+ * Draws a text of the 640x480 screen centered around x (y is its baseline), with the style TEXT_STYLE_SHADOWEDMORE.
+ * The name is the one of Enemy Territory.
+ */
+// 00538a70    void Text_PaintCenter(char* text @ eax, void* font @ ecx, float x, float y, float scale, float* color)
+inline void Text_PaintCenter(const char* text, fontHandle_t* font, float x, float y, float scale, vec4_t color) {
+    ASM_CALL(RETURN_VOID, 0x00538a70, 4, EAX(text), ECX(font), PUSH(x), PUSH(y), PUSH(scale), PUSH(color));
+}
+
+/**
+ * Fills a rectangle of the 640x480 screen with the color (the white material of the UI stretched over it).
+ * Nothing is drawn while that material is not registered.
+ */
+// 00546830    void UI_FillRect(float x, float y, float w, float h, float* color, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx)
+inline void UI_FillRect(float x, float y, float w, float h, vec4_t color, horizontalAlign_e horzAlign, verticalAlign_e vertAlign) {
+    ASM_CALL(RETURN_VOID, 0x00546830, 5, PUSH(x), PUSH(y), PUSH(w), PUSH(h), PUSH(color), EDI(horzAlign), EBX(vertAlign));
+}
+
+/**
+ * Writes a time in seconds as a text into buf, with the localized units (EXE_SECONDS, EXE_MINUTES, EXE_HOURS):
+ * seconds up to a minute ("45 sec"), minutes and seconds up to an hour, hours and minutes above.
+ */
+// 005389b0    void UI_PrintTime(int32_t time @ eax, int32_t bufsize @ ecx, char* buf @ edx)
+inline void UI_PrintTime(char* buf, int bufsize, int time) {
+    ASM_CALL(RETURN_VOID, 0x005389b0, 0, EAX(time), ECX(bufsize), EDX(buf));
+}
+
+/**
  * Opens the menu of the given type. 0 = no menu: closes all open menus, ends the menu input (KEYCATCH_UI) and
  * sets cl_paused to 0. 1 = the main menu.
  * 00538540    int32_t UI_SetActiveMenu(int32_t menu)

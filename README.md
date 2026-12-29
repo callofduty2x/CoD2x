@@ -183,7 +183,8 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - Master servers: `cod2master.activision.com`, `master.cod2x.me` and your own in `sv_master3`
 - `sv_cracked 1` accepts players with an invalid CD key
 - Automatic zPAM updates (`sv_updateZpam 0` turns them off), installed into `main` of the game folder, or of `fs_homepath` if the game folder is read-only (`fs_cod2xInstallPath`)
-- `https://` in `sv_wwwBaseURL`; missing zPAM files are downloaded by the players directly from cod2x.me
+- `https://` in `sv_wwwBaseURL`; players download missing files from the server first, zPAM files come from cod2x.me only when the server has no www download or its `sv_wwwBaseURL` does not work
+- Fixed an endless loop of the players' download when `sv_wwwBaseURL` does not work and more than one file is missing
 - Match system and automatic demo uploading
 - Listen server (started from the menu): zPAM maps and gametypes work
 - `showPacketStrings 1` shows the network communication
@@ -218,6 +219,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - Clear error instead of `1280 dvars already exist` when the config has too many cvars
   - ![alt text](images/cod2-error-dvars-1280.png)
 - Fixed black screen after downloading files when the round restarted during the download
+- Fixed the download screen: wrong percent (`11%`, `0%`, `-10%`) for files over 21 MB, a jumping transfer rate and a wrong time left at the start of a download
 - Fixed the player name set back to an old one after joining a server with a mod
 - Fixed "Illegible server message" with the character `’` in the name
 - Fixed freeze with OBS game capture
@@ -951,7 +953,7 @@ The image is built from the source in this repository (`libCoD2x.so` + original 
     set sv_wwwDownload 1
     set sv_wwwBaseURL "https://your-web.com/cod2"
     ```
-    Players with CoD2x get the zPAM files directly from cod2x.me, your web is used for the other files of your server. Without `sv_wwwDownload 1` and `sv_wwwBaseURL` zPAM is not updated.
+    Players get all files from your web, also the zPAM files (`https://your-web.com/cod2/main/zpam413.iwd`). Players with CoD2x get the zPAM files from cod2x.me when your web does not have them or does not answer, and when the server has no www download. Without `sv_wwwDownload 1` and `sv_wwwBaseURL` zPAM is not updated.
 4. That is all. The server asks for a new version when it starts and then every 30 minutes (outgoing HTTPS, TCP port 443):
     - A new version is downloaded next to the old one and loaded with the next map, or after a minute when the server is empty. A match of the match system keeps its version until it ends.
     - The server loads one zPAM and one map pack, the newest ones. Old versions are deleted after 7 days.

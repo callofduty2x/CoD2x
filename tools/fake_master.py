@@ -14,6 +14,8 @@ Every request is recorded, also one that is answered with 404. Answers:
 The game asks the real master server; only what has a setting for another url can be tested with this one:
   update check of a server      +set sv_updateUrl http://127.0.0.1:<port>/api/updater/check   (debug builds; the zPAM
                                 files of its answer can be on http then)
+  zPAM iwds of a client         +set cl_zpamUrl http://127.0.0.1:<port>/zpam   (debug builds, in place of
+                                https://cod2x.me/zpam; FakeMaster(folder, by_path=True), tests/test_download.py)
   everything else               the urls are constants of the source code (shared.h, error.cpp, exception.cpp ...),
                                 the port 8080 is the one of their commented local variants
 
@@ -28,6 +30,8 @@ In a test (Python 3.6+, standard library only; tests/test_zpam.py is the model):
   master.answer(fake_master.CHECK, status=500)              # the master server fails
   master.answer(fake_master.CHECK, "<html>maintenance</html>")
   master.requests_to("/api/telemetry/cod2x-errors")         # [{"method", "path", "body", "raw", "status"}]
+  master.rate = 3 * 1024 * 1024                             # slow mode: answers are sent with 3 MB per second
+  fake_master.FakeMaster(folder, tls=("cert.pem", "key.pem"))    # an https server, master.url = "https://127.0.0.1:<port>"
   master.close()
 
 Standalone, every request is printed:
@@ -44,6 +48,7 @@ import http.server
 import json
 import os
 import socketserver
+import ssl
 import sys
 import threading
 import time
@@ -60,10 +65,14 @@ def file_entry(path, url):
 
 
 class FakeMaster:
-    def __init__(self, files_dir=None, port=0, host="127.0.0.1", verbose=False):
-        """Starts the server in a thread. port 0 = a free one."""
+    def __init__(self, files_dir=None, port=0, host="127.0.0.1", verbose=False, by_path=False, tls=None):
+        """Starts the server in a thread. port 0 = a free one. by_path: a file is found by its whole path under
+        files_dir (GET /main/zpam412.iwd is files_dir/main/zpam412.iwd), as on a web server of sv_wwwBaseURL -
+        default by its name only. tls: (certificate file, key file) for an https server."""
         self.files_dir = files_dir
+        self.by_path = by_path
         self.verbose = verbose
+        self.rate = 0           # slow mode: bytes per second an answer is sent with, 0 = at once
         self.requests = []      # every request: {"method", "path", "body" (parsed JSON or None), "raw" (bytes), "status"}
         self.downloads = []     # names of the files that were asked for with GET
         self.answers = {}       # path -> (status, body as bytes or a function returning bytes)
@@ -87,7 +96,11 @@ class FakeMaster:
             daemon_threads = True
 
         self.server = ThreadingServer((host, port), Handler)
-        self.url = "http://%s:%d" % (host, self.server.server_address[1])
+        if tls:
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context.load_cert_chain(tls[0], tls[1])
+            self.server.socket = context.wrap_socket(self.server.socket, server_side=True)
+        self.url = "%s://%s:%d" % ("https" if tls else "http", host, self.server.server_address[1])
         self.check_url = self.url + CHECK
         self.set_update()
         thread = threading.Thread(target=self.server.serve_forever)
@@ -176,14 +189,28 @@ class FakeMaster:
         handler.send_header("Content-Type", content_type)
         handler.send_header("Content-Length", str(len(data)))
         handler.end_headers()
-        handler.wfile.write(data)
+        rate = self.rate
+        try:
+            if not rate:
+                handler.wfile.write(data)
+            else:
+                # Slow mode: a tenth of the rate every tenth of a second
+                step = max(1, rate // 10)
+                start = time.time()
+                for sent in range(0, len(data), step):
+                    handler.wfile.write(data[sent:sent + step])
+                    handler.wfile.flush()
+                    time.sleep(max(0, start + (sent + step) / float(rate) - time.time()))
+        except (OSError, ssl.SSLError):
+            pass    # the game closed the connection
 
     def read_file(self, path):
-        """A file of files_dir, by its name only."""
+        """A file of files_dir, by its name only (by_path: by its path). The name is recorded also when it is not there."""
         name = os.path.basename(path)
         with self.lock:
             self.downloads.append(name)
-        file_path = os.path.join(self.files_dir, name) if self.files_dir and name else ""
+        parts = [p for p in path.split("/") if p] if self.by_path else [name]
+        file_path = os.path.join(self.files_dir, *parts) if self.files_dir and name and ".." not in parts else ""
         if not os.path.isfile(file_path):
             return 404, None
         with open(file_path, "rb") as f:

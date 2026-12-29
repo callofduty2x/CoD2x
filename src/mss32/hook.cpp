@@ -183,6 +183,7 @@ void hook_Com_Frame()
         context_menu_frame();
         server_browser_frame();
         demo_browser_frame();
+        downloading_frame();
         custom_binds_frame();
         config_editor_frame();
         menu_background_frame();
@@ -327,6 +328,7 @@ void hook_CL_Init() {
     ownerdraw_color_picker_init();
     demo_init();
     demo_browser_init();
+    downloading_init();
     custom_binds_init();
     config_editor_init();
     vmix_init();

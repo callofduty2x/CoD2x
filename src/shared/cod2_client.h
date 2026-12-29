@@ -14,6 +14,8 @@
 #define clientState                   (*((clientState_e*)0x00609fe0))
 #define clc_serverAddress             (*((struct netaddr_s*)0x00609ff4)) // address of the server the client connects / is connected to (needs cod2_net.h)
 #define cl_serverId                   (*((int*)0x0098fdf8)) // sv_serverid of the gamestate, sent in every packet to the server
+#define clc_reliableSequence          (*((int*)0x0060a118)) // number of the last command added for the server (CL_AddReliableCommand)
+#define clc_reliableAcknowledge       (*((int*)0x0060a11c)) // number of the last of them the server has run, from the header of its last message
 #define clc_serverCommandSequence     (*((int*)0x0062a124)) // number of the last command received from the server
 #define clc_serverCommands            ((char (*)[1024])0x0062a12c) // [128] received commands, index = sequence & 127
 #define cl_recording                  (*((int*)0x0064a16c)) // a demo is being recorded
@@ -27,14 +29,18 @@
 #define cg_fovScale                   (*((dvar_t**)0x0166ba88)) // multiplier of every fov
 #define cg_fovMin                     (*((dvar_t**)0x014b5bb8)) // the scaled fov is never lower
 
-#define cl_downloadName               ((char*)0x00966db0) // www download: the URL (256 bytes)
-#define cl_downloadTempName           ((char*)0x00966eb0) // www download: full path of the .tmp file (256 bytes)
+#define cl_downloadName               ((char*)0x00966db0) // www download: the URL; UDP download: the local name "main/file.iwd" (256 bytes)
+#define cl_downloadTempName           ((char*)0x00966eb0) // www download: full path of the .tmp file; UDP download: "main/file.iwd.tmp" (256 bytes)
 #define cl_downloadLocalName          ((char*)0x00966fb0) // www download: "main/file.iwd" after the rename (64 bytes)
 #define cl_wwwDlFlags                 (*((int*)0x00966ff4)) // flags of the redirect from the server
 #define cl_downloadingWWW             (*((int*)0x00966ff8)) // the running download is a www download
 #define clc_realTime                  (*((int*)0x0068a520))
 #define legacyHacks                   (*((legacyHacks_t**)0x005cf444))
 #define cl_wwwDlDisconnected          (*((int*)0x00966dac)) // the server disconnected the client for the www download
+#define cl_download                   (*((int*)0x00966ffc)) // file handle of the download from the server
+#define dl_running                    (*((int*)0x019a1c00)) // CL_Frame calls CL_WWWDownload when this is above 0
+#define dl_isMotd                     (*((bool*)0x014b2cd0)) // the running www download is the message of the day
+#define autoupdateStarted             (*((int*)0x00609fcc))
 
 // Language (SEH_InitLanguage). loc_language is the index into g_languages: 0 english, 1 french, 2 german,
 // 3 italian, 4 spanish, 5 british, 6 russian, 7 polish, 8 korean, 9 taiwanese, 10 japanese, 11 chinese,

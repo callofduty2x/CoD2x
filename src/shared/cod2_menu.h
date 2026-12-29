@@ -219,6 +219,11 @@ static_assert(offsetof(displayContextDef_t, openMenuCount) == 0x270, "displayCon
 // Display context of the HUD menus of cgame (cgDC in Quake 3)
 #define cg_displayContext           ((displayContextDef_t*)0x014b5940)
 
+// Download screen (UI_DisplayDownloadInfo): estimates of the time left of the last 80 frames, a ring written at
+// tleIndex. All are 60 seconds at the game start. The names are the ones of Enemy Territory.
+#define tleEstimates                ((int*)0x005ddae0)
+#define tleIndex                    (*((int*)0x019a1dd8))
+
 // Menus of a menu file (a list of menus like ui_mp/menus.txt) loaded by UI_LoadMenus, added to a display context by
 // UI_AddMenuList. Named after CoD4 (MenuList, which also has the name).
 struct menuList_t {
