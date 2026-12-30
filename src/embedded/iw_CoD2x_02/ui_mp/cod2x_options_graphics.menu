@@ -102,24 +102,28 @@ OPTIONS_SECTION(options_graphics_performance, graphics, "0")
 	OPTIONS_LIST(0, "@COD2X_MAX_FPS", "com_maxfps", "@COD2X_DESCRIPTION_MAX_FPS", dvarFloatList { "60" 60 "85" 85 "100" 100 "125" 125 "250" 250 "333" 333 "500" 500 "1000" 1000 "@MENU_UNLIMITED" 0 })
 	// How the game waits for the next frame: the clock and Sleep(0) of the game, a precise clock, or a precise clock with a sleep
 	OPTIONS_LIST(15, "@COD2X_FRAME_SLEEP_TYPE", "com_frameSleepType", "@COD2X_DESCRIPTION_FRAME_SLEEP", dvarFloatList { "@COD2X_FRAME_SLEEP_GAME" 0 "@COD2X_FRAME_SLEEP_PRECISE" 1 "@COD2X_FRAME_SLEEP_SLEEP" 2 })
-	// The timer of Windows, 1 ms or 0.5 ms: the clock of all waits of the process
-	OPTIONS_LIST(30, "@COD2X_TIMER_RESOLUTION", "com_timerResolution", "@COD2X_DESCRIPTION_TIMER", dvarFloatList { "1 ms" 0 "0.5 ms" 1 })
+	// The timer of Windows, the clock of all waits of the process: off = the game asks for nothing (its own 1 ms, or what
+	// a tool like ISLC sets), on = the resolution of the next row. The information of both rows shows the resolution
+	// Windows uses right now (ownerdraw_options_info.cpp).
+	OPTIONS_LIST(30, "@COD2X_TIMER_RESOLUTION", "com_timerResolution", "@COD2X_DESCRIPTION_TIMER", dvarFloatList { "@MENU_OFF" 0 "@MENU_ON" 1 })
+	// The resolution in ms; other values (also above 1 ms) by the console, fpstune finds the best one
+	OPTIONS_SLIDER_DIM(45, "@COD2X_TIMER_VALUE", "com_timerResolutionValue", 0.5, 0.5, 1, "@COD2X_DESCRIPTION_TIMER_VALUE", "com_timerResolution", "1", "@COD2X_REASON_NEEDS_TIMER")
 	// The priority of the process, 0 = the one it was started with (normal)
-	OPTIONS_LIST(45, "@COD2X_PROCESS_PRIORITY", "com_priority", "@COD2X_DESCRIPTION_PRIORITY", dvarFloatList { "@MENU_NORMAL" 0 "@COD2X_ABOVE_NORMAL" 1 "@MENU_HIGH" 2 })
+	OPTIONS_LIST(60, "@COD2X_PROCESS_PRIORITY", "com_priority", "@COD2X_DESCRIPTION_PRIORITY", dvarFloatList { "@MENU_NORMAL" 0 "@COD2X_ABOVE_NORMAL" 1 "@MENU_HIGH" 2 })
 	// The processors the game runs on; a choice the computer does not have is taken as all processors
-	OPTIONS_LIST(60, "@COD2X_PROCESSORS", "com_affinity", "@COD2X_DESCRIPTION_PROCESSORS", dvarFloatList { "@COD2X_PROCESSORS_ALL" 0 "@COD2X_PROCESSORS_PERFORMANCE" 1 "@COD2X_PROCESSORS_NO_HT" 2 "@COD2X_PROCESSORS_PERFORMANCE_NO_HT" 3 })
-	OPTIONS_YESNO_EX(75, "@MENU_SYNC_EVERY_FRAME", "ui_r_swapinterval", "@COD2X_DESCRIPTION_VSYNC", OPTIONS_ACTION_APPLY)
-	OPTIONS_YESNO(90, "@MENU_OPTIMIZE_FOR_DUAL_VIDEO_CARDS", "r_multiGpu", "@COD2X_DESCRIPTION_MULTI_GPU")
+	OPTIONS_LIST(75, "@COD2X_PROCESSORS", "com_affinity", "@COD2X_DESCRIPTION_PROCESSORS", dvarFloatList { "@COD2X_PROCESSORS_ALL" 0 "@COD2X_PROCESSORS_PERFORMANCE" 1 "@COD2X_PROCESSORS_NO_HT" 2 "@COD2X_PROCESSORS_PERFORMANCE_NO_HT" 3 })
+	OPTIONS_YESNO_EX(90, "@MENU_SYNC_EVERY_FRAME", "ui_r_swapinterval", "@COD2X_DESCRIPTION_VSYNC", OPTIONS_ACTION_APPLY)
+	OPTIONS_YESNO(105, "@MENU_OPTIMIZE_FOR_DUAL_VIDEO_CARDS", "r_multiGpu", "@COD2X_DESCRIPTION_MULTI_GPU")
 	// r_gpuSync: how far the CPU can be ahead of the GPU (input lag against FPS); r_multiGpu turns it off
-	OPTIONS_LIST_DIM_NOT(105, "@COD2X_GPU_SYNC", "r_gpuSync", "@COD2X_DESCRIPTION_GPU_SYNC", GRAPHICS_LIST_GPU_SYNC, "r_multiGpu", "1", "@COD2X_REASON_SLI", OPTIONS_NO_KEYWORDS)
-	OPTIONS_YESNO(120, "@MENU_EJECTING_BRASS", "cg_brass", "@COD2X_DESCRIPTION_BRASS")
-	OPTIONS_YESNO(135, "@MENU_WALL_MARKS", "cg_marks", "@COD2X_DESCRIPTION_MARKS")
-	OPTIONS_YESNO(150, "@MENU_SHOW_BLOOD", "cg_blood", "@COD2X_DESCRIPTION_BLOOD")
+	OPTIONS_LIST_DIM_NOT(120, "@COD2X_GPU_SYNC", "r_gpuSync", "@COD2X_DESCRIPTION_GPU_SYNC", GRAPHICS_LIST_GPU_SYNC, "r_multiGpu", "1", "@COD2X_REASON_SLI", OPTIONS_NO_KEYWORDS)
+	OPTIONS_YESNO(135, "@MENU_EJECTING_BRASS", "cg_brass", "@COD2X_DESCRIPTION_BRASS")
+	OPTIONS_YESNO(150, "@MENU_WALL_MARKS", "cg_marks", "@COD2X_DESCRIPTION_MARKS")
+	OPTIONS_YESNO(165, "@MENU_SHOW_BLOOD", "cg_blood", "@COD2X_DESCRIPTION_BLOOD")
 	// Find Best Settings: the command fpstune measures the FPS with every combination of the rows above (timer, frame
 	// sleep type, priority, processors) on a listen server and keeps the best values. It loads a map, so a popup asks first.
 	// Disabled with a mod (fs_game), fpstune refuses to run then. Yellow, its text pulsing (ITEM_TEXTSTYLE_BLINK of the game).
-	OPTIONS_BUTTON_EX(175, "@COD2X_FIND_BEST_SETTINGS", "@COD2X_DESCRIPTION_FPSTUNE", open cod2x_fpstune_confirm;, textstyle ITEM_TEXTSTYLE_BLINK forecolor GRAPHICS_FPSTUNE_COLOR bordercolor GRAPHICS_FPSTUNE_COLOR dvarTest "fs_game" enableDvar { "" })
-	OPTIONS_DISABLED_HOVER(175, "", "@COD2X_DESCRIPTION_FPSTUNE", "@COD2X_REASON_MOD", dvarTest "fs_game" hideDvar { "" })
+	OPTIONS_BUTTON_EX(190, "@COD2X_FIND_BEST_SETTINGS", "@COD2X_DESCRIPTION_FPSTUNE", open cod2x_fpstune_confirm;, textstyle ITEM_TEXTSTYLE_BLINK forecolor GRAPHICS_FPSTUNE_COLOR bordercolor GRAPHICS_FPSTUNE_COLOR dvarTest "fs_game" enableDvar { "" })
+	OPTIONS_DISABLED_HOVER(190, "", "@COD2X_DESCRIPTION_FPSTUNE", "@COD2X_REASON_MOD", dvarTest "fs_game" hideDvar { "" })
 	GRAPHICS_APPLY
 OPTIONS_SECTION_END
 

@@ -30,6 +30,7 @@
 #include "charset.h"
 #include "text.h"
 #include "drawing.h"
+#include "menu_disabled.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_menu.h"
@@ -587,12 +588,18 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
 
     // The value of an edit field is drawn as it is, its codes as characters
     text_setLiteral(editfield_isValueLiteral(item));
+
+    // The value of a disabled field is drawn in the disableColor like its label, the engine draws it like an enabled one
+    float savedColor[4];
+    bool disabled = menu_disabled_beginColor(item, savedColor);
     // CoD2x: End
 
     // Call the original function
     ASM_CALL(RETURN_VOID, 0x0053fb80, 2, PUSH(dc), PUSH(item));
 
     // CoD2x: End of the edit field
+    if (disabled)
+        menu_disabled_endColor(item, savedColor);
     editfield_isPartDrawn = false;
     text_setLiteral(false);
     // CoD2x: End

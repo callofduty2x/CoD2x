@@ -152,7 +152,7 @@ struct menuDef_t {
     const char* soundName;          // 0x254 "soundLoop", the looping sound alias played while the menu is drawn, NULL if none
     char field_258[0x4];
     float focusColor[4];            // 0x25c "focusColor"
-    char field_26c[0x10];
+    float disableColor[4];          // 0x26c "disableColor", the text of an item disabled by enableDvar / disableDvar
     itemDef_t** items;              // 0x27c
 };                                  // the end is not known
 

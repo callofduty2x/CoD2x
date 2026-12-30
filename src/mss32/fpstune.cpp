@@ -23,7 +23,7 @@
  * match and is the same every time (fpstune_updateScene): FPSTUNE_BOTS standing bots, the player as a spectator at a
  * fixed place above the map, two smoke grenades in the view, frozen when they are full (fx_freeze). Then it measures
  * every combination of the settings, in the order of the matrix on the screen:
- *  - timer of Windows (com_timerResolution)
+ *  - timer of Windows, off or on (com_timerResolution)
  *  - frame sleep type of the FPS limit (com_frameSleepType)
  *  - priority of the process (com_priority)
  *  - processors the game may run on (com_affinity)
@@ -37,6 +37,10 @@
  * The best combination is used from now on (fpstune_chooseCombination): of those that hold the limit about as evenly
  * as the most even one (min - max close together, the average close to the limit), the one with the most FPS without
  * a limit.
+ *
+ * When the timer of the best combination is on, its resolution is measured at the end (the sweep, fpstune_startSweep):
+ * the values of fpstune_sweepList and the one of the player (com_timerResolutionValue), with the best combination and
+ * the FPS limit. The resolution of the player stays unless another one holds the limit clearly more evenly.
  *
  * The frame time is taken when the FPS limit lets the frame go (frame_limiter_getFrameStart): the time the limit holds.
  * The own listen server runs its frame every 50 ms (SV_Frame with the bots), which a player on a real server does not
@@ -63,6 +67,8 @@
 #define FPSTUNE_MENU                "cod2x_fpstune"     // menu with the buttons (ui_mp/cod2x_fpstune.menu)
 #define FPSTUNE_VALUES              4           // values of one setting, the first one is the current value
 #define FPSTUNE_COMBINATIONS        72          // 2 timers * 3 sleep types * 3 priorities * 4 processor choices
+#define FPSTUNE_SWEEP_VALUES        20          // resolutions of the timer measured at the end, the list + the one of the player
+#define FPSTUNE_SWEEP_MS            1500        // measurement of one of them
 #define FPSTUNE_LOAD_TIMEOUT_MS     120000
 #define FPSTUNE_GAMETYPE            "strat"     // zPAM: cheats are on, bots by scr_bots_add
 #define FPSTUNE_TEAM_MENU           "team_britishgerman"    // team menu of the map
@@ -98,6 +104,7 @@ enum {
     FPSTUNE_LOADING,
     FPSTUNE_WARMUP,
     FPSTUNE_TESTING,
+    FPSTUNE_SWEEP,              // the resolutions of the timer with the best combination
     FPSTUNE_RESULT,
 };
 
@@ -196,6 +203,21 @@ static fpstune_block_t fpstune_blocks[FPSTUNE_COMBINATIONS][FPSTUNE_MODES];
 static fpstune_stats_t fpstune_stats[FPSTUNE_COMBINATIONS][FPSTUNE_MODES];
 static int fpstune_order[FPSTUNE_COMBINATIONS];    // combinations in the order they are measured
 static int fpstune_count;                   // combinations
+
+// The sweep: with the best combination, when its timer is on, the resolutions of the timer are measured with the FPS limit
+// (com_timerResolutionValue). The best one differs between computers, mostly it is a bit above 0.5 ms.
+static const float fpstune_sweepList[] = { 0.5f, 0.51f, 0.52f, 0.53f, 0.54f, 0.55f, 0.56f, 0.57f, 0.58f, 0.59f, 0.6f,
+    0.65f, 0.7f, 0.75f, 0.8f, 0.9f, 1.0f };
+#define FPSTUNE_SWEEP_LIST_COUNT    ((int)(sizeof(fpstune_sweepList) / sizeof(fpstune_sweepList[0])))
+static_assert(sizeof(fpstune_sweepList) / sizeof(fpstune_sweepList[0]) + 1 <= FPSTUNE_SWEEP_VALUES, "fpstune_sweepList");
+static float fpstune_sweepValues[FPSTUNE_SWEEP_VALUES];
+static fpstune_block_t fpstune_sweepBlocks[FPSTUNE_SWEEP_VALUES];
+static fpstune_stats_t fpstune_sweepStats[FPSTUNE_SWEEP_VALUES];
+static int fpstune_sweepCount;              // 0 = not measured (yet)
+static int fpstune_sweepPosition;
+static int fpstune_sweepBest = -1;          // index of the resolution used from now on, -1 = not chosen yet
+static float fpstune_timerBefore;           // com_timerResolutionValue of the player before the tuning, 0 = none yet
+static bool fpstune_timerChanged;           // the sweep found a better resolution
 static int fpstune_position;                // in fpstune_order
 static int fpstune_mode;                    // measurement that runs, FPSTUNE_MODE_*: all combinations without a limit, then with it
 static int fpstune_best;                    // combination used from now on (after the measuring)
@@ -229,7 +251,15 @@ static int fpstune_getMsec(LONGLONG since)
 static const char* fpstune_getValueName(int setting, int value)
 {
     switch (setting) {
-        case FPSTUNE_TIMER:     return value ? "0.5 ms" : "1 ms";
+        case FPSTUNE_TIMER: {
+            // On: the resolution of com_timerResolutionValue, the one the sweep found when it is done
+            static char on[24];
+            if (!value) {
+                return "off (1 ms)";
+            }
+            snprintf(on, sizeof(on), "%g ms", com_timerResolutionValue->value.decimal);
+            return on;
+        }
         case FPSTUNE_LIMITER:   return frame_limiter_getName(value);
         case FPSTUNE_PRIORITY:  return affinity_getPriorityName(value);
         default:                return affinity_getName(value);
@@ -548,26 +578,32 @@ static int fpstune_getFrameTime(const fpstune_block_t* block, float part)
     return 0;
 }
 
+// Numbers of one measurement
+static void fpstune_computeBlockStats(const fpstune_block_t* block, fpstune_stats_t* stats)
+{
+    memset(stats, 0, sizeof(*stats));
+    if (block->frames < FPSTUNE_FRAMES_MIN || block->usec <= 0) {
+        return;
+    }
+    int slow = fpstune_getFrameTime(block, 0.99f);
+    int fast = fpstune_getFrameTime(block, 0.01f);
+    stats->count = 1;
+    stats->fps = (float)((double)block->frames * 1000000.0 / (double)block->usec);
+    stats->minFps = slow ? 1000000.0f / slow : 0;
+    stats->maxFps = fast ? 1000000.0f / fast : 0;
+    stats->lostMsec = (float)((double)block->lateUsec * 1000.0 / (double)block->usec);
+}
+
 // Numbers of all measurements done so far, and of the values of the settings from them
 static void fpstune_computeStats()
 {
     for (int c = 0; c < fpstune_count; c++) {
         for (int m = 0; m < FPSTUNE_MODES; m++) {
-            const fpstune_block_t* block = &fpstune_blocks[c][m];
-            fpstune_stats_t* stats = &fpstune_stats[c][m];
-
-            memset(stats, 0, sizeof(*stats));
-            if (block->frames < FPSTUNE_FRAMES_MIN || block->usec <= 0) {
-                continue;
-            }
-            int slow = fpstune_getFrameTime(block, 0.99f);
-            int fast = fpstune_getFrameTime(block, 0.01f);
-            stats->count = 1;
-            stats->fps = (float)((double)block->frames * 1000000.0 / (double)block->usec);
-            stats->minFps = slow ? 1000000.0f / slow : 0;
-            stats->maxFps = fast ? 1000000.0f / fast : 0;
-            stats->lostMsec = (float)((double)block->lateUsec * 1000.0 / (double)block->usec);
+            fpstune_computeBlockStats(&fpstune_blocks[c][m], &fpstune_stats[c][m]);
         }
+    }
+    for (int i = 0; i < fpstune_sweepCount; i++) {
+        fpstune_computeBlockStats(&fpstune_sweepBlocks[i], &fpstune_sweepStats[i]);
     }
 
     for (int s = 0; s < FPSTUNE_SETTINGS; s++) {
@@ -706,6 +742,84 @@ static void fpstune_finish()
     }
 }
 
+// Sets the resolution of the timer (com_timerResolutionValue), applied by timer_frame
+static void fpstune_setTimerValue(float value)
+{
+    if (com_timerResolutionValue->value.decimal != value) {
+        Dvar_SetFloat(com_timerResolutionValue, value);
+    }
+}
+
+// Time one resolution of the sweep is measured: at least as long as a combination with the limit
+static int fpstune_getSweepBlockMsec()
+{
+    return FPSTUNE_SWEEP_MS > fpstune_blockMsec[FPSTUNE_MODE_LIMIT] ? FPSTUNE_SWEEP_MS : fpstune_blockMsec[FPSTUNE_MODE_LIMIT];
+}
+
+// Starts the measurement of the resolution of the current position of the sweep
+static void fpstune_startSweepBlock()
+{
+    memset(&fpstune_sweepBlocks[fpstune_sweepPosition], 0, sizeof(fpstune_block_t));
+    fpstune_setTimerValue(fpstune_sweepValues[fpstune_sweepPosition]);
+    fpstune_setMaxFps(fpstune_limit);
+    fpstune_stateTicks = qpc_getTicks();
+}
+
+// Starts the sweep when the timer of the best combination is on: the resolutions of the list and the one of the player.
+// False when there is nothing to measure.
+static bool fpstune_startSweep()
+{
+    fpstune_sweepCount = 0;
+    fpstune_sweepBest = -1;
+    if (!com_timerResolution->value.boolean) {
+        return false;
+    }
+
+    bool listed = false;
+    for (int i = 0; i < FPSTUNE_SWEEP_LIST_COUNT; i++) {
+        fpstune_sweepValues[fpstune_sweepCount++] = fpstune_sweepList[i];
+        if (fpstune_sweepList[i] == fpstune_timerBefore) listed = true;
+    }
+    if (!listed) {
+        fpstune_sweepValues[fpstune_sweepCount++] = fpstune_timerBefore;
+    }
+    memset(fpstune_sweepStats, 0, sizeof(fpstune_sweepStats));
+    fpstune_sweepPosition = 0;
+    fpstune_startSweepBlock();
+    return true;
+}
+
+// The sweep is measured: the resolution used from now on. The one of the player stays when it holds the limit about as
+// evenly as the most even one (the differences are small, so a measurement alone does not change it), else the most even.
+static void fpstune_finishSweep()
+{
+    int even = -1, before = -1;
+
+    fpstune_computeStats();
+    Com_Printf("fpstune: resolutions of the timer with the best combination (com_timerResolutionValue):\n");
+    for (int i = 0; i < fpstune_sweepCount; i++) {
+        const fpstune_stats_t* stats = &fpstune_sweepStats[i];
+        if (fpstune_sweepValues[i] == fpstune_timerBefore) before = i;
+        if (!stats->count) {
+            continue;
+        }
+        if (even < 0 || fpstune_getUnevenness(stats) < fpstune_getUnevenness(&fpstune_sweepStats[even])) even = i;
+        Com_Printf("    %5g ms   limit %i: %6.1f FPS (min %4.0f, max %4.0f), unevenness %5.1f%s\n", fpstune_sweepValues[i], fpstune_limit,
+            stats->fps, stats->minFps, stats->maxFps, fpstune_getUnevenness(stats), i == before ? " | your setting" : "");
+    }
+
+    fpstune_sweepBest = before;
+    if (even >= 0 && (before < 0 || !fpstune_sweepStats[before].count || fpstune_getUnevenness(&fpstune_sweepStats[before]) >
+        fpstune_getUnevenness(&fpstune_sweepStats[even]) * (100 + FPSTUNE_EVEN_PERCENT) / 100 + FPSTUNE_EVEN_FPS)) {
+        fpstune_sweepBest = even;
+    }
+    float value = fpstune_sweepBest >= 0 ? fpstune_sweepValues[fpstune_sweepBest] : fpstune_timerBefore;
+    fpstune_setTimerValue(value);
+    fpstune_timerChanged = value != fpstune_timerBefore;
+    if (fpstune_timerChanged) fpstune_restorable = true;
+    Com_Printf("fpstune: the resolution of the timer used: %g ms%s\n", value, fpstune_timerChanged ? "" : " (your setting)");
+}
+
 // Seconds the rest of the measuring takes
 static int fpstune_getTimeLeft()
 {
@@ -713,6 +827,12 @@ static int fpstune_getTimeLeft()
 
     for (int m = fpstune_mode; m < FPSTUNE_MODES; m++) {
         msec += (fpstune_count - (m == fpstune_mode ? fpstune_position : 0)) * fpstune_blockMsec[m];
+    }
+    // The sweep: not known before the best combination is, counted as if it ran
+    if (fpstune_state == FPSTUNE_SWEEP) {
+        msec += (fpstune_sweepCount - fpstune_sweepPosition) * fpstune_getSweepBlockMsec() - fpstune_getMsec(fpstune_stateTicks);
+    } else {
+        msec += FPSTUNE_SWEEP_LIST_COUNT * fpstune_getSweepBlockMsec();
     }
     if (fpstune_state == FPSTUNE_TESTING) msec -= fpstune_getMsec(fpstune_stateTicks);
     if (fpstune_state == FPSTUNE_WARMUP) msec += FPSTUNE_WARMUP_MS - fpstune_getMsec(fpstune_stateTicks);
@@ -737,6 +857,7 @@ static void fpstune_updateLines()
     for (int s = 0; s < FPSTUNE_SETTINGS; s++) {
         if (fpstune_finished && fpstune_settings[s].best) changed++;
     }
+    if (result && fpstune_finished && fpstune_timerChanged) changed++;
 
     if (result) {
         fpstune_addLine(FPSTUNE_COLOR_TITLE, "FPS TUNE FINISHED");
@@ -756,6 +877,16 @@ static void fpstune_updateLines()
         } else if (fpstune_state == FPSTUNE_WARMUP) {
             fpstune_addLine(FPSTUNE_COLOR_ACTIVE, fpstune_sceneStep ? "Preparing the scene: %i bots and smoke ..." : "Waiting for the game to calm down ...", FPSTUNE_BOTS);
             fpstune_addLine(FPSTUNE_COLOR_TEXT, "");
+        } else if (fpstune_state == FPSTUNE_SWEEP) {
+            fpstune_computeStats();
+            const fpstune_stats_t* stats = &fpstune_sweepStats[fpstune_sweepPosition];
+            fpstune_addLine(FPSTUNE_COLOR_ACTIVE, "Timer resolution %i of %i, with FPS limit %i and the best combination:   %g ms", fpstune_sweepPosition + 1,
+                fpstune_sweepCount, fpstune_limit, fpstune_sweepValues[fpstune_sweepPosition]);
+            if (stats->count) {
+                fpstune_addLine(FPSTUNE_COLOR_ACTIVE, "FPS now:   %.0f average,   %.0f min,   %.0f max", stats->fps, stats->minFps, stats->maxFps);
+            } else {
+                fpstune_addLine(FPSTUNE_COLOR_ACTIVE, "FPS now:   ...");
+            }
         } else {
             const fpstune_stats_t* stats = &fpstune_stats[combination][fpstune_mode];
             fpstune_addLine(FPSTUNE_COLOR_ACTIVE, "Test %i of %i, %s:   %s", fpstune_mode * fpstune_count + fpstune_position + 1, fpstune_count * FPSTUNE_MODES, fpstune_getModeName(fpstune_mode), fpstune_getCombinationName(combination));
@@ -821,6 +952,31 @@ static void fpstune_updateLines()
     fpstune_addLine(FPSTUNE_COLOR_DIM, "average FPS without a limit.  Color = how evenly the limit is held (min - max close, average close to %i), green is best.", fpstune_limit);
     fpstune_addLine(FPSTUNE_COLOR_DIM, "Used = of the combinations about as even as the most even one, the one with the most FPS without a limit.");
     fpstune_addLine(FPSTUNE_COLOR_DIM, "White frame = testing now,  green = used now,  grey = your settings before.");
+
+    // The sweep: 6 resolutions on a line with their unevenness
+    if (fpstune_sweepCount) {
+        fpstune_addLine(FPSTUNE_COLOR_TEXT, "");
+        fpstune_addLine(FPSTUNE_COLOR_TITLE, "RESOLUTION OF THE TIMER (/com_timerResolutionValue) with the best combination:  unevenness of the FPS limit in FPS, lower is better");
+        for (int first = 0; first < fpstune_sweepCount; first += 6) {
+            char text[256];
+            int length = 0;
+            text[0] = '\0';
+            for (int i = first; i < first + 6 && i < fpstune_sweepCount && length < (int)sizeof(text) - 1; i++) {
+                const fpstune_stats_t* stats = &fpstune_sweepStats[i];
+                const char* mark = i == fpstune_sweepBest ? "*" : (fpstune_state == FPSTUNE_SWEEP && i == fpstune_sweepPosition ? ">" : " ");
+                if (stats->count) {
+                    length += snprintf(text + length, sizeof(text) - length, "%s%4g ms %5.1f     ", mark, fpstune_sweepValues[i], fpstune_getUnevenness(stats));
+                } else {
+                    length += snprintf(text + length, sizeof(text) - length, "%s%4g ms   ...     ", mark, fpstune_sweepValues[i]);
+                }
+            }
+            fpstune_addLine(FPSTUNE_COLOR_TEXT, "%s", text);
+        }
+        if (fpstune_sweepBest >= 0) {
+            fpstune_addLine(FPSTUNE_COLOR_GOOD, fpstune_timerChanged ? "* %g ms  <- BETTER, USED NOW (before %g ms)" : "* %g ms  <- USED (your setting)",
+                fpstune_sweepValues[fpstune_sweepBest], fpstune_timerBefore);
+        }
+    }
     if (result) {
         char hint1[128], hint2[128];
         if (fpstune_getGpuSchedulingHint(hint1, sizeof(hint1), hint2, sizeof(hint2))) {
@@ -859,6 +1015,36 @@ static void fpstune_startBlock()
     fpstune_updateLines();
 }
 
+// The measurement that runs is done: starts the next one - the next combination, then the sweep. False when all is measured.
+static bool fpstune_startNextBlock()
+{
+    if (fpstune_state == FPSTUNE_SWEEP) {
+        if (++fpstune_sweepPosition >= fpstune_sweepCount) {
+            fpstune_finishSweep();
+            return false;
+        }
+        fpstune_startSweepBlock();
+        return true;
+    }
+
+    if (++fpstune_position >= fpstune_count) {
+        fpstune_position = 0;
+        fpstune_mode++;
+    }
+    if (fpstune_mode < FPSTUNE_MODES) {
+        fpstune_startBlock();
+        return true;
+    }
+
+    // The best combination is used; the resolutions of its timer are measured with it
+    fpstune_finish();
+    if (!fpstune_startSweep()) {
+        return false;
+    }
+    fpstune_state = FPSTUNE_SWEEP;
+    return true;
+}
+
 // Stops the tuning and puts the settings back as they were
 static void fpstune_abort(const char* reason)
 {
@@ -867,6 +1053,11 @@ static void fpstune_abort(const char* reason)
             fpstune_setValue(s, fpstune_settings[s].values[0]);
         }
     }
+    if (fpstune_timerBefore > 0) {
+        fpstune_setTimerValue(fpstune_timerBefore);
+    }
+    fpstune_sweepCount = 0;
+    fpstune_timerChanged = false;
     fpstune_restoreGame();
     fpstune_finished = false;
     fpstune_state = FPSTUNE_RESULT;
@@ -915,7 +1106,7 @@ static void fpstune_updateMenu()
 {
     int buttons = FPSTUNE_MENU_NONE;
     if (fpstune_isInMap()) {
-        if (fpstune_state == FPSTUNE_WARMUP || fpstune_state == FPSTUNE_TESTING) {
+        if (fpstune_state == FPSTUNE_WARMUP || fpstune_state == FPSTUNE_TESTING || fpstune_state == FPSTUNE_SWEEP) {
             buttons = FPSTUNE_MENU_RUNNING;
         } else if (fpstune_state == FPSTUNE_RESULT && fpstune_finished) {
             buttons = fpstune_restorable ? FPSTUNE_MENU_CHANGED : FPSTUNE_MENU_RESULT;
@@ -996,8 +1187,10 @@ static void fpstune_frameState()
             }
             break;
 
-        case FPSTUNE_TESTING: {
-            fpstune_block_t* block = &fpstune_blocks[fpstune_order[fpstune_position]][fpstune_mode];
+        case FPSTUNE_TESTING:
+        case FPSTUNE_SWEEP: {
+            bool sweep = fpstune_state == FPSTUNE_SWEEP;
+            fpstune_block_t* block = sweep ? &fpstune_sweepBlocks[fpstune_sweepPosition] : &fpstune_blocks[fpstune_order[fpstune_position]][fpstune_mode];
             int settle = FPSTUNE_SETTLE_MS;
 
             if (!fpstune_isInMap()) {
@@ -1021,15 +1214,8 @@ static void fpstune_frameState()
                     fpstune_addFrame(block, usec);
                 }
             }
-            if (msec >= fpstune_blockMsec[fpstune_mode]) {
-                if (++fpstune_position >= fpstune_count) {
-                    fpstune_position = 0;
-                    fpstune_mode++;
-                }
-                if (fpstune_mode < FPSTUNE_MODES) {
-                    fpstune_startBlock();
-                } else {
-                    fpstune_finish();
+            if (msec >= (sweep ? fpstune_getSweepBlockMsec() : fpstune_blockMsec[fpstune_mode])) {
+                if (!fpstune_startNextBlock()) {
                     fpstune_restoreGame();
                     fpstune_state = FPSTUNE_RESULT;
                     fpstune_stateTicks = now;
@@ -1392,10 +1578,10 @@ void fpstune_draw()
 // "com_timerResolution 1, com_frameSleepType 0, ..." with the current values
 static const char* fpstune_getDvarsText()
 {
-    static char text[160];
+    static char text[200];
 
-    snprintf(text, sizeof(text), "com_timerResolution %i, com_frameSleepType %i, com_priority %i, com_affinity %i",
-        fpstune_getValue(FPSTUNE_TIMER), fpstune_getValue(FPSTUNE_LIMITER),
+    snprintf(text, sizeof(text), "com_timerResolution %i, com_timerResolutionValue %g, com_frameSleepType %i, com_priority %i, com_affinity %i",
+        fpstune_getValue(FPSTUNE_TIMER), com_timerResolutionValue->value.decimal, fpstune_getValue(FPSTUNE_LIMITER),
         fpstune_getValue(FPSTUNE_PRIORITY), fpstune_getValue(FPSTUNE_AFFINITY));
     return text;
 }
@@ -1432,6 +1618,7 @@ static void fpstune_cmdFpstune()
         fpstune_setValue(FPSTUNE_LIMITER, FRAME_LIMITER_GAME);
         fpstune_setValue(FPSTUNE_PRIORITY, AFFINITY_PRIORITY_START);
         fpstune_setValue(FPSTUNE_AFFINITY, AFFINITY_ALL);
+        fpstune_setTimerValue(com_timerResolutionValue->defaultValue.decimal);
         fpstune_restorable = false;
         fpstune_close();
         Com_Printf("fpstune: the default settings are back (%s).\n", fpstune_getDvarsText());
@@ -1446,6 +1633,7 @@ static void fpstune_cmdFpstune()
             for (int s = 0; s < FPSTUNE_SETTINGS; s++) {
                 fpstune_setValue(s, fpstune_settings[s].values[0]);
             }
+            fpstune_setTimerValue(fpstune_timerBefore);
             fpstune_restorable = false;
             Com_Printf("fpstune: your settings from before the tuning are back (%s).\n", fpstune_getDvarsText());
         }
@@ -1540,6 +1728,10 @@ static void fpstune_cmdFpstune()
     memset(fpstune_blocks, 0, sizeof(fpstune_blocks));
     memset(fpstune_stats, 0, sizeof(fpstune_stats));
 
+    fpstune_timerBefore = com_timerResolutionValue->value.decimal;
+    fpstune_timerChanged = false;
+    fpstune_sweepCount = 0;
+    fpstune_sweepBest = -1;
     fpstune_position = 0;
     fpstune_mode = 0;
     fpstune_best = 0;

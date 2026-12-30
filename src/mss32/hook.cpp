@@ -41,6 +41,7 @@
 #include "picture.h"
 #include "ownerdraw.h"
 #include "menu_dvar.h"
+#include "menu_disabled.h"
 #include "menu_list.h"
 #include "menu_keyword.h"
 #include "teamcolor.h"
@@ -469,6 +470,7 @@ bool hook_patch() {
     text_patch();
     ownerdraw_patch();
     menu_dvar_patch();
+    menu_disabled_patch();
     menu_list_patch();
     menu_binds_patch();
     menu_keyword_patch();

@@ -21,12 +21,14 @@
 #include "ownerdraw_options_info.h"
 
 #include <map>
+#include <math.h>
 #include <string.h>
 #include <string>
 
 #include "shared.h"
 #include "menu_dvar.h"
 #include "ownerdraw_text_md.h"
+#include "timer.h"
 #include "../shared/cod2_dvars.h"
 
 
@@ -108,6 +110,30 @@ static optionsInfoApply_e ownerdraw_options_info_getCvar(const char* menuName, s
     return OPTIONS_INFO_AT_ONCE;
 }
 
+/**
+ * For the rows of the timer of Windows (com_timerResolution, com_timerResolutionValue): the resolution used right now.
+ * Windows rounds the requested one and a finer request (of the game, of another program) wins, so it is not always the
+ * one of the row - then also the requested one, as a warning. Empty for the other rows.
+ */
+static std::string ownerdraw_options_info_getTimerText(const char* cvar)
+{
+    static const char prefix[] = "com_timerResolution";
+    float requestedMs, currentMs;
+    if (strncmp(cvar, prefix, sizeof(prefix) - 1) || !timer_getResolution(&requestedMs, &currentMs))
+        return "";
+
+    char value[32];
+    snprintf(value, sizeof(value), " **%.3g ms**", currentMs);
+    std::string text = ownerdraw_options_info_localize("@COD2X_TIMER_USED") + value;
+
+    if (requestedMs > 0 && fabsf(currentMs - requestedMs) > 0.02f) {
+        snprintf(value, sizeof(value), " **%.3g ms**. ", requestedMs);
+        text += "\n\n^3" + ownerdraw_options_info_localize("@COD2X_TIMER_REQUESTED") + value +
+            ownerdraw_options_info_localize("@COD2X_TIMER_DIFFERENT") + "^7";
+    }
+    return text;
+}
+
 /** The markdown text of the row under the cursor. */
 static std::string ownerdraw_options_info_getText()
 {
@@ -121,6 +147,13 @@ static std::string ownerdraw_options_info_getText()
     }
 
     const char* cvar = Dvar_GetString("ui_options_cvar");
+    std::string timer = ownerdraw_options_info_getTimerText(cvar);
+    if (!timer.empty()) {
+        if (!text.empty())
+            text += "\n\n";
+        text += timer;
+    }
+
     if (cvar[0]) {
         std::string shown;
         optionsInfoApply_e apply = ownerdraw_options_info_getCvar(cvar, &shown);

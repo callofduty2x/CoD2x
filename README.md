@@ -256,7 +256,8 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 ```markdown
 - `com_maxfps` - Original cvar, default is 250 instead of 85.
 - `com_frameSleepType` - FPS limiter: 0 = original, 1 = precise, 2 = precise with sleep. (saved)
-- `com_timerResolution` - 1 = 0.5 ms timer of Windows (default), 0 = 1 ms. (saved)
+- `com_timerResolution` - 1 = CoD2x asks Windows for a finer timer (default), 0 = no request (1 ms of the original game, or what a tool like ISLC sets). (saved)
+- `com_timerResolutionValue` - The timer resolution in ms, 0.5 - 16 (default 0.5), like `0.54`. `fpstune` finds the best value from 0.5 to 1. Above 1 ms Windows uses it only when no other program asks for a finer timer. (saved)
 - `com_priority` - Priority of the process: 0 = normal, 1 = above normal, 2 = high. (saved)
 - `com_affinity` - Processors: 0 = all, 1 = performance cores, 2 = no hyper-threading, 3 = both. (saved)
 - `com_freezeWatch` - 0 = turns off the freeze detection.
