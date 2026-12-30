@@ -12,7 +12,7 @@ It focuses on fixing bugs and adding new features to the game.
 - This software may be terminated or withdrawn at any time
 
 # Version history
-- 2026-12-29 - 1.4.7.1-test.2 - *current testing*
+- 2026-12-30 - 1.4.7.1-test.3 - *current testing*
 - 2026-04-07 - **[1.4.6.8](https://github.com/callofduty2x/CoD2x/releases/tag/v1.4.6.8)** - **current**
 
 <details>
