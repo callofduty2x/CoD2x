@@ -233,6 +233,15 @@ static int editfield_getStepBefore(const char* text, int pos)
     return length > 0 ? length : 1;
 }
 
+/**
+ * The text of the edit field: its cvar can be a number too ("sv_maxclients" in the menu of a new server). Dvar_GetString
+ * returns the number of such a cvar as a pointer.
+ */
+static std::string editfield_getValue(const itemDef_t* item)
+{
+    return Dvar_GetValue_String_Safe(item->dvar);
+}
+
 /** An arrow in the edit field of a menu: the cursor one character to the left / right, the drawn part follows it. */
 static void editfield_moveCursor(itemDef_t* item, editFieldDef_t* editDef, const char* value, bool right)
 {
@@ -275,7 +284,7 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     if (key == K_LEFTARROW || key == K_RIGHTARROW || key == K_KP_LEFTARROW || key == K_KP_RIGHTARROW) {
         editFieldDef_t* arrowDef = Item_GetEditFieldDef(item);
         if (arrowDef && item->dvar) {
-            editfield_moveCursor(item, arrowDef, Dvar_GetString(item->dvar), key == K_RIGHTARROW || key == K_KP_RIGHTARROW);
+            editfield_moveCursor(item, arrowDef, editfield_getValue(item).c_str(), key == K_RIGHTARROW || key == K_KP_RIGHTARROW);
             return 1;
         }
     }
@@ -284,9 +293,11 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     // CoD2x: UTF-8 texts - backspace and delete delete the whole character, a character is typed only whole and in
     // overstrike mode replaces the whole character at the cursor (its bytes are inserted)
     editFieldDef_t* editDef = charset_isUtf8() ? Item_GetEditFieldDef(item) : NULL;
-    const char* value = editDef && item->dvar ? Dvar_GetString(item->dvar) : NULL;
+    bool isUtf8Text = editDef && item->dvar;
     int count = 1;
-    if (value) {
+    if (isUtf8Text) {
+        std::string text = editfield_getValue(item);
+        const char* value = text.c_str();
         int cursor = item->cursorPos;
         int len = (int)strlen(value);
         if (cursor < 0 || cursor > len)
@@ -318,7 +329,7 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     // CoD2x: the text and the cursor before a typed character or a backspace, see below
     bool isTyped = (key & K_CHAR_FLAG) && (key & ~K_CHAR_FLAG) >= 0x20;
     bool isBackspace = key == (K_CHAR_FLAG | 8);
-    int beforeLen = (isTyped || isBackspace) && item->dvar ? (int)strlen(Dvar_GetString(item->dvar)) : -1;
+    int beforeLen = (isTyped || isBackspace) && item->dvar ? (int)editfield_getValue(item).size() : -1;
     int beforeCursor = item->cursorPos;
     // CoD2x: End
 
@@ -331,7 +342,7 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     // over a color code ("^1") that was next to it, the codes are shown as characters now: a character typed in front
     // of "^1Joe" was followed by the next one behind the code ("[AB]" was "[^1AB]Joe", a letter of 2 bytes was cut)
     if (beforeLen >= 0 && beforeCursor >= 0 && beforeCursor <= beforeLen && item->dvar) {
-        int moved = (int)strlen(Dvar_GetString(item->dvar)) - beforeLen;
+        int moved = (int)editfield_getValue(item).size() - beforeLen;
         if (moved == (isTyped ? 1 : -count)) {
             item->cursorPos = beforeCursor + moved;
             if (fittedDef && fittedDef->maxPaintChars >= 0 && fittedDef->paintOffset > item->cursorPos)
@@ -347,12 +358,11 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
 
     // CoD2x: insert mode also after Insert; UTF-8 texts - the first drawn byte at the start of a character
     key_overstrikeMode = 0;
-    if (value && item->dvar) {
-        value = Dvar_GetString(item->dvar);
-        int len = (int)strlen(value);
+    if (isUtf8Text) {
+        std::string text = editfield_getValue(item);
         int paintOffset = editDef->paintOffset;
-        if (paintOffset > 0 && paintOffset <= len)
-            editDef->paintOffset = editfield_getCharStart(value, paintOffset);
+        if (paintOffset > 0 && paintOffset <= (int)text.size())
+            editDef->paintOffset = editfield_getCharStart(text.c_str(), paintOffset);
     }
     // CoD2x: End
 
@@ -372,8 +382,9 @@ static void editfield_beginEdit(itemDef_t* item)
     editFieldDef_t* editDef = Item_GetEditFieldDef(item);
     if (!editDef || !item->dvar)
         return;
-    const char* value = Dvar_GetString(item->dvar);
-    int len = (int)strlen(value);
+    std::string text = editfield_getValue(item);
+    const char* value = text.c_str();
+    int len = (int)text.size();
     item->cursorPos = len;
 
     // The end of the text in the drawn part (maxPaintChars bytes from paintOffset), from the start of a character
@@ -537,7 +548,7 @@ void editfield_menuKeyHandled(int key, int down)
     editFieldDef_t* editDef = Item_GetEditFieldDef(item);
     if (!editDef || !item->dvar)
         return;
-    item->cursorPos = editfield_getClickedPos(item, editDef, Dvar_GetString(item->dvar));
+    item->cursorPos = editfield_getClickedPos(item, editDef, editfield_getValue(item).c_str());
     editfield_editItem = item;  // started, Item_TextField_Paint does not move the cursor to the end
 }
 
@@ -584,7 +595,7 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
     editFieldDef_t* editDef = item->type == ITEM_TYPE_EDITFIELD && item->dvar ? Item_GetEditFieldDef(item) : NULL;
     editfield_isPartDrawn = editDef && editDef->maxPaintChars < 0;
     if (editfield_isPartDrawn)
-        editfield_fitPart(item, editDef, Dvar_GetString(item->dvar));
+        editfield_fitPart(item, editDef, editfield_getValue(item).c_str());
 
     // The value of an edit field is drawn as it is, its codes as characters
     text_setLiteral(editfield_isValueLiteral(item));

@@ -466,7 +466,7 @@ void ownerdraw_text_md_itemDraw(const ownerDraw_t& itemDraw)
 
     // The value of the dvar can change any time (the same text is kept as it is). A value "@REFERENCE" is a localized
     // string: the description panel of the Options menu shows the string of the row under the cursor.
-    const char* text = dvarName ? Dvar_GetString(dvarName) : staticText;
+    const char* text = dvarName ? Dvar_GetValue_String_Safe(dvarName) : staticText;
     if (dvarName && text[0] == '@' && text[1])
         text = UI_SafeTranslateString(text + 1);
     ownerdraw_text_md_setText(view, ownerdraw_text_md_newLines(text));

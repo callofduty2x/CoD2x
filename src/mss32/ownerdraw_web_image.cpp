@@ -322,7 +322,7 @@ void ownerdraw_web_image_draw(const ownerDraw_t& draw)
         return;
 
     // The url comes from a mod
-    picture_t* picture = ownerdraw_web_image_get(Dvar_GetString(dvarName), false);
+    picture_t* picture = ownerdraw_web_image_get(Dvar_GetValue_String_Safe(dvarName), false);
     if (!picture)
         return;
 
