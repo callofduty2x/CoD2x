@@ -188,7 +188,7 @@ inline int UI_SetActiveMenu(int menu) {
  * Fixed fonts: 2 = big, 3 = small, 5 = console. For the other types the font is picked by the scale
  * (converted to real screen pixels) compared with ui_smallFont / ui_bigFont / ui_extraBigFont:
  * small, normal, big or extra big (type 4: small, normal or normal bold).
- * CoD2x makes the cvars 0 (text.cpp text_fontRegisterSizeDvar): always extra big (type 4: normal bold).
+ * CoD2x fixes the cvars to the defaults of the game, 0.25 / 0.4 / 0.55 (text.cpp text_fontRegisterSizeDvar).
  */
 // 00532410    void* UI_GetFontHandle(int32_t fontEnum @ eax, float scale)
 inline fontHandle_t* UI_GetFontHandle(int fontEnum, float scale) {

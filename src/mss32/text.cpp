@@ -483,10 +483,10 @@ enum textFont_e {
 //
 // The fonts are bitmaps of a fixed pixel height (small 12, normal 16, big 24, extraBig 32, bold 30,
 // console 16). For regular text the engine picks small / normal / big / extraBig by the screen size of
-// the text (UI_GetFontHandle, always extraBig in CoD2x - text_fontRegisterSizeDvar), and
-// R_NormalizedTextScale scales any of them to the same height. A fixed small / normal / big font of a caller
-// is drawn from extraBigFont too (matches the 30 px boldFont). A font the caller picked on purpose (console,
-// bold) is kept.
+// the text (UI_GetFontHandle, with the fixed sizes of text_fontRegisterSizeDvar), and R_NormalizedTextScale
+// scales any of them to the same height. The font of the text is kept: the one of its size is the sharpest
+// (1.4.7.1-test.1 and test.2 drew every text from extraBigFont - a 32 px font made 12 px high is jagged).
+// Only the bold and the console font replace it.
 static fontHandle_t* text_fontGet(int font, fontHandle_t* baseFont, float* scale)
 {
     *scale = 1.0f;
@@ -496,8 +496,6 @@ static fontHandle_t* text_fontGet(int font, fontHandle_t* baseFont, float* scale
         resolved = fontNormalBold;
     else if (font == TEXT_FONT_MONO)
         resolved = fontConsole;
-    else if (baseFont == fontSmall || baseFont == fontNormal || baseFont == fontBig)
-        resolved = fontExtraBig;
 
     if (!resolved || !baseFont || resolved == baseFont)
         return baseFont;
@@ -513,15 +511,19 @@ static fontHandle_t* text_fontGet(int font, fontHandle_t* baseFont, float* scale
 
 // Registers ui_smallFont, ui_bigFont and ui_extraBigFont (called by UI_RegisterDvars instead of Dvar_RegisterFloat).
 // The engine picks the font of a text by its height in screen pixels compared with these cvars (UI_GetFontHandle,
-// inlined in ~25 places): small 12 px, normal 16, big 24 or extraBig 32, and scales it to the height. Small texts so
-// got the low resolution fonts (blurry, and the accented letters of some languages unreadable). All three are 0 and
-// read-only: every text that is not drawn with a fixed font (big, small, console) uses extraBigFont - the font
-// type 4 (normal / bold) uses boldFont. A value from the config of the player is overwritten.
+// inlined in ~25 places): small 12 px, normal 16, big 24 or extraBig 32, and scales it to the height. Vanilla saves
+// the cvars, so a config with other values picked the wrong font (a small one made big is blurry, a big one made
+// small is jagged). They are fixed to the defaults of the game (value: 0.25, 0.4, 0.55) and read-only: every player
+// has the fonts of an untouched game. A value from the config of the player is overwritten.
+// The value is not saved: the cvar made of a line of the config keeps DVAR_ARCHIVE. 1.4.7.1-test.1 and test.2 fixed
+// them to 0 (every text from extraBigFont) and wrote the 0 into the config, an older version of the game (a
+// downgrade) read it and drew every text jagged. Without the line an older version uses its defaults.
 // 00438100    struct dvar_s* Dvar_RegisterFloat(char* dvarName, float def, float min, float max, enum dvarFlags_e flags)
 static dvar_t* text_fontRegisterSizeDvar(const char* name, float value, float min, float max, enum dvarFlags_e flags)
 {
-    dvar_t* dvar = Dvar_RegisterFloat(name, 0.0f, min, max, DVAR_ROM);
-    Dvar_SetFloat(dvar, 0.0f);
+    dvar_t* dvar = Dvar_RegisterFloat(name, value, min, max, DVAR_ROM);
+    Dvar_SetFloat(dvar, value);
+    dvar->flags = (enum dvarFlags_e)(dvar->flags & ~DVAR_ARCHIVE);
     return dvar;
 }
 
@@ -2498,7 +2500,7 @@ void text_init() {
 /** Called before the entry point is called. Used to patch the memory. */
 void text_patch() {
 
-    // Font of a text always the highest resolution one (extraBigFont), not picked by the ui_*Font cvars
+    // Font of a text picked by the default sizes of the game, not by the ui_*Font values of the config
     patch_call(0x00531a32, (unsigned int)text_fontRegisterSizeDvar); // UI_RegisterDvars - ui_smallFont
     patch_call(0x00531a52, (unsigned int)text_fontRegisterSizeDvar); // UI_RegisterDvars - ui_bigFont
     patch_call(0x00531a72, (unsigned int)text_fontRegisterSizeDvar); // UI_RegisterDvars - ui_extraBigFont
