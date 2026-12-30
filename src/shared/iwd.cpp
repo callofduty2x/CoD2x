@@ -65,6 +65,10 @@ extern "C" {
 //     version, without a new protocol.
 //   - Order: a higher number wins over a lower one and over the original iw_NN files, IWD files of mods win over them.
 //   - A released file is not changed, new assets get the next number (iw_CoD2x_01 is the file of 1.4.5.1 - 1.4.6.x).
+//     The released files are listed with their sha256 in CMakeLists.txt (IWD_RELEASED_SHA256_<name>, it defines
+//     IWD_RELEASED_<name>): the build fails if one of them changes.
+//   - A test version writes the files in work with its version in the name (iw_CoD2x_02_1.4.7.1-test.2.iwd), so the
+//     file of a release is never replaced by another content. A released file has its release name also there.
 //   - They are loaded also on vanilla and older CoD2x servers: what changes the game there is gated by g_cod2x in the code.
 //   - A dedicated server on Windows (in the folder of a client) does not write, delete or load them.
 #define IWD_COD2X_PREFIX "iw_CoD2x_"
@@ -80,15 +84,17 @@ extern "C" {
 #if COD2X_WIN32
 struct iwd_cod2xIwd_t {
     const char* name;
+    bool released; // was in an official release, its content does not change anymore (IWD_RELEASED_<name> of CMakeLists.txt)
     const unsigned char* start;
     const unsigned char* end;
 };
+// The file NN is at the index NN - 1
 static const iwd_cod2xIwd_t iwd_cod2xIwds[] = {
-    { IWD_COD2X_PREFIX "01", EMBEDDED_FILE_SYMBOLS(iw_CoD2x_01_iwd) }, // 1.4.5.1: radar images, main menu
-    { IWD_COD2X_PREFIX "02", EMBEDDED_FILE_SYMBOLS(iw_CoD2x_02_iwd) }, // 1.4.7.1
+    { IWD_COD2X_PREFIX "01", IWD_RELEASED_iw_CoD2x_01, EMBEDDED_FILE_SYMBOLS(iw_CoD2x_01_iwd) }, // 1.4.5.1: radar images, main menu
+    { IWD_COD2X_PREFIX "02", IWD_RELEASED_iw_CoD2x_02, EMBEDDED_FILE_SYMBOLS(iw_CoD2x_02_iwd) }, // 1.4.7.1
 };
 static const iwd_cod2xIwd_t iwd_cod2xLocalizedIwds[] = {
-    { IWD_LOCALIZED_COD2X_PREFIX "01", EMBEDDED_FILE_SYMBOLS(localized_CoD2x_01_iwd) }, // 1.4.7.1
+    { IWD_LOCALIZED_COD2X_PREFIX "01", IWD_RELEASED_localized_CoD2x_01, EMBEDDED_FILE_SYMBOLS(localized_CoD2x_01_iwd) }, // 1.4.7.1
 };
 #define NUM_IW_COD2X_IWDS ((int)(sizeof(iwd_cod2xIwds) / sizeof(iwd_cod2xIwds[0])))
 #define NUM_LOCALIZED_COD2X_IWDS ((int)(sizeof(iwd_cod2xLocalizedIwds) / sizeof(iwd_cod2xLocalizedIwds[0])))
@@ -99,6 +105,18 @@ static const iwd_cod2xIwd_t iwd_cod2xLocalizedIwds[] = {
 #endif
 
 dvar_t* com_writeConfig = NULL;
+
+
+/** If the CoD2x IWD file with this number (iw_CoD2x_NN, localized_CoD2x_NN) is a released one. The server has none. */
+static bool iwd_isCoD2xIwdReleased(bool localized, int num) {
+#if COD2X_WIN32
+    if (num < 1 || num > (localized ? NUM_LOCALIZED_COD2X_IWDS : NUM_IW_COD2X_IWDS))
+        return false;
+    return (localized ? iwd_cod2xLocalizedIwds : iwd_cod2xIwds)[num - 1].released;
+#else
+    return false;
+#endif
+}
 
 
 /** A file name of a CoD2x IWD of any version: iw_CoD2x_*, localized_CoD2x_* */
@@ -147,10 +165,11 @@ static void iwd_deleteOtherCoD2xIwdsOf(const char* mainDir, bool isInstallDir) {
     // Testing version of an IWD: iw_CoD2x_xx_1.4.5.1-test.1.iwd  vs  iw_CoD2x_xx.iwd
     // CI builds: iw_CoD2x_xx_1.4.6.9-dev.abc1234.iwd, iw_CoD2x_xx_1.4.6.9-language.abc1234.iwd, iw_CoD2x_xx_1.4.6.9-pr.12.iwd
     // versionPart is the rest of the file name after the IWD name
-    auto isOtherTestVersion = [](const char* versionPart) -> bool {
+    // A released IWD has only its release name, also in a test version
+    auto isOtherTestVersion = [](const char* versionPart, bool released) -> bool {
         if (*versionPart == '.')
             return false; // release version
-        if (APP_VERSION_IS_TEST)
+        if (APP_VERSION_IS_TEST && !released)
             return FS_FilenameCompare(versionPart, "_" APP_VERSION ".iwd") != 0; // not exactly the current test version (-test.1 vs -test.10), delete it
         return true; // if it does not end with .iwd, delete it (it's a testing version)
     };
@@ -166,7 +185,9 @@ static void iwd_deleteOtherCoD2xIwdsOf(const char* mainDir, bool isInstallDir) {
         // Must start with iw_CoD2x_ or localized_CoD2x_
         const char* prefix = IWD_COD2X_PREFIX;
         int numIwds = NUM_IW_COD2X_IWDS;
+        bool localized = false;
         if (I_strnicmp(filename, IWD_LOCALIZED_COD2X_PREFIX, (int)strlen(IWD_LOCALIZED_COD2X_PREFIX)) == 0) {
+            localized = true;
             prefix = IWD_LOCALIZED_COD2X_PREFIX;
             numIwds = NUM_LOCALIZED_COD2X_IWDS;
         }
@@ -183,7 +204,7 @@ static void iwd_deleteOtherCoD2xIwdsOf(const char* mainDir, bool isInstallDir) {
         if (num > numIwds) return true;
 
         // Delete testing versions
-        return isOtherTestVersion(filename + prefixLen + 2); // after the two digits
+        return isOtherTestVersion(filename + prefixLen + 2, iwd_isCoD2xIwdReleased(localized, num)); // after the two digits
     };
 
 
@@ -321,17 +342,24 @@ static void iwd_writeEmbeddedFile(const char* out_path, const unsigned char* sta
 }
 
 /**
+ * The version in the file name of a CoD2x IWD: "_1.4.7.1-test.2" for a file in work of a test version, "" for a release
+ * and for a released file - its content is the same in every version.
+ */
+static const char* iwd_getCoD2xIwdTestVersion(const iwd_cod2xIwd_t& iwd) {
+    return APP_VERSION_IS_TEST && !iwd.released ? "_" APP_VERSION : "";
+}
+
+/**
  * Path of a CoD2x IWD file in the main folder the client writes them into, false if fs_basepath is not set
  *   path/main/iw_CoD2x_01.iwd
- *   path/main/iw_CoD2x_01_1.4.5.1-test.1.iwd - for test versions, file will be deleted
+ *   path/main/iw_CoD2x_02_1.4.7.1-test.1.iwd - a file in work of a test version, deleted by the next version
  */
-static bool iwd_getCoD2xIwdPath(const char* iwdFileName, char* path, size_t size) {
+static bool iwd_getCoD2xIwdPath(const iwd_cod2xIwd_t& iwd, char* path, size_t size) {
     const std::string& mainDir = iwd_getCoD2xMainDir();
     if (mainDir.empty())
         return false;
 
-    const char* testVersion = APP_VERSION_IS_TEST ? "_" APP_VERSION : "";
-    snprintf(path, size, "%s%s%s%s.iwd", mainDir.c_str(), WL("\\", "/"), iwdFileName, testVersion);
+    snprintf(path, size, "%s%s%s%s.iwd", mainDir.c_str(), WL("\\", "/"), iwd.name, iwd_getCoD2xIwdTestVersion(iwd));
     return true;
 }
 
@@ -340,7 +368,7 @@ static bool iwd_getCoD2xIwdPath(const char* iwdFileName, char* path, size_t size
  */
 static void iwd_extractCoD2xIwd(const iwd_cod2xIwd_t& iwd) {
     char newFile[MAX_OSPATH * 2];
-    if (!iwd_getCoD2xIwdPath(iwd.name, newFile, sizeof(newFile))) {
+    if (!iwd_getCoD2xIwdPath(iwd, newFile, sizeof(newFile))) {
         Com_Error(ERR_FATAL, "Error while extracting IWD file '%s' into main folder. Dvar fs_basepath not found\n", iwd.name);
         return;
     }
@@ -350,12 +378,12 @@ static void iwd_extractCoD2xIwd(const iwd_cod2xIwd_t& iwd) {
 
 /**
  * Index of the CoD2x IWD file (iwd_cod2xIwds) with this file name, -1 if it is not one of this version.
- * fileName is with or without ".iwd": "iw_CoD2x_01.iwd", test versions "iw_CoD2x_01_1.4.5.1-test.1.iwd"
+ * fileName is with or without ".iwd": "iw_CoD2x_01.iwd", a file in work of a test version "iw_CoD2x_02_1.4.7.1-test.1.iwd"
  */
 static int iwd_getCoD2xIwdIndex(const char* fileName) {
     for (int i = 0; i < NUM_IW_COD2X_IWDS; i++) {
         char name[MAX_QPATH];
-        snprintf(name, sizeof(name), "%s%s", iwd_cod2xIwds[i].name, APP_VERSION_IS_TEST ? "_" APP_VERSION : "");
+        snprintf(name, sizeof(name), "%s%s", iwd_cod2xIwds[i].name, iwd_getCoD2xIwdTestVersion(iwd_cod2xIwds[i]));
         size_t length = strlen(name);
         if (I_strnicmp(fileName, name, length) == 0 && (fileName[length] == '\0' || FS_FilenameCompare(fileName + length, ".iwd") == 0))
             return i;
@@ -382,7 +410,7 @@ static bool iwd_isCoD2xIwd(iwd_t* iwd) {
         return false;
 
     char path[MAX_OSPATH * 2];
-    return iwd_getCoD2xIwdPath(iwd_cod2xIwds[index].name, path, sizeof(path)) && FS_FilenameCompare(iwd->iwdFilename, path) == 0;
+    return iwd_getCoD2xIwdPath(iwd_cod2xIwds[index], path, sizeof(path)) && FS_FilenameCompare(iwd->iwdFilename, path) == 0;
 }
 
 // Returns 1 if the IWD can be used on the connected server: not connected to a pure server, or the server has an IWD
@@ -714,7 +742,7 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
                 char path[MAX_OSPATH * 2];
                 char cod2xPath[MAX_OSPATH * 2];
                 snprintf(path, sizeof(path), "%s\\%s", directory, result[i]);
-                if (index >= 0 && iwd_getCoD2xIwdPath(iwd_cod2xIwds[index].name, cod2xPath, sizeof(cod2xPath)) &&
+                if (index >= 0 && iwd_getCoD2xIwdPath(iwd_cod2xIwds[index], cod2xPath, sizeof(cod2xPath)) &&
                     FS_FilenameCompare(path, cod2xPath) == 0 && iwd_isCoD2xIwdLoaded(index)) {
                     allowFileToBeLoaded = true;
                     snprintf(reason, sizeof(reason), "CoD2x file");

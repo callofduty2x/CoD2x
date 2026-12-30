@@ -47,14 +47,37 @@ find_files_by_extension(SHARED_SRC "src/shared" c cpp)
 
 # Define files to embed
 # CoD2x IWD files - only the client has them, the server does not need them (iwd.cpp)
-set(EMBED_FILES "")
-if(WIN32)
-    list(APPEND EMBED_FILES
-        ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_01.iwd
-        ${CMAKE_SOURCE_DIR}/src/embedded/iw_CoD2x_02.iwd
-    )
+#
+set(COD2X_IWDS
+    iw_CoD2x_01
+    iw_CoD2x_02
     # Languages: the .str files with all languages and the fonts (src/embedded/localized_CoD2x_01)
-    list(APPEND EMBED_FILES ${CMAKE_SOURCE_DIR}/src/embedded/localized_CoD2x_01.iwd)
+    localized_CoD2x_01
+)
+
+# Released IWDs - the ones that were in an official release - with the sha256 of the released file. A released file
+# never changes, new content gets the next number:
+#   - the build fails if a released file differs from its sha256 (tools/check_released_iwd.cmake)
+#   - IWD_RELEASED_<name> tells iwd.cpp which files a test version writes under their release name
+# When a version with an IWD in work is released officially: add its line here (certutil -hashfile <file> SHA256).
+set(IWD_RELEASED_SHA256_iw_CoD2x_01 fcb20f972cea3ed57eb2479976626fbe34bc1a58cea2d626135e379b51c2fa16) # 1.4.5.1
+
+set(EMBED_FILES "")
+set(COD2X_IWDS_DEFINITIONS "")
+foreach(IWD_NAME ${COD2X_IWDS})
+    if(DEFINED IWD_RELEASED_SHA256_${IWD_NAME})
+        list(APPEND COD2X_IWDS_DEFINITIONS IWD_RELEASED_${IWD_NAME}=1)
+    else()
+        list(APPEND COD2X_IWDS_DEFINITIONS IWD_RELEASED_${IWD_NAME}=0)
+    endif()
+    if(WIN32)
+        list(APPEND EMBED_FILES ${CMAKE_SOURCE_DIR}/src/embedded/${IWD_NAME}.iwd)
+    endif()
+endforeach()
+# Only for iwd.cpp: a change of the list does not rebuild everything
+set_source_files_properties(${CMAKE_SOURCE_DIR}/src/shared/iwd.cpp PROPERTIES COMPILE_DEFINITIONS "${COD2X_IWDS_DEFINITIONS}")
+
+if(WIN32)
     # Demo player for the web browser, built in the repository CoD2-Web (src/embedded/cod2web.md)
     list(APPEND EMBED_FILES ${CMAKE_SOURCE_DIR}/src/embedded/cod2web.html.gz)
 endif()
@@ -81,8 +104,18 @@ foreach(FILE ${EMBED_FILES})
         GENERATED TRUE
         EXTERNAL_OBJECT TRUE
     )
+    # A released file must be the released one
+    set(CHECK_RELEASED "")
+    set(CHECK_RELEASED_SCRIPT "")
+    get_filename_component(NAME_WE ${FILE} NAME_WE)
+    if(DEFINED IWD_RELEASED_SHA256_${NAME_WE})
+        set(CHECK_RELEASED_SCRIPT ${CMAKE_SOURCE_DIR}/tools/check_released_iwd.cmake)
+        set(CHECK_RELEASED COMMAND ${CMAKE_COMMAND} -DFILE=${FILE} -DSHA256=${IWD_RELEASED_SHA256_${NAME_WE}} -P ${CHECK_RELEASED_SCRIPT})
+    endif()
+
     add_custom_command(
         OUTPUT ${OUT_OBJ}
+        ${CHECK_RELEASED}
         # Run objcopy with working directory set to FILE_DIR
         COMMAND ${CMAKE_COMMAND} -E chdir ${FILE_DIR}
             ${CMAKE_OBJCOPY}
@@ -90,7 +123,7 @@ foreach(FILE ${EMBED_FILES})
                 -O ${OBJCOPY_FORMAT}
                 --binary-architecture i386
                 ${NAME} ${OUT_OBJ}
-        DEPENDS ${FILE}
+        DEPENDS ${FILE} ${CHECK_RELEASED_SCRIPT}
         COMMENT "Embedding ${FILE}"
     )
 

@@ -261,8 +261,9 @@ ZIP_EXEC = 7za.exe
 # ========================================================================================================
 .PHONY: zip_iwd
 
-# IWD number, increase for each new IWD created
-IWD_NUM ?= 01
+# IWD number of the IWD in work, increase for each new IWD created. A released IWD is never zipped again: the build
+# fails if its file changes (IWD_RELEASED_SHA256_<name> in CMakeLists.txt)
+IWD_NUM ?= 02
 # IWD series: iw_CoD2x_ (client assets) or localized_CoD2x_ (the language IWD: make zip_iwd IWD_PREFIX=localized_CoD2x_ IWD_NUM=01)
 IWD_PREFIX ?= iw_CoD2x_
 
