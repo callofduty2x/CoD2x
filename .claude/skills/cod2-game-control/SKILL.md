@@ -149,6 +149,9 @@ config and logs out of `bin/windows`.
 - Moving the real mouse over a focused windowed game moves the menu cursor too (window.cpp) - keep the game unfocused.
 
 ## Rules
+- Always start the game with `+set win_noFocus 1` on its command line (`tests/testlib.py` adds it for the tests): the
+  debug game then shows its windows without taking the focus and under the other windows (window.cpp), so the user is
+  not interrupted. Not when the user wants to play it.
 - Never focus the game window, send it keystrokes or mouse input - everything goes through the pipe.
 - Back up `bin/windows/main/players/default/config_mp.cfg` before a run and restore it after (the game rewrites it).
 - Stop only processes you started (`Stop-Process -Id <your pid>`); leave every other game alone.

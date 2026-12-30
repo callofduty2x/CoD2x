@@ -44,6 +44,10 @@ MATCH_SERVER = os.path.join(ROOT, "tools", "match_server", "match_server.py")
 MATCH_SERVER_PORT = 28999
 PLAYER_COLORS = ["ff3333", "33cc33", "3366ff", "ffff66", "ff9900", "cc66ff"]     # getTestColor() of the base (_test.gsc)
 
+# The games of the tests do not take the focus of the application the user works in (window.cpp, debug builds).
+# Every test adds NO_FOCUS to the command line of its game.
+NO_FOCUS = ["+set", "win_noFocus", "1"]
+
 results = []        # (ok, text)
 
 
@@ -65,6 +69,77 @@ def request(pipe, line, reply_timeout=None):
     if not ok:
         raise RuntimeError("%r failed: %s" % (line, error))
     return output
+
+
+def step(pipe, *lines):
+    """Requests of one step: keys and clicks are handled in the next frame."""
+    for line in lines:
+        request(pipe, line)
+        time.sleep(0.1)
+
+
+def dvar(pipe, name):
+    """Value of the cvar as text, None if the game does not have it."""
+    for line in request(pipe, "!dvar " + name):
+        if line.startswith("value="):
+            return line[len("value="):]
+    return None
+
+
+def bound(pipe, key):
+    """The command of the key, "" for none."""
+    text = "\n".join(request(pipe, "bind " + key))
+    found = re.search(r'"%s" = "(.*)"' % re.escape(key), text, re.IGNORECASE | re.DOTALL)
+    return found.group(1) if found else ""
+
+
+def is_open(pipe, menu):
+    return any(menu in line for line in request(pipe, "menus"))
+
+
+def check_open(pipe, menu, opened, text):
+    """Check: the menu is open (opened=False: closed) within 2 seconds."""
+    check(bool(wait_until(lambda: is_open(pipe, menu) == opened, 2)), text)
+
+
+def quit_game(pipe, process, timeout=20):
+    """Quits the game through its pipe (or a function that opens one) and waits for the process, a game that does not
+    end is killed."""
+    if process.poll() is not None:
+        return
+    try:
+        (pipe() if callable(pipe) else pipe).request("quit")
+    except Exception:
+        pass    # quit gets no reply
+    try:
+        process.wait(timeout)
+    except subprocess.TimeoutExpired:
+        process.kill()
+
+
+class ConsoleLog:
+    """A console_mp.log (logfile 2 writes every line at once), read from a mark: the size of the file at that moment."""
+
+    def __init__(self, path):
+        self.path = path
+
+    def mark(self):
+        return os.path.getsize(self.path) if os.path.exists(self.path) else 0
+
+    def since(self, mark=0):
+        if not os.path.exists(self.path):
+            return ""
+        with open(self.path, "rb") as f:
+            f.seek(mark)
+            return f.read().decode("utf-8", "replace")
+
+    def wait(self, pattern, mark, timeout=20):
+        """Waits for a line matching the regex after the mark, returns the match; raises RuntimeError on timeout."""
+        regex = re.compile(pattern, re.MULTILINE)
+        found = wait_until(lambda: regex.search(self.since(mark)), timeout)
+        if not found:
+            raise RuntimeError("timeout waiting for /%s/ in %s" % (pattern, self.path))
+        return found
 
 
 def wait_log(pipe, pattern, timeout):
@@ -181,7 +256,7 @@ class Session:
         """Starts the game windowed (or the dedicated server) with the test mod (+ args), returns its pipe once it replies.
         mod=False: without the mod, the game stays in the main menu."""
         mode = ["+set", "dedicated", "1"] if self.dedicated else ["+set", "r_fullscreen", "0"]
-        self.game = subprocess.Popen([os.path.join(GAME_DIR, "CoD2MP_s.exe")] + mode +
+        self.game = subprocess.Popen([os.path.join(GAME_DIR, "CoD2MP_s.exe")] + NO_FOCUS + mode +
                                      (["+set", "fs_game", "mods/test", "+exec", "test.cfg"] if mod else []) + list(args), cwd=GAME_DIR)
         print("game pid %d" % self.game.pid, flush=True)
         pipe = game_pipe.GamePipe(self.game.pid, connect_timeout=60, reply_timeout=30)
@@ -197,14 +272,7 @@ class Session:
 
         game = self.game
         if game and game.poll() is None and not self.keep and not self.crashed:
-            try:
-                game_pipe.GamePipe(game.pid, connect_timeout=5, reply_timeout=5).request("quit")
-            except Exception:
-                pass    # quit gets no reply
-            try:
-                game.wait(20)
-            except subprocess.TimeoutExpired:
-                game.kill()
+            quit_game(lambda: game_pipe.GamePipe(game.pid, connect_timeout=5, reply_timeout=5), game)
         if self.server:
             self.server.kill()
             self.server.wait()

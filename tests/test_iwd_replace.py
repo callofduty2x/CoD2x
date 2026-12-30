@@ -74,11 +74,7 @@ def main():
             check(True, "the second game started")
             for path in iwds:
                 check(read(path) == contents[path], "%s has the content of the second game" % os.path.basename(path))
-            try:
-                request(second, "quit")
-            except Exception:
-                pass    # quit gets no reply
-            session.game.wait(20)
+            testlib.quit_game(second, session.game)
         finally:
             for handle in handles:
                 kernel32.CloseHandle(ctypes.c_void_p(handle))

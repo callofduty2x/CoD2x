@@ -70,37 +70,13 @@ COD2X_WWW = os.path.join(WORK, "cod2x_www")         # files of the local cod2x.m
 os.environ["COD2X_GAME_DIR"] = SERVER
 
 import testlib  # noqa: E402
-from testlib import check, request, wait_until  # noqa: E402
+from testlib import ConsoleLog, check, request, wait_until  # noqa: E402
 import game_pipe  # noqa: E402
 import fake_master  # noqa: E402
 
 PORT = 28973
 CLIENT_LOG = os.path.join(CLIENT, "main", "console_mp.log")
 CONNECT_TIMEOUT = 120
-
-
-class ConsoleLog:
-    """A console_mp.log, read from a mark (the size of the file at that moment)."""
-
-    def __init__(self, path):
-        self.path = path
-
-    def mark(self):
-        return os.path.getsize(self.path) if os.path.exists(self.path) else 0
-
-    def since(self, mark=0):
-        if not os.path.exists(self.path):
-            return ""
-        with open(self.path, "rb") as f:
-            f.seek(mark)
-            return f.read().decode("utf-8", "replace")
-
-    def wait(self, pattern, mark, timeout=20):
-        regex = re.compile(pattern, re.MULTILINE)
-        found = wait_until(lambda: regex.search(self.since(mark)), timeout)
-        if not found:
-            raise RuntimeError("timeout waiting for /%s/ in %s" % (pattern, self.path))
-        return found
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -213,7 +189,7 @@ class Client:
     def __init__(self, cod2x_url):
         args = ["+set", "r_fullscreen", "0", "+set", "logfile", "2", "+set", "developer", "1",
                 "+set", "cl_allowDownload", "1", "+set", "cl_wwwDownload", "1", "+set", "cl_zpamUrl", cod2x_url]
-        self.process = subprocess.Popen([os.path.join(CLIENT, "CoD2MP_s.exe")] + args, cwd=CLIENT)
+        self.process = subprocess.Popen([os.path.join(CLIENT, "CoD2MP_s.exe")] + testlib.NO_FOCUS + args, cwd=CLIENT)
         print("client pid %d" % self.process.pid, flush=True)
         self.pipe = game_pipe.GamePipe(self.process.pid, connect_timeout=60, reply_timeout=30)
         request(self.pipe, "!ping")
@@ -254,15 +230,8 @@ class Client:
             wait_until(lambda: self.state() == "DISCONNECTED", 15)
 
     def stop(self, keep):
-        if self.process.poll() is None and not keep:
-            try:
-                self.pipe.request("quit")
-            except Exception:
-                pass    # quit gets no reply
-            try:
-                self.process.wait(20)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
+        if not keep:
+            testlib.quit_game(self.pipe, self.process)
         self.pipe.close()
 
 

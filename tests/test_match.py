@@ -37,36 +37,11 @@ import time
 
 sys.dont_write_bytecode = True
 import testlib  # noqa: E402
-from testlib import check, match_control, match_requests, match_url, request, wait_until  # noqa: E402
+from testlib import ConsoleLog, check, match_control, match_requests, match_url, request, wait_until  # noqa: E402
 
 TOKEN = "test-token"
 TOKEN_HEADER = "X-Auth-Token: " + TOKEN
 MATCH_FILE = os.path.join(testlib.ROOT, "tools", "match_server", "matches", "5v5.json")
-
-
-class ConsoleLog:
-    """console_mp.log of the server (logfile 2 writes every line at once); waits only see lines after a mark."""
-
-    def __init__(self, path):
-        self.path = path
-
-    def mark(self):
-        return os.path.getsize(self.path) if os.path.exists(self.path) else 0
-
-    def since(self, mark):
-        if not os.path.exists(self.path):
-            return ""
-        with open(self.path, "rb") as f:
-            f.seek(mark)
-            return f.read().decode("utf-8", "replace")
-
-    def wait(self, pattern, mark, timeout=20):
-        """Waits for a line matching the regex after the mark, returns the match; raises RuntimeError on timeout."""
-        regex = re.compile(pattern, re.MULTILINE)
-        found = wait_until(lambda: regex.search(self.since(mark)), timeout)
-        if not found:
-            raise RuntimeError("timeout waiting for /%s/ in console_mp.log" % pattern)
-        return found
 
 
 class Server:
@@ -106,10 +81,7 @@ class Server:
         return any("No match is currently active." in line for line in self.cmd("match status"))
 
     def dvar(self, name):
-        for line in self.cmd("!dvar " + name):
-            if line.startswith("value="):
-                return line[len("value="):]
-        return None
+        return testlib.dvar(self.pipe, name)
 
 
 def expect(results, expected, what):

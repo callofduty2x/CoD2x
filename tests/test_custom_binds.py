@@ -34,7 +34,7 @@ import time
 
 sys.dont_write_bytecode = True
 import testlib  # noqa: E402
-from testlib import check, request, wait_until  # noqa: E402
+from testlib import bound, check, check_open, dvar, is_open, request, step, wait_until  # noqa: E402
 
 SEMICOLON = "\u037e"        # CHAT_BIND_SEMICOLON
 LIST = "options_controls_custom"
@@ -48,29 +48,8 @@ CHEATS = ((172, "b", "noclip"), (187, "h", "god"), (202, "i", "demigod"), (217, 
           (247, "m", "give ammo 999"), (262, "n", "give frag"), (277, "o", "give smoke"))
 
 
-def step(pipe, *lines):
-    """Requests of one step: keys and clicks are handled in the next frame."""
-    for line in lines:
-        request(pipe, line)
-        time.sleep(0.1)
-
-
 def screenshot(pipe, out, name):
     testlib.screenshot(pipe, out, name, settle=0.2)
-
-
-def dvar(pipe, name):
-    for line in request(pipe, "!dvar " + name):
-        if line.startswith("value="):
-            return line[len("value="):]
-    return None
-
-
-def bound(pipe, key):
-    """The command of the key, "" for none."""
-    text = "\n".join(request(pipe, "bind " + key))
-    found = re.search(r'"%s" = "(.*)"' % re.escape(key), text, re.IGNORECASE | re.DOTALL)
-    return found.group(1) if found else ""
 
 
 def unbind(pipe, keys):
@@ -84,14 +63,6 @@ def unbind(pipe, keys):
 def restore_binds(pipe, old):
     for key, command in old.items():
         request(pipe, 'bind %s "%s"' % (key, command.replace('"', '\\"')) if command else "unbind " + key)
-
-
-def is_open(pipe, menu):
-    return any(menu in line for line in request(pipe, "menus"))
-
-
-def check_open(pipe, menu, opened, text):
-    check(bool(wait_until(lambda: is_open(pipe, menu) == opened, 2)), text)
 
 
 def check_bound(pipe, key, expected, text):
@@ -525,11 +496,7 @@ def main():
         test_chat(pipe, s.out_dir)
 
         # The binds are saved by the game, the next start has them
-        try:
-            request(pipe, "quit")
-        except Exception:
-            pass            # quit gets no reply
-        s.game.wait(20)
+        testlib.quit_game(pipe, s.game)
         pipe = s.start_game()
         testlib.wait_log(pipe, r"READY", 60)
         check_bound(pipe, "F10", "say \"Rush B%s 'go' ^1now\"" % SEMICOLON, "after a restart")

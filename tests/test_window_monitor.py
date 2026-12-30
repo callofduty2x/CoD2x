@@ -27,7 +27,6 @@ Exit code 0 = all checks passed, 1 = a check failed, 2 = the game crashed.
 import argparse
 import ctypes
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -35,11 +34,10 @@ import time
 from ctypes import wintypes
 
 sys.dont_write_bytecode = True
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import testlib  # noqa: E402
+from testlib import GAME_DIR, dvar, request  # noqa: E402
 import game_pipe  # noqa: E402
 
-GAME_DIR = os.path.join(ROOT, "bin", "windows")
 
 WS_CAPTION = 0x00C00000
 WINDOW_STYLE = 0x00CF0000           # WS_CAPTION | WS_SYSMENU | WS_OVERLAPPEDWINDOW of R_CreateWindow
@@ -191,21 +189,6 @@ def window_state(hwnd):
             "caption": (user32.GetWindowLongW(hwnd, GWL_STYLE) & WS_CAPTION) == WS_CAPTION}
 
 
-def request(pipe, line, reply_timeout=30):
-    pipe.reply_timeout = reply_timeout
-    ok, output, error = pipe.request(line)
-    if not ok:
-        raise RuntimeError("%r failed: %s" % (line, error))
-    return output
-
-
-def dvar_value(pipe, name):
-    for line in request(pipe, "!dvar " + name):
-        if line.startswith("value="):
-            return line[len("value="):]
-    return None
-
-
 class Game:
     """One game with its own fs_homepath, started with a window position and a mode."""
 
@@ -213,21 +196,13 @@ class Game:
         shutil.rmtree(home, ignore_errors=True)
         os.makedirs(home)
         self.process = subprocess.Popen(
-            [os.path.join(GAME_DIR, "CoD2MP_s.exe"), "+set", "fs_homepath", home, "+set", "r_fullscreen", "0",
+            [os.path.join(GAME_DIR, "CoD2MP_s.exe")] + testlib.NO_FOCUS + ["+set", "fs_homepath", home, "+set", "r_fullscreen", "0",
              "+set", "vid_xpos", str(x), "+set", "vid_ypos", str(y), "+set", "r_mode", mode_text(mode)], cwd=GAME_DIR)
         self.pipe = game_pipe.GamePipe(self.process.pid, connect_timeout=60, reply_timeout=30)
         request(self.pipe, "!ping")
 
     def close(self):
-        if self.process.poll() is None:
-            try:
-                game_pipe.GamePipe(self.process.pid, connect_timeout=5, reply_timeout=5).request("quit")
-            except Exception:
-                pass    # quit gets no reply
-            try:
-                self.process.wait(20)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
+        testlib.quit_game(lambda: game_pipe.GamePipe(self.process.pid, connect_timeout=5, reply_timeout=5), self.process)
 
 
 def check_window(monitors, game, what, x, y, mode):
@@ -236,7 +211,7 @@ def check_window(monitors, game, what, x, y, mode):
     expected = mode if mode in monitor.modes else monitor.modes[0]
     borderless = expected == (monitor.width, monitor.height)
 
-    r_mode = dvar_value(game.pipe, "r_mode")
+    r_mode = dvar(game.pipe, "r_mode")
     hwnd = game_window(game.process.pid)
     if not hwnd:
         check(False, "%s: no game window" % what)
@@ -321,7 +296,7 @@ def run_restart_case(monitors, home):
             hwnd = game_window(game.process.pid)
             user32.SetWindowPos(hwnd, None, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE)
             time.sleep(0.5)
-            moved = (dvar_value(game.pipe, "vid_xpos"), dvar_value(game.pipe, "vid_ypos")) == (str(x), str(y))
+            moved = (dvar(game.pipe, "vid_xpos"), dvar(game.pipe, "vid_ypos")) == (str(x), str(y))
             check(moved, "%s: vid_xpos / vid_ypos follow the window" % name)
             request(game.pipe, "vid_restart", 60)
             time.sleep(2)

@@ -1697,7 +1697,9 @@ def main():
     args = parser.parse_args()
     wanted = args.scenes.split(",")
     scenes = [s for s in wanted if s not in ("sd", "snapshots", "many")]
-    mode = ["+set", "r_mode", args.mode]
+    # The clicks are counted for a 4:3 picture: the wide r_aspectRatio of the player's config would draw the menus narrower.
+    # The colors of the screenshots are compared as they are drawn: the r_gamma of the player's config would change them.
+    mode = ["+set", "r_mode", args.mode, "+set", "r_aspectRatio", "auto", "+set", "r_gamma", "1"]
 
     if args.save_format:
         with testlib.Session("test_scoreboard", args.out, match_server=True, keep=args.keep) as session:

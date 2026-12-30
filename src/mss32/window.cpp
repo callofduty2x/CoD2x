@@ -156,6 +156,11 @@ void Mouse_ProcessMovement() {
     if (in_menu && !r_fullscreen->value.boolean) {
 
         if (menu_changed) {
+            // The cursor of the system is moved only by the game the player is in, a game in the background moved it
+            // from the application he works in when a menu was opened or closed
+            if (GetForegroundWindow() != win_hwnd)
+                return;
+
             // Set cursor position to top left corner of the window
             cursorPoint.x -= cursorRelativePoint.x;
             cursorPoint.y -= cursorRelativePoint.y;
@@ -799,6 +804,71 @@ static bool R_RecoverLostDevice()
 }
 
 
+#if DEBUG
+// No-focus mode of the debug game, "+set win_noFocus 1" on the command line (the automated tests, tests/testlib.py):
+// a started game does not take the focus of the application the user works in and its windows (console, splash screen,
+// game window) stay under the other windows. The game runs as one that lost the focus, until the player picks it
+// (its button on the taskbar, Alt+Tab, a click into it).
+static HWND window_noFocusForeground = NULL;    // the window of another application that had the focus last
+static bool window_noFocusInMessages = false;   // the game reads its messages now
+
+static bool window_isOwnWindow(HWND hwnd) {
+    DWORD processId = 0;
+    return hwnd && GetWindowThreadProcessId(hwnd, &processId) && processId == GetCurrentProcessId();
+}
+
+// PeekMessageA and GetMessageA of the game: an activation the player asks for comes while the game reads its messages,
+// the ones the game asks for itself (ShowWindow, SetFocus, SetWindowPos, SetForegroundWindow) do not
+static BOOL WINAPI window_noFocusPeekMessage(LPMSG msg, HWND hwnd, UINT min, UINT max, UINT remove) {
+    HWND foreground = GetForegroundWindow();
+    if (foreground && !window_isOwnWindow(foreground))
+        window_noFocusForeground = foreground;
+
+    window_noFocusInMessages = true;
+    BOOL result = PeekMessageA(msg, hwnd, min, max, remove);
+    window_noFocusInMessages = false;
+    return result;
+}
+
+static BOOL WINAPI window_noFocusGetMessage(LPMSG msg, HWND hwnd, UINT min, UINT max) {
+    window_noFocusInMessages = true;
+    BOOL result = GetMessageA(msg, hwnd, min, max);
+    window_noFocusInMessages = false;
+    return result;
+}
+
+// Hook of the activations of the windows of the game (WH_CBT): the ones the game asks for itself are refused
+static LRESULT CALLBACK window_noFocusHook(int code, WPARAM wParam, LPARAM lParam) {
+    HWND foreground = GetForegroundWindow();
+
+    // Asked by the player, or the player is in the game already
+    if (code != HCBT_ACTIVATE || window_noFocusInMessages || window_isOwnWindow(foreground))
+        return CallNextHookEx(NULL, code, wParam, lParam);
+
+    // The window stays under the other windows
+    SetWindowPos((HWND)wParam, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+
+    // Windows already took the focus from the other application for the game: with the activation refused no
+    // window would have it, so it is given back
+    if (!foreground && IsWindow(window_noFocusForeground))
+        SetForegroundWindow(window_noFocusForeground);
+    return 1;
+}
+
+// Turns the mode on. The cvar is read from the command line: the first windows are created before the cvars of the
+// command line are set.
+static void window_noFocusPatch() {
+    const char* cvar = strstr(GetCommandLineA(), " win_noFocus ");
+    if (!cvar || !atoi(cvar + strlen(" win_noFocus ")))
+        return;
+
+    window_noFocusForeground = GetForegroundWindow();
+    SetWindowsHookExA(WH_CBT, window_noFocusHook, NULL, GetCurrentThreadId());  // the windows are created by this thread
+    patch_int32(0x0059330c, (unsigned int)&window_noFocusPeekMessage);          // PeekMessageA in the imports of the game
+    patch_int32(0x00593278, (unsigned int)&window_noFocusGetMessage);           // GetMessageA
+}
+#endif
+
 // Called when the game loaded the renderer DLL
 void window_rendered() {
 
@@ -833,6 +903,11 @@ void window_init() {
     
     m_enable = Dvar_RegisterBool("m_enable", true, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
     m_debug = Dvar_RegisterBool("m_debug", false, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+
+    #if DEBUG
+    // Only the value of the command line is used (window_noFocusPatch), a change in the running game does nothing
+    Dvar_RegisterBool("win_noFocus", false, (enum dvarFlags_e)0);
+    #endif
 }
 
 /** Called before the entry point is called. Used to patch the memory. */
@@ -847,4 +922,8 @@ void window_patch() {
 
     // UI_Refresh: the cursor of the menus at its place with the fractions
     patch_call(0x005325b3, (unsigned int)&window_drawMenuCursor);
+
+    #if DEBUG
+    window_noFocusPatch();
+    #endif
 }

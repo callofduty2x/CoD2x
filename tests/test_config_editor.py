@@ -32,7 +32,7 @@ import time
 
 sys.dont_write_bytecode = True
 import testlib  # noqa: E402
-from testlib import CONFIG, check, request, wait_until  # noqa: E402
+from testlib import CONFIG, bound, check, check_open, dvar, is_open, request, step, wait_until  # noqa: E402
 
 SECTION = "options_game_config"
 EDIT, CONFIRM, MESSAGE = "cod2x_config_edit", "cod2x_config_confirm", "cod2x_config_message"
@@ -57,30 +57,8 @@ LINES = [
 ]
 
 
-def step(pipe, *lines):
-    """Requests of one step: keys and clicks are handled in the next frame."""
-    for line in lines:
-        request(pipe, line)
-        time.sleep(0.1)
-
-
 def screenshot(pipe, out, name):
     testlib.screenshot(pipe, out, name, settle=0.2)
-
-
-def dvar(pipe, name):
-    for line in request(pipe, "!dvar " + name):
-        if line.startswith("value="):
-            return line[len("value="):]
-    return None
-
-
-def is_open(pipe, menu):
-    return any(menu in line for line in request(pipe, "menus"))
-
-
-def check_open(pipe, menu, opened, text):
-    check(bool(wait_until(lambda: is_open(pipe, menu) == opened, 2)), text)
 
 
 def counts(pipe):
@@ -154,18 +132,8 @@ def edit_line(pipe, find, text):
     step(pipe, "click config_ok")
 
 
-def bound(pipe, key):
-    """The command of the key, "" for none."""
-    found = re.search(r'"%s" = "(.*)"' % key, "\n".join(request(pipe, "bind " + key)), re.IGNORECASE)
-    return found.group(1) if found else ""
-
-
 def quit_game(s, pipe):
-    try:
-        request(pipe, "quit")
-    except Exception:
-        pass            # quit gets no reply
-    s.game.wait(20)
+    testlib.quit_game(pipe, s.game)
 
 
 def test_lines(pipe, out):
