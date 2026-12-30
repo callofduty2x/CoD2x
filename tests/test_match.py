@@ -9,6 +9,8 @@ tests/mods/test_match, the local match server (tools/match_server, match "5v5", 
   4. Logins: matchPlayerIsAllowed / matchPlayerGetData of players in team 1, team 2, with an unknown login, without a login
   5. Progress: matchSetData / matchPlayerSetData / matchUploadData - what the match server receives, the error callback
      (match server answers 500), matchClearData
+     Uploads while one is on its way (a slow match server): all of them come in their order, also the last one of a match
+     that ends meanwhile
   6. matchRedownloadData: a player added to the match data is allowed, a changed match id / map rotation is refused
      (error uploaded, the old data stays)
   7. Map change: the match and its progress data stay
@@ -244,6 +246,15 @@ def test_progress(s, match):
     # The match server fails: the error callback gets the reason
     match_control("PUT", "5v5", "response", {"postStatus": 500})
     expect(s.gsc("upload"), {"ok": "1", "result": "error:Invalid status: 500"}, "matchUploadData, match server answers 500")
+    match_control("DELETE", "5v5", "response")
+
+    # The match server is slow: zPAM uploads the end of the last round and 2 s later the finished map
+    match_control("PUT", "5v5", "response", {"delay": 1.5})
+    before = count_posts("5v5", "data")
+    expect(s.gsc("uploads playing playing2 finished"), {"ok0": "1", "ok1": "1", "ok2": "1", "results": "done,done,done,"},
+           "3 uploads at once, slow match server")
+    states = [r["body"].get("state") for r in match_requests("5v5", "POST") if r["body"] and r["body"].get("type") == "data"][before:]
+    check(states == ["playing", "playing2", "finished"], "3 uploads at once: the match server got %s" % states)
     match_control("DELETE", "5v5", "response")
 
     # matchClearData: nothing is left to upload
