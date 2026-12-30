@@ -1,7 +1,8 @@
 /*
- * Preview of the settings of Options - Interface - Teammates (ownerdraw 407, the frame of the Options shows it for the
+ * Preview of the settings of Options - Interface - X-ray (ownerdraw 407, the frame of the Options shows it for the
  * section, ui_mp/cod2x_options_frame.menu): ui_options_previewShown "4" = what a playing player sees of a teammate, "5" =
- * what a dead player sees.
+ * what a dead player sees. The pages In Spectator and In Demo show their settings, the page General the glow with the head
+ * info (ui_options_section).
  *
  * The picture is a part of a screenshot of mp_toujane (800x600, cg_fov 80, no fog and effects): a british teammate partly
  * behind the corner of a wall (about 3/4 of him seen). It is cut and scaled so that 1 pixel is 1 unit of the 640x480 screen
@@ -302,23 +303,39 @@ void ownerdraw_teammates_preview_draw(const ownerDraw_t& draw)
     // color picker is open)
     preview.team = strcmp(Dvar_GetString("ui_options_cvar"), "cg_xrayColorAxis") == 0 ? TEAM_AXIS : TEAM_ALLIES;
 
-    // The settings of the open page (normal or match) and of the state: a playing player has no x-ray (like CS:GO)
-    bool match = strcmp(Dvar_GetString("ui_options_section"), "options_interface_teammates_match") == 0;
+    // The settings of the open page (public, match or spectator) and of the state: a playing player has no x-ray (like CS:GO)
+    const char* section = Dvar_GetString("ui_options_section");
+    bool settings = strcmp(section, "options_interface_teammates_settings") == 0;
+    bool demo = strcmp(section, "options_interface_teammates_demo") == 0;
+    bool spectator = demo || strcmp(section, "options_interface_teammates_spectator") == 0;    // sees everybody, with x-ray
+    bool match = strcmp(section, "options_interface_teammates_match") == 0;
     bool dead = strcmp(Dvar_GetString("ui_options_previewShown"), "5") == 0;
-    const char* state = dead ? (match ? "DeadMatch" : "Dead") : (match ? "AliveMatch" : "Alive");
+    const char* all = demo ? "Demo" : "Spectator";
+    const char* state = spectator ? all : (dead ? (match ? "DeadMatch" : "Dead") : (match ? "AliveMatch" : "Alive"));
     static const char* elements[TEAMMATES_ELEMENTS] = { "cg_headNationIcon", "cg_headName", "cg_headWeaponIcon", "cg_headWeaponName" };
     int values[TEAMMATES_ELEMENTS];
-    for (int e = 0; e < TEAMMATES_ELEMENTS; e++) {
-        char name[64];
-        snprintf(name, sizeof(name), "%s%s", elements[e], state);
-        values[e] = (int)ownerdraw_getDvarFloat(name, 0.0f);
-    }
     int variant = 0;
-    if (dead) {
-        int style = (int)ownerdraw_getDvarFloat(match ? "cg_xrayDeadMatch" : "cg_xrayDead", 0.0f);     // 1 = outline, 2 = glow
-        bool visibleParts = ownerdraw_getDvarFloat(match ? "cg_xrayVisibleDeadMatch" : "cg_xrayVisibleDead", 0.0f) != 0.0f;
-        if (style == 1 || style == 2)
-            variant = (style - 1) * 2 + (visibleParts ? 2 : 1);
+    if (settings) {
+        // The page of the colors and the sizes: everything they change is shown - the glow, the icons and the name
+        static const int everything[TEAMMATES_ELEMENTS] = { 2, 2, 2, 0 };
+        memcpy(values, everything, sizeof(values));
+        variant = 3;
+    } else {
+        for (int e = 0; e < TEAMMATES_ELEMENTS; e++) {
+            char name[64];
+            snprintf(name, sizeof(name), "%s%s", elements[e], state);
+            values[e] = (int)ownerdraw_getDvarFloat(name, 0.0f);
+        }
+        if (dead || spectator) {
+            const char* xrayState = spectator ? all : (match ? "DeadMatch" : "Dead");
+            char name[64];
+            snprintf(name, sizeof(name), "cg_xray%s", xrayState);
+            int style = (int)ownerdraw_getDvarFloat(name, 0.0f);     // 1 = outline, 2 = glow
+            snprintf(name, sizeof(name), "cg_xrayVisible%s", xrayState);
+            bool visibleParts = ownerdraw_getDvarFloat(name, 0.0f) != 0.0f;
+            if (style == 1 || style == 2)
+                variant = (style - 1) * 2 + (visibleParts ? 2 : 1);
+        }
     }
 
     // The x-ray color of the teammate (cg_xrayColorAllies / Axis, else the team color)

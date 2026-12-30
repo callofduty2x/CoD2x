@@ -36,9 +36,9 @@
 enum { HEAD_NATION_ICON, HEAD_NAME, HEAD_WEAPON_ICON, HEAD_WEAPON_NAME, HEAD_ELEMENTS };
 // Dead and playing players have two sets of settings: the normal one, and the one used while a match runs on the server (sv_matchActive) - a
 // public server has many players, their names and icons would cover the screen.
-enum { HEAD_SPECTATOR, HEAD_DEAD, HEAD_ALIVE, HEAD_DEAD_MATCH, HEAD_ALIVE_MATCH, HEAD_STATES };
+enum { HEAD_SPECTATOR, HEAD_DEAD, HEAD_ALIVE, HEAD_DEAD_MATCH, HEAD_ALIVE_MATCH, HEAD_DEMO, HEAD_STATES };
 
-// The cvars of the states: <name>Spectator / Dead / Alive / DeadMatch / AliveMatch
+// The cvars of the states: <name>Spectator / Dead / Alive / DeadMatch / AliveMatch / Demo
 static dvar_t* cg_headNationIcon[HEAD_STATES];     // the nation icon of the game (GSC self.headicon)
 static dvar_t* cg_headName[HEAD_STATES];           // player name
 static dvar_t* cg_headWeaponIcon[HEAD_STATES];     // icon of the weapon in the hands
@@ -74,6 +74,7 @@ static struct { int weapon; int time; } head_offhand[MAX_CLIENTS];
 /** State of the viewer for the element cvars (HEAD_SPECTATOR ...), -1 if the head info is not drawn. */
 static int head_viewerState() {
     if (xray_viewer == XRAY_VIEWER_SPECTATOR)   return HEAD_SPECTATOR;
+    if (xray_viewer == XRAY_VIEWER_DEMO)        return HEAD_DEMO;
     if (xray_viewer == XRAY_VIEWER_DEAD)        return cgame_matchActive ? HEAD_DEAD_MATCH : HEAD_DEAD;
     if (xray_viewer == XRAY_VIEWER_PLAYER)      return cgame_matchActive ? HEAD_ALIVE_MATCH : HEAD_ALIVE;
     return -1;
@@ -160,7 +161,7 @@ static bool head_getInfo(centity_t* cent, headInfo_t* info) {
         return false;
     // Dead and playing players: only teammates (free-for-all players have none)
     int localTeam = clientInfo[cg.clientNum].team;
-    if (state != HEAD_SPECTATOR && (localTeam == TEAM_NONE || ci->team != localTeam))
+    if (state != HEAD_SPECTATOR && state != HEAD_DEMO && (localTeam == TEAM_NONE || ci->team != localTeam))
         return false;
 
     dvar_t** cvars[HEAD_ELEMENTS] = { cg_headNationIcon, cg_headName, cg_headWeaponIcon, cg_headWeaponName };
@@ -619,31 +620,30 @@ void head_init() {
     // The engine keeps the name pointer of a dvar (it does not copy the name), so the names are string literals - a name built in
     // a local buffer is gone after this function, the dvar can not be found by its name then (set creates another dvar)
     static const char* nationIconNames[HEAD_STATES] = { "cg_headNationIconSpectator", "cg_headNationIconDead", "cg_headNationIconAlive",
-        "cg_headNationIconDeadMatch", "cg_headNationIconAliveMatch" };
+        "cg_headNationIconDeadMatch", "cg_headNationIconAliveMatch", "cg_headNationIconDemo" };
     static const char* playerNameNames[HEAD_STATES] = { "cg_headNameSpectator", "cg_headNameDead", "cg_headNameAlive",
-        "cg_headNameDeadMatch", "cg_headNameAliveMatch" };
+        "cg_headNameDeadMatch", "cg_headNameAliveMatch", "cg_headNameDemo" };
     static const char* weaponIconNames[HEAD_STATES] = { "cg_headWeaponIconSpectator", "cg_headWeaponIconDead", "cg_headWeaponIconAlive",
-        "cg_headWeaponIconDeadMatch", "cg_headWeaponIconAliveMatch" };
+        "cg_headWeaponIconDeadMatch", "cg_headWeaponIconAliveMatch", "cg_headWeaponIconDemo" };
     static const char* weaponNameNames[HEAD_STATES] = { "cg_headWeaponNameSpectator", "cg_headWeaponNameDead", "cg_headWeaponNameAlive",
-        "cg_headWeaponNameDeadMatch", "cg_headWeaponNameAliveMatch" };
+        "cg_headWeaponNameDeadMatch", "cg_headWeaponNameAliveMatch", "cg_headWeaponNameDemo" };
 
     // Elements per state: 0 = off, 1 = only when the player is visible, 2 = also through walls. The normal ones (Dead, Alive) are like vanilla:
     // only the nation icon. In a match there are the name and the weapon instead of it.
-    static const int nationIcon[HEAD_STATES] = { 0, 1, 1, 0, 0 };
-    static const int playerName[HEAD_STATES] = { 2, 0, 0, 2, 2 };
-    static const int weaponIcon[HEAD_STATES] = { 2, 0, 0, 2, 2 };
-    static const int weaponName[HEAD_STATES] = { 0, 0, 0, 0, 0 };
+    static const int nationIcon[HEAD_STATES] = { 0, 1, 1, 0, 0, 0 };
+    static const int playerName[HEAD_STATES] = { 2, 0, 0, 2, 2, 2 };
+    static const int weaponIcon[HEAD_STATES] = { 2, 0, 0, 2, 2, 2 };
+    static const int weaponName[HEAD_STATES] = { 0, 0, 0, 0, 0, 0 };
     for (int i = 0; i < HEAD_STATES; i++) {
-        // Dead and Alive are settings of the player (Options - Interface - Teammates), saved to the config. The spectator ones
-        // are not saved: they are meant for the streamer mode.
-        enum dvarFlags_e stateFlags = i == HEAD_SPECTATOR ? flags : (enum dvarFlags_e)(flags | DVAR_ARCHIVE);
+        // Settings of the player for every state (Options - Interface - X-ray), saved to the config
+        enum dvarFlags_e stateFlags = (enum dvarFlags_e)(flags | DVAR_ARCHIVE);
         cg_headNationIcon[i] = Dvar_RegisterInt(nationIconNames[i], nationIcon[i], 0, 2, stateFlags);
         cg_headName[i] = Dvar_RegisterInt(playerNameNames[i], playerName[i], 0, 2, stateFlags);
         cg_headWeaponIcon[i] = Dvar_RegisterInt(weaponIconNames[i], weaponIcon[i], 0, 2, stateFlags);
         cg_headWeaponName[i] = Dvar_RegisterInt(weaponNameNames[i], weaponName[i], 0, 2, stateFlags);
     }
 
-    // The sizes are settings of the player too (Options - Interface - Teammates), saved to the config
+    // The sizes are settings of the player too (Options - Interface - X-ray), saved to the config
     enum dvarFlags_e sizeFlags = (enum dvarFlags_e)(flags | DVAR_ARCHIVE);
     cg_headNameScale =          Dvar_RegisterFloat("cg_headNameScale", 1.0f, 0.3f, 3.0f, sizeFlags);
     cg_headWeaponIconScale =    Dvar_RegisterFloat("cg_headWeaponIconScale", 1.0f, 0.0f, 3.0f, sizeFlags);

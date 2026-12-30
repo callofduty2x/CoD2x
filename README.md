@@ -116,7 +116,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - The new text codes work on servers with CoD2x 1.4.7 and newer; on older servers only the original colors (`^1`) work and everybody sees the new codes as plain characters (`$3Name`) - the Player Name menu shows a warning there
 - X-ray and head info for spectators and dead players: teammates glow through walls, with name, weapon and health - `cg_xray*`, `cg_head*`
   - ![alt text](images/cod2-options-teammates.jpg)
-- Options - Interface - Teammates has two pages: Normal (by default only the nation icon like in the original game, so a public server with many players stays clear) and Match (by default the name and the weapon icon through walls instead of the nation icon, and the x-ray when dead), used while an official match (`match create`) is running on the server
+- Options - Interface - X-ray has five pages: General (x-ray colors and sizes, the same everywhere), In Match (by default the name and the weapon icon through walls instead of the nation icon, and the x-ray when dead), used while an official match (`match create`) is running on the server, In Public (by default only the nation icon like in the original game, so a public server with many players stays clear), In Spectator (what a spectator sees of all players) and In Demo (the same for demo playback, with its own settings). All of them are saved to the config
 - Player colors set by the mod (`setPlayerColor`): a teammate has his own color over the head and on the compass, your own color is the arrow in the middle of the compass. The server sends them only to the mates, a mod can change who they are - see [Teams](#teams)
   - ![alt text](images/cod2-player-colors.jpg)
 - Own team colors - `cg_teamColorCustom 1`, `cg_teamColorAllies`, `cg_teamColorAxis`
@@ -298,10 +298,10 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 ```
 
 ### X-ray and head info
-`<state>` is `Spectator`, `Dead` or `Alive`; while a match is running on the server it is `DeadMatch` or `AliveMatch` instead of `Dead` or `Alive`.
+`<state>` is `Spectator`, `Demo` (demo playback), `Dead` or `Alive`; while a match is running on the server it is `DeadMatch` or `AliveMatch` instead of `Dead` or `Alive`. The cvars of the states, the colors and the sizes are saved to the config and are in Options - Interface - X-ray.
 ```markdown
-- `cg_xraySpectator`, `cg_xrayDead`, `cg_xrayDeadMatch` - X-ray of players through walls: 0 = none, 1 = outline, 2 = glow.
-- `cg_xrayVisibleSpectator`, `cg_xrayVisibleDead`, `cg_xrayVisibleDeadMatch` - 1 = x-ray also around the visible parts of players.
+- `cg_xraySpectator`, `cg_xrayDemo`, `cg_xrayDead`, `cg_xrayDeadMatch` - X-ray of players through walls: 0 = none, 1 = outline, 2 = glow.
+- `cg_xrayVisibleSpectator`, `cg_xrayVisibleDemo`, `cg_xrayVisibleDead`, `cg_xrayVisibleDeadMatch` - 1 = x-ray also around the visible parts of players.
 - `cg_xrayColorAllies`, `cg_xrayColorAxis` - X-ray colors, empty = the team color.
 - `cg_xrayHealth`, `cg_xrayHealthColor`, `cg_xrayHealthAlpha` - Hurt players are filled up to their health.
 - `cg_xrayCenterFadeRadius`, `cg_xrayCenterFadeAlpha` - X-ray fades near the center of the screen.

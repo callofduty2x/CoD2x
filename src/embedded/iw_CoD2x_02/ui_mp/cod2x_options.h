@@ -38,7 +38,7 @@
 //       a color box (ownerdraw 503), a click opens the color picker
 //   OPTIONS_COLOR_DEFAULT_EX(y, text, dvar, description, color, extra)
 //       a color box with the color shown while the cvar is empty
-//   OPTIONS_XRAY_COLOR_DIM_NOT(y, text, dvar, description, test, values, reason)
+//   OPTIONS_XRAY_COLOR(y, text, dvar, description)
 //       a color box of an x-ray color: "Team Color" next to it while the cvar is empty, else a button that empties it
 //   OPTIONS_BIND(y, text, command)
 //       a key of a command (OPTIONS_BIND_STATUS shows how to change it)
@@ -119,7 +119,8 @@
 	close options_controls_look; close options_controls_move; close options_controls_shoot; close options_controls_interact; \
 	close options_controls_custom; \
 	close options_interface_hud; close options_interface_layout; close options_interface_colors; close options_interface_teammates; \
-	close options_interface_teammates_match; \
+	close options_interface_teammates_match; close options_interface_teammates_settings; close options_interface_teammates_spectator; \
+	close options_interface_teammates_demo; \
 	close options_graphics_display; close options_graphics_filmtweaks; close options_graphics_quality; close options_graphics_textures; \
 	close options_graphics_performance; \
 	close options_audio;
@@ -129,7 +130,7 @@
 // -------------------------------------------------------------------------------------------------------------------------
 
 // A section: the menu, its name and tab are kept in ui_options_section / ui_options_tab (the lit buttons), preview: "0" none,
-// "1" HUD, "2" console, "4" / "5" teammates alive / dead. OPTIONS_SECTION_EX also runs the script open when the section is opened, OPTIONS_SECTION_EX2 also the
+// "1" HUD, "2" console, "4" / "5" players seen while alive / while dead or spectating. OPTIONS_SECTION_EX also runs the script open when the section is opened, OPTIONS_SECTION_EX2 also the
 // script close when it is closed. The menu has Back; it ends with OPTIONS_SECTION_END.
 #define OPTIONS_SECTION_OPEN(pName, pTab, pPreview) \
 	setdvar ui_options_tab pTab; setdvar ui_options_section pName; setdvar ui_options_preview pPreview; \
@@ -284,14 +285,15 @@
 	OPTIONS_SECTION_BUTTON(193, 74, 37, "@MENU_INTERACT", options_controls_interact, "options_controls_interact") \
 	OPTIONS_SECTION_BUTTON(270, 48, 24, "@COD2X_BINDS_TAB", options_controls_custom, "options_controls_custom")
 
-// Teammates has two pages (normal, match): the button opens the one that is used now (ui_matchActive: a match runs on the server)
+// X-ray has five pages (general, match, public, spectator, demo - cod2x_options_interface.menu): the button opens the one of the
+// players that is used now (ui_matchActive: a match runs on the server)
 #define OPTIONS_TABS_INTERFACE \
 	OPTIONS_SECTION_BUTTON(0, 70, 35, "HUD", options_interface_hud, "options_interface_hud") \
 	OPTIONS_SECTION_BUTTON(74, 70, 35, "@COD2X_LAYOUT", options_interface_layout, "options_interface_layout") \
 	OPTIONS_SECTION_BUTTON(148, 70, 35, "@COD2X_COLORS", options_interface_colors, "options_interface_colors") \
-	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_TEAMMATES", options_interface_teammates, play "mouse_over";, dvarTest "ui_matchActive" hideDvar { "1" }) \
-	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_TEAMMATES", options_interface_teammates_match, play "mouse_over";, dvarTest "ui_matchActive" showDvar { "1" }) \
-	OPTIONS_SECTION_LIT(222, 0, 70, 35, "@COD2X_TEAMMATES", "options_interface_teammates"; "options_interface_teammates_match")
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates, play "mouse_over";, dvarTest "ui_matchActive" hideDvar { "1" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates_match, play "mouse_over";, dvarTest "ui_matchActive" showDvar { "1" }) \
+	OPTIONS_SECTION_LIT(222, 0, 70, 35, "@COD2X_XRAY", "options_interface_teammates"; "options_interface_teammates_match"; "options_interface_teammates_settings"; "options_interface_teammates_spectator"; "options_interface_teammates_demo")
 
 #define OPTIONS_TABS_GRAPHICS \
 	OPTIONS_SECTION_BUTTON(0, 60, 30, "@COD2X_DISPLAY", options_graphics_display, "options_graphics_display") \
@@ -617,11 +619,11 @@
 	OPTIONS_DISABLED_HOVER(pY, pDvar, pDescription, pReason, dvarTest pTest showDvar { pValues })
 // An x-ray color, empty = the color of the team: the box shows the real color of the team then, with the text "Team Color"; while
 // it is set, the reset button (ownerdraw 505) is a button "Use Team Color" in the place of the text, not the arrow. Both are
-// parts of the ownerdraw items: an item has only one dvarTest, it is used to gray the row out. The button ends where the
-// lines of the headings end (300); a longer text of a language is drawn smaller.
-#define OPTIONS_XRAY_COLOR_DIM_NOT(pY, pText, pDvar, pDescription, pTest, pValues, pReason) \
-	OPTIONS_LABEL(pY, pText, dvarTest pTest disableDvar { pValues }) \
-	OPTIONS_COLOR_HOVER(pY, pDvar, pDescription, dvarTest pTest disableDvar { pValues }) \
+// parts of the ownerdraw items. The button ends where the lines of the headings end (300); a longer text of a language is
+// drawn smaller.
+#define OPTIONS_XRAY_COLOR(pY, pText, pDvar, pDescription) \
+	OPTIONS_LABEL(pY, pText, OPTIONS_NO_KEYWORDS) \
+	OPTIONS_COLOR_HOVER(pY, pDvar, pDescription, OPTIONS_NO_KEYWORDS) \
 	itemDef \
 	{ \
 		name options_color_box \
@@ -634,8 +636,6 @@
 		textscale OPTIONS_TEXT_SCALE \
 		textaligny 10 \
 		visible 1 \
-		dvarTest pTest \
-		disableDvar { pValues } \
 		decoration \
 	} \
 	itemDef \
@@ -653,11 +653,8 @@
 		backcolor OPTIONS_TAB_BACKCOLOR \
 		bordercolor OPTIONS_TAB_BORDERCOLOR \
 		visible 1 \
-		dvarTest pTest \
-		disableDvar { pValues } \
 		decoration \
-	} \
-	OPTIONS_DISABLED_HOVER(pY, pDvar, pDescription, pReason, dvarTest pTest showDvar { pValues })
+	}
 // Two colors of two cvars (one reset button each), disabled while pTest does not have one of pValues
 #define OPTIONS_COLOR2_DIM(pY, pText, pDvar1, pDvar2, pDescription, pTest, pValues, pReason) \
 	OPTIONS_LABEL(pY, pText, dvarTest pTest enableDvar { pValues }) \

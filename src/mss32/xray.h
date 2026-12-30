@@ -10,7 +10,8 @@ enum xrayViewer_e {
     XRAY_VIEWER_NONE,           // not in game
     XRAY_VIEWER_PLAYER,         // playing player
     XRAY_VIEWER_DEAD,           // dead player in the spectator session, following teammates
-    XRAY_VIEWER_SPECTATOR,      // real spectator (team spectator) or demo playback
+    XRAY_VIEWER_SPECTATOR,      // real spectator (team spectator)
+    XRAY_VIEWER_DEMO,           // demo playback, watched like a spectator with its own settings
 };
 
 extern xrayViewer_e xray_viewer;

@@ -34,7 +34,9 @@
 // Styles of cg_xray: 0 = off, 1 = players drawn through walls, 2 = chams, 3 = outline, 4 = glow
 // Styles of the states (cg_xraySpectator / Dead): 0 = none, 1 = outline, 2 = glow. Playing players never have x-ray (like CS:GO), only cg_xray.
 dvar_t* cg_xray;                    // global override, all players in every state (sv_cheats, demo playback, debug build), 0 = the style of the state
-dvar_t* cg_xraySpectator;           // real spectators and demo playback, all players (like spec_show_xray in CS:GO, the server can control it)
+dvar_t* cg_xraySpectator;           // real spectators, all players (like spec_show_xray in CS:GO, the server can control it)
+dvar_t* cg_xrayDemo;                // demo playback, all players of the demo
+dvar_t* cg_xrayVisibleDemo;         // the same as cg_xrayVisibleSpectator in demo playback
 dvar_t* cg_xrayDead;                // dead players in the spectator session, only teammates
 dvar_t* cg_xrayDeadMatch;           // the same while a match runs on the server (cgame_matchActive)
 dvar_t* cg_xrayVisibleSpectator;    // cg_xrayVisibleSpectator / Dead - outline / glow also around the visible parts of players (also players
@@ -228,7 +230,7 @@ void xray_frame() {
     // States: 1 = outline, 2 = glow
     static const int stateModes[] = { 0, XRAY_OUTLINE, XRAY_GLOW };
 
-    // Who is watching: a real spectator (demo playback is watched like a spectator), a dead player in the spectator session (following teammates)
+    // Who is watching: a real spectator, a demo (watched like a spectator, with its own settings), a dead player in the spectator session (following teammates)
     // or a playing player
     xray_viewer = XRAY_VIEWER_NONE;
     xray_mode = 0;
@@ -242,7 +244,9 @@ void xray_frame() {
         int team = clientInfo[cg.clientNum].team;
         // Spectating = following somebody else or flying free; a playing player is never a spectator, even if his client info still says so
         bool spectating = cg.snap->ps.clientNum != cg.clientNum || (cg.snap->ps.pm_flags & PMF_SPECTATING);
-        if (demo_isPlaying || (team == TEAM_SPECTATOR && spectating))
+        if (demo_isPlaying)
+            xray_viewer = XRAY_VIEWER_DEMO;
+        else if (team == TEAM_SPECTATOR && spectating)
             xray_viewer = XRAY_VIEWER_SPECTATOR;
         else if (spectating)
             xray_viewer = XRAY_VIEWER_DEAD;
@@ -258,6 +262,9 @@ void xray_frame() {
         if (xray_viewer == XRAY_VIEWER_SPECTATOR) {
             style = cg_xraySpectator;
             visible = cg_xrayVisibleSpectator;
+        } else if (xray_viewer == XRAY_VIEWER_DEMO) {
+            style = cg_xrayDemo;
+            visible = cg_xrayVisibleDemo;
         } else if (xray_viewer == XRAY_VIEWER_DEAD) {
             style = cgame_matchActive ? cg_xrayDeadMatch : cg_xrayDead;
             visible = cgame_matchActive ? cg_xrayVisibleDeadMatch : cg_xrayVisibleDead;
@@ -363,20 +370,21 @@ void xray_unload() {
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void xray_init() {
     enum dvarFlags_e flags = (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET);  // not saved to the config
-    // The x-ray of a dead player is a setting of the Options (Interface - Teammates), saved to the config. The spectator ones
-    // are not saved: they are meant for the streamer mode.
-    enum dvarFlags_e deadFlags = (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET);
+    // The x-ray of a dead player, of a spectator and of a demo are settings of the Options (Interface - X-ray), saved to the config
+    enum dvarFlags_e savedFlags = (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET);
 
     // Styles of cg_xray: 0 = off, 1 = players drawn through walls, 2 = chams, 3 = outline, 4 = glow
     cg_xray =                   Dvar_RegisterInt("cg_xray", 0, 0, 4, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET | XRAY_CHEAT_FLAG));
     // Styles of the states: 0 = none, 1 = outline, 2 = glow (playing players have no x-ray)
-    cg_xraySpectator =          Dvar_RegisterInt("cg_xraySpectator", 2, 0, 2, flags);
-    cg_xrayDead =               Dvar_RegisterInt("cg_xrayDead", 0, 0, 2, deadFlags);    // off: a public server has many players
-    cg_xrayDeadMatch =          Dvar_RegisterInt("cg_xrayDeadMatch", 2, 0, 2, deadFlags);
+    cg_xraySpectator =          Dvar_RegisterInt("cg_xraySpectator", 2, 0, 2, savedFlags);
+    cg_xrayDemo =               Dvar_RegisterInt("cg_xrayDemo", 2, 0, 2, savedFlags);
+    cg_xrayDead =               Dvar_RegisterInt("cg_xrayDead", 0, 0, 2, savedFlags);    // off: a public server has many players
+    cg_xrayDeadMatch =          Dvar_RegisterInt("cg_xrayDeadMatch", 2, 0, 2, savedFlags);
     // Outline / glow also around the visible parts of players (players in sight too), 0 = only around the hidden parts
-    cg_xrayVisibleSpectator =   Dvar_RegisterBool("cg_xrayVisibleSpectator", false, flags);
-    cg_xrayVisibleDead =        Dvar_RegisterBool("cg_xrayVisibleDead", false, deadFlags);
-    cg_xrayVisibleDeadMatch =   Dvar_RegisterBool("cg_xrayVisibleDeadMatch", false, deadFlags);
+    cg_xrayVisibleSpectator =   Dvar_RegisterBool("cg_xrayVisibleSpectator", false, savedFlags);
+    cg_xrayVisibleDemo =        Dvar_RegisterBool("cg_xrayVisibleDemo", false, savedFlags);
+    cg_xrayVisibleDead =        Dvar_RegisterBool("cg_xrayVisibleDead", false, savedFlags);
+    cg_xrayVisibleDeadMatch =   Dvar_RegisterBool("cg_xrayVisibleDeadMatch", false, savedFlags);
     // X-ray and head info of hidden players fade near the screen center: radius in the 640x480 virtual space (0 = off), alpha at the center
     cg_xrayCenterFadeRadius =   Dvar_RegisterFloat("cg_xrayCenterFadeRadius", 80.0f, 0.0f, 320.0f, flags);
     cg_xrayCenterFadeAlpha =    Dvar_RegisterFloat("cg_xrayCenterFadeAlpha", 0.15f, 0.0f, 1.0f, flags);
@@ -385,9 +393,9 @@ void xray_init() {
     cg_xrayOutlineWidth =       Dvar_RegisterFloat("cg_xrayOutlineWidth", 1.5f, 0.5f, 4.0f, flags);
     cg_xrayGlowIntensity =      Dvar_RegisterFloat("cg_xrayGlowIntensity", 1.0f, 0.0f, 4.0f, flags);
     cg_xrayGlowCoreIntensity =  Dvar_RegisterFloat("cg_xrayGlowCoreIntensity", 0.5f, 0.0f, 2.0f, flags);
-    // The colors are a setting of the Options too (Interface - Teammates), saved
-    cg_xrayColorAllies =        Dvar_RegisterString("cg_xrayColorAllies", "", deadFlags);
-    cg_xrayColorAxis =          Dvar_RegisterString("cg_xrayColorAxis", "", deadFlags);
+    // The colors are a setting of the Options too (Interface - X-ray), saved
+    cg_xrayColorAllies =        Dvar_RegisterString("cg_xrayColorAllies", "", savedFlags);
+    cg_xrayColorAxis =          Dvar_RegisterString("cg_xrayColorAxis", "", savedFlags);
     // Health fill: the inside of a hurt player is filled from the bottom up to its health (CoD2x servers send the health of all players)
     cg_xrayHealth =             Dvar_RegisterBool("cg_xrayHealth", true, flags);
     cg_xrayHealthColor =        Dvar_RegisterString("cg_xrayHealthColor", "", flags);
