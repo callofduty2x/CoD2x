@@ -34,6 +34,7 @@ folder unless it is set with +set fs_homepath. Case 2 sets fs_homepath on both.
  12. The CoD2x update of the library (Linux only): a new libCoD2x.so of the master server is not installed into a
      read-only game folder and the server keeps running; in a writable one it replaces the library, the old one
      is kept as a backup, and the server starts with it
+ 13. Test versions (zpam902_test1.iwd): installed like a release, newer than zpam901 and older than zpam902
 
 Needs a debug build (sv_updateUrl; on Windows also the pipe): make build_linux / make build_win
 
@@ -824,8 +825,37 @@ def case_library(master):
         shutil.copy(LIB, lib)
 
 
+def case_test_versions(master):
+    """13. Test versions (zpam902_test1.iwd)"""
+    put("zpam901.iwd", GAME_MAIN)
+    put("zpam_maps_v91.iwd", GAME_MAIN)
+    master.manifest(["zpam902_test1.iwd", "zpam_maps_v91.iwd"])
+    s = Server("server", master)
+    result = s.wait_check()
+    check("Installed zpam902_test1.iwd" in result, "a test version is installed - %s" % result)
+    s.load_map()
+    check_loaded(s, ["base/zpam902_test1.iwd", "base/zpam_maps_v91.iwd"], "it is newer than zpam901")
+
+    for name, text in (("zpam902_test2.iwd", "the second test version is newer than the first one"),
+                       ("zpam902_test10.iwd", "the numbers are compared, not the texts"),
+                       ("zpam902.iwd", "the release is newer than its test versions"),
+                       ("zpam903_test1.iwd", "a test version of the next release is newer than the release")):
+        master.manifest([name, "zpam_maps_v91.iwd"])
+        result = s.check_again()
+        check("Installed " + name in result, "%s is installed - %s" % (name, result))
+        s.load_map()
+        check_loaded(s, ["base/" + name, "base/zpam_maps_v91.iwd"], text)
+        s.check_again()
+        check(master.checks[-1].get("zpam") == name, "the next check tells the master server this version: %s" % master.checks[-1].get("zpam"))
+
+    master.manifest(["zpam902.iwd", "zpam_maps_v91.iwd"], ["zpam903_test1.iwd"])
+    s.check_again()
+    s.load_map()
+    check_loaded(s, ["base/zpam902.iwd", "base/zpam_maps_v91.iwd"], "a blocked test version is not loaded")
+
+
 CASES = [case_game_folder, case_home, case_hosting, case_read_only, case_wrong_content, case_two_homes, case_shared_folder,
-         case_block, case_empty_server, case_master_fails, case_install_dvar, case_library]
+         case_block, case_empty_server, case_master_fails, case_install_dvar, case_library, case_test_versions]
 
 
 def main():
@@ -843,7 +873,8 @@ def main():
 
     build_game_folder()
     os.makedirs(RESULTS)
-    for name in ("zpam900.iwd", "zpam901.iwd", "zpam902.iwd", "zpam903.iwd", "zpam_maps_v91.iwd", "zpam_maps_v92.iwd"):
+    for name in ("zpam900.iwd", "zpam901.iwd", "zpam902.iwd", "zpam903.iwd", "zpam_maps_v91.iwd", "zpam_maps_v92.iwd",
+                 "zpam902_test1.iwd", "zpam902_test2.iwd", "zpam902_test10.iwd", "zpam903_test1.iwd"):
         make_iwd(name)
     make_iwd("zpam902.iwd", "other")
     master = Master(WWW)
