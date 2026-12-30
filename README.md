@@ -107,7 +107,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - Server browser: search field, whole server names, bots counted separately (`8 (12) / 64`), up to 32 LAN servers
 - Main menu: CoD2x announcements and events, release notes of all versions, language selection, music with its own volume (`snd_volumeMainMenu`)
 - The main menu is always the one of CoD2x - a mod can not replace it
-- Menu cursor moves by real pixels; edit fields work like in Windows (insert mode, click to place the cursor)
+- Menu cursor has the precision of a pixel and moves the same in fullscreen and in a window (speed `m_menuSensitivity`, 1 = original), in a window the cursor of Windows takes over at the border (`m_useDesktopCursor 1` = the menu cursor follows the cursor of Windows like before); the view does not turn after a menu is closed (raw input in a window); edit fields work like in Windows (insert mode, click to place the cursor)
 
 ### HUD and players
 - New text codes for names and chat: dark, light and deep colors (`$1`, `&1`, `@1`), rainbow, bold, background - all shown in Options - Game - Player Name
@@ -248,6 +248,8 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `m_rinput` - Raw mouse input: 0 = off, 1 = own thread, 2 = inside the game. (saved)
 - `m_rinput_hz` - Current refresh rate of the mouse (read only).
 - `m_rinput_hz_max` - Highest measured refresh rate of the mouse (read only).
+- `m_menuSensitivity` - Speed of the menu cursor, 1 = original. (saved)
+- `m_useDesktopCursor` - Menu cursor of a windowed game: 0 = moved by the mouse like in fullscreen, 1 = the cursor of the desktop (speed and acceleration of Windows). (saved)
 - `sensitivity_scope` - Multiplier of the sensitivity in a zoomed scope, 1 = original. (saved)
 - `sensitivity_MG` - Multiplier of the sensitivity on a machine gun, 1 = original. (saved)
 ```

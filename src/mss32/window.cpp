@@ -43,7 +43,10 @@
 #define win_wheelRool               (*((UINT*)0x00d7712c))
 
 dvar_t* m_debug;
-dvar_t* m_enable = NULL;    // 1 = allow moving ingame and menu mouse cursor; 0 = bypass mouse movement, but still process the system cursor and mouse events
+static dvar_t* m_menuSensitivity = NULL;   // speed of the menu cursor (fullscreen and window), 1 = original
+static dvar_t* m_useDesktopCursor = NULL;  // menu cursor of a windowed game: 0 = moved by the steps of the mouse like in fullscreen, 1 = the cursor of Windows
+static dvar_t* ui_desktopCursor = NULL; // set by the game: the menu cursor is the cursor of Windows now (window and m_useDesktopCursor 1)
+dvar_t* m_enable = NULL;   // 1 = allow moving ingame and menu mouse cursor; 0 = bypass mouse movement, but still process the system cursor and mouse events
 
 int minWidth = 0;
 int minHeight = 0;
@@ -56,6 +59,7 @@ static int window_lastHeight = 0;
 #define WINDOW_STYLE                (WS_CAPTION | WS_SYSMENU | WS_OVERLAPPEDWINDOW)
 
 bool in_menu_last = true;
+static bool window_desktopCursorLast = false;  // the menu cursor was the cursor of Windows in the last frame (ui_desktopCursor)
 int window_clientStateLast = -1;
 
 
@@ -135,6 +139,257 @@ static void window_drawMenuCursor(float x, float y, float w, float h, float* col
 }
 
 
+// Handing the cursor over between Windows and the menu of a windowed game takes two steps with a pause between them.
+// The cursor of Windows is at the center of the window while the game has the mouse, and Windows does not change the
+// place and the visibility of its cursor on the screen at the same moment: moved and shown (or hidden and moved) in one
+// frame, the cursor was sometimes seen in the center of the window for a moment.
+//   - capturing: the cursor is hidden where it entered, the menu cursor follows it, after the pause it is moved to the center
+//   - releasing: the hidden cursor is moved out of the window, after the pause it is shown
+enum {
+    WINDOW_MENU_CURSOR_NONE,
+    WINDOW_MENU_CURSOR_CAPTURING,
+    WINDOW_MENU_CURSOR_RELEASING,
+};
+#define WINDOW_MENU_CURSOR_STEP_MS 16   // GetTickCount: 16 - 32 ms
+static int window_menuCursorStep = WINDOW_MENU_CURSOR_NONE;
+static DWORD window_menuCursorStepTime = 0;
+
+// The steps the captured mouse made since the last frame: the way of the cursor of Windows from the center of the window
+// (cursorPoint is where it is now), or the steps of the raw input. The cursor is put back to the center.
+static void window_readMouseOffset(POINT cursorPoint, int32_t* x_offset, int32_t* y_offset) {
+    *x_offset = (cursorPoint.x - mouse_center_x);
+    *y_offset = (cursorPoint.y - mouse_center_y);
+
+    // When raw input is enabled, use the raw input offsets
+    if (rinput_isEnabled())
+    {
+        long rawX, rawY;
+        rinput_getLastOffset(&rawX, &rawY);
+        *x_offset = rawX;
+        *y_offset = rawY;
+    }
+
+    SetCursorPos(mouse_center_x, mouse_center_y);
+
+    if (m_debug->value.boolean && (*x_offset != 0 || *y_offset != 0))
+        Com_Printf("Mouse move offset: (%d %d) (source: %s)\n", *x_offset, *y_offset, rinput_isEnabled() ? "rinput" : "system");
+}
+
+// Throws away the steps of the raw input that were collected while the game did not use them (rinput collects them
+// until they are read)
+static void window_discardMouseOffset() {
+    long rawX, rawY;
+    if (rinput_isEnabled())
+        rinput_getLastOffset(&rawX, &rawY);
+}
+
+/** The menu cursor (640x480 units with fractions), the middle of the screen for a cursor that left the window. */
+static void window_getMenuCursorInside(float* x, float* y) {
+    window_getMenuCursor(x, y);
+    if (*x < 0.0f || *x > 640.0f || *y < 0.0f || *y > 480.0f) {
+        *x = 320.0f;
+        *y = 240.0f;
+    }
+}
+
+/** Keeps the menu cursor in the 640x480 screen. */
+static void window_clampMenuCursor(float* x, float* y) {
+    if (*x < 0.0f) *x = 0.0f;
+    else if (*x > 640.0f) *x = 640.0f;
+    if (*y < 0.0f) *y = 0.0f;
+    else if (*y > 480.0f) *y = 480.0f;
+}
+
+/**
+ * Menu of a windowed game with m_useDesktopCursor 1: the menu cursor is the cursor of Windows (its speed and
+ * acceleration) translated to the menu.
+ * cursorClient is the cursor of Windows in the window (width x height). placeCursor: the menu was opened or closed, or
+ * the cvar was changed - the game had the cursor of Windows in the center of the window, it is put where the menu cursor is.
+ */
+static void window_moveMenuCursorByDesktop(POINT cursorClient, int width, int height, bool placeCursor) {
+
+    window_menuCursorStep = WINDOW_MENU_CURSOR_NONE;
+
+    // The steps of the raw input are not used here: left for the game, they turned the view by the way of the mouse
+    // in the menu when the menu was closed (m_rinput 1 in a window)
+    window_discardMouseOffset();
+
+    if (placeCursor) {
+        // The cursor of the system is moved only by the game the player is in, a game in the background moved it
+        // from the application he works in when a menu was opened or closed
+        if (GetForegroundWindow() != win_hwnd)
+            return;
+
+        float menuX, menuY;
+        window_getMenuCursorInside(&menuX, &menuY);
+        POINT cursor = { (LONG)(menuX * width / 640.0f), (LONG)(menuY * height / 480.0f) };
+        ClientToScreen(win_hwnd, &cursor);
+        SetCursorPos(cursor.x, cursor.y);
+        return;
+    }
+
+    // Check if rect has some size (might return 0 if the window is minimized)
+    if (width <= 0 || height <= 0) {
+        Mouse_DeactivateIngameCursor();
+        return;
+    }
+
+    // Scale the cursor position to the game window resolution
+    // So if width is 1280 and cursor is at 1280, it will be 640 in 640x480 resolution (with fractions: the pixel)
+    float newMenuX = cursorClient.x * 640.0f / width;
+    float newMenuY = cursorClient.y * 480.0f / height;
+
+    // The cursor of Windows is hidden over the window and shown outside of it
+    bool isInsideWindow = newMenuX >= 0.0f && newMenuX <= 640.0f && newMenuY >= 0.0f && newMenuY <= 480.0f;
+    if (isInsideWindow && !mouse_ingameMouseActive) {
+        Mouse_ActivateIngameCursor();
+        mouse_ingameMouseActive = 1;
+        if (m_debug->value.boolean)
+            Com_Printf("Hiding system cursor\n");
+    }
+    else if (!isInsideWindow && mouse_ingameMouseActive) {
+        Mouse_DeactivateIngameCursor();
+        if (m_debug->value.boolean)
+            Com_Printf("Show system cursor\n");
+    }
+
+    bool isCloseToWindow = newMenuX >= -20.0f && newMenuX <= 660.0f && newMenuY >= -20.0f && newMenuY <= 500.0f;
+    if (m_debug->value.boolean && (menu_cursorX != (int)newMenuX || menu_cursorY != (int)newMenuY) && isCloseToWindow) {
+        Com_Printf("New menu cursor: (%.2f %.2f) (source: system)\n", newMenuX, newMenuY);
+    }
+
+    Mouse_SetMenuCursorPos(newMenuX, newMenuY);
+}
+
+/**
+ * Menu of a windowed game: the mouse is captured by the game like in fullscreen and the menu cursor is moved by the steps
+ * of the mouse, so it moves the same as in fullscreen (same speed, raw input). The cursor of Windows takes over when the
+ * menu cursor leaves the window, and the game captures the mouse again when the cursor of Windows enters the window.
+ * cursorPoint is the cursor of Windows on the screen, cursorRelativePoint in the window (width x height).
+ * desktopCursorChanged: m_useDesktopCursor was turned off in this frame.
+ */
+static void window_moveMenuCursorByMouse(POINT cursorPoint, POINT cursorRelativePoint, int width, int height, bool desktopCursorChanged) {
+
+    // Check if rect has some size (might return 0 if the window is minimized)
+    if (width <= 0 || height <= 0) {
+        Mouse_DeactivateIngameCursor();
+        return;
+    }
+
+    bool isActive = mouse_windowIsActive && GetForegroundWindow() == win_hwnd;
+
+    // m_useDesktopCursor was turned off: the hidden cursor of Windows is on its row, the way from the center of the
+    // window to it is not a move of the mouse. The menu cursor stays where it is.
+    if (desktopCursorChanged && mouse_ingameMouseActive && isActive) {
+        window_menuCursorStep = WINDOW_MENU_CURSOR_NONE;
+        SetCursorPos(mouse_center_x, mouse_center_y);
+        window_discardMouseOffset();
+        return;
+    }
+
+    // The cursor of Windows is used: the game takes the mouse when it is over the game (not over a window that
+    // covers it). Not for a game in the background - a click activates it first.
+    bool isInsideWindow = cursorRelativePoint.x >= 0 && cursorRelativePoint.x < width && cursorRelativePoint.y >= 0 && cursorRelativePoint.y < height;
+    // The place of the cursor of Windows in the menu (the middle of its pixel)
+    float systemMenuX = (cursorRelativePoint.x + 0.5f) * 640.0f / width;
+    float systemMenuY = (cursorRelativePoint.y + 0.5f) * 480.0f / height;
+
+    if (!mouse_ingameMouseActive) {
+        window_menuCursorStep = WINDOW_MENU_CURSOR_NONE;
+        window_discardMouseOffset(); // the cursor of Windows is used, not the steps of the mouse
+        if (!isActive || !isInsideWindow || WindowFromPoint(cursorPoint) != win_hwnd)
+            return;
+
+        // The cursor of Windows is hidden where it is and moved to the center of the window later
+        // (WINDOW_MENU_CURSOR_CAPTURING), the menu cursor starts where it entered
+        Mouse_ActivateIngameCursor(); // capture the mouse, hide system cursor
+        mouse_ingameMouseActive = 1;
+        window_menuCursorStep = WINDOW_MENU_CURSOR_CAPTURING;
+        window_menuCursorStepTime = GetTickCount();
+
+        if (m_debug->value.boolean)
+            Com_Printf("Menu cursor captured at (%.2f %.2f)\n", systemMenuX, systemMenuY);
+        Mouse_SetMenuCursorPos(systemMenuX, systemMenuY);
+        return;
+    }
+
+    // The game lost the focus: the cursor of Windows is shown where it is (it is not moved, the player is in
+    // another application)
+    if (!isActive) {
+        window_menuCursorStep = WINDOW_MENU_CURSOR_NONE;
+        Mouse_DeactivateIngameCursor();
+        return;
+    }
+
+    bool stepDone = GetTickCount() - window_menuCursorStepTime >= WINDOW_MENU_CURSOR_STEP_MS;
+
+    // The cursor of Windows was hidden a moment ago: the menu cursor follows it until it can be moved to the center
+    if (window_menuCursorStep == WINDOW_MENU_CURSOR_CAPTURING) {
+        if (!isInsideWindow) { // left the window again
+            window_menuCursorStep = WINDOW_MENU_CURSOR_NONE;
+            Mouse_DeactivateIngameCursor();
+            Mouse_SetMenuCursorPos(-100.0f, -100.0f);
+            return;
+        }
+        Mouse_SetMenuCursorPos(systemMenuX, systemMenuY);
+        if (stepDone) {
+            window_menuCursorStep = WINDOW_MENU_CURSOR_NONE;
+            SetCursorPos(mouse_center_x, mouse_center_y);
+        }
+        // The steps of the mouse from the time the cursor of Windows was used are not a move of the menu cursor
+        window_discardMouseOffset();
+        return;
+    }
+
+    // The cursor of Windows was moved out of the window a moment ago: now it is shown
+    if (window_menuCursorStep == WINDOW_MENU_CURSOR_RELEASING) {
+        if (stepDone) {
+            window_menuCursorStep = WINDOW_MENU_CURSOR_NONE;
+            Mouse_DeactivateIngameCursor(); // release the mouse, show system cursor
+        }
+        return;
+    }
+
+    int32_t x_offset, y_offset;
+    window_readMouseOffset(cursorPoint, &x_offset, &y_offset);
+
+    // A menu opened while the game had the mouse (from the game): a menu cursor that left the window before starts
+    // in the middle
+    float menuX, menuY;
+    window_getMenuCursorInside(&menuX, &menuY);
+    float newMenuX = menuX + x_offset * m_menuSensitivity->value.decimal;
+    float newMenuY = menuY + y_offset * m_menuSensitivity->value.decimal;
+
+    // The menu cursor left the window: the cursor of Windows is put at that place outside of the window
+    if (newMenuX < 0.0f || newMenuX > 640.0f || newMenuY < 0.0f || newMenuY > 480.0f) {
+        POINT outside = { (LONG)floorf(newMenuX * width / 640.0f), (LONG)floorf(newMenuY * height / 480.0f) };
+        if (newMenuX < 0.0f && outside.x > -1) outside.x = -1;
+        else if (newMenuX > 640.0f && outside.x < width) outside.x = width;
+        if (newMenuY < 0.0f && outside.y > -1) outside.y = -1;
+        else if (newMenuY > 480.0f && outside.y < height) outside.y = height;
+        ClientToScreen(win_hwnd, &outside);
+
+        // Only if there is a screen: at the edge of the desktop the menu cursor stays in the window
+        if (MonitorFromPoint(outside, MONITOR_DEFAULTTONULL)) {
+            // Moved while it is hidden and shown later (WINDOW_MENU_CURSOR_RELEASING)
+            SetCursorPos(outside.x, outside.y);
+            window_menuCursorStep = WINDOW_MENU_CURSOR_RELEASING;
+            window_menuCursorStepTime = GetTickCount();
+            if (m_debug->value.boolean)
+                Com_Printf("Menu cursor released at (%.2f %.2f)\n", newMenuX, newMenuY);
+
+            // Out of the menus: nothing is hovered and the menu cursor is not drawn at the edge
+            Mouse_SetMenuCursorPos(newMenuX < 0.0f ? -100.0f : newMenuX > 640.0f ? 740.0f : newMenuX,
+                                   newMenuY < 0.0f ? -100.0f : newMenuY > 480.0f ? 580.0f : newMenuY);
+            return;
+        }
+
+        window_clampMenuCursor(&newMenuX, &newMenuY);
+    }
+
+    Mouse_SetMenuCursorPos(newMenuX, newMenuY);
+}
+
 void Mouse_ProcessMovement() {
 
     POINT cursorPoint;
@@ -152,69 +407,38 @@ void Mouse_ProcessMovement() {
     bool menu_changed = in_menu != in_menu_last;
     in_menu_last = in_menu;
 
-    // Windowed menu
+    // For the options menu: the menu cursor is the cursor of Windows now, the row of m_menuSensitivity is disabled
+    bool desktopCursor = !r_fullscreen->value.boolean && m_useDesktopCursor->value.boolean;
+    if (ui_desktopCursor->value.boolean != desktopCursor)
+        Dvar_SetBool(ui_desktopCursor, desktopCursor);
+
+    // m_useDesktopCursor was changed (in the options, with the menu cursor on its row): the cursor of Windows is not
+    // where the other way expects it
+    bool desktopCursorChanged = desktopCursor != window_desktopCursorLast;
+    window_desktopCursorLast = desktopCursor;
+
+    // Menu of a windowed game: by the cursor of Windows, or by the steps of the captured mouse
     if (in_menu && !r_fullscreen->value.boolean) {
-
-        if (menu_changed) {
-            // The cursor of the system is moved only by the game the player is in, a game in the background moved it
-            // from the application he works in when a menu was opened or closed
-            if (GetForegroundWindow() != win_hwnd)
-                return;
-
-            // Set cursor position to top left corner of the window
-            cursorPoint.x -= cursorRelativePoint.x;
-            cursorPoint.y -= cursorRelativePoint.y;
-            // If the cursor is outside the window, set it to the center
-            if (menu_cursorX < 0 || menu_cursorX > 640 || menu_cursorY < 0 || menu_cursorY > 480) {
-                menu_cursorX = 320;
-                menu_cursorY = 240;
-            }
-            // Get last menu cursor and translate it to monitor coordinates
-            float menuX, menuY;
-            window_getMenuCursor(&menuX, &menuY);
-            cursorPoint.x += clientRect.left + (int)(menuX * (clientRect.right - clientRect.left) / 640.0f);
-            cursorPoint.y += clientRect.top + (int)(menuY * (clientRect.bottom - clientRect.top) / 480.0f);
-
-            SetCursorPos(cursorPoint.x, cursorPoint.y);
-            return;
-        }
-
-        // Check if rect has some size (might return 0 if the window is minimized)
-        if (clientRect.right - clientRect.left <= 0 || clientRect.bottom - clientRect.top <= 0) {
-            Mouse_DeactivateIngameCursor();
-            return;
-        }
-
-        // Scale the cursor position to the game window resolution
-        // So if width is 1280 and cursor is at 1280, it will be 640 in 640x480 resolution (with fractions: the pixel)
-        float newMenuX = cursorRelativePoint.x * 640.0f / (clientRect.right - clientRect.left);
-        float newMenuY = cursorRelativePoint.y * 480.0f / (clientRect.bottom - clientRect.top);
-
-        // Cursor is outside window
-        bool isInsideWindow = newMenuX >= 0.0f && newMenuX <= 640.0f && newMenuY >= 0.0f && newMenuY <= 480.0f;
-        if (isInsideWindow && !mouse_ingameMouseActive) {
-            Mouse_ActivateIngameCursor(); // activate ingame cursor, hide system cursor
-            mouse_ingameMouseActive = 1;
-            if (m_debug->value.boolean)
-                Com_Printf("Hiding system cursor\n");
-        }
-        else if (!isInsideWindow && mouse_ingameMouseActive) {
-            Mouse_DeactivateIngameCursor(); // deactivate ingame cursor, show system cursor
-            mouse_ingameMouseActive = 0;
-            if (m_debug->value.boolean)
-                Com_Printf("Show system cursor\n");
-        }
-
-        bool isCloseToWindow = newMenuX >= -20.0f && newMenuX <= 660.0f && newMenuY >= -20.0f && newMenuY <= 500.0f;
-        if (m_debug->value.boolean && (menu_cursorX != (int)newMenuX || menu_cursorY != (int)newMenuY) && isCloseToWindow) {
-            Com_Printf("New menu cursor: (%.2f %.2f) (source: system)\n", newMenuX, newMenuY);
-        }
-
-        Mouse_SetMenuCursorPos(newMenuX, newMenuY);
-
+        int width = clientRect.right - clientRect.left;
+        int height = clientRect.bottom - clientRect.top;
+        if (desktopCursor)
+            window_moveMenuCursorByDesktop(cursorRelativePoint, width, height, menu_changed || desktopCursorChanged);
+        else
+            window_moveMenuCursorByMouse(cursorPoint, cursorRelativePoint, width, height, desktopCursorChanged);
 
     // Fullscreen menu or windowed game, use centering offset method
     } else {
+
+        // The menu was closed while its cursor was handed over (windowed menu): the cursor of Windows is not in the
+        // center of the window yet, the way to it is not a move of the mouse
+        if (window_menuCursorStep != WINDOW_MENU_CURSOR_NONE) {
+            window_menuCursorStep = WINDOW_MENU_CURSOR_NONE;
+            if (mouse_ingameMouseActive) {
+                SetCursorPos(mouse_center_x, mouse_center_y);
+                window_discardMouseOffset();
+                return;
+            }
+        }
 
         // Menu has been opened or closed
         if (menu_changed) {
@@ -224,6 +448,11 @@ void Mouse_ProcessMovement() {
                 cursorPoint.y = mouse_center_y;
             }
         }
+
+        // The game does not have the mouse (the cursor of Windows is used): the steps of the raw input are not a move
+        // of the view, kept they turned it when the game took the mouse again
+        if (mouse_ingameMouseActive == 0)
+            window_discardMouseOffset();
 
         // If the window is not active, deactivate the ingame cursor if it's active
         if (!mouse_windowIsActive || GetForegroundWindow() != win_hwnd)
@@ -252,22 +481,8 @@ void Mouse_ProcessMovement() {
             return;
         }
 
-        int32_t x_offset = (cursorPoint.x - mouse_center_x);
-        int32_t y_offset = (cursorPoint.y - mouse_center_y);
-
-        // When raw input is enabled, use the raw input offsets
-        if (rinput_isEnabled())
-        {
-            long rawX, rawY;
-            rinput_getLastOffset(&rawX, &rawY);
-            x_offset = rawX;
-            y_offset = rawY;
-        }
-        
-        SetCursorPos(mouse_center_x, mouse_center_y);
-
-        if (m_debug->value.boolean && (x_offset != 0 || y_offset != 0))
-            Com_Printf("Mouse move offset: (%d %d) (source: %s)\n", x_offset, y_offset, rinput_isEnabled() ? "rinput" : "system");
+        int32_t x_offset, y_offset;
+        window_readMouseOffset(cursorPoint, &x_offset, &y_offset);
 
         // Mouse movement is bypassed
         if (!m_enable->value.boolean) {
@@ -276,20 +491,17 @@ void Mouse_ProcessMovement() {
 
         if (in_menu) {
 
-            // CoD2x: a step of the mouse moves the cursor by one real pixel (a fraction of the 640x480 units), like the
-            // cursor of Windows - vanilla moved it by one unit (2.5 pixels of a 1600 wide screen)
+            // A step of the mouse moves the cursor by one unit of the 640x480 screen like in vanilla (2.5 pixels of a
+            // 1600 wide screen): the same speed on every resolution, the one the players know.
+            // CoD2x: multiplied by m_menuSensitivity, the cursor keeps the fractions of a unit (a lower value moves it
+            // by less than a unit, down to a pixel).
             float menuX, menuY;
             window_getMenuCursor(&menuX, &menuY);
-            int width = clientRect.right - clientRect.left;
-            int height = clientRect.bottom - clientRect.top;
-            float newMenuX = menuX + (width > 0 ? x_offset * 640.0f / width : (float)x_offset);
-            float newMenuY = menuY + (height > 0 ? y_offset * 480.0f / height : (float)y_offset);
+            float newMenuX = menuX + x_offset * m_menuSensitivity->value.decimal;
+            float newMenuY = menuY + y_offset * m_menuSensitivity->value.decimal;
 
             // Make sure the cursor is inside the window
-            if (newMenuX < 0.0f) newMenuX = 0.0f;
-            else if (newMenuX > 640.0f) newMenuX = 640.0f;
-            if (newMenuY < 0.0f) newMenuY = 0.0f;
-            else if (newMenuY > 480.0f) newMenuY = 480.0f;
+            window_clampMenuCursor(&newMenuX, &newMenuY);
 
             Mouse_SetMenuCursorPos(newMenuX, newMenuY);
 
@@ -903,6 +1115,9 @@ void window_init() {
     
     m_enable = Dvar_RegisterBool("m_enable", true, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
     m_debug = Dvar_RegisterBool("m_debug", false, (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    m_menuSensitivity = Dvar_RegisterFloat("m_menuSensitivity", 1.0f, 0.1f, 10.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    m_useDesktopCursor = Dvar_RegisterBool("m_useDesktopCursor", false, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    ui_desktopCursor = Dvar_RegisterBool("ui_desktopCursor", false, (enum dvarFlags_e)0);
 
     #if DEBUG
     // Only the value of the command line is used (window_noFocusPatch), a change in the running game does nothing
