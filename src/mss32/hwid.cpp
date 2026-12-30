@@ -1056,16 +1056,21 @@ void hwid_preload()
 /** Called once at game start after common initialization. Used to initialize variables, cvars, etc. */
 void hwid_init()
 {
-    // The properties read by hwid_preload; without the thread (hot reload) or after an error they are read here
-    if (hwid_preloadHandle) {
-        WaitForSingleObject(hwid_preloadHandle, INFINITE);
-        CloseHandle(hwid_preloadHandle);
-        hwid_preloadHandle = NULL;
-    } else {
-        hwid_loadProperties();
-    }
+    // The properties are always read in the thread of hwid_preload, also after a retry: the main thread can already have COM
+    // in the other mode (STA, e.g. from an overlay), CoInitializeEx fails there every time with RPC_E_CHANGED_MODE
+    while (true) {
+        hwid_preload();     // does nothing if the thread of the game start was not waited for yet
+        if (hwid_preloadHandle) {
+            WaitForSingleObject(hwid_preloadHandle, INFINITE);
+            CloseHandle(hwid_preloadHandle);
+            hwid_preloadHandle = NULL;
+        } else {
+            hwid_loadProperties();  // the thread could not be created
+        }
 
-    for (; hwid_loadResult != S_OK; hwid_loadProperties()) {
+        if (hwid_loadResult == S_OK)
+            break;
+
         showErrorMessage("Fatal Error", "Error while generating HWID.\n\nUnable to load WMI properties.\nError: 0x%08X %s", hwid_loadResult, hwid_loadError);
         int result = MessageBoxA(NULL, 
             "Do you want to retry or exit?\n\nIf the problem persists, please restart your computer and try again.", 
