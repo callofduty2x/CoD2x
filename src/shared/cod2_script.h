@@ -240,6 +240,10 @@ inline int Scr_GetFunctionHandle(const char* scriptName, const char* labelName, 
 
 
 
+// Longest string of a script. The memory of the scripts has blocks of up to 65535 bytes, a longer string stops the
+// server with the error "failed memory allocation for script usage" (MT_GetSize): 4 bytes are the header, 1 is the '\0'
+#define SCR_STRING_MAX 65530
+
 // Adds an undefined value to the stack, used when returning values back to GSC script
 inline void Scr_AddUndefined(void)
 {

@@ -219,9 +219,29 @@ void GScr_LoadGameTypeScript() {
 	}
 }
 
+// Counts the script programs, a new one is loaded with every map
+static int gsc_scriptId = 0;
+
+/** Id of the running script program. Keep it with a function of the script that is called later (a web response). */
+int gsc_getScriptId() {
+	return gsc_scriptId;
+}
+
+/**
+ * True if a function of the script program with this id can be called. A function is only a position in the program: after
+ * a map change another function can be there. After a round restart (map_restart(true)) the program is the same.
+ */
+bool gsc_isCallbackValid(int scriptId) {
+	return scriptId == gsc_scriptId && Scr_IsSystemActive();
+}
+
+
 // Called on map restart / fast restart (bComplete is 1), and for gsc map restart with persist variables (bComplete is 0)
 void Scr_ShutdownSystem(uint8_t sys, int bComplete) {
 	Com_Printf("Shutting down script system (complete: %d)\n", bComplete);
+
+	if (bComplete)
+		gsc_scriptId++;
 
 	gsc_scoreboard_onScriptShutdown(bComplete != 0);
 	gsc_context_menu_onScriptShutdown(bComplete != 0);

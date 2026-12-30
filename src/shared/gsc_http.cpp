@@ -5,6 +5,7 @@
 #include "cod2_script.h"
 #include "http_client.h"
 #include "server.h"
+#include "gsc.h"
 
 
 HttpClient* gsc_http_client = nullptr;
@@ -16,7 +17,8 @@ int gsc_http_pending_requests = 0;
  * The connection is closed after the response is received.
  * The request is asynchronous, the response is handled in the onDoneCallback or onErrorCallback
  *   onDoneCallback is called with (status, body, headers[])
- *   onErrorCallback is called with (error)
+ *   onErrorCallback is called with (error), also when the body or a header is too long for a script (SCR_STRING_MAX)
+ * After a map change the callbacks are not called, the functions of the previous map do not exist any more.
  * Headers needs to be separated by \r\n, e.g. "Content-Type: application/json\r\nAccept: application/json"
  * Example:
  * http_fetch("https://url.com/post", "POST", "{data: true}", "Header:Value\r\nHeader2:Value2", 5000, ::onDoneCallback, ::onErrorCallback)
@@ -44,12 +46,36 @@ void gsc_http_fetch() {
     // Increase pending requests count
     gsc_http_pending_requests++;
 
+	int scriptId = gsc_getScriptId();
+	std::string urlCopy = url; // the string of the script can be freed before the response
+
+	std::function<void(const std::string&)> onError = [onErrorCallback, scriptId, urlCopy](const std::string& error) {
+		if (onErrorCallback && gsc_isCallbackValid(scriptId))
+		{
+			Scr_AddString(error.substr(0, SCR_STRING_MAX).c_str());
+
+			// Run function that print test was OK
+			unsigned short thread_id = Scr_ExecThread((int)onErrorCallback, 1);
+			Scr_FreeThread(thread_id);
+		} else {
+			Com_Printf("HTTP error while fetching %s: %s\n", urlCopy.c_str(), error.c_str());
+		}
+	};
+
 	gsc_http_client->request(method, url, data, strlen(data), headers,
-		[onDoneCallback](const HttpClient::Response& res) {
+		[onDoneCallback, onError, scriptId](const HttpClient::Response& res) {
             gsc_http_pending_requests--;
 
+			size_t longest = res.body.size();
+			for (const auto& header : res.headers)
+				longest = std::max(longest, std::max(header.first.size(), header.second.size()));
+			if (longest > SCR_STRING_MAX) {
+				onError("Response is too long for a script: " + std::to_string(longest) + " bytes, the limit is " + std::to_string(SCR_STRING_MAX));
+				return;
+			}
+
 			// Handle successful response
-			if (onDoneCallback /*&& Scr_IsSystemActive()*/)
+			if (onDoneCallback && gsc_isCallbackValid(scriptId))
 			{
 
 				// Add headers to the script engine
@@ -68,19 +94,9 @@ void gsc_http_fetch() {
 				Scr_FreeThread(thread_id);
 			}
 
-		}, [onErrorCallback, url](const std::string& error) {
+		}, [onError](const std::string& error) {
             gsc_http_pending_requests--;
-
-			if (onErrorCallback && Scr_IsSystemActive())
-			{
-				Scr_AddString(error.c_str());
-
-				// Run function that print test was OK
-				unsigned short thread_id = Scr_ExecThread((int)onErrorCallback, 1);
-				Scr_FreeThread(thread_id);
-			} else {
-				Com_Printf("HTTP error while fetching %s: %s\n", url, error.c_str());
-			}
+			onError(error);
 		},
 		timeout
 	);

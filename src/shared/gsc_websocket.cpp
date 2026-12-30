@@ -31,6 +31,7 @@ WebSocketClient* gsc_websocket_clients[MAX_WEBSOCKET_CLIENTS] = {nullptr};
  * - onMessageCallback: Function to call when a TEXT message is received. One string parameter: the message.
  * - onCloseCallback: Function to call when connection is closed. One boolean parameter: true if closed by remote, false if closed by client.
  * - onErrorCallback: Function to call when an error occurs. One string parameter: the error message.
+ *   Also for a message that is too long for a script (SCR_STRING_MAX), the message is dropped and the connection stays.
  * - reconnectDelayMs: Optional delay in milliseconds before attempting to reconnect after a disconnect. Default is 2000 ms.
  * - pingIntervalMs: Optional interval in milliseconds between ping messages to maintain the connection. Default is 15000 ms. Set to 0 to disable pings.
  */
@@ -80,7 +81,15 @@ void gsc_websocket_connect() {
 			Scr_FreeThread(thread_id);
 		}
 	});
-	client->onMessage([onMessageCallback](const std::string& message) {
+	client->onMessage([onMessageCallback, onErrorCallback](const std::string& message) {
+		if (message.size() > SCR_STRING_MAX) {
+			if (onErrorCallback && Scr_IsSystemActive()) {
+				Scr_AddString(va("Message is too long for a script: %u bytes, the limit is %d", (unsigned int)message.size(), SCR_STRING_MAX));
+				unsigned short thread_id = Scr_ExecThread((int)onErrorCallback, 1);
+				Scr_FreeThread(thread_id);
+			}
+			return;
+		}
 		if (onMessageCallback && Scr_IsSystemActive()) {
 			Scr_AddString(message.c_str());
 			unsigned short thread_id = Scr_ExecThread((int)onMessageCallback, 1);

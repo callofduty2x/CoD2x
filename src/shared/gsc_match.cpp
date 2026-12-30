@@ -1,4 +1,5 @@
 #include "gsc_match.h"
+#include "gsc.h"
 
 #include "shared.h"
 #include "cod2_common.h"
@@ -228,17 +229,19 @@ void gsc_match_uploadData() {
 	void* callbackDone = (numParams >= 1) ? Scr_GetParamFunction(0) : nullptr;
 	void* callbackError = (numParams >= 2) ? Scr_GetParamFunction(1) : nullptr;
 
+	int scriptId = gsc_getScriptId();
+
 	// Upload match data
 	match_upload_match_data(
-		[callbackDone]() {
-			if (callbackDone && Scr_IsSystemActive()) {
+		[callbackDone, scriptId]() {
+			if (callbackDone && gsc_isCallbackValid(scriptId)) {
 				unsigned short thread_id = Scr_ExecThread((int)callbackDone, 0);
 				Scr_FreeThread(thread_id);
 			}
 		}, 
-		[callbackError](const std::string& error) {
-			if (callbackError && Scr_IsSystemActive()) {
-				Scr_AddString(error.c_str());
+		[callbackError, scriptId](const std::string& error) {
+			if (callbackError && gsc_isCallbackValid(scriptId)) {
+				Scr_AddString(error.substr(0, SCR_STRING_MAX).c_str());
 				unsigned short thread_id = Scr_ExecThread((int)callbackError, 1);
 				Scr_FreeThread(thread_id);
 			}
