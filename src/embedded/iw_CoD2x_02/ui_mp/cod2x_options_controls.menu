@@ -78,8 +78,7 @@ OPTIONS_SECTION_EX(options_controls_shoot, controls, "0", uiScript loadControls;
 	OPTIONS_BIND(150, "@MENU_STEADY_SNIPER_RIFLE", "+holdbreath")
 OPTIONS_SECTION_END
 
-// Interact: the vanilla page and the keys of the multiplayer (chat, votes, weapon menu). The voice chat crashes the game
-// in CoD2x, its key is shown disabled until it is fixed.
+// Interact: the vanilla page and the keys of the multiplayer (chat, votes, weapon menu).
 OPTIONS_SECTION_EX(options_controls_interact, controls, "0", uiScript loadControls;)
 	OPTIONS_TABS_CONTROLS
 	OPTIONS_BIND_STATUS
@@ -92,8 +91,7 @@ OPTIONS_SECTION_EX(options_controls_interact, controls, "0", uiScript loadContro
 	OPTIONS_BIND(90, "@MENU_WEAPON_MENU", "openscriptmenu ingame changeweapon")
 	OPTIONS_BIND(105, "@MENU_VOTE_YES", "vote yes")
 	OPTIONS_BIND(120, "@MENU_VOTE_NO", "vote no")
-	// OPTIONS_BIND(135, "@MENU_VOICE_CHAT_BUTTON", "+talk")
-	OPTIONS_LABEL(135, "@MENU_VOICE_CHAT_BUTTON", forecolor OPTIONS_DISABLED_COLOR)
+	OPTIONS_BIND(135, "@MENU_VOICE_CHAT_BUTTON", "+talk")
 
 	// The cheats, they work on a map started by devmap. A row can have any command (menu_binds.cpp).
 	// "give ammo" fills every weapon, with a count only the one in the hands. give frag and give smoke are of CoD2x (game.cpp).
