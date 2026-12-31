@@ -479,6 +479,23 @@ LANG_DUTCH          "Kleur"
 LANG_SLOVENIAN      "Barva"
 LANG_DANISH         "Farve"
 
+REFERENCE           FILMTWEAK_WARNING
+LANG_ENGLISH        "Filmtweaks: these values make most of the picture one color."
+LANG_FRENCH         "Filmtweaks : ces valeurs rendent presque toute l'image d'une seule couleur."
+LANG_GERMAN         "Filmtweaks: Diese Werte machen den Großteil des Bildes einfarbig."
+LANG_ITALIAN        "Filmtweaks: questi valori rendono quasi tutta l'immagine di un solo colore."
+LANG_SPANISH        "Filmtweaks: estos valores dejan casi toda la imagen de un solo color."
+LANG_RUSSIAN        "Filmtweaks: эти значения делают почти всю картинку одного цвета."
+LANG_POLISH         "Filmtweaks: te wartości sprawiają, że większość obrazu ma jeden kolor."
+LANG_CZECH          "Filmtweaks: s těmito hodnotami má většina obrazu jednu barvu."
+LANG_HUNGARIAN      "Filmtweaks: ezekkel az értékekkel a kép nagy része egyszínű."
+LANG_PORTUGUESE     "Filmtweaks: estes valores deixam quase toda a imagem de uma só cor."
+LANG_CROATIAN       "Filmtweaks: s ovim vrijednostima većina slike je jedne boje."
+LANG_TURKISH        "Filmtweaks: bu değerler görüntünün çoğunu tek renk yapar."
+LANG_DUTCH          "Filmtweaks: met deze waarden heeft het grootste deel van het beeld één kleur."
+LANG_SLOVENIAN      "Filmtweaks: s temi vrednostmi je večina slike ene barve."
+LANG_DANISH         "Filmtweaks: med disse værdier får det meste af billedet én farve."
+
 REFERENCE           DARK_TINT
 LANG_ENGLISH        "Dark Tint"
 LANG_FRENCH         "Teinte sombre"

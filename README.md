@@ -279,6 +279,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `r_filmTweakContrast`, `r_filmTweakBrightness`, `r_filmTweakGamma` - Contrast (0 - 4), brightness (-1 - 1), gamma (0.5 - 2). (saved)
 - `r_filmTweakSaturation`, `r_filmTweakSkySaturation` - Saturation of the world and of the sky (0 - 2). (saved)
 - `r_filmTweakColor`, `r_filmTweakDarkTint`, `r_filmTweakLightTint` - Color multipliers "r g b" (0 - 2). (saved)
+- Values that turn most of the picture into one color (a white or black screen) give a warning in the options, the console and the game.
 ```
 
 ### HUD
