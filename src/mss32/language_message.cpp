@@ -65,6 +65,7 @@
 #define LANGUAGE_MESSAGE_ARENA          16384   // the translated parts of one message
 #define LANGUAGE_MESSAGE_EMIT_MAX       256     // parts written for one message, a parameter in more placeholders more times
 #define LANGUAGE_MESSAGE_KEY_MAX        256     // bytes of a key of a .str file
+#define LANGUAGE_MESSAGE_ORIGINAL_MAX   1000    // the original SEH_LocalizeTextMessage copies a part into a 1024 byte stack buffer
 
 static char language_message_buffers[LANGUAGE_MESSAGE_BUFFERS][LOCALIZATION_MESSAGE_MAX];
 static int language_message_bufferIndex = 0;
@@ -432,10 +433,28 @@ static char* language_message_translate(const char* pszInputBuffer, const char* 
     if (!pszInputBuffer)
         return NULL;
 
-    // CoD2x: the CoD2x way (empty parameters, nested messages, placeholders by number)
-    if (localization_isCoD2x() && !strchr(pszInputBuffer, LOCALIZATION_MARKER_NOCOUNT))
-        return language_message_localizeCoD2x(pszInputBuffer, pszMessageType, errType, keepKey);
+    // CoD2x: the CoD2x way (empty parameters, nested messages, placeholders by number). A CoD2x server does not send the
+    // 0x16 (NOCOUNT) marker; one that sends it anyway must not push the client into the original SEH_LocalizeTextMessage,
+    // which copies a plain part of the message into a stack buffer of 1024 bytes without a length check - a longer part
+    // overwrites the stack and crashes the client. The marker is removed and the message is translated the CoD2x way.
+    if (localization_isCoD2x()) {
+        if (!strchr(pszInputBuffer, LOCALIZATION_MARKER_NOCOUNT))
+            return language_message_localizeCoD2x(pszInputBuffer, pszMessageType, errType, keepKey);
+        std::string message = pszInputBuffer;
+        message.erase(std::remove(message.begin(), message.end(), (char)LOCALIZATION_MARKER_NOCOUNT), message.end());
+        return language_message_localizeCoD2x(message.c_str(), pszMessageType, errType, keepKey);
+    }
     // CoD2x: End
+
+    // The original function on an older / vanilla server. It has the same stack overflow, so a message that is too long
+    // for its buffer (only an abnormal one - a normal message is far shorter) is cut to a safe length first.
+    char safe[LANGUAGE_MESSAGE_ORIGINAL_MAX];
+    if (strlen(pszInputBuffer) >= sizeof(safe)) {
+        size_t len = language_message_utf8Length(pszInputBuffer, sizeof(safe) - 1);
+        memcpy(safe, pszInputBuffer, len);
+        safe[len] = '\0';
+        pszInputBuffer = safe;
+    }
 
     // Call the original function
     char* ret = (char*)SEH_LocalizeTextMessage(pszInputBuffer, pszMessageType, errType);

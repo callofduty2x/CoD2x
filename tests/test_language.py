@@ -163,6 +163,21 @@ def run_text_codes(pipe, out):
             time.sleep(1)
 
 
+def run_overflow(pipe):
+    """A long localized message must not crash the client. An older server (g_cod2x < 7) and a message with the 0x16
+    marker went through the original SEH_LocalizeTextMessage, which copied a plain part into a 1024 byte stack buffer
+    without a length check (a server could crash every player)."""
+    for protocol, case in ((6, "overflow"), (7, "overflow"), (7, "overflow_nocount")):
+        set_protocol(pipe, protocol)
+        request(pipe, "set scr_test_case " + case)
+        time.sleep(0.7)
+        try:
+            alive = request(pipe, "!dvar g_cod2x") is not None
+        except RuntimeError:
+            alive = False
+        check(alive, "g_cod2x %d %s: the client is alive after a long localized message" % (protocol, case))
+
+
 def run_old_mods(pipe, out):
     """Texts drawn as in the original game (screenshots): the objective text of the scoreboard, wrapped, has no word twice
     (in Czech, UTF-8 letters have more bytes); the names in an edit field of a menu have their colors and lines."""
@@ -211,6 +226,8 @@ def run_language(language, out, keep):
             request(pipe, "set scr_test_case name_disconnect")
             found = testlib.wait_until(lambda: any(re.fullmatch(r"\S+\^7 Disconnected", t) for t in texts_since(position, MESSAGE)), 5)
             check(found, "english g_cod2x 7 name_disconnect%s" % ("" if found else " - shown: %r" % texts_since(position, MESSAGE)))
+
+            run_overflow(pipe)
     return session.exit_code()
 
 
