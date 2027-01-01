@@ -65,6 +65,7 @@
 #include "custom_binds.h"
 #include "menu_binds.h"
 #include "vmix.h"
+#include "voice.h"
 #include "debug.h"
 #include "debug_pipe.h"
 #include "debug_input.h"
@@ -491,6 +492,7 @@ bool hook_patch() {
     lagometer_patch();
     demo_patch();
     vmix_patch();
+    voice_patch();
     xray_patch();
     dvar_print_patch();
 
@@ -508,17 +510,6 @@ bool hook_patch() {
     iwd_patch();
     zipcache_patch();
     punkbuster_patch();
-
-
-    // Patch black screen / long loading on game startup
-    // Caused by Windows Mixer loading
-    // For some reason function mixerGetLineInfoA() returns a lot of connections, causing it to loop for a long time
-    // Disable whole function registering microphone functionalities by placing return at the beginning
-    patch_byte(0x004b8dd0, 0xC3);
-
-
-    // Disable call to CL_VoicePacket, as voice chat is not working becaused the Windows Mixer fix above
-    patch_nop(0x0040e94e, 5);
 
 
     // Faster game start: the speed of the processor ("Measured CPU speed is %.2lf GHz") is measured for 10 ms instead

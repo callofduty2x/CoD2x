@@ -161,7 +161,6 @@ static const char* const config_editor_originalCvars[] = {
     "ui_playerProfileCount", "ui_playerProfileNameNew", "ui_playerProfileSelected", "ui_serverStatusTimeOut", "ui_smallFont",
 
     "version", "vid_xpos", "vid_ypos", "viewlog", "voice_deadChat", "voice_global", "voice_localEcho",
-    // Not registered now, but kept: the voice chat is disabled only until it is fixed (hook.cpp, 0x004b8dd0)
     "winvoice_mic_mute", "winvoice_mic_reclevel", "winvoice_mic_scaler", "winvoice_save_voice",
     NULL
 };
