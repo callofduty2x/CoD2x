@@ -81,7 +81,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 ### Mouse and performance
 - Raw mouse input - `m_rinput 1` or `2`, the refresh rate of the mouse is in `m_rinput_hz` and `m_rinput_hz_max`
   - ![alt text](images/cod2-rinput-hz.png)
-- Scope sensitivity - `sensitivity_scope`
+- Separate sensitivity for aiming down the sights (ADS) and for a scope - `sensitivity_ads`, `sensitivity_scope`
 - Default `com_maxfps` is 250 (was 85)
 - More stable FPS: precise FPS limiter (`com_frameSleepType`), 0.5 ms timer (`com_timerResolution`), process priority (`com_priority`) and processors (`com_affinity`)
 - `fpstune` (button Find Best Settings) - measures these settings on your computer and keeps the best ones
@@ -250,6 +250,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `m_rinput_hz_max` - Highest measured refresh rate of the mouse (read only).
 - `m_menuSensitivity` - Speed of the menu cursor, 1 = original. (saved)
 - `m_useDesktopCursor` - Menu cursor of a windowed game: 0 = moved by the mouse like in fullscreen, 1 = the cursor of the desktop (speed and acceleration of Windows). (saved)
+- `sensitivity_ads` - Multiplier of the sensitivity while aiming down the sights (ADS) of a weapon without a scope, 1 = original. It follows the zoom of the view: pistols do not zoom, their sensitivity does not change. (saved)
 - `sensitivity_scope` - Multiplier of the sensitivity in a zoomed scope, 1 = original. (saved)
 - `sensitivity_MG` - Multiplier of the sensitivity on a machine gun, 1 = original. (saved)
 ```

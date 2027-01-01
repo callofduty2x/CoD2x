@@ -117,6 +117,9 @@ starts the local match server, starts the debug game (or a dedicated server) and
 The environment variable `COD2X_GAME_DIR` runs the tests in another game folder than `bin/windows`, for example while another game runs
 from it: a copy with its own `mss32.dll`, without the `*_CoD2x_*.iwd` files (the DLL writes them).
 
+`tests/test_sensitivity.py` uses the mod `test_fastreload` for its weapons: the sensitivity while aiming down the iron sights
+and in a scope.
+
 `tests/test_zpam.py` is a test without a test mod: the automatic zPAM updates are off on a server with `fs_game`.
 It runs the same 11 cases on the Linux server and on the Windows server (debug builds), and on Linux a 12th one:
 the CoD2x update of `libCoD2x.so` from the fake master server, with a read-only and a writable game folder:

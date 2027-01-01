@@ -45,14 +45,14 @@
 #define cl_movementFlags    (*(unsigned int*)0x96b690)
 #define cl_heavyWeaponFlags (*(unsigned int*)0x96b724)
 
-#define cg_zoomTransition (*(float*)0x014ee190)
-
 // Custom dvars added by CoD2x
-static dvar_t* sensitivity_MG = NULL;    // multiplier applied when using heavy weapon
-static dvar_t* sensitivity_scope = NULL; // multiplier of the vanilla sensitivity of a fully zoomed scope
+static dvar_t* sensitivity_MG = NULL;       // multiplier applied when using heavy weapon
+static dvar_t* sensitivity_ads = NULL;      // multiplier of the vanilla sensitivity of a fully zoomed weapon without a scope
+static dvar_t* sensitivity_scope = NULL;    // multiplier of the vanilla sensitivity of a fully zoomed scope
 
-// How far the fov is zoomed from cg_fov (0) to the adsZoomFov (1) of the scoped weapon in hands, 0 for weapons without a scope
-static float mouse_scopeZoomFrac = 0.0f;
+// The zoom of the view, set by CG_GetViewFov
+static float mouse_adsZoomFrac = 0.0f;      // from cg_fov (0) to the adsZoomFov of the weapon (1), 0 when the weapon does not zoom
+static bool mouse_adsIsScope = false;       // the weapon has a scope (an overlay), false = iron sights
 
 
 // Weapon the view is taken from: binoculars, the grenade being thrown or the weapon in hands.
@@ -82,7 +82,7 @@ float CG_GetViewFov()
     weaponDef_t* weaponDef = bg_weaponDefs[BG_GetViewmodelWeaponIndex(ps)];
     float fov;
 
-    // CoD2x: remember how far the fov is zoomed for the scope sensitivity
+    // CoD2x: remember how far the fov is zoomed for the ADS and scope sensitivity
     float zoomFrac = 0.0f;
     // CoD2x: End
 
@@ -94,7 +94,7 @@ float CG_GetViewFov()
         if (weaponDef->aimDownSight) {
             if (ps->fWeaponPosFrac == 1.0f) {
                 fov = weaponDef->adsZoomFov;
-                // CoD2x: remember how far the fov is zoomed for the scope sensitivity
+                // CoD2x: remember how far the fov is zoomed for the ADS and scope sensitivity
                 zoomFrac = 1.0f;
                 // CoD2x: End
             } else if (ps->fWeaponPosFrac != 0.0f) {
@@ -105,7 +105,7 @@ float CG_GetViewFov()
                     posFrac /= zoomPartFrac;
                     if (posFrac > 0.0f) {
                         fov -= (fov - weaponDef->adsZoomFov) * posFrac;
-                        // CoD2x: remember how far the fov is zoomed for the scope sensitivity
+                        // CoD2x: remember how far the fov is zoomed for the ADS and scope sensitivity
                         zoomFrac = posFrac;
                         // CoD2x: End
                     }
@@ -118,10 +118,13 @@ float CG_GetViewFov()
         fov = 55.0f;
     }
 
-    // CoD2x: remember how far the fov is zoomed for the scope sensitivity, only weapons with a scope overlay
-    const char* overlay = weaponDef->adsOverlayShader;
-    bool isScope = overlay && overlay[0] && !(ps->eFlags & EF_TURRET_ACTIVE);
-    mouse_scopeZoomFrac = isScope ? zoomFrac : 0.0f;
+    // CoD2x: remember how far the fov is zoomed for the ADS and scope sensitivity
+    // The sensitivity changes only with the fov: not on a machine gun and not with the pistols (adsZoomFov 80 = the default cg_fov)
+    if ((ps->eFlags & EF_TURRET_ACTIVE) || weaponDef->adsZoomFov >= cg_fov->value.decimal) {
+        zoomFrac = 0.0f;
+    }
+    mouse_adsZoomFrac = zoomFrac;
+    mouse_adsIsScope = weaponDef->adsOverlayShader && weaponDef->adsOverlayShader[0];
     // CoD2x: End
 
     fov *= cg_fovScale->value.decimal;
@@ -168,9 +171,10 @@ void CL_MouseMove(usercmd_s* cmd)
     // Scale by the cgame-provided multiplier (e.g. zoom factor).
     accelSensitivity *= cl_cgameSensitivity;
 
-    // CoD2x: scope sensitivity - the multiplier goes from 1 to sensitivity_scope linearly with the fov of the zoom
+    // CoD2x: ADS and scope sensitivity - the multiplier goes from 1 to the cvar linearly with the fov of the zoom
     // (the fov starts to change late in the ADS transition), on top of the vanilla scale cgame fov / cg_fov
-    accelSensitivity *= 1.0f + (sensitivity_scope->value.decimal - 1.0f) * mouse_scopeZoomFrac;
+    dvar_t* multiplier = mouse_adsIsScope ? sensitivity_scope : sensitivity_ads;
+    accelSensitivity *= 1.0f + (multiplier->value.decimal - 1.0f) * mouse_adsZoomFrac;
     // CoD2x: End
 
     if (rate != 0.0f && cl_showMouseRate->value.boolean) {
@@ -236,6 +240,7 @@ void mouse_init()
 {
     // Register custom sensitivity dvars
     sensitivity_MG = Dvar_RegisterFloat("sensitivity_MG", 1.0f, 0.01f, 100.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    sensitivity_ads = Dvar_RegisterFloat("sensitivity_ads", 1.0f, 0.01f, 100.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     sensitivity_scope = Dvar_RegisterFloat("sensitivity_scope", 1.0f, 0.01f, 100.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 }
 

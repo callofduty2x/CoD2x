@@ -277,9 +277,9 @@
 	OPTIONS_SECTION_BUTTON(84, 80, 40, "@MENU_PLAYER_NAME", options_game_name, "options_game_name") \
 	OPTIONS_SECTION_BUTTON(168, 80, 40, "Config", options_game_config, "options_game_config")
 
-// The widths are from the longest texts: Look in Polish, Move and Interact in Russian
+// The widths are from the longest texts: Move and Interact in Russian
 #define OPTIONS_TABS_CONTROLS \
-	OPTIONS_SECTION_BUTTON(0, 64, 32, "@MENU_LOOK", options_controls_look, "options_controls_look") \
+	OPTIONS_SECTION_BUTTON(0, 64, 32, "@COD2X_LOOK_MOUSE", options_controls_look, "options_controls_look") \
 	OPTIONS_SECTION_BUTTON(67, 66, 33, "@MENU_MOVE", options_controls_move, "options_controls_move") \
 	OPTIONS_SECTION_BUTTON(136, 54, 27, "@MENU_SHOOT", options_controls_shoot, "options_controls_shoot") \
 	OPTIONS_SECTION_BUTTON(193, 74, 37, "@MENU_INTERACT", options_controls_interact, "options_controls_interact") \
