@@ -1,9 +1,10 @@
 #ifndef CONTEXT_MENU_H
 #define CONTEXT_MENU_H
 
-// Context menus defined by the scripts of the server, see context_menu.cpp
+// Context menus defined by the scripts of the server or by a module of the game, see context_menu.cpp
 
 #include <string>
+#include <vector>
 
 #include "../shared/cod2_menu.h"
 
@@ -14,7 +15,15 @@ struct contextMenuOwner_t {
     bool (*getValue)(int target, const std::string& name, std::string* value);  // {name} in a text, translated; false = unknown name
 };
 
+// An item of a menu of the game itself (the edit fields, editfield.cpp): a path that ends with '-' is a separator
+struct contextMenuLocalItem_t {
+    std::string path;
+    std::string text;               // translated already
+    bool enabled;
+};
+
 bool context_menu_open(const contextMenuOwner_t* owner, const std::string& menu, int target, const std::string& responseTarget, itemDef_t* item, float x, float y);
+bool context_menu_openLocal(const contextMenuOwner_t* owner, const std::vector<contextMenuLocalItem_t>& items, void (*onClick)(const std::string& path), float x, float y);
 void context_menu_close();
 int context_menu_getTarget(const contextMenuOwner_t* owner);
 bool context_menu_hasMouse();

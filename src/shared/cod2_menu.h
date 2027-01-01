@@ -274,6 +274,9 @@ static_assert(sizeof(keywordHash_t) == 0xc, "keywordHash_t");
 #define K_DOWNARROW                 155
 #define K_LEFTARROW                 156
 #define K_RIGHTARROW                157
+#define K_CTRL                      159
+#define K_SHIFT                     160
+#define K_INS                       161
 #define K_DEL                       162
 #define K_PGDN                      163
 #define K_PGUP                      164
@@ -287,7 +290,9 @@ static_assert(sizeof(keywordHash_t) == 0xc, "keywordHash_t");
 #define K_KP_HOME                   182     // the first key of the numeric keypad (7), K_KP_HOME .. K_KP_DEL are the keys of the digits and the dot
 #define K_KP_LEFTARROW              185
 #define K_KP_RIGHTARROW             187
+#define K_KP_END                    188
 #define K_KP_ENTER                  191
+#define K_KP_INS                    192
 #define K_KP_DEL                    193
 #define K_CHAR_FLAG                 0x400   // a character event of the menus (CL_CharEvent: UI_KeyEvent(ch | K_CHAR_FLAG))
 

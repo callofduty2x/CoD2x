@@ -183,6 +183,11 @@ void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
         return NULL;
     // CoD2x: End
 
+    // CoD2x: The right button over an edit field opens its context menu (cut, copy, paste, ...)
+    if (editfield_handleMenuKey(menu, key, down))
+        return NULL;
+    // CoD2x: End
+
     // CoD2x: Mouse and scroll keys over the CoD2x texts (links, scrolling), the color pickers and the reset buttons (their
     // click before the row under them). The game gives the mouse wheel only to a list box. Every module gets the key (a
     // released mouse button lets go of a held scrollbar).

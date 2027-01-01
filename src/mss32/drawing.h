@@ -44,6 +44,9 @@ typedef fontHandle_t* (__cdecl *R_RegisterFont_t)(const char* name, int imageTra
 typedef int   (__cdecl *R_TextWidth_t)(const char* text, int maxChars, fontHandle_t* font);
 typedef int   (__cdecl *R_TextHeight_t)(fontHandle_t* font);
 typedef void  (__cdecl *R_DrawText_t)(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style);
+// Factor from the pixels of the font to the units of a text of that scale (R_TextWidth * it = the width with fractions)
+typedef float (__cdecl *R_NormalizedTextScale_t)(fontHandle_t* font, float scale);
+#define gfx_funcs_R_NormalizedTextScale (*((R_NormalizedTextScale_t*)0x0068a310))
 #define gfx_funcs_R_TextWidth           (*((R_TextWidth_t*)0x0068a314))
 #define gfx_funcs_R_TextHeight          (*((R_TextHeight_t*)0x0068a318))
 #define gfx_funcs_R_DrawText            (*((R_DrawText_t*)0x0068a31c))

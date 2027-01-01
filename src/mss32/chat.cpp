@@ -310,6 +310,20 @@ static void MSG_WriteReliableCommandToBuffer_Win32(char* pszBuffer)
     MSG_WriteReliableCommandToBuffer(pszCommand, pszBuffer, iBufferSize);
 }
 
+/**
+ * The UTF-8 of a userinfo (the name) in the code page of the texts, in place: what a vanilla / older server gets. A
+ * character the code page does not have is the nearest one, an emoji or a symbol a '?'. It stays as it is when the
+ * texts are not UTF-8 or the result would be longer (a transliteration of more letters). True if it was changed.
+ */
+bool chat_userinfoToCodePage(char* info)
+{
+    char converted[1024];
+    if (!charset_isUtf8() || !chat_utf8ToCodePage(info, converted, sizeof(converted), false) || strlen(converted) > strlen(info))
+        return false;
+    strcpy(info, converted);
+    return true;
+}
+
 // 0043a9d0    char* Dvar_InfoString(int32_t bit)
 // Hooked in CL_CheckForResend (the userinfo of the connect packet) and CL_CheckUserinfo (the userinfo command).
 static char* Dvar_InfoString(int32_t bit)
@@ -322,10 +336,8 @@ static char* Dvar_InfoString(int32_t bit)
     // a character of the code page ("†" = E2 80 A0 was "â€ "), so it is sent in the code page of the texts like vanilla,
     // the same as the chat. While connecting the server is not known yet: also the code page, chat_serverChanged sends
     // the UTF-8 when the server turns out to have the UTF-8 chat.
-    char converted[1024];
-    if (!chat_isUtf8Server() && charset_isUtf8() && chat_utf8ToCodePage(info, converted, sizeof(converted), false) &&
-        strlen(converted) <= strlen(info))
-        strcpy(info, converted);
+    if (!chat_isUtf8Server())
+        chat_userinfoToCodePage(info);
     // CoD2x: End
 
     return info;
