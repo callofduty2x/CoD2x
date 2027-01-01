@@ -95,6 +95,9 @@ static bool server_browser_playersChanged = false;
 // The list box being drawn (Item_ListBox_Paint), else NULL
 static itemDef_t* server_browser_listBox = NULL;
 
+// The list was built again for another search, ping or source: show it from the first row
+static bool server_browser_scrollToTop = false;
+
 
 
 // ======================================================================================================
@@ -354,6 +357,14 @@ static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
         server_browser_sort();
     }
 
+    if (server_browser_scrollToTop && item->special == FEEDER_SERVERS && item->listBoxData) {
+        server_browser_scrollToTop = false;
+        listBoxDef_t* listBox = (listBoxDef_t*)item->listBoxData;
+        listBox->startPos = 0;
+        listBox->cursorPos = 0;
+        item->cursorPos = 0;
+    }
+
     // UI_FeederItemText needs the width of the column and the font
     server_browser_listBox = item;
     // CoD2x: End
@@ -530,7 +541,13 @@ void server_browser_frame()
         Dvar_SetBool(ui_browserFilterTextOn, ui_browserFilterText->value.string[0] != '\0');
         Dvar_SetBool(ui_browserFilterPingOn, atoi(ui_browserFilterPing->value.string) > 0);
         lastSource = ui_netSource->value.integer;
+
+        // Every server put before the selected row moves the selection down (UI_InsertServerIntoDisplayList, 00536450), and
+        // the build does not reset it: it got far behind the end of the list, which was scrolled to its last servers
+        ui_currentServer = -1;
         UI_BuildServerDisplayList(1);
+        ui_currentServer = 0;
+        server_browser_scrollToTop = true;
     }
 
     // The servers that did not answer "getstatus"
