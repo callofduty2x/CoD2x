@@ -30,6 +30,7 @@
 #include "shared.h"
 #include "menu_binds.h"
 #include "../shared/cod2_common.h"
+#include "../shared/cod2_dvars.h"
 #include "../shared/cod2_shared.h"
 
 
@@ -132,6 +133,28 @@ static void UI_AddMenuList_Win32()
     UI_AddMenuList(dc, menuList);
 }
 
+// 00546350    MenuList* UI_LoadMenus(char* menuFile, int32_t imageTrack)
+// Hooked in SV_SpawnServer: the menus of a match ("ui_mp/ingame.txt"), loaded once with the first map for the client
+// of a listen server.
+static menuList_t* UI_LoadMenus(const char* menuFile, int32_t imageTrack)
+{
+    // CoD2x: a dedicated server has no client and no renderer, it does not load menus.
+    // A client changed to a dedicated server ("set dedicated 1" in the console or Start New Server, then a map) crashed
+    // here: CL_Shutdown unloaded the renderer (gfx_funcs is zeroed) and the keywords of the menu parser, which are set
+    // up by the UI of the client, call it ("background" -> Material_RegisterHandle, NULL) - in the original game too,
+    // with a ui_mp/wm_quickmessage.menu of a mod that has such a keyword (zPAM).
+    // A server started with +set dedicated never sets the keywords up: every menu failed with "unknown menu keyword"
+    // and the list was empty.
+    if (dedicated->value.integer != 0)
+        return NULL;
+    // CoD2x: End
+
+    // Call the original function
+    menuList_t* ret;
+    ASM_CALL(RETURN(ret), 0x00546350, 2, PUSH(menuFile), PUSH(imageTrack));
+    return ret;
+}
+
 // 0053ac30    struct menuDef_t* Menus_FindByName(void* dc, char* name)
 static menuDef_t* Menus_FindByName(displayContextDef_t* dc, const char* name)
 {
@@ -177,6 +200,8 @@ void menu_list_patch()
     // The functions that index the array, for all their callers (Menus_FindByName has 60)
     patch_jump(0x00542f70, (unsigned int)UI_AddMenuList_Win32);
     patch_jump(0x0053ac30, (unsigned int)Menus_FindByName);
+
+    patch_call(0x00458db9, (unsigned int)UI_LoadMenus);     // in SV_SpawnServer: "ui_mp/ingame.txt"
 
     // The loops over all menus: "lea 0x2c(dc), reg" -> "mov 0x2c(dc), reg", the address of the list from menus[0]
     patch_byte(0x0040cb3c, 0x8b);   // 8d 68 2c   lea 0x2c(%eax),%ebp   client (after CL_Disconnect): calls 0053acd0 for every UI menu

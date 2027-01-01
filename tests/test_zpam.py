@@ -85,7 +85,6 @@ GAME_MAIN = os.path.join(GAME, "main")
 WWW = os.path.join(TEST_DIR, "www")                 # files of the manifest
 RESULTS = os.path.join(TEST_DIR, "results")         # console logs of the servers
 EVERYONE = "*S-1-1-0"
-PORT_A, PORT_B = 28971, 28972
 
 results = []        # (ok, text)
 
@@ -265,9 +264,9 @@ class Server:
     case = 0        # number of the running case
     saved = 0       # saved console logs of the case
 
-    def __init__(self, name, master, port=PORT_A, home_name=None, extra=()):
+    def __init__(self, name, master, home_name=None, extra=()):
         self.name = name
-        args = ["+set", "dedicated", "1", "+set", "net_port", str(port), "+set", "sv_punkbuster", "0",
+        args = ["+set", "dedicated", "1", "+set", "sv_punkbuster", "0",
                 "+set", "logfile", "2", "+set", "developer", "1", "+set", "sv_update", "0",
                 "+set", "sv_wwwDownload", "1", "+set", "sv_wwwBaseURL", master.url,
                 "+set", "sv_updateUrl", master.check_url, "+set", "g_gametype", "dm"]
@@ -294,7 +293,7 @@ class Server:
             # The home path of the user of the server, an empty one for a server without a home path of the case
             user = home(home_name if home_name in ("A", "B") else "Default")
             os.makedirs(user, exist_ok=True)
-            self.output = open(os.path.join(TEST_DIR, "server_%d.out" % port), "wb")
+            self.output = open(os.path.join(TEST_DIR, re.sub(r"\W+", "_", name) + ".out"), "wb")
             self.process = subprocess.Popen(["./" + SERVER_FILE] + args, cwd=GAME, env=dict(os.environ, HOME=user, LD_PRELOAD="./libCoD2x.so"),
                                             stdin=subprocess.PIPE, stdout=self.output, stderr=subprocess.STDOUT)
             Server.servers.append(self)
@@ -560,8 +559,8 @@ def case_two_homes(master):
     set_read_only(GAME_MAIN, True)
     master.manifest(["zpam902.iwd", "zpam_maps_v91.iwd"])
 
-    a = Server("server A", master, PORT_A, "A")
-    b = Server("server B", master, PORT_B, "B")
+    a = Server("server A", master, home_name="A")
+    b = Server("server B", master, home_name="B")
     result_a, result_b = a.wait_check(), b.wait_check()
     check("Installed zpam902.iwd" in result_a and "Installed zpam902.iwd" in result_b and master.downloads == ["zpam902.iwd"] * 2,
           "each server installs zpam902 into its home path, the map pack of the game folder is shared - downloads: %s" % master.downloads)
@@ -587,8 +586,8 @@ def case_shared_folder(master):
     put("zpam_maps_v91.iwd", GAME_MAIN)
     master.manifest(["zpam901.iwd", "zpam_maps_v91.iwd"])
 
-    a = Server("server A", master, PORT_A, "A")
-    b = Server("server B", master, PORT_B, "B")
+    a = Server("server A", master, home_name="A")
+    b = Server("server B", master, home_name="B")
     a.wait_check()
     b.wait_check()
     check(master.downloads == [], "the installed version is the current one, nothing is downloaded")
