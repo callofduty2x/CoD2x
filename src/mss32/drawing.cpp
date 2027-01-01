@@ -9,6 +9,7 @@
 #include "fpstune.h"
 #include "lagometer.h"
 #include "radar.h"
+#include "system_trace.h"
 #include "teamcolor.h"
 #include "window.h"
 #include "shared.h"
@@ -187,6 +188,7 @@ void CG_BulletHitEvent() {
 void Sys_DirectXFatalError() {
     // CoD2x: reported, freeze detection stopped while the box is shown
     error_fatalMessageBox(NULL, "DirectX(R) encountered an unrecoverable error.", "DirectX Error", MB_OK | MB_ICONERROR);
+    system_trace_stop(); // of a running lagometer recording, it can not be stopped when the process ends
     // CoD2x: End
     ExitProcess(-1);
 }

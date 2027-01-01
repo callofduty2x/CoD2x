@@ -13,6 +13,7 @@
 #include "freeze.h"
 #include "hwid.h"
 #include "system.h"
+#include "system_trace.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_net.h"
@@ -359,6 +360,7 @@ static void updater_dialogConfirmed() {
     if (ok) {
         // Restart the application with command line arguments
         ShellExecute(NULL, "open", EXE_PATH, EXE_COMMAND_LINE, NULL, SW_SHOWNORMAL);
+        system_trace_stop(); // of a running lagometer recording, it can not be stopped when the process ends
         ExitProcess(0);
     } else {
         error_report(ERROR_KIND_COD2X_UPDATE, std::string("CoD2x update ") + cl_updateVersion->value.string + " not installed: " + errorBuffer);

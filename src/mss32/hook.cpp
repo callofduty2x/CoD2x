@@ -227,6 +227,20 @@ void hook_Com_Frame()
 
 
 /**
+ * ExitProcess
+ *  - Is called at the end of exit() of the game: quit, closed window, fatal error. All DLLs still work here, in DllMain
+ *    (DLL_PROCESS_DETACH) the ones loaded after this one are shut down already.
+ *  - Is not called when our own code calls ExitProcess (updater, fatal error of DirectX, ...)
+ *  - stdcall, the callee pops the argument
+ */
+static void WINAPI hook_ExitProcess(UINT status) {
+    system_trace_stop(); // of a running lagometer recording
+
+    ExitProcess(status);
+}
+
+
+/**
  * Patch the function that loads gfx_d3d_mp_x86_s.dll
  * Is called only is dedicated = 0
  */
@@ -447,6 +461,8 @@ bool hook_patch() {
     patch_call(0x00435282, (unsigned int)hook_Com_Frame);
     patch_call(0x0043506a, (unsigned int)hook_CL_Frame);
     patch_call(0x004102b5, (unsigned int)hook_gfxDll);
+    patch_nop(0x0057cf1e, 6); // call [ExitProcess] in __crtExitProcess (0057cef5), 6 bytes
+    patch_call(0x0057cf1e, (unsigned int)hook_ExitProcess);
 
     // Crash handler first, so crashes during the rest of the game start are reported
     exception_patch();
