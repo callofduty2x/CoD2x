@@ -6,6 +6,14 @@
  * map name ("mp_farmhouse") or in the map name the list shows ("Beltot, France"). Upper / lower case and text codes are
  * ignored. The search is applied after the filters of the game (full, empty, gametype, ...).
  *
+ * Maximum ping
+ * ui_browserFilterPing is text (0 or empty = no limit) so a menu edit field can set any value typed by hand, next to the
+ * buttons of standard values. It hides servers with a higher ping, like the search it runs in
+ * UI_BinaryServerInsertion. A server that has not answered yet (ping <= 0) is kept until it answers.
+ *
+ * ui_browserFilterTextOn and ui_browserFilterPingOn tell the menu if the filters are on (dvarTest can not test a text for
+ * being empty): it shows a tick, a click on it turns the filter off.
+ *
  * UI_BuildServerDisplayList adds every server that passed the filters of the game by UI_BinaryServerInsertion - the hook
  * skips the others. When the text changes, the list is built again from the servers the client already knows.
  *
@@ -64,6 +72,9 @@
 #define STATUS_ATTEMPTS             3
 
 static dvar_t* ui_browserFilterText;
+static dvar_t* ui_browserFilterPing;    // maximum ping as text, 0 or empty = no limit
+static dvar_t* ui_browserFilterTextOn;  // is the filter on, for the menu
+static dvar_t* ui_browserFilterPingOn;
 
 // What serverInfo_t does not have
 struct serverDetails_t {
@@ -83,6 +94,9 @@ static bool server_browser_playersChanged = false;
 
 // The list box being drawn (Item_ListBox_Paint), else NULL
 static itemDef_t* server_browser_listBox = NULL;
+
+// The list was built again for another search, ping or source: show it from the first row
+static bool server_browser_scrollToTop = false;
 
 
 
@@ -343,6 +357,14 @@ static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
         server_browser_sort();
     }
 
+    if (server_browser_scrollToTop && item->special == FEEDER_SERVERS && item->listBoxData) {
+        server_browser_scrollToTop = false;
+        listBoxDef_t* listBox = (listBoxDef_t*)item->listBoxData;
+        listBox->startPos = 0;
+        listBox->cursorPos = 0;
+        item->cursorPos = 0;
+    }
+
     // UI_FeederItemText needs the width of the column and the font
     server_browser_listBox = item;
     // CoD2x: End
@@ -461,16 +483,22 @@ bool server_browser_contains(const char* text, const wchar_t* filter)
     return wcsstr(normalized, filter) != NULL;
 }
 
-/** True if the server of the current list (ui_netSource) matches the search text. */
+/** True if the server of the current list (ui_netSource) matches the search text and the maximum ping. */
 static bool server_browser_isFound(int num)
 {
+    const serverInfo_t* server = LAN_GetServerPtr(num, ui_netSource->value.integer);
+    if (!server)
+        return true;
+
+    // CoD2x: maximum ping (ui_browserFilterPing, 0 = no limit). A server that has not answered yet (ping <= 0, the
+    // list shows its address) is kept until it answers - the next list build then applies the filter to it.
+    int maxPing = atoi(ui_browserFilterPing->value.string);
+    if (maxPing > 0 && server->ping > maxPing)
+        return false;
+
     wchar_t filter[SERVER_BROWSER_TEXT_MAX];
     server_browser_normalize(ui_browserFilterText->value.string, filter, SERVER_BROWSER_TEXT_MAX);
     if (filter[0] == L'\0')
-        return true;
-
-    const serverInfo_t* server = LAN_GetServerPtr(num, ui_netSource->value.integer);
-    if (!server)
         return true;
 
     return server_browser_contains(server_browser_getDisplayName(server).c_str(), filter) ||
@@ -507,10 +535,19 @@ void server_browser_frame()
         return;
 
     // The search text or the source changed: build the list again
-    if (ui_browserFilterText->modified || ui_netSource->value.integer != lastSource) {
+    if (ui_browserFilterText->modified || ui_browserFilterPing->modified || ui_netSource->value.integer != lastSource) {
         ui_browserFilterText->modified = false;
+        ui_browserFilterPing->modified = false;
+        Dvar_SetBool(ui_browserFilterTextOn, ui_browserFilterText->value.string[0] != '\0');
+        Dvar_SetBool(ui_browserFilterPingOn, atoi(ui_browserFilterPing->value.string) > 0);
         lastSource = ui_netSource->value.integer;
+
+        // Every server put before the selected row moves the selection down (UI_InsertServerIntoDisplayList, 00536450), and
+        // the build does not reset it: it got far behind the end of the list, which was scrolled to its last servers
+        ui_currentServer = -1;
         UI_BuildServerDisplayList(1);
+        ui_currentServer = 0;
+        server_browser_scrollToTop = true;
     }
 
     // The servers that did not answer "getstatus"
@@ -532,6 +569,9 @@ void server_browser_frame()
 void server_browser_init()
 {
     ui_browserFilterText = Dvar_RegisterString("ui_browserFilterText", "", (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    ui_browserFilterPing = Dvar_RegisterString("ui_browserFilterPing", "", (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    ui_browserFilterTextOn = Dvar_RegisterBool("ui_browserFilterTextOn", false, (enum dvarFlags_e)(DVAR_NOWRITE | DVAR_CHANGEABLE_RESET));
+    ui_browserFilterPingOn = Dvar_RegisterBool("ui_browserFilterPingOn", false, (enum dvarFlags_e)(DVAR_NOWRITE | DVAR_CHANGEABLE_RESET));
 }
 
 /** Called before the entry point is called. Used to patch the memory. */

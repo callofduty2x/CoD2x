@@ -86,7 +86,7 @@
 			style WINDOW_STYLE_FILLED	
 			textfont	UI_FONT_NORMAL
 			ownerdraw UI_NETSOURCE
-			rect 220 5 170 15 
+			rect 300 5 150 15 
 			textstyle 3
 			textalign ITEM_ALIGN_LEFT		
 			textalignx 0     
@@ -107,7 +107,7 @@
 			text "@MENU_CONNECTION_COLON"
 			dvar "rate"
 			dvarFloatList { "@MENU_ISDN" 5000 "@MENU_LAN_CABLE_XDSL" 25000  }
-			rect 220 20 170 15
+			rect 300 20 150 15
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
 			textaligny 12
@@ -130,7 +130,7 @@
 			text "@MENU_GAME_TYPE"
 			ownerdraw UI_JOINGAMETYPE
 			textfont	UI_FONT_NORMAL
-			rect 220 35 170 15
+			rect 300 35 150 15
 			textalign ITEM_ALIGN_LEFT		
 			textalignx 0     
 			textaligny 12    
@@ -154,7 +154,7 @@
 			dvar "ui_browserFilterText"
 			maxChars 32
 			maxPaintChars 18
-			rect 10 20 185 15
+			rect 48 4 185 15
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 12
@@ -171,12 +171,13 @@
 			action { play "mouse_click" }
 		}
 
+		// The box at the end of the row: a tick while the filter is on, a click turns it off
 		itemDef 
 		{
 			name searchclear
 			type ITEM_TYPE_BUTTON
-			text "X"
-			rect 195 20 15 15
+			text ""
+			rect 233 4 15 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 7
 			textaligny 12
@@ -189,8 +190,221 @@
 			backcolor 0 0 0 .6
 			forecolor 1 1 1 1
 			visible 1 
-			mouseenter { play "mouse_over" }
+			mouseEnter { setitemcolor searchclear backcolor .45 .45 .35 .6 ; play "mouse_over" }
+			mouseExit { setitemcolor searchclear backcolor 0 0 0 .6 }
 			action { play "mouse_click" ; setdvar ui_browserFilterText "" }
+		}
+		itemDef
+		{
+			name searchlens
+			rect 234 5 13 13
+			style WINDOW_STYLE_SHADER
+			background "cod2x_flt_lens"
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterTextOn"
+			showDvar { "0" }
+		}
+		itemDef
+		{
+			name searchtick
+			rect 234 5 13 13
+			style WINDOW_STYLE_SHADER
+			background "cod2x_flt_tick"
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterTextOn"
+			showDvar { "1" }
+		}
+
+		// CoD2x: maximum ping filter (ui_browserFilterPing, see server_browser.cpp)
+		itemDef
+		{
+			name pingfilter
+			type ITEM_TYPE_EDITFIELD
+			text "Max ping:"
+			dvar "ui_browserFilterPing"
+			maxChars 4
+			maxPaintChars 4
+			rect 48 21 95 15
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" }
+		}
+
+		// CoD2x: standard ping presets, the active one is highlighted
+		itemDef
+		{
+			name ping30on
+			rect 144 22 21 14
+			style WINDOW_STYLE_FILLED
+			backcolor .9 1 .45 .9
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterPing"
+			showDvar { "30" }
+		}
+		itemDef
+		{
+			name ping30
+			type ITEM_TYPE_BUTTON
+			text "30"
+			rect 143 21 22 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 10
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "30" }
+		}
+		itemDef
+		{
+			name ping60on
+			rect 166 22 21 14
+			style WINDOW_STYLE_FILLED
+			backcolor .9 1 .45 .9
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterPing"
+			showDvar { "60" }
+		}
+		itemDef
+		{
+			name ping60
+			type ITEM_TYPE_BUTTON
+			text "60"
+			rect 165 21 22 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 10
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "60" }
+		}
+		itemDef
+		{
+			name ping90on
+			rect 188 22 21 14
+			style WINDOW_STYLE_FILLED
+			backcolor .9 1 .45 .9
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterPing"
+			showDvar { "90" }
+		}
+		itemDef
+		{
+			name ping90
+			type ITEM_TYPE_BUTTON
+			text "90"
+			rect 187 21 22 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 10
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "90" }
+		}
+		itemDef
+		{
+			name ping120on
+			rect 210 22 23 14
+			style WINDOW_STYLE_FILLED
+			backcolor .9 1 .45 .9
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterPing"
+			showDvar { "120" }
+		}
+		itemDef
+		{
+			name ping120
+			type ITEM_TYPE_BUTTON
+			text "120"
+			rect 209 21 24 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 11
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "120" }
+		}
+		// The box at the end of the row: a tick while the filter is on, a click turns it off
+		itemDef
+		{
+			name pingclear
+			type ITEM_TYPE_BUTTON
+			text ""
+			rect 233 21 15 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 7
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseEnter { setitemcolor pingclear backcolor .45 .45 .35 .6 ; play "mouse_over" }
+			mouseExit { setitemcolor pingclear backcolor 0 0 0 .6 }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "" }
+		}
+		itemDef
+		{
+			name pingtick
+			rect 234 22 13 13
+			style WINDOW_STYLE_SHADER
+			background "cod2x_flt_tick"
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterPingOn"
+			showDvar { "1" }
 		}
 
 		itemDef 
@@ -199,7 +413,7 @@
 			ownerdraw UI_SERVERREFRESHDATE
 			textfont	UI_FONT_NORMAL
 			textscale GLOBAL_TEXTSCALE1
-			rect 220 50 265 18
+			rect 300 50 185 18
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0		
 			textaligny 13
