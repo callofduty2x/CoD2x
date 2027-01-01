@@ -4780,6 +4780,23 @@ LANG_DUTCH          "In demo"
 LANG_SLOVENIAN      "V demu"
 LANG_DANISH         "I demo"
 
+REFERENCE           XRAY_USED_NOW
+LANG_ENGLISH        "Settings used right now"
+LANG_FRENCH         "Réglages utilisés en ce moment"
+LANG_GERMAN         "Gerade verwendete Einstellungen"
+LANG_ITALIAN        "Impostazioni in uso ora"
+LANG_SPANISH        "Ajustes en uso ahora"
+LANG_RUSSIAN        "Настройки, действующие сейчас"
+LANG_POLISH         "Ustawienia używane w tej chwili"
+LANG_CZECH          "Právě používané nastavení"
+LANG_HUNGARIAN      "Jelenleg használt beállítások"
+LANG_PORTUGUESE     "Definições em uso agora"
+LANG_CROATIAN       "Postavke koje se trenutačno koriste"
+LANG_TURKISH        "Şu anda kullanılan ayarlar"
+LANG_DUTCH          "Instellingen die nu gebruikt worden"
+LANG_SLOVENIAN      "Trenutno uporabljene nastavitve"
+LANG_DANISH         "Indstillinger, der bruges lige nu"
+
 REFERENCE           DESCRIPTION_TEAMMATES_DEMO
 LANG_ENGLISH        "These settings are used when you play a demo. You see the players the demo has, of both teams."
 LANG_FRENCH         "Ces réglages sont utilisés quand vous lisez une démo. Vous voyez les joueurs que contient la démo, des deux équipes."

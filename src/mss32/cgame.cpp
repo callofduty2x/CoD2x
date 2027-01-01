@@ -21,7 +21,6 @@ dvar_t* cg_thirdPersonMode;
 dvar_t* cl_hideServerIp;
 bool cgame_hideServerIp = false; // cl_hideServerIp or sv_hideServerIp of the connected server, updated every frame
 bool cgame_matchActive = false; // a match runs on the connected server (sv_matchActive, see match.cpp), updated every frame
-static dvar_t* ui_matchActive;  // the same for the menus
 
 int cgame_clientStateLast = -1;
 static bool cgame_serverRunningLast = false;    // sv_running of the last frame (a local server)
@@ -130,8 +129,6 @@ void cgame_init() {
     // The server can enforce the same with sv_hideServerIp while the client is connected, no matter this setting.
     cl_hideServerIp = Dvar_RegisterBool("cl_hideServerIp", false, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
-    ui_matchActive = Dvar_RegisterBool("ui_matchActive", false, (enum dvarFlags_e)0);
-
     Cmd_AddCommand("increase", Cmd_Increase_Decrease);
     Cmd_AddCommand("decrease", Cmd_Increase_Decrease);
     Cmd_AddCommand("echo", cgame_cmdEcho);
@@ -208,10 +205,8 @@ void cgame_frame() {
     cgame_hideServerIp = cl_hideServerIp->value.boolean ||
         (connected && Info_ValueForKey(CL_GetConfigString(CS_SERVERINFO), "sv_hideServerIp")[0] == '1');
 
-    // Which settings of teammates are used (head.cpp, xray.cpp) and their page in the menu. Older servers do not send it: no match.
+    // Which settings of teammates are used (head.cpp, xray.cpp). Older servers do not send it: no match.
     cgame_matchActive = connected && Info_ValueForKey(CL_GetConfigString(CS_SERVERINFO), "sv_matchActive")[0] == '1';
-    if (ui_matchActive->value.boolean != cgame_matchActive)
-        Dvar_SetBool(ui_matchActive, cgame_matchActive);
 
 
     cgame_clientStateLast = clientState;

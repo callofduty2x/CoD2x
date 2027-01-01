@@ -53,6 +53,7 @@ dvar_t* cg_xrayColorAxis;           // color of axis and free-for-all players, e
 dvar_t* cg_xrayHealth;              // health fill: the inside of a hurt player is filled from the bottom up to its health (100 = top), CoD2x servers only
 dvar_t* cg_xrayHealthColor;         // color of the health fill ("r g b" 0..1), empty = red
 dvar_t* cg_xrayHealthAlpha;         // opacity of the health fill
+static dvar_t* ui_xrayUsed;         // for the menu (Options - Interface - X-ray): the page whose settings are used now, see xray_updateMenu
 
 // Main thread (frontend): who is watching and what is shown, set by xray_frame
 xrayViewer_e xray_viewer = XRAY_VIEWER_NONE;
@@ -223,6 +224,19 @@ static bool xray_playerInfoAvailable() {
     return xray_playerInfoSeen;
 }
 
+/** Tells the menu which page of the X-ray options has the settings used now, "none" when none is used (not in game, an older server). */
+static void xray_updateMenu() {
+    const char* used = "none";
+    if (xray_viewer == XRAY_VIEWER_DEMO)
+        used = "demo";
+    else if (xray_viewer == XRAY_VIEWER_SPECTATOR)
+        used = "spectator";
+    else if (xray_viewer == XRAY_VIEWER_DEAD || xray_viewer == XRAY_VIEWER_PLAYER)
+        used = cgame_matchActive ? "match" : "public";
+    if (strcmp(ui_xrayUsed->value.string, used) != 0)
+        Dvar_SetString(ui_xrayUsed, used);
+}
+
 /** Called every frame on frame start. */
 void xray_frame() {
     // cg_xray: 1 = players through walls, 2 = chams, 3 = outline, 4 = glow
@@ -284,6 +298,7 @@ void xray_frame() {
         xray_showTeam[TEAM_ALLIES] = all || team == TEAM_ALLIES;
         xray_showTeam[TEAM_SPECTATOR] = false;
     }
+    xray_updateMenu();
 
     // Team colors
     // The team colors of the player (cg_teamColorAllies / cg_teamColorAxis) come before the ones of the game
@@ -400,6 +415,8 @@ void xray_init() {
     cg_xrayHealth =             Dvar_RegisterBool("cg_xrayHealth", true, flags);
     cg_xrayHealthColor =        Dvar_RegisterString("cg_xrayHealthColor", "", flags);
     cg_xrayHealthAlpha =        Dvar_RegisterFloat("cg_xrayHealthAlpha", 0.8f, 0.0f, 1.0f, flags);
+
+    ui_xrayUsed =               Dvar_RegisterString("ui_xrayUsed", "none", (enum dvarFlags_e)0);
 
     // The device can not be reset or destroyed while we hold its objects
     renderer_addReleaseCallback(xray_releaseResources);

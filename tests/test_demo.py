@@ -7,7 +7,8 @@ cgame.cpp). Two demos are recorded on the listen server and played:
   1. round     recorded within one round: the server did not send g_cod2x during the recording
   2. restart   recorded over a fast_restart: the server sent it again (SV_ClientBegin)
 In both g_cod2x is 7 from the first game message to the end, the messages are translated the CoD2x way (a "^7" behind the
-parameter with color codes), and it is 0 again after the demo.
+parameter with color codes), and it is 0 again after the demo. The x-ray settings marked in the menu as used now (ui_xrayUsed)
+are the ones of a demo, and none after it.
 Before them, demos recorded by the mod (cl_demoAutoRecordName) with characters a file can not have in its name: the second one of
 the same name gets a suffix.
 
@@ -87,6 +88,7 @@ def play(pipe, demo, messages):
         print("%s: %s" % (demo, e), flush=True)     # the mod is unloaded, the state is checked below
     playing = wait_until(lambda: state(pipe)["demo_isPlaying"] == "1" and state(pipe)["clientStateName"] == "ACTIVE", 30)
     check(playing, "%s: the demo plays" % demo)
+    check(wait_until(lambda: testlib.dvar(pipe, "ui_xrayUsed") == "demo", 5), "%s: the x-ray settings used now are the ones of a demo" % demo)
 
     values = []
     deadline = time.monotonic() + 60
@@ -98,6 +100,7 @@ def play(pipe, demo, messages):
         time.sleep(0.1)
     check(values and set(values) == {str(PROTOCOL)}, "%s: g_cod2x is %d in the whole demo - was %s" % (demo, PROTOCOL, sorted(set(values))))
     check(wait_until(lambda: state(pipe)["g_cod2x"] == "0", 5), "%s: g_cod2x is 0 after the demo" % demo)
+    check(wait_until(lambda: testlib.dvar(pipe, "ui_xrayUsed") == "none", 5), "%s: no x-ray settings are used after the demo" % demo)
 
     with open(testlib.CONSOLE_LOG, "rb") as f:
         f.seek(position)

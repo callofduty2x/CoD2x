@@ -285,14 +285,16 @@
 	OPTIONS_SECTION_BUTTON(193, 74, 37, "@MENU_INTERACT", options_controls_interact, "options_controls_interact") \
 	OPTIONS_SECTION_BUTTON(270, 48, 24, "@COD2X_BINDS_TAB", options_controls_custom, "options_controls_custom")
 
-// X-ray has five pages (general, match, public, spectator, demo - cod2x_options_interface.menu): the button opens the one of the
-// players that is used now (ui_matchActive: a match runs on the server)
+// X-ray has five pages (general, match, public, spectator, demo - cod2x_options_interface.menu): the button opens the one
+// whose settings are used now (ui_xrayUsed, xray.cpp), In Public when none is (the main menu)
 #define OPTIONS_TABS_INTERFACE \
 	OPTIONS_SECTION_BUTTON(0, 70, 35, "HUD", options_interface_hud, "options_interface_hud") \
 	OPTIONS_SECTION_BUTTON(74, 70, 35, "@COD2X_LAYOUT", options_interface_layout, "options_interface_layout") \
 	OPTIONS_SECTION_BUTTON(148, 70, 35, "@COD2X_COLORS", options_interface_colors, "options_interface_colors") \
-	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates, play "mouse_over";, dvarTest "ui_matchActive" hideDvar { "1" }) \
-	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates_match, play "mouse_over";, dvarTest "ui_matchActive" showDvar { "1" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates, play "mouse_over";, dvarTest "ui_xrayUsed" showDvar { "public"; "none" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates_match, play "mouse_over";, dvarTest "ui_xrayUsed" showDvar { "match" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates_spectator, play "mouse_over";, dvarTest "ui_xrayUsed" showDvar { "spectator" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates_demo, play "mouse_over";, dvarTest "ui_xrayUsed" showDvar { "demo" }) \
 	OPTIONS_SECTION_LIT(222, 0, 70, 35, "@COD2X_XRAY", "options_interface_teammates"; "options_interface_teammates_match"; "options_interface_teammates_settings"; "options_interface_teammates_spectator"; "options_interface_teammates_demo")
 
 #define OPTIONS_TABS_GRAPHICS \
