@@ -4,7 +4,7 @@ driven through the control pipe of the debug game, tests/testlib.py).
 
 Checks, with the menu used like a player does it (clicks, typed text):
   - the Join Server menu opens and ui_browserFilterPing defaults to off (empty)
-  - the standard preset buttons set their value (30, 60, 90) and a click on the tick clears it
+  - the standard preset buttons set their value (30, 60, 90, 120) and a click on the tick clears it
   - the number field takes a typed custom value (25) without crashing the game
     (regression: a numeric dvar read as a string crashed when such a field was clicked - fixed by a string dvar)
 
@@ -49,7 +49,7 @@ def main():
             return bool(wait_until(lambda: dvar(pipe, "ui_browserFilter%sOn" % name) == value, 3))
 
         # the standard preset buttons
-        for item, val in (("ping30", "30"), ("ping60", "60"), ("ping90", "90")):
+        for item, val in (("ping30", "30"), ("ping60", "60"), ("ping90", "90"), ("ping120", "120")):
             request(pipe, "click " + item)
             check(dvar(pipe, "ui_browserFilterPing") == val, "the %s button sets the filter to %s" % (item, val))
         check(tick("Ping", "1"), "the tick of the ping filter is shown")

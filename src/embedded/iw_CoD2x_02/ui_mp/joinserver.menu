@@ -226,7 +226,7 @@
 			dvar "ui_browserFilterPing"
 			maxChars 4
 			maxPaintChars 4
-			rect 48 21 119 15
+			rect 48 21 95 15
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 12
@@ -247,7 +247,7 @@
 		itemDef
 		{
 			name ping30on
-			rect 168 22 21 14
+			rect 144 22 21 14
 			style WINDOW_STYLE_FILLED
 			backcolor .9 1 .45 .9
 			visible 1
@@ -260,7 +260,7 @@
 			name ping30
 			type ITEM_TYPE_BUTTON
 			text "30"
-			rect 167 21 22 15
+			rect 143 21 22 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 10
 			textaligny 12
@@ -279,7 +279,7 @@
 		itemDef
 		{
 			name ping60on
-			rect 190 22 21 14
+			rect 166 22 21 14
 			style WINDOW_STYLE_FILLED
 			backcolor .9 1 .45 .9
 			visible 1
@@ -292,7 +292,7 @@
 			name ping60
 			type ITEM_TYPE_BUTTON
 			text "60"
-			rect 189 21 22 15
+			rect 165 21 22 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 10
 			textaligny 12
@@ -311,7 +311,7 @@
 		itemDef
 		{
 			name ping90on
-			rect 212 22 21 14
+			rect 188 22 21 14
 			style WINDOW_STYLE_FILLED
 			backcolor .9 1 .45 .9
 			visible 1
@@ -324,7 +324,7 @@
 			name ping90
 			type ITEM_TYPE_BUTTON
 			text "90"
-			rect 211 21 22 15
+			rect 187 21 22 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 10
 			textaligny 12
@@ -339,6 +339,38 @@
 			visible 1
 			mouseenter { play "mouse_over" }
 			action { play "mouse_click" ; setdvar ui_browserFilterPing "90" }
+		}
+		itemDef
+		{
+			name ping120on
+			rect 210 22 23 14
+			style WINDOW_STYLE_FILLED
+			backcolor .9 1 .45 .9
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterPing"
+			showDvar { "120" }
+		}
+		itemDef
+		{
+			name ping120
+			type ITEM_TYPE_BUTTON
+			text "120"
+			rect 209 21 24 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 11
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "120" }
 		}
 		// The box at the end of the row: a tick while the filter is on, a click turns it off
 		itemDef
