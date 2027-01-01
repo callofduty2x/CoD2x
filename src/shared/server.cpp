@@ -32,6 +32,7 @@
 dvar_t*		sv_master[MAX_MASTER_SERVERS];
 netaddr_s	masterServerAddr[MAX_MASTER_SERVERS] = { {}, {}, {} };
 dvar_t*		sv_cracked;
+dvar_t*		sv_downloadRate;
 dvar_t*		sv_rateLimiter;
 dvar_t*     sv_rateLimiterRequestCount; // exposed dvar reflecting current request count in last second
 dvar_t*     sv_rateLimiterUniqueIPCount; // exposed dvar reflecting current unique IP count in last second
@@ -1319,6 +1320,49 @@ void G_RunFrame(int time) {
 	}
 }
 
+/**
+ * Sends the messages to all clients, called at the end of a server frame.
+ *
+ * Downloads of files from the server (without www download): the original game sends one packet of 1300 bytes in a frame
+ * and waits by the rate of the client (max 25000), so a download has about 20 KB/s. Clients that download get more packets
+ * in a frame here, up to sv_downloadRate. The game of the player does not have to be changed, it confirms every block and
+ * the server has at most 8 unconfirmed blocks of 2 KB on the way.
+ */
+void SV_SendClientMessages() {
+	ASM_CALL(RETURN_VOID, ADDR(0x00460220, 0x0809bcce));
+
+	static int lastTime = 0;
+	int msec = svs_time - lastTime;
+	lastTime = svs_time;
+	if (sv_downloadRate->value.integer == 0 || msec <= 0)
+		return;
+	if (msec > 200)
+		msec = 200;
+	const int maxPackets = sv_downloadRate->value.integer * msec / FRAGMENT_SIZE + 1; // KB/s * ms = bytes
+
+	for (int i = 0; i < sv_maxclients->value.integer; i++) {
+		client_t* cl = &svs_clients[i];
+
+		for (int packets = 0; packets < maxPackets; packets++) {
+			// The file is open only for a download by the game protocol, not for a www download
+			if ((cl->state != CS_CONNECTED && cl->state != CS_PRIMED) || !cl->downloadName[0] || !cl->download)
+				break;
+
+			if (cl->netchan.unsentFragments) {
+				((bool (*)(netchan_t*))ADDR(0x00447db0, 0x08097610))(&cl->netchan); // Netchan_TransmitNextFragment
+				continue;
+			}
+
+			bool isBlockToSend = cl->downloadXmitBlock != cl->downloadCurrentBlock;
+			bool isBlockToRead = cl->downloadCurrentBlock - cl->downloadClientBlock < MAX_DOWNLOAD_WINDOW && !cl->downloadEOF;
+			if (!isBlockToSend && !isBlockToRead)
+				break;
+
+			ASM_CALL(RETURN_VOID, ADDR(0x0045f510, 0x0809adea), WL(0, 1), WL(EAX, PUSH)(cl)); // SV_SendClientSnapshot
+		}
+	}
+}
+
 void G_RunFrame_Win32() {
 	int time;
 	ASM( movr, time, "eax" );
@@ -1350,6 +1394,9 @@ void server_init()
 
 	// Maximum number of players that will be sent to all clients, if there are more players, only visible players will be sent
 	sv_playerBroadcastLimit = Dvar_RegisterInt("sv_playerBroadcastLimit", 15, 0, 64, (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+
+	// Speed of the downloads from the server in KB/s for each client that downloads, 0 = like the original game (about 20 KB/s)
+	sv_downloadRate = Dvar_RegisterInt("sv_downloadRate", 500, 0, 10000, (dvarFlags_e)(DVAR_CHANGEABLE_RESET));
 
 	// Hide the server IP address at the bottom of the scoreboard on clients, so streams do not leak the server address
 	// It is automatically enabled while a match is running
@@ -1390,6 +1437,7 @@ void server_patch()
 	patch_call(ADDR(0x0045bd06, 0x080963bd), (unsigned int)WL(NET_OutOfBandPrint_SV_PacketEvent_Win32, NET_OutOfBandPrint_SV_PacketEvent));
 
 	// Hook SV_MasterHeartbeat
+	patch_call(ADDR(0x0045c8a3, 0x08096df2), (unsigned int)SV_SendClientMessages); // SV_Frame
 	patch_call(ADDR(0x0045c8b2, 0x08096e03), (unsigned int)SV_MasterHeartbeat); // "COD-2"
 	patch_call(ADDR(0x0045a18f, 0x08097049), (unsigned int)SV_MasterHeartbeat); // "flatline"
 

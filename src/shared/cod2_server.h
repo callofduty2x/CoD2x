@@ -10,6 +10,7 @@
 
 #define MAX_CHALLENGES 1024
 #define MAX_CLIENTS 64
+#define MAX_DOWNLOAD_WINDOW 8      // blocks of a download on the way, not confirmed by the client
 
 #define svs_authorizeAddress 					(*((netaddr_s*)(ADDR(0x00d52770, 0x084400f0))))
 #define svs_challenges 							(*((challenge_t (*)[MAX_CHALLENGES])(ADDR(0x00d3575c, 0x084230dc))))
@@ -84,8 +85,8 @@ typedef struct client_s
     int downloadClientBlock;
     int downloadCurrentBlock;
     int downloadXmitBlock;
-    uint8_t* downloadBlocks[0x8];
-    int downloadBlockSize[0x8];
+    uint8_t* downloadBlocks[MAX_DOWNLOAD_WINDOW];
+    int downloadBlockSize[MAX_DOWNLOAD_WINDOW];
     int downloadEOF;
     int downloadSendTime;
     char downloadURL[0x100];
@@ -106,7 +107,6 @@ typedef struct client_s
     int snapshotMsec;
     int pureAuthentic;
     netchan_t netchan;
-    byte netProfiling[0x38000];
     int guid;
     uint16_t scriptId;
     int bIsTestClient;
@@ -119,6 +119,7 @@ typedef struct client_s
     char clientPBguid[0x21];
 } client_t;
 static_assert((sizeof(client_t) == 0xb1064));
+static_assert(offsetof(client_t, netchan) + offsetof(netchan_t, unsentFragments) == 0x8e6f4);
 
 
 

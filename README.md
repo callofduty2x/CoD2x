@@ -326,6 +326,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `sv_update` - 0 = turns off the auto-update of the Linux server.
 - `sv_updateZpam` - 0 = turns off the automatic zPAM updates. A new version is installed into the folder of `fs_cod2xInstallPath`. The newest version of the game folder and of `fs_homepath` is loaded.
 - `fs_cod2xInstallPath` - The `main` folder CoD2x installs its files into (zPAM updates of the server, CoD2x iwd files of the client). 0 = chosen by the game (default): `main` of the game folder, `main` of `fs_homepath` if the game folder can not be written. 1 = the game folder (`fs_basepath`). 2 = `fs_homepath`. With 1 or 2 the game does not start if the folder can not be written.
+- `sv_downloadRate` - Speed of the downloads from the server without www download, in KB/s for each player, 0 - 10000 (default 500, 0 = like the original game, about 20 KB/s).
 - `sv_rateLimiter` - 0 = turns off the rate limiter of incoming packets (DDoS protection).
 - `sv_playerBroadcastLimit` - With more players than this, only visible players are sent to the clients (default 15).
 - `sv_wwwBaseURL` - Original cvar, `https://` works too.

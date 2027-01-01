@@ -64,6 +64,8 @@ enum netsrc_e
 };
 
 #define MAX_MSGLEN 0x4000
+#define NETCHAN_BUFFER_SIZE 0x20000
+#define FRAGMENT_SIZE 0x514       // bytes of a message in one packet, a longer message is sent in more of them
 typedef struct
 {
 	int			outgoingSequence;
@@ -74,14 +76,14 @@ typedef struct
 	int 		qport;
 	int			fragmentSequence;
 	int			fragmentLength;
-	byte		fragmentBuffer[MAX_MSGLEN];
+	byte		fragmentBuffer[NETCHAN_BUFFER_SIZE];
 	int	        unsentFragments;
 	int			unsentFragmentStart;
 	int			unsentLength;
-	byte		unsentBuffer[MAX_MSGLEN];
+	byte		unsentBuffer[NETCHAN_BUFFER_SIZE];
 	void *      pProf;
 } netchan_t;
-static_assert(sizeof(netchan_t) == 0x8040);
+static_assert(sizeof(netchan_t) == 0x40040);
 
 
 
