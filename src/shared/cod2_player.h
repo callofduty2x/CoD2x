@@ -26,10 +26,15 @@
 #define PMF_BACKWARDS_RUN 		0x80
 #define PMF_SLIDING 			0x200
 #define PMF_MELEE 				0x2000
+#define PMF_FROZEN 				0x8000		// freezeControls
 #define PMF_BINOCULARS 			0x20000		// looking through the binoculars
 #define PMF_JUMPING 			0x80000
 #define PMF_SPECTATING 			0x1000000
 #define PMF_DISABLEWEAPON 		0x4000000
+
+// usercmd_t::buttons
+#define BUTTON_ATTACK 			0x1
+#define BUTTON_TALK 			0x40000		// menu, console or chat open
 
 // pm_type
 #define PM_INTERMISSION 		5

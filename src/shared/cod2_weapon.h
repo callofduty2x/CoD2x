@@ -9,6 +9,9 @@
 #define OFFHAND_CLASS_FRAG			1		// BUTTON_FRAG in PM_Weapon_CheckForOffHand
 #define OFFHAND_CLASS_SMOKE			2		// BUTTON_SMOKE
 
+// weaponDef_t::weaponType
+#define WEAPTYPE_BULLET				0
+
 // Weapon definition loaded from a weapon file (weapons/mp/kar98k_mp), the fields are in the order of the
 // weapon field table (0x005db8a4 on Windows). Mirrors struct weaponDef of the Binary Ninja databases.
 typedef struct weaponDef_s
@@ -333,6 +336,10 @@ static_assert(offsetof(weaponDef_t, rechamberBoltTime) == 0x20c);
 static_assert(offsetof(weaponDef_t, reloadTime) == 0x218);
 static_assert(offsetof(weaponDef_t, reloadStartAddTime) == 0x228);
 static_assert(offsetof(weaponDef_t, boltAction) == 0x328);
+
+// ps.weaponstate
+#define WEAPON_READY                    0
+#define WEAPON_FIRING                   3       // ps.weaponTime: the rest of fireTime
 
 // ps.weaponstate while the weapon is reloaded (PM_Weapon). The "interrupt" states: fire was pressed, a segmented
 // reload ends after the current round.

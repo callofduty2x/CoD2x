@@ -494,6 +494,96 @@ void PM_Weapon_ReloadDelayedAction_Win32()
 #endif
 
 
+// Semi-automatic weapons: a click while the weapon is not ready yet.
+// Vanilla ignores fire pressed in the fireTime of the last shot (0.135 s for the M1 Garand): the click is lost, and when
+// the button is still down at the end of fireTime, the weapon waits for its release (PM_Weapon_WeaponTimeAdjust).
+// CoD2x remembers one click and fires it at the end of fireTime. The weapon does not fire faster than fireTime.
+//
+// The click is kept in the bit of the weapon in ps.weaponrechamber: it is sent to the client, so the shot is predicted,
+// and the game uses it only for the bolt action weapons.
+
+// Protocol of the server that introduced the fix (1.4.7.x); pmove is predicted by the client, both sides must do the same
+#define SEMIAUTO_CLICK_PROTOCOL 7
+
+// The weapon in the hands is a semi-automatic one without a bolt
+static bool weapons_isSemiAuto(const playerState_t* ps)
+{
+    if (!ps->weapon)
+        return false;
+    const weaponDef_t* weapDef = bg_weaponDefs[ps->weapon];
+    return weapDef->weaponType == WEAPTYPE_BULLET && weapDef->semiAuto && !weapDef->boltAction;
+}
+
+// 004f40d0    int PM_Weapon_WeaponTimeAdjust(struct pmove_t* pm, struct pml_t* pml)
+// Hooked in PM_Weapon, counts down the time of the weapon.
+int PM_Weapon_WeaponTimeAdjust(pmove_t* pm, pml_t* pml)
+{
+    // CoD2x: semi-automatic click fix
+    playerState_t* ps = pm->ps;
+
+    if (weapons_isSemiAuto(ps)) {
+        int* clicks = &ps->weaponrechamber[ps->weapon >> 5];
+        int bit = 1 << (ps->weapon & 31);
+
+        if (g_cod2x->value.integer >= SEMIAUTO_CLICK_PROTOCOL
+            && ps->weaponstate == WEAPON_FIRING && ps->weaponTime > 0 && !ps->weaponDelay
+            && pm->cmd.weapon == ps->weapon                             // the weapon is not being changed
+            && !(pm->cmd.buttons & BUTTON_TALK)                         // menu, chat or console
+            && !(ps->pm_flags & (PMF_FROZEN | PMF_DISABLEWEAPON))
+            && ps->ammoclip[bg_weaponDefs[ps->weapon]->clipIndex] > 0)
+        {
+            if ((pm->cmd.buttons & BUTTON_ATTACK) && !(pm->oldcmd.buttons & BUTTON_ATTACK))
+                *clicks |= bit;
+
+            // The weapon is ready in this frame: fire like after a new click (PM_Weapon_FinishFiring)
+            if ((*clicks & bit) && ps->weaponTime <= pml->msec) {
+                ps->weaponTime = 0;
+                ps->weaponstate = WEAPON_READY;
+            }
+        } else {
+            *clicks &= ~bit;
+        }
+    }
+    // CoD2x: End
+
+    // Call the original function
+    return ((int (*)(pmove_t*, pml_t*))ADDR(0x004f40d0, 0x080eec94))(pm, pml);
+}
+
+// 004f4360    int PM_Weapon_FinishFiring(struct pmove_t* pm @ eax, int delayedAction)
+// Hooked in PM_Weapon, returns 0 if the weapon has to fire now.
+int PM_Weapon_FinishFiring(pmove_t* pm, int delayedAction)
+{
+    // CoD2x: semi-automatic click fix
+    playerState_t* ps = pm->ps;
+
+    if (weapons_isSemiAuto(ps)) {
+        int* clicks = &ps->weaponrechamber[ps->weapon >> 5];
+        int bit = 1 << (ps->weapon & 31);
+
+        if (*clicks & bit) {
+            *clicks &= ~bit;
+            return 0; // fire the remembered click, also when the button is up again
+        }
+    }
+    // CoD2x: End
+
+    // Call the original function
+    int ready;
+    ASM_CALL(RETURN(ready), ADDR(0x004f4360, 0x080ef148), WL(1, 2), WL(EAX, PUSH)(pm), PUSH(delayedAction));
+    return ready;
+}
+
+#if COD2X_WIN32
+int PM_Weapon_FinishFiring_Win32(int delayedAction)
+{
+    pmove_t* pm;
+    ASM( movr, pm, "eax" );
+    return PM_Weapon_FinishFiring(pm, delayedAction);
+}
+#endif
+
+
 
 /** Called once when hot-reloading is activated. */
 void weapons_unload()
@@ -522,4 +612,8 @@ void weapons_patch()
     // Fast reload fix
     patch_call(ADDR(0x004f3a38, 0x080ee4db), (unsigned int)WL(PM_Weapon_ReloadDelayedAction_Win32, PM_Weapon_ReloadDelayedAction)); // PM_Weapon_FinishReloadStart
     patch_call(ADDR(0x004f3b58, 0x080ee5f0), (unsigned int)WL(PM_Weapon_ReloadDelayedAction_Win32, PM_Weapon_ReloadDelayedAction)); // PM_Weapon_FinishReload
+
+    // Semi-automatic click fix
+    patch_call(ADDR(0x004f564b, 0x080f070e), (unsigned int)PM_Weapon_WeaponTimeAdjust);
+    patch_call(ADDR(0x004f5790, 0x080f0927), (unsigned int)WL(PM_Weapon_FinishFiring_Win32, PM_Weapon_FinishFiring));
 }
