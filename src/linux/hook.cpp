@@ -14,6 +14,7 @@
 #include "../shared/dvar.h"
 #include "../shared/game.h"
 #include "../shared/animation.h"
+#include "../shared/slide.h"
 #include "../shared/gsc.h"
 #include "../shared/match.h"
 #include "../shared/punkbuster.h"
@@ -110,6 +111,7 @@ bool hook_patch() {
     dvar_patch();
     updater_patch();
     animation_patch();
+    slide_patch();
     gsc_patch();
     match_patch();
     iwd_patch();

@@ -84,6 +84,7 @@
 #include "../shared/dvar.h"
 #include "../shared/game.h"
 #include "../shared/animation.h"
+#include "../shared/slide.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/gsc.h"
 #include "../shared/match.h"
@@ -504,6 +505,7 @@ bool hook_patch() {
     game_patch();
     dvar_patch();
     animation_patch();
+    slide_patch();
     gsc_patch();
     iwd_patch();
     zipcache_patch();
