@@ -86,7 +86,7 @@
 			style WINDOW_STYLE_FILLED	
 			textfont	UI_FONT_NORMAL
 			ownerdraw UI_NETSOURCE
-			rect 220 5 170 15 
+			rect 300 5 150 15 
 			textstyle 3
 			textalign ITEM_ALIGN_LEFT		
 			textalignx 0     
@@ -107,7 +107,7 @@
 			text "@MENU_CONNECTION_COLON"
 			dvar "rate"
 			dvarFloatList { "@MENU_ISDN" 5000 "@MENU_LAN_CABLE_XDSL" 25000  }
-			rect 220 20 170 15
+			rect 300 20 150 15
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
 			textaligny 12
@@ -130,7 +130,7 @@
 			text "@MENU_GAME_TYPE"
 			ownerdraw UI_JOINGAMETYPE
 			textfont	UI_FONT_NORMAL
-			rect 220 35 170 15
+			rect 300 35 150 15
 			textalign ITEM_ALIGN_LEFT		
 			textalignx 0     
 			textaligny 12    
@@ -154,7 +154,7 @@
 			dvar "ui_browserFilterText"
 			maxChars 32
 			maxPaintChars 18
-			rect 10 4 185 15
+			rect 48 4 185 15
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 12
@@ -177,7 +177,7 @@
 			name searchclear
 			type ITEM_TYPE_BUTTON
 			text ""
-			rect 195 4 15 15
+			rect 233 4 15 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 7
 			textaligny 12
@@ -197,7 +197,7 @@
 		itemDef
 		{
 			name searchlens
-			rect 196 5 13 13
+			rect 234 5 13 13
 			style WINDOW_STYLE_SHADER
 			background "cod2x_flt_lens"
 			visible 1
@@ -208,7 +208,7 @@
 		itemDef
 		{
 			name searchtick
-			rect 196 5 13 13
+			rect 234 5 13 13
 			style WINDOW_STYLE_SHADER
 			background "cod2x_flt_tick"
 			visible 1
@@ -226,7 +226,7 @@
 			dvar "ui_browserFilterPing"
 			maxChars 4
 			maxPaintChars 4
-			rect 10 21 119 15
+			rect 48 21 119 15
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 12
@@ -247,7 +247,7 @@
 		itemDef
 		{
 			name ping30on
-			rect 130 22 21 14
+			rect 168 22 21 14
 			style WINDOW_STYLE_FILLED
 			backcolor .9 1 .45 .9
 			visible 1
@@ -260,7 +260,7 @@
 			name ping30
 			type ITEM_TYPE_BUTTON
 			text "30"
-			rect 129 21 22 15
+			rect 167 21 22 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 10
 			textaligny 12
@@ -279,7 +279,7 @@
 		itemDef
 		{
 			name ping60on
-			rect 152 22 21 14
+			rect 190 22 21 14
 			style WINDOW_STYLE_FILLED
 			backcolor .9 1 .45 .9
 			visible 1
@@ -292,7 +292,7 @@
 			name ping60
 			type ITEM_TYPE_BUTTON
 			text "60"
-			rect 151 21 22 15
+			rect 189 21 22 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 10
 			textaligny 12
@@ -311,7 +311,7 @@
 		itemDef
 		{
 			name ping90on
-			rect 174 22 21 14
+			rect 212 22 21 14
 			style WINDOW_STYLE_FILLED
 			backcolor .9 1 .45 .9
 			visible 1
@@ -324,7 +324,7 @@
 			name ping90
 			type ITEM_TYPE_BUTTON
 			text "90"
-			rect 173 21 22 15
+			rect 211 21 22 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 10
 			textaligny 12
@@ -346,7 +346,7 @@
 			name pingclear
 			type ITEM_TYPE_BUTTON
 			text ""
-			rect 195 21 15 15
+			rect 233 21 15 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 7
 			textaligny 12
@@ -366,7 +366,7 @@
 		itemDef
 		{
 			name pingtick
-			rect 196 22 13 13
+			rect 234 22 13 13
 			style WINDOW_STYLE_SHADER
 			background "cod2x_flt_tick"
 			visible 1
@@ -381,7 +381,7 @@
 			ownerdraw UI_SERVERREFRESHDATE
 			textfont	UI_FONT_NORMAL
 			textscale GLOBAL_TEXTSCALE1
-			rect 220 50 265 18
+			rect 300 50 185 18
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0		
 			textaligny 13
