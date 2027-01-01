@@ -35,6 +35,7 @@
 #include "charset.h"
 #include "chat.h"
 #include "editfield.h"
+#include "editfield_number.h"
 #include "font.h"
 #include "renderer.h"
 #include "filmtweak.h"
@@ -149,6 +150,7 @@ void hook_Com_Frame()
             radar_unload();
             demo_unload();
             demo_browser_unload();
+            editfield_number_unload();
             text_unload();
             rinput_unload();
             renderer_unload();      // first of the renderer modules - waits for the render thread and removes the hooks
@@ -339,6 +341,7 @@ void hook_CL_Init() {
     teams_init();
     scoreboard_init();
     context_menu_init();
+    editfield_number_init();
     crosshair_init();
     menu_soundloopdvar_init();
     menu_background_init();

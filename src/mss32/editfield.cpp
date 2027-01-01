@@ -21,6 +21,7 @@
  *   - the value is drawn as it is typed, its codes as characters ("^1Name" - the field edits the codes, not their look)
  *   - maxPaintChars -1 (vanilla: a count of characters, whatever their width is): as much of the value as fits into the
  *     field, with "..." on the side where the rest of it is ("...go go go everybody...")
+ *   - the value next to a slider can be typed (editfield_number.cpp)
  */
 
 #include "editfield.h"
@@ -38,6 +39,7 @@
 #include "context_menu.h"
 #include "text.h"
 #include "drawing.h"
+#include "editfield_number.h"
 #include "language.h"
 #include "menu_disabled.h"
 #include "menu_helper.h"
@@ -428,6 +430,26 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
         return 1;
     // CoD2x: End
 
+    // CoD2x: the value of a slider - Enter, Tab and the up / down arrow set it, ESC does not; only a number can be typed
+    if (editfield_number_isEdited(item)) {
+        if (key == K_ESCAPE || key == K_ENTER || key == K_KP_ENTER || key == K_TAB || key == K_UPARROW || key == K_DOWNARROW) {
+            editfield_number_end(key != K_ESCAPE);
+            return 0;
+        }
+        if (key == (K_CHAR_FLAG | ','))     // the decimal separator of the numeric keypad in many languages
+            key = K_CHAR_FLAG | '.';
+        if ((key & K_CHAR_FLAG) && (key & ~K_CHAR_FLAG) >= 0x20) {
+            // The text with the character typed over the selected part
+            std::string text = Dvar_GetString(item->dvar);
+            int start = editfield_getCursor(item, (int)text.size()), end = start;
+            editfield_getSelection(item, text.c_str(), &start, &end);
+            text.replace(start, end - start, 1, (char)(key & ~K_CHAR_FLAG));
+            if (!editfield_number_isValid(text))
+                return 1;
+        }
+    }
+    // CoD2x: End
+
     // CoD2x: the selection and the clipboard, like in a text box of Windows - vanilla had only paste, in the console and the chat.
     // The state of Shift and Ctrl is the one of the keys of the game (also the keys of the tests).
     if (item->dvar) {
@@ -594,11 +616,14 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     return ret;
 }
 
-/** The editing of the edit field of a menu starts: insert mode, the cursor at the end of the text and shown, nothing selected. */
+/**
+ * The editing of the edit field of a menu starts: insert mode, the cursor at the end of the text and shown, nothing selected -
+ * the value of a slider is all selected, a new number is typed over it.
+ */
 static void editfield_beginEdit(itemDef_t* item)
 {
     key_overstrikeMode = 0;
-    editfield_selAnchor = -1;
+    editfield_selAnchor = editfield_number_begin(item) ? 0 : -1;
     editfield_isDragging = false;
 
     editFieldDef_t* editDef = Item_GetEditFieldDef(item);
@@ -622,6 +647,7 @@ static void editfield_beginEdit(itemDef_t* item)
 // The value of the field that is drawn now with its EDITFIELD_CUT, only for maxPaintChars -1
 static std::string editfield_partText;
 static bool editfield_isPartDrawn = false;
+static bool editfield_isNumberDrawn = false;    // it is the whole value of a slider (editfield_number_getText), without the cut
 static int editfield_partPrefix = 0;    // bytes in front of the value
 static int editfield_partEnd = 0;       // the end of the drawn part in the value
 static const itemDef_t* editfield_partItem = NULL;  // the last edited one and its paintOffset: a click sets it to 0 (vanilla)
@@ -696,6 +722,10 @@ static void editfield_drawValue_Win32(const char* text, int len, float x, float 
 
     // CoD2x: the part that fits into the field
     if (editfield_isPartDrawn) {
+        // The number of a slider: the text of the game has the decimal comma in some languages ("0,55")
+        size_t dot = editfield_isNumberDrawn && strchr(text, ',') ? editfield_partText.find('.') : std::string::npos;
+        if (dot != std::string::npos)
+            editfield_partText[dot] = ',';
         text = editfield_partText.c_str();
         len = INT_MAX;
     }
@@ -854,15 +884,24 @@ static void editfield_drawSelection(itemDef_t* item, editFieldDef_t* editDef, co
  */
 void editfield_menuKeyHandled(int key, int down)
 {
+    editfield_number_checkEnd();
     if (key == K_MOUSE1 && !down)
         editfield_isDragging = false;
     if (!g_editingField || !g_editItem)
         return;
     key_overstrikeMode = 0;
+
+    // The first click or ENTER on the value of a slider only selects it
+    itemDef_t* item = g_editItem;
+    if (editfield_number_isItem(item)) {
+        editfield_beginEdit(item);
+        editfield_clickPos = -1;
+        editfield_editItem = item;
+        return;
+    }
     if (key != K_MOUSE1 || !down)
         return;
 
-    itemDef_t* item = g_editItem;
     editFieldDef_t* editDef = Item_GetEditFieldDef(item);
     if (!editDef || !item->dvar)
         return;
@@ -925,6 +964,8 @@ static void editfield_menuClicked(const std::string& path)
  */
 bool editfield_handleMenuKey(menuDef_t* menu, int key, int down)
 {
+    if (down && (key == K_MOUSE1 || key == K_MOUSE2))
+        editfield_number_handleClick();
     if (key != K_MOUSE2 || !down)
         return false;
 
@@ -933,8 +974,8 @@ bool editfield_handleMenuKey(menuDef_t* menu, int key, int down)
         itemDef_t* hovered = NULL;
         for (int i = 0; i < menu->itemCount && !hovered; i++) {
             itemDef_t* other = menu->items[i];
-            if (other->type == ITEM_TYPE_EDITFIELD && other->dvar && (other->window.flags & WINDOW_VISIBLE) &&
-                !(other->window.staticFlags & WINDOW_DECORATION) && menu_helper_isCursorOver(other))
+            if ((other->type == ITEM_TYPE_EDITFIELD || editfield_number_isItem(other)) && other->dvar &&
+                (other->window.flags & WINDOW_VISIBLE) && !(other->window.staticFlags & WINDOW_DECORATION) && menu_helper_isCursorOver(other))
                 hovered = other;
         }
         if (!hovered)
@@ -999,6 +1040,7 @@ static void editfield_paintLabel_Win32(void* dc)
 static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
 {
     // CoD2x: the editing started since the last frame (click, ENTER, script setfocus): insert mode, the cursor at the end
+    editfield_number_checkEnd();
     if (!g_editingField) {
         editfield_editItem = NULL;
         editfield_isDragging = false;
@@ -1025,6 +1067,13 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
     if (editfield_isPartDrawn)
         editfield_fitPart(item, editDef, Dvar_GetString(item->dvar));
 
+    // The value of a slider with more than 2 decimals
+    std::string number = editfield_number_isItem(item) ? editfield_number_getText(item) : "";
+    if (!number.empty()) {
+        editfield_partText = number;
+        editfield_isPartDrawn = editfield_isNumberDrawn = true;
+    }
+
     // The selected part, under the text
     if (editedDef) {
         editfield_drawSelection(item, editedDef, Dvar_GetString(item->dvar));
@@ -1045,7 +1094,7 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
     // CoD2x: End of the edit field
     if (disabled)
         menu_disabled_endColor(item, savedColor);
-    editfield_isPartDrawn = false;
+    editfield_isPartDrawn = editfield_isNumberDrawn = false;
     text_setLiteral(false);
     // CoD2x: End
 }

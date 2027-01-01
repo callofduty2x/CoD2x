@@ -97,7 +97,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - The window position is kept right - a minimized window or a window outside of the monitors
 
 ### Menus
-- New Options menu: tabs Game, Controls, Interface, Graphics and Audio, with a preview, a description and a reset button for every setting
+- New Options menu: tabs Game, Controls, Interface, Graphics and Audio, with a preview, a description and a reset button for every setting; the number next to a slider can be typed exactly - click on it (Enter sets it, ESC cancels)
   - ![alt text](images/cod2-options-hud.jpg)
 - Own key binds in Options - Controls - Custom: a key sends a chat message (`Rush B; go go`), prints a text only for you (`FOV is $(cg_fov)`), switches a cvar between values (`cg_fov`: `80 95`), sets a cvar or runs any console command (`+scores ; r_gamma 1`), without editing `config_mp.cfg`
 - Config editor in Options - Game - Config: the lines of `config_mp.cfg` as they are in the file, with search. Lines of cvars the game does not know (old mods, old versions, typing errors) are red, `Clean config` removes them and keeps a copy of the old config. Your own scripts stay: cvars that a key or another line runs by `vstr`. Every line can be edited as text (cvars, binds, comments), cvars missing in the config are listed too. `Open Folder` shows the file in the Explorer

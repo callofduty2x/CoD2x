@@ -33,7 +33,7 @@
 //   OPTIONS_ENUM(y, text, dvar, enumDvar, description)
 //       a value of the list of an enum dvar (dvarEnumList, r_mode)
 //   OPTIONS_SLIDER(y, text, dvar, default, min, max, description)
-//       a slider with its value
+//       a slider with its value, a click on the value types an exact number
 //   OPTIONS_COLOR(y, text, dvar, description)
 //       a color box (ownerdraw 503), a click opens the color picker
 //   OPTIONS_COLOR_DEFAULT_EX(y, text, dvar, description, color, extra)
@@ -544,7 +544,8 @@
 	OPTIONS_ROW_HOVER(pY, 345, pName, pDescription, pExtra)
 
 // A slider: its item covers only the bar - the engine sets the value from the place of a click anywhere in the item, a
-// click on the label or next to the bar would change it
+// click on the label or next to the bar would change it. The value next to it can be typed: a click on it edits the number
+// (editfield_number.cpp, by the name options_slider_value), also out of pMin - pMax when the cvar allows it.
 #define OPTIONS_SLIDER_EX(pY, pText, pDvar, pDefault, pMin, pMax, pDescription, pExtra) \
 	OPTIONS_LABEL(pY, pText, pExtra) \
 	OPTIONS_LABEL_HOVER(pY, pDvar, pDescription, pExtra) \
@@ -573,8 +574,8 @@
 		OPTIONS_ROW_STYLE \
 		textalign ITEM_ALIGN_RIGHT \
 		textalignx 0 \
+		mouseEnter { OPTIONS_HOVER_SCRIPT(pDescription, pDvar, "") } \
 		pExtra \
-		decoration \
 	}
 #define OPTIONS_SLIDER(pY, pText, pDvar, pDefault, pMin, pMax, pDescription) \
 	OPTIONS_SLIDER_EX(pY, pText, pDvar, pDefault, pMin, pMax, pDescription, OPTIONS_NO_KEYWORDS)

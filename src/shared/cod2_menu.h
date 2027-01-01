@@ -115,6 +115,7 @@ struct listBoxDef_t {
 #define ITEM_TYPE_BUTTON            1
 #define ITEM_TYPE_EDITFIELD         4       // the value of "dvar" is edited
 #define ITEM_TYPE_BIND              14      // a key of the command "dvar"
+#define ITEM_TYPE_DECIMALFIELD      17      // an edit field of a float cvar, drawn with 2 decimals (the value of a slider)
 
 // Non-zero while a bind item of the options (ITEM_TYPE_BIND) waits for its new key (Quake 3 g_waitingForKey)
 #define g_waitingForKey             (*((int32_t*)0x019a1c90))
