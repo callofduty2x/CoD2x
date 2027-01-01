@@ -27,10 +27,17 @@
  * clients is asked for the list of them ("getstatus", every server answers it). The list is what counts, also an empty one
  * of a server that reports clients (some mods do). Until the server answers, all clients are players.
  * The column is sorted by the players, servers with the same number by the bots.
+ *
+ * Local servers
+ * Vanilla asks for them by the broadcast address 255.255.255.255. Windows sends it only by one network adapter, so with a
+ * VPN (Hamachi, Radmin, ...) or with both cable and Wi-Fi the servers of the other networks were not found. The question is
+ * sent also to the broadcast address of the network of each adapter.
  */
 
 #include "server_browser.h"
 
+#include <winsock2.h> // has to be before windows.h
+#include <ws2tcpip.h>
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -53,8 +60,11 @@
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_menu.h"
+#include "../shared/cod2_net.h"
 
 #define FEEDER_SERVERS              2       // feeder of the list (ui/menudef.h)
+#define LOCAL_SERVERS_PORT          28960   // the first port of the search of the local servers, the same as vanilla
+#define LOCAL_SERVERS_PORTS         4
 #define COLUMN_HOSTNAME             2       // columns of the list
 #define COLUMN_MAP                  3
 #define COLUMN_PLAYERS              4
@@ -497,6 +507,49 @@ static void UI_BinaryServerInsertion(int num)
 // Module
 // ======================================================================================================
 
+/** Sends "getinfo" to the servers in the network of each network adapter. */
+static void server_browser_askLocalNetworks()
+{
+    SOCKET s = socket(AF_INET, SOCK_DGRAM, 0);
+    if (s == INVALID_SOCKET)
+        return;
+
+    INTERFACE_INFO adapters[64];
+    DWORD size = 0;
+    int error = WSAIoctl(s, SIO_GET_INTERFACE_LIST, NULL, 0, adapters, sizeof(adapters), &size, NULL, NULL);
+    closesocket(s);
+    if (error)
+        return;
+
+    for (DWORD i = 0; i < size / sizeof(INTERFACE_INFO); i++) {
+        const INTERFACE_INFO& adapter = adapters[i];
+        if (!(adapter.iiFlags & IFF_UP) || !(adapter.iiFlags & IFF_BROADCAST) || (adapter.iiFlags & IFF_LOOPBACK))
+            continue;
+
+        uint32_t ip = adapter.iiAddress.AddressIn.sin_addr.s_addr;
+        uint32_t mask = adapter.iiNetmask.AddressIn.sin_addr.s_addr;
+        if (ip == 0 || mask == 0 || mask == 0xffffffff)
+            continue;
+
+        uint32_t broadcast = ip | ~mask;
+        netaddr_s address = {};
+        address.type = NA_IP;
+        memcpy(address.ip, &broadcast, sizeof(address.ip));
+
+        for (int port = LOCAL_SERVERS_PORT; port < LOCAL_SERVERS_PORT + LOCAL_SERVERS_PORTS; port++) {
+            address.port = htons(port);
+            NET_OutOfBandPrint(NS_CLIENT, address, "getinfo xxx");
+        }
+    }
+}
+
+/** Command "localservers", the refresh of the source Local. */
+static void CL_LocalServers_f()
+{
+    ((void (__cdecl*)())0x00411a90)(); // clears the list and sends "getinfo xxx" to 255.255.255.255
+    server_browser_askLocalNetworks();
+}
+
 /** Called every frame on frame start. */
 void server_browser_frame()
 {
@@ -538,6 +591,7 @@ void server_browser_init()
 void server_browser_patch()
 {
     patch_call(0x00536a85, (unsigned int)UI_BinaryServerInsertion); // UI_BuildServerDisplayList
+    patch_int32(0x004114f0 + 1, (int32_t)CL_LocalServers_f);        // 004114f0  68901a4100  push CL_LocalServers_f, the command "localservers"
     patch_call(0x0040ed27, (unsigned int)CL_ServerStatusResponse);  // CL_ConnectionlessPacket
     patch_call(0x00533e53, (unsigned int)LAN_CompareServers_Win32); // sub_533e30, comparison of the sort
     patch_call(0x00536529, (unsigned int)LAN_CompareServers_Win32); // UI_BinaryServerInsertion
