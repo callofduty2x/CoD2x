@@ -1023,8 +1023,10 @@ void exception_waitIfCrashed() {
 /**
  * Reports a freeze: saves "CoD2MP_s.exe.freeze.<time>.txt" with the stacks of CoD2 MainThread and
  * CoD2 RenderBackend and sends it to the telemetry endpoint (kind "freeze"). Blocks for a few seconds.
+ * isStillFrozen (can be NULL) is asked after the stacks are taken, which takes a while (the symbols are loaded): when the game
+ * continued meanwhile, it was only slow and nothing is saved or sent.
  */
-void exception_reportFreeze(const char* reason, DWORD frozenMs) {
+void exception_reportFreeze(const char* reason, DWORD frozenMs, bool (*isStillFrozen)()) {
     static volatile LONG reporting = 0;
     static int reportsSent = 0;
 
@@ -1032,7 +1034,6 @@ void exception_reportFreeze(const char* reason, DWORD frozenMs) {
         return;
     if (InterlockedCompareExchange(&reporting, 1, 0) != 0)
         return;
-    reportsSent++;
 
     SYSTEMTIME st;
     GetLocalTime(&st);
@@ -1048,6 +1049,13 @@ void exception_reportFreeze(const char* reason, DWORD frozenMs) {
     input.frozenMs = frozenMs;
     input.time = &st;
     exception_collectReport(input, report);
+
+    if (isStillFrozen && !isStillFrozen()) {
+        logger_add("Not a freeze, the game continued: %s", reason);
+        InterlockedExchange(&reporting, 0);
+        return;
+    }
+    reportsSent++;
 
     std::string json = exception_buildReportJson(report);
     std::string text = exception_toCrlf(exception_buildReportText(report) + "\n=== JSON ===\n" + json + "\n");

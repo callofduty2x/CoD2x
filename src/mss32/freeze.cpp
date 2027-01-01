@@ -6,13 +6,16 @@
 
 #include "shared.h"
 #include "exception.h"
+#include "freeze_watch.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_cmd.h"
 #include "../shared/cod2_client.h"
 
+#define FREEZE_IAT_READFILE     0x00593184  // import of ReadFile in CoD2MP_s.exe
+
 dvar_t* com_freezeWatch = NULL;
 HANDLE crash_watchdogThreadHandle = NULL;
-volatile DWORD freeze_lastHeartbeat = 0;   // Updated by the main thread
+static uint32_t freeze_readFileOriginal = 0;    // 0 = the import is not replaced
 volatile bool freeze_exitThread = false;
 volatile bool freeze_errorDialog = false;   // A fatal error message box is open (the game exits after it), the game is not frozen
 volatile bool freeze_mainThreadBlocked = false;   // The main thread is blocked on purpose (message box, download), the game continues after it
@@ -48,23 +51,19 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
         // An error is being handled (Com_Error): ERR_DROP clears it again and the game continues, so the watchdog keeps running,
         // only the time of the error is not counted as a freeze. The same when the main thread is blocked on purpose.
         if (com_errorEntered || freeze_mainThreadBlocked) {
-            freeze_lastHeartbeat = GetTickCount();
+            freeze_watch_heartbeat();
             continue;
         }
 
         // This thread did not run either (the PC was sleeping, the process was suspended), so the main thread gets the full time again.
         // Not on a server: it shows no freeze error, and freeze_frame prints the whole time it did not run
         if (sleepTime > 5000 && dedicated->value.integer == 0) {
-            freeze_lastHeartbeat = GetTickCount();
+            freeze_watch_heartbeat();
             continue;
         }
 
-        // The heartbeat must be read before the current time: the main thread can update it at any moment, and a heartbeat newer
-        // than the current time would underflow to a huge frozen time
-        DWORD lastHeartbeat = freeze_lastHeartbeat;
-        DWORD currentTime = GetTickCount();
-        DWORD frozenTime = currentTime - lastHeartbeat;
-        if (frozenTime > DEBUG_RELEASE(20000, 12000)) {
+        DWORD frozenTime = 0;
+        if (freeze_watch_isFrozen(DEBUG_RELEASE(20000, 12000), &frozenTime)) {
 
             // Dont show messagebox for servers
             if (dedicated->value.integer > 0) {
@@ -75,10 +74,14 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
             exception_waitIfCrashed();
 
             // Save and send the stacks of the main and render thread while the game is still frozen
-            exception_reportFreeze("Main thread did not finish a frame (freeze watchdog)", frozenTime);
+            exception_reportFreeze("Main thread did not finish a frame (freeze watchdog)", frozenTime, freeze_watch_isStillFrozen);
 
             // It crashed while the report was being sent
             exception_waitIfCrashed();
+
+            // The main thread continued while the report was made: it was slow, the player is not asked to end a game that runs
+            if (!freeze_watch_isStillFrozen())
+                continue;
 
             // Message box asking if to ignore the freeze or create dump file and exit
             int result = MessageBox(NULL,
@@ -99,9 +102,8 @@ DWORD WINAPI freeze_watchdogThreadProc(LPVOID lpParameter) {
 
             } else {
                 // Ignore the freeze and wait for unfreeze
-                while ((currentTime - freeze_lastHeartbeat) > 5000 && !freeze_exitThread && !exception_processCrashed && !hotreload_requested) {
+                while (freeze_watch_getFrozenTime() > 5000 && !freeze_exitThread && !exception_processCrashed && !hotreload_requested) {
                     Sleep(1000);
-                    currentTime = GetTickCount();
                 }
             }
         }
@@ -116,9 +118,37 @@ void Sys_LoadingKeepAlive() {
     logger_add("Sys_LoadingKeepAlive called");
 
     // Update the last heartbeat
-    freeze_lastHeartbeat = GetTickCount();
+    freeze_watch_heartbeat();
 
     ASM_CALL(RETURN_VOID, 0x00465c80);
+}
+
+
+static bool freeze_isErrorDialogOpen() {
+    return freeze_errorDialog;
+}
+
+static void freeze_reportRenderThread(bool (*isStillFrozen)()) {
+    // The render thread does not respond because the game crashed (its crash dialog is open), it is not a freeze
+    exception_waitIfCrashed();
+
+    // Sending the report and waiting for the user is not another freeze for the watchdog
+    freeze_setMainThreadBlocked(true);
+
+    // Save and send the stacks of the main and render thread while the main thread is still stuck
+    exception_reportFreeze("Main thread timed out waiting for the render thread", 4000, isStillFrozen);
+}
+
+static void freeze_showRenderThreadMessage() {
+    showErrorMessage("Error", "Call of Duty 2 has frozen.\n\nThe render thread did not respond within 4 seconds\n\nCoD2x will try to restart the game.");
+}
+
+static void freeze_restartRenderer() {
+    // The watchdog guards the restart again
+    freeze_setMainThreadBlocked(false);
+
+    // call 0040d780    char* vid_restart_cmd()
+    ASM_CALL(RETURN_VOID, 0x0040d780, 0);
 }
 
 
@@ -142,33 +172,16 @@ void sub_004624a0()
     //WaitForSingleObject(data_d528ec, 0xffffffff); - original
 
     // CoD2x:
-    // Wait for the third event, but with finite timeout
-    DWORD wait = WaitForSingleObject(data_d528ec, 4000);
+    // Wait for the third event, but with finite timeout: report, message and vid_restart when the render thread does not answer.
+    // A render thread that answers late (a frame slower than the timeout) is not frozen, the game continues without the restart
+    static const freeze_watch_renderHooks_t hooks = {
+        freeze_isErrorDialogOpen, freeze_reportRenderThread, freeze_showRenderThreadMessage, freeze_restartRenderer };
 
-    // The render thread is not frozen while it shows a fatal error message box (DirectX error, the game exits after it) - keep waiting
-    while (wait == WAIT_TIMEOUT && freeze_errorDialog)
-        wait = WaitForSingleObject(data_d528ec, 1000);
+    freeze_watch_renderResult_e renderResult = freeze_watch_waitForRenderThread(data_d528ec, 4000, &hooks);
 
-    if (wait == WAIT_OBJECT_0)
-        return;
-
-    if (wait == WAIT_TIMEOUT) {
-        // The render thread does not respond because the game crashed (its crash dialog is open), it is not a freeze
-        exception_waitIfCrashed();
-
-        // Sending the report and waiting for the user is not another freeze for the watchdog
-        freeze_setMainThreadBlocked(true);
-
-        // Save and send the stacks of the main and render thread while the main thread is still stuck
-        exception_reportFreeze("Main thread timed out waiting for the render thread", 4000);
-
-        showErrorMessage("Error", "Call of Duty 2 has frozen.\n\nThe render thread did not respond within 4 seconds\n\nCoD2x will try to restart the game.");
-
-        // The watchdog guards the restart again
+    if (renderResult == FREEZE_WATCH_RENDER_SLOW) {
+        logger_add("The render thread answered after more than 4 seconds, the game continues");
         freeze_setMainThreadBlocked(false);
-
-        // call 0040d780    char* vid_restart_cmd()
-        ASM_CALL(RETURN_VOID, 0x0040d780, 0);
     }
     // CoD2x end
 }
@@ -291,14 +304,16 @@ void freeze_frame() {
 
     // For server just print the freeze time
     if (dedicated->value.integer > 0) {
-        DWORD deltaTime = GetTickCount() - freeze_lastHeartbeat;
-        if (freeze_lastHeartbeat > 0 && (deltaTime) > 1000) {
+        static bool firstFrame = true;
+        DWORD deltaTime = freeze_watch_getFrozenTime();
+        if (!firstFrame && (deltaTime) > 1000) {
             Com_DPrintf("Server frozen for %d ms\n", deltaTime);
         }
+        firstFrame = false;
     }
 
     // Update the last heartbeat
-    freeze_lastHeartbeat = GetTickCount();
+    freeze_watch_heartbeat();
 
     // Check if the cvar was modified
     if (com_freezeWatch->modified) {
@@ -330,6 +345,23 @@ void freeze_init() {
 
     if (com_freezeWatch->value.boolean)
         com_freezeWatch->modified = true;
+
+    // The main thread is not frozen while it reads files: ReadFile of the game gives a heartbeat.
+    // Replaced here and not before the entry point, the import table is surely filled.
+    // Not on a server: it shows no freeze error, and freeze_frame prints the whole time of a frame
+    if (dedicated->value.integer == 0 && freeze_readFileOriginal == 0) {
+        freeze_watch_setMainThread(GetCurrentThreadId());
+        freeze_readFileOriginal = *(uint32_t*)FREEZE_IAT_READFILE;
+        patch_int32(FREEZE_IAT_READFILE, (int32_t)(uintptr_t)freeze_watch_readFile);
+    }
+}
+
+/** Called before the DLL is unloaded (hot reload). */
+void freeze_unload() {
+    if (freeze_readFileOriginal == 0)
+        return;
+    patch_int32(FREEZE_IAT_READFILE, (int32_t)freeze_readFileOriginal);
+    freeze_readFileOriginal = 0;
 }
 
 

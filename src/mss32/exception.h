@@ -10,7 +10,7 @@
 #define EXCEPTION_COD2X_FATAL               0xE0C2D203  // CoD2x DLL fatal error (std::terminate, abort); params: [0] = message
 
 bool exception_createMiniDump(EXCEPTION_POINTERS* pExceptionInfo, DWORD threadId, bool fullMemory, const char* kind, char* pathOut, size_t pathOutSize);
-void exception_reportFreeze(const char* reason, DWORD frozenMs);
+void exception_reportFreeze(const char* reason, DWORD frozenMs, bool (*isStillFrozen)());
 void exception_waitIfCrashed();
 
 void exception_patch();

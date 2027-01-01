@@ -157,6 +157,7 @@ void hook_Com_Frame()
             lagometer_unload();
             fpstune_unload();
             frame_limiter_unload();
+            freeze_unload();
             system_load_unload();   // after the modules that use them: stops their threads
             system_trace_unload();
 
