@@ -88,9 +88,12 @@ struct GfxBackEndData {
     int32_t field_00;
     int32_t drawSurfCount;              // draw surfaces of the frame (all its scenes)
     GfxDrawSurf drawSurfs[0x10000];     // the draw surfaces of the frame (0x10000 in the Mac build)
+    char field_80008[0x199d0c];
+    GfxCmdArray commands;               // the render commands of the frame (s_cmdlist while the frontend adds them)
 };
 static_assert(offsetof(GfxBackEndData, drawSurfCount) == 0x04, "offsetof(GfxBackEndData, drawSurfCount)");
 static_assert(offsetof(GfxBackEndData, drawSurfs) == 0x08, "offsetof(GfxBackEndData, drawSurfs)");
+static_assert(offsetof(GfxBackEndData, commands) == 0x219d14, "offsetof(GfxBackEndData, commands)");
 
 // Entity of a scene (model of an entity: player, script model, ...)
 struct GfxEntity {

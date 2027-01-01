@@ -11,6 +11,8 @@
 #include "context_menu.h"
 #include "drawing.h"
 #include "../shared/cod2_dvars.h"
+#include "../shared/cod2_cmd.h"
+#include "../shared/cod2_renderer.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_menu.h"
 
@@ -998,6 +1000,9 @@ static void* hook_R_UsedCachedStaticModelSurface()
 #undef SMC_ENTRY_SIZE
 
 
+// The Direct3D device is lost, set by the renderer (Present or TestCooperativeLevel failed) until the device is recovered
+#define d3d_device_lost     (*((bool*)(gfx_module_addr + 0x001d492c)))
+
 // 10013960 (gfx)    bool R_RecoverLostDevice()
 static bool R_RecoverLostDevice()
 {
@@ -1012,11 +1017,35 @@ static bool R_RecoverLostDevice()
     // Call the original function
     int ret;
     ASM_CALL(RETURN(ret), (gfx_module_addr + 0x00013960), 0);
-    return (ret & 0xff) != 0;
+    bool recovered = (ret & 0xff) != 0;
+
+    // CoD2x: RB_ExecuteRenderCommands goes on and draws the frame, but its render commands were made before the recovery released
+    // and created everything again: their static model surfaces point into the static model cache, which is empty now
+    // (R_ShutdownStaticModelCache), and the index read from a free cache entry is a pointer of its list - a crash in Com_Memcpy
+    // called by RB_TessStaticModelCached (gfx_d3d_mp_x86_s.dll+0x0005EF40). The frame is drawn without its commands like the
+    // frames while the device is lost, the rest of the function runs as before. Only the main thread gets here: the frame is
+    // frontEndDataOut (R_EndFrame_Internal, R_EndDebugFrame).
+    if (recovered)
+        ((GfxCmdHeader*)frontEndDataOut->commands.cmds)->id = 0;    // the end of the commands
+    // CoD2x: End
+
+    return recovered;
 }
 
 
 #if DEBUG
+// debug_deviceLost - marks the Direct3D device as lost (debug builds): the renderer recovers it in this frame like after Alt+Tab
+// in fullscreen (everything is released, IDirect3DDevice9::Reset, everything is created again). Works in a window, the test of
+// the recovery (tests/test_devicelost.py) must not switch the user's desktop to fullscreen.
+static void window_debugDeviceLost_cmd() {
+    if (!gfx_module_addr) {
+        Com_Printf("debug_deviceLost: no renderer\n");
+        return;
+    }
+    d3d_device_lost = true;
+    Com_Printf("debug_deviceLost: the device is marked as lost\n");
+}
+
 // No-focus mode of the debug game, "+set win_noFocus 1" on the command line (the automated tests, tests/testlib.py):
 // a started game does not take the focus of the application the user works in and its windows (console, splash screen,
 // game window) stay under the other windows. The game runs as one that lost the focus, until the player picks it
@@ -1104,6 +1133,13 @@ void window_rendered() {
 
 }
 
+/** Called before hot reload. */
+void window_unload() {
+    #if DEBUG
+    Cmd_RemoveCommand("debug_deviceLost");
+    #endif
+}
+
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void window_init() {
     // We need to register cvars here to fix the issue caused by registering cvars in renderer that are also referenced in CoD2MP_s.exe
@@ -1122,6 +1158,7 @@ void window_init() {
     #if DEBUG
     // Only the value of the command line is used (window_noFocusPatch), a change in the running game does nothing
     Dvar_RegisterBool("win_noFocus", false, (enum dvarFlags_e)0);
+    Cmd_AddCommand("debug_deviceLost", window_debugDeviceLost_cmd);
     #endif
 }
 

@@ -143,6 +143,7 @@ void hook_Com_Frame()
             debug_pipe_unload();
             debug_input_unload();
             debug_screenshot_unload();
+            window_unload();
             common_unload();
             weapons_unload();
             radar_unload();
