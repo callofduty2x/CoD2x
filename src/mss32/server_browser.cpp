@@ -7,9 +7,12 @@
  * ignored. The search is applied after the filters of the game (full, empty, gametype, ...).
  *
  * Maximum ping
- * ui_browserFilterPing is text (0 or empty = no limit) so a menu edit field can set any value typed by hand, next to a
- * cycler of standard values. It hides servers with a higher ping, like the search it runs in
+ * ui_browserFilterPing is text (0 or empty = no limit) so a menu edit field can set any value typed by hand, next to the
+ * buttons of standard values. It hides servers with a higher ping, like the search it runs in
  * UI_BinaryServerInsertion. A server that has not answered yet (ping <= 0) is kept until it answers.
+ *
+ * ui_browserFilterTextOn and ui_browserFilterPingOn tell the menu if the filters are on (dvarTest can not test a text for
+ * being empty): it shows a tick, a click on it turns the filter off.
  *
  * UI_BuildServerDisplayList adds every server that passed the filters of the game by UI_BinaryServerInsertion - the hook
  * skips the others. When the text changes, the list is built again from the servers the client already knows.
@@ -70,6 +73,8 @@
 
 static dvar_t* ui_browserFilterText;
 static dvar_t* ui_browserFilterPing;    // maximum ping as text, 0 or empty = no limit
+static dvar_t* ui_browserFilterTextOn;  // is the filter on, for the menu
+static dvar_t* ui_browserFilterPingOn;
 
 // What serverInfo_t does not have
 struct serverDetails_t {
@@ -522,6 +527,8 @@ void server_browser_frame()
     if (ui_browserFilterText->modified || ui_browserFilterPing->modified || ui_netSource->value.integer != lastSource) {
         ui_browserFilterText->modified = false;
         ui_browserFilterPing->modified = false;
+        Dvar_SetBool(ui_browserFilterTextOn, ui_browserFilterText->value.string[0] != '\0');
+        Dvar_SetBool(ui_browserFilterPingOn, atoi(ui_browserFilterPing->value.string) > 0);
         lastSource = ui_netSource->value.integer;
         UI_BuildServerDisplayList(1);
     }
@@ -546,6 +553,8 @@ void server_browser_init()
 {
     ui_browserFilterText = Dvar_RegisterString("ui_browserFilterText", "", (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
     ui_browserFilterPing = Dvar_RegisterString("ui_browserFilterPing", "", (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    ui_browserFilterTextOn = Dvar_RegisterBool("ui_browserFilterTextOn", false, (enum dvarFlags_e)(DVAR_NOWRITE | DVAR_CHANGEABLE_RESET));
+    ui_browserFilterPingOn = Dvar_RegisterBool("ui_browserFilterPingOn", false, (enum dvarFlags_e)(DVAR_NOWRITE | DVAR_CHANGEABLE_RESET));
 }
 
 /** Called before the entry point is called. Used to patch the memory. */

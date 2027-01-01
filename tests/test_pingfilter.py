@@ -4,7 +4,7 @@ driven through the control pipe of the debug game, tests/testlib.py).
 
 Checks, with the menu used like a player does it (clicks, typed text):
   - the Join Server menu opens and ui_browserFilterPing defaults to off (empty)
-  - the standard preset buttons set their value (30, 60, 90) and X clears it
+  - the standard preset buttons set their value (30, 60, 90) and a click on the tick clears it
   - the number field takes a typed custom value (25) without crashing the game
     (regression: a numeric dvar read as a string crashed when such a field was clicked - fixed by a string dvar)
 
@@ -45,19 +45,34 @@ def main():
         # the default, not the value: the dvar is archived, the config of the tester may have one
         check("default=" in request(pipe, "!dvar ui_browserFilterPing"), "ui_browserFilterPing defaults to off (empty)")
 
+        def tick(name, value):  # set in the next frame
+            return bool(wait_until(lambda: dvar(pipe, "ui_browserFilter%sOn" % name) == value, 3))
+
         # the standard preset buttons
         for item, val in (("ping30", "30"), ("ping60", "60"), ("ping90", "90")):
             request(pipe, "click " + item)
             check(dvar(pipe, "ui_browserFilterPing") == val, "the %s button sets the filter to %s" % (item, val))
+        check(tick("Ping", "1"), "the tick of the ping filter is shown")
 
         request(pipe, "click pingclear")
-        check(dvar(pipe, "ui_browserFilterPing") == "", "the X button clears the filter")
+        check(dvar(pipe, "ui_browserFilterPing") == "", "a click on the tick clears the filter")
+        check(tick("Ping", "0"), "the tick of the ping filter is hidden")
 
         # a custom value, typed by hand into the number field (the old crash: clicking a numeric-dvar field)
         request(pipe, "click pingfilter")
         check("pong" in request(pipe, "!ping"), "the game survives clicking the ping field (no numeric-field crash)")
         request(pipe, "type 25")
         check(dvar(pipe, "ui_browserFilterPing") == "25", "a custom value (25) can be typed into the field")
+        check(tick("Ping", "1"), "the tick is shown for a typed value too")
+
+        # the search has the same tick
+        request(pipe, "click searchclear")
+        check(tick("Text", "0"), "the tick of the search is hidden without a text")
+        request(pipe, "click searchfield")
+        request(pipe, "type toujane")
+        check(tick("Text", "1"), "the tick of the search is shown with a text")
+        request(pipe, "click searchclear")
+        check(dvar(pipe, "ui_browserFilterText") == "" and tick("Text", "0"), "a click on the tick clears the search")
 
     return s.exit_code()
 

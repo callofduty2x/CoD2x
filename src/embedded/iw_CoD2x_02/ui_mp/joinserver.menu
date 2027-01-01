@@ -171,11 +171,12 @@
 			action { play "mouse_click" }
 		}
 
+		// The box at the end of the row: a tick while the filter is on, a click turns it off
 		itemDef 
 		{
 			name searchclear
 			type ITEM_TYPE_BUTTON
-			text "X"
+			text ""
 			rect 195 4 15 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 7
@@ -189,8 +190,31 @@
 			backcolor 0 0 0 .6
 			forecolor 1 1 1 1
 			visible 1 
-			mouseenter { play "mouse_over" }
+			mouseEnter { setitemcolor searchclear backcolor .45 .45 .35 .6 ; play "mouse_over" }
+			mouseExit { setitemcolor searchclear backcolor 0 0 0 .6 }
 			action { play "mouse_click" ; setdvar ui_browserFilterText "" }
+		}
+		itemDef
+		{
+			name searchlens
+			rect 196 5 13 13
+			style WINDOW_STYLE_SHADER
+			background "cod2x_flt_lens"
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterTextOn"
+			showDvar { "0" }
+		}
+		itemDef
+		{
+			name searchtick
+			rect 196 5 13 13
+			style WINDOW_STYLE_SHADER
+			background "cod2x_flt_tick"
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterTextOn"
+			showDvar { "1" }
 		}
 
 		// CoD2x: maximum ping filter (ui_browserFilterPing, see server_browser.cpp)
@@ -219,7 +243,7 @@
 			action { play "mouse_click" }
 		}
 
-		// CoD2x: standard ping presets, the active one is highlighted; X clears the filter
+		// CoD2x: standard ping presets, the active one is highlighted
 		itemDef
 		{
 			name ping30on
@@ -316,11 +340,12 @@
 			mouseenter { play "mouse_over" }
 			action { play "mouse_click" ; setdvar ui_browserFilterPing "90" }
 		}
+		// The box at the end of the row: a tick while the filter is on, a click turns it off
 		itemDef
 		{
 			name pingclear
 			type ITEM_TYPE_BUTTON
-			text "X"
+			text ""
 			rect 195 21 15 15
 			textalign ITEM_ALIGN_CENTER
 			textalignx 7
@@ -334,8 +359,20 @@
 			backcolor 0 0 0 .6
 			forecolor 1 1 1 1
 			visible 1
-			mouseenter { play "mouse_over" }
+			mouseEnter { setitemcolor pingclear backcolor .45 .45 .35 .6 ; play "mouse_over" }
+			mouseExit { setitemcolor pingclear backcolor 0 0 0 .6 }
 			action { play "mouse_click" ; setdvar ui_browserFilterPing "" }
+		}
+		itemDef
+		{
+			name pingtick
+			rect 196 22 13 13
+			style WINDOW_STYLE_SHADER
+			background "cod2x_flt_tick"
+			visible 1
+			decoration
+			dvarTest "ui_browserFilterPingOn"
+			showDvar { "1" }
 		}
 
 		itemDef 
