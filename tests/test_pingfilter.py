@@ -4,7 +4,7 @@ driven through the control pipe of the debug game, tests/testlib.py).
 
 Checks, with the menu used like a player does it (clicks, typed text):
   - the Join Server menu opens and ui_browserFilterPing defaults to off (empty)
-  - the standard preset buttons set their value (30, 60, 90) and Off clears it
+  - the standard preset buttons set their value (30, 60, 90) and X clears it
   - the number field takes a typed custom value (25) without crashing the game
     (regression: a numeric dvar read as a string crashed when such a field was clicked - fixed by a string dvar)
 
@@ -42,15 +42,16 @@ def main():
             return is_open(pipe, "joinserver")
         check(bool(wait_until(open_join, 40)), "the Join Server menu opens")
 
-        check(dvar(pipe, "ui_browserFilterPing") == "", "ui_browserFilterPing defaults to off (empty)")
+        # the default, not the value: the dvar is archived, the config of the tester may have one
+        check("default=" in request(pipe, "!dvar ui_browserFilterPing"), "ui_browserFilterPing defaults to off (empty)")
 
         # the standard preset buttons
         for item, val in (("ping30", "30"), ("ping60", "60"), ("ping90", "90")):
             request(pipe, "click " + item)
             check(dvar(pipe, "ui_browserFilterPing") == val, "the %s button sets the filter to %s" % (item, val))
 
-        request(pipe, "click pingoff")
-        check(dvar(pipe, "ui_browserFilterPing") == "", "the Off button clears the filter")
+        request(pipe, "click pingclear")
+        check(dvar(pipe, "ui_browserFilterPing") == "", "the X button clears the filter")
 
         # a custom value, typed by hand into the number field (the old crash: clicking a numeric-dvar field)
         request(pipe, "click pingfilter")
