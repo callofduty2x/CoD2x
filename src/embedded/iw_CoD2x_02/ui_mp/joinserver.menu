@@ -193,6 +193,118 @@
 			action { play "mouse_click" ; setdvar ui_browserFilterText "" }
 		}
 
+		// CoD2x: maximum ping filter (ui_browserFilterPing, see server_browser.cpp)
+		itemDef
+		{
+			name pingfilter
+			type ITEM_TYPE_EDITFIELD
+			text "Max ping:"
+			dvar "ui_browserFilterPing"
+			maxChars 4
+			maxPaintChars 4
+			rect 10 38 110 15
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" }
+		}
+
+		// CoD2x: standard ping presets - each sets ui_browserFilterPing; the field above takes any typed value
+		itemDef
+		{
+			name ping30
+			type ITEM_TYPE_BUTTON
+			text "30"
+			rect 122 38 21 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 10
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "30" }
+		}
+		itemDef
+		{
+			name ping60
+			type ITEM_TYPE_BUTTON
+			text "60"
+			rect 145 38 21 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 10
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "60" }
+		}
+		itemDef
+		{
+			name ping90
+			type ITEM_TYPE_BUTTON
+			text "90"
+			rect 168 38 21 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 10
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "90" }
+		}
+		itemDef
+		{
+			name pingoff
+			type ITEM_TYPE_BUTTON
+			text "Off"
+			rect 191 38 19 15
+			textalign ITEM_ALIGN_CENTER
+			textalignx 9
+			textaligny 12
+			textstyle 3
+			textfont UI_FONT_NORMAL
+			textscale GLOBAL_TEXTSCALE1
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			backcolor 0 0 0 .6
+			forecolor 1 1 1 1
+			visible 1
+			mouseenter { play "mouse_over" }
+			action { play "mouse_click" ; setdvar ui_browserFilterPing "" }
+		}
+
 		itemDef 
 		{
 			name refreshdate

@@ -6,6 +6,11 @@
  * map name ("mp_farmhouse") or in the map name the list shows ("Beltot, France"). Upper / lower case and text codes are
  * ignored. The search is applied after the filters of the game (full, empty, gametype, ...).
  *
+ * Maximum ping
+ * ui_browserFilterPing is text (0 or empty = no limit) so a menu edit field can set any value typed by hand, next to a
+ * cycler of standard values. It hides servers with a higher ping, like the search it runs in
+ * UI_BinaryServerInsertion. A server that has not answered yet (ping <= 0) is kept until it answers.
+ *
  * UI_BuildServerDisplayList adds every server that passed the filters of the game by UI_BinaryServerInsertion - the hook
  * skips the others. When the text changes, the list is built again from the servers the client already knows.
  *
@@ -64,6 +69,7 @@
 #define STATUS_ATTEMPTS             3
 
 static dvar_t* ui_browserFilterText;
+static dvar_t* ui_browserFilterPing;    // maximum ping as text, 0 or empty = no limit
 
 // What serverInfo_t does not have
 struct serverDetails_t {
@@ -461,16 +467,22 @@ bool server_browser_contains(const char* text, const wchar_t* filter)
     return wcsstr(normalized, filter) != NULL;
 }
 
-/** True if the server of the current list (ui_netSource) matches the search text. */
+/** True if the server of the current list (ui_netSource) matches the search text and the maximum ping. */
 static bool server_browser_isFound(int num)
 {
+    const serverInfo_t* server = LAN_GetServerPtr(num, ui_netSource->value.integer);
+    if (!server)
+        return true;
+
+    // CoD2x: maximum ping (ui_browserFilterPing, 0 = no limit). A server that has not answered yet (ping <= 0, the
+    // list shows its address) is kept until it answers - the next list build then applies the filter to it.
+    int maxPing = atoi(ui_browserFilterPing->value.string);
+    if (maxPing > 0 && server->ping > maxPing)
+        return false;
+
     wchar_t filter[SERVER_BROWSER_TEXT_MAX];
     server_browser_normalize(ui_browserFilterText->value.string, filter, SERVER_BROWSER_TEXT_MAX);
     if (filter[0] == L'\0')
-        return true;
-
-    const serverInfo_t* server = LAN_GetServerPtr(num, ui_netSource->value.integer);
-    if (!server)
         return true;
 
     return server_browser_contains(server_browser_getDisplayName(server).c_str(), filter) ||
@@ -507,8 +519,9 @@ void server_browser_frame()
         return;
 
     // The search text or the source changed: build the list again
-    if (ui_browserFilterText->modified || ui_netSource->value.integer != lastSource) {
+    if (ui_browserFilterText->modified || ui_browserFilterPing->modified || ui_netSource->value.integer != lastSource) {
         ui_browserFilterText->modified = false;
+        ui_browserFilterPing->modified = false;
         lastSource = ui_netSource->value.integer;
         UI_BuildServerDisplayList(1);
     }
@@ -532,6 +545,7 @@ void server_browser_frame()
 void server_browser_init()
 {
     ui_browserFilterText = Dvar_RegisterString("ui_browserFilterText", "", (enum dvarFlags_e)(DVAR_CHANGEABLE_RESET));
+    ui_browserFilterPing = Dvar_RegisterString("ui_browserFilterPing", "", (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 }
 
 /** Called before the entry point is called. Used to patch the memory. */
