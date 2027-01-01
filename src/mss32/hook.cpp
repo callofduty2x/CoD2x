@@ -57,6 +57,7 @@
 #include "language.h"
 #include "master_server.h"
 #include "server_browser.h"
+#include "connect.h"
 #include "error.h"
 #include "downloading.h"
 #include "demo.h"
@@ -463,6 +464,7 @@ bool hook_patch() {
     updater_patch();
     master_server_patch();
     server_browser_patch();
+    connect_patch();
     demo_browser_patch();
     downloading_patch();
     drawing_patch();
