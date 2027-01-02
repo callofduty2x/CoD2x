@@ -85,7 +85,7 @@ def test_look(pipe, out):
     request(pipe, "set sensitivity_scope 1")
 
     click_value(pipe, "sensitivity")
-    check(is_editing(pipe) and dvar(pipe, "ui_sliderValue") == "5", "a click edits the value: %r" % dvar(pipe, "ui_sliderValue"))
+    check(is_editing(pipe) and dvar(pipe, "ui_sliderValue") == "5.00", "a click edits the value: %r" % dvar(pipe, "ui_sliderValue"))
     testlib.screenshot(pipe, out, "01_selected", settle=0.1)
     step(pipe, 'type "3.217"')
     check(dvar(pipe, "ui_sliderValue") == "3.217", "the number is typed over the old one: %r" % dvar(pipe, "ui_sliderValue"))
@@ -120,18 +120,20 @@ def test_look(pipe, out):
     type_value(pipe, "sensitivity_MG", "5000", "ENTER")
     check_value(pipe, "sensitivity_MG", 100, "over the maximum of the cvar")
 
-    # A value that is not changed keeps its decimals
-    request(pipe, "set sensitivity 3.1234567")
-    before = dvar(pipe, "sensitivity")
-    click_value(pipe, "sensitivity")
-    step(pipe, "key ENTER")
-    check(dvar(pipe, "sensitivity") == before, "not changed: %s" % dvar(pipe, "sensitivity"))
+    # The edited text is the drawn one: rounded to 2 decimals, or with 3 - 4 exact ones. Not changed, the cvar keeps its decimals.
+    for value, text in (("0.888889", "0.89"), ("3.1234567", "3.12"), ("0.545", "0.545"), ("12", "12.00")):
+        request(pipe, "set sensitivity " + value)
+        before = dvar(pipe, "sensitivity")
+        click_value(pipe, "sensitivity")
+        check(dvar(pipe, "ui_sliderValue") == text, "%s is edited as %s: %r" % (value, text, dvar(pipe, "ui_sliderValue")))
+        step(pipe, "key ENTER")
+        check(dvar(pipe, "sensitivity") == before, "not changed by Enter: %s" % dvar(pipe, "sensitivity"))
 
     # A click elsewhere: on the value of another row, on the slider, on the reset button of the same row
     type_value(pipe, "sensitivity", "6.5")
     click_value(pipe, "sensitivity_scope")
     check_value(pipe, "sensitivity", 6.5, "a click on another value sets it")
-    check(is_editing(pipe) and dvar(pipe, "ui_sliderValue") == "1", "the other value is edited: %r" % dvar(pipe, "ui_sliderValue"))
+    check(is_editing(pipe) and dvar(pipe, "ui_sliderValue") == "1.00", "the other value is edited: %r" % dvar(pipe, "ui_sliderValue"))
     step(pipe, 'type "1.5"')
     x, y, _ = items(pipe, "options_slider")["sensitivity_scope"]
     step(pipe, "click %g %g" % (x, y))

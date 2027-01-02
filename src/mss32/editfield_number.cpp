@@ -1,8 +1,9 @@
 /*
  * The value next to a slider of the options (an ITEM_TYPE_DECIMALFIELD with the name options_slider_value) can be typed.
  *
- * A click or ENTER on it edits its number as a text with all its decimals, everything selected. Enter, Tab, the up / down arrow
- * or a click elsewhere sets the cvar (menu_dvar_setTypedValue), ESC leaves it as it was.
+ * A click or ENTER on it edits its number as a text, everything selected. The text is the same as the drawn one, also rounded
+ * (0.89 of 0.888889). Enter, Tab, the up / down arrow or a click elsewhere sets the cvar (menu_dvar_setTypedValue) if the text
+ * was changed, ESC leaves it as it was.
  *
  * Vanilla edits such a field too, but sets the cvar after every key ("0." on the way to "0.54" is refused or used) and does
  * not know the names of menu_dvar.cpp. So while it is edited, the item is an edit field (ITEM_TYPE_EDITFIELD) of the text cvar
@@ -61,7 +62,14 @@ bool editfield_number_begin(itemDef_t* item)
     if (!editDef)
         return false;
 
-    Dvar_SetFromStringByName(editfield_number_dvar, menu_dvar_getValueStringSafe(item->dvar));
+    // The number as it is drawn: with 2 decimals by the game, or with more
+    std::string number = editfield_number_getText(item);
+    if (number.empty()) {
+        char text[64];
+        snprintf(text, sizeof(text), "%.2f", strtof(menu_dvar_getValueStringSafe(item->dvar), NULL));
+        number = text;
+    }
+    Dvar_SetFromStringByName(editfield_number_dvar, number.c_str());
     editfield_number_edited.item = item;
     editfield_number_edited.dvar = item->dvar;
     editfield_number_edited.type = item->type;
@@ -95,7 +103,7 @@ void editfield_number_end(bool apply)
         editDef->paintOffset = 0;
     }
 
-    // Not changed: the cvar keeps all its decimals, the text has 6 digits
+    // Not changed: the cvar keeps all its decimals, the text is rounded
     std::string text = Dvar_GetString(editfield_number_dvar);
     if (!apply || text == editfield_number_edited.text)
         return;
