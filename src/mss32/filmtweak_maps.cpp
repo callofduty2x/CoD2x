@@ -98,8 +98,9 @@ static dvar_t* ui_filmTweakMapCanDelete;    // 1 = the selected row is a set of 
 
 static std::vector<filmtweak_maps_set_t> filmtweak_maps_sets;  // the default set, then the maps by the name
 static bool filmtweak_maps_loaded = false;
-static std::string filmtweak_maps_cvarsText;    // the cvars of the sets as they were read or written the last time
-static std::string filmtweak_maps_defaultText;  // r_filmTweakDefault then
+static std::vector<dvar_t*> filmtweak_maps_cvars;   // the cvars of the sets, their flag modified = changed by something else
+static int filmtweak_maps_dvarCount = 0;        // dvar_count when they were searched, another one = there can be a new one
+static std::string filmtweak_maps_defaultText;  // r_filmTweakDefault as it was read or written the last time
 static std::string filmtweak_maps_map;          // the map the client is on, "" for none
 static std::string filmtweak_maps_usedMap;      // the map of the set the map of the client uses, "" = the default set
 static std::string filmtweak_maps_editedMap;    // the map of the set the cvars have the values of, "" = the default set
@@ -295,24 +296,41 @@ static std::string filmtweak_maps_getCvarMap(const dvar_t* dvar)
     return map;
 }
 
-/** The cvars of the sets as one text, to see that something else changed them (exec of a config, the console). */
-static std::string filmtweak_maps_getCvarsText()
+/** Searches the cvars of the sets in all the cvars of the game: the default one and the ones of the maps. */
+static std::vector<dvar_t*> filmtweak_maps_findCvars()
 {
-    std::string text = r_filmTweakDefault->value.string;
-    for (const dvar_t* dvar = sortedDvars; dvar; dvar = dvar->next) {
-        std::string map = filmtweak_maps_getCvarMap(dvar);
-        if (map.empty() || dvar->type != DVAR_TYPE_STRING)
-            continue;
-        text += '\n' + map + ' ' + dvar->value.string;
+    std::vector<dvar_t*> cvars = { r_filmTweakDefault };
+    for (dvar_t* dvar = sortedDvars; dvar; dvar = dvar->next) {
+        if (dvar->type == DVAR_TYPE_STRING && !filmtweak_maps_getCvarMap(dvar).empty())
+            cvars.push_back(dvar);
     }
-    return text;
+    return cvars;
 }
 
 /** The cvars of the sets are as the sets now: a later change of them is one of something else. */
 static void filmtweak_maps_rememberCvars()
 {
-    filmtweak_maps_cvarsText = filmtweak_maps_getCvarsText();
+    filmtweak_maps_cvars = filmtweak_maps_findCvars();
+    filmtweak_maps_dvarCount = dvar_count;
     filmtweak_maps_defaultText = r_filmTweakDefault->value.string;
+    for (dvar_t* dvar : filmtweak_maps_cvars)
+        dvar->modified = false;
+}
+
+/** True when something else changed the cvars of the sets (exec of a config, the console). Called every frame, so all
+ *  the cvars are searched only when one was created: the game does not set modified of a new cvar. */
+static bool filmtweak_maps_areCvarsChanged()
+{
+    if (filmtweak_maps_dvarCount != dvar_count) {
+        filmtweak_maps_dvarCount = dvar_count;
+        if (filmtweak_maps_findCvars().size() != filmtweak_maps_cvars.size())
+            return true;
+    }
+    for (const dvar_t* dvar : filmtweak_maps_cvars) {
+        if (dvar->modified)
+            return true;
+    }
+    return false;
 }
 
 /** Reads the sets of the cvars (the config made them, also one executed later). Without r_filmTweakDefault the default
@@ -489,7 +507,7 @@ void filmtweak_maps_frame()
     // The sets are read in the first frame (the config was executed), and again when something else changed their cvars:
     // exec of a config, the console. Else the next save would write the old sets over them. The cvars get the values of
     // the edited set as it is now (the default one if it is gone)
-    if (!filmtweak_maps_loaded || filmtweak_maps_getCvarsText() != filmtweak_maps_cvarsText) {
+    if (!filmtweak_maps_loaded || filmtweak_maps_areCvarsChanged()) {
         filmtweak_maps_loaded = true;
         filmtweak_maps_load();
         filmtweak_maps_edit(filmtweak_maps_editedMap);

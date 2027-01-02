@@ -109,6 +109,7 @@ typedef struct dvar_s
 
 #if COD2X_WIN32
     #define sortedDvars (*((dvar_t**)0x00c5c5c4))   // the first of all the dvars in alphabetical order, linked by next
+    #define dvar_count (*((int32_t*)0x00c5c584))        // number of all the dvars, a created one adds 1 (they are never removed)
 #endif
 
 inline dvar_t* Dvar_RegisterBool(const char* name, bool value, enum dvarFlags_e flags) {
