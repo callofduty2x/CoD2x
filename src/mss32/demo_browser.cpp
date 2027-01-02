@@ -47,6 +47,7 @@
 #include "ownerdraw.h"
 #include "server_browser.h"
 #include "text.h"
+#include "version_select.h"
 #include "web_demo.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_cmd.h"
@@ -955,6 +956,9 @@ static int UI_FeederCount(float feederID)
     // The lines of the config
     if (feederID == FEEDER_CONFIG)
         return config_editor_getRowCount();
+    // The versions of CoD2x
+    if (feederID == FEEDER_VERSIONS)
+        return version_select_getRowCount();
     // CoD2x: End
 
     // Call the original function

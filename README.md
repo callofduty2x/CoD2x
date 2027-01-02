@@ -105,7 +105,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - Demos menu: list of your recorded demos with search, play, rename and delete. Demos are played in a player in the web browser - any time, free camera, all players, export to video
   - ![alt text](images/cod2-demos.jpg)
 - Server browser: search field, whole server names, bots counted separately (`8 (12) / 64`), up to 32 LAN servers
-- Main menu: CoD2x announcements and events, release notes of all versions, language selection, music with its own volume (`snd_volumeMainMenu`)
+- Main menu: CoD2x announcements and events, release notes of all versions and a list to install another one (older, newer or a test version), language selection, music with its own volume (`snd_volumeMainMenu`)
 - The main menu is always the one of CoD2x - a mod can not replace it
 - Menu cursor has the precision of a pixel and moves the same in fullscreen and in a window (speed `m_menuSensitivity`, 1 = original), in a window the cursor of Windows takes over at the border (`m_useDesktopCursor 1` = the menu cursor follows the cursor of Windows like before); the view does not turn after a menu is closed (raw input in a window); edit fields work like in Windows (insert mode, click to place the cursor)
 

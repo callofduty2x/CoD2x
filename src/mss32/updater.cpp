@@ -63,10 +63,10 @@ static void updater_showForceUpdateDialog() {
 
 // Client: downloads the DLL, blocks until it is done (the update dialog waits for it). An incomplete file is
 // downloaded again.
-static bool updater_downloadDll(const char *url, const char *downloadPath, char *errorBuffer, size_t errorBufferSize) {
+static bool updater_downloadDll(const char *url, const char *downloadPath, bool verify, char *errorBuffer, size_t errorBufferSize) {
     HttpDownload download;
     for (int retry = 0; ; retry++) {
-        if (!download.download(url, downloadPath, "MZ") && !download.isInterrupted()) {
+        if (!download.download(url, downloadPath, "MZ", verify) && !download.isInterrupted()) {
             snprintf(errorBuffer, errorBufferSize, "Failed to download '%s': %s.", url, download.getError().c_str());
             return false;
         }
@@ -134,9 +134,9 @@ bool updater_swapFile(const char *dllFilePathNew, std::string* error) {
 }
 
 
-static bool updater_downloadAndReplaceDllFile(const char *url, char *errorBuffer, size_t errorBufferSize) {
+static bool updater_downloadAndReplaceDllFile(const char *url, bool verify, char *errorBuffer, size_t errorBufferSize) {
     std::string newPath = updater_getDllPath("mss32_new.dll");
-    if (!updater_downloadDll(url, newPath.c_str(), errorBuffer, errorBufferSize))
+    if (!updater_downloadDll(url, newPath.c_str(), verify, errorBuffer, errorBufferSize))
         return false;
 
     std::string error;
@@ -350,22 +350,34 @@ static void updater_processHttpsResult(const UpdaterHttpsResult& result)
 }
 
 
+/**
+ * Client: replaces mss32.dll with the one of another version (an update or a chosen version), the game has to be restarted then.
+ * Blocks until it is downloaded. Returns only when it is installed, else it ends in Com_Error.
+ * verify: false only for a test master server (http).
+ */
+void updater_install(const char* url, const char* version, bool verify) {
+    char errorBuffer[1024];
+    freeze_setMainThreadBlocked(true); // no frames during the download, it can take minutes
+    bool ok = updater_downloadAndReplaceDllFile(url, verify, errorBuffer, sizeof(errorBuffer));
+    freeze_setMainThreadBlocked(false);
+    if (!ok) {
+        error_report(ERROR_KIND_COD2X_UPDATE, std::string("CoD2x update ") + version + " not installed: " + errorBuffer);
+        Com_Error(ERR_DROP, "Failed to download and replace file.\n\n%s", errorBuffer);
+    }
+}
+
+/** Client: starts the game again with the same command line and ends this one. */
+void updater_restartGame() {
+    ShellExecute(NULL, "open", EXE_PATH, EXE_COMMAND_LINE, NULL, SW_SHOWNORMAL);
+    system_trace_stop(); // of a running lagometer recording, it can not be stopped when the process ends
+    ExitProcess(0);
+}
+
 // This function is called when the user confirms the update dialog
 // Original func: 0x0053bc40
 static void updater_dialogConfirmed() {
-    char errorBuffer[1024];
-    freeze_setMainThreadBlocked(true); // no frames during the download, it can take minutes
-    bool ok = updater_downloadAndReplaceDllFile(cl_updateFiles->value.string, errorBuffer, sizeof(errorBuffer));
-    freeze_setMainThreadBlocked(false);
-    if (ok) {
-        // Restart the application with command line arguments
-        ShellExecute(NULL, "open", EXE_PATH, EXE_COMMAND_LINE, NULL, SW_SHOWNORMAL);
-        system_trace_stop(); // of a running lagometer recording, it can not be stopped when the process ends
-        ExitProcess(0);
-    } else {
-        error_report(ERROR_KIND_COD2X_UPDATE, std::string("CoD2x update ") + cl_updateVersion->value.string + " not installed: " + errorBuffer);
-        Com_Error(ERR_DROP, "Failed to download and replace file.\n\n%s", errorBuffer);
-    }
+    updater_install(cl_updateFiles->value.string, cl_updateVersion->value.string);
+    updater_restartGame();
 }
 
 

@@ -50,6 +50,7 @@
 #include "language.h"
 #include "menu_helper.h"
 #include "text.h"
+#include "version_select.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_menu.h"
@@ -378,6 +379,11 @@ static const char* UI_FeederItemText(int column, int index, float feederID, void
     if (feederID == FEEDER_CONFIG) {
         *handle = NULL;
         return config_editor_itemText(server_browser_listBox, column, index);
+    }
+    // The versions of CoD2x
+    if (feederID == FEEDER_VERSIONS) {
+        *handle = NULL;
+        return version_select_itemText(server_browser_listBox, column, index);
     }
     // CoD2x: End
 

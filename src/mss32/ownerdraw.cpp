@@ -17,6 +17,7 @@
  *   ownerdraw 412   Text of the popups of the custom binds                   custom_binds.cpp
  *   ownerdraw 413   What the selected line of the config is                  config_editor.cpp
  *   ownerdraw 414   Text of the popups of the config editor                  config_editor.cpp
+ *   ownerdraw 415   Text of the question before another version is installed version_select.cpp
  *
  * 501 ..: universal items, also for the menus of mods (they take their content from the dvar of the item)
  *   ownerdraw 501   Markdown text, scrolled, with links                      ownerdraw_text_md.cpp
@@ -54,6 +55,7 @@
 #include "ownerdraw_teammates_preview.h"
 #include "ownerdraw_text_md.h"
 #include "ownerdraw_web_image.h"
+#include "version_select.h"
 #include "../shared/cod2_dvars.h"
 
 
@@ -137,6 +139,7 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
         case UI_OWNERDRAW_COD2X_BIND_POPUP:     custom_binds_drawPopup(draw); return;
         case UI_OWNERDRAW_COD2X_CONFIG_INFO:    config_editor_drawInfo(draw); return;
         case UI_OWNERDRAW_COD2X_CONFIG_POPUP:   config_editor_drawPopup(draw); return;
+        case UI_OWNERDRAW_COD2X_VERSION_POPUP:  version_select_drawPopup(draw); return;
         case UI_OWNERDRAW_COD2X_TEXT_MD:        ownerdraw_text_md_itemDraw(draw); return;
         case UI_OWNERDRAW_COD2X_WEB_IMAGE:      ownerdraw_web_image_draw(draw); return;
         case UI_OWNERDRAW_COD2X_COLOR_BOX:      ownerdraw_color_picker_drawBox(draw); return;
@@ -200,6 +203,7 @@ void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
     used |= demo_browser_handleKey(menu, key, down);
     used |= custom_binds_handleKey(menu, key, down);
     used |= config_editor_handleKey(menu, key, down);
+    used |= version_select_handleKey(menu, key, down);
     if (used)
         return NULL;
     // CoD2x: End

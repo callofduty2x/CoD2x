@@ -207,23 +207,28 @@ void registry_init() {
 }
 
 
+/**
+ * Saves the version of CoD2x of the last start. Choose version (version_select.cpp) sets the version it installs, an
+ * older one then does not show the warning about a downgrade (registry_init).
+ */
+bool registry_setVersion(const char* version) {
+    HKEY hKey;
+    if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, REGISTRY_COD2_PATH, 0, KEY_READ | KEY_WRITE, &hKey) != ERROR_SUCCESS)
+        return false;
+    LONG result = RegSetValueExA(hKey, "COD2X_VERSION", 0, REG_SZ, (const BYTE*)version, (DWORD)strlen(version) + 1);
+    RegCloseKey(hKey);
+    return result == ERROR_SUCCESS;
+}
+
+
 /** Called every frame on frame start. */
 void registry_frame() {
     if (registry_version_changed) {
         registry_version_changed = false; // Reset the flag
 
         // If the version has changed, update the registry
-        HKEY hKey;
-        LONG regResult = RegOpenKeyExA(HKEY_LOCAL_MACHINE, REGISTRY_COD2_PATH, 0, KEY_READ | KEY_WRITE, &hKey);
-        if (regResult == ERROR_SUCCESS) {
-            regResult = RegSetValueExA(hKey, "COD2X_VERSION", 0, REG_SZ, (const BYTE*)APP_VERSION, (DWORD)strlen(APP_VERSION) + 1);
-            if (regResult != ERROR_SUCCESS) {
-                SHOW_ERROR("Failed to update COD2X_VERSION in registry.");
-                exit(1);
-            }
-            RegCloseKey(hKey);
-        } else {
-            SHOW_ERROR("Failed to open registry key for Call of Duty 2.");
+        if (!registry_setVersion(APP_VERSION)) {
+            SHOW_ERROR("Failed to update COD2X_VERSION in registry.");
             exit(1);
         }
     }

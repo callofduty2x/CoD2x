@@ -63,6 +63,7 @@
 #include "downloading.h"
 #include "demo.h"
 #include "demo_browser.h"
+#include "version_select.h"
 #include "config_editor.h"
 #include "custom_binds.h"
 #include "menu_binds.h"
@@ -189,6 +190,7 @@ void hook_Com_Frame()
         context_menu_frame();
         server_browser_frame();
         demo_browser_frame();
+        version_select_frame();
         downloading_frame();
         custom_binds_frame();
         config_editor_frame();
@@ -349,6 +351,7 @@ void hook_CL_Init() {
     ownerdraw_color_picker_init();
     demo_init();
     demo_browser_init();
+    version_select_init();
     downloading_init();
     custom_binds_init();
     config_editor_init();
