@@ -169,7 +169,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - `/increase` and `/decrease` change the value of a cvar; `/echo <text>` prints a text, also with the value of a cvar: `echo FOV is $(cg_fov)`
 - `/fs_processedList` shows the loaded and ignored IWD files
 - A cvar changed by a menu or the server is printed into the console as `set <cvar> <value>`
-- More cvars visible in the console hints, cvar limit raised from 1280 to 4096, fewer useless prints
+- More cvars visible in the console hints, long values are not cut, cvar limit raised from 1280 to 4096, fewer useless prints
 - Numpad 2 and 8 type digits instead of browsing the history
 - `com_writeConfig 0` - changes are not saved to the config
 - Demos can be played without `devmap` (cheats are enabled for them automatically)

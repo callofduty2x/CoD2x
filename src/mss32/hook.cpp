@@ -576,10 +576,14 @@ bool hook_patch() {
 
     // How many cvars to show in console ("Too many to show" info message)
     patch_byte(0x004065fb + 2, 60); // originally 24
-    // Detailed dvar match, number of chars to show
-    patch_byte(0x00406091 + 1, 40); // originally 24
-    // Cvar match, number of chars to show
-    patch_byte(0x00405c3c + 1, 40); // originally 24
+    // Number of chars of the cvar name to show
+    patch_byte(0x00406091 + 1, 40); // originally 24, detailed dvar match
+    patch_byte(0x00405c3c + 1, 40); // originally 24, cvar match
+    // Number of chars of the cvar value to show, -1 = no limit (the renderer counts it down to 0)
+    patch_byte(0x0040610d + 1, -1); // originally 40, detailed dvar match - current value
+    patch_byte(0x0040617d + 1, -1); // originally 40, detailed dvar match - latched value
+    patch_byte(0x0040624a + 1, -1); // originally 40, detailed dvar match - default value
+    patch_byte(0x00405c8f + 1, -1); // originally 40, cvar match - current value
     // Dvar value X offset in console
     patch_float(0x005c41a0, 340.0f); // originally 200.0f
 
