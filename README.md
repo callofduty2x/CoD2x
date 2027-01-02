@@ -362,7 +362,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 
 - `localizedMessage(&"KEY" [, params...])` - Returns a localized message as one value: pass it as a parameter of `iprintln`, `iprintlnbold`, `setClientCvar`, `announcement`, `setHintString`, `kick`, a HUD element's `setText` or another `localizedMessage`, or use it in place of `&"KEY"` in the [teams](#teams), the [scoreboard](#scoreboard) (values, headings, footer) and the texts of the [context menu](#context-menu). Each player sees it translated in their own language, with its own placeholders `&&1` - `&&9`. At most 4 nested levels and 1023 bytes. Protocol 7 (`getCvarInt("g_cod2x") >= 7`).
 
-- `http_fetch` - Fetches data from an HTTP endpoint asynchronously. Allows specifying HTTP method, data, headers, and callbacks for success or error handling.
+- `http_fetch` - Fetches data from an HTTP endpoint asynchronously. Allows specifying HTTP method, data, headers, and callbacks for success or error handling. A response longer than 65530 bytes is an error (the limit of a script string). After a map change the callbacks are not called.
 
 - `websocket_connect` - Establishes a WebSocket connection to a specified URL with optional headers and callbacks for connection, message, close, and error events.
 - `websocket_sendText` - Sends a text message over an active WebSocket connection.
