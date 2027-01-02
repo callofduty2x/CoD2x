@@ -84,7 +84,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - Separate sensitivity for aiming down the sights (ADS) and for a scope - `sensitivity_ads`, `sensitivity_scope`
 - Default `com_maxfps` is 250 (was 85)
 - More stable FPS: precise FPS limiter (`com_frameSleepType`), 0.5 ms timer (`com_timerResolution`), process priority (`com_priority`) and processors (`com_affinity`)
-- `fpstune` (button Find Best Settings) - measures these settings on your computer and keeps the best ones
+- `fpstune` (button Find Best Settings) - measures these settings on your computer and keeps the best ones: for stable FPS, max FPS or both, in a short, normal or long test (1 to 5 minutes; the long one finds the timer resolution to 0.001 ms). Advanced chooses which settings are tested and shows the total time
   - ![alt text](images/cod2-options-performance.jpg)
 - Lagometer (`cg_drawLagometer 1`) that names the cause of a lag: network, server or an FPS drop and the program that caused it; `lagometer` records a report
 
@@ -260,7 +260,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `com_maxfps` - Original cvar, default is 250 instead of 85.
 - `com_frameSleepType` - FPS limiter: 0 = original, 1 = precise, 2 = precise with sleep. (saved)
 - `com_timerResolution` - 1 = CoD2x asks Windows for a finer timer (default), 0 = no request (1 ms of the original game, or what a tool like ISLC sets). (saved)
-- `com_timerResolutionValue` - The timer resolution in ms, 0.5 - 16 (default 0.5), like `0.54`. `fpstune` finds the best value from 0.5 to 1. Above 1 ms Windows uses it only when no other program asks for a finer timer. (saved)
+- `com_timerResolutionValue` - The timer resolution in ms, 0.5 - 16 (default 0.5), like `0.54`. `fpstune` finds the best value from 0.5 to 1, `fpstune stable long` to 0.001. Above 1 ms Windows uses it only when no other program asks for a finer timer. (saved)
 - `com_priority` - Priority of the process: 0 = normal, 1 = above normal, 2 = high. (saved)
 - `com_affinity` - Processors: 0 = all, 1 = performance cores, 2 = no hyper-threading, 3 = both. (saved)
 - `com_freezeWatch` - 0 = turns off the freeze detection.
@@ -339,7 +339,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `increase <cvar>`, `decrease <cvar>` - Increases or decreases the value of a cvar.
 - `echo <text>` - Prints the text to the console and the game messages, `$(name)` is the value of a cvar.
 - `give frag`, `give smoke` - Cheats (`devmap`): fills your grenades or smoke grenades.
-- `fpstune` - Measures the performance settings and keeps the best; `fpstune restore`, `fpstune reset`.
+- `fpstune` - Measures the performance settings and keeps the best; `fpstune [stable / max / both / timer] [short / normal / long]` chooses the goal (`timer` = only the timer resolution) and the length (`long` finds the timer resolution to 0.001 ms), alone it is `both normal`; `fpstune advanced` (the test set in Find Best Settings - Advanced), `fpstune restore`, `fpstune reset`.
 - `lagometer` - Starts or stops the recording of FPS drops into a report.
 - `fs_processedList` - Prints the loaded and ignored IWD files.
 - `banClient <id>`, `unbanAll` - Server: bans a player by the hardware ID, removes all bans (`main/ban.txt`).

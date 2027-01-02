@@ -137,7 +137,7 @@ OPTIONS_SECTION(options_graphics_performance, graphics, "0")
 	// Find Best Settings: the command fpstune measures the FPS with every combination of the rows above (timer, frame
 	// sleep type, priority, processors) on a listen server and keeps the best values. It loads a map, so a popup asks first.
 	// Disabled with a mod (fs_game), fpstune refuses to run then. Yellow, its text pulsing (ITEM_TEXTSTYLE_BLINK of the game).
-	OPTIONS_BUTTON_EX(190, "@COD2X_FIND_BEST_SETTINGS", "@COD2X_DESCRIPTION_FPSTUNE", open cod2x_fpstune_confirm;, textstyle ITEM_TEXTSTYLE_BLINK forecolor GRAPHICS_FPSTUNE_COLOR bordercolor GRAPHICS_FPSTUNE_COLOR dvarTest "fs_game" enableDvar { "" })
+	OPTIONS_BUTTON_EX(190, "@COD2X_FIND_BEST_SETTINGS", "@COD2X_DESCRIPTION_FPSTUNE", open cod2x_fpstune_goal;, textstyle ITEM_TEXTSTYLE_BLINK forecolor GRAPHICS_FPSTUNE_COLOR bordercolor GRAPHICS_FPSTUNE_COLOR dvarTest "fs_game" enableDvar { "" })
 	OPTIONS_DISABLED_HOVER(190, "", "@COD2X_DESCRIPTION_FPSTUNE", "@COD2X_REASON_MOD", dvarTest "fs_game" hideDvar { "" })
 	GRAPHICS_APPLY
 OPTIONS_SECTION_END
@@ -248,130 +248,236 @@ menuDef
 	}
 }
 
-// Find Best Settings asks first - fpstune loads the map mp_toujane with bots (it leaves a server) and measures for about two
-// minutes; the game must not be touched meanwhile.
+// Find Best Settings asks first - fpstune loads the map mp_toujane with bots (it leaves a server) and measures for minutes, the
+// game must not be touched meanwhile. The player chooses the goal (cod2x_fpstune_goal), then the length (cod2x_fpstune_length),
+// or everything in cod2x_fpstune_advanced. The times are computed by fpstune_menu_updatePopups for the FPS limit and the
+// processors of the player, without the loading of the map. It knows the popups by the start of their names, cod2x_fpstune_.
+
+// The background and the title of a popup, its height
+#define FPSTUNE_CONFIRM_WINDOW(pHeight) \
+	itemDef \
+	{ \
+		rect 0 0 420 pHeight 0 0 \
+		style WINDOW_STYLE_FILLED \
+		border 1 \
+		bordercolor .5 .5 .5 .5 \
+		forecolor 1 1 1 1 \
+		backcolor 0 0 0 .9 \
+		visible 1 \
+		decoration \
+	} \
+	itemDef \
+	{ \
+		rect 2 2 416 22 0 0 \
+		style WINDOW_STYLE_FILLED \
+		border 1 \
+		bordercolor .1 .1 .1 .2 \
+		forecolor 1 1 1 1 \
+		backcolor 1 1 .3 .3 \
+		visible 1 \
+		decoration \
+	} \
+	itemDef \
+	{ \
+		text "@COD2X_FIND_BEST_SETTINGS" \
+		style 0 \
+		textscale .3 \
+		textstyle 3 \
+		rect 210 19 0 0 0 0 \
+		textalign 1 \
+		textalignx 0 \
+		textaligny 0 \
+		textfont UI_FONT_NORMAL \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		decoration \
+	}
+
+// A centered line of the text of the popup: its y, text and other keywords
+#define FPSTUNE_CONFIRM_TEXT(pY, pText, pExtra) \
+	itemDef \
+	{ \
+		text pText \
+		style 0 \
+		textscale .25 \
+		textstyle 3 \
+		rect 210 pY 0 0 0 0 \
+		textalign 1 \
+		textalignx 0 \
+		textaligny 0 \
+		textfont UI_FONT_NORMAL \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		pExtra \
+		decoration \
+	}
+
+// A text next to a button or a control: its x, y and what it shows, text "..." or dvar "..."
+#define FPSTUNE_CONFIRM_LABEL(pX, pY, pText) \
+	itemDef \
+	{ \
+		pText \
+		style 0 \
+		textscale .25 \
+		textstyle 3 \
+		rect pX pY 250 20 0 0 \
+		textalign 0 \
+		textalignx 0 \
+		textaligny 15 \
+		textfont UI_FONT_NORMAL \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		decoration \
+	}
+
+// A row of Advanced, a click changes its value: y, text, cvar and the list of the values
+#define FPSTUNE_CONFIRM_ROW(pY, pText, pDvar, pList) \
+	itemDef \
+	{ \
+		text pText \
+		style 0 \
+		textscale .25 \
+		textstyle 3 \
+		rect 14 pY 200 20 0 0 \
+		textalign 0 \
+		textalignx 0 \
+		textaligny 17 \
+		textfont UI_FONT_NORMAL \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		decoration \
+	} \
+	itemDef \
+	{ \
+		name pDvar \
+		type ITEM_TYPE_MULTI \
+		text " " \
+		dvar pDvar \
+		pList \
+		textscale .25 \
+		style UI_BUTTON_STYLE \
+		textstyle UI_BUTTON_TEXT_STYLE \
+		rect 216 pY 190 20 0 0 \
+		textalign 0 \
+		textalignx 8 \
+		textaligny 15 \
+		textfont UI_FONT_NORMAL \
+		forecolor UI_BUTTON_TEXT_COLOR \
+		backcolor UI_BUTTON_BACK_COLOR \
+		border 1 \
+		bordersize 1 \
+		bordercolor OPTIONS_TAB_BORDERCOLOR \
+		visible 1 \
+		mouseEnter { setitemcolor pDvar backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; } \
+		mouseExit { setitemcolor pDvar backcolor UI_BUTTON_BACK_COLOR } \
+		action { play "mouse_click"; } \
+	}
+
+// A button of the popup: its name, x, y, width, the middle of the width, text, other keywords and action
+#define FPSTUNE_CONFIRM_BUTTON(pName, pX, pY, pWidth, pMiddle, pText, pExtra, pAction) \
+	itemDef \
+	{ \
+		name pName \
+		text pText \
+		type ITEM_TYPE_BUTTON \
+		textscale .3 \
+		style UI_BUTTON_STYLE \
+		textstyle UI_BUTTON_TEXT_STYLE \
+		rect pX pY pWidth 20 0 0 \
+		textalign 1 \
+		textalignx pMiddle \
+		textaligny 15 \
+		textfont UI_FONT_NORMAL \
+		forecolor UI_BUTTON_TEXT_COLOR \
+		backcolor UI_BUTTON_BACK_COLOR \
+		border 1 \
+		bordersize 1 \
+		bordercolor OPTIONS_TAB_BORDERCOLOR \
+		visible 1 \
+		pExtra \
+		mouseEnter { setitemcolor pName backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; } \
+		mouseExit { setitemcolor pName backcolor UI_BUTTON_BACK_COLOR } \
+		action { play "mouse_click"; pAction } \
+	}
+
+// 1. What the player wants
 menuDef
 {
-	name cod2x_fpstune_confirm
+	name cod2x_fpstune_goal
 	fullscreen 0
-	rect 110 175 420 120
+	rect 110 130 420 192
 	focusColor GLOBAL_FOCUSED_COLOR
 	style 1
 	border 1
 	popup
-	onESC
-	{
-		close cod2x_fpstune_confirm;
-	}
-	itemDef
-	{
-		rect 0 0 420 120
-		style WINDOW_STYLE_FILLED
-		border 1
-		bordercolor .5 .5 .5 .5
-		forecolor 1 1 1 1
-		backcolor 0 0 0 .9
-		visible 1
-		decoration
-	}
-	itemDef
-	{
-		rect 2 2 416 22
-		style WINDOW_STYLE_FILLED
-		border 1
-		bordercolor .1 .1 .1 .2
-		forecolor 1 1 1 1
-		backcolor 1 1 .3 .3
-		visible 1
-		decoration
-	}
-	itemDef
-	{
-		text "@COD2X_FIND_BEST_SETTINGS"
-		style 0
-		textscale .3
-		textstyle 3
-		rect 210 19 0 0
-		textalign 1
-		textalignx 0
-		textaligny 0
-		textfont UI_FONT_NORMAL
-		forecolor 1 1 1 1
-		visible 1
-		decoration
-	}
-	itemDef
-	{
-		text "@COD2X_FPSTUNE_CONFIRM_1"
-		style 0
-		textscale .25
-		textstyle 3
-		rect 210 48 0 0
-		textalign 1
-		textalignx 0
-		textaligny 0
-		textfont UI_FONT_NORMAL
-		forecolor 1 1 1 1
-		visible 1
-		decoration
-	}
-	itemDef
-	{
-		text "@COD2X_FPSTUNE_CONFIRM_2"
-		style 0
-		textscale .25
-		textstyle 3
-		rect 210 64 0 0
-		textalign 1
-		textalignx 0
-		textaligny 0
-		textfont UI_FONT_NORMAL
-		forecolor 1 1 1 1
-		visible 1
-		decoration
-	}
-	itemDef
-	{
-		name fpstuneconfirm_yes
-		text "@MENU_YES"
-		type ITEM_TYPE_BUTTON
-		textscale .3
-		style UI_BUTTON_STYLE
-		textstyle UI_BUTTON_TEXT_STYLE
-		rect 120 88 70 20
-		textalign 1
-		textalignx 35
-		textaligny 15
-		textfont UI_FONT_NORMAL
-		forecolor UI_BUTTON_TEXT_COLOR
-		backcolor UI_BUTTON_BACK_COLOR
-		border UI_BUTTON_BORDER
-		bordercolor UI_BUTTON_BORDER_COLOR
-		visible 1
-		mouseEnter { setitemcolor fpstuneconfirm_yes backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
-		mouseExit { setitemcolor fpstuneconfirm_yes backcolor UI_BUTTON_BACK_COLOR }
-		action { play "mouse_click"; close cod2x_fpstune_confirm; exec "fpstune"; }
-	}
-	itemDef
-	{
-		name fpstuneconfirm_no
-		text "@MENU_NO"
-		type ITEM_TYPE_BUTTON
-		textscale .3
-		style UI_BUTTON_STYLE
-		textstyle UI_BUTTON_TEXT_STYLE
-		rect 230 88 70 20
-		textalign 1
-		textalignx 35
-		textaligny 15
-		textfont UI_FONT_NORMAL
-		forecolor UI_BUTTON_TEXT_COLOR
-		backcolor UI_BUTTON_BACK_COLOR
-		border UI_BUTTON_BORDER
-		bordercolor UI_BUTTON_BORDER_COLOR
-		visible 1
-		mouseEnter { setitemcolor fpstuneconfirm_no backcolor UI_BUTTON_BACK_COLOR_HOVER; play "mouse_over"; }
-		mouseExit { setitemcolor fpstuneconfirm_no backcolor UI_BUTTON_BACK_COLOR }
-		action { play "mouse_click"; close cod2x_fpstune_confirm; }
-	}
+	onESC { close cod2x_fpstune_goal; }
+	FPSTUNE_CONFIRM_WINDOW(192)
+	FPSTUNE_CONFIRM_TEXT(44, "@COD2X_FPSTUNE_GOAL_QUESTION", OPTIONS_NO_KEYWORDS)
+
+	FPSTUNE_CONFIRM_BUTTON(fpstunegoal_stable, 14, 56, 120, 60, "@COD2X_FPSTUNE_STABLE", OPTIONS_NO_KEYWORDS, setdvar ui_fpstune_goal 0; close cod2x_fpstune_goal; open cod2x_fpstune_length;)
+	FPSTUNE_CONFIRM_LABEL(144, 56, text "@COD2X_FPSTUNE_STABLE_TEXT")
+	FPSTUNE_CONFIRM_BUTTON(fpstunegoal_max, 14, 80, 120, 60, "@COD2X_FPSTUNE_MAX", OPTIONS_NO_KEYWORDS, setdvar ui_fpstune_goal 1; close cod2x_fpstune_goal; open cod2x_fpstune_length;)
+	FPSTUNE_CONFIRM_LABEL(144, 80, text "@COD2X_FPSTUNE_MAX_TEXT")
+	FPSTUNE_CONFIRM_BUTTON(fpstunegoal_both, 14, 104, 120, 60, "@MENU_BOTH", OPTIONS_NO_KEYWORDS, setdvar ui_fpstune_goal 2; close cod2x_fpstune_goal; open cod2x_fpstune_length;)
+	FPSTUNE_CONFIRM_LABEL(144, 104, text "@COD2X_FPSTUNE_BOTH_TEXT")
+
+	FPSTUNE_CONFIRM_TEXT(146, "@COD2X_FPSTUNE_CONFIRM_1", OPTIONS_NO_KEYWORDS)
+	FPSTUNE_CONFIRM_BUTTON(fpstunegoal_advanced, 95, 162, 110, 55, "@COD2X_FPSTUNE_ADVANCED", OPTIONS_NO_KEYWORDS, close cod2x_fpstune_goal; open cod2x_fpstune_advanced;)
+	FPSTUNE_CONFIRM_BUTTON(fpstunegoal_cancel, 215, 162, 110, 55, "@MENU_CANCEL", OPTIONS_NO_KEYWORDS, close cod2x_fpstune_goal;)
+}
+
+// 2. How long it measures, the click starts it
+menuDef
+{
+	name cod2x_fpstune_length
+	fullscreen 0
+	rect 110 130 420 208
+	focusColor GLOBAL_FOCUSED_COLOR
+	style 1
+	border 1
+	popup
+	onESC { close cod2x_fpstune_length; }
+	FPSTUNE_CONFIRM_WINDOW(208)
+	FPSTUNE_CONFIRM_TEXT(44, "@COD2X_FPSTUNE_LENGTH_QUESTION", OPTIONS_NO_KEYWORDS)
+
+	FPSTUNE_CONFIRM_BUTTON(fpstunelength_short, 90, 56, 120, 60, "@COD2X_FPSTUNE_SHORT", OPTIONS_NO_KEYWORDS, close cod2x_fpstune_length; exec "fpstune chosen short";)
+	FPSTUNE_CONFIRM_LABEL(226, 56, dvar "ui_fpstune_time_short")
+	FPSTUNE_CONFIRM_BUTTON(fpstunelength_normal, 90, 80, 120, 60, "@MENU_NORMAL", OPTIONS_NO_KEYWORDS, close cod2x_fpstune_length; exec "fpstune chosen normal";)
+	FPSTUNE_CONFIRM_LABEL(226, 80, dvar "ui_fpstune_time_normal")
+	FPSTUNE_CONFIRM_BUTTON(fpstunelength_long, 90, 104, 120, 60, "@COD2X_FPSTUNE_LONG", OPTIONS_NO_KEYWORDS, close cod2x_fpstune_length; exec "fpstune chosen long";)
+	FPSTUNE_CONFIRM_LABEL(226, 104, dvar "ui_fpstune_time_long")
+
+	// Not for the max FPS, the timer is not measured then
+	FPSTUNE_CONFIRM_TEXT(146, "@COD2X_FPSTUNE_LONG_TEXT", dvarTest "ui_fpstune_goal" hideDvar { "1" })
+	FPSTUNE_CONFIRM_TEXT(162, "@COD2X_FPSTUNE_CONFIRM_2", OPTIONS_NO_KEYWORDS)
+	FPSTUNE_CONFIRM_BUTTON(fpstunelength_back, 95, 178, 110, 55, "@MENU_BACK", OPTIONS_NO_KEYWORDS, close cod2x_fpstune_length; open cod2x_fpstune_goal;)
+	FPSTUNE_CONFIRM_BUTTON(fpstunelength_cancel, 215, 178, 110, 55, "@MENU_CANCEL", OPTIONS_NO_KEYWORDS, close cod2x_fpstune_length;)
+}
+
+// Everything at once. No Start when there is nothing to choose from (the time is "-").
+menuDef
+{
+	name cod2x_fpstune_advanced
+	fullscreen 0
+	rect 110 110 420 260
+	focusColor GLOBAL_FOCUSED_COLOR
+	style 1
+	border 1
+	popup
+	onESC { close cod2x_fpstune_advanced; }
+	FPSTUNE_CONFIRM_WINDOW(260)
+
+	FPSTUNE_CONFIRM_ROW(34, "@COD2X_FPSTUNE_GOAL", "ui_fpstune_goal", dvarFloatList { "@COD2X_FPSTUNE_STABLE" 0 "@COD2X_FPSTUNE_MAX" 1 "@MENU_BOTH" 2 })
+	FPSTUNE_CONFIRM_ROW(58, "@COD2X_FPSTUNE_LENGTH", "ui_fpstune_length", dvarFloatList { "@COD2X_FPSTUNE_SHORT" 0 "@MENU_NORMAL" 1 "@COD2X_FPSTUNE_LONG" 2 })
+	FPSTUNE_CONFIRM_ROW(82, "@COD2X_FRAME_SLEEP_TYPE", "ui_fpstune_sleep", dvarFloatList { "@COD2X_FPSTUNE_SKIP" 0 "@COD2X_FPSTUNE_TEST" 1 })
+	FPSTUNE_CONFIRM_ROW(106, "@COD2X_TIMER_RESOLUTION", "ui_fpstune_timer", dvarFloatList { "@COD2X_FPSTUNE_SKIP" 0 "@COD2X_FPSTUNE_TIMER_LIST" 1 "@COD2X_FPSTUNE_TIMER_FINE" 2 })
+	FPSTUNE_CONFIRM_ROW(130, "@COD2X_PROCESS_PRIORITY", "ui_fpstune_priority", dvarFloatList { "@COD2X_FPSTUNE_SKIP" 0 "@COD2X_FPSTUNE_TEST" 1 })
+	FPSTUNE_CONFIRM_ROW(154, "@COD2X_PROCESSORS", "ui_fpstune_processors", dvarFloatList { "@COD2X_FPSTUNE_SKIP" 0 "@COD2X_FPSTUNE_TEST" 1 })
+
+	FPSTUNE_CONFIRM_LABEL(14, 180, text "@COD2X_FPSTUNE_TOTAL")
+	FPSTUNE_CONFIRM_LABEL(224, 180, dvar "ui_fpstune_total")
+	FPSTUNE_CONFIRM_TEXT(218, "@COD2X_FPSTUNE_CONFIRM_2", OPTIONS_NO_KEYWORDS)
+	FPSTUNE_CONFIRM_BUTTON(fpstuneadvanced_start, 35, 230, 110, 55, "@MENU_START", dvarTest "ui_fpstune_total" hideDvar { "-" }, close cod2x_fpstune_advanced; exec "fpstune advanced";)
+	FPSTUNE_CONFIRM_BUTTON(fpstuneadvanced_back, 155, 230, 110, 55, "@MENU_BACK", OPTIONS_NO_KEYWORDS, close cod2x_fpstune_advanced; open cod2x_fpstune_goal;)
+	FPSTUNE_CONFIRM_BUTTON(fpstuneadvanced_cancel, 275, 230, 110, 55, "@MENU_CANCEL", OPTIONS_NO_KEYWORDS, close cod2x_fpstune_advanced;)
 }
