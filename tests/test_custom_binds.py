@@ -16,6 +16,7 @@ Checks, with the menu used like a player does it (clicks, keys, typed texts):
   - the key rows of a menu of the mod, with its own commands ("openscriptmenu ...")
   - the binds are the same after a restart of the game (config_mp.cfg)
   - the menu Demos, which shares the code of the lists and popups, still opens
+  - the fields of Start New Server with a cvar that is a number: a click, the arrows, typed and deleted digits
 
 Needs a debug build (the pipe): make build_win
 
@@ -450,6 +451,34 @@ def test_demos(pipe, out):
     check_open(pipe, "cod2x_demos", False, "the menu Demos is closed")
 
 
+def test_number_fields(pipe, out):
+    """The edit fields of the original menu of a new server: their cvars are numbers, not texts."""
+    step(pipe, "click MENU_START_NEW_SERVER")
+    check_open(pipe, "createserver_serversettings", True, "the menu of a new server is open")
+
+    def click_field(name):
+        for line in request(pipe, "menus"):
+            found = re.match(r"^\s+(-?\d+)\s+(-?\d+)\s.*\sdvar " + name + r"\s*$", line)
+            if found:
+                step(pipe, "click %s %s" % found.groups())
+
+    old = dvar(pipe, "sv_maxPing")
+    request(pipe, "sv_maxPing 13")
+    click_field("sv_maxping")
+    step(pipe, "key END", "key LEFTARROW", 'type "2"')
+    check(dvar(pipe, "sv_maxPing") == "123", "digits are typed at the cursor: %s" % dvar(pipe, "sv_maxPing"))
+    step(pipe, "key HOME", "key RIGHTARROW", "key DEL", "key END", 'type "\x08"')
+    check(dvar(pipe, "sv_maxPing") == "1", "digits are deleted: %s" % dvar(pipe, "sv_maxPing"))
+    step(pipe, "key ENTER")
+    request(pipe, "sv_maxPing " + old)
+
+    click_field("sv_maxclients")
+    step(pipe, "key LEFTARROW", "key RIGHTARROW", "key ENTER")
+    check(is_open(pipe, "createserver_serversettings"), "a click on the maximum of players")
+    screenshot(pipe, out, "13_number_fields")
+    step(pipe, "key ESCAPE")
+
+
 def language_screenshots(language, out):
     """The section and the popup in another language, to see that the texts fit."""
     with testlib.Session("test_custom_binds", os.path.join(out, language)) as s:
@@ -504,6 +533,7 @@ def main():
         check_bound(pipe, "F11", "+scores; echo ^1x", "after a restart")
         test_chat(pipe, s.out_dir)
         test_demos(pipe, s.out_dir)
+        test_number_fields(pipe, s.out_dir)
     return s.exit_code()
 
 
