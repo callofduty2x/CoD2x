@@ -437,7 +437,8 @@ void SV_DirectConnect(netaddr_s addr)
 
 	int challenge = atoi( Info_ValueForKey( str, "challenge" ) );
 
-	// loopback and bot clients don't need to challenge
+	// loopback and bot clients don't need to challenge - they have no challenge slot (i stays -1)
+	i = -1;
 	if (!NET_IsLocalAddress(addr))
 	{
 		for (i = 0; i < MAX_CHALLENGES; i++)
@@ -459,16 +460,18 @@ void SV_DirectConnect(netaddr_s addr)
 	if (SV_IsBannedGuid(hwid))
 	{
 		Com_Printf("rejected connection from permanently banned HWID %i\n", hwid);
-		NET_OutOfBandPrint( NS_SERVER, svs_challenges[i].adr, "error\n\x15You are permanently banned from this server" );
-		memset( &svs_challenges[i], 0, sizeof( svs_challenges[i]));
+		NET_OutOfBandPrint( NS_SERVER, addr, "error\n\x15You are permanently banned from this server" );
+		if (i >= 0)
+			memset( &svs_challenges[i], 0, sizeof( svs_challenges[i]));
 		return;
 	}
 
 	if (SV_IsTempBannedGuid(hwid))
 	{
 		Com_Printf("rejected connection from temporarily banned HWID %i\n", hwid);
-		NET_OutOfBandPrint( NS_SERVER, svs_challenges[i].adr, "error\n\x15You are temporarily banned from this server" );
-		memset( &svs_challenges[i], 0, sizeof( svs_challenges[i]));
+		NET_OutOfBandPrint( NS_SERVER, addr, "error\n\x15You are temporarily banned from this server" );
+		if (i >= 0)
+			memset( &svs_challenges[i], 0, sizeof( svs_challenges[i]));
 		return;
 	}
 
