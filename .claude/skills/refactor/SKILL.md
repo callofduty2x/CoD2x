@@ -158,7 +158,7 @@ void name_frame() {
 - Engine function reimplementations keep the Binary Ninja header line
   (`// 004bb730    char const* stPbCl_LoadClientDll(void* pbcl @ eax)`) and mark changes with
   `// CoD2x: ...` / `// CoD2x: End`. Do not rename or "clean up" these - they mirror the database.
-  Hook mechanics (`_Win32` wrappers, `ASM(...)`, `patch_call`) follow the `cod2-hook-function`
+  Hook mechanics (`_Win32` wrappers, `call<>()`, `hook<>()`, `patch_call`) follow the `cod2-hook-function`
   skill; never introduce naked asm.
 - Plain C-style C++ (char buffers, `snprintf`, structs); `std::string` / `std::vector` are fine
   where the file already uses them. Keep the file's existing indentation (most files 4 spaces,

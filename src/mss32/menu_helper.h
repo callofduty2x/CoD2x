@@ -8,12 +8,14 @@
 #include "../shared/cod2_menu.h"
 
 // Shared parts of the menus of CoD2x with a list and popups (demo_browser.cpp, custom_binds.cpp, config_editor.cpp), see
-// menu_helper.cpp. menu_helper_fitColumn also for the list of the servers (server_browser.cpp).
+// menu_helper.cpp. menu_helper_fitColumn also for the list of the servers (server_browser.cpp), menu_helper_isMouseItem for
+// the scoreboard (ownerdraw_scoreboard.cpp) and the buttons of the main menu (menu_footer.cpp).
 
 menuDef_t* menu_helper_getOpenMenu(const char* name);
 void menu_helper_runScript(const char* menuName, const char* script);
 bool menu_helper_isButtonFocused(const menuDef_t* menu);
 bool menu_helper_isCursorOver(const itemDef_t* item);
+bool menu_helper_isMouseItem(itemDef_t* item, float x, float y);
 
 itemDef_t* menu_helper_getList(const char* menuName, int feeder);
 int menu_helper_getVisibleRows(const itemDef_t* list);

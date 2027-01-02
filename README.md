@@ -81,23 +81,23 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 ### Mouse and performance
 - Raw mouse input - `m_rinput 1` or `2`, the refresh rate of the mouse is in `m_rinput_hz` and `m_rinput_hz_max`
   - ![alt text](images/cod2-rinput-hz.png)
-- Scope sensitivity - `sensitivity_scope`
+- Separate sensitivity for aiming down the sights (ADS) and for a scope - `sensitivity_ads`, `sensitivity_scope`
 - Default `com_maxfps` is 250 (was 85)
 - More stable FPS: precise FPS limiter (`com_frameSleepType`), 0.5 ms timer (`com_timerResolution`), process priority (`com_priority`) and processors (`com_affinity`)
-- `fpstune` (button Find Best Settings) - measures these settings on your computer and keeps the best ones
+- `fpstune` (button Find Best Settings) - measures these settings on your computer and keeps the best ones: for stable FPS, max FPS or both, in a short, normal or long test (1 to 5 minutes; the long one finds the timer resolution to 0.001 ms). Advanced chooses which settings are tested and shows the total time
   - ![alt text](images/cod2-options-performance.jpg)
 - Lagometer (`cg_drawLagometer 1`) that names the cause of a lag: network, server or an FPS drop and the program that caused it; `lagometer` records a report
 
 ### Graphics and window
 - Windowed mode (`r_fullscreen 0`) and borderless mode (`r_fullscreen 0` and `r_mode` of the screen resolution)
-- Color settings of the game like in CoD4 (film tweaks): contrast, brightness, gamma, saturation, tints - `r_filmTweak*`
+- Color settings of the game like in CoD4 (film tweaks): contrast, brightness, gamma, saturation, tints - `r_filmTweak*`, also own values per map
   - ![alt text](images/cod2-options-filmtweaks.jpg)
 - Better model detail in distance - `r_lodScale`
 - `r_gamma` works in windowed mode too and no longer changes the colors of the desktop
 - The window position is kept right - a minimized window or a window outside of the monitors
 
 ### Menus
-- New Options menu: tabs Game, Controls, Interface, Graphics and Audio, with a preview, a description and a reset button for every setting
+- New Options menu: tabs Game, Controls, Interface, Graphics and Audio, with a preview, a description and a reset button for every setting; the number next to a slider can be typed exactly - click on it (Enter sets it, ESC cancels)
   - ![alt text](images/cod2-options-hud.jpg)
 - Own key binds in Options - Controls - Custom: a key sends a chat message (`Rush B; go go`), prints a text only for you (`FOV is $(cg_fov)`), switches a cvar between values (`cg_fov`: `80 95`), sets a cvar or runs any console command (`+scores ; r_gamma 1`), without editing `config_mp.cfg`
 - Config editor in Options - Game - Config: the lines of `config_mp.cfg` as they are in the file, with search. Lines of cvars the game does not know (old mods, old versions, typing errors) are red, `Clean config` removes them and keeps a copy of the old config. Your own scripts stay: cvars that a key or another line runs by `vstr`. Every line can be edited as text (cvars, binds, comments), cvars missing in the config are listed too. `Open Folder` shows the file in the Explorer
@@ -105,7 +105,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - Demos menu: list of your recorded demos with search, play, rename and delete. Demos are played in a player in the web browser - any time, free camera, all players, export to video
   - ![alt text](images/cod2-demos.jpg)
 - Server browser: search field, whole server names, bots counted separately (`8 (12) / 64`), up to 32 LAN servers
-- Main menu: CoD2x announcements and events, release notes of all versions, language selection, music with its own volume (`snd_volumeMainMenu`)
+- Main menu: CoD2x announcements and events, release notes of all versions and a list to install another one (older, newer or a test version), language selection, music with its own volume (`snd_volumeMainMenu`)
 - The main menu is always the one of CoD2x - a mod can not replace it
 - Menu cursor has the precision of a pixel and moves the same in fullscreen and in a window (speed `m_menuSensitivity`, 1 = original), in a window the cursor of Windows takes over at the border (`m_useDesktopCursor 1` = the menu cursor follows the cursor of Windows like before); the view does not turn after a menu is closed (raw input in a window); edit fields work like in Windows (insert mode, click to place the cursor)
 
@@ -116,7 +116,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - The new text codes work on servers with CoD2x 1.4.7 and newer; on older servers only the original colors (`^1`) work and everybody sees the new codes as plain characters (`$3Name`) - the Player Name menu shows a warning there
 - X-ray and head info for spectators and dead players: teammates glow through walls, with name, weapon and health - `cg_xray*`, `cg_head*`
   - ![alt text](images/cod2-options-teammates.jpg)
-- Options - Interface - X-ray has five pages: General (x-ray colors and sizes, the same everywhere), In Match (by default the name and the weapon icon through walls instead of the nation icon, and the x-ray when dead), used while an official match (`match create`) is running on the server, In Public (by default only the nation icon like in the original game, so a public server with many players stays clear), In Spectator (what a spectator sees of all players) and In Demo (the same for demo playback, with its own settings). All of them are saved to the config
+- Options - Interface - X-ray has five pages: General (x-ray colors and sizes, the same everywhere), In Match (by default the name and the weapon icon through walls instead of the nation icon, and the x-ray when dead), used while an official match (`match create`) is running on the server, In Public (by default only the nation icon like in the original game, so a public server with many players stays clear), In Spectator (what a spectator sees of all players) and In Demo (the same for demo playback, with its own settings). A green dot marks the page whose settings are used right now, the button X-ray opens it. All of them are saved to the config
 - Player colors set by the mod (`setPlayerColor`): a teammate has his own color over the head and on the compass, your own color is the arrow in the middle of the compass. The server sends them only to the mates, a mod can change who they are - see [Teams](#teams)
   - ![alt text](images/cod2-player-colors.jpg)
 - Own team colors - `cg_teamColorCustom 1`, `cg_teamColorAllies`, `cg_teamColorAxis`
@@ -169,7 +169,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 - `/increase` and `/decrease` change the value of a cvar; `/echo <text>` prints a text, also with the value of a cvar: `echo FOV is $(cg_fov)`
 - `/fs_processedList` shows the loaded and ignored IWD files
 - A cvar changed by a menu or the server is printed into the console as `set <cvar> <value>`
-- More cvars visible in the console hints, cvar limit raised from 1280 to 4096, fewer useless prints
+- More cvars visible in the console hints, long values are not cut, cvar limit raised from 1280 to 4096, fewer useless prints
 - Numpad 2 and 8 type digits instead of browsing the history
 - `com_writeConfig 0` - changes are not saved to the config
 - Demos can be played without `devmap` (cheats are enabled for them automatically)
@@ -250,6 +250,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `m_rinput_hz_max` - Highest measured refresh rate of the mouse (read only).
 - `m_menuSensitivity` - Speed of the menu cursor, 1 = original. (saved)
 - `m_useDesktopCursor` - Menu cursor of a windowed game: 0 = moved by the mouse like in fullscreen, 1 = the cursor of the desktop (speed and acceleration of Windows). (saved)
+- `sensitivity_ads` - Multiplier of the sensitivity while aiming down the sights (ADS) of a weapon without a scope, 1 = original. It follows the zoom of the view: pistols do not zoom, their sensitivity does not change. (saved)
 - `sensitivity_scope` - Multiplier of the sensitivity in a zoomed scope, 1 = original. (saved)
 - `sensitivity_MG` - Multiplier of the sensitivity on a machine gun, 1 = original. (saved)
 ```
@@ -259,7 +260,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `com_maxfps` - Original cvar, default is 250 instead of 85.
 - `com_frameSleepType` - FPS limiter: 0 = original, 1 = precise, 2 = precise with sleep. (saved)
 - `com_timerResolution` - 1 = CoD2x asks Windows for a finer timer (default), 0 = no request (1 ms of the original game, or what a tool like ISLC sets). (saved)
-- `com_timerResolutionValue` - The timer resolution in ms, 0.5 - 16 (default 0.5), like `0.54`. `fpstune` finds the best value from 0.5 to 1. Above 1 ms Windows uses it only when no other program asks for a finer timer. (saved)
+- `com_timerResolutionValue` - The timer resolution in ms, 0.5 - 16 (default 0.5), like `0.54`. `fpstune` finds the best value from 0.5 to 1, `fpstune stable long` to 0.001. Above 1 ms Windows uses it only when no other program asks for a finer timer. (saved)
 - `com_priority` - Priority of the process: 0 = normal, 1 = above normal, 2 = high. (saved)
 - `com_affinity` - Processors: 0 = all, 1 = performance cores, 2 = no hyper-threading, 3 = both. (saved)
 - `com_freezeWatch` - 0 = turns off the freeze detection.
@@ -279,6 +280,8 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `r_filmTweakContrast`, `r_filmTweakBrightness`, `r_filmTweakGamma` - Contrast (0 - 4), brightness (-1 - 1), gamma (0.5 - 2). (saved)
 - `r_filmTweakSaturation`, `r_filmTweakSkySaturation` - Saturation of the world and of the sky (0 - 2). (saved)
 - `r_filmTweakColor`, `r_filmTweakDarkTint`, `r_filmTweakLightTint` - Color multipliers "r g b" (0 - 2). (saved)
+- Values that turn most of the picture into one color (a white or black screen) give a warning in the options, the console and the game.
+- A map can have its own values (Options - Graphics - Filmtweaks, Save for this map): the cvars have the values of the map the player is on, other maps use the default ones. The options change the selected row of the list of the maps and say which one it is. Saved in the config, one cvar per map with named values: `seta r_filmTweakMap_mp_toujane "contrast 1.4 brightness 0.05 gamma 1 saturation 1 skySaturation 1 color 1 1 1 darkTint 1 1 1 lightTint 1 1 1"`; `r_filmTweakDefault` has the default values in the same form while a map has its own ones.
 ```
 
 ### HUD
@@ -337,7 +340,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `increase <cvar>`, `decrease <cvar>` - Increases or decreases the value of a cvar.
 - `echo <text>` - Prints the text to the console and the game messages, `$(name)` is the value of a cvar.
 - `give frag`, `give smoke` - Cheats (`devmap`): fills your grenades or smoke grenades.
-- `fpstune` - Measures the performance settings and keeps the best; `fpstune restore`, `fpstune reset`.
+- `fpstune` - Measures the performance settings and keeps the best; `fpstune [stable / max / both / timer] [short / normal / long]` chooses the goal (`timer` = only the timer resolution) and the length (`long` finds the timer resolution to 0.001 ms), alone it is `both normal`; `fpstune advanced` (the test set in Find Best Settings - Advanced), `fpstune restore`, `fpstune reset`.
 - `lagometer` - Starts or stops the recording of FPS drops into a report.
 - `fs_processedList` - Prints the loaded and ignored IWD files.
 - `banClient <id>`, `unbanAll` - Server: bans a player by the hardware ID, removes all bans (`main/ban.txt`).

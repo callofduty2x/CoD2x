@@ -42,6 +42,7 @@ typedef struct {
 /** Starts the kernel trace of thread switches and interrupt routines (needs SYS_IS_ELEVATED). False when it could not be started (see error of the result). */
 bool system_trace_start(DWORD mainThreadId, DWORD renderThreadId);
 
+/** Not in DllMain when the process ends, the DLLs it needs are shut down already. */
 void system_trace_stop();
 
 /** A late frame of the main thread, times of QueryPerformanceCounter. The events of that time are counted for it. */

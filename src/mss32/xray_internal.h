@@ -79,8 +79,8 @@ bool xray_checkStencil(IDirect3DDevice9* device);
 void xray_drawDepthQuad(IDirect3DDevice9* device, float z);
 void xray_clearStencil(IDirect3DDevice9* device, DWORD bits);
 int R_FilterEntityIntoCells_r(void* node, int entnum, float* mins, float* maxs);
-void RB_RenderDrawSurfList_Win32(int technique, int order);
-void R_DrawIndexedPrimitive_Win32();
+void RB_RenderDrawSurfList(eax<GfxDrawSurf*> drawSurfs, ecx<int> count, int technique, int order);
+void R_DrawIndexedPrimitive(esi<GfxDrawPrimArgs*> args);
 
 // xray_head_depth.cpp
 void xray_headDepthReset();

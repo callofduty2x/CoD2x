@@ -35,13 +35,17 @@
 #include "charset.h"
 #include "chat.h"
 #include "editfield.h"
+#include "editfield_number.h"
 #include "font.h"
 #include "renderer.h"
 #include "filmtweak.h"
+#include "filmtweak_maps.h"
 #include "picture.h"
 #include "ownerdraw.h"
 #include "menu_dvar.h"
 #include "menu_disabled.h"
+#include "menu_feeder.h"
+#include "menu_footer.h"
 #include "menu_list.h"
 #include "menu_keyword.h"
 #include "teamcolor.h"
@@ -61,6 +65,7 @@
 #include "downloading.h"
 #include "demo.h"
 #include "demo_browser.h"
+#include "version_select.h"
 #include "config_editor.h"
 #include "custom_binds.h"
 #include "menu_binds.h"
@@ -102,13 +107,10 @@ volatile bool hook_insideComFrame = false;      // true while a frame is running
  * CL_Frame
  * Is called in the main loop every frame after processing events for client
  */
-void hook_CL_Frame() 
+void hook_CL_Frame(esi<int> time)
 {
-    int time;
-    ASM( movr, time, "esi" );
-
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040f850, 0, ESI(time));
+    call(0x0040f850, esi(time));
 }
 
 /**
@@ -143,11 +145,13 @@ void hook_Com_Frame()
             debug_pipe_unload();
             debug_input_unload();
             debug_screenshot_unload();
+            window_unload();
             common_unload();
             weapons_unload();
             radar_unload();
             demo_unload();
             demo_browser_unload();
+            editfield_number_unload();
             text_unload();
             rinput_unload();
             renderer_unload();      // first of the renderer modules - waits for the render thread and removes the hooks
@@ -156,6 +160,7 @@ void hook_Com_Frame()
             lagometer_unload();
             fpstune_unload();
             frame_limiter_unload();
+            freeze_unload();
             system_load_unload();   // after the modules that use them: stops their threads
             system_trace_unload();
 
@@ -169,6 +174,7 @@ void hook_Com_Frame()
     if (dedicated->value.integer == 0) {
         text_frame();
         renderer_frame();
+        filmtweak_maps_frame();     // before filmtweak: sets the cvars to the values of the map
         filmtweak_frame();
         picture_frame();
         ownerdraw_web_image_frame();
@@ -184,6 +190,7 @@ void hook_Com_Frame()
         context_menu_frame();
         server_browser_frame();
         demo_browser_frame();
+        version_select_frame();
         downloading_frame();
         custom_binds_frame();
         config_editor_frame();
@@ -219,9 +226,23 @@ void hook_Com_Frame()
     debug_pipe_frame();     // last: a Com_Error in a pipe command does not skip the other modules (debug builds only)
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00434f70);
+    call(0x00434f70);
 
     hook_insideComFrame = false;
+}
+
+
+/**
+ * ExitProcess
+ *  - Is called at the end of exit() of the game: quit, closed window, fatal error. All DLLs still work here, in DllMain
+ *    (DLL_PROCESS_DETACH) the ones loaded after this one are shut down already.
+ *  - Is not called when our own code calls ExitProcess (updater, fatal error of DirectX, ...)
+ *  - stdcall, the callee pops the argument
+ */
+static void WINAPI hook_ExitProcess(UINT status) {
+    system_trace_stop(); // of a running lagometer recording
+
+    ExitProcess(status);
 }
 
 
@@ -313,6 +334,7 @@ void hook_CL_Init() {
     text_init();
     fps_init();         // before filmtweak: end frame callbacks run in this order, r_gamma must cover the FPS counter
     filmtweak_init();
+    filmtweak_maps_init();
     picture_init();
     ownerdraw_release_notes_init();
     language_init();
@@ -323,12 +345,14 @@ void hook_CL_Init() {
     teams_init();
     scoreboard_init();
     context_menu_init();
+    editfield_number_init();
     crosshair_init();
     menu_soundloopdvar_init();
     menu_background_init();
     ownerdraw_color_picker_init();
     demo_init();
     demo_browser_init();
+    version_select_init();
     downloading_init();
     custom_binds_init();
     config_editor_init();
@@ -341,7 +365,7 @@ void hook_CL_Init() {
     debug_screenshot_init(); // debug builds only: debug_screenshot command (back buffer into a BMP)
 
     if (!DLL_HOTRELOAD) {
-        ASM_CALL(RETURN_VOID, 0x00410a10);
+        call(0x00410a10);
     }
 
     console_setup(); // before the first frame, the prints did not set up the console with cl_noprint 1
@@ -379,7 +403,7 @@ void hook_SV_Init() {
     iwd_init();
 
     if (!DLL_HOTRELOAD) {
-        ASM_CALL(RETURN_VOID, 0x004596d0);
+        call(0x004596d0);
     }
 
     logger_add("SV_Init finished.");
@@ -410,7 +434,7 @@ void hook_Com_Init(const char* cmdline) {
 
     // Call the original function
     if (!DLL_HOTRELOAD) {
-        ASM_CALL(RETURN_VOID, 0x00434460, 1, PUSH(cmdline));
+        call(0x00434460, cmdline);
     } else {
         hook_SV_Init();
         if (dedicated->value.integer == 0)
@@ -444,8 +468,10 @@ bool hook_patch() {
     patch_call(0x00434860, (unsigned int)hook_SV_Init);
     patch_call(0x004348b4, (unsigned int)hook_CL_Init);
     patch_call(0x00435282, (unsigned int)hook_Com_Frame);
-    patch_call(0x0043506a, (unsigned int)hook_CL_Frame);
+    patch_call<hook_CL_Frame>(0x0043506a);
     patch_call(0x004102b5, (unsigned int)hook_gfxDll);
+    patch_nop(0x0057cf1e, 6); // call [ExitProcess] in __crtExitProcess (0057cef5), 6 bytes
+    patch_call(0x0057cf1e, (unsigned int)hook_ExitProcess);
 
     // Crash handler first, so crashes during the rest of the game start are reported
     exception_patch();
@@ -471,6 +497,8 @@ bool hook_patch() {
     ownerdraw_patch();
     menu_dvar_patch();
     menu_disabled_patch();
+    menu_feeder_patch();
+    menu_footer_patch();
     menu_list_patch();
     menu_binds_patch();
     menu_keyword_patch();
@@ -529,7 +557,7 @@ bool hook_patch() {
     // Turn off "Run in safe mode?" dialog
     // Showed when game crashes (file __CoD2MP_s is found)
     patch_nop(0x004664cd, 2);           // 7506 (jne 0x4664d5)  ->  9090 (nop nop)
-    patch_jump(0x004664d3, 0x4664fc);   // 7e27 (jle 0x4664fc)  ->  eb27 (jmp 0x4664fc)
+    patch_byte(0x004664d3, 0xeb);       // 7e27 (jle 0x4664fc)  ->  eb27 (jmp 0x4664fc)
 
 
     // No videos on game startup: "legal" (does not exist in the multiplayer) and, when com_introPlayed is 0 (first start of
@@ -555,10 +583,14 @@ bool hook_patch() {
 
     // How many cvars to show in console ("Too many to show" info message)
     patch_byte(0x004065fb + 2, 60); // originally 24
-    // Detailed dvar match, number of chars to show
-    patch_byte(0x00406091 + 1, 40); // originally 24
-    // Cvar match, number of chars to show
-    patch_byte(0x00405c3c + 1, 40); // originally 24
+    // Number of chars of the cvar name to show
+    patch_byte(0x00406091 + 1, 40); // originally 24, detailed dvar match
+    patch_byte(0x00405c3c + 1, 40); // originally 24, cvar match
+    // Number of chars of the cvar value to show, -1 = no limit (the renderer counts it down to 0)
+    patch_byte(0x0040610d + 1, -1); // originally 40, detailed dvar match - current value
+    patch_byte(0x0040617d + 1, -1); // originally 40, detailed dvar match - latched value
+    patch_byte(0x0040624a + 1, -1); // originally 40, detailed dvar match - default value
+    patch_byte(0x00405c8f + 1, -1); // originally 40, cvar match - current value
     // Dvar value X offset in console
     patch_float(0x005c41a0, 340.0f); // originally 200.0f
 

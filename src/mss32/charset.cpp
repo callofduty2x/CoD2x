@@ -405,9 +405,7 @@ static uint32_t SEH_ReadCharFromString(const char** text, int32_t* isPunctuation
     // CoD2x: End
 
     // Call the original function
-    uint32_t ret;
-    ASM_CALL(RETURN(ret), 0x004abd20, 2, PUSH(text), PUSH(isPunctuation));
-    return ret;
+    return call<uint32_t>(0x004abd20, text, isPunctuation);
 }
 
 /** Count of bytes of the character at text as the game draws it: 1 - 4 in the UTF-8 texts, 2 for a double-byte character
@@ -506,21 +504,15 @@ static const char* charset_getObjectiveLine(const char* text, int len, char out[
 }
 
 // 00532250    int32_t UI_TextWidth(char* text, int32_t len, float scale, void* font @ esi)
-static int charset_objectiveTextWidth_Win32(const char* text, int len, float scale)
+static int charset_objectiveTextWidth(const char* text, int len, float scale, esi<fontHandle_t*> font)
 {
-    fontHandle_t* font; ASM( movr, font, "esi" );
-
     char line[CHARSET_OBJECTIVE_SIZE];
     return UI_TextWidth(charset_getObjectiveLine(text, len, line), 0, font, scale);
 }
 
 // 005322c0    void UI_DrawText(char* text, int32_t len, void* font @ esi, float x, float y, horzAlign @ edi, vertAlign @ ebx, float scale, float* color, int32_t style)
-static void charset_objectiveDrawText_Win32(const char* text, int len, float x, float y, float scale, float* color, textStyle_e style)
+static void charset_objectiveDrawText(const char* text, int len, esi<fontHandle_t*> font, float x, float y, edi<horizontalAlign_e> horzAlign, ebx<verticalAlign_e> vertAlign, float scale, float* color, textStyle_e style)
 {
-    fontHandle_t* font;          ASM( movr, font, "esi" );
-    horizontalAlign_e horzAlign; ASM( movr, horzAlign, "edi" );
-    verticalAlign_e vertAlign;   ASM( movr, vertAlign, "ebx" );
-
     char line[CHARSET_OBJECTIVE_SIZE];
     UI_DrawText(charset_getObjectiveLine(text, len, line), INT_MAX, font, x, y, horzAlign, vertAlign, scale, color, style);
 }
@@ -546,7 +538,7 @@ void charset_patch()
     patch_call(0x004d9946, (unsigned int)SEH_ReadCharFromString);
 
     // The objective text of the scoreboard: lines by bytes (the last line is the whole rest of the text)
-    patch_call(0x004d9a0f, (unsigned int)charset_objectiveTextWidth_Win32);
-    patch_call(0x004d9a5d, (unsigned int)charset_objectiveDrawText_Win32); // line that is full
-    patch_call(0x004d9ab4, (unsigned int)charset_objectiveDrawText_Win32); // line ended by a new line
+    patch_call<charset_objectiveTextWidth>(0x004d9a0f);
+    patch_call<charset_objectiveDrawText>(0x004d9a5d); // line that is full
+    patch_call<charset_objectiveDrawText>(0x004d9ab4); // line ended by a new line
 }

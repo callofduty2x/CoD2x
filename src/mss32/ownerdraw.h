@@ -20,6 +20,7 @@
 #define UI_OWNERDRAW_COD2X_BIND_POPUP       412
 #define UI_OWNERDRAW_COD2X_CONFIG_INFO      413
 #define UI_OWNERDRAW_COD2X_CONFIG_POPUP     414
+#define UI_OWNERDRAW_COD2X_VERSION_POPUP    415
 
 // 501 ..: universal items, also for the menus of mods
 #define UI_OWNERDRAW_COD2X_TEXT_MD          501
@@ -42,6 +43,9 @@ struct ownerDraw_t {
 
 float ownerdraw_getDvarFloat(const char* name, float def);
 void ownerdraw_drawItemText(const ownerDraw_t& draw, float x, float width, bool centered, const float* color);
+
+// The hook of the keys of a menu (0x0053ea00): a module passes a key to the menu with it (editfield.cpp: a click)
+void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down);
 
 void ownerdraw_patch();
 

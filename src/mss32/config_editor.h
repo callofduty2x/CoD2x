@@ -5,8 +5,6 @@ struct itemDef_t;
 struct menuDef_t;
 struct ownerDraw_t;
 
-#define FEEDER_CONFIG 52            // "feeder" of the list of the lines, the game uses 0 .. 24 (ui/menudef.h)
-
 // The list: number of the rows, text of a column (drawn after the return, also sets the color of the row)
 int config_editor_getRowCount();
 const char* config_editor_itemText(itemDef_t* item, int column, int index);

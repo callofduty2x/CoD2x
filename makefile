@@ -116,6 +116,10 @@ build_win: prebuild configure_win
 ifeq ($(BUILD_TYPE),Release)
 	@echo Re-building with accurate mss32 symbols...
 	$(WIN_BUILD_RETRY)
+	@rem The symbols embedded by a build are the ones of the build before it. When the first build started
+	@rem from an old symbols header, the second one can still move functions, so a third one is needed to
+	@rem embed the symbols of the final layout. It does nothing when the symbols did not change.
+	$(WIN_BUILD_RETRY)
 endif
 
 	@echo Renaming mss32.build.dll to mss32.dll + deleting old versions...
@@ -157,6 +161,9 @@ build_linux: prebuild configure_linux
 	$(CMAKE) --build $(LINUX_BUILD_DIR) --target $(LINUX_TARGET) --parallel
 ifeq ($(BUILD_TYPE),Release)
 	@echo Re-building with accurate libCoD2x symbols...
+	$(CMAKE) --build $(LINUX_BUILD_DIR) --target $(LINUX_TARGET) --parallel
+	@# Third build: embeds the symbols of the final layout when the second build still moved functions
+	@# (see build_win), does nothing when the symbols did not change
 	$(CMAKE) --build $(LINUX_BUILD_DIR) --target $(LINUX_TARGET) --parallel
 endif
 

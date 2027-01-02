@@ -8,7 +8,8 @@
  *   cg_drawFPS Number                 new mode (4): just the average, "125"
  *   cg_drawFPS NumberMin              new mode (5): the average and the lowest average of the last second, "125fps(98)" -
  *                                     how far the FPS dropped
- *   cg_drawFPSPositionX / Y           the right top corner of the text in units of the 640x480 screen (640 0 = vanilla)
+ *   cg_drawFPSPositionX / Y           the right top corner of the text in units of the 640x480 screen (640 0 = vanilla,
+ *                                     the left part of a screen wider than 4:3 has a negative X)
  *   cg_drawFPSScale                   size of the text (1 = vanilla)
  *
  * The modes Simple, Number and NumberMin are drawn here with the font of the game, at the end of each frame - over the HUD,
@@ -184,7 +185,7 @@ static void fps_endFrame()
 // 004c7710    int32_t CG_DrawFPS(int32_t arg1 @ ecx)
 // Called by CG_Draw2D every frame: the snapshot text (cg_drawSnapshot) and the FPS counter (cg_drawFPS, CG_DrawUpperRight).
 // The name is ours, the function has none.
-static void CG_DrawFPS(int32_t arg1)
+static void CG_DrawFPS(ecx<int32_t> arg1)
 {
     // CoD2x: the modes Simple, Number and NumberMin are drawn at the end of the frame (fps_endFrame), the game does not draw its counter then
     int mode = fps_getMode();
@@ -194,7 +195,7 @@ static void CG_DrawFPS(int32_t arg1)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004c7710, 0, ECX(arg1));
+    call(0x004c7710, arg1);
 
     // CoD2x: the mode back
     if (own)
@@ -202,20 +203,12 @@ static void CG_DrawFPS(int32_t arg1)
     // CoD2x: End
 }
 
-static void CG_DrawFPS_Win32()
-{
-    int32_t arg1;
-    ASM( movr, arg1, "ecx" );
-
-    CG_DrawFPS(arg1);
-}
-
-
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void fps_init()
 {
     enum dvarFlags_e flags = (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET);
-    cg_drawFPSPositionX = Dvar_RegisterFloat("cg_drawFPSPositionX", 640.0f, 0.0f, 640.0f, flags);
+    // From the right edge of the screen, 640 is the edge: the left part of a wide screen is under 0
+    cg_drawFPSPositionX = Dvar_RegisterFloat("cg_drawFPSPositionX", 640.0f, 640.0f - DRAWING_MAX_SCREEN_WIDTH, 640.0f, flags);
     cg_drawFPSPositionY = Dvar_RegisterFloat("cg_drawFPSPositionY", 0.0f, 0.0f, 480.0f, flags);
     cg_drawFPSScale = Dvar_RegisterFloat("cg_drawFPSScale", 1.0f, 0.25f, 4.0f, flags);
 
@@ -232,7 +225,7 @@ void fps_init()
 /** Called before the entry point is called. Used to patch the memory. */
 void fps_patch()
 {
-    patch_call(0x004cbde7, (unsigned int)CG_DrawFPS_Win32); // CG_Draw2D
+    patch_call<CG_DrawFPS>(0x004cbde7); // CG_Draw2D
 
     // CG_RegisterDvars: Dvar_RegisterEnum("cg_drawFPS", cg_drawFpsNames, ...) with our names
     patch_int32(0x004be002 + 1, (int32_t)fps_modeNames);

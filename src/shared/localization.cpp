@@ -366,7 +366,7 @@ static bool localization_construct(bool cod2x, int firstParmIndex, int lastParmI
 // The string of a localized message of a script function: iprintln, iprintlnbold, setClientCvar, setHintString,
 // announcement, sayAll, ... (the parameters from firstParmIndex to lastParmIndex)
 // 00504700    void Scr_ConstructMessageString(int32_t firstParmIndex @ eax, int32_t lastParmIndex, char* errorContext, char* string, uint32_t stringLimit)
-void Scr_ConstructMessageString(int firstParmIndex, int lastParmIndex, const char* errorContext, char* string, unsigned int stringLimit)
+void Scr_ConstructMessageString(WL(eax, push)<int> firstParmIndex, int lastParmIndex, const char* errorContext, char* string, unsigned int stringLimit)
 {
     // CoD2x: the CoD2x way on servers since LOCALIZATION_PROTOCOL
     bool cod2x = localization_isCoD2x();
@@ -386,14 +386,6 @@ void Scr_ConstructMessageString(int firstParmIndex, int lastParmIndex, const cha
     }
     // CoD2x: End
 }
-
-void Scr_ConstructMessageString_Win32(int lastParmIndex, const char* errorContext, char* string, unsigned int stringLimit)
-{
-    int firstParmIndex;
-    ASM( movr, firstParmIndex, "eax" );
-    Scr_ConstructMessageString(firstParmIndex, lastParmIndex, errorContext, string, stringLimit);
-}
-
 
 // A localized message of the parameters from firstParmIndex to lastParmIndex the CoD2x way, like iprintln makes it on
 // servers since LOCALIZATION_PROTOCOL ("KEY\x15param"). False after a script error.
@@ -462,5 +454,5 @@ void localization_localizedMessage()
 /** Called before the entry point is called. Used to patch the memory. */
 void localization_patch()
 {
-    patch_jump(ADDR(0x00504700, 0x08110720), (unsigned int)WL(Scr_ConstructMessageString_Win32, Scr_ConstructMessageString));
+    patch_jump<Scr_ConstructMessageString>(ADDR(0x00504700, 0x08110720));
 }

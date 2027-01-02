@@ -38,6 +38,7 @@ main()
 	level.testWeapons[level.testWeapons.size] = "mosin_nagant_sniper_mp";
 	level.testWeapons[level.testWeapons.size] = "springfield_mp";
 	level.testWeapons[level.testWeapons.size] = "shotgun_mp";
+	level.testWeapons[level.testWeapons.size] = "colt_mp";		// not a bolt action weapon, for tests/test_sensitivity.py
 	level.testSecondWeapon = "m1garand_mp";
 
 	if(game["firstInit"])

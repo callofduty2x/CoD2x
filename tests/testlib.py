@@ -178,6 +178,13 @@ def wait_until(func, timeout, interval=0.25):
         time.sleep(interval)
 
 
+def free_port():
+    """A free UDP port for a server that a client connects to. A server without net_port takes the first free one itself."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        s.bind(("", 0))
+        return s.getsockname()[1]
+
+
 def match_url(match_id):
     """URL of a match of the local match server, for "match create"."""
     return "http://127.0.0.1:%d/match/%s" % (MATCH_SERVER_PORT, match_id)

@@ -7,7 +7,7 @@ description: How CoD2x hooks or reimplements a function of CoD2MP_s.exe, the ren
 
 CoD2x code reads like normal C/C++: no naked functions, no top-level asm, no jumps into the middle
 of engine functions. Engine code is reached only through `patch_call` / `patch_jump` and the
-`ASM(...)` / `ASM_CALL(...)` helpers from `src/shared/assembly.h`.
+`call<>()` / `hook<>()` templates from `src/shared/asm_call.h` and `src/shared/asm_hook.h`.
 
 Every task has two phases:
 1. **Map the function in Binary Ninja** - real name, clean prototype, named callees and globals.
@@ -135,19 +135,27 @@ Removed original code stays inside the block, commented out:
 ```
 
 ### Register arguments: `_Win32` / `_Linux` entry points
-Windows functions take some arguments in registers. A thin `_Win32` wrapper reads them first with
-`ASM( movr, var, "reg" )` and calls the clean function; stack arguments stay normal parameters:
+Windows functions take some arguments in registers. A thin `_Win32` wrapper has them as parameters with
+the register as the type (`eax<T>` ... `edi<T>`, `src/shared/asm_hook.h`), in the order of the Binary Ninja
+prototype, and calls the clean function; stack arguments stay normal parameters. It is installed through
+`hook<Name>()`:
 ```cpp
 // 004210d0    int32_t Cmd_TokenizeStringInternal(char* text_in @ ecx, int32_t max_tokens, char** argv, char* text_out @ eax)
-int Cmd_TokenizeStringInternal_Win32(int32_t max_tokens, char** argv) {
-    char* text_in;
-    char* text_out;
-    ASM( movr, text_in, "ecx" );
-    ASM( movr, text_out, "eax" );
-
+int Cmd_TokenizeStringInternal_Win32(ecx<char*> text_in, int32_t max_tokens, char** argv, eax<char*> text_out) {
     return Cmd_TokenizeStringInternal(text_in, max_tokens, argv, text_out);
 }
+...
+patch_call(0x0041f2a0, hook<Cmd_TokenizeStringInternal_Win32>());
 ```
+- A function with a register parameter must **always** be installed with `hook<Name>()`. `(unsigned int)Name`
+  compiles and crashes the game. A hook without register parameters can use either.
+- `hook<Name>()` puts a few fixed instructions in front of the function (the "entry"): they save the registers
+  before any compiled code runs, and give the engine back ebx, ecx, edx, esi, edi as they were. Never read a
+  register by inline assembly in a hook - the compiler is free to use the register first.
+- The parameter is used like the value (`item->x`, `key == 5`). Write `var.value` for a variadic function
+  (`Com_Printf("%i", time.value)`); in a `call()` write where it goes: `esi(font)` or `push(font)`.
+- `esi<int>& var` (a reference) can be written to, the engine gets the new value in the register.
+- `hook<>()` is Windows only: in shared code it is the Windows side of `WL(hook<Name_Win32>(), (unsigned int)Name_Linux)`.
 Shared code (`src/shared`) adds `Name_Linux(...)` with all arguments on the stack when the clean
 function's signature does not fit, and picks per platform with `ADDR(win, linux)` / `WL(win, linux)`.
 
@@ -168,8 +176,8 @@ a module `.cpp`:
 
 Rules for a wrapper:
 - **Exact engine name** and the clean argument list - calling it reads like calling the original.
-- Shared functions use `ADDR(win, linux)`. When the conventions differ, `WL(...)` picks the stack
-  count and register / `PUSH` per argument, or the whole `ASM_CALL`.
+- Shared functions use `ADDR(win, linux)`. When the conventions differ, `WL(eax, push)(value)` picks the
+  register / stack per argument, or `WL(..., ...)` the whole `call`.
 - Above it a **description of what the function does**, read from the decompile - not guessed from
   the name: what it returns, what the arguments mean (enum values, units), side effects. Under it the
   Binary Ninja declaration line (address + registers). A bare declaration line is not enough.
@@ -177,16 +185,12 @@ Rules for a wrapper:
 ```cpp
 // Read file in path
 inline int FS_ReadFile(const char* path, void** buffer) {
-    int ret;
-    ASM_CALL(RETURN(ret), ADDR(0x00423240, 0x080a0a9c), 2, PUSH(path), PUSH(buffer));
-    return ret;
+    return call<int>(ADDR(0x00423240, 0x080a0a9c), path, buffer);
 }
 
 // Delete file in location fs_homepath + fs_game + filename (Windows: filename @ eax)
 inline bool FS_Delete(const char *filename) {
-    int ret;
-    ASM_CALL(RETURN(ret), ADDR(0x00422e00, 0x080a03dc), WL(0, 1), WL(EAX, PUSH)(filename));
-    return ret;
+    return call<int>(ADDR(0x00422e00, 0x080a03dc), WL(eax, push)(filename));
 }
 
 // Puts the current console line into the on-screen message window of the channel:
@@ -194,13 +198,15 @@ inline bool FS_Delete(const char *filename) {
 // lineFeed is 1 when the line is finished, duration is how long the line stays on screen.
 // 004042c0    void Con_UpdateNotifyLine(int32_t lineFeed @ eax, int32_t channel @ ecx, int32_t duration @ edx)
 inline void Con_UpdateNotifyLine(int32_t lineFeed, int32_t channel, int32_t duration) {
-    ASM_CALL(RETURN_VOID, 0x004042c0, 0, EAX(lineFeed), ECX(channel), EDX(duration));
+    call(0x004042c0, eax(lineFeed), ecx(channel), edx(duration));
 }
 ```
-`ASM_CALL(ret, address, stackArgCount, args...)`:
-- `ret` - `RETURN(var)` or `RETURN_VOID`; `ASM_CALL_RETURN(type, ...)` for one-line wrappers.
-- `args` - `EAX(x)`, `ECX(x)`, `EDX(x)`, `EBX(x)`, `ESI(x)`, `EDI(x)`, `PUSH(x)` in source order
-  (the macro pushes in reverse).
+`call(address, args...)` / `call<ReturnType>(address, args...)` (`src/shared/asm_call.h`, read its header):
+- `call<int>` / pointer / enum reads eax, `call<bool>` only al (check the disassembly: `setcc al` without a
+  `movzx` means bool), `call<float>` reads st0, `call(...)` returns nothing.
+- `args` in the order of the Binary Ninja prototype: `eax(x)`, `ecx(x)`, `edx(x)`, `ebx(x)`, `esi(x)`, `edi(x)`
+  for a register, the plain value (or `push(x)`) for the stack. A float parameter must be a float (`1.0f`).
+- The old `ASM_CALL` / `ASM( movr, ... )` macros are removed and give a compile error.
 
 ### Calling the original from a hook
 `patch_call` replaces only the `call` instructions - the original function stays intact at its
@@ -214,7 +220,7 @@ void I_CleanStr(char* name)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, ADDR(0x0044a8d0, 0x080b7e54), WL(0, 1), WL(EAX, PUSH)(name));
+    call(ADDR(0x0044a8d0, 0x080b7e54), WL(eax, push)(name));
 }
 ```
 Same pattern: `SV_Shutdown`, `Sys_ListFiles`, `CL_ServerInfoPacket`, `CL_InitDownloads`,
@@ -318,10 +324,10 @@ client predicts - must behave like the connected server, or prediction and the p
 - [ ] Names: engine name only on original logic or a wrapping hook (named after the hooked function);
       new logic in `<file name>_camelCase` helpers (`text_draw`, not `Text_Draw`)
 - [ ] Binary Ninja declaration line above every hook; all changes inside `// CoD2x:` ... `// CoD2x: End`
-- [ ] Clean C function + `_Win32` (and `_Linux` if shared) entry point reading registers first
+- [ ] Clean C function + `_Win32` (and `_Linux` if shared) entry point with the registers as parameters (`esi<int> time`), installed with `hook<Name_Win32>()`
 - [ ] Engine calls through `inline` wrappers in `cod2_*.h` / `drawing.h` (never in a `.cpp`), each with a
       description from the decompile above the declaration line
-- [ ] Hook calls its original by address (`// Call the original function` + `ASM_CALL`)
+- [ ] Hook calls its original by address (`// Call the original function` + `call(...)` / `call<T>(...)`)
 - [ ] `patch_call` on every call site (or `patch_jump` with a reason)
 - [ ] Shared game logic gated with `g_cod2x`, runtime patches revertible
 - [ ] Skipped or replaced engine code registers no cvar, new cvars are registered in `_init()` (skill `cod2x-cvars`)

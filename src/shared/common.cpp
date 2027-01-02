@@ -25,7 +25,8 @@ are inserted in the apropriate place, The argv array
 will point into this temporary buffer.
 ============
 */
-int Cmd_TokenizeStringInternal( const char *text_in, int max_tokens, char **argv, char *textOut )
+// 004210d0    int32_t Cmd_TokenizeStringInternal(char* text_in @ ecx, int32_t max_tokens, char** argv, char* text_out @ eax)
+int Cmd_TokenizeStringInternal( WL(ecx, push)<const char*> text_in, int max_tokens, char **argv, WL(eax, push)<char*> textOut )
 {
 	const char *str;
 
@@ -80,7 +81,7 @@ int Cmd_TokenizeStringInternal( const char *text_in, int max_tokens, char **argv
 				{
 					return argc;		// all tokens parsed
 				}
-				text_in += 2;
+				text_in.value += 2;
 			}
 			else
 			{
@@ -173,20 +174,7 @@ int Cmd_TokenizeStringInternal( const char *text_in, int max_tokens, char **argv
 	return argc + 1;
 }
 
-// 004210d0    int32_t Cmd_TokenizeStringInternal(char* text_in @ ecx, int32_t max_tokens, char** argv, char* text_out @ eax)
-int Cmd_TokenizeStringInternal_Win32(int32_t max_tokens, char** argv) {
-	char* text_in;
-	char* text_out;
-	ASM( movr, text_in, "ecx" );
-	ASM( movr, text_out, "eax" );
-
-	return Cmd_TokenizeStringInternal(text_in, max_tokens, argv, text_out);
-}
-
-
-
-
-void Com_ParseCommandLine( char *commandLine )
+void Com_ParseCommandLine( WL(eax, push)<char*> commandLine )
 {
     bool inq = 0;
     com_numConsoleLines = 0;
@@ -195,7 +183,7 @@ void Com_ParseCommandLine( char *commandLine )
 
     // CoD2x: Copy command line to local buffer
     if (strlen(commandLine) >= sizeof(common_commandLine)) {
-        Com_Error(ERR_DROP, "Command line too long: %s", commandLine);
+        Com_Error(ERR_DROP, "Command line too long: %s", commandLine.value);
         return;
     }
     strncpy(common_commandLine, commandLine, sizeof(common_commandLine) - 1);
@@ -214,7 +202,7 @@ void Com_ParseCommandLine( char *commandLine )
 	{
         // CoD2x: Allow escaping quotes in string
         if (inq && *commandLine == '\\' && *(commandLine + 1) == '"') {
-            commandLine += 2;
+            commandLine.value += 2;
             continue;
         }
         // CoD2x: End
@@ -266,13 +254,6 @@ void Com_ParseCommandLine( char *commandLine )
     #endif
     // CoD2x: End
 }
-
-void Com_ParseCommandLine_Win32() {
-    char* commandLine;
-    ASM( movr, commandLine, "eax" );
-    Com_ParseCommandLine(commandLine);
-}
-
 
 
 
@@ -341,7 +322,7 @@ void common_patch()
     patch_string_ptr(ADDR(0x0043446c + 1, 0x080620ce + 4), ADDR("win-x86", "linux-i386"));  // original
     patch_string_ptr(ADDR(0x00434471 + 1, 0x080620d6 + 4), APP_VERSION);                    // originally "1.3"
     patch_string_ptr(ADDR(0x00434476 + 1, 0x080620de + 4), "CoD2 MP");                      // original
-    patch_string_ptr(ADDR(0x0043447b + 1, 0x08062235 + 3), "%s %s build %s %s\n");          // original
+    patch_string_ptr(ADDR(0x0043447b + 1, 0x080620e6 + 3), "%s %s build %s %s\n");        // original
 
 
     // Value of cvar /version   ->   "CoD2 MP 1.3 build pc_1.3_1_1 Mon May 01 2006 05:05:43PM linux-i386"
@@ -354,19 +335,19 @@ void common_patch()
 
 
     // Hook Com_ParseCommandLine
-    patch_call(ADDR(0x004344a8, 0x080620fd), (unsigned int)ADDR(Com_ParseCommandLine_Win32, Com_ParseCommandLine));
+    patch_call<Com_ParseCommandLine>(ADDR(0x004344a8, 0x080620fd));
 
 
     // Hook Cmd_TokenizeStringInternal
     #if COD2X_WIN32
 		int addresses[] = { 0x0042127c, 0x004017de, 0x00401827, 0x0040197a, 0x004019d5, 0x00401a70, 0x00401a8d, 0x004057f2, 0x0040e914, 0x0042121b, 0x0042123b, 0x0042125c, 0x004214f2, 0x004327f3, 0x004328a5, 0x0043c56a, 0x0043c5d8, 0x0043c825, 0x0043c89a, 0x00455d25, 0x00456570, 0x0045ab65, 0x0045b2ad, 0x0045b692 };	
 		for (int addr : addresses) {
-			patch_call(addr, (unsigned int)Cmd_TokenizeStringInternal_Win32);
+			patch_call<Cmd_TokenizeStringInternal>(addr);
 		}
 	#endif
     #if COD2X_LINUX
-   		patch_call(0x08060623, (unsigned int)Cmd_TokenizeStringInternal);
-   		patch_call(0x080605f3, (unsigned int)Cmd_TokenizeStringInternal);
+   		patch_call<Cmd_TokenizeStringInternal>(0x08060623);
+   		patch_call<Cmd_TokenizeStringInternal>(0x080605f3);
     #endif
 
     // Fix the port negative number when formatting IP address

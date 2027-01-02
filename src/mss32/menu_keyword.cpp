@@ -36,7 +36,7 @@ void menu_keyword_add(keywordHash_t* keyword)
 static void Menu_SetupKeywordHash()
 {
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x005442b0);
+    call(0x005442b0);
 
     // CoD2x: the keywords of CoD2x - linked into their lists of the hash that was just built
     for (int i = 0; i < menu_keyword_count; i++) {

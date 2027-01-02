@@ -133,10 +133,7 @@ static void console_mirror_appendText(const char* msg) {
 
 
 // 00468b10    uint32_t Conbuf_AppendText(char* msg @ ecx)
-void Conbuf_AppendText() {
-    const char* pMsg;
-    ASM( movr, pMsg, "ecx" );
-
+void Conbuf_AppendText(ecx<const char*> pMsg) {
     //#define CONSOLE_BUFFER_SIZE     16384 //
     #define CONSOLE_BUFFER_SIZE     32767 // CoD2x - bigger console buffer
 
@@ -252,7 +249,7 @@ void Conbuf_AppendText() {
 #define K_KP_DOWNARROW  0xbd
 
 // 0040aa70    void Console_Key(int32_t key @ eax)
-void Console_Key(int key) {
+void Console_Key(eax<int> key) {
 	// CoD2x: numpad 8 / 2 with NumLock on are mapped to K_KP_UPARROW / K_KP_DOWNARROW (MapKey) and the digit
 	// comes afterwards via WM_CHAR. Console_Key handled them as history up/down, so the history line replaced
 	// the input and '2' or '8' could not be typed. Keep the history only when NumLock is off (real arrows).
@@ -261,13 +258,7 @@ void Console_Key(int key) {
 	}
 	// CoD2x: End
 
-	ASM_CALL(RETURN_VOID, 0x0040aa70, 0, EAX(key));
-}
-
-void Console_Key_Win32() {
-	int key;
-	ASM( movr, key, "eax" );
-	Console_Key(key);
+	call(0x0040aa70, key);
 }
 
 
@@ -306,10 +297,10 @@ void console_setup() {
 
 /** Called before the entry point is called. Installs memory patches. */
 void console_patch() {
-    patch_call(0x00431de7, (unsigned int)Conbuf_AppendText);
-    patch_call(0x0046579e, (unsigned int)Conbuf_AppendText);
-    patch_call(0x004657a8, (unsigned int)Conbuf_AppendText);
-    patch_call(0x004686e8, (unsigned int)Conbuf_AppendText);
+    patch_call<Conbuf_AppendText>(0x00431de7);
+    patch_call<Conbuf_AppendText>(0x0046579e);
+    patch_call<Conbuf_AppendText>(0x004657a8);
+    patch_call<Conbuf_AppendText>(0x004686e8);
 
-    patch_call(0x0040bab8, (unsigned int)Console_Key_Win32); // CL_KeyEvent
+    patch_call<Console_Key>(0x0040bab8); // CL_KeyEvent
 }

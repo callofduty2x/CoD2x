@@ -8,6 +8,7 @@ void window_getMenuCursor(float* x, float* y);
 
 void window_frame();
 void window_rendered();
+void window_unload();
 void window_init();
 void window_patch();
 

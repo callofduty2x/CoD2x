@@ -193,23 +193,20 @@ xmethod_t Scr_GetCustomMethod(const char **fname, qboolean *fdev)
 void gsc_onStartGameType() {
 	match_onStartGameType();
 }
-unsigned short CodeCallback_StartGameType_Win32(int paramcount) {
-	int handle; ASM( movr, handle, "eax" );
+unsigned short CodeCallback_StartGameType_Win32(eax<int> handle, int paramcount) {
 	gsc_onStartGameType();
-	unsigned short ret;
-	ASM_CALL(RETURN_SHORT(ret), 0x00482080, 1, EAX(handle), PUSH(paramcount));
-	return ret;
+	return call<unsigned short>(0x00482080, handle, paramcount);
 }
 void CodeCallback_StartGameType_Linux() {
 	gsc_onStartGameType();
-	ASM_CALL(RETURN_VOID, 0x08118322);
+	call(0x08118322);
 }
 
 
 // Loading callback handles from scripts
 void GScr_LoadGameTypeScript() {
 	// Load original callbacks
-	ASM_CALL(RETURN_VOID, ADDR(0x00503f90, 0x08110286), 0);
+	call(ADDR(0x00503f90, 0x08110286));
 
 	// Load new custom callbacks
 	for (size_t i = 0; i < sizeof(callbacks)/sizeof(callbacks[0]); i++)
@@ -230,9 +227,9 @@ void Scr_ShutdownSystem(uint8_t sys, int bComplete) {
 	gsc_struct_onScriptShutdown();
 
 	WL(
-		ASM_CALL(RETURN_VOID, 0x00482870, 1, PUSH(bComplete)),
-		ASM_CALL(RETURN_VOID, 0x08084522, 2, PUSH(sys), PUSH(bComplete))
-	)
+		call(0x00482870, bComplete),
+		call(0x08084522, sys, bComplete)
+	);
 }
 void Scr_ShutdownSystem_Win32(int bComplete) {
 	Scr_ShutdownSystem(0, bComplete);
@@ -340,7 +337,7 @@ gentity_t* GScr_Obituary_G_TempEntity(const float* origin, int event)
 static void ClientDisconnect(int clientNum)
 {
 	// Call the original function (runs CodeCallback_PlayerDisconnect of the scripts)
-	ASM_CALL(RETURN_VOID, ADDR(0x004fe890, 0x080f94ce), 1, PUSH(clientNum));
+	call(ADDR(0x004fe890, 0x080f94ce), clientNum);
 
 	// CoD2x: Nothing of him is left for the next one in the slot
 	gsc_scoreboard_onClientDisconnect(clientNum);
@@ -367,7 +364,7 @@ static void Cmd_MenuResponse_f(gentity_t* ent)
 	// CoD2x: End
 
 	// Call the original function
-	ASM_CALL(RETURN_VOID, ADDR(0x00503920, 0x08100d16), 1, PUSH(ent));
+	call(ADDR(0x00503920, 0x08100d16), ent);
 }
 
 
@@ -399,7 +396,7 @@ void gsc_patch()
 	patch_call(ADDR(0x004fc874, 0x08109572), (int)WL(Scr_ShutdownSystem_Win32, Scr_ShutdownSystem));
 
 	WL(
-		patch_call(0x004fc79a, (unsigned int)CodeCallback_StartGameType_Win32),
+		patch_call<CodeCallback_StartGameType_Win32>(0x004fc79a),
 		patch_call(0x08109499, (unsigned int)CodeCallback_StartGameType_Linux);
 	);
 }

@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include <d3d9.h>
 
-#include "assembly.h"
+#include "asm_call.h"
 #include "cod2_definitions.h"
 #include "cod2_dvars.h"
 
@@ -88,9 +88,12 @@ struct GfxBackEndData {
     int32_t field_00;
     int32_t drawSurfCount;              // draw surfaces of the frame (all its scenes)
     GfxDrawSurf drawSurfs[0x10000];     // the draw surfaces of the frame (0x10000 in the Mac build)
+    char field_80008[0x199d0c];
+    GfxCmdArray commands;               // the render commands of the frame (s_cmdlist while the frontend adds them)
 };
 static_assert(offsetof(GfxBackEndData, drawSurfCount) == 0x04, "offsetof(GfxBackEndData, drawSurfCount)");
 static_assert(offsetof(GfxBackEndData, drawSurfs) == 0x08, "offsetof(GfxBackEndData, drawSurfs)");
+static_assert(offsetof(GfxBackEndData, commands) == 0x219d14, "offsetof(GfxBackEndData, commands)");
 
 // Entity of a scene (model of an entity: player, script model, ...)
 struct GfxEntity {
@@ -240,14 +243,14 @@ static_assert(offsetof(FxHelper, prevFramePlaneCount) == 0xf0, "offsetof(FxHelpe
 // The render commands call it when the material changes, or before they change the device state.
 // 1003ad30 (gfx)    struct shaderCommands_t* RB_EndSurface()
 inline void RB_EndSurface() {
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + 0x0003ad30), 0);
+    call((gfx_module_addr + 0x0003ad30));
 }
 
 // Renderer frontend: waits until the render thread (r_smp_backend) has finished the frame it is drawing, once per frame
 // (the engine's wait function, cod2_funcs, at most 4 s). Does nothing before the renderer is initialized.
 // 10020fc0 (gfx)    void R_SyncRenderThread()
 inline void R_SyncRenderThread() {
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + 0x00020fc0), 0);
+    call((gfx_module_addr + 0x00020fc0));
 }
 
 // Renderer frontend: finishes the delayed drawing of all views of the frame. Each pass of a scene (clear, depth, opaque,
@@ -256,7 +259,7 @@ inline void R_SyncRenderThread() {
 // starts new ones after the commands added so far. Called by SCR_UpdateFrame after the HUD (R_EndView), once per frame.
 // 10013360 (gfx)    void R_DoneRenderingViews()     (jumps to 10029950)
 inline void R_DoneRenderingViews() {
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + 0x00013360), 0);
+    call((gfx_module_addr + 0x00013360));
 }
 
 // Renderer frontend: ends the delayed drawing of the view. The Direct3D 9 scene (10025430) ends with one more delayed
@@ -266,7 +269,7 @@ inline void R_DoneRenderingViews() {
 // at the end of the screen, before R_DoneRenderingViews issues the blocks.
 // 10013310 (gfx)    void R_EndView(int32_t view)
 inline void R_EndView(int view) {
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + 0x00013310), 1, PUSH(view));
+    call((gfx_module_addr + 0x00013310), view);
 }
 
 #endif

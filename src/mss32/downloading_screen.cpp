@@ -75,7 +75,7 @@ static void UI_ReadableSize(char* buf, int bufsize, int value) {
 // the estimated time left, the transfer rate and "(1.50 MB of 169.84 MB copied)". Reads the download from
 // legacyHacks, the time left and the rate are known 4 KB and one second after the download started.
 // 00538af0    void UI_DisplayDownloadInfo(void* font @ eax, char* downloadName, float centerPoint, float yStart, float scale)
-void UI_DisplayDownloadInfo(fontHandle_t* font, const char* downloadName, float centerPoint, float yStart, float scale) {
+void UI_DisplayDownloadInfo(eax<fontHandle_t*> font, const char* downloadName, float centerPoint, float yStart, float scale) {
     int downloadSize, downloadCount, downloadTime;
     char dlSizeBuf[64], totalSizeBuf[64], xferRateBuf[64], dlTimeBuf[64];
     int xferRate = 0;
@@ -202,14 +202,6 @@ void UI_DisplayDownloadInfo(fontHandle_t* font, const char* downloadName, float 
     // CoD2x: End
 }
 
-void UI_DisplayDownloadInfo_Win32(const char* downloadName, float centerPoint, float yStart, float scale) {
-    fontHandle_t* font;
-    ASM( movr, font, "eax" );
-
-    UI_DisplayDownloadInfo(font, downloadName, centerPoint, yStart, scale);
-}
-
-
 /** Called only once on game start after common inicialization. */
 void downloading_screen_init() {
     #if DEBUG
@@ -221,5 +213,5 @@ void downloading_screen_init() {
 /** Called before the entry point to patch memory. */
 void downloading_screen_patch() {
     patch_float(0x00539351 + 1, 0.35f); // font size (0.5f original)
-    patch_call(0x00539363, (unsigned int)UI_DisplayDownloadInfo_Win32); // in UI_DrawConnectScreen
+    patch_call<UI_DisplayDownloadInfo>(0x00539363); // in UI_DrawConnectScreen
 }

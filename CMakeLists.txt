@@ -9,6 +9,27 @@ project(CoD2x LANGUAGES C CXX)
 # toolchain is being sorted) - the build then ships with the placeholder (fewer resolved names, still works).
 option(GENERATE_SYMBOLS "Regenerate symbols_*.h from the linked binary after linking (Release)" ON)
 
+# Optimization of the C / C++ code of CoD2x (the flags are added after -O0, the last -O wins).
+# Release: optimized for size, but every function stays one real function, so a crash report shows the same call stack
+# as without optimization and the names of symbols_mss32.h match:
+#   -fno-omit-frame-pointer             ebp chain for the stack walk of the crash handler
+#   -fno-strict-aliasing                game memory is read through pointers of other types
+#   -fno-inline                         a function is not merged into its caller (asm_call.h is, it asks for it)
+#   -fno-optimize-sibling-calls         "return f();" stays a call, the caller stays on the stack
+#   -fno-ipa-sra -fno-ipa-cp -fno-partial-inlining -fno-reorder-blocks-and-partition
+#                                       no copies / parts of a function (name.isra, name.constprop, name.part, name.cold)
+#   -fno-ipa-icf                        two functions with the same code are not merged into one
+# Debug: -O0. OPTIMIZE overrides both: -DOPTIMIZE=-O0, or "-DOPTIMIZE=-O2 -fno-omit-frame-pointer -fno-strict-aliasing"
+set(OPTIMIZE "" CACHE STRING "Optimization flags of the C / C++ code, empty = default of the build type")
+if (OPTIMIZE)
+  separate_arguments(OPTIMIZE_FLAGS UNIX_COMMAND "${OPTIMIZE}")
+elseif (CMAKE_BUILD_TYPE STREQUAL "Release")
+  set(OPTIMIZE_FLAGS -Os -fno-omit-frame-pointer -fno-strict-aliasing -fno-inline -fno-optimize-sibling-calls
+      -fno-ipa-sra -fno-ipa-cp -fno-partial-inlining -fno-reorder-blocks-and-partition -fno-ipa-icf)
+else()
+  set(OPTIMIZE_FLAGS "")
+endif()
+
 # Write an empty placeholder if the generated header is missing, so the first (pass-1) compile succeeds.
 if (WIN32 AND NOT EXISTS "${CMAKE_SOURCE_DIR}/src/mss32/symbols_mss32.h")
   file(WRITE "${CMAKE_SOURCE_DIR}/src/mss32/symbols_mss32.h"
@@ -179,6 +200,9 @@ if (WIN32)
         -f win32
     >
   )
+  foreach(flag ${OPTIMIZE_FLAGS})
+    target_compile_options(mss32 PRIVATE $<$<OR:$<COMPILE_LANGUAGE:C>,$<COMPILE_LANGUAGE:CXX>>:${flag}>)
+  endforeach()
 
   target_link_libraries(mss32 PRIVATE
     kernel32 wininet dbghelp ole32 oleaut32 uuid gdi32 shlwapi
@@ -271,6 +295,8 @@ if (UNIX AND NOT WIN32)
     # COD2X_EXCEPTION_TEST env var). Off for shipping builds. See src/linux/exception.cpp.
     $<$<BOOL:${EXCEPTION_TEST}>:-DEXCEPTION_TEST=1>
   )
+  # The same optimization flags as the Windows build (empty for Debug)
+  target_compile_options(linux PRIVATE ${OPTIMIZE_FLAGS})
 
   set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -m32 -shared -static-libgcc -static-libstdc++")
 

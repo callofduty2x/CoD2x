@@ -53,6 +53,7 @@ dvar_t* cg_xrayColorAxis;           // color of axis and free-for-all players, e
 dvar_t* cg_xrayHealth;              // health fill: the inside of a hurt player is filled from the bottom up to its health (100 = top), CoD2x servers only
 dvar_t* cg_xrayHealthColor;         // color of the health fill ("r g b" 0..1), empty = red
 dvar_t* cg_xrayHealthAlpha;         // opacity of the health fill
+static dvar_t* ui_xrayUsed;         // for the menu (Options - Interface - X-ray): the page whose settings are used now, see xray_updateMenu
 
 // Main thread (frontend): who is watching and what is shown, set by xray_frame
 xrayViewer_e xray_viewer = XRAY_VIEWER_NONE;
@@ -122,7 +123,7 @@ static int xray_healthLevel(void* obj, centity_t* cent) {
 }
 
 // 004ce000    void* CG_AddCEntityToScene(struct GfxEntity* ent @ ecx, struct DObj* obj @ eax, struct centity_t* cent @ esi)
-static void* CG_AddCEntityToScene(GfxEntity* ent, void* obj, centity_t* cent)
+static void* CG_AddCEntityToScene(ecx<GfxEntity*> ent, eax<void*> obj, esi<centity_t*> cent)
 {
     // CoD2x: Tag the player for the renderer with his team
     int team = clientInfo[cent->nextState.clientNum].team & 3;
@@ -140,20 +141,7 @@ static void* CG_AddCEntityToScene(GfxEntity* ent, void* obj, centity_t* cent)
     // CoD2x: End
 
     // Call the original function
-    void* ret;
-    ASM_CALL(RETURN(ret), 0x004ce000, 0, ECX(ent), EAX(obj), ESI(cent));
-    return ret;
-}
-
-static void* CG_AddCEntityToScene_Win32() {
-    GfxEntity* ent;
-    void* obj;
-    centity_t* cent;
-    ASM( movr, ent, "ecx" );
-    ASM( movr, obj, "eax" );
-    ASM( movr, cent, "esi" );
-
-    return CG_AddCEntityToScene(ent, obj, cent);
+    return call<void*>(0x004ce000, ent, obj, cent);
 }
 
 
@@ -223,6 +211,19 @@ static bool xray_playerInfoAvailable() {
     return xray_playerInfoSeen;
 }
 
+/** Tells the menu which page of the X-ray options has the settings used now, "none" when none is used (not in game, an older server). */
+static void xray_updateMenu() {
+    const char* used = "none";
+    if (xray_viewer == XRAY_VIEWER_DEMO)
+        used = "demo";
+    else if (xray_viewer == XRAY_VIEWER_SPECTATOR)
+        used = "spectator";
+    else if (xray_viewer == XRAY_VIEWER_DEAD || xray_viewer == XRAY_VIEWER_PLAYER)
+        used = cgame_matchActive ? "match" : "public";
+    if (strcmp(ui_xrayUsed->value.string, used) != 0)
+        Dvar_SetString(ui_xrayUsed, used);
+}
+
 /** Called every frame on frame start. */
 void xray_frame() {
     // cg_xray: 1 = players through walls, 2 = chams, 3 = outline, 4 = glow
@@ -284,6 +285,7 @@ void xray_frame() {
         xray_showTeam[TEAM_ALLIES] = all || team == TEAM_ALLIES;
         xray_showTeam[TEAM_SPECTATOR] = false;
     }
+    xray_updateMenu();
 
     // Team colors
     // The team colors of the player (cg_teamColorAllies / cg_teamColorAxis) come before the ones of the game
@@ -334,9 +336,9 @@ static void xray_settingsCmd(const void* data) {
 // Calls in the renderer DLL replaced by x-ray (offsets from the DLL base), the hooks are in xray_render.cpp
 static const struct { unsigned int offset; void* hook; } xray_gfxCalls[] = {
     { 0x0000885a, (void*)R_FilterEntityIntoCells_r },       // 1000885a  e8a1fdffff  call R_FilterEntityIntoCells_r   (DPVS add of a model entity: draw now on -1, otherwise only when its cell is visible)
-    { 0x0002fd89, (void*)RB_RenderDrawSurfList_Win32 },     // 1002fd89  e8c2faffff  call RB_RenderDrawSurfList   (in RB_DrawSurfsCmd)
-    { 0x0003a554, (void*)R_DrawIndexedPrimitive_Win32 },    // 1003a554  e817e5ffff  call R_DrawIndexedPrimitive   (in RB_DrawTechnique)
-    { 0x0003a56c, (void*)R_DrawIndexedPrimitive_Win32 },    // 1003a56c  e8ffe4ffff  call R_DrawIndexedPrimitive   (in RB_DrawTechnique)
+    { 0x0002fd89, (void*)hook<RB_RenderDrawSurfList>() },           // 1002fd89  e8c2faffff  call RB_RenderDrawSurfList   (in RB_DrawSurfsCmd)
+    { 0x0003a554, (void*)hook<R_DrawIndexedPrimitive>() },          // 1003a554  e817e5ffff  call R_DrawIndexedPrimitive   (in RB_DrawTechnique)
+    { 0x0003a56c, (void*)hook<R_DrawIndexedPrimitive>() },          // 1003a56c  e8ffe4ffff  call R_DrawIndexedPrimitive   (in RB_DrawTechnique)
 };
 #define XRAY_GFX_CALLS  (int)(sizeof(xray_gfxCalls) / sizeof(xray_gfxCalls[0]))
 static void* xray_gfxOriginal[XRAY_GFX_CALLS];      // original targets of the calls, put back on unload
@@ -401,6 +403,8 @@ void xray_init() {
     cg_xrayHealthColor =        Dvar_RegisterString("cg_xrayHealthColor", "", flags);
     cg_xrayHealthAlpha =        Dvar_RegisterFloat("cg_xrayHealthAlpha", 0.8f, 0.0f, 1.0f, flags);
 
+    ui_xrayUsed =               Dvar_RegisterString("ui_xrayUsed", "none", (enum dvarFlags_e)0);
+
     // The device can not be reset or destroyed while we hold its objects
     renderer_addReleaseCallback(xray_releaseResources);
     xray_settingsCmdType = renderer_registerCmd(xray_settingsCmd);
@@ -409,5 +413,5 @@ void xray_init() {
 /** Called before the entry point is called. Used to patch the memory. */
 void xray_patch() {
     // 004dc816  e8e517ffff  call CG_AddCEntityToScene   (in CG_Player)
-    patch_call(0x004dc816, (unsigned int)CG_AddCEntityToScene_Win32);
+    patch_call<CG_AddCEntityToScene>(0x004dc816);
 }

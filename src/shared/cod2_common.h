@@ -70,9 +70,7 @@ inline int Com_DPrintf(const char* format, ...) {
  */
 inline char *Com_Parse(const char **data_p)
 {
-    char *ret;
-    ASM_CALL(RETURN(ret), ADDR(0x00449850, 0x080b6db2), WL(0, 1), WL(ECX, PUSH)(data_p));
-    return ret;
+    return call<char*>(ADDR(0x00449850, 0x080b6db2), WL(ecx, push)(data_p));
 }
 
 

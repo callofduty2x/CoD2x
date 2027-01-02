@@ -29,6 +29,10 @@
  *   - The D3D objects are released before the device is reset or destroyed (release callback of renderer.cpp).
  *   - When everything is neutral, or r_filmTweakEnable is 0, no command is added (zero cost).
  *
+ * Warning: values that turn most of the picture into one color (brightness 1 = a white screen) are allowed, but the
+ * player is told - a line in Options - Graphics - Filmtweaks (ui_filmTweakWarning), in the console and a banner in
+ * the middle of the screen for 10 seconds when a map starts with such values (filmtweak_checkValues, filmtweak_drawBanner).
+ *
  * r_gamma (game cvar, 0.5 .. 3, 1 = unchanged) uses the same pass over the whole frame:
  *   - The game sets r_gamma as the hardware gamma ramp of the device (RB_EndFrame -> RB_SetGammaRamp). That works only in
  *     fullscreen, changes the whole monitor and stays changed when the game crashes. CoD2x keeps the hardware ramp identity
@@ -42,13 +46,18 @@
 
 #include <windows.h>
 #include <d3d9.h>
+#include <math.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "shared.h"
 #include "hook.h"
+#include "drawing.h"
 #include "renderer.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_client.h"
+#include "../shared/cod2_math.h"
+#include "../shared/cod2_menu.h"
 #include "filmtweak_ps.h"
 
 
@@ -61,6 +70,7 @@ dvar_t* r_filmTweakSkySaturation;
 dvar_t* r_filmTweakColor;
 dvar_t* r_filmTweakDarkTint;
 dvar_t* r_filmTweakLightTint;
+static dvar_t* ui_filmTweakWarning; // 1 = the values turn most of the picture into one color, for the menu (not saved)
 
 
 
@@ -108,6 +118,12 @@ static int filmtweak_supported = -1;            // -1 = not checked yet, 0 = the
 static bool filmtweak_failureShown = false;
 static bool filmtweak_hwGammaRamp = false;      // the hardware ramp has r_gamma (the shader pass is not available)
 static const char* volatile filmtweak_failureReason = NULL; // failure to print on the main thread (static string)
+
+// Banner of the warning, shown when a map starts with such values
+#define FILMTWEAK_BANNER_TIME 10000             // ms
+#define FILMTWEAK_BANNER_FADE 1000              // ms, the end of the time
+static int filmtweak_bannerEndTime = 0;         // com_frameTime the banner ends at, 0 = not shown
+static bool filmtweak_wasInGame = false;        // the client was in the game in the last frame
 
 static const float filmtweak_one[3] = { 1, 1, 1 };
 
@@ -387,7 +403,7 @@ static void filmtweak_sceneRendered(const refdef_t* refdef) {
 
 
 // 10030c40 (gfx)    void RB_SetGammaRamp(uint16_t* ramp @ eax)
-static void RB_SetGammaRamp(uint16_t* ramp)
+static void RB_SetGammaRamp(eax<uint16_t*> ramp)
 {
     // CoD2x: the hardware ramp stays identity, r_gamma is applied by the shader pass (R_EndFrame).
     // Without the pass (no pixel shader 2.0, no CoD2x render commands) the game ramp is kept, so r_gamma still works in fullscreen.
@@ -401,15 +417,7 @@ static void RB_SetGammaRamp(uint16_t* ramp)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + FILMTWEAK_GAMMARAMP_FUNC), 0, EAX(ramp));
-}
-
-static void RB_SetGammaRamp_Win32()
-{
-    uint16_t* ramp;
-    ASM( movr, ramp, "eax" );
-
-    RB_SetGammaRamp(ramp);
+    call((gfx_module_addr + FILMTWEAK_GAMMARAMP_FUNC), ramp);
 }
 
 
@@ -419,11 +427,108 @@ static void RB_SetGammaRamp_Win32()
 
 /** Called when the game loaded the renderer DLL (game start, vid_restart). */
 void filmtweak_rendered() {
-    patch_call(gfx_module_addr + FILMTWEAK_GAMMARAMP_CALL, (unsigned int)RB_SetGammaRamp_Win32);
+    patch_call<RB_SetGammaRamp>(gfx_module_addr + FILMTWEAK_GAMMARAMP_CALL);
     filmtweak_patchedGfx = gfx_module_addr;
     // The next RB_EndFrame sets the identity ramp, in case the game set the gamma before the hook (fullscreen)
     if (r_gamma)
         r_gamma->modified = true;
+}
+
+/**
+ * True if the film tweaks turn most of the picture into one color (a white, black or one color screen). The grays from
+ * 0 to 1 in steps of 0.05 go through the formula of the shader (filmtweak.hlsl); a step is flat when the color after it
+ * differs by less than 0.01 in every channel. Too many flat steps = most of the brightness of the scene ends as the same
+ * color. The saturation changes nothing on a gray, so the sky and the world give the same result.
+ * Examples (contrast, brightness, the rest neutral):
+ *   1.4, 0.1    out = 1.4 * in - 0.1, white from 0.79:                 4 flat steps of 20, fine
+ *   2, 0        the highest contrast of the menu, flat under 0.25 and above 0.75: 10 flat steps, fine
+ *   1, 0.6      white from 0.4:                                        12 flat steps, warning
+ *   1, 1        everything white:                                      20 flat steps, warning
+ *   1.6, 0.3 and both tints 2 2 2: white from 0.25:                    15 flat steps, warning
+ */
+static bool filmtweak_isOneColor() {
+    const int steps = 20;
+    const int maxFlatSteps = 11;
+
+    filmtweak_constants_t c = {};
+    filmtweak_setConstants(&c, r_filmTweakContrast->value.decimal, r_filmTweakBrightness->value.decimal,
+        r_filmTweakGamma->value.decimal, 1.0f, r_filmTweakColor->value.vec3, r_filmTweakDarkTint->value.vec3,
+        r_filmTweakLightTint->value.vec3);
+
+    int flatSteps = 0;
+    float last[3] = {};
+    for (int s = 0; s <= steps; s++) {
+        float in = (float)s / steps;
+        bool flat = true;
+        for (int i = 0; i < 3; i++) {
+            // A gray: its luminance is the color itself (the weights of the shader sum to 1)
+            float color = in * c.contrast[i] + c.bias[i];
+            color *= c.tintDark[i] + c.tintDelta[i] * fclamp(color, 0.0f, 1.0f);
+            color = powf(fclamp(color, 0.0f, 1.0f), c.params[1]);
+            if (fabsf(color - last[i]) >= 0.01f)
+                flat = false;
+            last[i] = color;
+        }
+        if (s > 0 && flat)
+            flatSteps++;
+    }
+    return flatSteps > maxFlatSteps;
+}
+
+/**
+ * Warns when the film tweaks turn most of the picture into one color: ui_filmTweakWarning for the menu (Options -
+ * Graphics - Filmtweaks shows a line), a line in the console when it starts and the banner when a map starts with such
+ * values, so a player with them in the config (e.g. from a config of CoD4, which has the same cvars) knows why the screen
+ * is white. No banner for a change in the game: the player is changing the values and sees the result.
+ */
+static void filmtweak_checkValues() {
+    // Not when the pass is not available, the values change nothing then
+    bool warning = r_filmTweakEnable->value.boolean && filmtweak_supported != 0 && filmtweak_isOneColor();
+    if (warning != ui_filmTweakWarning->value.boolean) {
+        Dvar_SetBool(ui_filmTweakWarning, warning);
+        if (warning)
+            Com_Printf("CoD2x: ^3%s (r_filmTweakEnable 0 turns them off)^7\n", UI_SafeTranslateString("COD2X_FILMTWEAK_WARNING"));
+    }
+
+    // The banner: from the first frame in the game, gone at once when the values are fine again
+    bool inGame = clientState == CLIENT_STATE_ACTIVE;
+    if (!inGame || !warning)
+        filmtweak_bannerEndTime = 0;
+    else if (!filmtweak_wasInGame)
+        filmtweak_bannerEndTime = com_frameTime + FILMTWEAK_BANNER_TIME;
+    filmtweak_wasInGame = inGame;
+}
+
+/**
+ * End frame callback (renderer.cpp): the banner of the warning in the middle of the screen, a dark stripe over the whole
+ * width with the text and where to change the values. Drawn at the end of the frame, so it is over the menu a server
+ * opens after the connect (a game message under that menu was not seen). It fades out in its last second.
+ */
+static void filmtweak_drawBanner() {
+    int left = filmtweak_bannerEndTime - com_frameTime;
+    if (!filmtweak_bannerEndTime || left <= 0)
+        return;
+    float alpha = left < FILMTWEAK_BANNER_FADE ? (float)left / FILMTWEAK_BANNER_FADE : 1.0f;
+
+    vec4_t background = { 0.0f, 0.0f, 0.0f, 0.85f * alpha };
+    vec4_t textColor = { 1.0f, 0.8f, 0.1f, alpha };
+    vec4_t hintColor = { 1.0f, 1.0f, 1.0f, alpha };
+    UI_FillRect(0.0f, -30.0f, 640.0f, 60.0f, background, HORIZONTAL_ALIGN_FULLSCREEN, VERTICAL_ALIGN_CENTER);
+
+    // Where the values are: "Options - Graphics - Filmtweaks" in the language of the player
+    char hint[256];
+    snprintf(hint, sizeof(hint), "%s - %s - Filmtweaks", UI_SafeTranslateString("MENU_OPTIONS"), UI_SafeTranslateString("MENU_GRAPHICS"));
+
+    const struct { const char* text; float scale; float y; float* color; } lines[] = {
+        { UI_SafeTranslateString("COD2X_FILMTWEAK_WARNING"), 0.4f, -2.0f, textColor },
+        { hint, 0.3f, 20.0f, hintColor },
+    };
+    for (const auto& line : lines) {
+        fontHandle_t* font = UI_GetFontHandle(0, line.scale);
+        float width = (float)UI_TextWidth(line.text, INT_MAX, font, line.scale);
+        UI_DrawText(line.text, INT_MAX, font, -width / 2.0f, line.y, HORIZONTAL_ALIGN_CENTER, VERTICAL_ALIGN_CENTER, line.scale,
+                    line.color, TEXT_STYLE_SHADOWED);
+    }
 }
 
 /** Called every frame on frame start. */
@@ -434,6 +539,8 @@ void filmtweak_frame() {
         filmtweak_failureReason = NULL;
         Com_Printf("CoD2x: ^3Film tweaks are not available: %s^7\n", reason);
     }
+
+    filmtweak_checkValues();
 }
 
 /** Called before the DLL is unloaded (hot reload), after renderer_unload (it released the D3D objects of the pass). */
@@ -462,8 +569,12 @@ void filmtweak_init() {
     r_filmTweakDarkTint =       Dvar_RegisterVec3("r_filmTweakDarkTint", 1.0f, 1.0f, 1.0f, 0.0f, 2.0f, flags);
     r_filmTweakLightTint =      Dvar_RegisterVec3("r_filmTweakLightTint", 1.0f, 1.0f, 1.0f, 0.0f, 2.0f, flags);
 
+    // Set by filmtweak_checkValues for the menu, not saved
+    ui_filmTweakWarning =       Dvar_RegisterBool("ui_filmTweakWarning", false, (enum dvarFlags_e)0);
+
     filmtweak_cmdType = renderer_registerCmd(filmtweak_cmd);
     renderer_addSceneCallback(filmtweak_sceneRendered);
+    renderer_addEndFrameCallback(filmtweak_drawBanner);     // before the gamma: r_gamma covers it like the menus
     renderer_addEndFrameCallback(filmtweak_addGammaCmd);
     renderer_addReleaseCallback(filmtweak_releaseResources);
 }

@@ -90,7 +90,7 @@ void CL_ServerInfoPacket(netaddr_s from, msg_t *msg, int time) {
     // The original function reads strings of the message too, into the same static buffer as str
     std::string info = str;
 
-    ASM_CALL(RETURN_VOID, 0x004b34e0, 7, PUSH_STRUCT(from, 5), PUSH(msg), PUSH(time));
+    call(0x004b34e0, from, msg, time);
 
     // After the original function, it adds a new local server to the list
     server_browser_infoResponse(from, info.c_str());

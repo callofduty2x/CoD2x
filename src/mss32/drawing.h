@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-#include "../shared/assembly.h"
+#include "../shared/asm_call.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_definitions.h"
 #include "hook.h"
@@ -44,6 +44,9 @@ typedef fontHandle_t* (__cdecl *R_RegisterFont_t)(const char* name, int imageTra
 typedef int   (__cdecl *R_TextWidth_t)(const char* text, int maxChars, fontHandle_t* font);
 typedef int   (__cdecl *R_TextHeight_t)(fontHandle_t* font);
 typedef void  (__cdecl *R_DrawText_t)(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style);
+// Factor from the pixels of the font to the units of a text of that scale (R_TextWidth * it = the width with fractions)
+typedef float (__cdecl *R_NormalizedTextScale_t)(fontHandle_t* font, float scale);
+#define gfx_funcs_R_NormalizedTextScale (*((R_NormalizedTextScale_t*)0x0068a310))
 #define gfx_funcs_R_TextWidth           (*((R_TextWidth_t*)0x0068a314))
 #define gfx_funcs_R_TextHeight          (*((R_TextHeight_t*)0x0068a318))
 #define gfx_funcs_R_DrawText            (*((R_DrawText_t*)0x0068a31c))
@@ -113,14 +116,14 @@ enum textStyle_e {
  * Register a material handle by name.
  */
 inline materialHandle_t* CG_RegisterMaterial(const char* name, materialType_e type) {
-    ASM_CALL_RETURN(materialHandle_t*, 0x00402160, 0, ECX(name), EAX(type))
+    return call<materialHandle_t*>(0x00402160, ecx(name), eax(type));
 }
 
 /**
  * Register a material handle by name with no mipmaps.
  */
 inline materialHandle_t* CG_RegisterMaterialNoMip(const char* name, materialType_e type) {
-    ASM_CALL_RETURN(materialHandle_t*, 0x00402160, 0, ECX(name), EAX(type))
+    return call<materialHandle_t*>(0x00402160, ecx(name), eax(type));
 }
 
 
@@ -130,21 +133,21 @@ inline materialHandle_t* CG_RegisterMaterialNoMip(const char* name, materialType
  * Draws a text with possibility to align it in 640x480 screen
  */
 inline void UI_DrawText(const char* text, int len, fontHandle_t* font, float x, float y, horizontalAlign_e horzAlign, verticalAlign_e vertAlign, float scale, vec4_t color, textStyle_e style) {
-    ASM_CALL(RETURN_VOID, 0x005322c0, 7, PUSH(text), PUSH(len), ESI(font), PUSH(x), PUSH(y), EDI(horzAlign), EBX(vertAlign), PUSH(scale), PUSH(color), PUSH(style));
+    call(0x005322c0, text, len, esi(font), x, y, edi(horzAlign), ebx(vertAlign), scale, color, style);
 }
 
 /**
  * Returns the width of the text in pixels
  */
 inline int UI_TextWidth(const char* text, int len, fontHandle_t* font, float scale) {
-    ASM_CALL_RETURN(int, 0x00532250, 3, PUSH(text), PUSH(len), PUSH(scale), ESI(font))
+    return call<int>(0x00532250, text, len, scale, esi(font));
 }
 
 /**
  * Returns the height of the text in pixels
  */
 inline int UI_TextHeight(fontHandle_t* font, float scale) {
-    ASM_CALL_RETURN(int, 0x00532290, 1, PUSH(scale), ESI(font))
+    return call<int>(0x00532290, scale, esi(font));
 }
 
 /**
@@ -153,7 +156,7 @@ inline int UI_TextHeight(fontHandle_t* font, float scale) {
  */
 // 00538a70    void Text_PaintCenter(char* text @ eax, void* font @ ecx, float x, float y, float scale, float* color)
 inline void Text_PaintCenter(const char* text, fontHandle_t* font, float x, float y, float scale, vec4_t color) {
-    ASM_CALL(RETURN_VOID, 0x00538a70, 4, EAX(text), ECX(font), PUSH(x), PUSH(y), PUSH(scale), PUSH(color));
+    call(0x00538a70, eax(text), ecx(font), x, y, scale, color);
 }
 
 /**
@@ -162,7 +165,7 @@ inline void Text_PaintCenter(const char* text, fontHandle_t* font, float x, floa
  */
 // 00546830    void UI_FillRect(float x, float y, float w, float h, float* color, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx)
 inline void UI_FillRect(float x, float y, float w, float h, vec4_t color, horizontalAlign_e horzAlign, verticalAlign_e vertAlign) {
-    ASM_CALL(RETURN_VOID, 0x00546830, 5, PUSH(x), PUSH(y), PUSH(w), PUSH(h), PUSH(color), EDI(horzAlign), EBX(vertAlign));
+    call(0x00546830, x, y, w, h, color, edi(horzAlign), ebx(vertAlign));
 }
 
 /**
@@ -171,7 +174,7 @@ inline void UI_FillRect(float x, float y, float w, float h, vec4_t color, horizo
  */
 // 005389b0    void UI_PrintTime(int32_t time @ eax, int32_t bufsize @ ecx, char* buf @ edx)
 inline void UI_PrintTime(char* buf, int bufsize, int time) {
-    ASM_CALL(RETURN_VOID, 0x005389b0, 0, EAX(time), ECX(bufsize), EDX(buf));
+    call(0x005389b0, eax(time), ecx(bufsize), edx(buf));
 }
 
 /**
@@ -180,7 +183,7 @@ inline void UI_PrintTime(char* buf, int bufsize, int time) {
  * 00538540    int32_t UI_SetActiveMenu(int32_t menu)
  */
 inline int UI_SetActiveMenu(int menu) {
-    ASM_CALL_RETURN(int, 0x00538540, 1, PUSH(menu))
+    return call<int>(0x00538540, menu);
 }
 
 /**
@@ -192,7 +195,7 @@ inline int UI_SetActiveMenu(int menu) {
  */
 // 00532410    void* UI_GetFontHandle(int32_t fontEnum @ eax, float scale)
 inline fontHandle_t* UI_GetFontHandle(int fontEnum, float scale) {
-    ASM_CALL_RETURN(fontHandle_t*, 0x00532410, 1, EAX(fontEnum), PUSH(scale));
+    return call<fontHandle_t*>(0x00532410, eax(fontEnum), scale);
 }
 
 
@@ -202,7 +205,7 @@ inline fontHandle_t* UI_GetFontHandle(int fontEnum, float scale) {
  * Internally CalcScreenPlacement() and R_AddCmdDrawStretchPic() are called
  */
 inline void UI_DrawHandlePic(float x, float y, float w, float h, int horizontalAlign, int verticalAlign, vec4_t color, void* shader) {
-    ASM_CALL(RETURN_VOID, 0x00546620, 6, PUSH(x), PUSH(y), PUSH(w), PUSH(h), EDI(horizontalAlign), EBX(verticalAlign), PUSH(color), PUSH(shader));
+    call(0x00546620, x, y, w, h, edi(horizontalAlign), ebx(verticalAlign), color, shader);
 }
 
 /**
@@ -210,7 +213,7 @@ inline void UI_DrawHandlePic(float x, float y, float w, float h, int horizontalA
  * Internally CalcScreenPlacement() and R_AddCmdDrawQuadPic() are called
  */
 inline void CG_DrawRotatedPic(float x, float y, float w, float h, horizontalAlign_e horizontalAlign, verticalAlign_e verticalAlign, float rotation, vec4_t color, void* shader) {
-    ASM_CALL(RETURN_VOID, 0x004c2460, 7, PUSH(x), PUSH(y), PUSH(w), PUSH(h), EDI(horizontalAlign), EBX(verticalAlign), PUSH(rotation), PUSH(color), PUSH(shader));
+    call(0x004c2460, x, y, w, h, edi(horizontalAlign), ebx(verticalAlign), rotation, color, shader);
 }
 
 
@@ -223,7 +226,7 @@ inline void CG_DrawRotatedPic(float x, float y, float w, float h, horizontalAlig
 // 10021500 (gfx)    void* R_AddCmdDrawStretchPic(float x, float y, float width, float height, float s1, float t1, float s2, float t2, float* colour, int32_t shader)
 inline void R_AddCmdDrawStretchPic(float x, float y, float width, float height, float s1, float t1, float s2, float t2, const float* color, const void* material) {
     unsigned int address = *(unsigned int*)0x0068a294;
-    ASM_CALL(RETURN_VOID, address, 10, PUSH(x), PUSH(y), PUSH(width), PUSH(height), PUSH(s1), PUSH(t1), PUSH(s2), PUSH(t2), PUSH(color), PUSH(material));
+    call(address, x, y, width, height, s1, t1, s2, t2, color, material);
 }
 
 /**
@@ -232,7 +235,7 @@ inline void R_AddCmdDrawStretchPic(float x, float y, float width, float height, 
  */
 // 0044be80    int32_t CalcScreenPlacement(float* x, float* y, float* w @ eax, float* h @ edx, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx)
 inline void CalcScreenPlacement(float* x, float* y, float* w, float* h, int horzAlign, int vertAlign) {
-    ASM_CALL(RETURN_VOID, 0x0044be80, 2, PUSH(x), PUSH(y), EAX(w), EDX(h), EDI(horzAlign), EBX(vertAlign));
+    call(0x0044be80, x, y, eax(w), edx(h), edi(horzAlign), ebx(vertAlign));
 }
 
 /**
@@ -254,6 +257,20 @@ inline screenRect_t drawing_screenRect(float x, float y, float w, float h, int h
     return rect;
 }
 
+// The biggest drawing_getScreenWidth (16:9), limit of the cvars with a horizontal place on the screen
+#define DRAWING_MAX_SCREEN_WIDTH    854.0f
+
+/**
+ * Width of the whole screen in units of the 640x480 screen. The screen is always 480 units high, its width depends on the aspect
+ * ratio the renderer uses (r_aspectRatio, R_StoreWindowSettings 10011610 (gfx)): 640 for 4:3, 768 for 16:10, 853 for 16:9 - there
+ * is no wider one, "auto" takes 16:9 for a wider monitor. HORIZONTAL_ALIGN_LEFT and RIGHT are the edges of this screen.
+ */
+inline float drawing_getScreenWidth() {
+    float fullWidth = drawing_screenRect(0.0f, 0.0f, 640.0f, 480.0f, HORIZONTAL_ALIGN_FULLSCREEN, VERTICAL_ALIGN_FULLSCREEN).w;
+    float unit = drawing_screenRect(0.0f, 0.0f, 1.0f, 1.0f, HORIZONTAL_ALIGN_SUBLEFT, VERTICAL_ALIGN_SUBTOP).w;
+    return unit > 0.0f ? fullWidth / unit : 640.0f;
+}
+
 /**
  * Draws the material stretched over a rectangle of the virtual 640x480 screen, with the texture coordinates s1, t1 .. s2, t2.
  * The aligns pick the screen edge the rectangle is relative to (see horizontalAlign_e / verticalAlign_e).
@@ -273,9 +290,7 @@ inline void CL_DrawStretchPic(float x, float y, float w, float h, int horzAlign,
  */
 // 004c2600    int32_t CG_DrawDevString(float y, float* color, int32_t align, int32_t style, char* text @ edi, void* font @ esi)
 inline int CG_DrawDevString(float y, const float* color, int align, int style, const char* text, fontHandle_t* font) {
-    int ret;
-    ASM_CALL(RETURN(ret), 0x004c2600, 4, PUSH(y), PUSH(color), PUSH(align), PUSH(style), EDI(text), ESI(font));
-    return ret;
+    return call<int>(0x004c2600, y, color, align, style, edi(text), esi(font));
 }
 
 /**

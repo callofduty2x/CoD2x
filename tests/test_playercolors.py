@@ -11,6 +11,8 @@ compared with the "EXPECT" lines of the gametype:
   3. remove     setPlayerColor(undefined) of a teammate and of you
   4. restart    map_restart(true), the script does not set the colors again: they are kept
   5. no match   after "match cancel" (fast_restart) nobody has a color, the match is not active
+In 1, 2 and 5 also the x-ray settings marked in the menu as used now (ui_xrayUsed): In Match, without a match In Public; in 1 and 5
+the button X-ray of the options opens that page.
 
 Needs a debug build (the pipe, debug_screenshot and the GSC method test_playerSetUserinfo exist only there): make build_win
 
@@ -28,7 +30,7 @@ import sys
 
 sys.dont_write_bytecode = True
 import testlib  # noqa: E402
-from testlib import PLAYER_COLORS, check, request, screenshot, wait_log, wait_until  # noqa: E402
+from testlib import PLAYER_COLORS, check, check_open, request, screenshot, step, wait_log, wait_until  # noqa: E402
 
 BOTS = 8
 PLAYER_LINE = re.compile(r"^\s*(\d+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(.*?)(\s+\(you\))?\s*$")
@@ -78,6 +80,24 @@ def check_dvar(pipe, name, value, text):
     check(ok, "%s: %s is %d" % (text, name, value))
 
 
+def check_xray_used(pipe, page, text):
+    """The page of Options - Interface - X-ray marked as used now."""
+    ok = wait_until(lambda: testlib.dvar(pipe, "ui_xrayUsed") == page, 5)
+    check(ok, "%s: the x-ray settings used now are %s" % (text, page))
+
+
+def check_xray_button(pipe, section, text):
+    """The button X-ray of Options - Interface opens the page used now. Closes the menus again."""
+    step(pipe, "key ESCAPE")
+    for item in ("MENU_OPTIONS", "COD2X_INTERFACE", "COD2X_XRAY"):
+        wait_until(lambda: any(item in line for line in request(pipe, "menus")), 5)
+        step(pipe, "click " + item)
+    ok = wait_until(lambda: testlib.dvar(pipe, "ui_options_section") == section, 5)
+    check(ok, "%s: the button X-ray opens %s" % (text, section))
+    step(pipe, "key ESCAPE", "key ESCAPE")
+    check_open(pipe, "options_multi", False, "%s: the options are closed" % text)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=os.path.join(testlib.TEST_DIR, "playercolors_results"))
@@ -92,8 +112,9 @@ def main():
         check(len(expected) == BOTS, "%d of %d bots are in the game" % (len(expected), BOTS))
         check_colors(pipe, "alive", expected, PLAYER_COLORS[0])
         wait_log(pipe, r"GET you 1 enemy 1 none 1$", 5)             # getPlayerColor
-        for name in ("sv_matchActive", "ui_matchActive"):
-            check_dvar(pipe, name, 1, "match")
+        check_dvar(pipe, "sv_matchActive", 1, "match")
+        check_xray_used(pipe, "match", "alive in a match")
+        check_xray_button(pipe, "options_interface_teammates_match", "alive in a match")
         for name, value in DEFAULTS.items():
             if "Dead" in name:
                 request(pipe, "reset " + name)
@@ -105,6 +126,7 @@ def main():
         followed = [name for name, color in expected.items() if color == PLAYER_COLORS[1]][0]      # the first bot, tc-a2
         wait_until(lambda: received_colors(pipe)[0].get(followed) == PLAYER_COLORS[1], 5)
         check(received_colors(pipe)[0].get(followed) == PLAYER_COLORS[1], "dead: the followed teammate %s has its color" % followed)
+        check_xray_used(pipe, "match", "dead in a match")
         screenshot(pipe, session.out_dir, "02_dead", settle=0.2)
 
         request(pipe, "set scr_test_case remove")
@@ -126,8 +148,9 @@ def main():
             return bool(others) and own == "-" and set(others.values()) == {"-"}
 
         check(wait_until(no_colors, 30), "no match: nobody has a color")
-        for name in ("sv_matchActive", "ui_matchActive"):
-            check_dvar(pipe, name, 0, "no match")
+        check_dvar(pipe, "sv_matchActive", 0, "no match")
+        check_xray_used(pipe, "public", "no match")
+        check_xray_button(pipe, "options_interface_teammates", "no match")
 
     return session.exit_code()
 

@@ -338,7 +338,8 @@ void Bullet_Fire_Extended(gentity_t* source, gentity_t* attacker, float* start, 
 G_BulletFireSpread
 ===============
 */
-void G_BulletFireSpread(gentity_t* weaponEnt, gentity_t* attacker, weaponParms* wp, int gameTime, float spread)
+// 00527af0    weaponDef* G_BulletFireSpread(weaponParms* wp @ eax, gentity_t* weaponEnt, gentity_t* attacker, int gameTime, float spread)
+void G_BulletFireSpread(gentity_t* weaponEnt, gentity_t* attacker, WL(eax, push)<weaponParms*> wp, int gameTime, float spread)
 {
     vec3_t start;
     int shotCount;
@@ -397,21 +398,6 @@ void G_BulletFireSpread(gentity_t* weaponEnt, gentity_t* attacker, weaponParms* 
 }
 
 
-// 00527af0    weaponDef* G_BulletFireSpread(weaponParms* wp @ eax, gentity_t* weaponEnt, gentity_t* attacker, int gameTime, float spread)
-#if COD2X_WIN32
-void __cdecl G_BulletFireSpread_Win32(gentity_t* weaponEnt, gentity_t* attacker, int gameTime, float spread)
-{
-    weaponParms* wp;
-    ASM(movr, wp, "eax");
-    
-    G_BulletFireSpread(weaponEnt, attacker, wp, gameTime, spread);
-}
-#endif
-
-
-
-
-
 // ===========================================================================================
 // Fast reload fix
 // ===========================================================================================
@@ -457,7 +443,7 @@ static bool weapons_isReloadBoltAction(const playerState_t* ps, const weaponDef_
 
 // 004f38e0    void PM_Weapon_ReloadDelayedAction(struct playerState_s* ps @ eax)
 // Hooked in PM_Weapon_FinishReloadStart and PM_Weapon_FinishReload.
-void PM_Weapon_ReloadDelayedAction(playerState_t* ps)
+void PM_Weapon_ReloadDelayedAction(WL(eax, push)<playerState_t*> ps)
 {
     // CoD2x: fast reload fix - the weapon needs the rechamber until the ammo is added
     int* rechamber = &ps->weaponrechamber[ps->weapon >> 5];
@@ -476,24 +462,13 @@ void PM_Weapon_ReloadDelayedAction(playerState_t* ps)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, ADDR(0x004f38e0, 0x080ee2dc), WL(0, 1), WL(EAX, PUSH)(ps));
+    call(ADDR(0x004f38e0, 0x080ee2dc), ps);
 
     // CoD2x: fast reload fix
     if (keepRechamber)
         *rechamber |= bit;
     // CoD2x: End
 }
-
-#if COD2X_WIN32
-void PM_Weapon_ReloadDelayedAction_Win32()
-{
-    playerState_t* ps;
-    ASM( movr, ps, "eax" );
-    PM_Weapon_ReloadDelayedAction(ps);
-}
-#endif
-
-
 
 /** Called once when hot-reloading is activated. */
 void weapons_unload()
@@ -517,9 +492,9 @@ void weapons_init()
 void weapons_patch()
 {
     // Hook G_BulletFireSpread to replace shotgun spread calculation
-    patch_call(ADDR(0x00527baf, 0x081204d0), (unsigned int)WL(G_BulletFireSpread_Win32, G_BulletFireSpread));
+    patch_call<G_BulletFireSpread>(ADDR(0x00527baf, 0x081204d0));
 
     // Fast reload fix
-    patch_call(ADDR(0x004f3a38, 0x080ee4db), (unsigned int)WL(PM_Weapon_ReloadDelayedAction_Win32, PM_Weapon_ReloadDelayedAction)); // PM_Weapon_FinishReloadStart
-    patch_call(ADDR(0x004f3b58, 0x080ee5f0), (unsigned int)WL(PM_Weapon_ReloadDelayedAction_Win32, PM_Weapon_ReloadDelayedAction)); // PM_Weapon_FinishReload
+    patch_call<PM_Weapon_ReloadDelayedAction>(ADDR(0x004f3a38, 0x080ee4db)); // PM_Weapon_FinishReloadStart
+    patch_call<PM_Weapon_ReloadDelayedAction>(ADDR(0x004f3b58, 0x080ee5f0)); // PM_Weapon_FinishReload
 }

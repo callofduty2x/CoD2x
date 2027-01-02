@@ -34,7 +34,7 @@ void menu_disabled_endColor(itemDef_t* item, const float* saved)
 
 // 005407e0    void Item_Slider_Paint(void* dc @ eax, struct itemDef_t* item)
 // Hooked in Item_Paint: the label, the bar and the thumb of a slider. Named after Quake 3.
-static void Item_Slider_Paint(void* dc, itemDef_t* item)
+static void Item_Slider_Paint(eax<void*> dc, itemDef_t* item)
 {
     // CoD2x: a disabled slider is drawn in the disableColor like its label
     float saved[4];
@@ -42,7 +42,7 @@ static void Item_Slider_Paint(void* dc, itemDef_t* item)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x005407e0, 1, EAX(dc), PUSH(item));
+    call(0x005407e0, dc, item);
 
     // CoD2x: the color of the item back
     if (disabled)
@@ -50,16 +50,8 @@ static void Item_Slider_Paint(void* dc, itemDef_t* item)
     // CoD2x: End
 }
 
-static void Item_Slider_Paint_Win32(itemDef_t* item)
-{
-    void* dc;
-    ASM( movr, dc, "eax" );
-
-    Item_Slider_Paint(dc, item);
-}
-
 /** Called before the entry point is called. Used to patch the memory. */
 void menu_disabled_patch()
 {
-    patch_call(0x00542070, (unsigned int)Item_Slider_Paint_Win32); // Item_Paint (sub_541940)
+    patch_call<Item_Slider_Paint>(0x00542070); // Item_Paint (sub_541940)
 }

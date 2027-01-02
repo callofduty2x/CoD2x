@@ -20,6 +20,7 @@
 #include "shared.h"
 #include "context_menu.h"
 #include "drawing.h"
+#include "menu_helper.h"
 #include "ownerdraw_text_md.h"
 #include "scoreboard.h"
 #include "../shared/cod2_client.h"
@@ -59,19 +60,6 @@ static const contextMenuOwner_t ownerdraw_scoreboard_menuOwner = {
     ownerdraw_scoreboard_isMenuAlive, ownerdraw_scoreboard_isMenuFor, scoreboard_getValue
 };
 
-/** True when the item of an open menu is shown, reacts to the mouse and is at the point (real screen pixels). */
-static bool ownerdraw_scoreboard_isMouseItem(itemDef_t* item, float x, float y)
-{
-    if (!(item->window.flags & WINDOW_VISIBLE) || (item->window.staticFlags & WINDOW_DECORATION))
-        return false;
-    if ((item->dvarFlags & (CVAR_SHOW | CVAR_HIDE)) && !Item_EnableShowViaCvar(item, CVAR_SHOW))
-        return false;
-    if ((item->dvarFlags & (CVAR_ENABLE | CVAR_DISABLE)) && !Item_EnableShowViaCvar(item, CVAR_ENABLE))
-        return false;
-    const rectDef_t& rect = item->window.rect;
-    return drawing_screenRect(rect.x, rect.y, rect.w, rect.h, rect.horzAlign, rect.vertAlign).contains(x, y);
-}
-
 /**
  * True when the menu of the item gets the mouse at the point (real screen pixels). It does not need the focus: a mod can have the scoreboard in a
  * submenu and the keys in another one opened after it. As the hover of the game (Display_MouseMove): a focused popup takes the mouse from the
@@ -93,7 +81,7 @@ static bool ownerdraw_scoreboard_hasMouse(itemDef_t* item, float x, float y)
         if (menu == item->parent)
             return true;
         for (int i = 0; i < menu->itemCount; i++) {
-            if (ownerdraw_scoreboard_isMouseItem(menu->items[i], x, y))
+            if (menu_helper_isMouseItem(menu->items[i], x, y))
                 return false;
         }
     }

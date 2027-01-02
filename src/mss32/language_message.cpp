@@ -77,7 +77,7 @@ static int language_message_emitted = 0;        // parts written, see language_m
 // A game message, translated (CG_TranslateHudElemMessage in CG_ServerCommand) for CG_GameMessage / CG_BoldGameMessage
 static char language_message_gameMessage[LOCALIZATION_MESSAGE_MAX];
 
-static const char* UI_SafeTranslateString(const char* reference);
+static const char* UI_SafeTranslateString(eax<const char*> reference);
 
 
 // ======================================================================================================
@@ -468,14 +468,11 @@ static char* language_message_localizeHint(const char* pszInputBuffer, const cha
 #if DEBUG
 // Logs the hint string as it is drawn, when it changes (tests/test_language.py)
 // 00539880    char* UI_ReplaceConversionString(char* sourceString, char* replaceString @ ecx)
-static const char* language_message_UI_ReplaceConversionString_Win32(const char* sourceString)
+static const char* language_message_UI_ReplaceConversionString(const char* sourceString, ecx<const char*> replaceString)
 {
-    const char* replaceString;
-    ASM( movr, replaceString, "ecx" );
-
     // Call the original function
     const char* text;
-    ASM_CALL(RETURN(text), 0x00539880, 1, ECX(replaceString), PUSH(sourceString));
+    text = call<const char*>(0x00539880, replaceString, sourceString);
 
     static char last[LOCALIZATION_MESSAGE_MAX];
     if (strncmp(last, text, sizeof(last) - 1) != 0) {
@@ -594,7 +591,7 @@ static void language_message_writeHudText(const char* translated, char* text, si
 // LOCALIZATION_MESSAGE_MAX bytes, CG_GameMessage / CG_BoldGameMessage below draw it. The original copies only a text of
 // up to 255 bytes into hudElemString (else nothing). hudElemString gets the first 255 bytes.
 // 004c0830    void CG_TranslateHudElemMessage(char* messageType @ eax, char* message @ ecx, char* hudElemString @ ebx)
-static void CG_TranslateHudElemMessage(const char* messageType, const char* message, char* hudElemString)
+static void CG_TranslateHudElemMessage(eax<const char*> messageType, ecx<const char*> message, ebx<char*> hudElemString)
 {
     const char* translated = language_message_localize(message, messageType, 0);
 
@@ -603,20 +600,9 @@ static void CG_TranslateHudElemMessage(const char* messageType, const char* mess
     // CoD2x: End
 }
 
-void CG_TranslateHudElemMessage_Win32()
-{
-    const char* messageType;
-    const char* message;
-    char* hudElemString;
-    ASM( movr, messageType, "eax" );
-    ASM( movr, message, "ecx" );
-    ASM( movr, hudElemString, "ebx" );
-    CG_TranslateHudElemMessage(messageType, message, hudElemString);
-}
-
 // The game message of CG_ServerCommand: the text of CG_TranslateHudElemMessage above, not its 255 bytes
 // 004bf650    void CG_GameMessage(char* msg @ ecx)
-void CG_ServerCommand_CG_GameMessage_Win32()
+void CG_ServerCommand_CG_GameMessage()
 {
     #if DEBUG
     Com_DPrintf("game message (%d bytes): %s\n", (int)strlen(language_message_gameMessage), language_message_gameMessage);
@@ -625,7 +611,7 @@ void CG_ServerCommand_CG_GameMessage_Win32()
 }
 
 // 004bf770    void CG_BoldGameMessage(char* msg @ ecx)
-void CG_ServerCommand_CG_BoldGameMessage_Win32()
+void CG_ServerCommand_CG_BoldGameMessage()
 {
     #if DEBUG
     Com_DPrintf("bold game message (%d bytes): %s\n", (int)strlen(language_message_gameMessage), language_message_gameMessage);
@@ -680,7 +666,7 @@ static const char* language_message_localizeHudText(const char* message, const c
 // The text or the label of a hud element (CG_GetHudElemInfo): a text with parameters is translated like a game message
 // (cut at a whole UTF-8 letter of 255 bytes, vanilla: not shown over 255 bytes), other texts by the original
 // 004c0830    void CG_TranslateHudElemMessage(char* messageType @ eax, char* message @ ecx, char* hudElemString @ ebx)
-static void CG_GetHudElemInfo_CG_TranslateHudElemMessage(const char* messageType, const char* message, char* hudElemString)
+static void CG_GetHudElemInfo_CG_TranslateHudElemMessage(eax<const char*> messageType, ecx<const char*> message, ebx<char*> hudElemString)
 {
     // CoD2x: texts with parameters on servers since LOCALIZATION_PROTOCOL
     if (localization_isCoD2x() && localization_hasMarkers(message)) {
@@ -691,24 +677,13 @@ static void CG_GetHudElemInfo_CG_TranslateHudElemMessage(const char* messageType
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004c0830, 0, EAX(messageType), ECX(message), EBX(hudElemString));
-}
-
-void CG_GetHudElemInfo_CG_TranslateHudElemMessage_Win32()
-{
-    const char* messageType;
-    const char* message;
-    char* hudElemString;
-    ASM( movr, messageType, "eax" );
-    ASM( movr, message, "ecx" );
-    ASM( movr, hudElemString, "ebx" );
-    CG_GetHudElemInfo_CG_TranslateHudElemMessage(messageType, message, hudElemString);
+    call(0x004c0830, messageType, message, hudElemString);
 }
 
 // The text of a hud element (setText) into hudElemString: the localized string of the index, translated. Name unknown
 // (Binary Ninja name), a tail call of CG_TranslateHudElemMessage.
 // 004c08a0    void sub_4c08a0(int32_t text @ eax, char* hudElemString @ ebx)
-static void sub_4c08a0(int text, char* hudElemString)
+static void sub_4c08a0(eax<int> text, ebx<char*> hudElemString)
 {
     if (!text)
         return;
@@ -716,15 +691,6 @@ static void sub_4c08a0(int text, char* hudElemString)
     // CoD2x: a text with parameters is translated by CoD2x
     CG_GetHudElemInfo_CG_TranslateHudElemMessage("hudelem string", CL_GetConfigString(CS_LOCALIZED_STRINGS + text), hudElemString);
     // CoD2x: End
-}
-
-void sub_4c08a0_Win32()
-{
-    int text;
-    char* hudElemString;
-    ASM( movr, text, "eax" );
-    ASM( movr, hudElemString, "ebx" );
-    sub_4c08a0(text, hudElemString);
 }
 
 /** Called every frame. The translations of the hud texts are kept only while in game (a server change, the .str files of a mod). */
@@ -740,7 +706,7 @@ void language_message_frame()
 // The reason of the disconnect message of the server ('w' command), the text after "Server disconnected - ":
 // a kick with a localized message is translated the CoD2x way
 // 004ab560    char* SEH_SafeTranslateString(char* pszReference @ esi)
-static const char* CL_GetServerCommand_SEH_SafeTranslateString(const char* pszReference)
+static const char* CL_GetServerCommand_SEH_SafeTranslateString(esi<const char*> pszReference)
 {
     // CoD2x: a localized message (kick(id, &"KEY", ...))
     if (localization_isCoD2x() && localization_hasMarkers(pszReference)) {
@@ -754,13 +720,6 @@ static const char* CL_GetServerCommand_SEH_SafeTranslateString(const char* pszRe
     return SEH_SafeTranslateString(pszReference);
 }
 
-const char* CL_GetServerCommand_SEH_SafeTranslateString_Win32()
-{
-    const char* pszReference;
-    ASM( movr, pszReference, "esi" );
-    return CL_GetServerCommand_SEH_SafeTranslateString(pszReference);
-}
-
 
 // ======================================================================================================
 // "@KEY" and "@7"
@@ -770,7 +729,7 @@ static char UI_SafeTranslateString_buffer[1024]; // the engine's buffer 0x019a71
 
 // The text of a localization reference ("MENU_OPTIONS" of "@MENU_OPTIONS"), the reference itself when it is not found.
 // 00539770    char* UI_SafeTranslateString(char* reference @ eax)
-static const char* UI_SafeTranslateString(const char* reference)
+static const char* UI_SafeTranslateString(eax<const char*> reference)
 {
     // CoD2x: "@" followed by a digit is a text code ("@7", text.cpp), not a key. The callers check the '@' and translate
     // the text after it ("@7text" -> "7text"), the text is given back with its '@'.
@@ -806,13 +765,6 @@ static const char* UI_SafeTranslateString(const char* reference)
     return UI_SafeTranslateString_buffer;
 }
 
-const char* UI_SafeTranslateString_Win32()
-{
-    const char* reference;
-    ASM( movr, reference, "eax" );
-    return UI_SafeTranslateString(reference);
-}
-
 
 /** Called before the entry point is called. Used to patch the memory. */
 void language_message_patch()
@@ -822,30 +774,30 @@ void language_message_patch()
                                                                      // hud element strings (sub_4c08a0, CG_GetHudElemInfo)
     patch_call(0x004c5bf1, (unsigned int)language_message_localizeHint); // sub_4c5b90 - hint string (setHintString)
     #if DEBUG
-    patch_call(0x004c5bfb, (unsigned int)language_message_UI_ReplaceConversionString_Win32);
+    patch_call<language_message_UI_ReplaceConversionString>(0x004c5bfb);
     #endif
     patch_call(0x004cbae8, (unsigned int)language_message_localize); // CG_DrawFollow - "Following <name>"
     patch_call(0x004c0b57, (unsigned int)language_message_localize); // sub_4c0b00 - vote string
     patch_call(0x004d0be1, (unsigned int)language_message_localize); // sub_4d0b70 - vote string
 
     // Game messages of CG_ServerCommand longer than 255 bytes
-    patch_call(0x004d1c1e, (unsigned int)CG_TranslateHudElemMessage_Win32);         // announcement
-    patch_call(0x004d1c25, (unsigned int)CG_ServerCommand_CG_BoldGameMessage_Win32);
-    patch_call(0x004d1c5b, (unsigned int)CG_TranslateHudElemMessage_Win32);         // game message
-    patch_call(0x004d1c62, (unsigned int)CG_ServerCommand_CG_GameMessage_Win32);
-    patch_call(0x004d1c89, (unsigned int)CG_TranslateHudElemMessage_Win32);         // bold game message
-    patch_call(0x004d1c90, (unsigned int)CG_ServerCommand_CG_BoldGameMessage_Win32);
+    patch_call<CG_TranslateHudElemMessage>(0x004d1c1e);         // announcement
+    patch_call(0x004d1c25, (unsigned int)CG_ServerCommand_CG_BoldGameMessage);
+    patch_call<CG_TranslateHudElemMessage>(0x004d1c5b);         // game message
+    patch_call(0x004d1c62, (unsigned int)CG_ServerCommand_CG_GameMessage);
+    patch_call<CG_TranslateHudElemMessage>(0x004d1c89);         // bold game message
+    patch_call(0x004d1c90, (unsigned int)CG_ServerCommand_CG_BoldGameMessage);
 
     // Texts of hud elements with parameters
-    patch_jump(0x004c08a0, (unsigned int)sub_4c08a0_Win32);                                         // text (CG_GetHudElemInfo)
-    patch_call(0x004dd611, (unsigned int)CG_GetHudElemInfo_CG_TranslateHudElemMessage_Win32);       // CG_GetHudElemInfo - label
+    patch_jump<sub_4c08a0>(0x004c08a0);                                         // text (CG_GetHudElemInfo)
+    patch_call<CG_GetHudElemInfo_CG_TranslateHudElemMessage>(0x004dd611);       // CG_GetHudElemInfo - label
 
     // Disconnect reason of the server
-    patch_call(0x00401937, (unsigned int)CL_GetServerCommand_SEH_SafeTranslateString_Win32); // CL_GetServerCommand 'w'
+    patch_call<CL_GetServerCommand_SEH_SafeTranslateString>(0x00401937); // CL_GetServerCommand 'w'
 
     // Menu items that show a cvar
     patch_call(0x0053fa74, (unsigned int)language_message_getItemDvarText); // Item_Text_Paint
 
     // "@KEY" and "@7"
-    patch_jump(0x00539770, (unsigned int)UI_SafeTranslateString_Win32);
+    patch_jump<UI_SafeTranslateString>(0x00539770);
 }

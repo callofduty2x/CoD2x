@@ -416,10 +416,9 @@ static bool iwd_isCoD2xIwd(iwd_t* iwd) {
 // Returns 1 if the IWD can be used on the connected server: not connected to a pure server, or the server has an IWD
 // with the same checksum. FS_FOpenFileRead and the file list skip the files of other IWDs.
 // 004219e0    int32_t FS_IwdIsPure(void* iwd @ edx)
-int FS_IwdIsPure(iwd_t* iwd) {
+int FS_IwdIsPure(edx<iwd_t*> iwd) {
     // Call the original function
-    int ret;
-    ASM_CALL(RETURN(ret), 0x004219e0, 0, EDX(iwd));
+    int ret = call<int>(0x004219e0, iwd);
 
     // CoD2x: the CoD2x IWD files are not checked, the server does not have them
     if (!ret && iwd_isCoD2xIwd(iwd))
@@ -427,12 +426,6 @@ int FS_IwdIsPure(iwd_t* iwd) {
     // CoD2x: End
 
     return ret;
-}
-int FS_IwdIsPure_Win32() {
-    iwd_t* iwd;
-    ASM( movr, iwd, "edx" );
-
-    return FS_IwdIsPure(iwd);
 }
 
 // Returns the pure checksums of the IWDs the client has read files from ("@ sum sum ... checksum"), sent to a pure
@@ -449,9 +442,7 @@ char* FS_ReferencedIwdPureChecksums() {
     // CoD2x: End
 
     // Call the original function
-    char* ret;
-    ASM_CALL(RETURN(ret), 0x0043c330);
-    return ret;
+    return call<char*>(0x0043c330);
 }
 
 #endif // COD2X_WIN32
@@ -463,7 +454,7 @@ char* FS_ReferencedIwdPureChecksums() {
  * iwd might be "main/zpam_maps_v4"
  * base might be "main"
  */
-qboolean FS_iwIwd(char *iwd, const char *base)
+qboolean FS_iwIwd(WL(edi, push)<char*> iwd, WL(ebx, push)<const char*> base)
 {
 	char *pszLoc;
 	char szFile[MAX_QPATH];
@@ -471,7 +462,7 @@ qboolean FS_iwIwd(char *iwd, const char *base)
 
 	for ( i = 0; i < NUM_IW_IWDS; ++i )
 	{
-        const char *filename = va("%s/iw_%02d", base, i); // check if it starts with this
+        const char *filename = va("%s/iw_%02d", base.value, i); // check if it starts with this
 		if ( !FS_FilenameCompare(iwd, filename) )
 			return qtrue;
 	}
@@ -481,7 +472,7 @@ qboolean FS_iwIwd(char *iwd, const char *base)
     // (local buffers, not va(): fewer va() calls that could overwrite a caller's va() text)
     char filename[MAX_QPATH];
     {
-        snprintf(filename, sizeof(filename), "%s/" IWD_COD2X_PREFIX, base); // check if it starts with this
+        snprintf(filename, sizeof(filename), "%s/" IWD_COD2X_PREFIX, base.value); // check if it starts with this
         if ( !I_strnicmp(iwd, filename, strlen(filename)) )
             return qtrue;
     }
@@ -489,7 +480,7 @@ qboolean FS_iwIwd(char *iwd, const char *base)
     // Localized IWDs: client only content, on every server
     for ( i = 0; i < NUM_LOCALIZED_COD2X_IWDS; ++i )
     {
-        snprintf(filename, sizeof(filename), "%s/" IWD_LOCALIZED_COD2X_PREFIX "%02d", base, i + 1); // check if it starts with this
+        snprintf(filename, sizeof(filename), "%s/" IWD_LOCALIZED_COD2X_PREFIX "%02d", base.value, i + 1); // check if it starts with this
         if ( !I_strnicmp(iwd, filename, strlen(filename)) )
             return qtrue;
     }
@@ -502,7 +493,7 @@ qboolean FS_iwIwd(char *iwd, const char *base)
 		strcpy(szFile, iwd);
 		szFile[pszLoc - iwd + 10] = 0;
 
-		if ( !FS_FilenameCompare(szFile, va("%s/localized_", base)) )
+		if ( !FS_FilenameCompare(szFile, va("%s/localized_", base.value)) )
 		{
 			strcpy(szFile, pszLoc + 10);
 			I_strlwr(szFile);
@@ -516,14 +507,6 @@ qboolean FS_iwIwd(char *iwd, const char *base)
 	}
 
 	return qfalse;
-}
-qboolean FS_iwIwd_Win32() {
-	char* iwd;  ASM( movr, iwd,  "edi" );
-    char* base; ASM( movr, base, "ebx" );
-    return FS_iwIwd(iwd, base);
-}
-qboolean FS_iwIwd_Linux(char *iwd, const char *base) {
-    return FS_iwIwd(iwd, base);
 }
 
 #if COD2X_WIN32
@@ -614,16 +597,10 @@ static void iwd_cmdProcessedList() {
 
 // Windows only
 // Called when the game needs to list files in a directory
-char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
-    // Load parameters from registers
-    char* directory;
-    char* filter;
-    ASM( movr, directory, "eax" );
-    ASM( movr, filter, "edx" );
-
+char** Sys_ListFiles(eax<char*> directory, edx<char*> filter, char* extension, int32_t* numFiles, int32_t wantsubs) {
     // Call the original function
     char** result;
-    ASM_CALL(RETURN(result), 0x00463e70, 3, EAX(directory), EDX(filter), PUSH(extension), PUSH(numFiles), PUSH(wantsubs));
+    result = call<char**>(0x00463e70, eax(directory), edx(filter), extension, numFiles, wantsubs);
     // directory: D:\\CoD2x\\bin\\windows\\main
     // extension: "iwd"
     // result[0] = "iw_00.iwd"
@@ -680,7 +657,7 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
         for (const char* p = directory; *p; ++p) {
             if (*p == '\\' || *p == '/') lastSlash = p;
         }
-        folder = lastSlash ? lastSlash + 1 : directory;
+        folder = lastSlash ? lastSlash + 1 : directory.value;
     }
 
     // This is fs_game folder. Not main: a server can run with fs_game "main", which is no mod (the game does not add
@@ -707,7 +684,7 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
                 const char* fs_basepath = Dvar_GetString("fs_basepath");
                 const char* systeminfo = CL_GetConfigString(CS_SYSTEMINFO);
                 const char* sv_iwdNames = Info_ValueForKey(systeminfo, "sv_iwdNames");
-                iwd_processedLog("Processing directory ^9%s^7\n", directory);
+                iwd_processedLog("Processing directory ^9%s^7\n", directory.value);
                 iwd_processedLog("  fs_basepath:        ^9%s^7\n", (fs_basepath && fs_basepath[0]) ? fs_basepath : "(empty)");
                 iwd_processedLog("  fs_game:            ^9%s^7\n", (fs_game && fs_game[0]) ? fs_game : "(empty)");
 
@@ -741,7 +718,7 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
                 int index = iwd_getCoD2xIwdIndex(result[i]);
                 char path[MAX_OSPATH * 2];
                 char cod2xPath[MAX_OSPATH * 2];
-                snprintf(path, sizeof(path), "%s\\%s", directory, result[i]);
+                snprintf(path, sizeof(path), "%s\\%s", directory.value, result[i]);
                 if (index >= 0 && iwd_getCoD2xIwdPath(iwd_cod2xIwds[index], cod2xPath, sizeof(cod2xPath)) &&
                     FS_FilenameCompare(path, cod2xPath) == 0 && iwd_isCoD2xIwdLoaded(index)) {
                     allowFileToBeLoaded = true;
@@ -857,9 +834,9 @@ char** Sys_ListFiles(char* extension, int32_t* numFiles, int32_t wantsubs) {
                     result[i] = temp;
                 }
                 writeIndex++;
-                iwd_processedLog("  ^2[LOADED]^7 %s\\%s ^9(%s)^7\n", directory, currentFile, reason);
+                iwd_processedLog("  ^2[LOADED]^7 %s\\%s ^9(%s)^7\n", directory.value, currentFile, reason);
             } else {
-                iwd_processedLog("  ^1[IGNORE]^7 %s\\%s ^9(%s)^7\n", directory, currentFile, reason);
+                iwd_processedLog("  ^1[IGNORE]^7 %s\\%s ^9(%s)^7\n", directory.value, currentFile, reason);
             }
         }
         *numFiles = writeIndex;
@@ -875,12 +852,12 @@ void CL_InitDownloads() {
     // Fix that by calling CL_DownloadsComplete directly
     if (demo_isPlaying) {
         // Call CL_DownloadsComplete
-        ASM_CALL(RETURN_VOID, 0x0040dc20);
+        call(0x0040dc20);
         return;
     }
 
     // Call the original CL_InitDownloads function
-    ASM_CALL(RETURN_VOID, 0x0040df10);
+    call(0x0040df10);
 }
 
 
@@ -889,15 +866,14 @@ void CL_InitDownloads() {
 int CL_Disconnect_CMD_disconnect() {
     int cs = clientState;
 
-    int ret;
-    ASM_CALL(RETURN(ret), 0x0040cd10);
+    int ret = call<int>(0x0040cd10);
 
     // If player was connected to server, reset fs_game to main and restart FS
     if (cs >= CLIENT_STATE_CONNECTED)
     {
         Dvar_SetString(Dvar_GetDvarByName("fs_game"), "");
         FS_Restart(0);
-        ASM_CALL(RETURN_VOID, 0x00415a00); // CL_ShutdownUI
+        call(0x00415a00); // CL_ShutdownUI
     }
 
     return ret;
@@ -942,7 +918,7 @@ void FS_BuildOSPath_Internal(const char* base, const char* game, char* qpath, ch
         }
     }
 
-    ASM_CALL(RETURN_VOID, 0x00421c30, 4, EAX(base), PUSH(game), PUSH(qpath), PUSH(ospath), PUSH(thread));
+    call(0x00421c30, eax(base), game, qpath, ospath, thread);
 
     //Com_Printf("FS_BuildOSPath_Internal: Result: '%s'\n", ospath);
 
@@ -950,14 +926,12 @@ void FS_BuildOSPath_Internal(const char* base, const char* game, char* qpath, ch
 }
 
 // Called in FS_FOpenFileWrite
-void FS_BuildOSPath_Internal_FS_Write(const char* game, char* qpath, char* ospath, int32_t thread) {
-    const char* base;  ASM( movr, base,  "eax" );
+void FS_BuildOSPath_Internal_FS_Write(eax<const char*> base, const char* game, char* qpath, char* ospath, int32_t thread) {
     return FS_BuildOSPath_Internal(base, game, qpath, ospath, thread, 1);
 }
 
 // Called in FS_FOpenFileRead
-void FS_BuildOSPath_Internal_FS_Read(const char* game, char* qpath, char* ospath, int32_t thread) {
-    const char* base;  ASM( movr, base,  "eax" );
+void FS_BuildOSPath_Internal_FS_Read(eax<const char*> base, const char* game, char* qpath, char* ospath, int32_t thread) {
     return FS_BuildOSPath_Internal(base, game, qpath, ospath, thread, 0);
 }
 
@@ -984,9 +958,7 @@ static char* FS_Restart_va(const char* format, const char* file) {
 
 static bool iwd_writeConfigLastValue = false;
 
-void Com_WriteConfigToFile() {
-    char* filename; ASM( movr, filename, "eax" );
-
+void Com_WriteConfigToFile(eax<char*> filename) {
     // The cvars have test values while fpstune measures: a quit or crash must not leave them in the config.
     // The flag (cleared by the caller) is set again, so the config is written in the first frame after the tuning.
     if (fpstune_isRunning()) {
@@ -1003,7 +975,7 @@ void Com_WriteConfigToFile() {
         iwd_writeConfigLastValue = true;
     }
 
-    ASM_CALL(RETURN_VOID, 0x00434a90, 0, EAX(filename));
+    call(0x00434a90, eax(filename));
 }
 
 
@@ -1017,11 +989,11 @@ void FS_AddCommands() {
     if (demo_isPlaying) {
         const char* path = Dvar_GetString("fs_basepath");
         const char* dir = "movie";
-        ASM_CALL(RETURN_VOID, 0x00424f20, 0, EBX(path), EDI(dir)); // FS_AddGameDirectory(const char *path, const char *dir)
+        call(0x00424f20, ebx(path), edi(dir)); // FS_AddGameDirectory(const char *path, const char *dir)
     }
 
     // Original function
-    ASM_CALL(RETURN_VOID, 0x0043bd30);
+    call(0x0043bd30);
 }
 
 
@@ -1048,7 +1020,7 @@ void iwd_afterMapCommand() {
 
 // 0043c550    void FS_PureServerSetLoadedIwds(char* iwdSums @ ecx, char* iwdNames)
 inline void FS_PureServerSetLoadedIwds(const char* iwdSums, const char* iwdNames) {
-    ASM_CALL(RETURN_VOID, 0x0043c550, 1, ECX(iwdSums), PUSH(iwdNames));
+    call(0x0043c550, ecx(iwdSums), iwdNames);
 }
 
 // 00425920    FS_Restart(int checksumFeed) - called in SV_SpawnServer
@@ -1075,7 +1047,7 @@ void SV_SpawnServer_FS_Restart(int checksumFeed) {
 char** Sys_ListFiles_Linux(char* directory, char* extension, char* filter, int32_t* numFiles, int32_t wantsubs) {
     // Call the original function
     char** result;
-    ASM_CALL(RETURN(result), 0x080d6198, 5, PUSH(directory), PUSH(extension), PUSH(filter), PUSH(numFiles), PUSH(wantsubs));
+    result = call<char**>(0x080d6198, directory, extension, filter, numFiles, wantsubs);
 
     // Load all IWD files, only the zPAM version is selected. The CoD2x IWD files are files of the client: one that
     // could not be deleted (FS_RegisterDvars) is not loaded
@@ -1093,7 +1065,7 @@ char** Sys_ListFiles_Linux(char* directory, char* extension, char* filter, int32
 
 // Is called everytime FS system is restarted (every map change)
 void FS_RegisterDvars() {
-    ASM_CALL(RETURN_VOID, ADDR(0x00425110, 0x080a2c3c));
+    call(ADDR(0x00425110, 0x080a2c3c));
 
     // The zPAM version of the server is chosen again, before the folders are listed
     zpam_fsStartup();
@@ -1118,7 +1090,7 @@ void FS_RegisterDvars() {
 
         // We moved loading cvars like dedicated, com_, etc here to be able to detect if its server or not
         // Com_RegisterDvars()
-        ASM_CALL(RETURN_VOID, ADDR(0x00434040, 0x08061d90));
+        call(ADDR(0x00434040, 0x08061d90));
 
         #if COD2X_LINUX
             // The Linux server is always an internet server (dedicated 2, sends heartbeats to the master servers).
@@ -1197,32 +1169,32 @@ void iwd_patch() {
 
     patch_call(ADDR(0x00425284, 0x080a2dfc), (unsigned int)&FS_RegisterDvars);
 
-    patch_call(ADDR(0x0043bb47, 0x080654fa), (unsigned int)&WL(FS_iwIwd_Win32, FS_iwIwd_Linux));  
-    patch_call(ADDR(0x00455455, 0x0808ff2c), (unsigned int)&WL(FS_iwIwd_Win32, FS_iwIwd_Linux)); // 
-    patch_call(ADDR(0x0045ab96, 0x08094fce), (unsigned int)&WL(FS_iwIwd_Win32, FS_iwIwd_Linux)); // SVC_Status
-    patch_call(ADDR(0x0045b2e5, 0x08095822), (unsigned int)&WL(FS_iwIwd_Win32, FS_iwIwd_Linux)); // SVC_Info
+    patch_call<FS_iwIwd>(ADDR(0x0043bb47, 0x080654fa));
+    patch_call<FS_iwIwd>(ADDR(0x00455455, 0x0808ff2c));
+    patch_call<FS_iwIwd>(ADDR(0x0045ab96, 0x08094fce)); // SVC_Status
+    patch_call<FS_iwIwd>(ADDR(0x0045b2e5, 0x08095822)); // SVC_Info
 
     #if COD2X_WIN32
     // call [CreateFileA] (6 bytes) in the open function of the C runtime, used by fopen of the IWDs (0x004aa1c7, 0x004aa225)
     patch_call(0x00586d98, (unsigned int)iwd_CreateFileA);
     patch_nop(0x00586d98 + 5, 1);
 
-    patch_call(0x00422962, (unsigned int)FS_IwdIsPure_Win32); // in FS_FOpenFileRead
-    patch_call(0x00423bc2, (unsigned int)FS_IwdIsPure_Win32); // in the file list (0x00423a70)
+    patch_call<FS_IwdIsPure>(0x00422962); // in FS_FOpenFileRead
+    patch_call<FS_IwdIsPure>(0x00423bc2); // in the file list (0x00423a70)
     patch_call(0x0040d689, (unsigned int)FS_ReferencedIwdPureChecksums); // in CL_SendPureChecksums
-    patch_call(0x00424869, (unsigned int)Sys_ListFiles);
+    patch_call<Sys_ListFiles>(0x00424869);
     patch_call(0x00413e4e, (unsigned int)CL_InitDownloads);
     patch_call(0x0040d5fb, (unsigned int)CL_Disconnect_CMD_disconnect);
-    patch_call(0x004220fc, (unsigned int)FS_BuildOSPath_Internal_FS_Write); // FS_BuildOSPath_Internal in FS_FOpenFileWrite
-    patch_call(0x00422283, (unsigned int)FS_BuildOSPath_Internal_FS_Write); // FS_BuildOSPath_Internal in FS_FOpenFileAppend
-    patch_call(0x00422a2a, (unsigned int)FS_BuildOSPath_Internal_FS_Read); // FS_BuildOSPath_Internal in FS_FOpenFileRead
-    patch_call(0x00422b2e, (unsigned int)FS_BuildOSPath_Internal_FS_Read); // FS_BuildOSPath_Internal in FS_FOpenFileRead
-    patch_call(0x004229db, (unsigned int)FS_BuildOSPath_Internal_FS_Read); // FS_BuildOSPath_Internal in FS_FOpenFileRead
-    patch_call(0x004227ec, (unsigned int)FS_BuildOSPath_Internal_FS_Read); // FS_BuildOSPath_Internal in FS_FOpenFileRead
+    patch_call<FS_BuildOSPath_Internal_FS_Write>(0x004220fc); // FS_BuildOSPath_Internal in FS_FOpenFileWrite
+    patch_call<FS_BuildOSPath_Internal_FS_Write>(0x00422283); // FS_BuildOSPath_Internal in FS_FOpenFileAppend
+    patch_call<FS_BuildOSPath_Internal_FS_Read>(0x00422a2a); // FS_BuildOSPath_Internal in FS_FOpenFileRead
+    patch_call<FS_BuildOSPath_Internal_FS_Read>(0x00422b2e); // FS_BuildOSPath_Internal in FS_FOpenFileRead
+    patch_call<FS_BuildOSPath_Internal_FS_Read>(0x004229db); // FS_BuildOSPath_Internal in FS_FOpenFileRead
+    patch_call<FS_BuildOSPath_Internal_FS_Read>(0x004227ec); // FS_BuildOSPath_Internal in FS_FOpenFileRead
     patch_call(0x0042572f, (unsigned int)FS_AddCommands); // in FS_Startup
     patch_call(0x00458cd3, (unsigned int)SV_SpawnServer_FS_Restart); // FS_Restart in SV_SpawnServer
 
-    patch_call(0x00434b6a, (unsigned int)Com_WriteConfigToFile); // in Com_WriteConfigOnChange
+    patch_call<Com_WriteConfigToFile>(0x00434b6a); // in Com_WriteConfigOnChange
     patch_call(0x00425ae3, (unsigned int)FS_Restart_va); // in FS_Restart: va("exec %s\n", "config_mp.cfg")
     #endif
 

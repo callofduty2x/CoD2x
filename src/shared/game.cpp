@@ -54,7 +54,7 @@ static void game_giveGrenades(gentity_t* ent, int offhandClass)
 
 // The cheat command "give": all, health <n>, weapons, ammo, ammo <n> (only the weapon in the hands), allammo <n>, <item>
 // 00501970    void Cmd_Give_f(struct gentity_s* ent @ edi)
-static void Cmd_Give_f(gentity_t* ent)
+static void Cmd_Give_f(WL(edi, push)<gentity_t*> ent)
 {
     // CoD2x: give frag, give smoke - only the grenades (the keys of Options - Controls - Interact)
     const char* name = Cmd_Argv(1);
@@ -67,21 +67,11 @@ static void Cmd_Give_f(gentity_t* ent)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, ADDR(0x00501970, 0x080fe588), WL(0, 1), WL(EDI, PUSH)(ent));
+    call(ADDR(0x00501970, 0x080fe588), ent);
 }
-
-#if COD2X_WIN32
-static void Cmd_Give_f_Win32()
-{
-    gentity_t* ent;
-    ASM( movr, ent, "edi" );
-
-    Cmd_Give_f(ent);
-}
-#endif
 
 /** Called before the entry point is called. Used to patch the memory. */
 void game_patch()
 {
-    patch_call(ADDR(0x00503c2c, 0x08100fab), (unsigned int)WL(Cmd_Give_f_Win32, Cmd_Give_f)); // ClientCommand
+    patch_call<Cmd_Give_f>(ADDR(0x00503c2c, 0x08100fab)); // ClientCommand
 }

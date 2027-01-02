@@ -15,6 +15,9 @@ of the zPAM and map pack IWDs in `main` and adds only its own gametype script.
 | `test_fastreload` | the fast reload fix: time between two shots of the bolt action weapons, normal and with the reload + double weapon switch trick, with the fix and as vanilla (automated) - the model of a test mod on the base |
 | `test_custom_binds` | the own binds of Options - Controls - Custom: add, edit, delete, a used key, `;` and quotes in a chat bind, echo / toggle / set, a long text in its field, the cheat keys of Interact (`give frag`, ...), key rows in the menu of the mod with its own commands, the binds after a restart (automated) |
 | `test_config_editor` | the config editor of Options - Game - Config: which lines are marked for the removal, keep / remove, search, edit a value, clean the config with a copy, a read-only config, nothing marked in a config the game made itself (automated) |
+| `test_filmtweak` | the warning of the film tweaks when the values turn most of the picture into one color: `ui_filmTweakWarning` for fine and bad values, the line in the console, the banner in the middle of the screen when a map starts with such values, own values of a map (save, another map and back, the sliders edit the selected row of the list, delete, the cvars `r_filmTweakMap_<map>` and `r_filmTweakDefault` of the config), the line of Options - Graphics - Filmtweaks (automated) |
+| `test_devicelost` | the recovery of a lost Direct3D device (Alt+Tab in fullscreen) with static models in view: the debug command `debug_deviceLost` runs it in a window again and again, the game must not crash and the picture must be the same after it (automated) |
+| `test_dedicated` | a running client changed to a dedicated server (`set dedicated 1` in the console, or Start New Server with Dedicated: LAN) starts its map - it crashed in the menus of the match; a listen server and a server started with `+set dedicated 1` work as before (automated: `tests/test_dedicated.py`, a few games one after the other) |
 | `test_teammates_preview` | not a test: the screenshots of the preview of Options - Interface - Teammates - `python tests/test_teammates_preview.py` places the camera and a british bot behind the corner of a wall on mp_toujane without fog and effects (3/4 of it seen, `--measure` finds the place again), takes the x-ray variants in 5 grays right one after the other with the game time stopped (the preview interpolates each channel of the x-ray color between them, checked against other colors) and writes `ui_mp/cod2x_teammates_preview.bmp` and `src/mss32/ownerdraw_teammates_preview_scene.h` |
 
 ## Run
@@ -113,6 +116,9 @@ starts the local match server, starts the debug game (or a dedicated server) and
 
 The environment variable `COD2X_GAME_DIR` runs the tests in another game folder than `bin/windows`, for example while another game runs
 from it: a copy with its own `mss32.dll`, without the `*_CoD2x_*.iwd` files (the DLL writes them).
+
+`tests/test_sensitivity.py` uses the mod `test_fastreload` for its weapons: the sensitivity while aiming down the iron sights
+and in a scope.
 
 `tests/test_zpam.py` is a test without a test mod: the automatic zPAM updates are off on a server with `fs_game`.
 It runs the same 11 cases on the Linux server and on the Windows server (debug builds), and on Linux a 12th one:

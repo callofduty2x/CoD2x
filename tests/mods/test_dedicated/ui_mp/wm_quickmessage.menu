@@ -1,0 +1,26 @@
+// CoD2x test mod - dedicated server from a running client (tests/test_dedicated.py)
+//
+// The last menu of ui_mp/ingame.txt, which SV_SpawnServer loads with the first map. The keyword "background" registers
+// a material with the renderer while the menu is parsed - a client that was changed to a dedicated server has none.
+
+#include "ui_mp/menudef.h"
+
+{
+	menuDef
+	{
+		name			"quickmessage"
+		visible			0
+		fullscreen		0
+		rect			0 0 640 480
+
+		itemDef
+		{
+			name			"test_background"
+			rect			0 0 64 64
+			style			WINDOW_STYLE_SHADER
+			background		"white"
+			visible			1
+			decoration
+		}
+	}
+}

@@ -2,7 +2,7 @@
 #define COD2_NET_H
 
 #include "shared.h"
-#include "assembly.h"
+#include "asm_call.h"
 #include "cod2_common.h"
 #include "cod2_definitions.h"   // byte
 
@@ -88,9 +88,7 @@ static_assert(sizeof(netchan_t) == 0x8040);
 // Send UDP packet to a server or client. Sender is NS_SERVER or NS_CLIENT
 inline int NET_OutOfBandPrint(netsrc_e sender, struct netaddr_s addr, const char* msg) {
     #if COD2X_WIN32
-        int result;
-        ASM_CALL(RETURN(result), 0x00448910, 6, EAX(msg), PUSH(sender), PUSH_STRUCT(addr, 5));
-        return result;
+        return call<bool>(0x00448910, eax(msg), sender, addr); // the result is in al only (xor al, al / setg al), the rest of eax is not set
     #endif
     #if COD2X_LINUX
         return ((int (*)(int, netaddr_s, const char*))0x0806c8cc)(sender, addr, msg);
@@ -163,13 +161,7 @@ inline int NET_IsLocalAddress( netaddr_s adr )
 
 inline int NET_StringToAdr(const char *updateServerUri, struct netaddr_s* a) {
     #if COD2X_WIN32
-        const void* original_func = (void*)0x00448d50;
-        int result;
-        ASM( mov,   "eax", updateServerUri  );
-        ASM( mov,   "ebx", a                );
-        ASM( call,  original_func           );
-        ASM( movr,  result, "eax"           ); // Store the return value in the 'result' variable
-        return result;
+        return call<int>(0x00448d50, eax(updateServerUri), ebx(a));
     #endif
     #if COD2X_LINUX
         return ((int32_t (*)(const char *, struct netaddr_s*))0x0806cd98)(updateServerUri, a);
@@ -201,9 +193,7 @@ inline short BigShort(short l) {
 
 inline void MSG_BeginReading(msg_t* msg) {
     #if COD2X_WIN32
-        const void* original_func = (void*)0x00443e20;
-        ASM( mov,   "eax", msg      );
-        ASM( call,  original_func   );
+        call(0x00443e20, eax(msg));
     #endif
     #if COD2X_LINUX
         ((void(__cdecl*)(msg_t*))(0x08067c1c))(msg);
@@ -212,12 +202,7 @@ inline void MSG_BeginReading(msg_t* msg) {
 
 inline int MSG_ReadLong(msg_t* msg) {
     #if COD2X_WIN32
-        const void* original_func = (void*)0x00444410;
-        int ret;
-        ASM( mov,   "ecx", msg      );
-        ASM( call,  original_func   );
-        ASM( movr,  ret, "eax"      );
-        return ret;
+        return call<int>(0x00444410, ecx(msg));
     #endif
     #if COD2X_LINUX
         return ((int(__cdecl*)(msg_t*))(0x08068450))(msg);
@@ -230,12 +215,7 @@ inline void SV_Netchan_AddOOBProfilePacket(int len) {
 
 inline char* MSG_ReadStringLine(msg_t* msg) {
     #if COD2X_WIN32
-        const void* original_func = (void*)0x00444540;
-        char* ret;
-        ASM( mov,   "edx", msg      );
-        ASM( call,  original_func   );
-        ASM( movr,  ret, "eax"      );
-        return ret;
+        return call<char*>(0x00444540, edx(msg));
     #endif
     #if COD2X_LINUX
         return ((char*(__cdecl*)(msg_t*))(0x08068606))(msg);
@@ -244,9 +224,7 @@ inline char* MSG_ReadStringLine(msg_t* msg) {
 
 #if COD2X_WIN32
 inline char* MSG_ReadString(msg_t* msg) {
-    char* ret;
-    ASM_CALL(RETURN(ret), 0x00444480, 0, EDX(msg));
-    return ret;
+    return call<char*>(0x00444480, edx(msg));
 }
 
 #define msg_huffmanTree (*((void**)0x00c7dad4)) // root of the tree the messages are unpacked with (MSG_InitHuffman)
@@ -254,13 +232,13 @@ inline char* MSG_ReadString(msg_t* msg) {
 // Reads one Huffman code of fin from the bit *offset and moves *offset behind it. ch is the byte of the code.
 // 0043cec0    void Huff_offsetReceive(void* node @ eax, int32_t* ch, uint8_t const* fin @ edi, int32_t* offset @ ebx)
 inline void Huff_offsetReceive(void* node, int32_t* ch, const uint8_t* fin, int32_t* offset) {
-    ASM_CALL(RETURN_VOID, 0x0043cec0, 1, EAX(node), PUSH(ch), EDI(fin), EBX(offset));
+    call(0x0043cec0, eax(node), ch, edi(fin), ebx(offset));
 }
 
 // Packs size bytes with the Huffman codes, returns the number of the written bytes. The codes have to be prepared (MSG_InitHuffman).
 // 00444000    int32_t MSG_WriteBitsCompress(uint8_t const* from @ eax, uint8_t* to @ ebx, int32_t size @ ecx)
 inline int32_t MSG_WriteBitsCompress(const uint8_t* from, uint8_t* to, int32_t size) {
-    ASM_CALL_RETURN(int32_t, 0x00444000, 0, EAX(from), EBX(to), ECX(size));
+    return call<int32_t>(0x00444000, eax(from), ebx(to), ecx(size));
 }
 #endif
 

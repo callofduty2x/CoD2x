@@ -294,7 +294,7 @@ static int exception_callRmLength(const BYTE* insn) {
 /**
  * Decodes the CALL instruction that produced return address 'retAddr' (the bytes right before it).
  * frameEbp is the EBP of the calling function (0 = unknown); it resolves "call [ebp+disp]", the form
- * used by ASM_CALL in CoD2x code. Returns false when the bytes before retAddr are not a call.
+ * used by call() of asm_call.h in CoD2x code. Returns false when the bytes before retAddr are not a call.
  */
 static bool exception_decodeCallSite(unsigned int retAddr, DWORD frameEbp, ExceptionCallSite* cs) {
     static const char* const regNames[8] = { "eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi" };

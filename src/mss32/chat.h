@@ -17,6 +17,9 @@ const char* chat_convertMessage(const char* text);
 // something changed. stopAtCut: a character the end of the text cut (the server cuts long messages) is left out.
 bool chat_utf8ToCodePage(const char* text, char* out, int size, bool stopAtCut);
 
+// The UTF-8 of a userinfo (the name) in the code page of the texts, in place: what a vanilla / older server gets
+bool chat_userinfoToCodePage(char* info);
+
 // The server of the client changed (g_cod2x)
 void chat_serverChanged();
 void chat_patch();

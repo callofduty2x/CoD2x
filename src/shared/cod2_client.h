@@ -123,19 +123,19 @@ struct legacyHacks_t {
 // Adds a command that is sent to the server reliably.
 // 0040c000    void CL_AddReliableCommand(char* cmd)
 inline void CL_AddReliableCommand(const char* cmd) {
-    ASM_CALL(RETURN_VOID, 0x0040c000, 1, PUSH(cmd));
+    call(0x0040c000, cmd);
 }
 
 // Downloads the next file of the list, or finishes with CL_DownloadsComplete if the list is empty.
 // 0040de70    char* CL_NextDownload()
 inline void CL_NextDownload() {
-    ASM_CALL(RETURN_VOID, 0x0040de70);
+    call(0x0040de70);
 }
 
 // Clears all the download state and cancels the running www download.
 // 0040cc70    int32_t CL_ClearStaticDownload()
 inline void CL_ClearStaticDownload() {
-    ASM_CALL(RETURN_VOID, 0x0040cc70);
+    call(0x0040cc70);
 }
 
 typedef struct {
@@ -320,7 +320,7 @@ static_assert(offsetof(cgs_t, menu_hud_compass_y) == 0x28390);
 // (CL_FlushDebugData(1) in SV_Frame) when fromServer is 1, the next client frame when fromServer is 0. Max 256 texts.
 // 00412230    void CL_AddDebugString(float const* xyz @ ebx, float const* color @ edi, float scale, char const* text, int32_t fromServer)
 inline void CL_AddDebugString(float const* xyz, float const* color, float scale, char const* text, int fromServer) {
-    ASM_CALL(RETURN_VOID, 0x00412230, 3, EBX(xyz), EDI(color), PUSH(scale), PUSH(text), PUSH(fromServer));
+    call(0x00412230, ebx(xyz), edi(color), scale, text, fromServer);
 }
 
 // Adds a 1 pixel wide debug line drawn by the local client (does nothing when the renderer is not initialized - dedicated server).
@@ -328,7 +328,7 @@ inline void CL_AddDebugString(float const* xyz, float const* color, float scale,
 // client frames when fromServer is 0. The line is drawn at least once, duration 0 = one frame.
 // 00412300    void CL_AddDebugLine(float const* start @ ebx, float const* end @ edi, float const* color @ esi, int32_t depthTest, int32_t duration, int32_t fromServer)
 inline void CL_AddDebugLine(float const* xyz_start, float const* xyz_end, float const* color, int duration, int depthTest, int fromServer) {
-    ASM_CALL(RETURN_VOID, 0x00412300, 3, EBX(xyz_start), EDI(xyz_end), ESI(color), PUSH(depthTest), PUSH(duration), PUSH(fromServer));
+    call(0x00412300, ebx(xyz_start), edi(xyz_end), esi(color), depthTest, duration, fromServer);
 }
 
 inline void CL_AddDebugCrossPoint(float const* center, float size, float const* color, int duration, int depthTest, int pernament) {
@@ -358,37 +358,29 @@ inline void CL_AddDebugCrossPoint(float const* center, float size, float const* 
 
 // Builds MD5 string from CD key and stores it in the provided output buffer.
 inline void CL_BuildMd5StrFromCDKey(char* out) {
-    ASM_CALL(RETURN_VOID, 0x0040cfc0, 1, PUSH(out));
+    call(0x0040cfc0, out);
 }
 
 // Builds MD5 string from the provided buffer and length, returning a pointer to the result.
 // The MD5 is computed twice, each time using different seeds for the MD5 algorithm.
 inline char* CL_BuildMD5(const char* buffer, int len) {
-	char* ret;
-	ASM_CALL(RETURN(ret), 0x004bc1d0, 0, EAX(buffer), EDX(len));
-	return ret;
+	return call<char*>(0x004bc1d0, eax(buffer), edx(len));
 }
 
 // Gets a config string by index.
 inline const char* CL_GetConfigString(int idx) {
-    const char* ret;
-    ASM_CALL(RETURN(ret), 0x004020d0, 0, EAX(idx));
-    return ret;
+    return call<const char*>(0x004020d0, eax(idx));
 }
 
 
 inline int CG_GetShaderConfigString(int index, char* buffer, int bufferSize) {
-    int ret;
-    ASM_CALL(RETURN(ret), 0x004c5310, 2, EAX(index), PUSH(buffer), PUSH(bufferSize));
-    return ret;
+    return call<int>(0x004c5310, eax(index), buffer, bufferSize);
 }
 
 
 
 inline int CG_CalcMuzzlePoint(const vec3_t pos, int clientNum, int32_t sourceEntityNum) {
-    int result;
-    ASM_CALL(RETURN(result), 0x004d7930, 1, EDI(pos), EBX(clientNum), PUSH(sourceEntityNum)); // CG_CalcMuzzlePoint
-    return result;
+    return call<int>(0x004d7930, edi(pos), ebx(clientNum), sourceEntityNum); // CG_CalcMuzzlePoint
 }
 
 // Converts the character of a color code ('0' .. '9' of ^0 .. ^9) to RGBA:
@@ -396,14 +388,14 @@ inline int CG_CalcMuzzlePoint(const vec3_t pos, int clientNum, int32_t sourceEnt
 // any other character gives the default color of ^7.
 // 004032e0    void CL_LookupColor(char c @ edx, float* color @ eax)
 inline void CL_LookupColor(int32_t c, float* color) {
-    ASM_CALL(RETURN_VOID, 0x004032e0, 0, EDX(c), EAX(color));
+    call(0x004032e0, edx(c), eax(color));
 }
 
 // Ends the current console line: finishes the line in the message window of the channel
 // (Con_UpdateNotifyLine with lineFeed 1), moves to the next line of the console buffer and clears it.
 // 00404340    void Con_Linefeed(int32_t channel @ ecx, int32_t duration @ edx)
 inline void Con_Linefeed(int32_t channel, int32_t duration) {
-    ASM_CALL(RETURN_VOID, 0x00404340, 0, ECX(channel), EDX(duration));
+    call(0x00404340, ecx(channel), edx(duration));
 }
 
 // Puts the current console line into the on-screen message window of the channel:
@@ -411,43 +403,41 @@ inline void Con_Linefeed(int32_t channel, int32_t duration) {
 // lineFeed is 1 when the line is finished, duration is how long the line stays on screen.
 // 004042c0    void Con_UpdateNotifyLine(int32_t lineFeed @ eax, int32_t channel @ ecx, int32_t duration @ edx)
 inline void Con_UpdateNotifyLine(int32_t lineFeed, int32_t channel, int32_t duration) {
-    ASM_CALL(RETURN_VOID, 0x004042c0, 0, EAX(lineFeed), ECX(channel), EDX(duration));
+    call(0x004042c0, eax(lineFeed), ecx(channel), edx(duration));
 }
 
 // Localizes the text (a localization reference like "WEAPON_KAR98K", or a text with references). Returns a static buffer.
 // 004ab700    char* SEH_LocalizeTextMessage(char* pszInputBuffer, char* pszMessageType, int32_t errType)
 inline const char* SEH_LocalizeTextMessage(const char* pszInputBuffer, const char* pszMessageType, int32_t errType) {
-    const char* ret;
-    ASM_CALL(RETURN(ret), 0x004ab700, 3, PUSH(pszInputBuffer), PUSH(pszMessageType), PUSH(errType));
-    return ret;
+    return call<const char*>(0x004ab700, pszInputBuffer, pszMessageType, errType);
 }
 
 // Prints a line to the game messages of this client (the killfeed area, like iprintln / server command 'e'), not to
 // the console. Only while in game (cgame loaded).
 // 004bf650    void CG_GameMessage(char* msg @ ecx)
 inline void CG_GameMessage(const char* msg) {
-    ASM_CALL(RETURN_VOID, 0x004bf650, 0, ECX(msg));
+    call(0x004bf650, ecx(msg));
 }
 
 // Prints a line to the bold game messages of this client (the center of the screen, like iprintlnbold / server command
 // 'g'), split at '\n'. Only while in game (cgame loaded).
 // 004bf770    void CG_BoldGameMessage(char* msg @ ecx)
 inline void CG_BoldGameMessage(const char* msg) {
-    ASM_CALL(RETURN_VOID, 0x004bf770, 0, ECX(msg));
+    call(0x004bf770, ecx(msg));
 }
 
 // The text of a localization reference ("EXE_DISCONNECTED") in the language of the game, NULL if it is not found.
 // The text is in the string table. Called only with loc_translate on and a reference of 2+ characters.
 // 004ad2a0    char* SEH_StringEd_GetString(char* pszReference @ eax)
 inline const char* SEH_StringEd_GetString(const char* pszReference) {
-    ASM_CALL_RETURN(const char*, 0x004ad2a0, 0, EAX(pszReference));
+    return call<const char*>(0x004ad2a0, eax(pszReference));
 }
 
 // The text of a localization reference, or the reference itself when it is not found (with loc_warnings
 // "^1UNLOCALIZED(^7<reference>^1)^7"). The text is in the string table or in a static buffer of 1024 bytes.
 // 004ab560    char* SEH_SafeTranslateString(char* pszReference @ esi)
 inline const char* SEH_SafeTranslateString(const char* pszReference) {
-    ASM_CALL_RETURN(const char*, 0x004ab560, 0, ESI(pszReference));
+    return call<const char*>(0x004ab560, esi(pszReference));
 }
 
 // The keys of the client by their number (qkey_t in Quake 3)
@@ -463,14 +453,14 @@ struct qkey_t {
 // key with a longer name ("KEY_MOUSE1", see SEH_StringEd_GetString). A key without a name is "0x1f". In a static buffer.
 // 0040afb0    char* Key_KeynumToString(int32_t keynum @ eax, int32_t translate @ edi)
 inline const char* Key_KeynumToString(int32_t keynum, int32_t translate) {
-    ASM_CALL_RETURN(const char*, 0x0040afb0, 0, EAX(keynum), EDI(translate));
+    return call<const char*>(0x0040afb0, eax(keynum), edi(translate));
 }
 
 // Binds the key to a copy of the command, "" removes the bind. The config is saved in the next frame (dvar_modifiedFlags).
 // Nothing is done for the key -1.
 // 0040b0b0    void Key_SetBinding(int32_t keynum @ eax, char* binding @ ecx)
 inline void Key_SetBinding(int32_t keynum, const char* binding) {
-    ASM_CALL(RETURN_VOID, 0x0040b0b0, 0, EAX(keynum), ECX(binding));
+    call(0x0040b0b0, eax(keynum), ecx(binding));
 }
 
 // The names of the keys bound to the command ("+attack") in the language of the game into keyBinding (256 bytes):
@@ -478,16 +468,14 @@ inline void Key_SetBinding(int32_t keynum, const char* binding) {
 // The keys are the ones of the last Controls_GetConfig (menu_binds.cpp).
 // 005406b0    int32_t CL_GetKeyBindingLocalizedString(char* command @ ecx, char* keyBinding @ esi)
 inline int32_t CL_GetKeyBindingLocalizedString(const char* command, char* keyBinding) {
-    ASM_CALL_RETURN(int32_t, 0x005406b0, 0, ECX(command), ESI(keyBinding));
+    return call<int32_t>(0x005406b0, ecx(command), esi(keyBinding));
 }
 
 // Returns white with the alpha of a fade out: 1 until the last fadeMsec of totalMsec after startMsec, then down to 0.
 // Returns NULL when totalMsec is over or startMsec is 0. The color is a static buffer.
 // 004c2860    float* CG_FadeColor(int32_t startMsec @ edx, int32_t totalMsec @ ecx, int32_t fadeMsec)
 inline float* CG_FadeColor(int32_t startMsec, int32_t totalMsec, int32_t fadeMsec) {
-    float* ret;
-    ASM_CALL(RETURN(ret), 0x004c2860, 1, EDX(startMsec), ECX(totalMsec), PUSH(fadeMsec));
-    return ret;
+    return call<float*>(0x004c2860, edx(startMsec), ecx(totalMsec), fadeMsec);
 }
 
 #define hud_fade_compass              (*((dvar_t**)0x0166e060)) // seconds the compass stays on the screen, 0 = always
@@ -497,9 +485,7 @@ inline float* CG_FadeColor(int32_t startMsec, int32_t totalMsec, int32_t fadeMse
 // durationMsec after startMsec (the last 700 ms).
 // 004c3800    float CG_FadeHudMenu(struct dvar_s* fadeDvar, int32_t startMsec @ edx, int32_t durationMsec)
 inline float CG_FadeHudMenu(struct dvar_s* fadeDvar, int32_t startMsec, int32_t durationMsec) {
-    float ret;
-    ASM_CALL(RETURN_ST0_FLOAT(ret), 0x004c3800, 2, EDX(startMsec), PUSH(fadeDvar), PUSH(durationMsec));
-    return ret;
+    return call<float>(0x004c3800, fadeDvar, edx(startMsec), durationMsec);
 }
 
 // Draws the "Connection Interrupted" text (CGAME_CONNECTIONINTERUPTED, centered at y 100) and the blinking net_disconnect icon
@@ -507,7 +493,7 @@ inline float CG_FadeHudMenu(struct dvar_s* fadeDvar, int32_t startMsec, int32_t 
 // last snapshot - the server did not acknowledge any command for a long time. Does nothing otherwise.
 // 004c7ac0    void CG_DrawDisconnect()
 inline void CG_DrawDisconnect() {
-    ASM_CALL(RETURN_VOID, 0x004c7ac0);
+    call(0x004c7ac0);
 }
 
 // 1 after Con_OneTimeInit
@@ -517,14 +503,14 @@ inline void CG_DrawDisconnect() {
 // only from the first print that is not hidden by cl_noprint, CoD2x at the latest after CL_Init (console_setup).
 // 004044a0    int32_t Con_OneTimeInit()
 inline void Con_OneTimeInit() {
-    ASM_CALL(RETURN_VOID, 0x004044a0, 0);
+    call(0x004044a0);
 }
 
 // Writes 3 cells with the red, green and blue of color (0..255) into the console buffer, on the control
 // channels channel, channel + 1 and channel + 2 (10 = color of the following killfeed name, 13 = killfeed icon color).
 // 004052d0    void CL_AddConsoleInfoColor(int32_t channel @ eax, float const* color @ esi)
 inline void CL_AddConsoleInfoColor(int32_t channel, const float* color) {
-    ASM_CALL(RETURN_VOID, 0x004052d0, 0, EAX(channel), ESI(color));
+    call(0x004052d0, eax(channel), esi(color));
 }
 
 // Adds a material name to the killfeed icons hudMsgIconMaterials (a copy of the name, nothing is loaded) if it is not
@@ -532,7 +518,7 @@ inline void CL_AddConsoleInfoColor(int32_t channel, const float* color) {
 // The table is not bounds checked, the cells hold 8 bits.
 // 00403810    char* CL_RegisterHudMsgIconMaterial(char const* name)
 inline void CL_RegisterHudMsgIconMaterial(const char* name) {
-    ASM_CALL(RETURN_VOID, 0x00403810, 1, PUSH(name));
+    call(0x00403810, name);
 }
 
 // Draws a message window of the console (game messages, bold game messages, subtitles, mini console) at x, y in
@@ -540,7 +526,7 @@ inline void CL_RegisterHudMsgIconMaterial(const char* name) {
 // (game messages), 3 = subtitles. charHeight is the line height (and the font size), scale multiplies the font size.
 // 00406a20    void Con_DrawMessageWindow(struct notifyBufferItem* msgwnd, int32_t x, int32_t y @ eax, int32_t mode @ ecx, int32_t charHeight, enum horizontalAlign_e horzAlign, enum verticalAlign_e vertAlign, float alpha, float scale)
 inline void Con_DrawMessageWindow(void* msgwnd, int32_t x, int32_t y, int32_t mode, int32_t charHeight, int32_t horzAlign, int32_t vertAlign, float alpha, float scale) {
-    ASM_CALL(RETURN_VOID, 0x00406a20, 7, PUSH(msgwnd), PUSH(x), EAX(y), ECX(mode), PUSH(charHeight), PUSH(horzAlign), PUSH(vertAlign), PUSH(alpha), PUSH(scale));
+    call(0x00406a20, msgwnd, x, eax(y), ecx(mode), charHeight, horzAlign, vertAlign, alpha, scale);
 }
 
 // Sets the camera of the effects system (FxHelper::AdjustCamera): the position, the frustum planes the effects are culled by
@@ -548,7 +534,7 @@ inline void Con_DrawMessageWindow(void* msgwnd, int32_t x, int32_t y, int32_t mo
 // R_RenderScene (FX_DrawScheduledEffects) face this camera. CG_DrawActiveFrame sets it once per frame from cg.refdef.
 // 00402650    void CL_FX_AdjustCamera(struct refdef_t* refdef @ esi)
 inline void CL_FX_AdjustCamera(const refdef_t* refdef) {
-    ASM_CALL(RETURN_VOID, 0x00402650, 0, ESI(refdef));
+    call(0x00402650, esi(refdef));
 }
 
 // Traces a capsule (mins, maxs) from start to end against the world (CM_Trace) and then the entities, skipping the entity skipNumber.
@@ -556,7 +542,7 @@ inline void CL_FX_AdjustCamera(const refdef_t* refdef) {
 // (0x3fe = world, 0x3ff = none).
 // 004de690    int32_t CG_TraceCapsule(struct trace_t* result, vec3_t& start, vec3_t& mins, vec3_t& maxs, vec3_t& end, int32_t skipNumber, int32_t mask)
 inline void CG_TraceCapsule(trace_t* result, const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int skipNumber, int mask) {
-    ASM_CALL(RETURN_VOID, 0x004de690, 7, PUSH(result), PUSH(start), PUSH(mins), PUSH(maxs), PUSH(end), PUSH(skipNumber), PUSH(mask));
+    call(0x004de690, result, start, mins, maxs, end, skipNumber, mask);
 }
 
 // Traces 8192 units from the view along the view direction (skipping the followed player, mask 0x2000001). If a player (entity < 64)
@@ -564,13 +550,13 @@ inline void CG_TraceCapsule(trace_t* result, const vec3_t start, const vec3_t mi
 // Called only by CG_DrawCrosshairNames, the name is then shown until 150 ms after crosshairClientTime.
 // 004c9700    void CG_ScanForCrosshairEntity()
 inline void CG_ScanForCrosshairEntity() {
-    ASM_CALL(RETURN_VOID, 0x004c9700, 0);
+    call(0x004c9700);
 }
 
 // Index of the binoculars weapon: the first weapon (1 .. bg_iNumWeapons) with weaponDef weaponType 3, 0 if there is none.
 // 004f1d30    uint32_t BG_GetBinocularWeaponIndex()
 inline uint32_t BG_GetBinocularWeaponIndex() {
-    ASM_CALL_RETURN(uint32_t, 0x004f1d30, 0);
+    return call<uint32_t>(0x004f1d30);
 }
 
 // Model (DObj) of the client entity, NULL if it has none. Inlined in the Windows build:
@@ -595,7 +581,7 @@ inline void* Com_GetClientDObj(int handle, int localClientNum) {
 // script string table - a bone of a loaded model always is. Windows only.
 // 00477410    uint32_t SL_FindString(char* str @ edx)
 inline uint32_t SL_FindString(const char* str) {
-    ASM_CALL_RETURN(uint32_t, 0x00477410, 0, EDX(str));
+    return call<uint32_t>(0x00477410, edx(str));
 }
 
 // View angles the client sends to the server (pitch, yaw, roll) - CL_AdjustAngles / CL_MouseMove change them, CL_CreateCmd
@@ -615,7 +601,7 @@ inline uint32_t SL_FindString(const char* str) {
  */
 // 00415830    void CL_SetKeyCatchers(int32_t catchers @ eax)
 inline void CL_SetKeyCatchers(int catchers) {
-    ASM_CALL(RETURN_VOID, 0x00415830, 0, EAX(catchers));
+    call(0x00415830, eax(catchers));
 }
 
 enum sysEventType_e {
@@ -632,7 +618,7 @@ enum sysEventType_e {
 // time 0 = now (Sys_Milliseconds). value2 / len / ptr are 0 for keys and chars.
 // 00465b70    int32_t Sys_QueEvent(int32_t time @ eax, enum sysEventType_e type, int32_t value, int32_t value2, int32_t len, void* ptr)
 inline void Sys_QueEvent(int32_t time, int32_t type, int32_t value, int32_t value2, int32_t len, void* ptr) {
-    ASM_CALL(RETURN_VOID, 0x00465b70, 5, EAX(time), PUSH(type), PUSH(value), PUSH(value2), PUSH(len), PUSH(ptr));
+    call(0x00465b70, eax(time), type, value, value2, len, ptr);
 }
 
 // Key number of a key name as used by bind: one character is itself ("a", "1"), "0x1f" is hex, otherwise the
@@ -640,24 +626,20 @@ inline void Sys_QueEvent(int32_t time, int32_t type, int32_t value, int32_t valu
 // Returns -1 if the name is unknown.
 // 0040aed0    int32_t Key_StringToKeynum(char* str @ edi)
 inline int32_t Key_StringToKeynum(const char* str) {
-    ASM_CALL_RETURN(int32_t, 0x0040aed0, 0, EDI(str));
+    return call<int32_t>(0x0040aed0, edi(str));
 }
 
 // Position of the tag (bone, like scr_const_j_head) of the entity model in the world. Returns 0 if the model has no such tag.
 // 004cce70    int32_t CG_DObjGetWorldTagPos(int32_t tagName @ eax, void* dobj @ ecx, struct centity_t* cent, float* pos)
 inline int32_t CG_DObjGetWorldTagPos(int32_t tagName, void* dobj, centity_t* cent, float* pos) {
-    int32_t ret;
-    ASM_CALL(RETURN(ret), 0x004cce70, 2, EAX(tagName), ECX(dobj), PUSH(cent), PUSH(pos));
-    return ret;
+    return call<int32_t>(0x004cce70, eax(tagName), ecx(dobj), cent, pos);
 }
 
 // Sets the dvar to the integer (a latched dvar gets the latched value). A dvar that does not exist is created as a string
 // dvar with DVAR_EXTERNAL (the ui_* dvars of the menus). Not in the Linux server.
 // 00438e20    struct dvar_s* Dvar_SetIntByName(char* name, int32_t value)
 inline struct dvar_s* Dvar_SetIntByName(const char* name, int value) {
-    struct dvar_s* ret;
-    ASM_CALL(RETURN(ret), 0x00438e20, 2, PUSH(name), PUSH(value));
-    return ret;
+    return call<struct dvar_s*>(0x00438e20, name, value);
 }
 
 // Lagometer of the cgame (cg_draw.c of Quake 3): two ring buffers of LAG_SAMPLES samples
@@ -732,21 +714,21 @@ static_assert(sizeof(serverInfo_t) == 0x94, "sizeof(serverInfo_t)");
 // not valid.
 // 00415400    void* LAN_GetServerPtr(int32_t n @ eax, int32_t source @ ecx)
 inline serverInfo_t* LAN_GetServerPtr(int32_t n, int32_t source) {
-    ASM_CALL_RETURN(serverInfo_t*, 0x00415400, 0, EAX(n), ECX(source));
+    return call<serverInfo_t*>(0x00415400, eax(n), ecx(source));
 }
 
 // Returns the name of the map the menus show ("mp_farmhouse" -> "Beltot, France"), or the given name if the map is not
 // in the list of maps of the client.
 // 00532cd0    char* UI_GetMapDisplayName(char* map)
 inline const char* UI_GetMapDisplayName(const char* map) {
-    ASM_CALL_RETURN(const char*, 0x00532cd0, 1, PUSH(map));
+    return call<const char*>(0x00532cd0, map);
 }
 
 // Returns the name of the gametype the menus show, a reference of a localized string ("sd" -> "MPUI_SEARCH_AND_DESTROY"), or the given
 // name if the gametype is not in the list of gametypes of the client.
 // 00532d90    char* UI_GetGameTypeDisplayName(char* gametype @ edi)
 inline const char* UI_GetGameTypeDisplayName(const char* gametype) {
-    ASM_CALL_RETURN(const char*, 0x00532d90, 0, EDI(gametype));
+    return call<const char*>(0x00532d90, edi(gametype));
 }
 
 // Fills the displayed list of the server browser with the known servers of ui_netSource that pass the filters:
@@ -754,7 +736,7 @@ inline const char* UI_GetGameTypeDisplayName(const char* gametype) {
 // 2 = like 0 but always at once.
 // 005365c0    void UI_BuildServerDisplayList(int32_t force @ eax)
 inline void UI_BuildServerDisplayList(int32_t force) {
-    ASM_CALL(RETURN_VOID, 0x005365c0, 0, EAX(force));
+    call(0x005365c0, eax(force));
 }
 
 #endif

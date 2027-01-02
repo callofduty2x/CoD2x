@@ -116,14 +116,12 @@ static bool text_literal = false;
 
 // Renderer functions, copied by the engine into the table gfx_funcs (0x0068a1e8) after the renderer is loaded
 typedef void  (__cdecl *R_AddCmdDrawStretchPic_t)(float x, float y, float w, float h, float s0, float t0, float s1, float t1, const float* color, void* material);
-typedef float (__cdecl *R_NormalizedTextScale_t)(fontHandle_t* font, float scale);
 typedef int   (__cdecl *R_ConsoleTextWidth_t)(const uint16_t* text, int textLen, fontHandle_t* font);
 typedef void  (__cdecl *R_DrawConsoleText_t)(const uint16_t* text, int textLen, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style);
 typedef void  (__cdecl *R_AddCmdDrawTextWithCursor_t)(const char* text, int maxChars, fontHandle_t* font, float x, float y, float xScale, float yScale, const float* color, int style, int cursorPos, char cursor);
 
 #define gfx_funcs_R_AddCmdDrawStretchPic     (*((R_AddCmdDrawStretchPic_t*)0x0068a294))
-#define gfx_funcs_R_NormalizedTextScale      (*((R_NormalizedTextScale_t*)0x0068a310))
-// R_TextWidth, R_TextHeight, R_DrawText: drawing.h
+// R_NormalizedTextScale, R_TextWidth, R_TextHeight, R_DrawText: drawing.h
 #define gfx_funcs_R_ConsoleTextWidth         (*((R_ConsoleTextWidth_t*)0x0068a324))
 #define gfx_funcs_R_DrawConsoleText          (*((R_DrawConsoleText_t*)0x0068a328))
 #define gfx_funcs_R_AddCmdDrawTextWithCursor (*((R_AddCmdDrawTextWithCursor_t*)0x0068a32c))
@@ -1460,7 +1458,8 @@ static int32_t text_printStrlen(const char* text, int32_t* cells)
  * Channel 0 = console, 1 = game messages, 2 = bold game messages, 3 = subtitles, 4 = console only.
  * Returns the last color, so the caller can continue with it on the next line.
  */
-uint32_t CL_ConsolePrint_AddLine(const char* txt, int32_t channel, int32_t duration, int32_t messageWidth, uint32_t color)
+// 00404690    uint32_t CL_ConsolePrint_AddLine(char* txt @ eax, int32_t channel, int32_t duration, int32_t messageWidth, uint32_t color)
+uint32_t CL_ConsolePrint_AddLine(eax<const char*> txt, int32_t channel, int32_t duration, int32_t messageWidth, uint32_t color)
 {
     int32_t lineLimit = cl_consoleBufferSize;
     if (channel != 0 && channel != 4 && lineLimit > 78)
@@ -1690,17 +1689,6 @@ uint32_t CL_ConsolePrint_AddLine(const char* txt, int32_t channel, int32_t durat
     return color;
 }
 
-// 00404690    uint32_t CL_ConsolePrint_AddLine(char* txt @ eax, int32_t channel, int32_t duration, int32_t messageWidth, uint32_t color)
-uint32_t CL_ConsolePrint_AddLine_Win32(int32_t channel, int32_t duration, int32_t messageWidth, uint32_t color)
-{
-    char* txt;
-    ASM( movr, txt, "eax" );
-
-    return CL_ConsolePrint_AddLine(txt, channel, duration, messageWidth, color);
-}
-
-
-
 // ======================================================================================================
 // Killfeed
 // ======================================================================================================
@@ -1710,7 +1698,8 @@ uint32_t CL_ConsolePrint_AddLine_Win32(int32_t channel, int32_t duration, int32_
  * With color >= 0 the "^N" codes are stripped without being applied, so the name shows in the team
  * color (set by the cells in front of it).
  */
-void CL_AddDeathMessageText(const char* str, int32_t color)
+// 00405480    void CL_AddDeathMessageText(char* str @ eax, int32_t color)
+void CL_AddDeathMessageText(eax<const char*> str, int32_t color)
 {
     // CoD2x: player names are colored only on the scoreboard - also the double codes ("^^11" would leave
     // "^1" in the name) and the CoD2x codes are removed. Older servers: vanilla, only the "^N" codes are skipped below.
@@ -1743,15 +1732,6 @@ void CL_AddDeathMessageText(const char* str, int32_t color)
             ++p;
         }
     }
-}
-
-// 00405480    void CL_AddDeathMessageText(char* str @ eax, int32_t color)
-void CL_AddDeathMessageText_Win32(int32_t color)
-{
-    char* str;
-    ASM( movr, str, "eax" );
-
-    CL_AddDeathMessageText(str, color);
 }
 
 // Entity state of the obituary CG_Obituary is printing, read by CL_DeathMessagePrint
@@ -1925,39 +1905,26 @@ void CL_DeathMessagePrint(const char* attackerName, const float* attackerColor, 
 }
 
 // 00405530    void CL_DeathMessagePrint(char const* attackerName @ eax, float const* attackerColor, char const* victimName, float const* victimColor @ ebx, char const* iconName, float iconWidth, float iconHeight, float const* iconColor, bool horzFlipIcon)
-// horzFlipIcon is taken as int: GCC narrows a bool parameter into a local through eax before the registers are read
-void CL_DeathMessagePrint_Win32(const float* attackerColor, const char* victimName, const char* iconName, float iconWidth, float iconHeight, const float* iconColor, int32_t horzFlipIcon)
+// horzFlipIcon is taken as int: the engine sets only the low byte of the stack value
+void CL_DeathMessagePrint_Win32(eax<const char*> attackerName, const float* attackerColor, const char* victimName, ebx<const float*> victimColor, const char* iconName, float iconWidth, float iconHeight, const float* iconColor, int32_t horzFlipIcon)
 {
-    const char* attackerName;
-    const float* victimColor;
-    ASM( movr, attackerName, "eax" );
-    ASM( movr, victimColor, "ebx" );
-
     CL_DeathMessagePrint(attackerName, attackerColor, victimName, victimColor, iconName, iconWidth, iconHeight, iconColor, (horzFlipIcon & 0xff) != 0);
 }
 
 // 004e03f0    void CG_Obituary(struct entityState_s* ent @ eax)
 // Hooked in CG_EntityEvent, the entity state is kept for CL_DeathMessagePrint (weapon and extra killfeed icons).
-void CG_Obituary(const entityState_t* ent)
+void CG_Obituary(eax<const entityState_t*> ent)
 {
     // CoD2x: the entity state for CL_DeathMessagePrint
     text_obituaryState = ent;
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004e03f0, 0, EAX(ent));
+    call(0x004e03f0, ent);
 
     // CoD2x: the entity state for CL_DeathMessagePrint
     text_obituaryState = NULL;
     // CoD2x: End
-}
-
-void CG_Obituary_Win32()
-{
-    const entityState_t* ent;
-    ASM( movr, ent, "eax" );
-
-    CG_Obituary(ent);
 }
 
 
@@ -2076,7 +2043,8 @@ static int text_chatCodesWrite(const chatCodes_t* codes, char* out)
 /**
  * Adds a chat line to the chat messages on the HUD, wrapped into lines of 90 characters.
  */
-void CG_AddToTeamChat(const char* str)
+// 004d0e10    void CG_AddToTeamChat(char* str @ ecx)
+void CG_AddToTeamChat(ecx<const char*> str)
 {
     int32_t chatHeight = cg_chatHeightDvar->value.integer;
     if (!chatHeight || cg_chatSayFadeTimeDvar->value.integer <= 0) {
@@ -2104,7 +2072,7 @@ void CG_AddToTeamChat(const char* str)
     {
         if (len > 89) {
             if (lastSpace) {
-                str += lastSpace - p + 1;
+                str.value += lastSpace - p + 1;
                 p = lastSpace;
                 // CoD2x: the codes behind lastSpace are applied again when the text is read again
                 codes = lastSpaceCodes;
@@ -2148,7 +2116,7 @@ void CG_AddToTeamChat(const char* str)
         if (codeLen) {
             memcpy(p, str, codeLen);
             p += codeLen;
-            str += codeLen;
+            str.value += codeLen;
             text_chatCodesApply(&codes, code);
             continue;
         }
@@ -2169,7 +2137,7 @@ void CG_AddToTeamChat(const char* str)
         }
         memcpy(p, str, charLen);
         p += charLen;
-        str += charLen;
+        str.value += charLen;
         // CoD2x: End
         len++;
     }
@@ -2179,15 +2147,6 @@ void CG_AddToTeamChat(const char* str)
     cgs.chatRingWriteIndex++;
     if (cgs.chatRingWriteIndex - cgs.chatRingReadIndex > chatHeight)
         cgs.chatRingReadIndex = cgs.chatRingWriteIndex - chatHeight;
-}
-
-// 004d0e10    void CG_AddToTeamChat(char* str @ ecx)
-void CG_AddToTeamChat_Win32()
-{
-    char* str;
-    ASM( movr, str, "ecx" );
-
-    CG_AddToTeamChat(str);
 }
 
 // 004c7760    void CG_DrawChatMessages()
@@ -2338,7 +2297,7 @@ static const char* text_getHudName(const char* name, char* buffer, size_t size)
 // 0044a8d0    void I_CleanStr(char* string @ eax)
 // Hooked only in CG_DrawCrosshairNames, for the name of the player under the crosshair.
 // Vanilla I_CleanStr removes single "^1" codes, but a double "^^11" turns into "^1" and colors the name.
-void CG_DrawCrosshairNames_I_CleanStr(char* name)
+void CG_DrawCrosshairNames_I_CleanStr(eax<char*> name)
 {
     // CoD2x: all codes are removed, also the double ones and the CoD2x codes; the letters of other languages
     // and emoji are kept (vanilla removes every byte 0x80+)
@@ -2349,14 +2308,7 @@ void CG_DrawCrosshairNames_I_CleanStr(char* name)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0044a8d0, 0, EAX(name));
-}
-
-void CG_DrawCrosshairNames_I_CleanStr_Win32()
-{
-    char* name;
-    ASM( movr, name, "eax" );
-    CG_DrawCrosshairNames_I_CleanStr(name);
+    call(0x0044a8d0, name);
 }
 
 // "You killed %s" / "You were killed by %s" in the center of the screen, in CG_Obituary:
@@ -2375,19 +2327,11 @@ char* CG_Obituary_strncpy(char* dest, const char* name, size_t count)
 }
 
 // "Following" + name of the spectated player, in CG_DrawFollow (codes are not counted in the width the name is centered by)
-void CG_DrawFollow_UI_DrawText(const char* text, int len, fontHandle_t* font, float x, float y, horizontalAlign_e horzAlign, verticalAlign_e vertAlign, float scale, vec4_t color, textStyle_e style)
+// 005322c0    void UI_DrawText(char* text, int32_t len, void* font @ esi, float x, float y, int32_t horzAlign @ edi, int32_t vertAlign @ ebx, float scale, float* color, int32_t style)
+void CG_DrawFollow_UI_DrawText(const char* text, int len, esi<fontHandle_t*> font, float x, float y, edi<horizontalAlign_e> horzAlign, ebx<verticalAlign_e> vertAlign, float scale, vec4_t color, textStyle_e style)
 {
     char cleanName[64];
     UI_DrawText(text_getHudName(text, cleanName, sizeof(cleanName)), len, font, x, y, horzAlign, vertAlign, scale, color, style);
-}
-
-// 005322c0    void UI_DrawText(char* text, int32_t len, void* font @ esi, float x, float y, int32_t horzAlign @ edi, int32_t vertAlign @ ebx, float scale, float* color, int32_t style)
-void CG_DrawFollow_UI_DrawText_Win32(const char* text, int len, float x, float y, float scale, vec4_t color, textStyle_e style)
-{
-    fontHandle_t* font;     ASM( movr, font, "esi" );
-    horizontalAlign_e horzAlign; ASM( movr, horzAlign, "edi" );
-    verticalAlign_e vertAlign;   ASM( movr, vertAlign, "ebx" );
-    CG_DrawFollow_UI_DrawText(text, len, font, x, y, horzAlign, vertAlign, scale, color, style);
 }
 
 // "<old name> renamed to <new name>" game message: va("%s^7 %s %s", oldName, "renamed to", newName)
@@ -2484,7 +2428,7 @@ void text_init() {
     ui_textCodes = Dvar_RegisterBool("ui_textCodes", true, (enum dvarFlags_e)0);
 
     // Position and size of the game messages and killfeed, the offsets in 640x480 units
-    cg_gameMessageOffsetX = Dvar_RegisterFloat("cg_gameMessageOffsetX", 0.0f, -640.0f, 640.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    cg_gameMessageOffsetX = Dvar_RegisterFloat("cg_gameMessageOffsetX", 0.0f, -DRAWING_MAX_SCREEN_WIDTH, DRAWING_MAX_SCREEN_WIDTH, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     cg_gameMessageOffsetY = Dvar_RegisterFloat("cg_gameMessageOffsetY", 0.0f, -480.0f, 480.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     cg_gameMessageScale = Dvar_RegisterFloat("cg_gameMessageScale", 1.0f, 0.5f, 3.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
@@ -2492,8 +2436,9 @@ void text_init() {
     Dvar_RegisterFloat("con_gamemessagetime", 5.0f, 0.0f, FLT_MAX, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
     // Chat position and time: the cvars of cgame (CG_RegisterDvars), registered like there already at the game start - the
-    // sliders of the options menu (HUD) and its preview work with them also out of a match
-    Dvar_RegisterVec2("cg_hudChatPosition", 5.0f, 150.0f, 0.0f, 640.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    // sliders of the options menu (HUD) and its preview work with them also out of a match. The maximum of cgame is 640, which is
+    // not the right side of a wide screen; the registration of cgame keeps our limits.
+    Dvar_RegisterVec2("cg_hudChatPosition", 5.0f, 150.0f, 0.0f, DRAWING_MAX_SCREEN_WIDTH, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     Dvar_RegisterInt("cg_chatTime", 12000, 0, 60000, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 }
 
@@ -2505,40 +2450,40 @@ void text_patch() {
     patch_call(0x00531a52, (unsigned int)text_fontRegisterSizeDvar); // UI_RegisterDvars - ui_bigFont
     patch_call(0x00531a72, (unsigned int)text_fontRegisterSizeDvar); // UI_RegisterDvars - ui_extraBigFont
     // Console, game messages and subtitles
-    patch_call(0x004020b3, (unsigned int)CL_ConsolePrint_AddLine_Win32);
-    patch_call(0x00405007, (unsigned int)CL_ConsolePrint_AddLine_Win32); // CL_ConsolePrint
-    patch_call(0x0040503d, (unsigned int)CL_ConsolePrint_AddLine_Win32); // CL_ConsolePrint
-    patch_call(0x0040519c, (unsigned int)CL_ConsolePrint_AddLine_Win32); // PbMsgToScreen
-    patch_call(0x004051cd, (unsigned int)CL_ConsolePrint_AddLine_Win32); // PbMsgToScreen
-    patch_call(0x00405248, (unsigned int)CL_ConsolePrint_AddLine_Win32); // CL_ConsoleFixPosition
-    patch_call(0x004bf71b, (unsigned int)CL_ConsolePrint_AddLine_Win32);
-    patch_call(0x004bf745, (unsigned int)CL_ConsolePrint_AddLine_Win32);
-    patch_call(0x004bf83b, (unsigned int)CL_ConsolePrint_AddLine_Win32);
-    patch_call(0x004bf865, (unsigned int)CL_ConsolePrint_AddLine_Win32);
+    patch_call<CL_ConsolePrint_AddLine>(0x004020b3);
+    patch_call<CL_ConsolePrint_AddLine>(0x00405007); // CL_ConsolePrint
+    patch_call<CL_ConsolePrint_AddLine>(0x0040503d); // CL_ConsolePrint
+    patch_call<CL_ConsolePrint_AddLine>(0x0040519c); // PbMsgToScreen
+    patch_call<CL_ConsolePrint_AddLine>(0x004051cd); // PbMsgToScreen
+    patch_call<CL_ConsolePrint_AddLine>(0x00405248); // CL_ConsoleFixPosition
+    patch_call<CL_ConsolePrint_AddLine>(0x004bf71b);
+    patch_call<CL_ConsolePrint_AddLine>(0x004bf745);
+    patch_call<CL_ConsolePrint_AddLine>(0x004bf83b);
+    patch_call<CL_ConsolePrint_AddLine>(0x004bf865);
 
     // Killfeed names
-    patch_call(0x004055cb, (unsigned int)CL_AddDeathMessageText_Win32); // CL_DeathMessagePrint
-    patch_call(0x004055da, (unsigned int)CL_AddDeathMessageText_Win32); // CL_DeathMessagePrint
-    patch_call(0x004056d4, (unsigned int)CL_AddDeathMessageText_Win32); // CL_DeathMessagePrint
-    patch_call(0x00405726, (unsigned int)CL_AddDeathMessageText_Win32); // CL_DeathMessagePrint
+    patch_call<CL_AddDeathMessageText>(0x004055cb); // CL_DeathMessagePrint
+    patch_call<CL_AddDeathMessageText>(0x004055da); // CL_DeathMessagePrint
+    patch_call<CL_AddDeathMessageText>(0x004056d4); // CL_DeathMessagePrint
+    patch_call<CL_AddDeathMessageText>(0x00405726); // CL_DeathMessagePrint
 
     // Killfeed icons, game messages position and size
-    patch_call(0x004e1919, (unsigned int)CG_Obituary_Win32); // CG_EntityEvent
-    patch_call(0x004e0778, (unsigned int)CL_DeathMessagePrint_Win32); // CG_Obituary
+    patch_call<CG_Obituary>(0x004e1919); // CG_EntityEvent
+    patch_call<CL_DeathMessagePrint_Win32>(0x004e0778); // CG_Obituary
     patch_call(0x004cbe01, (unsigned int)CG_DrawGameMessages); // CG_Draw2D
 
     // Chat
-    patch_jump(0x004d0e10, (unsigned int)CG_AddToTeamChat_Win32);
+    patch_jump<CG_AddToTeamChat>(0x004d0e10);
     patch_jump(0x004c7760, (unsigned int)CG_DrawChatMessages);
     patch_call(0x004d1cbf, (unsigned int)CG_ServerCommand_SEH_LocalizeTextMessage); // CG_ServerCommand
     patch_call(0x004d1d1c, (unsigned int)CG_ServerCommand_SEH_LocalizeTextMessage); // CG_ServerCommand
 
     // Player names without codes - they are colored only on the scoreboard
-    patch_call(0x004c9891, (unsigned int)CG_DrawCrosshairNames_I_CleanStr_Win32); // CG_DrawCrosshairNames
+    patch_call<CG_DrawCrosshairNames_I_CleanStr>(0x004c9891); // CG_DrawCrosshairNames
     patch_call(0x004e06d1, (unsigned int)CG_Obituary_va); // CG_Obituary - "You killed" teammate
     patch_call(0x004e070a, (unsigned int)CG_Obituary_va); // CG_Obituary - "You were killed by" teammate
     patch_call(0x004e071e, (unsigned int)CG_Obituary_va); // CG_Obituary - "You killed" / "You were killed by"
     patch_call(0x004e0670, (unsigned int)CG_Obituary_strncpy); // CG_Obituary - killer name for "Fragged by"
-    patch_call(0x004cbc23, (unsigned int)CG_DrawFollow_UI_DrawText_Win32); // CG_DrawFollow - name
+    patch_call<CG_DrawFollow_UI_DrawText>(0x004cbc23); // CG_DrawFollow - name
     patch_call(0x004df827, (unsigned int)CG_PlayerRenamed_va); // "renamed to" message
 }

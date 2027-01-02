@@ -282,8 +282,12 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
         }
 
         case DLL_PROCESS_DETACH:
-            // A kernel trace of a lagometer recording keeps running in Windows when it is not stopped
-            system_trace_stop();
+            // A kernel trace of a lagometer recording keeps running in Windows when it is not stopped. Only when the DLL is
+            // unloaded: at the end of the process (lpReserved is set) the DLLs loaded after this one are shut down already and
+            // stopping the trace calls into them (list of the network adapters -> crash in dhcpcsvc6.dll, its heap is gone).
+            // Then it was stopped before (hook_ExitProcess); one left by a killed game is stopped at the next start (system_trace_init)
+            if (lpReserved == NULL)
+                system_trace_stop();
             break;
     }
     return TRUE;

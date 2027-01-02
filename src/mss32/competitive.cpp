@@ -25,7 +25,7 @@ void competitive_cmd_wait() {
         Com_Printf("Wait command is disabled by the server via competitive settings.\n");
         return;
     }
-    ASM_CALL(RETURN_VOID, 0x00420a80);
+    call(0x00420a80);
 }
 
 /** Called every frame on frame start. */

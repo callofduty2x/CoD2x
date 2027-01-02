@@ -43,9 +43,6 @@
 #include "shared.h"
 #include "charset.h"
 #include "chat.h"
-#include "config_editor.h"
-#include "custom_binds.h"
-#include "demo_browser.h"
 #include "drawing.h"
 #include "language.h"
 #include "menu_helper.h"
@@ -54,7 +51,6 @@
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_menu.h"
 
-#define FEEDER_SERVERS              2       // feeder of the list (ui/menudef.h)
 #define COLUMN_HOSTNAME             2       // columns of the list
 #define COLUMN_MAP                  3
 #define COLUMN_PLAYERS              4
@@ -80,9 +76,6 @@ static std::unordered_map<uint64_t, serverDetails_t> server_browser_details;
 
 // The numbers of players changed after the servers were put into the list
 static bool server_browser_playersChanged = false;
-
-// The list box being drawn (Item_ListBox_Paint), else NULL
-static itemDef_t* server_browser_listBox = NULL;
 
 
 
@@ -195,12 +188,12 @@ static void CL_ServerStatusResponse(netaddr_s from, msg_t* msg)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004b4af0, 6, PUSH_STRUCT(from, 5), PUSH(msg));
+    call(0x004b4af0, from, msg);
 }
 
 
 // 004154e0    int32_t LAN_CompareServers(int32_t s1 @ eax, int32_t sortKey @ ecx, int32_t source @ edx, int32_t sortDir, int32_t s2)
-static int LAN_CompareServers(int s1, int sortKey, int source, int sortDir, int s2)
+static int LAN_CompareServers(eax<int> s1, ecx<int> sortKey, edx<int> source, int sortDir, int s2)
 {
     // CoD2x: by the number of players, then bots, then the ping
     if (sortKey == COLUMN_PLAYERS) {
@@ -220,21 +213,7 @@ static int LAN_CompareServers(int s1, int sortKey, int source, int sortDir, int 
     // CoD2x: End
 
     // Call the original function
-    int ret;
-    ASM_CALL(RETURN(ret), 0x004154e0, 2, EAX(s1), ECX(sortKey), EDX(source), PUSH(sortDir), PUSH(s2));
-    return ret;
-}
-
-static int LAN_CompareServers_Win32(int sortDir, int s2)
-{
-    int s1;
-    int sortKey;
-    int source;
-    ASM( movr, s1, "eax" );
-    ASM( movr, sortKey, "ecx" );
-    ASM( movr, source, "edx" );
-
-    return LAN_CompareServers(s1, sortKey, source, sortDir, s2);
+    return call<int>(0x004154e0, s1, sortKey, source, sortDir, s2);
 }
 
 /** Sorts the displayed servers, the same server stays selected. Called when the numbers of players changed and instead of
@@ -332,64 +311,37 @@ static std::string server_browser_getDisplayName(const serverInfo_t* server)
 }
 
 
-// 00540d40    void Item_ListBox_Paint(void* dc, void* item)
-static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
+/** Called before the list of the servers is drawn: the servers told their players after they were sorted by them. */
+void server_browser_listPaintBegin()
 {
-    // CoD2x: the servers told their players after they were sorted by them
     static int sortTime = 0;
-    if (server_browser_playersChanged && item->special == FEEDER_SERVERS && com_frameTime - sortTime > 500) {
+    if (server_browser_playersChanged && com_frameTime - sortTime > 500) {
         server_browser_playersChanged = false;
         sortTime = com_frameTime;
         server_browser_sort();
     }
-
-    // UI_FeederItemText needs the width of the column and the font
-    server_browser_listBox = item;
-    // CoD2x: End
-
-    // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00540d40, 2, PUSH(dc), PUSH(item));
-
-    // CoD2x: UI_FeederItemText needs the width of the column and the font
-    server_browser_listBox = NULL;
-    text_setLiteral(false); // set for the last drawn text of the list of demos
-
-    // The selected server moved to another row: the original function moves the highlighted row and scrolls the list with
-    // it (sub_537a60), but not when the row is scrolled out of the view
-    if (item->special == FEEDER_SERVERS && ui_currentServer >= 0)
-        item->cursorPos = ui_currentServer;
-    // CoD2x: End
 }
 
-// 00537600    char* UI_FeederItemText(int32_t column @ eax, int32_t index @ ecx, float feederID, void** handle)
-static const char* UI_FeederItemText(int column, int index, float feederID, void** handle)
+/**
+ * Called after the list of the servers was drawn. The selected server moved to another row: the game moves the highlighted
+ * row and scrolls the list with it (sub_537a60), but not when the row is scrolled out of the view.
+ */
+void server_browser_listPaintEnd(itemDef_t* list)
 {
-    // CoD2x: the list of demos
-    if (feederID == FEEDER_DEMOS) {
-        *handle = NULL;
-        return demo_browser_itemText(server_browser_listBox, column, index);
-    }
-    // The list of the custom binds
-    if (feederID == FEEDER_CUSTOM_BINDS) {
-        *handle = NULL;
-        return custom_binds_itemText(server_browser_listBox, column, index);
-    }
-    // The lines of the config
-    if (feederID == FEEDER_CONFIG) {
-        *handle = NULL;
-        return config_editor_itemText(server_browser_listBox, column, index);
-    }
-    // CoD2x: End
+    if (ui_currentServer >= 0)
+        list->cursorPos = ui_currentServer;
+}
 
-    // Call the original function
-    const char* text;
-    ASM_CALL(RETURN(text), 0x00537600, 2, EAX(column), ECX(index), PUSH(feederID), PUSH(handle));
-
-    // CoD2x: the whole name of the server, texts cut to the width of the column, the bots are not counted as players
-    if (feederID != FEEDER_SERVERS || index < 0 || index >= ui_numDisplayServers || !server_browser_listBox)
+/**
+ * Text of a column of the list of the servers, text is the one of the game: the whole name of the server, texts cut to the
+ * width of the column, the bots are not counted as players.
+ */
+const char* server_browser_itemText(const itemDef_t* list, int column, int index, const char* text)
+{
+    if (index < 0 || index >= ui_numDisplayServers)
         return text;
     const serverInfo_t* server = LAN_GetServerPtr(ui_displayServers[index], ui_netSource->value.integer);
-    const listBoxDef_t* listBox = (const listBoxDef_t*)server_browser_listBox->listBoxData;
+    const listBoxDef_t* listBox = (const listBoxDef_t*)list->listBoxData;
     if (!server || !listBox || column >= listBox->numColumns)
         return text;
 
@@ -408,22 +360,11 @@ static const char* UI_FeederItemText(int column, int index, float feederID, void
         static std::string name; // drawn after the return
         // Without a ping the list shows the address
         name = column == COLUMN_HOSTNAME && server->ping > 0 ? server_browser_getDisplayName(server) : text;
-        menu_helper_fitColumn(name, server_browser_listBox, column);
+        menu_helper_fitColumn(name, list, column);
         return name.c_str();
     }
-    // CoD2x: End
 
     return text;
-}
-
-static const char* UI_FeederItemText_Win32(float feederID, void** handle)
-{
-    int column;
-    int index;
-    ASM( movr, column, "eax" );
-    ASM( movr, index, "ecx" );
-
-    return UI_FeederItemText(column, index, feederID, handle);
 }
 
 
@@ -488,7 +429,7 @@ static void UI_BinaryServerInsertion(int num)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x005364f0, 1, PUSH(num));
+    call(0x005364f0, num);
 }
 
 
@@ -539,9 +480,7 @@ void server_browser_patch()
 {
     patch_call(0x00536a85, (unsigned int)UI_BinaryServerInsertion); // UI_BuildServerDisplayList
     patch_call(0x0040ed27, (unsigned int)CL_ServerStatusResponse);  // CL_ConnectionlessPacket
-    patch_call(0x00533e53, (unsigned int)LAN_CompareServers_Win32); // sub_533e30, comparison of the sort
-    patch_call(0x00536529, (unsigned int)LAN_CompareServers_Win32); // UI_BinaryServerInsertion
+    patch_call<LAN_CompareServers>(0x00533e53); // sub_533e30, comparison of the sort
+    patch_call<LAN_CompareServers>(0x00536529); // UI_BinaryServerInsertion
     patch_call(0x00536752, (unsigned int)server_browser_sort);      // UI_BuildServerDisplayList - qsort (sub_57ac90)
-    patch_call(0x0054200f, (unsigned int)Item_ListBox_Paint);       // Item_Paint (sub_541940)
-    patch_call(0x00541304, (unsigned int)UI_FeederItemText_Win32);  // Item_ListBox_Paint - a list with columns
 }

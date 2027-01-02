@@ -33,7 +33,7 @@
 //   OPTIONS_ENUM(y, text, dvar, enumDvar, description)
 //       a value of the list of an enum dvar (dvarEnumList, r_mode)
 //   OPTIONS_SLIDER(y, text, dvar, default, min, max, description)
-//       a slider with its value
+//       a slider with its value, a click on the value types an exact number
 //   OPTIONS_COLOR(y, text, dvar, description)
 //       a color box (ownerdraw 503), a click opens the color picker
 //   OPTIONS_COLOR_DEFAULT_EX(y, text, dvar, description, color, extra)
@@ -277,22 +277,24 @@
 	OPTIONS_SECTION_BUTTON(84, 80, 40, "@MENU_PLAYER_NAME", options_game_name, "options_game_name") \
 	OPTIONS_SECTION_BUTTON(168, 80, 40, "Config", options_game_config, "options_game_config")
 
-// The widths are from the longest texts: Look in Polish, Move and Interact in Russian
+// The widths are from the longest texts: Move and Interact in Russian
 #define OPTIONS_TABS_CONTROLS \
-	OPTIONS_SECTION_BUTTON(0, 64, 32, "@MENU_LOOK", options_controls_look, "options_controls_look") \
+	OPTIONS_SECTION_BUTTON(0, 64, 32, "@COD2X_LOOK_MOUSE", options_controls_look, "options_controls_look") \
 	OPTIONS_SECTION_BUTTON(67, 66, 33, "@MENU_MOVE", options_controls_move, "options_controls_move") \
 	OPTIONS_SECTION_BUTTON(136, 54, 27, "@MENU_SHOOT", options_controls_shoot, "options_controls_shoot") \
 	OPTIONS_SECTION_BUTTON(193, 74, 37, "@MENU_INTERACT", options_controls_interact, "options_controls_interact") \
 	OPTIONS_SECTION_BUTTON(270, 48, 24, "@COD2X_BINDS_TAB", options_controls_custom, "options_controls_custom")
 
-// X-ray has five pages (general, match, public, spectator, demo - cod2x_options_interface.menu): the button opens the one of the
-// players that is used now (ui_matchActive: a match runs on the server)
+// X-ray has five pages (general, match, public, spectator, demo - cod2x_options_interface.menu): the button opens the one
+// whose settings are used now (ui_xrayUsed, xray.cpp), In Public when none is (the main menu)
 #define OPTIONS_TABS_INTERFACE \
 	OPTIONS_SECTION_BUTTON(0, 70, 35, "HUD", options_interface_hud, "options_interface_hud") \
 	OPTIONS_SECTION_BUTTON(74, 70, 35, "@COD2X_LAYOUT", options_interface_layout, "options_interface_layout") \
 	OPTIONS_SECTION_BUTTON(148, 70, 35, "@COD2X_COLORS", options_interface_colors, "options_interface_colors") \
-	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates, play "mouse_over";, dvarTest "ui_matchActive" hideDvar { "1" }) \
-	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates_match, play "mouse_over";, dvarTest "ui_matchActive" showDvar { "1" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates, play "mouse_over";, dvarTest "ui_xrayUsed" showDvar { "public"; "none" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates_match, play "mouse_over";, dvarTest "ui_xrayUsed" showDvar { "match" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates_spectator, play "mouse_over";, dvarTest "ui_xrayUsed" showDvar { "spectator" }) \
+	OPTIONS_SECTION_LINK(222, 0, 70, 35, "@COD2X_XRAY", options_interface_teammates_demo, play "mouse_over";, dvarTest "ui_xrayUsed" showDvar { "demo" }) \
 	OPTIONS_SECTION_LIT(222, 0, 70, 35, "@COD2X_XRAY", "options_interface_teammates"; "options_interface_teammates_match"; "options_interface_teammates_settings"; "options_interface_teammates_spectator"; "options_interface_teammates_demo")
 
 #define OPTIONS_TABS_GRAPHICS \
@@ -542,7 +544,8 @@
 	OPTIONS_ROW_HOVER(pY, 345, pName, pDescription, pExtra)
 
 // A slider: its item covers only the bar - the engine sets the value from the place of a click anywhere in the item, a
-// click on the label or next to the bar would change it
+// click on the label or next to the bar would change it. The value next to it can be typed: a click on it edits the number
+// (editfield_number.cpp, by the name options_slider_value), also out of pMin - pMax when the cvar allows it.
 #define OPTIONS_SLIDER_EX(pY, pText, pDvar, pDefault, pMin, pMax, pDescription, pExtra) \
 	OPTIONS_LABEL(pY, pText, pExtra) \
 	OPTIONS_LABEL_HOVER(pY, pDvar, pDescription, pExtra) \
@@ -571,8 +574,8 @@
 		OPTIONS_ROW_STYLE \
 		textalign ITEM_ALIGN_RIGHT \
 		textalignx 0 \
+		mouseEnter { OPTIONS_HOVER_SCRIPT(pDescription, pDvar, "") } \
 		pExtra \
-		decoration \
 	}
 #define OPTIONS_SLIDER(pY, pText, pDvar, pDefault, pMin, pMax, pDescription) \
 	OPTIONS_SLIDER_EX(pY, pText, pDvar, pDefault, pMin, pMax, pDescription, OPTIONS_NO_KEYWORDS)

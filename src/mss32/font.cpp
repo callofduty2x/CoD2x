@@ -189,7 +189,7 @@ const font_t* font_getUnicode()
 // Registers the fonts of the main menu (assetGlobalDef font, smallFont, bigFont, extraBigFont, boldFont, consoleFont).
 // fontName is the font name ("normalFont", "smallFont", ...), defaultPath the path from the menu.
 // 00545740    Font_s* RegisterFontHack(char* fontName @ ecx, char* defaultPath, int32_t imageTrack)
-static fontHandle_t* RegisterFontHack(const char* fontName, const char* defaultPath, int imageTrack)
+static fontHandle_t* RegisterFontHack(ecx<const char*> fontName, const char* defaultPath, int imageTrack)
 {
     char path[256];
 
@@ -210,14 +210,6 @@ static fontHandle_t* RegisterFontHack(const char* fontName, const char* defaultP
     // CoD2x: End
 
     return gfx_funcs_R_RegisterFont(path, imageTrack);
-}
-
-static fontHandle_t* RegisterFontHack_Win32(const char* defaultPath, int imageTrack)
-{
-    const char* fontName;
-    ASM( movr, fontName, "ecx" );
-
-    return RegisterFontHack(fontName, defaultPath, imageTrack);
 }
 
 // Console font in CL_InitRenderer: "fonts/<language>/consoleFont" or "fonts/consoleFont".
@@ -262,12 +254,12 @@ void font_init() {
 /** Called before the entry point is called. Used to patch the memory. */
 void font_patch() {
     // Fonts of the main menu
-    patch_call(0x005458ef, (unsigned int)RegisterFontHack_Win32); // Asset_Parse - font
-    patch_call(0x0054596b, (unsigned int)RegisterFontHack_Win32); // Asset_Parse - smallFont
-    patch_call(0x005459d6, (unsigned int)RegisterFontHack_Win32); // Asset_Parse - bigFont
-    patch_call(0x00545a41, (unsigned int)RegisterFontHack_Win32); // Asset_Parse - extraBigFont
-    patch_call(0x00545aac, (unsigned int)RegisterFontHack_Win32); // Asset_Parse - boldFont
-    patch_call(0x00545b17, (unsigned int)RegisterFontHack_Win32); // Asset_Parse - consoleFont
+    patch_call<RegisterFontHack>(0x005458ef); // Asset_Parse - font
+    patch_call<RegisterFontHack>(0x0054596b); // Asset_Parse - smallFont
+    patch_call<RegisterFontHack>(0x005459d6); // Asset_Parse - bigFont
+    patch_call<RegisterFontHack>(0x00545a41); // Asset_Parse - extraBigFont
+    patch_call<RegisterFontHack>(0x00545aac); // Asset_Parse - boldFont
+    patch_call<RegisterFontHack>(0x00545b17); // Asset_Parse - consoleFont
 
     // Console font: "call dword [gfx_funcs.R_RegisterFont]" (6 bytes) -> "call R_RegisterFont; nop"
     patch_call(0x0040faea, (unsigned int)R_RegisterFont); // CL_InitRenderer

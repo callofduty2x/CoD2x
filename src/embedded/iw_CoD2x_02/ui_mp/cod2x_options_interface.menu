@@ -28,23 +28,25 @@ OPTIONS_SECTION_END
 // The test is "disabled while off": a cvar of cgame is missing until the first match.
 // The FPS counter, the compass, the game messages (iprintln and the killfeed) and the chat (the two numbers of
 // cg_hudChatPosition as "cg_hudChatPosition[0]" / "[1]", cg_chatTime in seconds as "cg_chatTime/1000" - menu_dvar.cpp)
+// The ranges reach all the edges of a 16:9 screen, the widest one of the game: it is 480 units high and 853 wide (4:3: 640, 16:10: 768).
+// The FPS counter is placed from the right edge (640), the others from the left one (0). On 4:3 an end is out of the screen.
 OPTIONS_SECTION(options_interface_layout, interface, "1")
 	OPTIONS_TABS_INTERFACE
 	OPTIONS_HEADING(0, "@COD2X_FPS_COUNTER")
 	OPTIONS_SLIDER_DIM_NOT(22, "@COD2X_FPS_SIZE", "cg_drawFPSScale", 1, 0.25, 4, "@COD2X_DESCRIPTION_FPS_SIZE", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
-	OPTIONS_SLIDER_DIM_NOT(37, "@COD2X_FPS_POSITION_X", "cg_drawFPSPositionX", 640, 0, 640, "@COD2X_DESCRIPTION_FPS_POSITION", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
+	OPTIONS_SLIDER_DIM_NOT(37, "@COD2X_FPS_POSITION_X", "cg_drawFPSPositionX", 640, -210, 640, "@COD2X_DESCRIPTION_FPS_POSITION", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
 	OPTIONS_SLIDER_DIM_NOT(52, "@COD2X_FPS_POSITION_Y", "cg_drawFPSPositionY", 0, 0, 480, "@COD2X_DESCRIPTION_FPS_POSITION", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
 	OPTIONS_HEADING(67, "@COD2X_COMPASS")
 	OPTIONS_SLIDER_DIM_NOT(89, "@COD2X_COMPASS_SIZE", "cg_hudCompassSize", 1, 0.5, 2, "@COD2X_DESCRIPTION_COMPASS_SIZE", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
-	OPTIONS_SLIDER_DIM_NOT(104, "@COD2X_COMPASS_OFFSET_X", "cg_hudCompassOffsetX", 0, -50, 500, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
-	OPTIONS_SLIDER_DIM_NOT(119, "@COD2X_COMPASS_OFFSET_Y", "cg_hudCompassOffsetY", 0, -350, 50, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
+	OPTIONS_SLIDER_DIM_NOT(104, "@COD2X_COMPASS_OFFSET_X", "cg_hudCompassOffsetX", 0, -50, 800, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
+	OPTIONS_SLIDER_DIM_NOT(119, "@COD2X_COMPASS_OFFSET_Y", "cg_hudCompassOffsetY", 0, -430, 50, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
 	OPTIONS_HEADING(134, "@COD2X_GAME_MESSAGES")
 	OPTIONS_SLIDER(156, "@COD2X_GAME_MESSAGE_SIZE", "cg_gameMessageScale", 1, 0.5, 3, "@COD2X_DESCRIPTION_GAME_MESSAGE_SIZE")
-	OPTIONS_SLIDER(171, "@COD2X_GAME_MESSAGE_OFFSET_X", "cg_gameMessageOffsetX", 0, 0, 400, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
-	OPTIONS_SLIDER(186, "@COD2X_GAME_MESSAGE_OFFSET_Y", "cg_gameMessageOffsetY", 0, -240, 240, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
+	OPTIONS_SLIDER(171, "@COD2X_GAME_MESSAGE_OFFSET_X", "cg_gameMessageOffsetX", 0, 0, 800, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
+	OPTIONS_SLIDER(186, "@COD2X_GAME_MESSAGE_OFFSET_Y", "cg_gameMessageOffsetY", 0, -420, 280, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
 	OPTIONS_SLIDER(201, "@COD2X_GAME_MESSAGE_TIME", "con_gamemessagetime", 5, 1, 15, "@COD2X_DESCRIPTION_GAME_MESSAGE_TIME")
 	OPTIONS_HEADING(216, "@MENU_CHAT")
-	OPTIONS_SLIDER(238, "@COD2X_CHAT_POSITION_X", "cg_hudChatPosition[0]", 5, 0, 400, "@COD2X_DESCRIPTION_CHAT_POSITION")
+	OPTIONS_SLIDER(238, "@COD2X_CHAT_POSITION_X", "cg_hudChatPosition[0]", 5, 0, 800, "@COD2X_DESCRIPTION_CHAT_POSITION")
 	OPTIONS_SLIDER(253, "@COD2X_CHAT_POSITION_Y", "cg_hudChatPosition[1]", 150, 20, 480, "@COD2X_DESCRIPTION_CHAT_POSITION")
 	OPTIONS_SLIDER(268, "@COD2X_CHAT_TIME", "cg_chatTime/1000", 12, 1, 30, "@COD2X_DESCRIPTION_CHAT_TIME")
 OPTIONS_SECTION_END
@@ -122,12 +124,63 @@ OPTIONS_SECTION_END
 	OPTIONS_SECTION_LINK(pX, 30, pWidth, pCenter, pText, pName, play "mouse_over"; setdvar ui_options_description pDescription; setdvar ui_options_cvar ""; setdvar ui_options_reason "";, OPTIONS_NO_KEYWORDS) \
 	OPTIONS_SECTION_LIT(pX, 30, pWidth, pCenter, pText, pNameString)
 
+// The mark of the settings the game uses now (ui_xrayUsed, xray.cpp): a green dot in the middle of the bottom border of the
+// button of their page, and what it means under the rows of every page. Nothing in the main menu and on a server without x-ray.
+// The circle is the middle half of its picture, so the rect is 2x bigger than the dot; pX is the center of the button - 4.
+#define OPTIONS_TEAMMATES_USED_COLOR .4 .9 .3 1
+#define OPTIONS_TEAMMATES_USED(pX, pUsed) \
+	itemDef \
+	{ \
+		name options_teammates_used \
+		rect pX 42 8 8 0 0 \
+		origin OPTIONS_TABS_ORIGIN \
+		style WINDOW_STYLE_SHADER \
+		background "radar_player_circle" \
+		forecolor OPTIONS_TEAMMATES_USED_COLOR \
+		visible 1 \
+		dvarTest "ui_xrayUsed" \
+		showDvar { pUsed } \
+		decoration \
+	}
+#define OPTIONS_TEAMMATES_USED_NOTE(pY) \
+	itemDef \
+	{ \
+		name options_teammates_used_dot \
+		rect 0 pY 8 8 0 0 \
+		origin 48 38 \
+		style WINDOW_STYLE_SHADER \
+		background "radar_player_circle" \
+		forecolor OPTIONS_TEAMMATES_USED_COLOR \
+		visible 1 \
+		dvarTest "ui_xrayUsed" \
+		hideDvar { "none" } \
+		decoration \
+	} \
+	itemDef \
+	{ \
+		name options_teammates_used_text \
+		type ITEM_TYPE_TEXT \
+		text "@COD2X_XRAY_USED_NOW" \
+		rect 0 pY 300 13 0 0 \
+		OPTIONS_ROW_STYLE \
+		textalignx 8 \
+		textscale OPTIONS_NOTE_SCALE \
+		forecolor .75 .75 .75 1 \
+		dvarTest "ui_xrayUsed" \
+		hideDvar { "none" } \
+		decoration \
+	}
+
 #define OPTIONS_TEAMMATES_PAGES \
 	OPTIONS_TEAMMATES_PAGE(10, 50, 25, "@COD2X_GENERAL", options_interface_teammates_settings, "options_interface_teammates_settings", "@COD2X_DESCRIPTION_TEAMMATES_SETTINGS") \
 	OPTIONS_TEAMMATES_PAGE(64, 58, 29, "@COD2X_IN_MATCH", options_interface_teammates_match, "options_interface_teammates_match", "@COD2X_DESCRIPTION_TEAMMATES_MATCH") \
 	OPTIONS_TEAMMATES_PAGE(126, 62, 31, "@COD2X_IN_PUBLIC", options_interface_teammates, "options_interface_teammates", "@COD2X_DESCRIPTION_TEAMMATES_NORMAL") \
 	OPTIONS_TEAMMATES_PAGE(192, 80, 40, "@COD2X_IN_SPECTATOR", options_interface_teammates_spectator, "options_interface_teammates_spectator", "@COD2X_DESCRIPTION_TEAMMATES_SPECTATOR") \
-	OPTIONS_TEAMMATES_PAGE(276, 50, 25, "@COD2X_IN_DEMO", options_interface_teammates_demo, "options_interface_teammates_demo", "@COD2X_DESCRIPTION_TEAMMATES_DEMO")
+	OPTIONS_TEAMMATES_PAGE(276, 50, 25, "@COD2X_IN_DEMO", options_interface_teammates_demo, "options_interface_teammates_demo", "@COD2X_DESCRIPTION_TEAMMATES_DEMO") \
+	OPTIONS_TEAMMATES_USED(89, "match") \
+	OPTIONS_TEAMMATES_USED(153, "public") \
+	OPTIONS_TEAMMATES_USED(228, "spectator") \
+	OPTIONS_TEAMMATES_USED(297, "demo")
 
 // The rows of the page of a kind of server (Match, Public), the arguments are its cvars
 #define OPTIONS_TEAMMATES_ROWS(pAliveNation, pAliveName, pAliveIcon, pAliveWeapon, pXray, pXrayVisible, pDeadNation, pDeadName, pDeadIcon, pDeadWeapon) \
@@ -145,7 +198,8 @@ OPTIONS_SECTION_END
 	OPTIONS_LIST(154, "@COD2X_NATION_ICON", pDeadNation, "@COD2X_DESCRIPTION_HEAD_NATION_ICON", OPTIONS_LIST_HEAD_INFO) \
 	OPTIONS_LIST(169, "@MENU_PLAYER_NAME", pDeadName, "@COD2X_DESCRIPTION_HEAD_NAME", OPTIONS_LIST_HEAD_INFO) \
 	OPTIONS_LIST(184, "@COD2X_WEAPON_ICON", pDeadIcon, "@COD2X_DESCRIPTION_HEAD_WEAPON_ICON", OPTIONS_LIST_HEAD_INFO) \
-	OPTIONS_LIST(199, "@COD2X_WEAPON_NAME", pDeadWeapon, "@COD2X_DESCRIPTION_HEAD_WEAPON_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(199, "@COD2X_WEAPON_NAME", pDeadWeapon, "@COD2X_DESCRIPTION_HEAD_WEAPON_NAME", OPTIONS_LIST_HEAD_INFO) \
+	OPTIONS_TEAMMATES_USED_NOTE(224)
 
 // General: the same on every page. The x-ray colors: empty = the team color (the one of the server or the own one of Colors).
 // The preview shows the glow with the whole head info.
@@ -159,6 +213,7 @@ OPTIONS_SECTION(options_interface_teammates_settings, interface, "5")
 	OPTIONS_SLIDER(94, "@COD2X_NAME_SIZE", "cg_headNameScale", 1, 0.3, 3, "@COD2X_DESCRIPTION_HEAD_NAME_SIZE")
 	OPTIONS_SLIDER(109, "@COD2X_WEAPON_ICON_SIZE", "cg_headWeaponIconScale", 1, 0, 3, "@COD2X_DESCRIPTION_HEAD_WEAPON_ICON_SIZE")
 	OPTIONS_SLIDER(124, "@COD2X_HEAD_ICONS_SIZE", "cg_headIconScale", 1, 0, 3, "@COD2X_DESCRIPTION_HEAD_ICON_SIZE")
+	OPTIONS_TEAMMATES_USED_NOTE(149)
 OPTIONS_SECTION_END
 
 // In Spectator, In Demo: all the players of both teams, saved like the other pages. The same rows, the arguments are the cvars.
@@ -169,7 +224,8 @@ OPTIONS_SECTION_END
 	OPTIONS_LIST(54, "@COD2X_NATION_ICON", pNation, "@COD2X_DESCRIPTION_HEAD_NATION_ICON", OPTIONS_LIST_HEAD_INFO) \
 	OPTIONS_LIST(69, "@MENU_PLAYER_NAME", pName, "@COD2X_DESCRIPTION_HEAD_NAME", OPTIONS_LIST_HEAD_INFO) \
 	OPTIONS_LIST(84, "@COD2X_WEAPON_ICON", pIcon, "@COD2X_DESCRIPTION_HEAD_WEAPON_ICON", OPTIONS_LIST_HEAD_INFO) \
-	OPTIONS_LIST(99, "@COD2X_WEAPON_NAME", pWeapon, "@COD2X_DESCRIPTION_HEAD_WEAPON_NAME", OPTIONS_LIST_HEAD_INFO)
+	OPTIONS_LIST(99, "@COD2X_WEAPON_NAME", pWeapon, "@COD2X_DESCRIPTION_HEAD_WEAPON_NAME", OPTIONS_LIST_HEAD_INFO) \
+	OPTIONS_TEAMMATES_USED_NOTE(124)
 
 OPTIONS_SECTION(options_interface_teammates_spectator, interface, "5")
 	OPTIONS_TABS_INTERFACE

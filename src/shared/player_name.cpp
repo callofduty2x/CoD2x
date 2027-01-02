@@ -42,7 +42,7 @@ static void player_name_removeMessageParameters(char* name)
 // 080f8b2c    char* ClientCleanName(char* in, char* out, int32_t outSize)
 // Hooked in ClientUserinfoChanged. Cleans the name a player set: no leading spaces, at most 3 spaces in a row,
 // "UnnamedPlayer" for a name without a visible character.
-void ClientCleanName(const char* in, char* out, int outSize)
+void ClientCleanName(WL(edx, push)<const char*> in, WL(eax, push)<char*> out, int outSize)
 {
     // CoD2x: '%' in a name is sent as the fullwidth percent sign (shared_replacePercentSigns). The client does it in its
     // userinfo command, here it is done for the userinfo of the connect packet, where the engine leaves the '%'.
@@ -53,8 +53,8 @@ void ClientCleanName(const char* in, char* out, int outSize)
 
     // Call the original function
     WL(
-        ASM_CALL(RETURN_VOID, 0x004fe010, 1, EAX(out), EDX(in), PUSH(outSize)),
-        ASM_CALL(RETURN_VOID, 0x080f8b2c, 3, PUSH(in), PUSH(out), PUSH(outSize))
+        call(0x004fe010, out, in, outSize),
+        call(0x080f8b2c, in, out, outSize)
     );
 
     // CoD2x: what must not be in a name
@@ -80,16 +80,6 @@ void ClientCleanName(const char* in, char* out, int outSize)
     if (!cleanName[0])
         snprintf(out, outSize, "UnnamedPlayer");
     // CoD2x: End
-}
-
-// 004fe010    char* ClientCleanName(char* out @ eax, char* in @ edx, int32_t outSize)
-void ClientCleanName_Win32(int32_t outSize)
-{
-    char* out;
-    const char* in;
-    ASM( movr, out, "eax" );
-    ASM( movr, in, "edx" );
-    ClientCleanName(in, out, outSize);
 }
 
 #if COD2X_WIN32
@@ -118,7 +108,7 @@ void player_name_clean(const char* name, char* out, int outSize, bool cod2xRules
     }
     vanilla[length] = '\0';
     const char* in = vanilla;
-    ASM_CALL(RETURN_VOID, 0x004fe010, 1, EAX(out), EDX(in), PUSH(outSize));
+    call(0x004fe010, eax(out), edx(in), outSize);
 }
 #endif
 
@@ -130,28 +120,23 @@ void player_name_clean(const char* name, char* out, int outSize, bool cod2xRules
 // 0044a8d0    void I_CleanStr(char* string @ eax)
 // Hooked only in G_Say, for the player name in front of a chat message. Vanilla I_CleanStr removes
 // single "^1" codes, but a double "^^11" turns into "^1" and colors the name.
-void I_CleanStr(char* name)
+void I_CleanStr(WL(eax, push)<char*> name)
 {
     // CoD2x: player names are colored only on the scoreboard - all codes are removed, also the double
     // ones and the extended colors and styles, so the name shows in the team color for every player.
     // The letters of other languages and emoji are kept (vanilla removes every byte 0x80+).
     shared_cleanPlayerName(name);
     // Call the original function
-    //ASM_CALL(RETURN_VOID, ADDR(0x0044a8d0, 0x080b7e54), WL(0, 1), WL(EAX, PUSH)(name));
+    //call(ADDR(0x0044a8d0, 0x080b7e54), name);
     // CoD2x: End
 }
 
-// 0044a8d0    void I_CleanStr(char* string @ eax)
-void I_CleanStr_Win32() {
-    char* name;
-    ASM( movr, name, "eax" );
-    I_CleanStr(name);
-}
 
 
 // The message about a dropped player (timed out, kicked, ...) sent to all players in SV_DropClient:
 // SV_SendServerCommand(NULL, SV_CMD_CAN_IGNORE, "%c \"\x15%s^7 %s%s\"", 'e', name, "\x14" or "", reason)
-void SV_DropClient_SendServerCommand(client_t* cl, int type, const char* format, int cmd, const char* name, const char* separator, const char* reason)
+// 0045a670    void SV_SendServerCommand(struct client_s* cl @ eax, int32_t type, char const* fmt, ...)
+void SV_DropClient_SendServerCommand(WL(eax, push)<client_t*> cl, int type, const char* format, int cmd, const char* name, const char* separator, const char* reason)
 {
     // CoD2x: player names are colored only on the scoreboard
     char cleanName[64];
@@ -161,18 +146,12 @@ void SV_DropClient_SendServerCommand(client_t* cl, int type, const char* format,
     SV_GameSendServerCommand(-1, type, va(format, cmd, cleanName, separator, reason)); // the same as SV_SendServerCommand(NULL, ...)
 }
 
-// 0045a670    void SV_SendServerCommand(struct client_s* cl @ eax, int32_t type, char const* fmt, ...)
-void SV_DropClient_SendServerCommand_Win32(int type, const char* format, int cmd, const char* name, const char* separator, const char* reason)
-{
-    client_t* cl;
-    ASM( movr, cl, "eax" );
-    SV_DropClient_SendServerCommand(cl, type, format, cmd, name, separator, reason);
-}
 
 
 // The disconnect message for the dropped player when the reason is not a key of a .str file, in SV_DropClient:
 // SV_SendServerCommand(cl, SV_CMD_RELIABLE, "%c \"%s^7 %s\" PB", 'w', name, reason) - the client shows it as it is
-void SV_DropClient_SendServerCommandToClient(client_t* cl, int type, const char* format, int cmd, const char* name, const char* reason)
+// 0045a670    void SV_SendServerCommand(struct client_s* cl @ eax, int32_t type, char const* fmt, ...)
+void SV_DropClient_SendServerCommandToClient(WL(eax, push)<client_t*> cl, int type, const char* format, int cmd, const char* name, const char* reason)
 {
     int clientNum = (int)(cl - &svs_clients[0]);
 
@@ -187,13 +166,6 @@ void SV_DropClient_SendServerCommandToClient(client_t* cl, int type, const char*
     SV_GameSendServerCommand(clientNum, type, va(format, cmd, name, reason));
 }
 
-// 0045a670    void SV_SendServerCommand(struct client_s* cl @ eax, int32_t type, char const* fmt, ...)
-void SV_DropClient_SendServerCommandToClient_Win32(int type, const char* format, int cmd, const char* name, const char* reason)
-{
-    client_t* cl;
-    ASM( movr, cl, "eax" );
-    SV_DropClient_SendServerCommandToClient(cl, type, format, cmd, name, reason);
-}
 
 
 /** Called before the entry point is called. Used to patch the memory. */
@@ -203,14 +175,14 @@ void player_name_patch()
     patch_byte(ADDR(0x004fe056, 0x080f8ba2), 0xeb); // from '7503 jne' (Linux '7505 jne') to 'eb jmp'
 
     // Both calls in ClientUserinfoChanged
-    patch_call(ADDR(0x004fe1e0, 0x080f8d80), (unsigned int)WL(ClientCleanName_Win32, ClientCleanName));
-    patch_call(ADDR(0x004fe21f, 0x080f8de5), (unsigned int)WL(ClientCleanName_Win32, ClientCleanName));
+    patch_call<ClientCleanName>(ADDR(0x004fe1e0, 0x080f8d80));
+    patch_call<ClientCleanName>(ADDR(0x004fe21f, 0x080f8de5));
 
     // Player names without color codes - they are colored only on the scoreboard
-    patch_call(ADDR(0x00502883, 0x080ff799), (unsigned int)WL(I_CleanStr_Win32, I_CleanStr)); // G_Say
+    patch_call<I_CleanStr>(ADDR(0x00502883, 0x080ff799)); // G_Say
     // Scr_ConstructMessageString (iprintln, ... with a player entity or the name of a player) is reimplemented in localization.cpp
-    patch_call(ADDR(0x0045488b, 0x0808f197), (unsigned int)WL(SV_DropClient_SendServerCommand_Win32, SV_DropClient_SendServerCommand)); // SV_DropClient
+    patch_call<SV_DropClient_SendServerCommand>(ADDR(0x0045488b, 0x0808f197)); // SV_DropClient
 
     // A localized reason of a kick (gsc_player_kick) is translated by the dropped player
-    patch_call(ADDR(0x00454902, 0x0808f23c), (unsigned int)WL(SV_DropClient_SendServerCommandToClient_Win32, SV_DropClient_SendServerCommandToClient)); // SV_DropClient
+    patch_call<SV_DropClient_SendServerCommandToClient>(ADDR(0x00454902, 0x0808f23c)); // SV_DropClient
 }

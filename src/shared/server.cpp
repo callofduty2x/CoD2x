@@ -243,33 +243,29 @@ static void SVC_UpdateRateLimiterStats()
 
 void SV_VoicePacket(netaddr_s from, msg_t *msg) { 
 	WL(
-		ASM_CALL(RETURN_VOID, 0x0045a750, 5, EAX(msg), PUSH_STRUCT(from, 5)),	// on Windows, the msg is passed in EAX
-		ASM_CALL(RETURN_VOID, 0x08094b56, 6, PUSH_STRUCT(from, 5), PUSH(msg))
+		call(0x0045a750, eax(msg), from),	// on Windows, the msg is passed in EAX
+		call(0x08094b56, from, msg)
 	);
 }
 
 void SVC_Status(netaddr_s from) {
-	ASM_CALL(RETURN_VOID, ADDR(0x0045a880, 0x08094c84), 5, PUSH_STRUCT(from, 5));
+	call(ADDR(0x0045a880, 0x08094c84), from);
 }
 
 void SVC_Info(netaddr_s from) {
-	ASM_CALL(RETURN_VOID, ADDR(0x0045ae80, 0x0809537c), 5, PUSH_STRUCT(from, 5));
+	call(ADDR(0x0045ae80, 0x0809537c), from);
 }
 
 void SVC_RemoteCommand(netaddr_s from) {
-	ASM_CALL(RETURN_VOID, ADDR(0x004b8ac0, 0x08097188), 5, PUSH_STRUCT(from, 5));
+	call(ADDR(0x004b8ac0, 0x08097188), from);
 }
 
 bool SV_IsBannedGuid(int guid) {
-	int ret;
-	ASM_CALL(RETURN(ret), ADDR(0x004531d0, 0x0808d630), 1, PUSH(guid));
-	return ret;
+	return call<int>(ADDR(0x004531d0, 0x0808d630), guid);
 }
 
 bool SV_IsTempBannedGuid(int guid) {
-	int ret;
-	ASM_CALL(RETURN(ret), ADDR(0x00453160, 0x0808d5ac), WL(0, 1), WL(EDI, PUSH)(guid));
-	return ret;
+	return call<int>(ADDR(0x00453160, 0x0808d5ac), WL(edi, push)(guid));
 }
 
 
@@ -285,7 +281,7 @@ Pull specific info from a newly changed userinfo string
 into a more C friendly form.
 =================
 */
-void SV_UserinfoChanged( client_t *cl )
+void SV_UserinfoChanged( WL(esi, push)<client_t*> cl )
 {
 	const char	*val;
 	int		i;
@@ -355,13 +351,6 @@ void SV_UserinfoChanged( client_t *cl )
 	val = Info_ValueForKey (cl->userinfo, "cl_wwwDownload");
 	cl->wwwOk = atoi(val) > 0;
 }
-
-void SV_UserinfoChanged_Win32() {
-	client_t *cl;
-	ASM( movr, cl, "esi" );
-	SV_UserinfoChanged(cl);
-}
-
 
 void server_unbanAll_command() {
 	// Remove file main/ban.txt
@@ -787,7 +776,7 @@ void SV_AuthorizeIpPacket( netaddr_s from )
 // Sends 'getIpAuthorize %i %i.%i.%i.%i "%s" %i PB "%s"' to the authorization server
 void SV_AuthorizeRequest(netaddr_s from, int challenge, const char* PBHASH) {
 	#if COD2X_WIN32
-		ASM_CALL(RETURN_VOID, 0x00452c80, 5, ESI(challenge), EDI(PBHASH), PUSH_STRUCT(from, 5));
+		call(0x00452c80, esi(challenge), edi(PBHASH), from);
 	#endif
 	#if COD2X_LINUX
 		((void (*)(netaddr_s, int, const char*))(0x0808cfc6))(from, challenge, PBHASH);
@@ -1011,7 +1000,7 @@ void SV_ConnectionlessPacket( netaddr_s from, msg_t *msg )
 
 
 // Limit sending disconnect packets to corrupted received packets
-int NET_OutOfBandPrint_SV_PacketEvent(netsrc_e sender, struct netaddr_s addr, const char* msg) {
+int NET_OutOfBandPrint_SV_PacketEvent(netsrc_e sender, struct netaddr_s addr, WL(eax, push)<const char*> msg) {
 
 	if (!server_isRateLimitOk(&outboundLeakyBucketDisconnect, addr, "SV_PacketEvent::disconnect", 2, 1000, 64, 1000)) { // 2 packets per second for IP, 64 packets per second overall
 		return 0;
@@ -1020,42 +1009,31 @@ int NET_OutOfBandPrint_SV_PacketEvent(netsrc_e sender, struct netaddr_s addr, co
 	return NET_OutOfBandPrint(sender, addr, msg);
 }
 
-// Send UDP packet to a server or client. Sender is NS_SERVER or NS_CLIENT
-int NET_OutOfBandPrint_SV_PacketEvent_Win32(netsrc_e sender, struct netaddr_s addr) {
-	const char* msg;
-	ASM( movr, msg, "eax" );
-	return NET_OutOfBandPrint_SV_PacketEvent(sender, addr, msg);
-}
-
-
-
-
 int Sys_SendPacket(uint32_t length, const void* data, netaddr_s addr) {
-    int ret;
-    ASM_CALL(RETURN(ret), ADDR(0x00466f50, 0x080d54a4), WL(5, 7), // on Windows, the length and data are passed in ECX and EAX
-        WL(ECX, PUSH)(length), WL(EAX, PUSH)(data), PUSH_STRUCT(addr, 5));
-    return ret;
+    // On Windows the length and data are passed in ECX and EAX, and the result is in al only (the rest of eax is not set)
+    return call<WL(bool, int)>(ADDR(0x00466f50, 0x080d54a4),
+        WL(ecx, push)(length), WL(eax, push)(data), addr);
 }
 void NET_SendLoopPacket(netsrc_e mode, int length, const void *data, netaddr_s to ) {
-    ASM_CALL(RETURN_VOID, ADDR(0x00448800, 0x0806c722), WL(7, 8), 
-        WL(EAX, PUSH)(mode), PUSH(length), PUSH(data), PUSH_STRUCT(to, 5));
+    call(ADDR(0x00448800, 0x0806c722),
+        WL(eax, push)(mode), length, data, to);
 }
 
 
-int NET_SendPacket(netsrc_e sock, int length, const void *data, netaddr_s addr_to ) { 
-	if (showpackets->value.boolean && *(int *)data == -1)
+int NET_SendPacket(netsrc_e sock, WL(esi, push)<int> length, WL(edi, push)<const void*> data, netaddr_s addr_to ) {
+	if (showpackets->value.boolean && *(int *)data.value == -1)
 	{
-		Com_Printf("[client %i] send packet %4i\n", 0, length);
+		Com_Printf("[client %i] send packet %4i\n", 0, length.value);
 	}
 
 	// CoD2x: Debug connection-less packets
-    if (showpacketstrings->value.boolean && *(int *)data == -1) {
+    if (showpacketstrings->value.boolean && *(int *)data.value == -1) {
 
         char buffer[1024];
-		escape_string(buffer, 1024, (char*)data + 4, length - 4);
+		escape_string(buffer, 1024, (char*)data.value + 4, length - 4);
 		char addr_to_str[256] = {0};
 		server_get_address_info(addr_to_str, sizeof(addr_to_str), addr_to);
-        Com_Printf("NET_SendPacket: %s %s %i %s\n  < '%s'\n\n", NET_AdrToString(addr_to), get_netadrtype_name(addr_to.type), length, addr_to_str, buffer);
+        Com_Printf("NET_SendPacket: %s %s %i %s\n  < '%s'\n\n", NET_AdrToString(addr_to), get_netadrtype_name(addr_to.type), length.value, addr_to_str, buffer);
     }
 	// CoD2x: End
 
@@ -1071,18 +1049,6 @@ int NET_SendPacket(netsrc_e sock, int length, const void *data, netaddr_s addr_t
 	return Sys_SendPacket( length, data, addr_to );
 }
 
-int NET_SendPacket_Win32(netsrc_e mode, netaddr_s to) { 
-	int length;
-    void* data;
-    ASM( movr, length, "esi" );
-    ASM( movr, data, "edi" );
-    return NET_SendPacket(mode, length, data, to);
-}
-int NET_SendPacket_Linux(netsrc_e mode, uint32_t length, int32_t* data, netaddr_s to) { 
-    return NET_SendPacket(mode, length, data, to);
-}
-
-
 // Function called when a client fully connects to the server, original function calls "begin" to gsc script
 // Its called on client connection and on map_restart (even on soft restart on next round)
 void SV_ClientBegin(int clientNum) {
@@ -1093,14 +1059,9 @@ void SV_ClientBegin(int clientNum) {
 
 }
 
-void SV_ClientBegin_Win32() {
-    // Get num in eax
-    int clientNum;
-    ASM( movr, clientNum, "eax" );
+void SV_ClientBegin_Win32(eax<int> clientNum) {
     // Call the original function
-    const void* original_func = (void*)0x004fe460;
-    ASM( mov, "eax", clientNum );
-    ASM( call, original_func );
+    call(0x004fe460, eax(clientNum));
     // Call our function
     SV_ClientBegin(clientNum);
 }
@@ -1156,7 +1117,7 @@ void cmd_map() {
 		iwd_beforeMapCommand();
 	#endif
 
-	ASM_CALL(RETURN_VOID, ADDR(0x00451b60, 0x0808bd46), 0);
+	call(ADDR(0x00451b60, 0x0808bd46));
 
 	#if COD2X_WIN32
 		iwd_afterMapCommand();
@@ -1180,19 +1141,19 @@ void cmd_map() {
 // Command handler for "fast_restart", also called by GSC map_restart()
 void cmd_fast_restart() {
 	if (!server_beforeMapChangeOrRestart(false, SV_MAP_CHANGE_SOURCE_FAST_RESTART)) return;
-	ASM_CALL(RETURN_VOID, ADDR(0x00451f40, 0x0808c0bc), 0);
+	call(ADDR(0x00451f40, 0x0808c0bc));
 }
 
 // Command handler for "map_restart"
 void cmd_map_restart() {
 	if (!server_beforeMapChangeOrRestart(false, SV_MAP_CHANGE_SOURCE_MAP_RESTART)) return;
-	ASM_CALL(RETURN_VOID, ADDR(0x00451f30, 0x0808c0a8), 0);
+	call(ADDR(0x00451f30, 0x0808c0a8));
 }
 
 // Command handler for "map_rotate", also called by GSC exitLevel()
 void cmd_map_rotate() {
 	if (!server_beforeMapChangeOrRestart(false, SV_MAP_CHANGE_SOURCE_MAP_ROTATE)) return;
-	ASM_CALL(RETURN_VOID, ADDR(0x00451fe0, 0x0808c132), 0);
+	call(ADDR(0x00451fe0, 0x0808c132));
 }
 
 
@@ -1239,7 +1200,7 @@ void SV_Shutdown(const char* error) {
 	}
 
 	// Call the original function
-	ASM_CALL(RETURN_VOID, ADDR(0x0045a130, 0x080942f8), 1, PUSH(error));
+	call(ADDR(0x0045a130, 0x080942f8), error);
 
 	gsc_scoreboard_onServerShutdown();
 }
@@ -1264,12 +1225,12 @@ int server_getPing(int clientNum) {
 	return client->state == CS_ACTIVE ? client->ping : -1;
 }
 
-void G_RunFrame(int time) {
+void G_RunFrame(WL(eax, push)<int> time) {
 	// Kicked bots free their slot (before the game frame, a script may add a bot in it)
 	server_freeKickedBots();
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, ADDR(0x004fd1b0, 0x0810a13a), WL(0, 1), WL(EAX, PUSH)(time));
+    call(ADDR(0x004fd1b0, 0x0810a13a), time);
 
 	server_ignoreMapChangeThisFrame = false;
 
@@ -1318,15 +1279,6 @@ void G_RunFrame(int time) {
 		}
 	}
 }
-
-void G_RunFrame_Win32() {
-	int time;
-	ASM( movr, time, "eax" );
-	// Call the original function
-	G_RunFrame(time);
-}
-
-
 
 // Called after all is initialized on game start
 void server_init()
@@ -1387,22 +1339,22 @@ void server_patch()
     patch_call(ADDR(0x0045bbc2, 0x08096126), (unsigned int)SV_ConnectionlessPacket);
 
 	// Hook SV_PacketEvent in Com_EventLoop
-	patch_call(ADDR(0x0045bd06, 0x080963bd), (unsigned int)WL(NET_OutOfBandPrint_SV_PacketEvent_Win32, NET_OutOfBandPrint_SV_PacketEvent));
+	patch_call<NET_OutOfBandPrint_SV_PacketEvent>(ADDR(0x0045bd06, 0x080963bd));
 
 	// Hook SV_MasterHeartbeat
 	patch_call(ADDR(0x0045c8b2, 0x08096e03), (unsigned int)SV_MasterHeartbeat); // "COD-2"
 	patch_call(ADDR(0x0045a18f, 0x08097049), (unsigned int)SV_MasterHeartbeat); // "flatline"
 
 
-    patch_call(ADDR(0x00447ed7, 0x0806bb8f), (unsigned int)WL(NET_SendPacket_Win32, NET_SendPacket_Linux)); 
-    patch_call(ADDR(0x00448117, 0x0806bdf8), (unsigned int)WL(NET_SendPacket_Win32, NET_SendPacket_Linux)); 
-    patch_call(ADDR(0x004489fd, 0x0806c9e0), (unsigned int)WL(NET_SendPacket_Win32, NET_SendPacket_Linux)); 
-    patch_call(ADDR(0x00448add, 0x0806cafa), (unsigned int)WL(NET_SendPacket_Win32, NET_SendPacket_Linux)); 
-    patch_call(ADDR(0x00448be9, 0x0806cc31), (unsigned int)WL(NET_SendPacket_Win32, NET_SendPacket_Linux)); 
-    patch_call(ADDR(0x00448ce9, 0x0806cd4f), (unsigned int)WL(NET_SendPacket_Win32, NET_SendPacket_Linux)); 
-    patch_call(ADDR(0x0045ca4b, 0x08097708), (unsigned int)WL(NET_SendPacket_Win32, NET_SendPacket_Linux)); 
+    patch_call<NET_SendPacket>(ADDR(0x00447ed7, 0x0806bb8f));
+    patch_call<NET_SendPacket>(ADDR(0x00448117, 0x0806bdf8));
+    patch_call<NET_SendPacket>(ADDR(0x004489fd, 0x0806c9e0));
+    patch_call<NET_SendPacket>(ADDR(0x00448add, 0x0806cafa));
+    patch_call<NET_SendPacket>(ADDR(0x00448be9, 0x0806cc31));
+    patch_call<NET_SendPacket>(ADDR(0x00448ce9, 0x0806cd4f));
+    patch_call<NET_SendPacket>(ADDR(0x0045ca4b, 0x08097708));
     #if COD2X_WIN32
-        patch_call(0x0041296b, (unsigned int)NET_SendPacket_Win32); // CL_Netchan_SendOOBPacket
+        patch_call<NET_SendPacket>(0x0041296b); // CL_Netchan_SendOOBPacket
     #endif
 
     // Hook the SV_SpawnServer function
@@ -1414,19 +1366,19 @@ void server_patch()
 
 
     // Hook the SV_ClientBegin function
-    patch_call(ADDR(0x00454d12, 0x0808f6ee), (unsigned int)ADDR(SV_ClientBegin_Win32, SV_ClientBegin_Linux));
+    patch_call(ADDR(0x00454d12, 0x0808f6ee), ADDR(hook<SV_ClientBegin_Win32>(), (unsigned int)SV_ClientBegin_Linux));
 
 
 	// Hook the G_RunFrame function
-    patch_call(ADDR(0x0045c1ff, 0x08096765), (unsigned int)ADDR(G_RunFrame_Win32, G_RunFrame)); // SV_RunFrame
+    patch_call<G_RunFrame>(ADDR(0x0045c1ff, 0x08096765)); // SV_RunFrame
     #if COD2X_WIN32
-        patch_call(0x00459239, (unsigned int)G_RunFrame_Win32); // SV_SpawnServer, because windows compiler unpack some functions...
+        patch_call<G_RunFrame>(0x00459239); // SV_SpawnServer, because windows compiler unpack some functions...
     #endif
 
 
 	// Hook the SV_UserInfoChanged function
-	patch_call(ADDR(0x00454626, 0x0808eedb), (unsigned int)WL(SV_UserinfoChanged_Win32, SV_UserinfoChanged)); // SV_DirectConnect
-	patch_call(ADDR(0x00455c32, 0x08090a36), (unsigned int)WL(SV_UserinfoChanged_Win32, SV_UserinfoChanged)); // SV_UpdateUserinfo_f
+	patch_call<SV_UserinfoChanged>(ADDR(0x00454626, 0x0808eedb)); // SV_DirectConnect
+	patch_call<SV_UserinfoChanged>(ADDR(0x00455c32, 0x08090a36)); // SV_UpdateUserinfo_f
 
 
 

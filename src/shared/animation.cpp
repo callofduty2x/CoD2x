@@ -697,19 +697,19 @@ void BG_Player_DoControllersInternal(entityState_s *es, clientInfo_t *ci, client
 
 void DObjSetControlTagAngles(void *obj, int *partBits, unsigned int boneIndex, float *angles)
 {
-	ASM_CALL(RETURN_VOID, ADDR(0x00488f80, 0x080bbea4), WL(2, 4), WL(EBX, PUSH)(obj), PUSH(partBits), WL(EAX, PUSH)(boneIndex), PUSH(angles));
+	call(ADDR(0x00488f80, 0x080bbea4), WL(ebx, push)(obj), partBits, WL(eax, push)(boneIndex), angles);
 }
 
 void DObjSetLocalTag(void *obj, int *partBits, unsigned int boneIndex, const float *trans, const float *angles)
 {
-	ASM_CALL(RETURN_VOID, ADDR(0x00488ff0, 0x080bbf22), WL(3, 5), WL(EBX, PUSH)(obj), PUSH(partBits), WL(EAX, PUSH)(boneIndex), PUSH(trans), PUSH(angles));
+	call(ADDR(0x00488ff0, 0x080bbf22), WL(ebx, push)(obj), partBits, WL(eax, push)(boneIndex), trans, angles);
 }
 
 /**
  * Is called for both server and client
  * For server it might be called multiple times for the same player in one frame
  */
-void BG_Player_DoControllers(void *obj, entityState_s *es, int* partBits, clientInfo_t *ci, int frametime)
+void BG_Player_DoControllers(void *obj, WL(eax, push)<entityState_s*> es, int* partBits, clientInfo_t *ci, int frametime)
 {
 	float maxOffsetChange;
 	clientControllers_t controllers;
@@ -810,39 +810,22 @@ void BG_Player_DoControllers(void *obj, entityState_s *es, int* partBits, client
 }
 
 
-// Is called for both client and server
-void BG_Player_DoControllers_Win32(void* obj, int* partBits, clientInfo_t* ci, int32_t frametime) {
-    // Get num in eax
-    entityState_s* es;
-    ASM( movr, es, "eax" );
-    // Call our function
-    BG_Player_DoControllers(obj, es, partBits, ci, frametime);
-}
-
-void BG_Player_DoControllers_Linux(void* obj, entityState_s* es, int* partBits, clientInfo_t* ci, int32_t frametime) {
-    // Call our function
-    BG_Player_DoControllers(obj, es, partBits, ci, frametime);
-}
-
-
-
-
 /** Function responsible for swinging into desired angle smoothly */
 void BG_SwingAngles(float destination, float swingTolerance, float clampTolerance, float speed, float *angle, int *swinging) {
-	ASM_CALL(RETURN_VOID, ADDR(0x004fa000, 0x080da7dc), WL(4, 6), 
-		PUSH(destination), 
-		PUSH(swingTolerance), 
-		PUSH(clampTolerance), 
-		PUSH(speed), 
-		WL(ESI, PUSH)(angle), 
-		WL(ECX, PUSH)(swinging));
+	call(ADDR(0x004fa000, 0x080da7dc),
+		destination,
+		swingTolerance,
+		clampTolerance,
+		speed,
+		WL(esi, push)(angle),
+		WL(ecx, push)(swinging));
 }
 
 
 /**
  * Function responsible for calculating the player angles of the torso and legs.
  */
-void BG_PlayerAngles(const entityState_s *es, clientInfo_t *ci)
+void BG_PlayerAngles(const entityState_s *es, WL(edi, push)<clientInfo_t*> ci)
 {
 	vec3_t playerAngles;
 	vec3_t torsoAngles;
@@ -1070,25 +1053,6 @@ void BG_PlayerAngles(const entityState_s *es, clientInfo_t *ci)
 }
 
 
-void BG_PlayerAngles_Win32(const entityState_s *es) {
-    // Get num in eax
-    clientInfo_t* ci;
-    ASM( movr, ci, "edi" );
-
-    // Call our function
-    BG_PlayerAngles(es, ci);
-}
-
-void BG_PlayerAngles_Linux(const entityState_s *es, clientInfo_t *ci) {
-    // Call our function
-    BG_PlayerAngles(es, ci);
-}
-
-
-
-
-
-
 animation_s *BG_GetAnimationForIndex(int client, unsigned int index)
 {
 	if ( index >= (unsigned int)(globalScriptData->numAnimations) )
@@ -1265,15 +1229,12 @@ void BG_SetNewAnimation(lerpFrame_t* lf, clientInfo_t* ci, int iAnimNumNew, int3
 	}
 }
 
-void BG_SetNewAnimation_Win32(clientInfo_t* ci, int iAnimNumNew, int32_t isComplete) {
-    lerpFrame_t* lf;
-    ASM( movr, lf, "ebx" );
-
+void BG_SetNewAnimation_Win32(ebx<lerpFrame_t*> lf, clientInfo_t* ci, int iAnimNumNew, int32_t isComplete) {
     // Call our function
     BG_SetNewAnimation(lf, ci, iAnimNumNew, isComplete);
 
     // Call the original function
-	ASM_CALL(RETURN_VOID, 0x004f9850, 3, EBX(lf), PUSH(ci), PUSH(iAnimNumNew), PUSH(isComplete));
+	call(0x004f9850, ebx(lf), ci, iAnimNumNew, isComplete);
 }
 
 void BG_SetNewAnimation_Linux(clientInfo_t* ci, lerpFrame_t* lf, int iAnimNumNew, int32_t isComplete) {
@@ -1281,7 +1242,7 @@ void BG_SetNewAnimation_Linux(clientInfo_t* ci, lerpFrame_t* lf, int iAnimNumNew
     BG_SetNewAnimation(lf, ci, iAnimNumNew, isComplete);
 
     // Call the original function
-	ASM_CALL(RETURN_VOID, 0x080d9d00, 4, PUSH(ci), PUSH(lf), PUSH(iAnimNumNew), PUSH(isComplete));
+	call(0x080d9d00, ci, lf, iAnimNumNew, isComplete);
 }
 
 
@@ -1291,7 +1252,7 @@ void BG_SetNewAnimation_Linux(clientInfo_t* ci, lerpFrame_t* lf, int iAnimNumNew
  * Function responsible for setting player movement.
  * The variable ps->movementYaw is then transfered thru es->angles[2] to ci->movementYaw
  */
-void PM_SetMovementDir(pmove_t *pm, pml_t *pml)
+void PM_SetMovementDir(WL(eax, push)<pmove_t*> pm, WL(ecx, push)<pml_t*> pml)
 {
 	float dir[3];
 	float moveyaw = 0;
@@ -1348,17 +1309,6 @@ void PM_SetMovementDir(pmove_t *pm, pml_t *pml)
 	ps->movementYaw = (int)moveyaw;
 }
 
-void PM_SetMovementDir_Win32() {
-	// Get num in eax
-	pmove_t *pm;
-	pml_t *pml;
-	ASM( movr, pm, "eax" );
-	ASM( movr, pml, "ecx" );
-	// Call our function
-	PM_SetMovementDir(pm, pml);
-}
-
-
 
 
 
@@ -1376,7 +1326,7 @@ void animation_changeFix(int enable) {
 		if (animation_fixApplied)
 			return;
 
-		animation_originalPointer = patch_call(ADDR(0x004f9dd1, 0x080da4cd), (unsigned int)ADDR(BG_SetNewAnimation_Win32, BG_SetNewAnimation_Linux));
+		animation_originalPointer = patch_call(ADDR(0x004f9dd1, 0x080da4cd), ADDR(hook<BG_SetNewAnimation_Win32>(), (unsigned int)BG_SetNewAnimation_Linux));
 
 		// Remove write to lf->animationTime, as it is handled in our function BG_SetNewAnimation
 		patch_nop(ADDR(0x004f9991, 0x080d9e9c), 7, animation_originalData[0]);   
@@ -1453,15 +1403,15 @@ void animation_init() {
 void animation_patch() {
 
 	// Hook PM_SetMovementDir
-	patch_call(ADDR(0x005160c7, 0x080e259e), (unsigned int)ADDR(PM_SetMovementDir_Win32, PM_SetMovementDir)); // PM_AirMove
-	patch_call(ADDR(0x00516440, 0x080e2a13), (unsigned int)ADDR(PM_SetMovementDir_Win32, PM_SetMovementDir)); // PM_WalkMove
+	patch_call<PM_SetMovementDir>(ADDR(0x005160c7, 0x080e259e)); // PM_AirMove
+	patch_call<PM_SetMovementDir>(ADDR(0x00516440, 0x080e2a13)); // PM_WalkMove
 
 	// Hook BG_PlayerAngles
-    patch_call(ADDR(0x004fb159, 0x080dbdcf), (unsigned int)ADDR(BG_PlayerAngles_Win32, BG_PlayerAngles_Linux));
+    patch_call<BG_PlayerAngles>(ADDR(0x004fb159, 0x080dbdcf));
 
 	// Hook BG_Player_DoControllers
-    patch_call(ADDR(0x00500d2e, 0x080f72f1), (unsigned int)ADDR(BG_Player_DoControllers_Win32, BG_Player_DoControllers_Linux)); // server side in G_PlayerController
+    patch_call<BG_Player_DoControllers>(ADDR(0x00500d2e, 0x080f72f1)); // server side in G_PlayerController
     #if COD2X_WIN32
-		patch_call(0x004cdcc7, (unsigned int)BG_Player_DoControllers_Win32); // client side in CG_PLayer_DoControllers
+		patch_call<BG_Player_DoControllers>(0x004cdcc7); // client side in CG_PLayer_DoControllers
 	#endif
 }

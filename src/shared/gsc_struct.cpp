@@ -201,7 +201,7 @@ static void Scr_EndLoadScripts()
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, ADDR(0x00474fa0, 0x08076460));
+    call(ADDR(0x00474fa0, 0x08076460));
 }
 
 /** Called before the entry point is called. Used to patch the memory. */

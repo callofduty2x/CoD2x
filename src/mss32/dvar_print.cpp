@@ -39,17 +39,13 @@ static int dvar_print_changedCount = 0;
 static bool dvar_print_started = false;     // the first frame ran, the game started
 
 
-/** Remembers the cvar of the name and its current value, once in a frame. The source is the one of Dvar_SetVariant. */
-static void dvar_print_remember(const char* name, int source)
+/** Remembers the cvar and its current value, once in a frame. The source is the one of Dvar_SetVariant. */
+static void dvar_print_remember(dvar_t* dvar, int source)
 {
     // ui_* is the state of the menus (ui_background_gradient_show, ui_options_section), set while they are opened and switched -
     // not a setting. A ui_ copy of a cvar is printed: the graphics menu edits ui_r_swapinterval, Apply copies it into
     // r_swapinterval.
-    if (strncmp(name, "ui_", 3) == 0 && !Dvar_GetDvarByName(name + 3))
-        return;
-
-    dvar_t* dvar = Dvar_GetDvarByName(name);
-    if (!dvar)
+    if (strncmp(dvar->name, "ui_", 3) == 0 && !Dvar_GetDvarByName(dvar->name + 3))
         return;
 
     // A read only cvar is a value the game shows, not a setting: m_rinput_hz is measured 10 times a second
@@ -76,40 +72,24 @@ static void dvar_print_remember(const char* name, int source)
 
 /**
  * Called instead of Com_PrintMessage(4, "      dvar set <name> <value>\n") at the start of Dvar_SetVariant, the cvar still
- * has its old value. The source (an argument of Dvar_SetVariant) is read from the stack of the caller: Dvar_SetVariant
- * has 0x41c bytes of its frame and 2 pushed arguments under it at the call, its arguments are dvarValue_t newValue,
- * int source after the return address.
+ * has its old value. Dvar_SetVariant keeps its cvar in esi and its argument source in ebp at that call:
+ *   00437098  mov ebp, dword [esp+0x41c]   source
+ *   004370a8  mov esi, eax                 dvar
+ *   004370c9  call Com_PrintMessage
  */
 // 00431d10    void Com_PrintMessage(int32_t channel, char* msg)
-static void dvar_print_setVariantMessage(int channel, const char* msg)
+static void dvar_print_setVariantMessage(esi<dvar_t*> dvar, ebp<int> source, int channel, const char* msg)
 {
     #if DEBUG
     debug_pipe_consoleText(msg); // the line for !log of the control pipe, like the other calls of Com_PrintMessage
     #endif
 
-    ASM_CALL(RETURN_VOID, 0x00431d10, 2, PUSH(channel), PUSH(msg));
+    call(0x00431d10, channel, msg);
 
-    if (!dvar_print_started)
+    if (!dvar_print_started || source == DVAR_PRINT_SOURCE_CONSOLE)
         return;
 
-    const char* frame = (const char*)&channel + 8 + 0x41c;     // the stack at the entry of Dvar_SetVariant
-    int source = *(const int*)(frame + 8);
-    if (source == DVAR_PRINT_SOURCE_CONSOLE)
-        return;
-
-    // "      dvar set <name> <value>\n" - the name has no spaces
-    const char* name = strstr(msg, "dvar set ");
-    if (!name)
-        return;
-    name += 9;
-    char dvarName[128];
-    size_t length = strcspn(name, " \n");
-    if (length == 0 || length >= sizeof(dvarName))
-        return;
-    memcpy(dvarName, name, length);
-    dvarName[length] = '\0';
-
-    dvar_print_remember(dvarName, source);
+    dvar_print_remember(dvar, source);
 }
 
 
@@ -135,5 +115,5 @@ void dvar_print_frame()
 void dvar_print_patch()
 {
     // Dvar_SetVariant: Com_PrintMessage(4, "      dvar set %s %s\n") at its start
-    patch_call(0x004370c9, (unsigned int)dvar_print_setVariantMessage);
+    patch_call<dvar_print_setVariantMessage>(0x004370c9);
 }

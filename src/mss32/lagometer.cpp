@@ -909,24 +909,15 @@ static void CG_DrawLagometer(void)
 
 
 // 004136c0    void CL_ParseSnapshot(struct msg* msg @ eax)
-static void CL_ParseSnapshot(msg_t* msg)
+static void CL_ParseSnapshot(eax<msg_t*> msg)
 {
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004136c0, 0, EAX(msg));
+    call(0x004136c0, msg);
 
     // CoD2x: measure the snapshot for the lagometer
     lagometer_snapshot();
     // CoD2x: End
 }
-
-static void CL_ParseSnapshot_Win32()
-{
-    msg_t* msg;
-    ASM( movr, msg, "eax" );
-
-    CL_ParseSnapshot(msg);
-}
-
 
 /** Called by the renderer hook on the main thread right before and after the original R_EndFrame. */
 void lagometer_renderBegin() {
@@ -1083,5 +1074,5 @@ void lagometer_patch() {
     patch_call(0x004cbdd8, (unsigned int)CG_DrawLagometer);
 
     // 0041452c  call CL_ParseSnapshot   (in CL_ParseServerMessage)
-    patch_call(0x0041452c, (unsigned int)CL_ParseSnapshot_Win32);
+    patch_call<CL_ParseSnapshot>(0x0041452c);
 }

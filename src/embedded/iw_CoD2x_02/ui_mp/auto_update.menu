@@ -176,7 +176,7 @@
 			rect 			14 86 332 178
 			textalignx		8
 			textaligny		6
-			textscale		.2
+			textscale		.14
 			textstyle		ITEM_TEXTSTYLE_SHADOWED
 			forecolor		.9 .9 .95 1
 			visible			1
@@ -347,7 +347,7 @@
 			rect 			14 34 372 282
 			textalignx		8
 			textaligny		6
-			textscale		.2
+			textscale		.14
 			textstyle		ITEM_TEXTSTYLE_SHADOWED
 			forecolor		.9 .9 .95 1
 			visible			1
@@ -391,6 +391,274 @@
 				setitemcolor close backcolor UI_BUTTON_BACK_COLOR ;
 			}
 			action { play "mouse_click"; close cod2x_versions }
+		}
+
+		// CoD2x: list of the versions that can be installed (version_select.cpp), shown when the master server offers another one
+		itemDef
+		{
+			name version_select
+			text "Choose version"
+			type 1
+			textscale .3
+			style		UI_BUTTON_STYLE
+			textstyle	UI_BUTTON_TEXT_STYLE
+			rect 14 326 120 20
+			textalign 1
+			textalignx 60
+			textaligny 15
+			textfont UI_FONT_NORMAL
+			forecolor UI_BUTTON_TEXT_COLOR
+			backcolor UI_BUTTON_BACK_COLOR
+			border UI_BUTTON_BORDER
+			bordercolor UI_BUTTON_BORDER_COLOR
+			visible 1
+			dvarTest "ui_versionSelectAvailable"
+			showDvar { "1" }
+			mouseEnter
+			{
+				setitemcolor version_select backcolor UI_BUTTON_BACK_COLOR_HOVER ;
+				play "mouse_over";
+			}
+			mouseExit
+			{
+				setitemcolor version_select backcolor UI_BUTTON_BACK_COLOR ;
+			}
+			action { play "mouse_click"; exec "version_select open"; }
+		}
+	}
+
+	// CoD2x: versions the player can install (version_select.cpp), opened by Choose version of the versions dialog.
+	menuDef
+	{
+		name	"cod2x_version_select"
+		fullscreen 0
+		rect 190 120 260 240
+		focusColor GLOBAL_FOCUSED_COLOR
+		style 1
+		border 1
+		popup
+
+		onESC
+		{
+			close cod2x_version_select
+		}
+
+		// Window
+		itemDef
+		{
+			rect 0 0 260 240
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			forecolor 1 1 1 1
+			backcolor .05 .07 .05 .97
+			visible 1
+			decoration
+		}
+
+		// Title bar
+		itemDef
+		{
+			rect 2 2 256 22
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .1 .1 .1 .2
+			forecolor 1 1 1 1
+			backcolor 1 1 .3 .3
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			text "Choose version"
+			style 0
+			textscale .3
+			textstyle 3
+			rect 130 19 0 0
+			textalign 1
+			textalignx 0
+			textaligny 0
+			textfont UI_FONT_NORMAL
+			decoration
+			forecolor 1 1 1 1
+			visible 1
+		}
+
+		itemDef
+		{
+			name		version_select_list
+			type		ITEM_TYPE_LISTBOX
+			style		WINDOW_STYLE_FILLED
+			rect		14 34 232 165
+			elementwidth 120
+			elementheight 15
+			elementtype	LISTBOX_TEXT
+			feeder		53 // FEEDER_VERSIONS
+			textfont	UI_FONT_NORMAL
+			textscale	.25
+			textalign	1
+			textalignx	1
+			textaligny	-1
+			border		1
+			bordercolor	.5 .5 .5 .25
+			forecolor	1 1 1 1
+			backcolor	1 1 1 .05
+			outlinecolor .19 .3 .2 .45
+			visible		1
+			// number	x (from the list), width, characters: the texts are cut to the width
+			columns	2	1	120	255
+						121	90	255
+			doubleClick { play "mouse_click"; exec "version_select ask"; }
+		}
+
+		itemDef
+		{
+			name version_select_install
+			text "Install"
+			type 1
+			textscale .3
+			style		UI_BUTTON_STYLE
+			textstyle	UI_BUTTON_TEXT_STYLE
+			rect 35 210 90 20
+			textalign 1
+			textalignx 45
+			textaligny 15
+			textfont UI_FONT_NORMAL
+			forecolor UI_BUTTON_TEXT_COLOR
+			backcolor UI_BUTTON_BACK_COLOR
+			border UI_BUTTON_BORDER
+			bordercolor UI_BUTTON_BORDER_COLOR
+			visible 1
+			dvarTest "ui_versionSelectInstalled"
+			showDvar { "0" }
+			mouseEnter
+			{
+				setitemcolor version_select_install backcolor UI_BUTTON_BACK_COLOR_HOVER ;
+				play "mouse_over";
+			}
+			mouseExit
+			{
+				setitemcolor version_select_install backcolor UI_BUTTON_BACK_COLOR ;
+			}
+			action { play "mouse_click"; exec "version_select ask"; }
+		}
+		itemDef
+		{
+			name version_select_cancel
+			text "@MENU_CANCEL"
+			type 1
+			textscale .3
+			style		UI_BUTTON_STYLE
+			textstyle	UI_BUTTON_TEXT_STYLE
+			rect 135 210 90 20
+			textalign 1
+			textalignx 45
+			textaligny 15
+			textfont UI_FONT_NORMAL
+			forecolor UI_BUTTON_TEXT_COLOR
+			backcolor UI_BUTTON_BACK_COLOR
+			border UI_BUTTON_BORDER
+			bordercolor UI_BUTTON_BORDER_COLOR
+			visible 1
+			mouseEnter
+			{
+				setitemcolor version_select_cancel backcolor UI_BUTTON_BACK_COLOR_HOVER ;
+				play "mouse_over";
+			}
+			mouseExit
+			{
+				setitemcolor version_select_cancel backcolor UI_BUTTON_BACK_COLOR ;
+			}
+			action { play "mouse_click"; close cod2x_version_select }
+		}
+	}
+
+	// CoD2x: question before the chosen version is installed
+	menuDef
+	{
+		name	"cod2x_version_confirm"
+		fullscreen 0
+		rect 160 180 320 120
+		focusColor GLOBAL_FOCUSED_COLOR
+		style WINDOW_STYLE_FILLED
+		border 1
+		bordercolor .5 .5 .5 .5
+		backcolor .05 .07 .05 .97
+		popup
+
+		onESC
+		{
+			close cod2x_version_confirm
+		}
+
+		itemDef
+		{
+			ownerdraw	415 // UI_OWNERDRAW_COD2X_VERSION_POPUP
+			rect		10 10 300 70
+			textfont	UI_FONT_NORMAL
+			textscale	.25
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			forecolor	1 1 1 1
+			visible		1
+			decoration
+		}
+		itemDef
+		{
+			name version_confirm_yes
+			text "@MENU_YES"
+			type 1
+			textscale .3
+			style		UI_BUTTON_STYLE
+			textstyle	UI_BUTTON_TEXT_STYLE
+			rect 60 92 90 20
+			textalign 1
+			textalignx 45
+			textaligny 15
+			textfont UI_FONT_NORMAL
+			forecolor UI_BUTTON_TEXT_COLOR
+			backcolor UI_BUTTON_BACK_COLOR
+			border UI_BUTTON_BORDER
+			bordercolor UI_BUTTON_BORDER_COLOR
+			visible 1
+			mouseEnter
+			{
+				setitemcolor version_confirm_yes backcolor UI_BUTTON_BACK_COLOR_HOVER ;
+				play "mouse_over";
+			}
+			mouseExit
+			{
+				setitemcolor version_confirm_yes backcolor UI_BUTTON_BACK_COLOR ;
+			}
+			action { play "mouse_click"; exec "version_select yes"; }
+		}
+		itemDef
+		{
+			name version_confirm_no
+			text "@MENU_NO"
+			type 1
+			textscale .3
+			style		UI_BUTTON_STYLE
+			textstyle	UI_BUTTON_TEXT_STYLE
+			rect 170 92 90 20
+			textalign 1
+			textalignx 45
+			textaligny 15
+			textfont UI_FONT_NORMAL
+			forecolor UI_BUTTON_TEXT_COLOR
+			backcolor UI_BUTTON_BACK_COLOR
+			border UI_BUTTON_BORDER
+			bordercolor UI_BUTTON_BORDER_COLOR
+			visible 1
+			mouseEnter
+			{
+				setitemcolor version_confirm_no backcolor UI_BUTTON_BACK_COLOR_HOVER ;
+				play "mouse_over";
+			}
+			mouseExit
+			{
+				setitemcolor version_confirm_no backcolor UI_BUTTON_BACK_COLOR ;
+			}
+			action { play "mouse_click"; close cod2x_version_confirm }
 		}
 	}
 }

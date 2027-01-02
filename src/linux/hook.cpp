@@ -29,7 +29,7 @@
 void __cdecl hook_Com_Frame() {
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x080626f4);
+    call(0x080626f4);
 
     gsc_frame();
     match_frame();
@@ -60,7 +60,7 @@ void hook_SV_Init() {
     match_init();
     iwd_init();
 
-    ASM_CALL(RETURN_VOID, 0x08093adc);
+    call(0x08093adc);
 }
 
 
@@ -73,7 +73,7 @@ void __cdecl hook_Com_Init(char* cmdline) {
     Com_Printf("Command line: '%s'\n", cmdline);
     
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x080620c0, 1, PUSH(cmdline));
+    call(0x080620c0, cmdline);
 
     gsc_init();
     updater_checkForUpdate(); // depends on dedicated and network system

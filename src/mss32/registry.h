@@ -7,6 +7,7 @@
 // Version of CoD2x of the last start, "" = first start or 1.4.4.2 and older. Set by registry_init.
 extern char registry_previous_version[64];
 
+bool registry_setVersion(const char* version);
 void registry_frame();
 void registry_init();
 

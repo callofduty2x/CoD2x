@@ -55,6 +55,8 @@ jobs:
             # Ninja already builds in parallel; --parallel is a cmake 3.12+ flag (18.04 has 3.10).
             cmake --build build/linux-Release --target linux
             cmake --build build/linux-Release --target linux
+            # third build: embeds the symbols of the final layout, does nothing when they did not change
+            cmake --build build/linux-Release --target linux
           '
       # Upload the raw .so only; the human-install zip is assembled in the publish job (no zip-in-zip).
       - uses: actions/upload-artifact@v4
@@ -96,6 +98,10 @@ jobs:
           rm -rf mingw.7z mingw.tmp
       - name: Generate version headers
         run: bash .github/scripts/gen-version.sh "${{ inputs.version }}"
+      # The calls of engine functions and the hooks, with the compiler of this build at every optimization level,
+      # and the sources: every hook with a parameter in a register is installed with hook<>()
+      - name: Unit tests (calls of the engine, hooks)
+        run: python tests/test_asm_call.py
       - name: Build (Release, two-pass for symbols)
         run: |
           set -eux
@@ -105,6 +111,8 @@ jobs:
           cmake --version && ninja --version && nasm -v
           cmake -S . -B build/win-Release -G Ninja -DCMAKE_BUILD_TYPE=Release -DEXCEPTION_TEST=OFF
           cmake --build build/win-Release --target mss32 --parallel
+          cmake --build build/win-Release --target mss32 --parallel
+          # third build: embeds the symbols of the final layout, does nothing when they did not change
           cmake --build build/win-Release --target mss32 --parallel
           mv bin/windows/mss32.build.dll bin/windows/mss32.dll
       # Upload the raw .dll only; the human-install zip is assembled in the publish job (no zip-in-zip).

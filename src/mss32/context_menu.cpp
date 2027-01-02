@@ -4,6 +4,8 @@
  *
  * A module opens a menu for something the player clicked (context_menu_open), now the scoreboard for a player (ownerdraw_scoreboard.cpp). This
  * file knows only the number of the target, what it needs about it asks the owner of the menu (contextMenuOwner_t).
+ * A module can also open a menu of its own items (context_menu_openLocal, the edit fields in editfield.cpp): a clicked item calls
+ * the module, nothing is sent to the server.
  *
  * The menu is drawn over all menus of the game, right before the cursor (window_drawMenuCursor), and gets the keys and the mouse before them.
  * It is made again in every frame, so changed states of the items and values in the texts are seen at once. It closes when an item was
@@ -98,7 +100,13 @@ static struct {
     int submenuTime = 0;
 
     contextMenuPanel_t panels[2];   // the drawn menu and its submenu
+
+    // A menu of the game itself (context_menu_openLocal): its items, a clicked one calls onClick
+    std::vector<contextMenuItem_t> localItems;
+    void (*onClick)(const std::string& path) = NULL;
 } context_menu;
+
+#define CONTEXT_MENU_LOCAL "local"      // menu of the local items
 
 
 // ------------------------------------------------------------------------------------------------------------------------------ items
@@ -128,13 +136,15 @@ static bool context_menu_isIn(const contextMenuItem_t& item, const std::string& 
 static std::vector<contextMenuRow_t> context_menu_getRows(const contextMenuOwner_t* owner, const std::string& menu, const std::string& parent, int target)
 {
     std::vector<contextMenuRow_t> rows;
-    for (size_t i = 0; i < context_menu_items.size(); i++) {
-        const contextMenuItem_t& item = context_menu_items[i];
+    const bool local = context_menu.onClick != NULL;
+    const std::vector<contextMenuItem_t>& items = local ? context_menu.localItems : context_menu_items;
+    for (size_t i = 0; i < items.size(); i++) {
+        const contextMenuItem_t& item = items[i];
         if (!context_menu_isIn(item, menu, parent))
             continue;
         contextMenuRow_t row = {};
         row.item = &item;
-        row.state = context_menu_getState(i, target);
+        row.state = local ? item.state : context_menu_getState(i, target);
         if (row.state == 'h' || (item.who != 'a' && !owner->isFor(target, item.who)))
             continue;
         if (item.separator) {
@@ -144,7 +154,7 @@ static std::vector<contextMenuRow_t> context_menu_getRows(const contextMenuOwner
         }
         if (parent.empty()) {
             // An item with a submenu that has nothing to show is not there
-            bool hasSubmenu = std::any_of(context_menu_items.begin(), context_menu_items.end(),
+            bool hasSubmenu = std::any_of(items.begin(), items.end(),
                 [&](const contextMenuItem_t& other) { return context_menu_isIn(other, menu, item.path); });
             row.submenu = hasSubmenu && !context_menu_getRows(owner, menu, item.path, target).empty();
             if (hasSubmenu && !row.submenu)
@@ -201,6 +211,37 @@ bool context_menu_open(const contextMenuOwner_t* owner, const std::string& menu,
     context_menu.target = target;
     context_menu.responseTarget = responseTarget;
     context_menu.item = item;
+    context_menu.drawTime = ui_displayContext->realTime;
+    context_menu_toUnits(&x, &y);
+    context_menu.x = x + 3.0f;
+    context_menu.y = y + 3.0f;
+    return true;
+}
+
+/**
+ * Opens a menu of the game itself at the point (real screen pixels): the items are given here, a clicked one calls onClick with its path. The
+ * owner only says if the menu stays open (isAlive, the target is 0). False when it has no visible item.
+ */
+bool context_menu_openLocal(const contextMenuOwner_t* owner, const std::vector<contextMenuLocalItem_t>& items, void (*onClick)(const std::string& path), float x, float y)
+{
+    context_menu_close();
+    for (const contextMenuLocalItem_t& local : items) {
+        contextMenuItem_t item;
+        item.menu = CONTEXT_MENU_LOCAL;
+        item.path = local.path;
+        item.text = local.text;
+        item.state = local.enabled ? 'e' : 'd';
+        item.separator = !local.path.empty() && local.path.back() == '-';
+        context_menu.localItems.push_back(item);
+    }
+    context_menu.onClick = onClick;
+    if (context_menu_getRows(owner, CONTEXT_MENU_LOCAL, "", 0).empty()) {
+        context_menu_close();
+        return false;
+    }
+    context_menu.owner = owner;
+    context_menu.menu = CONTEXT_MENU_LOCAL;
+    context_menu.target = 0;
     context_menu.drawTime = ui_displayContext->realTime;
     context_menu_toUnits(&x, &y);
     context_menu.x = x + 3.0f;
@@ -338,6 +379,15 @@ bool context_menu_handleKey(int key, int down)
                 return true;
             if (row->submenu) {         // usually the mouse has opened it already
                 context_menu_setSubmenu(row->item->path, x, y);
+                return true;
+            }
+            if (context_menu.onClick) {
+                void (*onClick)(const std::string&) = context_menu.onClick;
+                const std::string path = row->item->path;
+                bool alive = context_menu.owner->isAlive(context_menu.target);
+                context_menu_close();
+                if (alive)
+                    onClick(path);
                 return true;
             }
             // The target can be gone since the last drawn frame

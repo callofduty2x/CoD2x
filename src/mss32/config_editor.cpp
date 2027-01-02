@@ -43,6 +43,7 @@
 #include "shared.h"
 #include "drawing.h"
 #include "menu_binds.h"
+#include "menu_feeder.h"
 #include "menu_helper.h"
 #include "ownerdraw.h"
 #include "server_browser.h"
@@ -261,7 +262,7 @@ const char* config_editor_itemText(itemDef_t* item, int column, int index)
     } else {
         text = line.text;
         std::replace(text.begin(), text.end(), '\t', ' ');
-        // The codes in the line are its characters. Until the next text or the end of the list (server_browser.cpp)
+        // The codes in the line are its characters. Until the next text or the end of the list (menu_feeder.cpp)
         text_setLiteral(true);
         menu_helper_fitColumn(text, item, column);
     }

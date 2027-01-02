@@ -7,6 +7,12 @@
  * Paste reads the Unicode text of the clipboard.
  *
  * Edit fields of the menus:
+ *   - a selection like in a text box of Windows - vanilla had none: Shift + arrows / Home / End, the mouse dragged with the
+ *     left button held (out of the field the text scrolls), Shift + click, a double click (the word), Ctrl+A (all); a typed
+ *     character, Backspace, Delete and a paste replace the selected part
+ *   - the clipboard - vanilla had none: cut (Ctrl+X, Shift+Delete), copy (Ctrl+C, Ctrl+Insert: the selected part, the
+ *     whole value if nothing is selected), paste (Ctrl+V, Shift+Insert)
+ *   - the right button opens a context menu (context_menu.cpp) with cut, copy, paste, delete and select all
  *   - always in insert mode (cursor "|"): vanilla switched to overstrike mode (cursor "_", the typed characters overwrite
  *     the text) at every click on the field, Insert does not switch it any more
  *   - a click puts the cursor at the clicked place, the keyboard (ENTER) at the end of the text - vanilla put it at the start
@@ -15,6 +21,7 @@
  *   - the value is drawn as it is typed, its codes as characters ("^1Name" - the field edits the codes, not their look)
  *   - maxPaintChars -1 (vanilla: a count of characters, whatever their width is): as much of the value as fits into the
  *     field, with "..." on the side where the rest of it is ("...go go go everybody...")
+ *   - the value next to a slider can be typed (editfield_number.cpp)
  */
 
 #include "editfield.h"
@@ -25,12 +32,18 @@
 #include <string.h>
 #include <algorithm>
 #include <string>
+#include <vector>
 
 #include "shared.h"
 #include "charset.h"
+#include "context_menu.h"
 #include "text.h"
 #include "drawing.h"
+#include "editfield_number.h"
+#include "language.h"
 #include "menu_disabled.h"
+#include "menu_helper.h"
+#include "ownerdraw.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_menu.h"
@@ -114,7 +127,7 @@ static int editfield_typeByte(const char* text, int cursor, int ch, int maxLen)
 
 // Called for the typed characters of the console and the chat (CL_CharEvent), 8 = backspace, 0x16 = ctrl-v (paste).
 // 0040a1b0    void Field_CharEvent(void* edit @ eax, int32_t ch @ ebx)
-static void Field_CharEvent(field_t* edit, int ch)
+static void Field_CharEvent(eax<field_t*> edit, ebx<int> ch)
 {
     // CoD2x: UTF-8 texts - backspace deletes the whole character, a character is typed only whole and in overstrike
     // mode replaces the whole character at the cursor (its bytes are inserted)
@@ -139,7 +152,7 @@ static void Field_CharEvent(field_t* edit, int ch)
 
     // Call the original function
     for (int i = 0; i < count; i++)
-        ASM_CALL(RETURN_VOID, 0x0040a1b0, 0, EAX(edit), EBX(ch));
+        call(0x0040a1b0, edit, ch);
 
     // CoD2x: UTF-8 texts
     key_overstrikeMode = overstrike;
@@ -148,19 +161,9 @@ static void Field_CharEvent(field_t* edit, int ch)
     // CoD2x: End
 }
 
-static void Field_CharEvent_Win32()
-{
-    field_t* edit;
-    int ch;
-    ASM( movr, edit, "eax" );
-    ASM( movr, ch, "ebx" );
-
-    Field_CharEvent(edit, ch);
-}
-
 // Keys of the console and the chat field: arrows, delete, home, end, insert, paste (shift-insert)
 // 00409ff0    void Field_KeyDownEvent(void* edit @ eax, int32_t key @ ebx)
-static void Field_KeyDownEvent(field_t* edit, int key)
+static void Field_KeyDownEvent(eax<field_t*> edit, ebx<int> key)
 {
     // CoD2x: UTF-8 texts - delete deletes the whole character
     int count = 1;
@@ -170,7 +173,7 @@ static void Field_KeyDownEvent(field_t* edit, int key)
 
     // Call the original function
     for (int i = 0; i < count; i++)
-        ASM_CALL(RETURN_VOID, 0x00409ff0, 0, EAX(edit), EBX(key));
+        call(0x00409ff0, edit, key);
 
     // CoD2x: UTF-8 texts - the arrows move over whole characters
     if (charset_isUtf8()) {
@@ -181,14 +184,91 @@ static void Field_KeyDownEvent(field_t* edit, int key)
     // CoD2x: End
 }
 
-static void Field_KeyDownEvent_Win32()
+/**
+ * Opens the clipboard. Another program holds it for a moment after its content changes (the clipboard history of
+ * Windows, clipboard managers), so it is tried for up to 100 ms.
+ */
+static bool editfield_openClipboard(HWND owner)
 {
-    field_t* edit;
-    int key;
-    ASM( movr, edit, "eax" );
-    ASM( movr, key, "ebx" );
+    for (int i = 0; i < 10; i++) {
+        if (OpenClipboard(owner))
+            return true;
+        Sleep(10);
+    }
+    return false;
+}
 
-    Field_KeyDownEvent(edit, key);
+/**
+ * The first line of the Unicode text of the clipboard as the bytes the keyboard would type (UTF-8, else the nearest
+ * characters of the code page of the texts), without control characters.
+ */
+static std::string editfield_readClipboard()
+{
+    std::string typed;
+    if (!editfield_openClipboard(NULL))
+        return typed;
+    HANDLE data = GetClipboardData(CF_UNICODETEXT);
+    const wchar_t* text = data ? (const wchar_t*)GlobalLock(data) : NULL;
+    if (text) {
+        for (const wchar_t* p = text; *p && *p != L'\n' && *p != L'\r' && *p != L'\b'; p++) {
+            uint32_t c = *p;
+            if (c < 0x20)
+                continue; // control characters: 0x16 would paste again, 0x03 clears the field of the console
+            if (c >= 0xD800 && c <= 0xDBFF && p[1] >= 0xDC00 && p[1] <= 0xDFFF) { // surrogate pair
+                c = 0x10000 + ((c - 0xD800) << 10) + (p[1] - 0xDC00);
+                p++;
+            }
+            char bytes[8];
+            int len = charset_convertTypedUnicode(c, bytes, sizeof(bytes));
+            if (len > 0)
+                typed.append(bytes, len);
+        }
+        GlobalUnlock(data);
+    }
+    CloseClipboard();
+    return typed;
+}
+
+/**
+ * Puts a text of the game on the clipboard as Unicode text: its UTF-8 characters, a byte that is not UTF-8 (and every
+ * byte of the languages without UTF-8 texts) as a character of the code page of the texts.
+ */
+static void editfield_writeClipboard(const char* text)
+{
+    std::wstring wide;
+    if (charset_isUtf8()) {
+        for (const char* p = text; *p; ) {
+            int len = charset_getUtf8Length(p);
+            wchar_t chars[4];
+            int count = MultiByteToWideChar(len > 1 ? CP_UTF8 : language_getTextCodePage(), 0, p, len, chars, 4);
+            wide.append(chars, count > 0 ? count : 0);
+            p += len;
+        }
+    } else {
+        int count = MultiByteToWideChar(language_getTextCodePage(), 0, text, -1, NULL, 0);
+        if (count > 1) {
+            wide.resize(count);
+            MultiByteToWideChar(language_getTextCodePage(), 0, text, -1, &wide[0], count);
+            wide.resize(count - 1);
+        }
+    }
+
+    // The window of the game owns the clipboard: SetClipboardData fails for a clipboard emptied without an owner
+    if (!editfield_openClipboard(win_hwnd))
+        return;
+    EmptyClipboard();
+    size_t size = (wide.size() + 1) * sizeof(wchar_t);
+    HGLOBAL data = GlobalAlloc(GMEM_MOVEABLE, size);
+    void* buffer = data ? GlobalLock(data) : NULL;
+    if (buffer) {
+        memcpy(buffer, wide.c_str(), size);
+        GlobalUnlock(data);
+        if (!SetClipboardData(CF_UNICODETEXT, data))
+            GlobalFree(data);
+    } else if (data) {
+        GlobalFree(data);
+    }
+    CloseClipboard();
 }
 
 // The first line of the text of the clipboard, typed into the field. Reimplemented: the original reads the ANSI text
@@ -198,27 +278,8 @@ static void Field_KeyDownEvent_Win32()
 // 00409fa0    void Field_Paste(void* edit)
 static void Field_Paste(field_t* edit)
 {
-    if (!OpenClipboard(NULL))
-        return;
-    HANDLE data = GetClipboardData(CF_UNICODETEXT);
-    const wchar_t* text = data ? (const wchar_t*)GlobalLock(data) : NULL;
-    if (text) {
-        for (const wchar_t* p = text; *p && *p != L'\n' && *p != L'\r' && *p != L'\b'; p++) {
-            uint32_t c = *p;
-            if (c < 0x20)
-                continue; // control characters: 0x16 would paste again, 0x03 clears the field
-            if (c >= 0xD800 && c <= 0xDBFF && p[1] >= 0xDC00 && p[1] <= 0xDFFF) { // surrogate pair
-                c = 0x10000 + ((c - 0xD800) << 10) + (p[1] - 0xDC00);
-                p++;
-            }
-            char bytes[8];
-            int len = charset_convertTypedUnicode(c, bytes, sizeof(bytes));
-            for (int i = 0; i < len; i++)
-                Field_CharEvent(edit, (uint8_t)bytes[i]);
-        }
-        GlobalUnlock(data);
-    }
-    CloseClipboard();
+    for (char byte : editfield_readClipboard())
+        Field_CharEvent(edit, (uint8_t)byte);
 }
 
 // Bytes of the character at pos / before pos, at least 1 (whole UTF-8 characters with the UTF-8 texts)
@@ -242,11 +303,30 @@ static std::string editfield_getValue(const itemDef_t* item)
     return Dvar_GetValue_String_Safe(item->dvar);
 }
 
+/** The cursor of the field in its value of len bytes: at the end when it is out of the value. */
+static int editfield_getCursor(const itemDef_t* item, int len)
+{
+    return item->cursorPos >= 0 && item->cursorPos <= len ? item->cursorPos : len;
+}
+
+/** The drawn part of the value (maxPaintChars bytes from paintOffset) is moved so it shows the cursor. */
+static void editfield_showCursor(itemDef_t* item, editFieldDef_t* editDef, const char* value)
+{
+    int len = (int)strlen(value);
+    int cursor = editfield_getCursor(item, len);
+    int offset = editDef->paintOffset >= 0 && editDef->paintOffset <= len ? editDef->paintOffset : 0;
+    if (cursor < offset)
+        offset = cursor;
+    while (editDef->maxPaintChars > 0 && cursor - offset > editDef->maxPaintChars)
+        offset += editfield_getStepAt(value, offset);
+    editDef->paintOffset = offset;
+}
+
 /** An arrow in the edit field of a menu: the cursor one character to the left / right, the drawn part follows it. */
 static void editfield_moveCursor(itemDef_t* item, editFieldDef_t* editDef, const char* value, bool right)
 {
     int len = (int)strlen(value);
-    int cursor = item->cursorPos >= 0 && item->cursorPos <= len ? item->cursorPos : len;
+    int cursor = editfield_getCursor(item, len);
     if (right && cursor < len)
         cursor += editfield_getStepAt(value, cursor);
     else if (!right && cursor > 0)
@@ -254,14 +334,74 @@ static void editfield_moveCursor(itemDef_t* item, editFieldDef_t* editDef, const
     if (cursor > len)
         cursor = len;
     item->cursorPos = cursor;
+    editfield_showCursor(item, editDef, value);
+}
 
-    // The drawn part (maxPaintChars bytes from paintOffset) shows the cursor
-    int offset = editDef->paintOffset >= 0 && editDef->paintOffset <= len ? editDef->paintOffset : 0;
-    if (cursor < offset)
-        offset = cursor;
-    while (editDef->maxPaintChars > 0 && cursor - offset > editDef->maxPaintChars)
-        offset += editfield_getStepAt(value, offset);
-    editDef->paintOffset = offset;
+// The edit field the editing of which was started (editfield_beginEdit), NULL when no field is edited
+static itemDef_t* editfield_editItem = NULL;
+
+// The selection of the edited field is between editfield_selAnchor and the cursor (either can be the first one)
+static int editfield_selAnchor = -1;        // byte index, -1 = nothing is selected
+static bool editfield_isDragging = false;   // the left button is held since a click into the field: the cursor follows the mouse
+static int editfield_lastCursor = 0;        // the cursor of the edited field in the last frame (a click moves it)
+static int editfield_clickTime = 0;         // the last click into the field, for a double click
+static int editfield_clickPos = -1;
+
+// The characters Windows types for Ctrl + a letter
+#define EDITFIELD_CTRL_A    0x01    // select all
+#define EDITFIELD_CTRL_C    0x03    // copy
+#define EDITFIELD_CTRL_V    0x16    // paste
+#define EDITFIELD_CTRL_X    0x18    // cut
+
+#define EDITFIELD_DOUBLE_CLICK_TIME 400     // ms
+#define EDITFIELD_DRAG_SCROLL_TIME  40      // ms per character the text scrolls while the mouse is dragged out of the field
+
+/** The selected part of the value of the edited field (bytes start .. end), false if nothing is selected. */
+static bool editfield_getSelection(const itemDef_t* item, const char* value, int* start, int* end)
+{
+    if (editfield_selAnchor < 0 || !g_editingField || g_editItem != item)
+        return false;
+    int len = (int)strlen(value);
+    int cursor = editfield_getCursor(item, len);
+    int anchor = std::min(editfield_selAnchor, len);
+    *start = std::min(anchor, cursor);
+    *end = std::max(anchor, cursor);
+    return *start < *end;
+}
+
+/** Deletes the selected part of the value, the cursor is at its place. False if nothing was selected. */
+static bool editfield_deleteSelection(itemDef_t* item)
+{
+    std::string value = editfield_getValue(item);
+    int start, end;
+    bool selected = editfield_getSelection(item, value.c_str(), &start, &end);
+    editfield_selAnchor = -1;
+    if (!selected)
+        return false;
+    value.erase(start, end - start);
+    Dvar_SetFromStringByName(item->dvar, value.c_str());
+    item->cursorPos = start;
+    editFieldDef_t* editDef = Item_GetEditFieldDef(item);
+    if (editDef)
+        editfield_showCursor(item, editDef, editfield_getValue(item).c_str());
+    return true;
+}
+
+/** Selects the word (or the spaces) at the place of the text. */
+static void editfield_selectWord(itemDef_t* item, const char* value, int pos)
+{
+    int len = (int)strlen(value);
+    if (len == 0)
+        return;
+    pos = std::max(0, std::min(pos, len));
+    bool space = value[pos < len ? pos : pos - 1] == ' ';
+    int start = pos, end = pos;
+    while (start > 0 && (value[start - 1] == ' ') == space)
+        start--;
+    while (end < len && (value[end] == ' ') == space)
+        end++;
+    editfield_selAnchor = start;
+    item->cursorPos = end;
 }
 
 // Keys and characters (key | K_CHAR_FLAG) of the edit field of a menu that is edited (the value of its dvar).
@@ -277,6 +417,106 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     // digit comes as a character, with Alt held it is a part of an Alt code (Alt + 9 4 = "^") - vanilla moved the cursor by 4 and 6
     if (key >= K_KP_HOME && key <= K_KP_DEL && key != K_KP_ENTER && ((GetKeyState(VK_NUMLOCK) & 1) || (GetKeyState(VK_MENU) & 0x8000)))
         return 1;
+    // CoD2x: End
+
+    // CoD2x: the value of a slider - Enter, Tab and the up / down arrow set it, ESC does not; only a number can be typed
+    if (editfield_number_isEdited(item)) {
+        if (key == K_ESCAPE || key == K_ENTER || key == K_KP_ENTER || key == K_TAB || key == K_UPARROW || key == K_DOWNARROW) {
+            editfield_number_end(key != K_ESCAPE);
+            return 0;
+        }
+        if (key == (K_CHAR_FLAG | ','))     // the decimal separator of the numeric keypad in many languages
+            key = K_CHAR_FLAG | '.';
+        if ((key & K_CHAR_FLAG) && (key & ~K_CHAR_FLAG) >= 0x20) {
+            // The text with the character typed over the selected part
+            std::string text = editfield_getValue(item);
+            int start = editfield_getCursor(item, (int)text.size()), end = start;
+            editfield_getSelection(item, text.c_str(), &start, &end);
+            text.replace(start, end - start, 1, (char)(key & ~K_CHAR_FLAG));
+            if (!editfield_number_isValid(text))
+                return 1;
+        }
+    }
+    // CoD2x: End
+
+    // CoD2x: the selection and the clipboard, like in a text box of Windows - vanilla had only paste, in the console and the chat.
+    // The state of Shift and Ctrl is the one of the keys of the game (also the keys of the tests).
+    if (item->dvar) {
+        const bool shift = playerKeys[K_SHIFT].down, ctrl = playerKeys[K_CTRL].down;
+        const bool isChar = (key & K_CHAR_FLAG) != 0;
+        const int ch = isChar ? (key & ~K_CHAR_FLAG) : 0;
+        const bool isInsert = key == K_INS || key == K_KP_INS, isDelete = key == K_DEL || key == K_KP_DEL;
+        const bool isLeft = key == K_LEFTARROW || key == K_KP_LEFTARROW, isRight = key == K_RIGHTARROW || key == K_KP_RIGHTARROW;
+        const bool isHome = key == K_HOME || key == K_KP_HOME, isEnd = key == K_END || key == K_KP_END;
+        const std::string text = editfield_getValue(item);
+        const int len = (int)text.size();
+        const int cursor = editfield_getCursor(item, len);
+        int selStart = 0, selEnd = 0;
+        const bool selected = editfield_getSelection(item, text.c_str(), &selStart, &selEnd);
+
+        // Ctrl+A: everything is selected
+        if (ch == EDITFIELD_CTRL_A) {
+            editfield_selAnchor = 0;
+            item->cursorPos = len;
+            return 1;
+        }
+        // Ctrl+C, Ctrl+Insert: the selected part on the clipboard, the whole value if nothing is selected
+        if (ch == EDITFIELD_CTRL_C || (isInsert && ctrl)) {
+            editfield_writeClipboard(selected ? text.substr(selStart, selEnd - selStart).c_str() : text.c_str());
+            return 1;
+        }
+        // Ctrl+X, Shift+Delete: the selected part is cut
+        if (ch == EDITFIELD_CTRL_X || (isDelete && shift)) {
+            if (selected) {
+                editfield_writeClipboard(text.substr(selStart, selEnd - selStart).c_str());
+                editfield_deleteSelection(item);
+            }
+            return 1;
+        }
+        // Ctrl+V, Shift+Insert: the first line of the text of the clipboard is typed over the selected part - every character
+        // goes through the field like a typed one (a numeric field takes only digits) and the paste ends at the first one the
+        // field does not take (it is full)
+        if (ch == EDITFIELD_CTRL_V || (isInsert && shift)) {
+            std::string typed = editfield_readClipboard();
+            if (typed.empty())
+                return 1;
+            editfield_deleteSelection(item);
+            for (size_t pos = 0; pos < typed.size(); ) {
+                size_t charLen = charset_isUtf8() ? charset_getUtf8Length(typed.c_str() + pos) : 1;
+                size_t before = editfield_getValue(item).size();
+                for (size_t i = 0; i < charLen && pos + i < typed.size(); i++)
+                    Item_TextField_HandleKey(dc, item, K_CHAR_FLAG | (uint8_t)typed[pos + i]);
+                if (editfield_getValue(item).size() == before)
+                    break;
+                pos += charLen;
+            }
+            return 1;
+        }
+        // Backspace and Delete delete the selected part, a typed character replaces it
+        if (isDelete || ch == 8) {
+            if (editfield_deleteSelection(item))
+                return 1;
+        } else if (ch >= 0x20) {
+            editfield_deleteSelection(item);
+        }
+        // The arrows, Home and End: with Shift the selection follows the cursor, without it the selection ends - the left
+        // arrow puts the cursor at its start, the right one at its end
+        if (isLeft || isRight || isHome || isEnd) {
+            if (shift) {
+                if (editfield_selAnchor < 0)
+                    editfield_selAnchor = cursor;
+            } else {
+                editfield_selAnchor = -1;
+                if (selected && (isLeft || isRight)) {
+                    item->cursorPos = isLeft ? selStart : selEnd;
+                    editFieldDef_t* selDef = Item_GetEditFieldDef(item);
+                    if (selDef)
+                        editfield_showCursor(item, selDef, text.c_str());
+                    return 1;
+                }
+            }
+        }
+    }
     // CoD2x: End
 
     // CoD2x: the arrows move the cursor by one character - vanilla jumped over a color code ("^1") at once, the codes are
@@ -298,10 +538,7 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     if (isUtf8Text) {
         std::string text = editfield_getValue(item);
         const char* value = text.c_str();
-        int cursor = item->cursorPos;
-        int len = (int)strlen(value);
-        if (cursor < 0 || cursor > len)
-            cursor = len;
+        int cursor = editfield_getCursor(item, (int)text.size());
         int ch = key & ~K_CHAR_FLAG;
         if (key == (K_CHAR_FLAG | 8))
             count = editfield_getCharLengthBefore(value, cursor);
@@ -314,7 +551,7 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
                 return 1;
             int del = K_DEL;
             for (int i = 0; i < replaced; i++)
-                ASM_CALL(RETURN_VOID, 0x0053d590, 3, PUSH(dc), PUSH(item), PUSH(del));
+                call(0x0053d590, dc, item, del);
         }
         if (count == 0)
             return 1;
@@ -336,7 +573,7 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     // Call the original function
     int ret = 0;
     for (int i = 0; i < count; i++)
-        ASM_CALL(RETURN(ret), 0x0053d590, 3, PUSH(dc), PUSH(item), PUSH(key));
+        ret = call<int>(0x0053d590, dc, item, key);
 
     // CoD2x: the cursor is right behind the typed character and at the place of the deleted one - vanilla moved it
     // over a color code ("^1") that was next to it, the codes are shown as characters now: a character typed in front
@@ -369,15 +606,15 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     return ret;
 }
 
-
-
-// The edit field the editing of which was started (editfield_beginEdit), NULL when no field is edited
-static itemDef_t* editfield_editItem = NULL;
-
-/** The editing of the edit field of a menu starts: insert mode, the cursor at the end of the text and shown. */
+/**
+ * The editing of the edit field of a menu starts: insert mode, the cursor at the end of the text and shown, nothing selected -
+ * the value of a slider is all selected, a new number is typed over it.
+ */
 static void editfield_beginEdit(itemDef_t* item)
 {
     key_overstrikeMode = 0;
+    editfield_selAnchor = editfield_number_begin(item) ? 0 : -1;
+    editfield_isDragging = false;
 
     editFieldDef_t* editDef = Item_GetEditFieldDef(item);
     if (!editDef || !item->dvar)
@@ -396,13 +633,25 @@ static void editfield_beginEdit(itemDef_t* item)
 
 #define EDITFIELD_CUT "..."         // drawn on the side where a part of the value is hidden (maxPaintChars -1)
 #define EDITFIELD_PADDING 5.0f      // free space at the right edge of the field, for the cursor too
+#define EDITFIELD_CURSOR_BLINK_TIME 500     // ms the cursor is shown, then hidden
 
 // The value of the field that is drawn now with its EDITFIELD_CUT, only for maxPaintChars -1
 static std::string editfield_partText;
 static bool editfield_isPartDrawn = false;
+static bool editfield_isNumberDrawn = false;    // it is the whole value of a slider (editfield_number_getText), without the cut
 static int editfield_partPrefix = 0;    // bytes in front of the value
+static int editfield_partEnd = 0;       // the end of the drawn part in the value
 static const itemDef_t* editfield_partItem = NULL;  // the last edited one and its paintOffset: a click sets it to 0 (vanilla)
 static int editfield_partOffset = 0;
+
+/**
+ * Width of the first len bytes of the text in units of the 640x480 screen, with fractions: UI_TextWidth cuts it to whole
+ * units (4 pixels of a 2560 wide screen), the cursor and the selection would not be at the edges of the characters.
+ */
+static float editfield_textWidth(const char* text, int len, fontHandle_t* font, float scale)
+{
+    return (float)gfx_funcs_R_TextWidth(text, len, font) * gfx_funcs_R_NormalizedTextScale(font, scale);
+}
 
 /** x of the value of an edit field, like Item_TextField_Paint: behind the label. */
 static float editfield_getValueX(const itemDef_t* item)
@@ -422,10 +671,10 @@ static void editfield_fitPart(itemDef_t* item, editFieldDef_t* editDef, const ch
         offset = editfield_getCharStart(value, offset);
 
     text_setLiteral(true);
-    float cutWidth = (float)UI_TextWidth(EDITFIELD_CUT, INT_MAX, font, item->textScale);
+    float cutWidth = editfield_textWidth(EDITFIELD_CUT, INT_MAX, font, item->textScale);
     float width = item->window.rect.x + item->window.rect.w - EDITFIELD_PADDING - editfield_getValueX(item);
     auto isFitting = [&](int start, int end) {
-        float partWidth = end > start ? (float)UI_TextWidth(value + start, end - start, font, item->textScale) : 0.0f;
+        float partWidth = end > start ? editfield_textWidth(value + start, end - start, font, item->textScale) : 0.0f;
         return partWidth + (start > 0 ? cutWidth : 0.0f) + (end < len ? cutWidth : 0.0f) <= width;
     };
     while (offset < cursor && !isFitting(offset, cursor))
@@ -448,40 +697,33 @@ static void editfield_fitPart(itemDef_t* item, editFieldDef_t* editDef, const ch
         editfield_partItem = NULL;
     }
     editfield_partPrefix = offset > 0 ? (int)strlen(EDITFIELD_CUT) : 0;
+    editfield_partEnd = end;
     editfield_partText = (offset > 0 ? EDITFIELD_CUT : "") + std::string(value + offset, end - offset) + (end < len ? EDITFIELD_CUT : "");
 }
 
 // 005322c0    int32_t UI_DrawText(char* text, int32_t len, void* font @ esi, float x, float y, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx, float scale, float* color, int32_t style)
 // The value of a text field that is not edited, called by Item_TextField_Paint
-static void editfield_drawValue_Win32(const char* text, int len, float x, float y, float scale, float* color, int32_t style)
+static void editfield_drawValue(const char* text, int len, esi<fontHandle_t*> font, float x, float y, edi<int32_t> horzAlign, ebx<int32_t> vertAlign, float scale, float* color, int32_t style)
 {
-    fontHandle_t* font;
-    int32_t horzAlign, vertAlign;
-    ASM( movr, font, "esi" );
-    ASM( movr, horzAlign, "edi" );
-    ASM( movr, vertAlign, "ebx" );
-
     // CoD2x: the part that fits into the field
     if (editfield_isPartDrawn) {
+        // The number of a slider: the text of the game has the decimal comma in some languages ("0,55")
+        size_t dot = editfield_isNumberDrawn && strchr(text, ',') ? editfield_partText.find('.') : std::string::npos;
+        if (dot != std::string::npos)
+            editfield_partText[dot] = ',';
         text = editfield_partText.c_str();
         len = INT_MAX;
     }
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x005322c0, 7, PUSH(text), PUSH(len), ESI(font), PUSH(x), PUSH(y), EDI(horzAlign), EBX(vertAlign), PUSH(scale), PUSH(color), PUSH(style));
+    call(0x005322c0, text, len, font, x, y, horzAlign, vertAlign, scale, color, style);
 }
 
 // 00532360    int32_t UI_DrawTextWithCursor(char* text, int32_t len, void* font @ esi, float x, float y, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx, float scale, float* color, int32_t style, int32_t cursorPos, int32_t cursorChar)
 // The value of the edited text field, called by Item_TextField_Paint. cursorPos is from the start of the text.
-static void editfield_drawValueWithCursor_Win32(const char* text, int len, float x, float y, float scale, float* color, int32_t style, int32_t cursorPos, int32_t cursorChar)
+static void editfield_drawValueWithCursor(const char* text, int len, esi<fontHandle_t*> font, float x, float y, edi<int32_t> horzAlign, ebx<int32_t> vertAlign, float scale, float* color, int32_t style, int32_t cursorPos, int32_t cursorChar)
 {
-    fontHandle_t* font;
-    int32_t horzAlign, vertAlign;
-    ASM( movr, font, "esi" );
-    ASM( movr, horzAlign, "edi" );
-    ASM( movr, vertAlign, "ebx" );
-
     // CoD2x: the part that fits into the field
     if (editfield_isPartDrawn) {
         text = editfield_partText.c_str();
@@ -490,8 +732,33 @@ static void editfield_drawValueWithCursor_Win32(const char* text, int len, float
     }
     // CoD2x: End
 
-    // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00532360, 9, PUSH(text), PUSH(len), ESI(font), PUSH(x), PUSH(y), EDI(horzAlign), EBX(vertAlign), PUSH(scale), PUSH(color), PUSH(style), PUSH(cursorPos), PUSH(cursorChar));
+    // CoD2x: the cursor is a thin line exactly between two characters, like in a text box of Windows. The renderer draws
+    // the character '|' from that place: its line is in the middle of the width of the character, so it was drawn up to
+    // half a character to the right, over the next letter. The value is drawn without the cursor of the renderer
+    // (UI_DrawText, 0x005322c0).
+    call(0x005322c0, text, len, font, x, y, horzAlign, vertAlign, scale, color, style);
+
+    // It blinks, and is shown for the first half of a second after it moved or the text changed
+    static int shownTime = 0, shownPos = -1;
+    static std::string shownText;
+    int time = ui_displayContext->realTime;
+    if (cursorPos != shownPos || shownText != text || time < shownTime) {
+        shownPos = cursorPos;
+        shownText = text;
+        shownTime = time;
+    }
+    if ((time - shownTime) % (2 * EDITFIELD_CURSOR_BLINK_TIME) >= EDITFIELD_CURSOR_BLINK_TIME)
+        return;
+
+    int textLen = (int)strlen(text);
+    int cursor = cursorPos < 0 ? 0 : cursorPos > textLen ? textLen : cursorPos;
+    float cursorX = x + (cursor > 0 ? editfield_textWidth(text, cursor, font, scale) : 0.0f);
+    float height = (float)UI_TextHeight(font, scale);
+    // Whole pixels: half a unit of the 640x480 screen, at least 1 (1 pixel up to 1280x960, 2 from 1920x1440)
+    float unit = drawing_screenRect(0.0f, 0.0f, 1.0f, 1.0f, horzAlign, vertAlign).w;
+    float width = unit > 0.0f ? std::max(1.0f, floorf(unit * 0.5f + 0.5f)) / unit : 0.5f;
+    UI_DrawHandlePic(cursorX - width * 0.5f, y - height - 1.0f, width, height + 3.0f, horzAlign, vertAlign, color, shaderWhite);
+    // CoD2x: End
 }
 
 /**
@@ -510,7 +777,7 @@ static int editfield_getClickedPos(itemDef_t* item, editFieldDef_t* editDef, con
     float x = editfield_getValueX(item);
     fontHandle_t* font = UI_GetFontHandle(item->textFont, item->textScale);
     if (editDef->maxPaintChars < 0 && offset > 0)
-        x += (float)UI_TextWidth(EDITFIELD_CUT, INT_MAX, font, item->textScale);
+        x += editfield_textWidth(EDITFIELD_CUT, INT_MAX, font, item->textScale);
     float cursorX, cursorY;
     drawing_getMenuCursor(&cursorX, &cursorY);
 
@@ -518,7 +785,7 @@ static int editfield_getClickedPos(itemDef_t* item, editFieldDef_t* editDef, con
     float bestDistance = 1e9f;
     text_setLiteral(true);
     for (int pos = offset; ; ) {
-        float width = pos > offset ? (float)UI_TextWidth(value + offset, pos - offset, font, item->textScale) : 0.0f;
+        float width = pos > offset ? editfield_textWidth(value + offset, pos - offset, font, item->textScale) : 0.0f;
         float distance = fabsf(drawing_screenRect(x + width, 0.0f, 0.0f, 0.0f, item->window.rect.horzAlign, item->window.rect.vertAlign).x - cursorX);
         if (distance < bestDistance) {
             bestDistance = distance;
@@ -533,23 +800,192 @@ static int editfield_getClickedPos(itemDef_t* item, editFieldDef_t* editDef, con
 }
 
 /**
+ * The place of the cursor of the edited field while the mouse is dragged with the left button held: the place under the
+ * mouse; out of the field the text scrolls to that side, a character per EDITFIELD_DRAG_SCROLL_TIME.
+ */
+static int editfield_getDragPos(itemDef_t* item, editFieldDef_t* editDef, const char* value)
+{
+    static int scrollTime = 0;
+    int len = (int)strlen(value);
+    int cursor = editfield_getCursor(item, len);
+    int pos = editfield_getClickedPos(item, editDef, value);
+
+    float cursorX, cursorY;
+    drawing_getMenuCursor(&cursorX, &cursorY);
+    const rectDef_t& rect = item->window.rect;
+    float left = drawing_screenRect(editfield_getValueX(item), 0.0f, 0.0f, 0.0f, rect.horzAlign, rect.vertAlign).x;
+    float right = drawing_screenRect(rect.x + rect.w, 0.0f, 0.0f, 0.0f, rect.horzAlign, rect.vertAlign).x;
+    if (cursorX >= left && cursorX <= right)
+        return pos;
+
+    bool step = ui_displayContext->realTime - scrollTime >= EDITFIELD_DRAG_SCROLL_TIME || ui_displayContext->realTime < scrollTime;
+    if (step)
+        scrollTime = ui_displayContext->realTime;
+    if (cursorX < left)
+        return std::min(pos, step && cursor > 0 ? cursor - editfield_getStepBefore(value, cursor) : cursor);
+    return std::max(pos, step && cursor < len ? cursor + editfield_getStepAt(value, cursor) : cursor);
+}
+
+/** The selected part of the value of the edited field is drawn with a colored background, under the text. */
+static void editfield_drawSelection(itemDef_t* item, editFieldDef_t* editDef, const char* value)
+{
+    int start, end;
+    if (!editfield_getSelection(item, value, &start, &end))
+        return;
+    int len = (int)strlen(value);
+    bool fitted = editDef->maxPaintChars < 0;
+    int offset = editDef->paintOffset > 0 && editDef->paintOffset <= len ? editDef->paintOffset : 0;
+    int visibleEnd = fitted ? editfield_partEnd : editDef->maxPaintChars > 0 ? std::min(len, offset + editDef->maxPaintChars) : len;
+    start = std::max(start, offset);
+    end = std::min(end, visibleEnd);
+    if (start >= end)
+        return;
+
+    fontHandle_t* font = UI_GetFontHandle(item->textFont, item->textScale);
+    text_setLiteral(true);
+    float x = editfield_getValueX(item);
+    if (fitted && offset > 0)
+        x += editfield_textWidth(EDITFIELD_CUT, INT_MAX, font, item->textScale);
+    if (start > offset)
+        x += editfield_textWidth(value + offset, start - offset, font, item->textScale);
+    float w = editfield_textWidth(value + start, end - start, font, item->textScale);
+    text_setLiteral(false);
+
+    float h = (float)UI_TextHeight(font, item->textScale);
+    vec4_t color = { 0.2f, 0.45f, 0.9f, 0.65f };
+    UI_DrawHandlePic(x, item->textRect.y - h - 1.0f, w, h + 3.0f, item->window.rect.horzAlign, item->window.rect.vertAlign, color, shaderWhite);
+}
+
+/**
  * A key of a menu was handled by the game (Menu_HandleKey, ownerdraw.cpp). While an edit field is edited: insert mode;
- * a click on it (it starts or continues the editing) puts the cursor at the clicked place.
+ * a click on it (it starts or continues the editing) puts the cursor at the clicked place and the mouse then selects
+ * while the button is held, with Shift it selects from the cursor to the clicked place, a double click selects the word.
  */
 void editfield_menuKeyHandled(int key, int down)
 {
+    editfield_number_checkEnd();
+    if (key == K_MOUSE1 && !down)
+        editfield_isDragging = false;
     if (!g_editingField || !g_editItem)
         return;
     key_overstrikeMode = 0;
+
+    // The first click or ENTER on the value of a slider only selects it
+    itemDef_t* item = g_editItem;
+    if (editfield_number_isItem(item)) {
+        editfield_beginEdit(item);
+        editfield_clickPos = -1;
+        editfield_editItem = item;
+        return;
+    }
     if (key != K_MOUSE1 || !down)
         return;
 
-    itemDef_t* item = g_editItem;
     editFieldDef_t* editDef = Item_GetEditFieldDef(item);
     if (!editDef || !item->dvar)
         return;
-    item->cursorPos = editfield_getClickedPos(item, editDef, editfield_getValue(item).c_str());
+    std::string text = editfield_getValue(item);
+    const char* value = text.c_str();
+    int pos = editfield_getClickedPos(item, editDef, value);
+    bool wasEdited = editfield_editItem == item;
+    int time = ui_displayContext->realTime;
+    if (wasEdited && playerKeys[K_SHIFT].down) {
+        if (editfield_selAnchor < 0)
+            editfield_selAnchor = editfield_lastCursor;
+        item->cursorPos = pos;
+        editfield_isDragging = true;
+    } else if (wasEdited && pos == editfield_clickPos && time - editfield_clickTime <= EDITFIELD_DOUBLE_CLICK_TIME && time >= editfield_clickTime) {
+        editfield_selectWord(item, value, pos);
+        editfield_isDragging = false;
+        editfield_clickPos = -1;
+    } else {
+        editfield_selAnchor = pos;
+        item->cursorPos = pos;
+        editfield_isDragging = true;
+        editfield_clickPos = pos;
+        editfield_clickTime = time;
+    }
     editfield_editItem = item;  // started, Item_TextField_Paint does not move the cursor to the end
+}
+
+
+// ------------------------------------------------------------------------------------------------------ context menu
+
+// The edit field the context menu is open for
+static itemDef_t* editfield_menuItem = NULL;
+
+static bool editfield_menuIsAlive(int target)
+{
+    return g_editingField && g_editItem == editfield_menuItem;
+}
+static bool editfield_menuIsFor(int target, char who)
+{
+    return true;
+}
+static bool editfield_menuGetValue(int target, const std::string& name, std::string* value)
+{
+    return false;
+}
+static const contextMenuOwner_t editfield_menuOwner = { editfield_menuIsAlive, editfield_menuIsFor, editfield_menuGetValue };
+
+/** An item of the context menu was clicked: done like its key. */
+static void editfield_menuClicked(const std::string& path)
+{
+    int key = path == "cut" ? (K_CHAR_FLAG | EDITFIELD_CTRL_X) : path == "copy" ? (K_CHAR_FLAG | EDITFIELD_CTRL_C) :
+        path == "paste" ? (K_CHAR_FLAG | EDITFIELD_CTRL_V) : path == "delete" ? K_DEL : path == "all" ? (K_CHAR_FLAG | EDITFIELD_CTRL_A) : 0;
+    if (key)
+        Item_TextField_HandleKey(ui_displayContext, editfield_menuItem, key);
+}
+
+/**
+ * A key of the menu, before the game handles it (Menu_HandleKey, ownerdraw.cpp), true if it was used. The right button
+ * over an edit field opens the context menu with cut, copy, paste, delete and select all; a field that is not edited
+ * gets a click first, so its editing starts with the cursor at the clicked place.
+ */
+bool editfield_handleMenuKey(menuDef_t* menu, int key, int down)
+{
+    if (down && (key == K_MOUSE1 || key == K_MOUSE2))
+        editfield_number_handleClick();
+    if (key != K_MOUSE2 || !down)
+        return false;
+
+    itemDef_t* item = g_editingField && g_editItem && menu_helper_isCursorOver(g_editItem) ? g_editItem : NULL;
+    if (!item) {
+        itemDef_t* hovered = NULL;
+        for (int i = 0; i < menu->itemCount && !hovered; i++) {
+            itemDef_t* other = menu->items[i];
+            if ((other->type == ITEM_TYPE_EDITFIELD || editfield_number_isItem(other)) && other->dvar &&
+                (other->window.flags & WINDOW_VISIBLE) && !(other->window.staticFlags & WINDOW_DECORATION) && menu_helper_isCursorOver(other))
+                hovered = other;
+        }
+        if (!hovered)
+            return false;
+        Menu_HandleKey(ui_displayContext, menu, K_MOUSE1, 1);
+        editfield_isDragging = false;
+        if (!g_editingField || g_editItem != hovered)
+            return true;    // a disabled field
+        item = hovered;
+    }
+    if (!item->dvar)
+        return false;
+
+    std::string text = editfield_getValue(item);
+    int start, end;
+    bool selected = editfield_getSelection(item, text.c_str(), &start, &end);
+    bool hasText = !text.empty();
+    std::vector<contextMenuLocalItem_t> items = {
+        { "cut", UI_SafeTranslateString("COD2X_EDIT_CUT"), selected },
+        { "copy", UI_SafeTranslateString("COD2X_EDIT_COPY"), hasText },
+        { "paste", UI_SafeTranslateString("COD2X_EDIT_PASTE"), IsClipboardFormatAvailable(CF_UNICODETEXT) != 0 },
+        { "delete", UI_SafeTranslateString("COD2X_EDIT_DELETE"), selected },
+        { "separator-", "", true },
+        { "all", UI_SafeTranslateString("COD2X_EDIT_SELECT_ALL"), hasText },
+    };
+    float x, y;
+    drawing_getMenuCursor(&x, &y);
+    editfield_menuItem = item;
+    context_menu_openLocal(&editfield_menuOwner, items, editfield_menuClicked, x, y);
+    return true;
 }
 
 // True if the value of the item is drawn as it is, its codes as characters: an edit field that can be edited. Mods show
@@ -562,17 +998,14 @@ static bool editfield_isValueLiteral(const itemDef_t* item)
 // 0053fa50    void Item_Text_Paint(struct itemDef_t* item @ eax, void* dc)
 // The label of an edit field, drawn by Item_TextField_Paint before the value: with its codes. Called instead of
 // Item_Text_Paint at that one call (the other items: ownerdraw.cpp).
-static void editfield_paintLabel_Win32(void* dc)
+static void editfield_paintLabel(eax<itemDef_t*> item, void* dc)
 {
-    itemDef_t* item;
-    ASM( movr, item, "eax" );
-
     // CoD2x: only the value is drawn as it is
     text_setLiteral(false);
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0053fa50, 1, EAX(item), PUSH(dc));
+    call(0x0053fa50, item, dc);
 
     // CoD2x: the value is drawn as it is
     text_setLiteral(editfield_isValueLiteral(item));
@@ -584,11 +1017,26 @@ static void editfield_paintLabel_Win32(void* dc)
 static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
 {
     // CoD2x: the editing started since the last frame (click, ENTER, script setfocus): insert mode, the cursor at the end
-    if (!g_editingField)
+    editfield_number_checkEnd();
+    if (!g_editingField) {
         editfield_editItem = NULL;
-    else if (g_editItem == item && editfield_editItem != item) {
+        editfield_isDragging = false;
+    } else if (g_editItem == item && editfield_editItem != item) {
         editfield_editItem = item;
         editfield_beginEdit(item);
+    }
+
+    // The mouse selects while its left button is held since the click into the field
+    bool isEdited = g_editingField && g_editItem == item && item->dvar;
+    editFieldDef_t* editedDef = isEdited ? Item_GetEditFieldDef(item) : NULL;
+    if (editedDef && editfield_isDragging) {
+        if (playerKeys[K_MOUSE1].down) {
+            std::string text = editfield_getValue(item);
+            item->cursorPos = editfield_getDragPos(item, editedDef, text.c_str());
+            editfield_showCursor(item, editedDef, text.c_str());
+        } else {
+            editfield_isDragging = false;
+        }
     }
 
     // The part of the value that fits into the field
@@ -596,6 +1044,19 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
     editfield_isPartDrawn = editDef && editDef->maxPaintChars < 0;
     if (editfield_isPartDrawn)
         editfield_fitPart(item, editDef, editfield_getValue(item).c_str());
+
+    // The value of a slider with more than 2 decimals
+    std::string number = editfield_number_isItem(item) ? editfield_number_getText(item) : "";
+    if (!number.empty()) {
+        editfield_partText = number;
+        editfield_isPartDrawn = editfield_isNumberDrawn = true;
+    }
+
+    // The selected part, under the text
+    if (editedDef) {
+        editfield_drawSelection(item, editedDef, editfield_getValue(item).c_str());
+        editfield_lastCursor = item->cursorPos;
+    }
 
     // The value of an edit field is drawn as it is, its codes as characters
     text_setLiteral(editfield_isValueLiteral(item));
@@ -606,12 +1067,12 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0053fb80, 2, PUSH(dc), PUSH(item));
+    call(0x0053fb80, dc, item);
 
     // CoD2x: End of the edit field
     if (disabled)
         menu_disabled_endColor(item, savedColor);
-    editfield_isPartDrawn = false;
+    editfield_isPartDrawn = editfield_isNumberDrawn = false;
     text_setLiteral(false);
     // CoD2x: End
 }
@@ -625,18 +1086,18 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
 /** Called before the entry point is called. Used to patch the memory. */
 void editfield_patch()
 {
-    patch_call(0x0040bd25, (unsigned int)Field_CharEvent_Win32); // CL_CharEvent - the chat field
-    patch_call(0x0040bd3a, (unsigned int)Field_CharEvent_Win32); // CL_CharEvent - the console field
-    patch_call(0x0040ac7a, (unsigned int)Field_KeyDownEvent_Win32); // Console_Key
-    patch_call(0x0040ae01, (unsigned int)Field_KeyDownEvent_Win32); // Message_Key
+    patch_call<Field_CharEvent>(0x0040bd25); // CL_CharEvent - the chat field
+    patch_call<Field_CharEvent>(0x0040bd3a); // CL_CharEvent - the console field
+    patch_call<Field_KeyDownEvent>(0x0040ac7a); // Console_Key
+    patch_call<Field_KeyDownEvent>(0x0040ae01); // Message_Key
     patch_call(0x0040a02d, (unsigned int)Field_Paste); // Field_KeyDownEvent - shift-insert
     patch_call(0x0040a1d1, (unsigned int)Field_Paste); // Field_CharEvent - ctrl-v
     patch_call(0x0053ea6b, (unsigned int)Item_TextField_HandleKey); // Menu_HandleKey
     patch_call(0x00541d65, (unsigned int)Item_TextField_HandleKey); // sub_541940 - key 0x9b to the edited field
     patch_call(0x00541ffd, (unsigned int)Item_TextField_Paint); // Item_Paint (sub_541940)
-    patch_call(0x0053fbb2, (unsigned int)editfield_paintLabel_Win32); // Item_TextField_Paint - the label
-    patch_call(0x0053fdde, (unsigned int)editfield_drawValueWithCursor_Win32); // Item_TextField_Paint - UI_DrawTextWithCursor
-    patch_call(0x0053fe2f, (unsigned int)editfield_drawValue_Win32); // Item_TextField_Paint - UI_DrawText
+    patch_call<editfield_paintLabel>(0x0053fbb2); // Item_TextField_Paint - the label
+    patch_call<editfield_drawValueWithCursor>(0x0053fdde); // Item_TextField_Paint - UI_DrawTextWithCursor
+    patch_call<editfield_drawValue>(0x0053fe2f); // Item_TextField_Paint - UI_DrawText
 
     // CL_KeyEvent: the repeats of a held key go to the menus only for the keys 0x9a .. 0xa4 with 0 in this table (up,
     // down, page down, page up); the left / right arrow and Delete get 0 too, so they repeat in the edit fields (and

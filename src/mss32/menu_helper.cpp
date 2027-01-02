@@ -63,6 +63,19 @@ bool menu_helper_isCursorOver(const itemDef_t* item)
     return x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
 }
 
+/** True when the item of an open menu is shown, reacts to the mouse and is at the point (real screen pixels, with its aligns). */
+bool menu_helper_isMouseItem(itemDef_t* item, float x, float y)
+{
+    if (!(item->window.flags & WINDOW_VISIBLE) || (item->window.staticFlags & WINDOW_DECORATION))
+        return false;
+    if ((item->dvarFlags & (CVAR_SHOW | CVAR_HIDE)) && !Item_EnableShowViaCvar(item, CVAR_SHOW))
+        return false;
+    if ((item->dvarFlags & (CVAR_ENABLE | CVAR_DISABLE)) && !Item_EnableShowViaCvar(item, CVAR_ENABLE))
+        return false;
+    const rectDef_t& rect = item->window.rect;
+    return drawing_screenRect(rect.x, rect.y, rect.w, rect.h, rect.horzAlign, rect.vertAlign).contains(x, y);
+}
+
 /** The list box with the feeder in the open menu, NULL if the menu is not open. */
 itemDef_t* menu_helper_getList(const char* menuName, int feeder)
 {

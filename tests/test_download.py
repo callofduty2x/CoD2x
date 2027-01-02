@@ -74,7 +74,7 @@ from testlib import ConsoleLog, check, request, wait_until  # noqa: E402
 import game_pipe  # noqa: E402
 import fake_master  # noqa: E402
 
-PORT = 28973
+PORT = testlib.free_port()
 CLIENT_LOG = os.path.join(CLIENT, "main", "console_mp.log")
 CONNECT_TIMEOUT = 120
 

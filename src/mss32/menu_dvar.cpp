@@ -144,15 +144,19 @@ static float menu_dvar_getValue(const menuDvarNumber_t* number)
     return value / number->divisor;
 }
 
-/** Sets the number of the item (a text, like the game sets the cvar of a slider) into its cvar; nothing without the cvar. */
-static void menu_dvar_setValue(const menuDvarNumber_t* number, const char* string)
+/** The value of the cvar for a number of the item, the reverse of menu_dvar_getValue. */
+static float menu_dvar_toCvarValue(const menuDvarNumber_t* number, float value)
+{
+    value *= number->divisor;
+    return number->reversed ? number->offset - value : value;
+}
+
+/** Sets the value into the cvar (into its number the item works with); nothing without the cvar. */
+static void menu_dvar_setCvarValue(const menuDvarNumber_t* number, float value)
 {
     dvar_t* dvar = number->dvar;
     if (!dvar)
         return;
-    float value = (float)atof(string) * number->divisor;
-    if (number->reversed)
-        value = number->offset - value;
 
     char text[128];
     switch (dvar->type) {
@@ -174,6 +178,12 @@ static void menu_dvar_setValue(const menuDvarNumber_t* number, const char* strin
     }
 
     Dvar_SetFromStringFromSource(dvar, text, 0);
+}
+
+/** Sets the number of the item (a text, like the game sets the cvar of a slider) into its cvar; nothing without the cvar. */
+static void menu_dvar_setValue(const menuDvarNumber_t* number, const char* string)
+{
+    menu_dvar_setCvarValue(number, menu_dvar_toCvarValue(number, (float)atof(string)));
 }
 
 /**
@@ -215,7 +225,7 @@ static dvar_t* menu_dvar_getDvarByName(const char* name)
  * the thumb to: the float cvar the slider got from menu_dvar_getDvarByName sets the number into the real cvar.
  */
 // 00438cf0    int32_t Dvar_SetFromStringFromSource(struct dvar_s* dvar @ esi, char* string, int32_t source)
-static void menu_dvar_setFromStringFromSource(dvar_t* dvar, const char* string, int32_t source)
+static void menu_dvar_setFromStringFromSource(esi<dvar_t*> dvar, const char* string, int32_t source)
 {
     if (dvar == &menu_dvar_floatDvar)
         menu_dvar_setValue(&menu_dvar_floatDvarNumber, string);
@@ -223,17 +233,12 @@ static void menu_dvar_setFromStringFromSource(dvar_t* dvar, const char* string, 
         Dvar_SetFromStringFromSource(dvar, string, source);
 }
 
-static void menu_dvar_setFromStringFromSource_Win32(const char* string, int32_t source)
-{
-    dvar_t* dvar;
-    ASM( movr, dvar, "esi" );
-
-    menu_dvar_setFromStringFromSource(dvar, string, source);
-}
-
-/** Called instead of Dvar_GetValue_String_Safe by the slider (arrow keys): the number of the item as a text. */
+/**
+ * The number of the item as a text. Called instead of Dvar_GetValue_String_Safe by the slider (arrow keys), and for the value
+ * that is typed (editfield_number.cpp).
+ */
 // 004375f0    char* Dvar_GetValue_String_Safe(char* name)
-static const char* menu_dvar_getValueStringSafe(const char* name)
+const char* menu_dvar_getValueStringSafe(const char* name)
 {
     menuDvarNumber_t number;
     if (!menu_dvar_parseName(name, &number))
@@ -256,6 +261,35 @@ static void menu_dvar_setFromStringByName(const char* name, const char* string)
 }
 
 
+/**
+ * Sets a number the player typed into the cvar of the menu item. A number out of the limits of the cvar (not of the slider:
+ * sensitivity 0.5 can be typed, its slider starts at 1) is set to the nearest allowed one, the game would refuse it.
+ */
+void menu_dvar_setTypedValue(const char* name, float value)
+{
+    menuDvarNumber_t number;
+    if (!menu_dvar_parseName(name, &number))
+        number.dvar = name ? Dvar_GetDvarByName(name) : NULL;   // a plain float cvar
+    const dvar_t* dvar = number.dvar;
+    if (!dvar)
+        return;
+
+    float min, max;
+    switch (dvar->type) {
+        case DVAR_TYPE_BOOL:    min = 0.0f; max = 1.0f; break;
+        case DVAR_TYPE_INT:     min = (float)dvar->limits.integer.min; max = (float)dvar->limits.integer.max; break;
+        case DVAR_TYPE_ENUM:    min = 0.0f; max = (float)(dvar->limits.enumeration.stringCount - 1); break;
+        case DVAR_TYPE_FLOAT:
+        case DVAR_TYPE_VEC2:
+        case DVAR_TYPE_VEC3:
+        case DVAR_TYPE_VEC4:    min = dvar->limits.decimal.min; max = dvar->limits.decimal.max; break;
+        default:                return;
+    }
+
+    menu_dvar_setCvarValue(&number, fmaxf(min, fminf(menu_dvar_toCvarValue(&number, value), max)));
+}
+
+
 /** Called before the entry point is called. Used to patch the memory. */
 void menu_dvar_patch()
 {
@@ -264,7 +298,7 @@ void menu_dvar_patch()
 
     // 0053dd20: click on a slider, drag of the thumb
     patch_call(0x0053de20, (unsigned int)menu_dvar_getDvarByName);
-    patch_call(0x0053de46, (unsigned int)menu_dvar_setFromStringFromSource_Win32);
+    patch_call<menu_dvar_setFromStringFromSource>(0x0053de46);
 
     // 0053df80: keys of a slider - the value is read, then set by the left or the right arrow
     patch_call(0x0053dfe7, (unsigned int)menu_dvar_getValueStringSafe);

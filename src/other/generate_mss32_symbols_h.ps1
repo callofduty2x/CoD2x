@@ -103,6 +103,16 @@ foreach ($line in $nmOutput) {
         # Strip stdcall/fastcall size decoration (e.g. "Foo@12" -> "Foo")
         $raw = $raw -replace '@\d+$', ''
 
+        # The entry of a hook and its installers (asm_hook.h): templates with the hook function as their argument,
+        # which this nm does not demangle: "Z14asm_hook_entryITnDaXadL_ZL21Field_CharEvent_Win323eaxIP7field_tE3ebxIiEEELi0EEvv".
+        # Written as "asm_hook_entry<Field_CharEvent_Win32>" (the name is behind its length).
+        if ($raw -match '^Z\d+(asm_hook_entry|asm_hook_run|hook|patch_call|patch_jump)I(?:Tn)?(?:Da)?XadL_ZL?(\d+)(.*)$') {
+            $length = [int]$Matches[2]
+            if ($length -le $Matches[3].Length) {
+                $raw = $Matches[1] + '<' + $Matches[3].Substring(0, $length) + '>'
+            }
+        }
+
         # Simplify to just the qualified function name; skip noise symbols.
         $name = Simplify-CppName $raw
         if ($null -eq $name) { continue }
