@@ -12,6 +12,7 @@ Checks:
   - a pasted text ends at maxChars of the field, before a letter that does not fit whole
   - Ctrl+C and Ctrl+Insert put the whole value on the clipboard, the field is not changed
   - the name of the player is the pasted one after the page is closed
+  - the same in a field the cvar of which is a number (Start New Server - Maximum ping)
 
 The clipboard of the user is used by the test: its text is put back at the end.
 
@@ -312,6 +313,68 @@ def test_selection(pipe, out):
     step(pipe, "key ESCAPE", "key ESCAPE")
 
 
+def test_number(pipe, out):
+    """The selection, the clipboard and the menu in a field of Start New Server, its cvar is a number."""
+    def ping():
+        return dvar(pipe, "sv_maxPing")
+
+    step(pipe, "click MENU_START_NEW_SERVER")
+    check_open(pipe, "createserver_serversettings", True, "the menu of a new server is open")
+    old = ping()
+    request(pipe, "sv_maxPing 123")
+    field = [m.groups() for m in (re.match(r"^\s+(-?\d+)\s+(-?\d+)\s.*\sdvar sv_maxping\s*$", line) for line in request(pipe, "menus")) if m]
+    if not field:
+        raise RuntimeError("the field of sv_maxPing is not in the open menu")
+    click = "click %s %s" % field[0]
+    step(pipe, click, "key END")
+
+    # Copy, a typed character and a paste replace the selected digits
+    check(copied(pipe) == "123", "number: Ctrl+C copies the value: %r" % get_clipboard())
+    shift(pipe, "LEFTARROW", "LEFTARROW")
+    testlib.screenshot(pipe, out, "06_number_selected", settle=0.2)
+    check(copied(pipe) == "23", "number: Shift + left arrow selects: %r" % get_clipboard())
+    type_text(pipe, "4")
+    check(ping() == "14", "number: a digit replaces the selected ones: %r" % ping())
+    step(pipe, 'type "%s"' % CTRL_A)
+    type_text(pipe, "56")
+    check(ping() == "56", "number: digits are typed over the whole value: %r" % ping())
+    set_clipboard("78")
+    step(pipe, 'type "%s"' % CTRL_A, 'type "%s"' % CTRL_V)
+    check(ping() == "78", "number: a paste replaces the whole value: %r" % ping())
+    set_clipboard("9")
+    step(pipe, "key HOME", 'type "%s"' % CTRL_V)
+    check(ping() == "978", "number: it is pasted at the cursor: %r" % ping())
+
+    # The mouse and the menu
+    time.sleep(0.5)
+    step(pipe, click, click)
+    check(copied(pipe) == "978", "number: a double click selects the value: %r" % get_clipboard())
+    step(pipe, click + " MOUSE2")
+    time.sleep(0.2)
+    items = menu_items(pipe)
+    check(bool(items) and all(items[path]["state"] == "e" for path in ("cut", "copy", "paste", "delete", "all")),
+          "number: the right button opens the menu, all items are enabled: %s" % items)
+    menu_click(pipe, "cut")
+    check(get_clipboard() == "978" and ping() == "0", "number: Cut of the menu: %r, %r" % (ping(), get_clipboard()))
+    type_text(pipe, "5")
+    check(ping() == "5", "number: a digit is typed after the value was deleted: %r" % ping())
+    step(pipe, 'type "\x086"')
+    check(ping() == "6", "number: and after the last digit was deleted by Backspace: %r" % ping())
+    step(pipe, "key HOME", "key DEL", 'type "103"')
+    check(ping() == "103", "number: and by Delete: %r" % ping())
+    step(pipe, "key HOME")
+    shift(pipe, "RIGHTARROW")
+    type_text(pipe, "2x")
+    check(ping() == "203", "number: a digit replaces the first one, a letter is not taken: %r" % ping())
+    step(pipe, 'type "%s"' % CTRL_A)
+    type_text(pipe, "x")
+    check(ping() == "203", "number: a letter does not delete the selected number: %r" % ping())
+
+    step(pipe, "key ENTER")
+    request(pipe, "sv_maxPing " + old)
+    step(pipe, "key ESCAPE")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=os.path.join(testlib.TEST_DIR, "editfield_results"))
@@ -325,6 +388,7 @@ def main():
             time.sleep(1)
             test_paste(pipe, s.out_dir)
             test_selection(pipe, s.out_dir)
+            test_number(pipe, s.out_dir)
     finally:
         set_clipboard(saved)
     return s.exit_code()

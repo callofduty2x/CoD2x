@@ -369,6 +369,44 @@ static bool editfield_getSelection(const itemDef_t* item, const char* value, int
     return *start < *end;
 }
 
+/** True if the cvar of the field is one number: it can not be empty, the game makes a 0 of an empty text. */
+static bool editfield_isNumberCvar(const itemDef_t* item)
+{
+    const dvar_t* dvar = Dvar_GetDvarByName(item->dvar);
+    return dvar && (dvar->type == DVAR_TYPE_INT || dvar->type == DVAR_TYPE_FLOAT);
+}
+
+/**
+ * Types the text over the part start .. end of the value of a number cvar at once - with the part deleted first, "5" typed
+ * over the whole "123" would be "50". The text ends at the first character that is not of a number or does not fit.
+ */
+static void editfield_replaceNumber(itemDef_t* item, int start, int end, const std::string& typed)
+{
+    std::string value = editfield_getValue(item);
+    editFieldDef_t* editDef = Item_GetEditFieldDef(item);
+    std::string part = typed.substr(0, typed.find_first_not_of("0123456789.-"));
+    if (editDef && editDef->maxChars > 0)
+        part = part.substr(0, std::max(0, editDef->maxChars - ((int)value.size() - (end - start))));
+    if (part.empty())
+        return;
+    value.replace(start, end - start, part);
+    Dvar_SetFromStringByName(item->dvar, value.c_str());
+
+    // The cvar can have another text: "007" is 7, a number out of its limits is not set
+    std::string text = editfield_getValue(item);
+    editfield_selAnchor = -1;
+    item->cursorPos = text == value ? start + (int)part.size() : (int)text.size();
+    if (editDef)
+        editfield_showCursor(item, editDef, text.c_str());
+}
+
+/** The whole number was deleted: what the cvar has now (0) is selected, so the next digit replaces it. */
+static void editfield_selectDeletedNumber(itemDef_t* item)
+{
+    editfield_selAnchor = 0;
+    item->cursorPos = (int)editfield_getValue(item).size();
+}
+
 /** Deletes the selected part of the value, the cursor is at its place. False if nothing was selected. */
 static bool editfield_deleteSelection(itemDef_t* item)
 {
@@ -381,6 +419,8 @@ static bool editfield_deleteSelection(itemDef_t* item)
     value.erase(start, end - start);
     Dvar_SetFromStringByName(item->dvar, value.c_str());
     item->cursorPos = start;
+    if (value.empty() && editfield_isNumberCvar(item))
+        editfield_selectDeletedNumber(item);
     editFieldDef_t* editDef = Item_GetEditFieldDef(item);
     if (editDef)
         editfield_showCursor(item, editDef, editfield_getValue(item).c_str());
@@ -480,6 +520,10 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
             std::string typed = editfield_readClipboard();
             if (typed.empty())
                 return 1;
+            if (editfield_isNumberCvar(item)) {
+                editfield_replaceNumber(item, selected ? selStart : cursor, selected ? selEnd : cursor, typed);
+                return 1;
+            }
             editfield_deleteSelection(item);
             for (size_t pos = 0; pos < typed.size(); ) {
                 size_t charLen = charset_isUtf8() ? charset_getUtf8Length(typed.c_str() + pos) : 1;
@@ -497,6 +541,10 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
             if (editfield_deleteSelection(item))
                 return 1;
         } else if (ch >= 0x20) {
+            if (selected && editfield_isNumberCvar(item)) {
+                editfield_replaceNumber(item, selStart, selEnd, std::string(1, (char)ch));
+                return 1;
+            }
             editfield_deleteSelection(item);
         }
         // The arrows, Home and End: with Shift the selection follows the cursor, without it the selection ends - the left
@@ -566,7 +614,8 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     // CoD2x: the text and the cursor before a typed character or a backspace, see below
     bool isTyped = (key & K_CHAR_FLAG) && (key & ~K_CHAR_FLAG) >= 0x20;
     bool isBackspace = key == (K_CHAR_FLAG | 8);
-    int beforeLen = (isTyped || isBackspace) && item->dvar ? (int)editfield_getValue(item).size() : -1;
+    bool isDeleted = key == K_DEL || key == K_KP_DEL;
+    int beforeLen = (isTyped || isBackspace || isDeleted) && item->dvar ? (int)editfield_getValue(item).size() : -1;
     int beforeCursor = item->cursorPos;
     // CoD2x: End
 
@@ -578,7 +627,7 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     // CoD2x: the cursor is right behind the typed character and at the place of the deleted one - vanilla moved it
     // over a color code ("^1") that was next to it, the codes are shown as characters now: a character typed in front
     // of "^1Joe" was followed by the next one behind the code ("[AB]" was "[^1AB]Joe", a letter of 2 bytes was cut)
-    if (beforeLen >= 0 && beforeCursor >= 0 && beforeCursor <= beforeLen && item->dvar) {
+    if (!isDeleted && beforeLen >= 0 && beforeCursor >= 0 && beforeCursor <= beforeLen && item->dvar) {
         int moved = (int)editfield_getValue(item).size() - beforeLen;
         if (moved == (isTyped ? 1 : -count)) {
             item->cursorPos = beforeCursor + moved;
@@ -586,6 +635,11 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
                 fittedDef->paintOffset = item->cursorPos;
         }
     }
+    // CoD2x: End
+
+    // CoD2x: the last digit of a number was deleted
+    if ((isBackspace || isDeleted) && beforeLen == 1 && editfield_isNumberCvar(item) && editfield_getValue(item) == "0")
+        editfield_selectDeletedNumber(item);
     // CoD2x: End
 
     // CoD2x: a field that is drawn by its width
