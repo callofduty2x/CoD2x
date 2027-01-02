@@ -79,7 +79,11 @@ static std::string zpam_workerError;
 static std::string zpam_workerInstalled;
 
 
-// "zpam409.iwd" with prefix "zpam" returns 409, -1 if the name has a different format
+// The number a release has instead of the number of a test version, so a release is newer than its test versions
+#define ZPAM_RELEASE            999
+
+// "zpam409.iwd" with prefix "zpam" returns 409999, the test version "zpam409_test2.iwd" returns 409002 (newer than
+// zpam408.iwd, older than zpam409.iwd), -1 if the name has a different format
 static int zpam_parseVersion(const char* name, const char* prefix) {
     size_t prefixLen = strlen(prefix);
     if (I_strnicmp(name, prefix, prefixLen) != 0)
@@ -93,7 +97,18 @@ static int zpam_parseVersion(const char* name, const char* prefix) {
     while (isdigit((unsigned char)*p))
         p++;
 
-    return Q_stricmp(p, ".iwd") == 0 ? version : -1;
+    int test = ZPAM_RELEASE;
+    if (I_strnicmp(p, "_test", 5) == 0 && isdigit((unsigned char)p[5])) {
+        p += 5;
+        test = atoi(p);
+        while (isdigit((unsigned char)*p))
+            p++;
+    }
+
+    if (Q_stricmp(p, ".iwd") != 0 || version > 2000000 || test > ZPAM_RELEASE)
+        return -1;
+
+    return version * (ZPAM_RELEASE + 1) + test;
 }
 
 static bool zpam_isIwdName(const char* name) {
