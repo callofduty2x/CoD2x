@@ -47,6 +47,7 @@
 #include "custom_binds.h"
 #include "demo_browser.h"
 #include "drawing.h"
+#include "filmtweak_maps.h"
 #include "language.h"
 #include "menu_helper.h"
 #include "text.h"
@@ -384,6 +385,11 @@ static const char* UI_FeederItemText(int column, int index, float feederID, void
     if (feederID == FEEDER_VERSIONS) {
         *handle = NULL;
         return version_select_itemText(server_browser_listBox, column, index);
+    }
+    // The maps with own film tweaks
+    if (feederID == FEEDER_FILMTWEAK_MAPS) {
+        *handle = NULL;
+        return filmtweak_maps_itemText(server_browser_listBox, column, index);
     }
     // CoD2x: End
 

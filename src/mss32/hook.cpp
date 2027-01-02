@@ -39,6 +39,7 @@
 #include "font.h"
 #include "renderer.h"
 #include "filmtweak.h"
+#include "filmtweak_maps.h"
 #include "picture.h"
 #include "ownerdraw.h"
 #include "menu_dvar.h"
@@ -175,6 +176,7 @@ void hook_Com_Frame()
     if (dedicated->value.integer == 0) {
         text_frame();
         renderer_frame();
+        filmtweak_maps_frame();     // before filmtweak: sets the cvars to the values of the map
         filmtweak_frame();
         picture_frame();
         ownerdraw_web_image_frame();
@@ -334,6 +336,7 @@ void hook_CL_Init() {
     text_init();
     fps_init();         // before filmtweak: end frame callbacks run in this order, r_gamma must cover the FPS counter
     filmtweak_init();
+    filmtweak_maps_init();
     picture_init();
     ownerdraw_release_notes_init();
     language_init();

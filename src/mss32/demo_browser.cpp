@@ -42,6 +42,7 @@
 #include "custom_binds.h"
 #include "demo_files.h"
 #include "drawing.h"
+#include "filmtweak_maps.h"
 #include "language.h"
 #include "menu_helper.h"
 #include "ownerdraw.h"
@@ -959,6 +960,9 @@ static int UI_FeederCount(float feederID)
     // The versions of CoD2x
     if (feederID == FEEDER_VERSIONS)
         return version_select_getRowCount();
+    // The maps with own film tweaks
+    if (feederID == FEEDER_FILMTWEAK_MAPS)
+        return filmtweak_maps_getRowCount();
     // CoD2x: End
 
     // Call the original function

@@ -90,7 +90,7 @@ With CoD2x you can join CoD2x servers and original 1.3 servers. Features that ch
 
 ### Graphics and window
 - Windowed mode (`r_fullscreen 0`) and borderless mode (`r_fullscreen 0` and `r_mode` of the screen resolution)
-- Color settings of the game like in CoD4 (film tweaks): contrast, brightness, gamma, saturation, tints - `r_filmTweak*`
+- Color settings of the game like in CoD4 (film tweaks): contrast, brightness, gamma, saturation, tints - `r_filmTweak*`, also own values per map
   - ![alt text](images/cod2-options-filmtweaks.jpg)
 - Better model detail in distance - `r_lodScale`
 - `r_gamma` works in windowed mode too and no longer changes the colors of the desktop
@@ -281,6 +281,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `r_filmTweakSaturation`, `r_filmTweakSkySaturation` - Saturation of the world and of the sky (0 - 2). (saved)
 - `r_filmTweakColor`, `r_filmTweakDarkTint`, `r_filmTweakLightTint` - Color multipliers "r g b" (0 - 2). (saved)
 - Values that turn most of the picture into one color (a white or black screen) give a warning in the options, the console and the game.
+- A map can have its own values (Options - Graphics - Filmtweaks, Save for this map): the cvars have the values of the map the player is on, other maps use the default ones. The options change the selected row of the list of the maps and say which one it is. Saved in the config, one cvar per map with named values: `seta r_filmTweakMap_mp_toujane "contrast 1.4 brightness 0.05 gamma 1 saturation 1 skySaturation 1 color 1 1 1 darkTint 1 1 1 lightTint 1 1 1"`; `r_filmTweakDefault` has the default values in the same form while a map has its own ones.
 ```
 
 ### HUD

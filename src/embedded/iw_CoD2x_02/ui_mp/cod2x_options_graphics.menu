@@ -45,6 +45,60 @@ OPTIONS_SECTION_END
 // numbers 0 - 2 (1 = no change): a color box, a click opens the color picker (its brightness goes up to 2,
 // ownerdraw_color_picker.cpp). The rows are disabled without r_filmTweakEnable. The preview of the HUD shows the scene.
 
+// Under them the list of the sets of values, the default one and the ones of the maps (filmtweak_maps.cpp); its buttons
+// run the command filmtweak_maps.
+
+#define FILMTWEAK_FEEDER		54	// FEEDER_FILMTWEAK_MAPS
+
+// Header of a column of the list
+#define FILMTWEAK_COLUMN(pX, pWidth, pText) \
+	itemDef \
+	{ \
+		name filmtweak_maps_column \
+		type ITEM_TYPE_TEXT \
+		text pText \
+		style WINDOW_STYLE_FILLED \
+		rect pX 192 pWidth 15 0 0 \
+		origin OPTIONS_ROWS_ORIGIN \
+		backcolor .35 .4 .2 .4 \
+		textstyle OPTIONS_ITEM_TEXT_STYLE \
+		textalign ITEM_ALIGN_LEFT \
+		textalignx 4 \
+		textaligny 12 \
+		textscale .18 \
+		forecolor 1 1 1 1 \
+		visible 1 \
+		decoration \
+	}
+
+// Button under the list
+#define FILMTWEAK_BUTTON(pName, pX, pWidth, pText, pDescription, pCommand, pExtra) \
+	itemDef \
+	{ \
+		name pName \
+		text pText \
+		type ITEM_TYPE_BUTTON \
+		style UI_BUTTON_STYLE \
+		textstyle UI_BUTTON_TEXT_STYLE \
+		rect pX 278 pWidth 16 0 0 \
+		origin OPTIONS_ROWS_ORIGIN \
+		textalign ITEM_ALIGN_LEFT \
+		textscale .2 \
+		textalignx 6 \
+		textaligny 12 \
+		forecolor UI_BUTTON_TEXT_COLOR \
+		backcolor UI_BUTTON_BACK_COLOR \
+		disablecolor OPTIONS_DISABLED_COLOR \
+		border 1 \
+		bordersize 1 \
+		bordercolor OPTIONS_TAB_BORDERCOLOR \
+		visible 1 \
+		textfont UI_FONT_NORMAL \
+		mouseEnter { OPTIONS_HOVER_SCRIPT(pDescription, "", "") } \
+		action { play "mouse_click"; exec pCommand; } \
+		pExtra \
+	}
+
 OPTIONS_SECTION(options_graphics_filmtweaks, graphics, "1")
 	OPTIONS_TABS_GRAPHICS
 	OPTIONS_YESNO(0, "@COD2X_ENABLED", "r_filmTweakEnable", "@COD2X_DESCRIPTION_FILMTWEAKS")
@@ -56,13 +110,25 @@ OPTIONS_SECTION(options_graphics_filmtweaks, graphics, "1")
 	OPTIONS_COLOR_DIM(90, "@COD2X_FILMTWEAK_COLOR", "r_filmTweakColor", "@COD2X_DESCRIPTION_FILMTWEAK_COLOR", 1 1 1 1, "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
 	OPTIONS_COLOR_DIM(105, "@COD2X_DARK_TINT", "r_filmTweakDarkTint", "@COD2X_DESCRIPTION_FILMTWEAK_DARK_TINT", 1 1 1 1, "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
 	OPTIONS_COLOR_DIM(120, "@COD2X_LIGHT_TINT", "r_filmTweakLightTint", "@COD2X_DESCRIPTION_FILMTWEAK_LIGHT_TINT", 1 1 1 1, "r_filmTweakEnable", "1", "@COD2X_REASON_NEEDS_FILMTWEAKS")
+	// Which set the rows above change: "You are editing the values of the map: mp_toujane" (ui_filmTweakMapEditing)
+	itemDef
+	{
+		name options_filmtweak_editing
+		dvar "ui_filmTweakMapEditing"
+		rect 0 136 300 13 0 0
+		OPTIONS_ROW_STYLE
+		textalignx 0
+		textscale OPTIONS_NOTE_SCALE
+		forecolor 1 1 1 1
+		decoration
+	}
 	// The values turn most of the picture into one color, e.g. a white screen (ui_filmTweakWarning, filmtweak.cpp)
 	itemDef
 	{
 		name options_filmtweak_warning
 		type ITEM_TYPE_TEXT
 		text "@COD2X_FILMTWEAK_WARNING"
-		rect 0 142 300 13 0 0
+		rect 0 149 300 13 0 0
 		OPTIONS_ROW_STYLE
 		textalignx 0
 		textscale OPTIONS_NOTE_SCALE
@@ -71,6 +137,47 @@ OPTIONS_SECTION(options_graphics_filmtweaks, graphics, "1")
 		dvarTest "ui_filmTweakWarning" showDvar { "1" }
 		decoration
 	}
+
+	// The sets of values: the default one and the ones of the maps. The rows above change the selected one, the one the
+	// map of the client uses is green
+	OPTIONS_HEADING(168, "@MENU_MAPS")
+	FILMTWEAK_COLUMN(0, 108, "@MENU_MAP_NAME")
+	FILMTWEAK_COLUMN(108, 48, "@COD2X_CONTRAST")
+	FILMTWEAK_COLUMN(156, 48, "@MENU_BRIGHTNESS")
+	FILMTWEAK_COLUMN(204, 48, "@COD2X_GAMMA")
+	FILMTWEAK_COLUMN(252, 48, "@COD2X_SATURATION")
+	itemDef
+	{
+		name		filmtweak_maps_list
+		type		ITEM_TYPE_LISTBOX
+		style		WINDOW_STYLE_FILLED
+		rect		0 207 300 62 0 0
+		origin		OPTIONS_ROWS_ORIGIN
+		elementwidth 120
+		elementheight 15
+		elementtype	LISTBOX_TEXT
+		feeder		FILMTWEAK_FEEDER
+		textfont	UI_FONT_NORMAL
+		textscale	OPTIONS_NOTE_SCALE
+		textalign	1
+		textalignx	1
+		textaligny	-1
+		border		1
+		bordercolor	.5 .5 .5 .5
+		forecolor	1 1 1 1
+		backcolor	0 0 0 .35
+		outlinecolor .19 .3 .2 .45
+		visible		1
+		// number	x (from the list), width, characters: the texts are cut to the width
+		columns	5	3	105	255
+					111	45	255
+					159	45	255
+					207	45	255
+					255	45	255
+		mouseEnter { OPTIONS_HOVER_SCRIPT("@COD2X_DESCRIPTION_FILMTWEAK_MAPS", "", "") }
+	}
+	FILMTWEAK_BUTTON(filmtweak_maps_save, 0, 130, "@COD2X_FILMTWEAK_SAVE_MAP", "@COD2X_DESCRIPTION_FILMTWEAK_SAVE_MAP", "filmtweak_maps save", dvarTest "ui_filmTweakMapCanSave" enableDvar { "1" })
+	FILMTWEAK_BUTTON(filmtweak_maps_delete, 232, 68, "@MENU_DELETE", "@COD2X_DESCRIPTION_FILMTWEAK_DELETE", "filmtweak_maps delete", dvarTest "ui_filmTweakMapCanDelete" enableDvar { "1" })
 OPTIONS_SECTION_END
 
 // Quality. Soft smoke is ui_zfeather, set from r_zFeather and r_depthPrepassModels when the page is opened and put back

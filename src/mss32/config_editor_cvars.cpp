@@ -163,6 +163,9 @@ static const char* const config_editor_originalCvars[] = {
     "version", "vid_xpos", "vid_ypos", "viewlog", "voice_deadChat", "voice_global", "voice_localEcho",
     // Not registered now, but kept: the voice chat is disabled only until it is fixed (hook.cpp, 0x004b8dd0)
     "winvoice_mic_mute", "winvoice_mic_reclevel", "winvoice_mic_scaler", "winvoice_save_voice",
+
+    // CoD2x, never registered: the film tweaks of a map, r_filmTweakMap_<map> (filmtweak_maps.cpp), '*' = any end
+    "r_filmTweakMap_*",
     NULL
 };
 
