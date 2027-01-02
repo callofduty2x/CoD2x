@@ -295,6 +295,7 @@ New cvars and commands of CoD2x, and the original ones it changed. `(saved)` = s
 - `cg_gameMessageOffsetX`, `cg_gameMessageOffsetY`, `cg_gameMessageScale` - Position and size of the killfeed and game messages. (saved)
 - `cg_drawCompass`, `cg_hudCompassSize`, `cg_hudCompassOffsetX`, `cg_hudCompassOffsetY` - Original compass cvars, now saved. (saved)
 - `cg_hudChatPosition`, `cg_chatTime`, `con_gamemessagetime` - Original chat and message cvars, now saved. (saved)
+- `con_printCvars` - 1 = every changed cvar is printed into the console as `set <name> <value>` (by the game, a menu, the server or a script), to see what sets what. (saved)
 - `cg_drawSpectatedPlayerName` - 0 = hides the name of the followed player.
 - `cg_thirdPersonMode` - 1 = third person camera rotates around the player.
 - `cg_debugBullets` - Shows the traces of bullets (cheat).

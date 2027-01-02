@@ -1,6 +1,7 @@
 /*
- * A changed cvar is printed into the console as "set <name> <value>" - by a menu, the game, the server or a script, so the
- * player sees what a setting did.
+ * con_printCvars 1: every changed cvar is printed into the console as "set <name> <value>" - by a menu, the game, the
+ * server or a script, to see what sets what. Off by default, the game sets cvars all the time (m_rinput_hz 10 times
+ * a second, the ui_ state of the menus, the cvars a mod sets on the client).
  *
  * Vanilla: Dvar_SetVariant (00437090), the function every set of a cvar goes through, writes "      dvar set <name>
  * <value>" at its start with Com_PrintMessage channel 4 - only into console_mp.log, before it checks the value (a value
@@ -10,10 +11,6 @@
  * the change. dvar_print_frame prints the cvars whose value is different now. A change from the console (source 1: a
  * typed command, an executed config, "exec" of a menu) is not printed - the command is in the console already. Printed
  * a frame later: one line for more changes of a cvar in a frame, and the cvars the game sets while it starts are skipped.
- * The ui_* state of the menus is not printed, only the ui_ copies of cvars (ui_r_swapinterval of r_swapinterval).
- * A cvar created by a script and set by a script is not printed either, it is the data of the script (sv_match_totaltime
- * of zPAM, set every second); a cvar of the engine set by a script is (g_speed, g_deadChat).
- * A read only cvar is not printed, only the game sets it (m_rinput_hz, the measured rate of the mouse).
  */
 
 #include "dvar_print.h"
@@ -27,7 +24,6 @@
 
 #define DVAR_PRINT_MAX              128     // cvars changed in a frame
 #define DVAR_PRINT_SOURCE_CONSOLE   1       // source of Dvar_SetVariant: 0 the game, 1 a console command, 2 a script
-#define DVAR_PRINT_SOURCE_SCRIPT    2
 
 // A cvar changed in this frame and its value before the change
 static struct {
@@ -36,27 +32,14 @@ static struct {
 } dvar_print_changed[DVAR_PRINT_MAX];
 static int dvar_print_changedCount = 0;
 
-static bool dvar_print_started = false;     // the first frame ran, the game started
+static dvar_t* con_printCvars = NULL;       // 0 = changed cvars are not printed
+
+static bool dvar_print_started = false;    // the first frame ran, the game started
 
 
-/** Remembers the cvar and its current value, once in a frame. The source is the one of Dvar_SetVariant. */
-static void dvar_print_remember(dvar_t* dvar, int source)
+/** Remembers the cvar and its current value, once in a frame. */
+static void dvar_print_remember(dvar_t* dvar)
 {
-    // ui_* is the state of the menus (ui_background_gradient_show, ui_options_section), set while they are opened and switched -
-    // not a setting. A ui_ copy of a cvar is printed: the graphics menu edits ui_r_swapinterval, Apply copies it into
-    // r_swapinterval.
-    if (strncmp(dvar->name, "ui_", 3) == 0 && !Dvar_GetDvarByName(dvar->name + 3))
-        return;
-
-    // A read only cvar is a value the game shows, not a setting: m_rinput_hz is measured 10 times a second
-    if (dvar->flags & DVAR_ROM)
-        return;
-
-    // A cvar the engine does not know, created by "set" or setcvar() of a script (DVAR_EXTERNAL), and set by a script is
-    // the data of that script - zPAM sets sv_match_totaltime every second. A cvar of the engine set by a script is printed.
-    if (source == DVAR_PRINT_SOURCE_SCRIPT && (dvar->flags & DVAR_EXTERNAL))
-        return;
-
     for (int i = 0; i < dvar_print_changedCount; i++) {
         if (dvar_print_changed[i].dvar == dvar)
             return; // the value of the frame start is kept
@@ -86,10 +69,10 @@ static void dvar_print_setVariantMessage(esi<dvar_t*> dvar, ebp<int> source, int
 
     call(0x00431d10, channel, msg);
 
-    if (!dvar_print_started || source == DVAR_PRINT_SOURCE_CONSOLE)
+    if (!dvar_print_started || !con_printCvars->value.boolean || source == DVAR_PRINT_SOURCE_CONSOLE)
         return;
 
-    dvar_print_remember(dvar, source);
+    dvar_print_remember(dvar);
 }
 
 
@@ -109,6 +92,12 @@ void dvar_print_frame()
     }
     dvar_print_changedCount = 0;
     dvar_print_started = true;
+}
+
+/** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
+void dvar_print_init()
+{
+    con_printCvars = Dvar_RegisterBool("con_printCvars", false, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 }
 
 /** Called before the entry point is called. Used to patch the memory. */

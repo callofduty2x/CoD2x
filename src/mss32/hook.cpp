@@ -330,6 +330,7 @@ void hook_CL_Init() {
     server_browser_init();
     match_init_client();
     drawing_init();
+    dvar_print_init();
     head_init();
     text_init();
     fps_init();         // before filmtweak: end frame callbacks run in this order, r_gamma must cover the FPS counter
