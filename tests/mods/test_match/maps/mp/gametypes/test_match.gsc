@@ -16,6 +16,8 @@
 		set <key> <value> [<key> <value>]   matchSetData (one call with both pairs)
 		clear                          matchClearData()
 		upload                         matchUploadData(done, error), waits for the callback: result=done | error:<error> | timeout
+		uploads <state>...             matchSetData("state", <state>) and matchUploadData for each state in one frame, waits for
+		                               all callbacks: results=done,done | error:<error>,... (in the order they came) | timeout
 		redownload                     matchRedownloadData()
 		cancel [reason...]             matchCancel(reason) / matchCancel() without a reason
 		finish                         matchFinish()
@@ -137,6 +139,23 @@ runCommand(seq, cmd, args)
 			result(seq, "result", level.testUpload);
 			break;
 
+		case "uploads":
+			level.testUploads = [];
+			for(i = 0; i < args.size; i++)
+			{
+				matchSetData("state", args[i]);
+				result(seq, "ok" + i, matchUploadData(::onUploadsDone, ::onUploadsError));
+			}
+			for(i = 0; level.testUploads.size < args.size && i < 300; i++)
+				wait 0.05;
+			text = "";
+			for(i = 0; i < level.testUploads.size; i++)
+				text += level.testUploads[i] + ",";
+			if(level.testUploads.size < args.size)
+				text += "timeout";
+			result(seq, "results", text);
+			break;
+
 		case "redownload":
 			result(seq, "ok", matchRedownloadData());
 			break;
@@ -208,6 +227,16 @@ runCommand(seq, cmd, args)
 		default:
 			result(seq, "error", "unknown command '" + cmd + "'");
 	}
+}
+
+onUploadsDone()
+{
+	level.testUploads[level.testUploads.size] = "done";
+}
+
+onUploadsError(error)
+{
+	level.testUploads[level.testUploads.size] = "error:" + error;
 }
 
 onUploadDone()

@@ -1,5 +1,6 @@
 #include "match.h"
 
+#include <deque>
 #include <string>
 
 #include "shared.h"
@@ -58,14 +59,59 @@ std::string match_create_json_data()
 
 
 
+// Data waiting until the upload before them is finished
+struct match_upload_t {
+    std::string json;
+    std::function<void()> onDone;
+    std::function<void(const std::string&)> onError;
+};
+#define MATCH_UPLOADS_WAITING_MAX 16
+
+static std::deque<match_upload_t> match_uploadsWaiting;
+
+static void match_upload_start(const match_upload_t& upload);
+
+/** The running upload has finished, starts the next one. */
+static void match_upload_next() {
+    match.uploading = false;
+    if (match_uploadsWaiting.empty())
+        return;
+    match_upload_t upload = match_uploadsWaiting.front();
+    match_uploadsWaiting.pop_front();
+    match_upload_start(upload);
+}
+
+static void match_upload_start(const match_upload_t& upload) {
+    match.uploading = true;
+
+    match.httpClient->postJson(match.url, upload.json.c_str(),
+        [upload](const HttpClient::Response& res) {
+            match_upload_next();
+            if (res.status != 200 && res.status != 201) {
+                Com_Printf("Match uploading error, invalid status: %d\n%s\n", res.status, res.body.c_str());
+                Com_Printf("Uploaded JSON data:\n%s\n", upload.json.c_str());
+                if (upload.onError) upload.onError("Invalid status: " + std::to_string(res.status));
+                return;
+            }
+            //Com_Printf("Match upload succeeded: %s\n", res.body.c_str());
+
+            if (upload.onDone) upload.onDone();
+        },
+        [upload](const std::string& error) {
+            match_upload_next();
+            Com_Printf("Match uploading error: %s\n", error.c_str());
+            if (upload.onError) upload.onError(error);
+        }
+    );
+}
+
+/**
+ * Uploads the data of the match as they are now. While another upload is on its way they wait for its end: the finished
+ * map is uploaded 2 seconds after its last round, a slower match server would never get it.
+ */
 bool match_upload_match_data(std::function<void()> onDone, std::function<void(const std::string&)> onError) {
     if (!match.activated) {
         Com_Printf("Match is not activated, cannot upload data.\n");
-        return false;
-    }
-
-    if (match.uploading) {
-        Com_Printf("Match upload already in progress.\n");
         return false;
     }
 
@@ -76,28 +122,18 @@ bool match_upload_match_data(std::function<void()> onDone, std::function<void(co
         return false;
     }
 
-    match.uploading = true;
-
-    match.httpClient->postJson(match.url, json_data.c_str(),
-        [onError, onDone](const HttpClient::Response& res) {
-            match.uploading = false;
-            if (res.status != 200 && res.status != 201) {
-                Com_Printf("Match uploading error, invalid status: %d\n%s\n", res.status, res.body.c_str());
-                Com_Printf("Uploaded JSON data:\n%s\n", match_create_json_data().c_str());
-                if (onError) onError("Invalid status: " + std::to_string(res.status));
-                return;
-            }
-            //Com_Printf("Match upload succeeded: %s\n", res.body.c_str());
-
-            if (onDone) onDone();
-        },
-        [onError](const std::string& error) {
-            match.uploading = false;
-            Com_Printf("Match uploading error: %s\n", error.c_str());
-            if (onError) onError(error);
+    match_upload_t upload = { json_data, onDone, onError };
+    if (match.uploading) {
+        if (match_uploadsWaiting.size() >= MATCH_UPLOADS_WAITING_MAX) {
+            Com_Printf("Match upload refused, too many of them are waiting.\n");
+            if (onError) onError("Too many uploads are waiting");
+            return false;
         }
-    );
+        match_uploadsWaiting.push_back(upload);
+        return true;
+    }
 
+    match_upload_start(upload);
     match.httpClient->poll();
 
     return true;
@@ -511,7 +547,8 @@ void match_cmd() {
             return;
         }
 
-        // Clean up previous httpClient if it exists
+        // Clean up previous httpClient if it exists. The end of its upload must not start the next one
+        match_uploadsWaiting.clear();
         if (match.httpClient != nullptr) {
             delete match.httpClient;
             match.httpClient = nullptr;
@@ -736,9 +773,13 @@ bool match_beforeMapChangeOrRestart(bool fromScript, bool bComplete, bool shutdo
         if (match.canceling)
             Com_Printf("Match ended.\n");
 
+        // The uploads of an ended match go on in the next frames, the last one has its result
         match.canceling = false;
         match.cancelReason[0] = '\0';
-        match.uploading = false;
+        if (shutdown) {
+            match.uploading = false;
+            match_uploadsWaiting.clear();
+        }
         match.uploadingError = false;
         match.activated = false;
         Dvar_SetBool(sv_matchActive, false);
