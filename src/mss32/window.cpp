@@ -827,12 +827,8 @@ bool window_doBorderless(int renderWidth, int renderHeight, LONG *windowX, LONG 
 
 // 10012a80
 // Function called in R_Init
-int R_CreateWindow()
+int R_CreateWindow(esi<GfxWindowParms*> windowInfo)
 {
-    // Load data from esi register using assembly
-    struct GfxWindowParms* windowInfo;
-    __asm__ ("movl %%esi, %0\n\t" : "=m"(windowInfo));
-
     int wsExStyle;
     int wsStyle;
     RECT rect;
@@ -974,11 +970,8 @@ struct SMCNode {
 #define SMC_CACHE_BASE      (gfx_module_addr + 0x008eab00u)
 #define SMC_ENTRY_SIZE      0x188  // 392 bytes per cache entry
 
-static void* hook_R_UsedCachedStaticModelSurface()
+static void* hook_R_UsedCachedStaticModelSurface(eax<uintptr_t> arg1)  // arg1: pointer passed in eax (may point anywhere within a cache entry)
 {
-    uintptr_t arg1;  // Pointer passed in eax (may point anywhere within a cache entry)
-    ASM(movr, arg1, "eax");
-
     // Normalize arg1 to the start of its 0x188-byte cache entry.
     // Original uses: index = (arg1 - base) / 0x188 via magic multiply 0x5397829d.
     // We use simple integer division (slower but correct, only runs on NULL check path).
@@ -991,9 +984,7 @@ static void* hook_R_UsedCachedStaticModelSurface()
         return node;
 
     // Call the original function for the normal path (pass original arg1).
-    void* ret;
-    ASM_CALL(RETURN(ret), (gfx_module_addr + 0x0002bcf0u), 0, EAX(arg1));
-    return ret;
+    return call<void*>((gfx_module_addr + 0x0002bcf0u), eax(arg1));
 }
 
 #undef SMC_CACHE_BASE
@@ -1016,7 +1007,7 @@ static bool R_RecoverLostDevice()
 
     // Call the original function
     int ret;
-    ASM_CALL(RETURN(ret), (gfx_module_addr + 0x00013960), 0);
+    ret = call<int>((gfx_module_addr + 0x00013960));
     bool recovered = (ret & 0xff) != 0;
 
     // CoD2x: RB_ExecuteRenderCommands goes on and draws the frame, but its render commands were made before the recovery released
@@ -1114,7 +1105,7 @@ static void window_noFocusPatch() {
 void window_rendered() {
 
     // Patch the function that creates the window
-    patch_call(gfx_module_addr + 0x00012d69, (unsigned int)R_CreateWindow);
+    patch_call<R_CreateWindow>(gfx_module_addr + 0x00012d69);
 
     // The monitor of the windowed game is the one with the largest part of the window
     // 10012834  e897ffffff  call R_GetMonitorFromCvars   (in R_GetMonitor, the only call)
@@ -1122,7 +1113,7 @@ void window_rendered() {
 
     // Fix crash in R_UsedCachedStaticModelSurface when node->next/prev is NULL
     // (ACCESS_VIOLATION at gfx+0x0002bd23, call site at gfx+0x0001f53f, since 1.4.3.2)
-    patch_call(gfx_module_addr + 0x0001f53f, (unsigned int)hook_R_UsedCachedStaticModelSurface);
+    patch_call<hook_R_UsedCachedStaticModelSurface>(gfx_module_addr + 0x0001f53f);
 
     // Recover a lost device only on the main thread, Reset fails on the render thread
     // 10034140  e81bf8fdff  call R_RecoverLostDevice   (in RB_ExecuteRenderCommands, the only call)

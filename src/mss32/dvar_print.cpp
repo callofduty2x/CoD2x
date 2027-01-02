@@ -87,7 +87,7 @@ static void dvar_print_setVariantMessage(int channel, const char* msg)
     debug_pipe_consoleText(msg); // the line for !log of the control pipe, like the other calls of Com_PrintMessage
     #endif
 
-    ASM_CALL(RETURN_VOID, 0x00431d10, 2, PUSH(channel), PUSH(msg));
+    call(0x00431d10, channel, msg);
 
     if (!dvar_print_started)
         return;

@@ -155,7 +155,7 @@ static void Cbuf_Execute()
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, FRAME_LIMITER_CBUF_EXECUTE);
+    call(FRAME_LIMITER_CBUF_EXECUTE);
 }
 
 /** Starts or stops the precise clock, the time continues without a jump back. */

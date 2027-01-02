@@ -2,7 +2,7 @@
 #define COD2_CMD_H
 
 #include "shared.h"
-#include "assembly.h"
+#include "asm_call.h"
 
 
 #define cmd_argc (*(int*)ADDR(0x00b1a480, 0x0819f100))
@@ -34,9 +34,7 @@ inline const char *Cmd_Argv( int arg )
  */
 inline void Cbuf_AddText(const char* text) {
     #if COD2X_WIN32
-        const void* original_func = (void*)0x00420ad0;
-        ASM( mov,   "eax", text     );
-        ASM( call,  original_func   );
+        call(0x00420ad0, eax(text));
     #endif
     #if COD2X_LINUX
         ((void(__cdecl*)(const char*))(0x0805fd0a))(text);
@@ -45,14 +43,12 @@ inline void Cbuf_AddText(const char* text) {
 
 /** Immediately executes a command string. */
 inline void Cmd_ExecuteString(const char *text){
-    ASM_CALL(RETURN_VOID, ADDR(0x004214c0, 0x080608a6), 1, PUSH(text));
+    call(ADDR(0x004214c0, 0x080608a6), text);
 }
 
 inline void Cmd_TokenizeString(const char *text_in){
     #if COD2X_WIN32
-        const void* original_func = (void*)0x00421270;
-        ASM( mov,   "ecx", text_in      ); 
-        ASM( call,  original_func       );
+        call(0x00421270, ecx(text_in));
     #endif
     #if COD2X_LINUX
         ((void*(__cdecl*)(const char*))(0x0806064c))(text_in);

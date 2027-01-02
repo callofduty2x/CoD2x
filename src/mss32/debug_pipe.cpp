@@ -202,7 +202,7 @@ static void Com_PrintMessage(int channel, const char* msg)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00431d10, 2, PUSH(channel), PUSH(msg));
+    call(0x00431d10, channel, msg);
 }
 
 

@@ -120,7 +120,7 @@ void Sys_LoadingKeepAlive() {
     // Update the last heartbeat
     freeze_watch_heartbeat();
 
-    ASM_CALL(RETURN_VOID, 0x00465c80);
+    call(0x00465c80);
 }
 
 
@@ -148,7 +148,7 @@ static void freeze_restartRenderer() {
     freeze_setMainThreadBlocked(false);
 
     // call 0040d780    char* vid_restart_cmd()
-    ASM_CALL(RETURN_VOID, 0x0040d780, 0);
+    call(0x0040d780);
 }
 
 
@@ -281,13 +281,13 @@ static void UnloadGfxDll() {
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040f9b0);
+    call(0x0040f9b0);
 }
 
 // 0040fc10    void CL_InitRef()
 static void CL_InitRef() {
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040fc10);
+    call(0x0040fc10);
 
     // CoD2x: create the render thread in the new renderer DLL, suspended like in Com_Init (the renderer starts it with its device)
     if (freeze_renderThreadEnded) {

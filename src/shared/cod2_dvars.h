@@ -183,7 +183,7 @@ inline const char* Dvar_GetValue_String_Safe(const char* name) {
 // unknown one prints an error and sets the default). The menus use source 0.
 // 00438cf0    int32_t Dvar_SetFromStringFromSource(struct dvar_s* dvar @ esi, char* string, int32_t source)
 inline void Dvar_SetFromStringFromSource(struct dvar_s* dvar, const char* string, int source) {
-    ASM_CALL(RETURN_VOID, ADDR(0x00438cf0, 0x080b4ada), WL(2, 3), WL(ESI, PUSH)(dvar), PUSH(string), PUSH(source));
+    call(ADDR(0x00438cf0, 0x080b4ada), WL(esi, push)(dvar), string, source);
 }
 
 #if COD2X_WIN32
@@ -196,7 +196,7 @@ inline void Dvar_SetFromStringByName(const char* name, const char* string) {
 
 // Windows only.
 inline void Dvar_StringToColor(struct dvar_s* dvar, float (*vec4)[4]) {
-    ASM_CALL(RETURN_VOID, 0x00437640, 0, EAX(dvar), EDI(vec4));
+    call(0x00437640, eax(dvar), edi(vec4));
 }
 
 // Formats a value of the dvar's type as text: bool "0" / "1", int "%i", float / vectors "%g", enum its string,
@@ -204,10 +204,7 @@ inline void Dvar_StringToColor(struct dvar_s* dvar, float (*vec4)[4]) {
 // constant string - copy it before the next engine call. Windows only.
 // 00435fc0    char* Dvar_ValueToString(struct dvar_s* dvar @ ecx, int32_t value)
 inline const char* Dvar_ValueToString(struct dvar_s* dvar, dvarValue_t value) {
-    const char* ret;
-    int32_t raw = value.integer;
-    ASM_CALL(RETURN(ret), 0x00435fc0, 1, ECX(dvar), PUSH(raw));
-    return ret;
+    return call<const char*>(0x00435fc0, ecx(dvar), value.integer);
 }
 #endif // COD2X_WIN32
 

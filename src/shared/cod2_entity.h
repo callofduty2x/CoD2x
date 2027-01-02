@@ -329,18 +329,14 @@ static_assert(offsetof(gentity_t, health) == 0x194, "gentity_t::health");
 // who held the grenade before the throw has the rest of his fuse time used instead. Returns the missile.
 // 005220e0    struct gentity_s* fire_grenade(struct gentity_s* self @ ecx, float* start, float* dir @ eax, int32_t grenadeWPID, int32_t time)
 inline gentity_t* fire_grenade(gentity_t* self, const float* start, const float* dir, int grenadeWPID, int time) {
-    gentity_t* ret;
-    ASM_CALL(RETURN(ret), ADDR(0x005220e0, 0x0810e68e), WL(3, 5), WL(ECX, PUSH)(self), PUSH(start), WL(EAX, PUSH)(dir), PUSH(grenadeWPID), PUSH(time));
-    return ret;
+    return call<gentity_t*>(ADDR(0x005220e0, 0x0810e68e), WL(ecx, push)(self), start, WL(eax, push)(dir), grenadeWPID, time);
 }
 
 // Spawns a temporary entity at origin (snapped to integers) that only carries the event to clients and is freed after it.
 // Returns the entity so the caller can fill the event parameters (eventParm, surfType, ...).
 // 0050ff70    struct gentity_s* G_TempEntity(float const* origin, int32_t event)
 inline gentity_t* G_TempEntity(const float* origin, int event) {
-    gentity_t* ret;
-    ASM_CALL(RETURN(ret), ADDR(0x0050ff70, 0x0811efc4), 2, PUSH(origin), PUSH(event));
-    return ret;
+    return call<gentity_t*>(ADDR(0x0050ff70, 0x0811efc4), origin, event);
 }
 
 // Damages the entity targ. Players go through G_DamageClient - the hit location multiplier of the weapon is applied
@@ -350,27 +346,25 @@ inline gentity_t* G_TempEntity(const float* origin, int event) {
 // 00522ca0    void G_Damage(struct gentity_s* targ @ ebx, struct gentity_s* inflictor, struct gentity_s* attacker, float const* dir @ eax, float const* point, int32_t damage, int32_t dflags @ edx, int32_t mod, int32_t hitLoc, int32_t timeOffset)
 inline void G_Damage(gentity_t* targ, gentity_t* inflictor, gentity_t* attacker, const float* dir, const float* point, int damage, int dflags, int mod, int hitLoc, int timeOffset) {
     WL(
-        ASM_CALL(RETURN_VOID, 0x00522ca0, 7, EBX(targ), PUSH(inflictor), PUSH(attacker), EAX(dir), PUSH(point), PUSH(damage), EDX(dflags), PUSH(mod), PUSH(hitLoc), PUSH(timeOffset)),
-        ASM_CALL(RETURN_VOID, 0x08101c58, 10, PUSH(targ), PUSH(inflictor), PUSH(attacker), PUSH(dir), PUSH(point), PUSH(damage), PUSH(dflags), PUSH(mod), PUSH(hitLoc), PUSH(timeOffset))
-    )
+        call(0x00522ca0, ebx(targ), inflictor, attacker, eax(dir), point, damage, edx(dflags), mod, hitLoc, timeOffset),
+        call(0x08101c58, targ, inflictor, attacker, dir, point, damage, dflags, mod, hitLoc, timeOffset)
+    );
 }
 
 // Damages trigger_damage entities crossed by the line from start to end (bullets and melee)
 // 00523ed0    void G_CheckHitTriggerDamage(struct gentity_s* pActivator, float const* start @ ecx, float const* end, int32_t damage, int32_t mod)
 inline void G_CheckHitTriggerDamage(gentity_t* pActivator, const float* start, const float* end, int damage, int mod) {
     WL(
-        ASM_CALL(RETURN_VOID, 0x00523ed0, 4, PUSH(pActivator), ECX(start), PUSH(end), PUSH(damage), PUSH(mod)),
-        ASM_CALL(RETURN_VOID, 0x0811cea8, 5, PUSH(pActivator), PUSH(start), PUSH(end), PUSH(damage), PUSH(mod))
-    )
+        call(0x00523ed0, pActivator, ecx(start), end, damage, mod),
+        call(0x0811cea8, pActivator, start, end, damage, mod)
+    );
 }
 
 // Returns the index of the weapon (1 ..), 0 if there is no weapon of that name. While the level is
 // initializing the weapon is loaded and registered if it is not yet.
 // 005282b0    int32_t G_GetWeaponIndexForName(char const* name @ eax)
 inline int G_GetWeaponIndexForName(const char* name) {
-    int ret;
-    ASM_CALL(RETURN(ret), ADDR(0x005282b0, 0x08120dd0), WL(0, 1), WL(EAX, PUSH)(name));
-    return ret;
+    return call<int>(ADDR(0x005282b0, 0x08120dd0), WL(eax, push)(name));
 }
 
 // Returns the index of the shader (material) in the configstrings CS_SHADERS (1 .. 127), the name is lowercased.
@@ -378,26 +372,20 @@ inline int G_GetWeaponIndexForName(const char* name) {
 // is a script error "shader ... not precached" and 0 is returned.
 // 0050e2a0    int32_t G_ShaderIndex(char const* name @ eax)
 inline int G_ShaderIndex(const char* name) {
-    int ret;
-    ASM_CALL(RETURN(ret), ADDR(0x0050e2a0, 0x0811d44a), WL(0, 1), WL(EAX, PUSH)(name));
-    return ret;
+    return call<int>(ADDR(0x0050e2a0, 0x0811d44a), WL(eax, push)(name));
 }
 
 // True if the player can use a cheat command: sv_cheats is 1 (devmap) and he is alive. Else he gets the message why not.
 // 00501540    int32_t CheatsOk(struct gentity_s* ent @ eax)
 inline int CheatsOk(gentity_t* ent) {
-    int ret;
-    ASM_CALL(RETURN(ret), ADDR(0x00501540, 0x080fe102), WL(0, 1), WL(EAX, PUSH)(ent));
-    return ret;
+    return call<int>(ADDR(0x00501540, 0x080fe102), WL(eax, push)(ent));
 }
 
 // Adds count rounds to the reserve of the weapon of the player, up to the limits of the weapon file; with fillClip the clip
 // is filled from it. A weapon that has only a clip (grenades) is also given to him. Returns the count of the added rounds.
 // 0051dba0    int32_t Add_Ammo(struct gentity_s* ent @ eax, int32_t weapon, int32_t count, int32_t fillClip)
 inline int Add_Ammo(gentity_t* ent, int weapon, int count, int fillClip) {
-    int ret;
-    ASM_CALL(RETURN(ret), ADDR(0x0051dba0, 0x08104b94), WL(3, 4), WL(EAX, PUSH)(ent), PUSH(weapon), PUSH(count), PUSH(fillClip));
-    return ret;
+    return call<int>(ADDR(0x0051dba0, 0x08104b94), WL(eax, push)(ent), weapon, count, fillClip);
 }
 
 // Returns 1 if both entities are players in the same team (team none is never the same team)
@@ -405,9 +393,9 @@ inline int Add_Ammo(gentity_t* ent, int weapon, int count, int fillClip) {
 inline int OnSameTeam(gentity_t* ent1, gentity_t* ent2) {
     int ret;
     WL(
-        ASM_CALL(RETURN(ret), 0x00520b10, 0, EAX(ent1), ECX(ent2)),
-        ASM_CALL(RETURN(ret), 0x0811c0d0, 2, PUSH(ent1), PUSH(ent2))
-    )
+        ret = call<int>(0x00520b10, eax(ent1), ecx(ent2)),
+        ret = call<int>(0x0811c0d0, ent1, ent2)
+    );
     return ret;
 }
 

@@ -23,6 +23,13 @@ tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
     if (name ~ /\{lambda/ || name ~ /^vtable / || name ~ /^typeinfo / || name ~ /thunk/) next;
     if (name ~ /^_GLOBAL__/ || name ~ /^_ZGV/) next;
     first = substr(name, 1, 1); if (first == "." || first == "$") next;   # section/compiler labels
+    # A template with a hook function as its argument (asm_hook.h): "unsigned int hook<&(I_CleanStr(push<char*>)), 0>()"
+    # is written as "hook<I_CleanStr>", the cut of the parameter list below would leave "hook<&"
+    if (name ~ /(hook|patch_call|patch_jump)<&\(/) {
+      tmpl = name; sub(/<&\(.*/, "", tmpl); n = split(tmpl, words, " "); tmpl = words[n];
+      hooked = name; sub(/^.*<&\(/, "", hooked); sub(/\(.*/, "", hooked);
+      print addr "\t" tmpl "<" hooked ">"; next;
+    }
     p = index(name, "("); if (p > 0) name = substr(name, 1, p - 1);       # cut parameter list
     depth = 0; lastSpace = 0;                                             # strip return-type prefix: last space at <>/() depth 0
     for (i = 1; i <= length(name); i++) { c = substr(name, i, 1);

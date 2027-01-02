@@ -326,9 +326,7 @@ const char* CL_GetServerIPAddress() {
     // CoD2x: End
 
     // Call the original function
-    const char* ret;
-    ASM_CALL(RETURN(ret), 0x004120f0);
-    return ret;
+    return call<const char*>(0x004120f0);
 }
 
 
@@ -346,7 +344,7 @@ static void cmd_demo() {
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040c710);
+    call(0x0040c710);
 }
 
 
@@ -357,7 +355,7 @@ static void cmd_demo() {
 // 004139e0    void CL_SystemInfoChanged()
 static void CL_SystemInfoChanged() {
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004139e0, 0);
+    call(0x004139e0);
 
     // CoD2x: a demo is played with the protocol of the server it was recorded on. Not there (vanilla, older CoD2x) = stays as it is.
     if (demo_isPlaying) {

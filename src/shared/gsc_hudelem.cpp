@@ -228,8 +228,7 @@ static void gsc_hudelem_setText(scr_entref_t ref)
 static xmethod_t HudElem_GetMethod(const char** pName)
 {
 	// Call the original function
-	xmethod_t method;
-	ASM_CALL(RETURN(method), ADDR(0x00526d80, 0x081047fe), 1, PUSH(pName));
+	xmethod_t method = call<xmethod_t>(ADDR(0x00526d80, 0x081047fe), pName);
 
 	// CoD2x: setText with parameters
 	if (method && strcasecmp(*pName, "setText") == 0) { // the names of the table are lowercase ("settext")

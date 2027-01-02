@@ -37,7 +37,7 @@ static bool menu_footer_isCursorOver()
 
 // 0053a460    int32_t Rect_ContainsPoint(struct rectDef_t* rect @ eax, float x, float y)
 // Hooked in Menu_HandleKey (0x0053ea00): is the cursor inside of the focused menu. 0 = a click goes to the menu under the cursor.
-static int Rect_ContainsPoint(const rectDef_t* rect, float x, float y)
+static int Rect_ContainsPoint(eax<const rectDef_t*> rect, float x, float y)
 {
     // CoD2x: The buttons of the footer are outside of every menu
     if (menu_footer_isCursorOver())
@@ -45,20 +45,12 @@ static int Rect_ContainsPoint(const rectDef_t* rect, float x, float y)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL_RETURN(int, 0x0053a460, 2, EAX(rect), PUSH(x), PUSH(y));
-}
-
-static int Rect_ContainsPoint_Win32(float x, float y)
-{
-    const rectDef_t* rect;
-    ASM( movr, rect, "eax" );
-
-    return Rect_ContainsPoint(rect, x, y);
+    return call<int>(0x0053a460, rect, x, y);
 }
 
 
 /** Called before the entry point is called. Used to patch the memory. */
 void menu_footer_patch()
 {
-    patch_call(0x0053eb09, (unsigned int)Rect_ContainsPoint_Win32); // Menu_HandleKey
+    patch_call<Rect_ContainsPoint>(0x0053eb09); // Menu_HandleKey
 }

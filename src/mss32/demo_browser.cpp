@@ -709,7 +709,7 @@ void demo_browser_drawPopup(const ownerDraw_t& draw)
 // Play
 // ======================================================================================================
 
-static int FS_FOpenFileRead_demo(char* qpath, int32_t* file, int32_t uniqueFILE, int32_t thread)
+static int FS_FOpenFileRead_demo(char* qpath, ebx<int32_t*> file, int32_t uniqueFILE, int32_t thread)
 {
     // Call the original function
     int size = FS_FOpenFileRead(qpath, file, uniqueFILE, thread);
@@ -720,14 +720,6 @@ static int FS_FOpenFileRead_demo(char* qpath, int32_t* file, int32_t uniqueFILE,
     // CoD2x: End
 
     return size;
-}
-
-static int FS_FOpenFileRead_demo_Win32(char* qpath, int32_t uniqueFILE, int32_t thread)
-{
-    int32_t* file;
-    ASM( movr, file, "ebx" );
-
-    return FS_FOpenFileRead_demo(qpath, file, uniqueFILE, thread);
 }
 
 static void demo_browser_play()
@@ -966,9 +958,7 @@ static int UI_FeederCount(float feederID)
     // CoD2x: End
 
     // Call the original function
-    int count;
-    ASM_CALL(RETURN(count), 0x00537470, 1, PUSH(feederID));
-    return count;
+    return call<int>(0x00537470, feederID);
 }
 
 /** Takes the results of the thread. */
@@ -1082,7 +1072,7 @@ void demo_browser_init()
 /** Called before the entry point is called. Used to patch the memory. */
 void demo_browser_patch()
 {
-    patch_call(0x0040c80d, (unsigned int)FS_FOpenFileRead_demo_Win32); // cmd_demo
+    patch_call<FS_FOpenFileRead_demo>(0x0040c80d); // cmd_demo
     // List box: drawing, scrolling, keys
     patch_call(0x0053c089, (unsigned int)UI_FeederCount);
     patch_call(0x0053c36a, (unsigned int)UI_FeederCount);

@@ -40,9 +40,9 @@ inline int I_strnicmp(const char *s0, const char *s1, int n) {
 inline int DirToByte(const float* dir) {
     int ret;
     WL(
-        ASM_CALL(RETURN(ret), 0x00426850, 0, ESI(dir)),
-        ASM_CALL(RETURN(ret), 0x080a3f8e, 1, PUSH(dir))
-    )
+        ret = call<int>(0x00426850, esi(dir)),
+        ret = call<int>(0x080a3f8e, dir)
+    );
     return ret & 0xff;
 }
 
@@ -69,12 +69,8 @@ inline char *I_strlwr(char *s)
 
 inline void Info_SetValueForKey(const char* buffer, const char* keyName, const char* value) {  
     #if COD2X_WIN32
-        const void* original_func = (void*)0x0044ae10; // (char* buffer, char* keyName @ eax, int32_t value)
-        ASM( push,     value          ); // 3th argument
-        ASM( push,     buffer         ); // 2rd argument
-        ASM( mov,      "eax", keyName ); // 1nd argument
-        ASM( call,     original_func  );
-        ASM( add_esp,  8              ); // Clean up the stack (2 arguments × 4 bytes = 8)
+        // 0044ae10    void Info_SetValueForKey(char* buffer, char* keyName @ eax, char* value)
+        call(0x0044ae10, buffer, eax(keyName), value);
     #endif
     #if COD2X_LINUX
         ((char* (*)(const char* buffer, const char* keyName, const char* value))0x080b85ce)(buffer, keyName, value);
@@ -84,14 +80,8 @@ inline void Info_SetValueForKey(const char* buffer, const char* keyName, const c
 
 inline char* Info_ValueForKey(const char* buffer, const char* keyName) {   
     #if COD2X_WIN32
-        const void* original_func = (void*)(0x0044aa90); // char* Info_ValueForKey(char* buffer @ ecx, char* key)
-        char* result;
-        ASM( push,     keyName          ); // 2nd argument                    
-        ASM( mov,      "ecx", buffer    ); // 1st argument
-        ASM( call,     original_func    ); 
-        ASM( add_esp,  4                ); // Clean up the stack (1 argument × 4 bytes = 4)     
-        ASM( movr,     result, "eax"    ); // Store the return value in the 'result' variable
-        return result;
+        // char* Info_ValueForKey(char* buffer @ ecx, char* key)
+        return call<char*>(0x0044aa90, ecx(buffer), keyName);
     #endif
     #if COD2X_LINUX
         return ((char* (*)(const char* buffer, const char* keyName))0x080b8108)(buffer, keyName);
@@ -142,8 +132,7 @@ enum cs_index_t
 // rterrnum is the runtime error number: 10 = abort() called, 16 = not enough space for thread data, 25 = pure virtual function call, ...
 // 00585dcd    char* _GET_RTERRMSG(int32_t rterrnum)
 inline const char* _GET_RTERRMSG(int rterrnum) {
-    int ret;
-    ASM_CALL(RETURN(ret), 0x00585dcd, 1, PUSH(rterrnum));
+    int ret = call<int>(0x00585dcd, rterrnum);
     return (const char*)ret;
 }
 #endif

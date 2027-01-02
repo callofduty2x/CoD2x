@@ -107,18 +107,11 @@ void ownerdraw_drawItemText(const ownerDraw_t& draw, float x, float width, bool 
 }
 
 
-typedef void (__cdecl *UI_OwnerDraw_t)(float x, float y, float w, float h, int32_t horzAlign, int32_t vertAlign, float textAlignX, float textAlignY,
-    int32_t ownerDraw, int32_t ownerDrawFlags, int32_t align, float special, fontHandle_t* font, float scale, float* color, materialHandle_t* background, int32_t textStyle);
-
 // 00533700    void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t vertAlign, float textAlignX, float textAlignY, int32_t ownerDraw, int32_t ownerDrawFlags, int32_t align, float special, void* font, float scale, float* color, void* background, int32_t textStyle)
-void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t vertAlign, float textAlignX, float textAlignY,
+// CoD2x: The drawn menu item is not an argument, the caller (Item_OwnerDraw_Paint) keeps it in edi
+void UI_OwnerDraw(edi<itemDef_t*> item, float x, float y, float w, float h, int32_t horzAlign, int32_t vertAlign, float textAlignX, float textAlignY,
     int32_t ownerDraw, int32_t ownerDrawFlags, int32_t align, float special, fontHandle_t* font, float scale, float* color, materialHandle_t* background, int32_t textStyle)
 {
-    // CoD2x: The drawn menu item is not an argument, the caller (Item_OwnerDraw_Paint) keeps it in edi
-    itemDef_t* item;
-    ASM( movr, item, "edi" );
-    // CoD2x: End
-
     // CoD2x: Menu items of CoD2x. textalignx / textaligny of the menu item are the padding of the text.
     ownerDraw_t draw = { item, x, y, w, h, textAlignX, textAlignY, horzAlign, vertAlign, scale, color, textStyle };
     // With a text the engine gives the place behind the text
@@ -149,14 +142,15 @@ void UI_OwnerDraw(float x, float y, float w, float h, int32_t horzAlign, int32_t
     }
     // CoD2x: End
 
-    // Call the original function (17 arguments on the stack, more than ASM_CALL takes)
-    ((UI_OwnerDraw_t)0x00533700)(x, y, w, h, horzAlign, vertAlign, textAlignX, textAlignY, ownerDraw, ownerDrawFlags, align, special, font, scale, color, background, textStyle);
+    // Call the original function
+    // (edi is not a parameter of it, it is given on as the caller had it)
+    call(0x00533700, item, x, y, w, h, horzAlign, vertAlign, textAlignX, textAlignY, ownerDraw, ownerDrawFlags, align, special, font, scale, color, background, textStyle);
 }
 
 
 // 0053fa50    void Item_Text_Paint(struct itemDef_t* item @ eax, void* dc)
 // Hooked in Item_OwnerDraw_Paint: draws the "text" of an ownerdraw item, the ownerdraw is then drawn behind it.
-void Item_Text_Paint(itemDef_t* item, void* dc)
+void Item_Text_Paint(eax<itemDef_t*> item, void* dc)
 {
     // CoD2x: The text is drawn by the ownerdraw (the markdown, the text of a color box or a reset button)
     if (ownerdraw_drawsOwnText(item->window.ownerDraw))
@@ -164,15 +158,7 @@ void Item_Text_Paint(itemDef_t* item, void* dc)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0053fa50, 1, EAX(item), PUSH(dc));
-}
-
-void Item_Text_Paint_Win32(void* dc)
-{
-    itemDef_t* item;
-    ASM( movr, item, "eax" );
-
-    Item_Text_Paint(item, dc);
+    call(0x0053fa50, item, dc);
 }
 
 
@@ -210,7 +196,7 @@ void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
 
     // Call the original function
     void* result;
-    ASM_CALL(RETURN(result), 0x0053ea00, 4, PUSH(dc), PUSH(menu), PUSH(key), PUSH(down));
+    result = call<void*>(0x0053ea00, dc, menu, key, down);
 
     // CoD2x: Edit fields: insert mode, a click puts the cursor at the clicked place
     editfield_menuKeyHandled(key, down);
@@ -224,10 +210,10 @@ void* Menu_HandleKey(void* dc, menuDef_t* menu, int32_t key, int32_t down)
 /** Called before the entry point is called. Used to patch the memory. */
 void ownerdraw_patch() {
     // Item_OwnerDraw_Paint: item with a text / with an empty text / without a text
-    patch_call(0x0054184b, (unsigned int)UI_OwnerDraw);
-    patch_call(0x005418ac, (unsigned int)UI_OwnerDraw);
-    patch_call(0x00541928, (unsigned int)UI_OwnerDraw);
-    patch_call(0x005417bc, (unsigned int)Item_Text_Paint_Win32);
+    patch_call<UI_OwnerDraw>(0x0054184b);
+    patch_call<UI_OwnerDraw>(0x005418ac);
+    patch_call<UI_OwnerDraw>(0x00541928);
+    patch_call<Item_Text_Paint>(0x005417bc);
 
     // UI_KeyEvent
     patch_call(0x0053841a, (unsigned int)Menu_HandleKey);

@@ -194,7 +194,7 @@ std::vector<std::string> client_data_getCommands()
 
 // Reads one command of the server from the message and stores it into clc_serverCommands, one that was already received is ignored.
 // 00414380    void CL_ParseCommandString(struct msg* msg @ edx)
-static void CL_ParseCommandString(msg_t* msg)
+static void CL_ParseCommandString(edx<msg_t*> msg)
 {
     // CoD2x: The texts written at the start of a demo (demo_writeCommands) have the number 0, the original ignores it
     if (demo_isPlaying) {
@@ -206,7 +206,7 @@ static void CL_ParseCommandString(msg_t* msg)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00414380, 0, EDX(msg));
+    call(0x00414380, msg);
 
     // CoD2x: Features that need a command when it comes, not when cgame executes it
     if (clc_serverCommandSequence != lastSequence) {
@@ -215,14 +215,6 @@ static void CL_ParseCommandString(msg_t* msg)
         downloading_onServerCommand(command);
     }
     // CoD2x: End
-}
-
-static void CL_ParseCommandString_Win32()
-{
-    msg_t* msg;
-    ASM( movr, msg, "edx" );
-
-    CL_ParseCommandString(msg);
 }
 
 // 004d1b80    void CG_ServerCommand()
@@ -234,21 +226,18 @@ static void CG_ServerCommand()
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004d1b80);
+    call(0x004d1b80);
 }
 
 // 00413bd0    void CL_ParseGamestate(struct msg* msg @ eax)
-static void CL_ParseGamestate_Win32()
+static void CL_ParseGamestate(eax<msg_t*> msg)
 {
-    msg_t* msg;
-    ASM( movr, msg, "eax" );
-
     // CoD2x: Another server, map or demo. The server sends the texts from the beginning, but only the ones it has.
     client_data_clear();
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00413bd0, 0, EAX(msg));
+    call(0x00413bd0, msg);
 }
 
 #if DEBUG
@@ -322,6 +311,6 @@ void client_data_frame()
 void client_data_patch()
 {
     patch_call(0x004d216f, (unsigned int)CG_ServerCommand);             // CG_ExecuteNewServerCommands
-    patch_call(0x0041450e, (unsigned int)CL_ParseCommandString_Win32);  // CL_ParseServerMessage
-    patch_call(0x0041451d, (unsigned int)CL_ParseGamestate_Win32);      // CL_ParseServerMessage
+    patch_call<CL_ParseCommandString>(0x0041450e);  // CL_ParseServerMessage
+    patch_call<CL_ParseGamestate>(0x0041451d);      // CL_ParseServerMessage
 }

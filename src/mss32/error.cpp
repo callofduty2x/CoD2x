@@ -68,7 +68,7 @@ int WINAPI Sys_DirectXFatalError_MessageBoxA(HWND hWnd, LPCSTR lpText, LPCSTR lp
  */
 void CL_Disconnect_Com_ShutdownInternal() {
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040cd10);
+    call(0x0040cd10);
 
     // CoD2x: the error was thrown while the menus were loading (UI_Init in CL_StartHunkUsers). The UI is already marked
     // as initialized, but cl_hunkUsersStarted is set only after it. The game then does not shut down the UI and does not
@@ -117,6 +117,7 @@ void error_patch() {
     patch_call(0x004657f9, (unsigned int)Sys_Error_MessageBoxA);
 
     // Hook call to MessageBoxA in Sys_DirectXFatalError that is called when DirectX error occurs
+    patch_nop(0x00465590, 6); // the call is 6 bytes (call dword [MessageBoxA]), the 6th byte would stay and break the next instruction
     patch_call(0x00465590, (unsigned int)Sys_DirectXFatalError_MessageBoxA);
 
     patch_call(0x00431f98, (unsigned int)CL_Disconnect_Com_ShutdownInternal); // CL_Disconnect in Com_ShutdownInternal

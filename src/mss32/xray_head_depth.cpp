@@ -163,7 +163,7 @@ void RB_StretchPicCmd(void** execState)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + 0x0002efe0), 1, PUSH(execState));
+    call((gfx_module_addr + 0x0002efe0), execState);
 }
 
 /** RB_StretchPicCmd was put into the render command table (xray_rendered) or taken out (xray_unload). */

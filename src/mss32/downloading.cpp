@@ -94,15 +94,14 @@ static dvar_t* cl_zpamUrl = NULL;
 int EventListTimerHandler (void * timer, void * param) {
 
     // CoD2x: Fix crash at 0x0054e658 when trying to access param->timeouts
-    if (param == NULL || timer == NULL || IsBadReadPtr(param, 0x20)) {
+    if (param == NULL || timer == NULL || IsBadReadPtr(param, 0x28)) { // the original reads param + 0x1c, 0x20, 0x24
         Com_Printf("EventListTimerHandler: preventing crash\n");
         return -1; // HT_ERROR
     }
 
-    int ret;
-    ASM_CALL(RETURN(ret), 0x0054e650, 2, PUSH(timer), PUSH(param));
-
-    return ret;
+    // The original writes the event type into a third stack slot ([esp+0xc]) and jumps to the event callback
+    // (socket, param, type) with its own arguments as the frame - the slot has to exist
+    return call<int>(0x0054e650, timer, param, 0);
 }
 
 
@@ -136,7 +135,7 @@ void DL_CancelDownload() {
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004b59c0);
+    call(0x004b59c0);
 }
 
 
@@ -171,8 +170,7 @@ int DL_BeginDownload(char* localName, const char* remoteName) {
     // CoD2x: End
 
     // Call the original function
-    int ret;
-    ASM_CALL(RETURN(ret), 0x004b5ad0, 2, PUSH(localName), PUSH(remoteName));
+    int ret = call<int>(0x004b5ad0, localName, remoteName);
 
     // CoD2x: the redirect of the server has a URL that can not be started, CL_ParseWWWDownload sends "wwwdl fail"
     if (!ret && downloading_beginFallback(true))
@@ -217,9 +215,7 @@ static int DL_DownloadLoop() {
     // CoD2x: End
 
     // Call the original function
-    int ret;
-    ASM_CALL(RETURN(ret), 0x004b5ee0);
-    return ret;
+    return call<int>(0x004b5ee0);
 }
 
 
@@ -285,13 +281,13 @@ static void downloading_askServer() {
     // Call the original function
     const char* localName = downloading_localName;
     const char* remoteName = downloading_remoteName;
-    ASM_CALL(RETURN_VOID, 0x0040dde0, 1, EAX(localName), PUSH(remoteName));
+    call(0x0040dde0, eax(localName), remoteName);
 }
 
 
 // Starts the download of a missing file by asking the server for it. Both names point into the download list.
 // 0040dde0    int32_t CL_BeginDownload(char* localName @ eax, char* remoteName)
-void CL_BeginDownload(const char* localName, const char* remoteName) {
+void CL_BeginDownload(eax<const char*> localName, const char* remoteName) {
     // CoD2x: the names are needed when the file is taken from cod2x.me after the answer of the server
     if (!NET_CompareAdr(clc_serverAddress, downloading_triedServer)) {
         downloading_triedServer = clc_serverAddress;
@@ -302,7 +298,7 @@ void CL_BeginDownload(const char* localName, const char* remoteName) {
         downloading_doneNames.push_back(downloading_remoteName);
     downloading_pending = true;
 
-    snprintf(downloading_localName, sizeof(downloading_localName), "%s", localName);
+    snprintf(downloading_localName, sizeof(downloading_localName), "%s", localName.value);
     snprintf(downloading_remoteName, sizeof(downloading_remoteName), "%s", remoteName);
     downloading_url.clear();
     downloading_redirected = false;
@@ -310,14 +306,7 @@ void CL_BeginDownload(const char* localName, const char* remoteName) {
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040dde0, 1, EAX(localName), PUSH(remoteName));
-}
-
-void CL_BeginDownload_Win32(const char* remoteName) {
-    const char* localName;
-    ASM( movr, localName, "eax" );
-
-    CL_BeginDownload(localName, remoteName);
+    call(0x0040dde0, localName, remoteName);
 }
 
 
@@ -368,8 +357,7 @@ static void downloading_fixList(char* list, int len) {
 // 0043bb00    int32_t FS_CompareIwds(char* neededIwds, int32_t len, int32_t dlstring)
 int FS_CompareIwds(char* neededIwds, int len, int dlstring) {
     // Call the original function
-    int ret;
-    ASM_CALL(RETURN(ret), 0x0043bb00, 3, PUSH(neededIwds), PUSH(len), PUSH(dlstring));
+    int ret = call<int>(0x0043bb00, neededIwds, len, dlstring);
 
     // CoD2x: the list after a failed www download, see downloading_fixList
     if (dlstring)
@@ -445,21 +433,14 @@ static bool downloading_parseBlock(msg_t* msg) {
 
 // Reads svc_download of a message of the server: a www redirect, a block of the UDP download or its error.
 // 004140b0    void CL_ParseDownload(struct msg* msg @ esi)
-void CL_ParseDownload(msg_t* msg) {
+void CL_ParseDownload(esi<msg_t*> msg) {
     // CoD2x: a zPAM iwd the server has no www download for is taken from cod2x.me
     if (downloading_parseBlock(msg))
         return;
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004140b0, 0, ESI(msg));
-}
-
-void CL_ParseDownload_Win32() {
-    msg_t* msg;
-    ASM( movr, msg, "esi" );
-
-    CL_ParseDownload(msg);
+    call(0x004140b0, msg);
 }
 
 
@@ -475,7 +456,7 @@ void CL_WWWDownload() {
     if (dl_isMotd) {
         if (ret == 1) {
             // CL_ReadMotd
-            ASM_CALL(RETURN_VOID, 0x004b50f0);
+            call(0x004b50f0);
         }
         cl_downloadingWWW = 0;
         return;
@@ -600,9 +581,9 @@ void downloading_patch() {
     downloading_screen_patch();
 
     patch_call(0x0040f87f, (unsigned int)CL_WWWDownload); // in CL_Frame
-    patch_call(0x0040ded6, (unsigned int)CL_BeginDownload_Win32); // in CL_NextDownload
+    patch_call<CL_BeginDownload>(0x0040ded6); // in CL_NextDownload
     patch_call(0x00414049, (unsigned int)DL_BeginDownload); // in CL_ParseWWWDownload
-    patch_call(0x0041453b, (unsigned int)CL_ParseDownload_Win32); // in CL_ParseServerMessage
+    patch_call<CL_ParseDownload>(0x0041453b); // in CL_ParseServerMessage
     patch_call(0x0040e085, (unsigned int)FS_CompareIwds); // in CL_InitDownloads, the download list
 
     patch_jump(0x0040cc95, (unsigned int)DL_CancelDownload); // tail call in CL_ClearStaticDownload

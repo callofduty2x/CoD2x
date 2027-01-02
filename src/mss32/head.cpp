@@ -486,12 +486,12 @@ static void CG_DrawCrosshairNames() {
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004c97c0);
+    call(0x004c97c0);
 }
 
 
 // 004dbcc0    void CG_PlayerSprites(struct centity_t* cent @ eax)
-static void CG_PlayerSprites(centity_t* cent)
+static void CG_PlayerSprites(eax<centity_t*> cent)
 {
     // CoD2x: Size of the nation icon scaled by cg_headIconScale (the engine also places the next icon by it), set only for this call -
     // the dvar is registered again on map load and must keep its own value
@@ -515,7 +515,7 @@ static void CG_PlayerSprites(centity_t* cent)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004dbcc0, 0, EAX(cent));
+    call(0x004dbcc0, cent);
 
     // CoD2x: Back to the head icon of the player
     if (hideHeadIcon)
@@ -527,14 +527,6 @@ static void CG_PlayerSprites(centity_t* cent)
         cg_scriptIconSize->value.decimal = savedSize;
     // CoD2x: End
 }
-
-static void CG_PlayerSprites_Win32() {
-    centity_t* cent;
-    ASM( movr, cent, "eax" );
-
-    CG_PlayerSprites(cent);
-}
-
 
 // 004dbba0    void CG_PlayerFloatSprite(struct centity_t* cent @ esi, void* material, float size, int32_t height, uint8_t constantSize)
 static void CG_PlayerFloatSprite(centity_t* cent, void* material, float size, int height, int constantSize, bool nationIcon)
@@ -559,7 +551,7 @@ static void CG_PlayerFloatSprite(centity_t* cent, void* material, float size, in
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004dbba0, 4, ESI(cent), PUSH(material), PUSH(size), PUSH(height), PUSH(constantSize));
+    call(0x004dbba0, esi(cent), material, size, height, constantSize);
 
     // CoD2x: Back to the value of the dvar
     if (setMinRadius)
@@ -567,24 +559,18 @@ static void CG_PlayerFloatSprite(centity_t* cent, void* material, float size, in
     // CoD2x: End
 }
 
-static void CG_PlayerFloatSprite_Win32(void* material, float size, int height, int constantSize) {
-    centity_t* cent;
-    ASM( movr, cent, "esi" );
-
+static void CG_PlayerFloatSprite_Win32(esi<centity_t*> cent, void* material, float size, int height, int constantSize) {
     CG_PlayerFloatSprite(cent, material, size, height, constantSize, false);
 }
 
 // The call of the nation icon (script head icon)
-static void CG_PlayerFloatSprite_NationIcon_Win32(void* material, float size, int height, int constantSize) {
-    centity_t* cent;
-    ASM( movr, cent, "esi" );
-
+static void CG_PlayerFloatSprite_NationIcon_Win32(esi<centity_t*> cent, void* material, float size, int height, int constantSize) {
     CG_PlayerFloatSprite(cent, material, size, height, constantSize, true);
 }
 
 
 // 004e0980    void CG_EntityEvent(int32_t event @ eax, struct centity_t* cent @ ecx)
-static void CG_EntityEvent(int event, centity_t* cent)
+static void CG_EntityEvent(eax<int> event, ecx<centity_t*> cent)
 {
     // CoD2x: Remember the grenade pulled by a player, until it's thrown
     int number = cent->nextState.number;
@@ -599,16 +585,7 @@ static void CG_EntityEvent(int event, centity_t* cent)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004e0980, 0, EAX(event), ECX(cent));
-}
-
-static void CG_EntityEvent_Win32() {
-    int event;
-    centity_t* cent;
-    ASM( movr, event, "eax" );
-    ASM( movr, cent, "ecx" );
-
-    CG_EntityEvent(event, cent);
+    call(0x004e0980, event, cent);
 }
 
 
@@ -657,14 +634,14 @@ void head_patch() {
     patch_call(0x004cbd36, (unsigned int)CG_DrawCrosshairNames);
     patch_call(0x004cbd6b, (unsigned int)CG_DrawCrosshairNames);
 
-    patch_call(0x004cbc7b, (unsigned int)CG_PlayerSprites_Win32); // 004cbc7b  call CG_PlayerSprites   (in CG_DrawPlayerSprites)
+    patch_call<CG_PlayerSprites>(0x004cbc7b); // 004cbc7b  call CG_PlayerSprites   (in CG_DrawPlayerSprites)
 
     // CG_PlayerFloatSprite calls in CG_PlayerSprites
-    patch_call(0x004dbd69, (unsigned int)CG_PlayerFloatSprite_NationIcon_Win32);    // 004dbd69  e832feffff  call CG_PlayerFloatSprite   (script head icon)
-    patch_call(0x004dbdb7, (unsigned int)CG_PlayerFloatSprite_Win32);               // 004dbdb7  e8e4fdffff  call CG_PlayerFloatSprite   (you in killcam)
-    patch_call(0x004dbded, (unsigned int)CG_PlayerFloatSprite_Win32);               // 004dbded  e8aefdffff  call CG_PlayerFloatSprite   (connection problem)
-    patch_call(0x004dbe4f, (unsigned int)CG_PlayerFloatSprite_Win32);               // 004dbe4f  e84cfdffff  call CG_PlayerFloatSprite   (talking / chat)
-    patch_call(0x004e0393, (unsigned int)CG_EntityEvent_Win32); // 004e0393  e8e8050000  call CG_EntityEvent   (predicted player events)
-    patch_call(0x004e1ac6, (unsigned int)CG_EntityEvent_Win32); // 004e1ac6  e8b5eeffff  call CG_EntityEvent   (event entities)
-    patch_call(0x004e1b4f, (unsigned int)CG_EntityEvent_Win32); // 004e1b4f  e82ceeffff  call CG_EntityEvent   (entity events)
+    patch_call<CG_PlayerFloatSprite_NationIcon_Win32>(0x004dbd69);    // 004dbd69  e832feffff  call CG_PlayerFloatSprite   (script head icon)
+    patch_call<CG_PlayerFloatSprite_Win32>(0x004dbdb7);               // 004dbdb7  e8e4fdffff  call CG_PlayerFloatSprite   (you in killcam)
+    patch_call<CG_PlayerFloatSprite_Win32>(0x004dbded);               // 004dbded  e8aefdffff  call CG_PlayerFloatSprite   (connection problem)
+    patch_call<CG_PlayerFloatSprite_Win32>(0x004dbe4f);               // 004dbe4f  e84cfdffff  call CG_PlayerFloatSprite   (talking / chat)
+    patch_call<CG_EntityEvent>(0x004e0393); // 004e0393  e8e8050000  call CG_EntityEvent   (predicted player events)
+    patch_call<CG_EntityEvent>(0x004e1ac6); // 004e1ac6  e8b5eeffff  call CG_EntityEvent   (event entities)
+    patch_call<CG_EntityEvent>(0x004e1b4f); // 004e1b4f  e82ceeffff  call CG_EntityEvent   (entity events)
 }

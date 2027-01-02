@@ -127,7 +127,7 @@ static int editfield_typeByte(const char* text, int cursor, int ch, int maxLen)
 
 // Called for the typed characters of the console and the chat (CL_CharEvent), 8 = backspace, 0x16 = ctrl-v (paste).
 // 0040a1b0    void Field_CharEvent(void* edit @ eax, int32_t ch @ ebx)
-static void Field_CharEvent(field_t* edit, int ch)
+static void Field_CharEvent(eax<field_t*> edit, ebx<int> ch)
 {
     // CoD2x: UTF-8 texts - backspace deletes the whole character, a character is typed only whole and in overstrike
     // mode replaces the whole character at the cursor (its bytes are inserted)
@@ -152,7 +152,7 @@ static void Field_CharEvent(field_t* edit, int ch)
 
     // Call the original function
     for (int i = 0; i < count; i++)
-        ASM_CALL(RETURN_VOID, 0x0040a1b0, 0, EAX(edit), EBX(ch));
+        call(0x0040a1b0, edit, ch);
 
     // CoD2x: UTF-8 texts
     key_overstrikeMode = overstrike;
@@ -161,19 +161,9 @@ static void Field_CharEvent(field_t* edit, int ch)
     // CoD2x: End
 }
 
-static void Field_CharEvent_Win32()
-{
-    field_t* edit;
-    int ch;
-    ASM( movr, edit, "eax" );
-    ASM( movr, ch, "ebx" );
-
-    Field_CharEvent(edit, ch);
-}
-
 // Keys of the console and the chat field: arrows, delete, home, end, insert, paste (shift-insert)
 // 00409ff0    void Field_KeyDownEvent(void* edit @ eax, int32_t key @ ebx)
-static void Field_KeyDownEvent(field_t* edit, int key)
+static void Field_KeyDownEvent(eax<field_t*> edit, ebx<int> key)
 {
     // CoD2x: UTF-8 texts - delete deletes the whole character
     int count = 1;
@@ -183,7 +173,7 @@ static void Field_KeyDownEvent(field_t* edit, int key)
 
     // Call the original function
     for (int i = 0; i < count; i++)
-        ASM_CALL(RETURN_VOID, 0x00409ff0, 0, EAX(edit), EBX(key));
+        call(0x00409ff0, edit, key);
 
     // CoD2x: UTF-8 texts - the arrows move over whole characters
     if (charset_isUtf8()) {
@@ -192,16 +182,6 @@ static void Field_KeyDownEvent(field_t* edit, int key)
         editfield_snapFieldScroll(edit);
     }
     // CoD2x: End
-}
-
-static void Field_KeyDownEvent_Win32()
-{
-    field_t* edit;
-    int key;
-    ASM( movr, edit, "eax" );
-    ASM( movr, key, "ebx" );
-
-    Field_KeyDownEvent(edit, key);
 }
 
 /**
@@ -560,7 +540,7 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
                 return 1;
             int del = K_DEL;
             for (int i = 0; i < replaced; i++)
-                ASM_CALL(RETURN_VOID, 0x0053d590, 3, PUSH(dc), PUSH(item), PUSH(del));
+                call(0x0053d590, dc, item, del);
         }
         if (count == 0)
             return 1;
@@ -582,7 +562,7 @@ static int Item_TextField_HandleKey(displayContextDef_t* dc, itemDef_t* item, in
     // Call the original function
     int ret = 0;
     for (int i = 0; i < count; i++)
-        ASM_CALL(RETURN(ret), 0x0053d590, 3, PUSH(dc), PUSH(item), PUSH(key));
+        ret = call<int>(0x0053d590, dc, item, key);
 
     // CoD2x: the cursor is right behind the typed character and at the place of the deleted one - vanilla moved it
     // over a color code ("^1") that was next to it, the codes are shown as characters now: a character typed in front
@@ -712,14 +692,8 @@ static void editfield_fitPart(itemDef_t* item, editFieldDef_t* editDef, const ch
 
 // 005322c0    int32_t UI_DrawText(char* text, int32_t len, void* font @ esi, float x, float y, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx, float scale, float* color, int32_t style)
 // The value of a text field that is not edited, called by Item_TextField_Paint
-static void editfield_drawValue_Win32(const char* text, int len, float x, float y, float scale, float* color, int32_t style)
+static void editfield_drawValue(const char* text, int len, esi<fontHandle_t*> font, float x, float y, edi<int32_t> horzAlign, ebx<int32_t> vertAlign, float scale, float* color, int32_t style)
 {
-    fontHandle_t* font;
-    int32_t horzAlign, vertAlign;
-    ASM( movr, font, "esi" );
-    ASM( movr, horzAlign, "edi" );
-    ASM( movr, vertAlign, "ebx" );
-
     // CoD2x: the part that fits into the field
     if (editfield_isPartDrawn) {
         // The number of a slider: the text of the game has the decimal comma in some languages ("0,55")
@@ -732,19 +706,13 @@ static void editfield_drawValue_Win32(const char* text, int len, float x, float 
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x005322c0, 7, PUSH(text), PUSH(len), ESI(font), PUSH(x), PUSH(y), EDI(horzAlign), EBX(vertAlign), PUSH(scale), PUSH(color), PUSH(style));
+    call(0x005322c0, text, len, font, x, y, horzAlign, vertAlign, scale, color, style);
 }
 
 // 00532360    int32_t UI_DrawTextWithCursor(char* text, int32_t len, void* font @ esi, float x, float y, enum horizontalAlign_e horzAlign @ edi, enum verticalAlign_e vertAlign @ ebx, float scale, float* color, int32_t style, int32_t cursorPos, int32_t cursorChar)
 // The value of the edited text field, called by Item_TextField_Paint. cursorPos is from the start of the text.
-static void editfield_drawValueWithCursor_Win32(const char* text, int len, float x, float y, float scale, float* color, int32_t style, int32_t cursorPos, int32_t cursorChar)
+static void editfield_drawValueWithCursor(const char* text, int len, esi<fontHandle_t*> font, float x, float y, edi<int32_t> horzAlign, ebx<int32_t> vertAlign, float scale, float* color, int32_t style, int32_t cursorPos, int32_t cursorChar)
 {
-    fontHandle_t* font;
-    int32_t horzAlign, vertAlign;
-    ASM( movr, font, "esi" );
-    ASM( movr, horzAlign, "edi" );
-    ASM( movr, vertAlign, "ebx" );
-
     // CoD2x: the part that fits into the field
     if (editfield_isPartDrawn) {
         text = editfield_partText.c_str();
@@ -757,7 +725,7 @@ static void editfield_drawValueWithCursor_Win32(const char* text, int len, float
     // the character '|' from that place: its line is in the middle of the width of the character, so it was drawn up to
     // half a character to the right, over the next letter. The value is drawn without the cursor of the renderer
     // (UI_DrawText, 0x005322c0).
-    ASM_CALL(RETURN_VOID, 0x005322c0, 7, PUSH(text), PUSH(len), ESI(font), PUSH(x), PUSH(y), EDI(horzAlign), EBX(vertAlign), PUSH(scale), PUSH(color), PUSH(style));
+    call(0x005322c0, text, len, font, x, y, horzAlign, vertAlign, scale, color, style);
 
     // It blinks, and is shown for the first half of a second after it moved or the text changed
     static int shownTime = 0, shownPos = -1;
@@ -1018,17 +986,14 @@ static bool editfield_isValueLiteral(const itemDef_t* item)
 // 0053fa50    void Item_Text_Paint(struct itemDef_t* item @ eax, void* dc)
 // The label of an edit field, drawn by Item_TextField_Paint before the value: with its codes. Called instead of
 // Item_Text_Paint at that one call (the other items: ownerdraw.cpp).
-static void editfield_paintLabel_Win32(void* dc)
+static void editfield_paintLabel(eax<itemDef_t*> item, void* dc)
 {
-    itemDef_t* item;
-    ASM( movr, item, "eax" );
-
     // CoD2x: only the value is drawn as it is
     text_setLiteral(false);
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0053fa50, 1, EAX(item), PUSH(dc));
+    call(0x0053fa50, item, dc);
 
     // CoD2x: the value is drawn as it is
     text_setLiteral(editfield_isValueLiteral(item));
@@ -1089,7 +1054,7 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0053fb80, 2, PUSH(dc), PUSH(item));
+    call(0x0053fb80, dc, item);
 
     // CoD2x: End of the edit field
     if (disabled)
@@ -1108,18 +1073,18 @@ static void Item_TextField_Paint(displayContextDef_t* dc, itemDef_t* item)
 /** Called before the entry point is called. Used to patch the memory. */
 void editfield_patch()
 {
-    patch_call(0x0040bd25, (unsigned int)Field_CharEvent_Win32); // CL_CharEvent - the chat field
-    patch_call(0x0040bd3a, (unsigned int)Field_CharEvent_Win32); // CL_CharEvent - the console field
-    patch_call(0x0040ac7a, (unsigned int)Field_KeyDownEvent_Win32); // Console_Key
-    patch_call(0x0040ae01, (unsigned int)Field_KeyDownEvent_Win32); // Message_Key
+    patch_call<Field_CharEvent>(0x0040bd25); // CL_CharEvent - the chat field
+    patch_call<Field_CharEvent>(0x0040bd3a); // CL_CharEvent - the console field
+    patch_call<Field_KeyDownEvent>(0x0040ac7a); // Console_Key
+    patch_call<Field_KeyDownEvent>(0x0040ae01); // Message_Key
     patch_call(0x0040a02d, (unsigned int)Field_Paste); // Field_KeyDownEvent - shift-insert
     patch_call(0x0040a1d1, (unsigned int)Field_Paste); // Field_CharEvent - ctrl-v
     patch_call(0x0053ea6b, (unsigned int)Item_TextField_HandleKey); // Menu_HandleKey
     patch_call(0x00541d65, (unsigned int)Item_TextField_HandleKey); // sub_541940 - key 0x9b to the edited field
     patch_call(0x00541ffd, (unsigned int)Item_TextField_Paint); // Item_Paint (sub_541940)
-    patch_call(0x0053fbb2, (unsigned int)editfield_paintLabel_Win32); // Item_TextField_Paint - the label
-    patch_call(0x0053fdde, (unsigned int)editfield_drawValueWithCursor_Win32); // Item_TextField_Paint - UI_DrawTextWithCursor
-    patch_call(0x0053fe2f, (unsigned int)editfield_drawValue_Win32); // Item_TextField_Paint - UI_DrawText
+    patch_call<editfield_paintLabel>(0x0053fbb2); // Item_TextField_Paint - the label
+    patch_call<editfield_drawValueWithCursor>(0x0053fdde); // Item_TextField_Paint - UI_DrawTextWithCursor
+    patch_call<editfield_drawValue>(0x0053fe2f); // Item_TextField_Paint - UI_DrawText
 
     // CL_KeyEvent: the repeats of a held key go to the menus only for the keys 0x9a .. 0xa4 with 0 in this table (up,
     // down, page down, page up); the left / right arrow and Delete get 0 too, so they repeat in the edit fields (and

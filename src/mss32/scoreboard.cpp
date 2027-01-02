@@ -395,7 +395,7 @@ static void CG_DrawScoreboard_Backdrop(float alpha)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004d95a0, 1, PUSH(alpha));
+    call(0x004d95a0, alpha);
 }
 
 // 004da980    void CG_DrawScoreboard_ScoresList(float alpha)
@@ -407,7 +407,7 @@ static void CG_DrawScoreboard_ScoresList(float alpha)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004da980, 1, PUSH(alpha));
+    call(0x004da980, alpha);
 }
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */

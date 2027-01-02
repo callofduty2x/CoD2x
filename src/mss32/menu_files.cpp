@@ -83,7 +83,7 @@ static void* UI_LoadMenus(const char* menuFile, int32_t imageTrack) {
 
     // Call the original function
     void* ret;
-    ASM_CALL(RETURN(ret), 0x00546350, 2, PUSH(menuFile), PUSH(imageTrack));
+    ret = call<void*>(0x00546350, menuFile, imageTrack);
 
     menu_files_loadingMainMenu = false;
     return ret;
@@ -91,7 +91,7 @@ static void* UI_LoadMenus(const char* menuFile, int32_t imageTrack) {
 
 // 00422700    int32_t FS_FOpenFileRead(char* qpath, int32_t* file @ ebx, int32_t uniqueFILE, int32_t thread)
 // Hooked in UI_LoadMenus: opens the list of the menus.
-static int UI_LoadMenus_FS_FOpenFileRead(const char* qpath, int32_t* file, int32_t uniqueFILE, int32_t thread) {
+static int UI_LoadMenus_FS_FOpenFileRead(const char* qpath, ebx<int32_t*> file, int32_t uniqueFILE, int32_t thread) {
     if (menu_files_loadingMainMenu)
         menu_files_limitPaths();
 
@@ -102,13 +102,6 @@ static int UI_LoadMenus_FS_FOpenFileRead(const char* qpath, int32_t* file, int32
     return ret;
 }
 
-static int UI_LoadMenus_FS_FOpenFileRead_Win32(const char* qpath, int32_t uniqueFILE, int32_t thread) {
-    int32_t* file;
-    ASM( movr, file, "ebx" );
-
-    return UI_LoadMenus_FS_FOpenFileRead(qpath, file, uniqueFILE, thread);
-}
-
 // 00443030    script_t* LoadScriptFile(char* filename)
 // Reads a file of the menu parser: a menu file (PC_LoadSourceHandle) or a file it includes (#include).
 static void* LoadScriptFile(const char* filename) {
@@ -117,7 +110,7 @@ static void* LoadScriptFile(const char* filename) {
 
     // Call the original function
     void* ret;
-    ASM_CALL(RETURN(ret), 0x00443030, 1, PUSH(filename));
+    ret = call<void*>(0x00443030, filename);
 
     menu_files_restorePaths();
     return ret;
@@ -134,7 +127,7 @@ void menu_files_frame() {
 /** Called before the entry point is called. Used to patch the memory. */
 void menu_files_patch() {
     patch_call(0x0053810e, (unsigned int)UI_LoadMenus);                         // in UI_Init: "ui_mp/menus.txt"
-    patch_call(0x00546383, (unsigned int)UI_LoadMenus_FS_FOpenFileRead_Win32);  // in UI_LoadMenus: the list file
+    patch_call<UI_LoadMenus_FS_FOpenFileRead>(0x00546383);  // in UI_LoadMenus: the list file
     patch_call(0x004414c7, (unsigned int)LoadScriptFile);                       // in PC_LoadSource (004414c0): a menu file
     patch_call(0x0043e8a6, (unsigned int)LoadScriptFile);                       // in PC_Directive_include (0043e830): #include "file"
     patch_call(0x0043e9c9, (unsigned int)LoadScriptFile);                       // in PC_Directive_include: #include <file>

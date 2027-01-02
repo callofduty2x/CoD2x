@@ -2,7 +2,7 @@
 #define COD2_SERVER_H
 
 #include "shared.h"
-#include "assembly.h"
+#include "asm_call.h"
 #include "cod2_shared.h"
 #include "cod2_dvars.h"
 #include "cod2_player.h"
@@ -173,9 +173,9 @@ enum surfaceType_e
 // 00461910    void SV_Trace(struct trace_t* results @ esi, float const* start @ ebx, float const* mins, float const* maxs, float const* end @ edi, int32_t passEntityNum, int32_t contentmask, int32_t locational, uint8_t* priorityMap, int32_t staticmodels)
 inline void SV_Trace(trace_t* results, const float* start, const float* mins, const float* maxs, const float* end, int passEntityNum, int contentmask, int locational, unsigned char* priorityMap, int staticmodels) {
     WL(
-        ASM_CALL(RETURN_VOID, 0x00461910, 7, ESI(results), EBX(start), PUSH(mins), PUSH(maxs), EDI(end), PUSH(passEntityNum), PUSH(contentmask), PUSH(locational), PUSH(priorityMap), PUSH(staticmodels)),
-        ASM_CALL(RETURN_VOID, 0x0809d884, 10, PUSH(results), PUSH(start), PUSH(mins), PUSH(maxs), PUSH(end), PUSH(passEntityNum), PUSH(contentmask), PUSH(locational), PUSH(priorityMap), PUSH(staticmodels))
-    )
+        call(0x00461910, esi(results), ebx(start), mins, maxs, edi(end), passEntityNum, contentmask, locational, priorityMap, staticmodels),
+        call(0x0809d884, results, start, mins, maxs, end, passEntityNum, contentmask, locational, priorityMap, staticmodels)
+    );
 }
 
 #define SV_CMD_CAN_IGNORE 0
@@ -184,9 +184,9 @@ inline void SV_Trace(trace_t* results, const float* start, const float* mins, co
 /** Sends a command string to a client. If clientNum is -1, then the command is sent to everybody */
 inline void SV_GameSendServerCommand( int clientNum, int svscmd_type, const char *text ) {
     WL(
-        ASM_CALL(RETURN_VOID, 0x004567b0, 0, EAX(clientNum), EDX(svscmd_type), ECX(text)),
-        ASM_CALL(RETURN_VOID, 0x080917aa, 3, PUSH(clientNum), PUSH(svscmd_type), PUSH(text))
-    )
+        call(0x004567b0, eax(clientNum), edx(svscmd_type), ecx(text)),
+        call(0x080917aa, clientNum, svscmd_type, text)
+    );
 };
 
 // Set cvar on client side
@@ -198,28 +198,26 @@ inline void SV_SetClientCvar(int clientNum, const char *cvarName, const char *cv
 // Get user info
 inline void SV_GetUserInfo(int index, char *buffer, int bufferSize) {
     WL(
-        ASM_CALL(RETURN_VOID, 0x004580b0, 0, EAX(index), EBX(buffer), EDI(bufferSize)),
-        ASM_CALL(RETURN_VOID, 0x08092C04, 3, PUSH(index), PUSH(buffer), PUSH(bufferSize))
-    )
+        call(0x004580b0, eax(index), ebx(buffer), edi(bufferSize)),
+        call(0x08092C04, index, buffer, bufferSize)
+    );
 }
 
 // Kick player from the server, returns guid
 inline int SV_KickClient(void* client) {
     const char* playerName = NULL;
     int playerNameLen = 0;
-    int result;
-    WL(
-        ASM_CALL(RETURN(result), 0x004521b0, 0, EDI(client), EAX(playerName), EBX(playerNameLen)),
-        ASM_CALL(RETURN(result), 0x0808C316, 3, PUSH(client), PUSH(playerName), PUSH(playerNameLen))
+    return WL(
+        call<int>(0x004521b0, edi(client), eax(playerName), ebx(playerNameLen)),
+        call<int>(0x0808C316, client, playerName, playerNameLen)
     );
-    return result;
 }
 
 // Kick player from the server with message
 inline void SV_DropClient(client_t* client, char const* reason) {
     WL(
-        ASM_CALL(RETURN_VOID, 0x00454750, 1, EAX(client), PUSH(reason)),
-        ASM_CALL(RETURN_VOID, 0x0808f02e, 2, PUSH(client), PUSH(reason))
+        call(0x00454750, eax(client), reason),
+        call(0x0808f02e, client, reason)
     );
 }
 
@@ -227,7 +225,7 @@ inline void SV_DropClient(client_t* client, char const* reason) {
 // server frame (inlined in the Windows build).
 // 00456e50    int32_t SV_ResetSkeletonCache()
 inline void SV_ResetSkeletonCache() {
-    ASM_CALL(RETURN_VOID, ADDR(0x00456e50, 0x08091edc), 0);
+    call(ADDR(0x00456e50, 0x08091edc));
 }
 
 #define MAX_CONFIGSTRINGS 2048
@@ -243,17 +241,16 @@ inline const char* SV_GetConfigstring(int index) {
 // Sets the configstring of the index and sends the change to the clients (when it is different and the server runs)
 // 00457ce0    void SV_SetConfigstring(int32_t index, char const* val)
 inline void SV_SetConfigstring(int index, const char* val) {
-    ASM_CALL(RETURN_VOID, ADDR(0x00457ce0, 0x08092780), 2, PUSH(index), PUSH(val));
+    call(ADDR(0x00457ce0, 0x08092780), index, val);
 }
 
 // Returns 1 if the map exists on the server
+// 00457870    int32_t SV_MapExists(char* mapName @ eax)
 inline int SV_MapExists(const char* mapName)
 {
-    int ret;
-    WL(
-        ASM_CALL(RETURN(ret), 0x00457870, 0, ECX(mapName)),
-        ASM_CALL(RETURN(ret), 0x08092302, 1, PUSH(mapName))
+    return WL(
+        call<int>(0x00457870, eax(mapName)),
+        call<int>(0x08092302, mapName)
     );
-    return ret;
 }
 #endif

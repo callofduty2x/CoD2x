@@ -139,9 +139,7 @@ static snd_alias_list_t* Com_FindSoundAlias(const char* name)
     // CoD2x: End
 
     // Call the original function
-    snd_alias_list_t* aliasList;
-    ASM_CALL(RETURN(aliasList), 0x0042df80, 1, PUSH(name));
-    return aliasList;
+    return call<snd_alias_list_t*>(0x0042df80, name);
 }
 
 // 0042e6b0    void* Com_PickSoundAliasFromList(void* aliasList @ edi)
@@ -157,7 +155,7 @@ static snd_alias_t* Com_PickSoundAliasFromList(snd_alias_list_t* aliasList, cons
 
     // Call the original function
     snd_alias_t* alias;
-    ASM_CALL(RETURN(alias), 0x0042e6b0, 0, EDI(aliasList));
+    alias = call<snd_alias_t*>(0x0042e6b0, edi(aliasList));
 
     // CoD2x: the alias with the volume range scaled, copied again in every frame (the aliases are loaded again with the
     // sounds - snd_restart, a map)
@@ -172,22 +170,14 @@ static snd_alias_t* Com_PickSoundAliasFromList(snd_alias_list_t* aliasList, cons
     return alias;
 }
 
-static snd_alias_t* Com_PickSoundAliasFromList_Win32()
+static snd_alias_t* Com_PickSoundAliasFromList_Win32(edi<snd_alias_list_t*> aliasList)
 {
-    snd_alias_list_t* aliasList;
-    ASM( movr, aliasList, "edi" );
-
     return Com_PickSoundAliasFromList(aliasList, menu_soundloopdvar_soundName);
 }
 
 // The call in Menu_PaintAll, where Com_FindSoundAlias is inlined: the menu is in esi
-static snd_alias_t* Com_PickSoundAliasFromList_Menu_PaintAll_Win32()
+static snd_alias_t* Com_PickSoundAliasFromList_Menu_PaintAll_Win32(edi<snd_alias_list_t*> aliasList, esi<menuDef_t*> menu)
 {
-    snd_alias_list_t* aliasList;
-    menuDef_t* menu;
-    ASM( movr, aliasList, "edi" );
-    ASM( movr, menu, "esi" );
-
     return Com_PickSoundAliasFromList(aliasList, menu->soundName);
 }
 
@@ -204,8 +194,8 @@ void menu_soundloopdvar_patch()
     menu_keyword_add(&menu_soundloopdvar_keyword);
 
     patch_call(0x004159b6, (unsigned int)Com_FindSoundAlias);                // UI_PlayLocalSoundAliasByName (004159b0) - the soundloop of Menu_Paint and the first loop of Menu_PaintAll
-    patch_call(0x004159c0, (unsigned int)Com_PickSoundAliasFromList_Win32);
+    patch_call<Com_PickSoundAliasFromList_Win32>(0x004159c0);
     patch_call(0x0053e58e, (unsigned int)Com_FindSoundAlias);                // Menus_Open (0053e4e0, inlined UI_PlayLocalSoundAliasByName) - the soundloop when the menu is opened
-    patch_call(0x0053e598, (unsigned int)Com_PickSoundAliasFromList_Win32);
-    patch_call(0x00542ae3, (unsigned int)Com_PickSoundAliasFromList_Menu_PaintAll_Win32);  // Menu_PaintAll (00542740, inlined UI_PlayLocalSoundAliasByName) - the soundloop of the open menus
+    patch_call<Com_PickSoundAliasFromList_Win32>(0x0053e598);
+    patch_call<Com_PickSoundAliasFromList_Menu_PaintAll_Win32>(0x00542ae3);  // Menu_PaintAll (00542740, inlined UI_PlayLocalSoundAliasByName) - the soundloop of the open menus
 }

@@ -83,6 +83,8 @@
 #include "version.h"
 #include "patch.h"
 #include "assembly.h"
+#include "asm_call.h"
+#include "asm_hook.h"
 #include "logger.h"
 
 int version_compare(const char *v1, const char *v2, bool* firstIsPrerelease = nullptr, bool* secondIsPrerelease = nullptr);

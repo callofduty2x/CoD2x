@@ -197,12 +197,12 @@ static void CL_ServerStatusResponse(netaddr_s from, msg_t* msg)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004b4af0, 6, PUSH_STRUCT(from, 5), PUSH(msg));
+    call(0x004b4af0, from, msg);
 }
 
 
 // 004154e0    int32_t LAN_CompareServers(int32_t s1 @ eax, int32_t sortKey @ ecx, int32_t source @ edx, int32_t sortDir, int32_t s2)
-static int LAN_CompareServers(int s1, int sortKey, int source, int sortDir, int s2)
+static int LAN_CompareServers(eax<int> s1, ecx<int> sortKey, edx<int> source, int sortDir, int s2)
 {
     // CoD2x: by the number of players, then bots, then the ping
     if (sortKey == COLUMN_PLAYERS) {
@@ -222,21 +222,7 @@ static int LAN_CompareServers(int s1, int sortKey, int source, int sortDir, int 
     // CoD2x: End
 
     // Call the original function
-    int ret;
-    ASM_CALL(RETURN(ret), 0x004154e0, 2, EAX(s1), ECX(sortKey), EDX(source), PUSH(sortDir), PUSH(s2));
-    return ret;
-}
-
-static int LAN_CompareServers_Win32(int sortDir, int s2)
-{
-    int s1;
-    int sortKey;
-    int source;
-    ASM( movr, s1, "eax" );
-    ASM( movr, sortKey, "ecx" );
-    ASM( movr, source, "edx" );
-
-    return LAN_CompareServers(s1, sortKey, source, sortDir, s2);
+    return call<int>(0x004154e0, s1, sortKey, source, sortDir, s2);
 }
 
 /** Sorts the displayed servers, the same server stays selected. Called when the numbers of players changed and instead of
@@ -350,7 +336,7 @@ static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00540d40, 2, PUSH(dc), PUSH(item));
+    call(0x00540d40, dc, item);
 
     // CoD2x: UI_FeederItemText needs the width of the column and the font
     server_browser_listBox = NULL;
@@ -364,7 +350,7 @@ static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
 }
 
 // 00537600    char* UI_FeederItemText(int32_t column @ eax, int32_t index @ ecx, float feederID, void** handle)
-static const char* UI_FeederItemText(int column, int index, float feederID, void** handle)
+static const char* UI_FeederItemText(eax<int> column, ecx<int> index, float feederID, void** handle)
 {
     // CoD2x: the list of demos
     if (feederID == FEEDER_DEMOS) {
@@ -394,8 +380,7 @@ static const char* UI_FeederItemText(int column, int index, float feederID, void
     // CoD2x: End
 
     // Call the original function
-    const char* text;
-    ASM_CALL(RETURN(text), 0x00537600, 2, EAX(column), ECX(index), PUSH(feederID), PUSH(handle));
+    const char* text = call<const char*>(0x00537600, column, index, feederID, handle);
 
     // CoD2x: the whole name of the server, texts cut to the width of the column, the bots are not counted as players
     if (feederID != FEEDER_SERVERS || index < 0 || index >= ui_numDisplayServers || !server_browser_listBox)
@@ -426,16 +411,6 @@ static const char* UI_FeederItemText(int column, int index, float feederID, void
     // CoD2x: End
 
     return text;
-}
-
-static const char* UI_FeederItemText_Win32(float feederID, void** handle)
-{
-    int column;
-    int index;
-    ASM( movr, column, "eax" );
-    ASM( movr, index, "ecx" );
-
-    return UI_FeederItemText(column, index, feederID, handle);
 }
 
 
@@ -500,7 +475,7 @@ static void UI_BinaryServerInsertion(int num)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x005364f0, 1, PUSH(num));
+    call(0x005364f0, num);
 }
 
 
@@ -551,9 +526,9 @@ void server_browser_patch()
 {
     patch_call(0x00536a85, (unsigned int)UI_BinaryServerInsertion); // UI_BuildServerDisplayList
     patch_call(0x0040ed27, (unsigned int)CL_ServerStatusResponse);  // CL_ConnectionlessPacket
-    patch_call(0x00533e53, (unsigned int)LAN_CompareServers_Win32); // sub_533e30, comparison of the sort
-    patch_call(0x00536529, (unsigned int)LAN_CompareServers_Win32); // UI_BinaryServerInsertion
+    patch_call<LAN_CompareServers>(0x00533e53); // sub_533e30, comparison of the sort
+    patch_call<LAN_CompareServers>(0x00536529); // UI_BinaryServerInsertion
     patch_call(0x00536752, (unsigned int)server_browser_sort);      // UI_BuildServerDisplayList - qsort (sub_57ac90)
     patch_call(0x0054200f, (unsigned int)Item_ListBox_Paint);       // Item_Paint (sub_541940)
-    patch_call(0x00541304, (unsigned int)UI_FeederItemText_Win32);  // Item_ListBox_Paint - a list with columns
+    patch_call<UI_FeederItemText>(0x00541304);  // Item_ListBox_Paint - a list with columns
 }

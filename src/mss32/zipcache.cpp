@@ -38,17 +38,13 @@ static struct {
 /** fread of the C runtime of the game (the original of the FS_FileRead hook). */
 static int zipcache_fileRead(void* buffer, int size, int count, void* file)
 {
-    int ret;
-    ASM_CALL(RETURN(ret), 0x0057bd53, 4, PUSH(buffer), PUSH(size), PUSH(count), PUSH(file));
-    return ret;
+    return call<int>(0x0057bd53, buffer, size, count, file);
 }
 
 /** fseek of the C runtime of the game (the original of the FS_FileSeek hook). */
 static int zipcache_fileSeek(void* file, int offset, int origin)
 {
-    int ret;
-    ASM_CALL(RETURN(ret), 0x0057bf81, 3, PUSH(file), PUSH(offset), PUSH(origin));
-    return ret;
+    return call<int>(0x0057bf81, file, offset, origin);
 }
 
 /** Stops using the cache: frees the directory and puts the file on the position the game thinks it is on. */
@@ -203,7 +199,7 @@ static iwd_t* FS_LoadZipFile(const char* zipfile, const char* basename)
 
     // Call the original function
     iwd_t* iwd;
-    ASM_CALL(RETURN(iwd), 0x004234e0, 2, PUSH(zipfile), PUSH(basename));
+    iwd = call<iwd_t*>(0x004234e0, zipfile, basename);
 
     // CoD2x: the file continues as without the cache
     zipcache_end();

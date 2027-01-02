@@ -41,7 +41,7 @@ std::unordered_set<std::string> demo_failedUploadMarkerPaths;
 
 // Called if demo is being recorded and client disconnects
 void cmd_StopRecord_onDisconnect() {
-    ASM_CALL(RETURN_VOID, 0x0040c0c0); // Original disconnect function
+    call(0x0040c0c0); // Original disconnect function
 
     if (cl_demoAutoRecordName->value.string[0] != '\0') {
         Dvar_SetString(cl_demoAutoRecordName, ""); // Clear auto-record dvar to stop recording
@@ -59,7 +59,7 @@ void cmd_StopRecord() {
         return;
     }
 
-    ASM_CALL(RETURN_VOID, 0x0040c0c0); // stoprecord
+    call(0x0040c0c0); // stoprecord
 }
 
 static bool demo_isFirstMessage = false;    // the recording has started, but no message of the server was written yet
@@ -70,7 +70,7 @@ void cmd_Record() {
     bool wasRecording = cl_recording;
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040c140);
+    call(0x0040c140);
 
     // CoD2x: see CL_WriteDemoMessage
     if (cl_recording && !wasRecording)
@@ -81,7 +81,7 @@ void cmd_Record() {
 // Writes a message of the server into the demo without its first headerBytes.
 // 0040c060    void CL_WriteDemoMessage(struct msg* msg @ ebx, int32_t headerBytes @ edi)
 static void demo_writeMessage(msg_t* msg, int32_t headerBytes) {
-    ASM_CALL(RETURN_VOID, 0x0040c060, 0, EBX(msg), EDI(headerBytes));
+    call(0x0040c060, ebx(msg), edi(headerBytes));
 }
 
 /**
@@ -110,7 +110,7 @@ static void demo_writeCommands(const std::vector<std::string>& commands, const u
 }
 
 // 0040c060    void CL_WriteDemoMessage(struct msg* msg @ ebx, int32_t headerBytes @ edi)
-static void CL_WriteDemoMessage(msg_t* msg, int32_t headerBytes) {
+static void CL_WriteDemoMessage(ebx<msg_t*> msg, edi<int32_t> headerBytes) {
     // CoD2x: the demo has no commands from before its start, so write the data of the CoD2x features the client already has
     if (demo_isFirstMessage) {
         demo_isFirstMessage = false;
@@ -122,15 +122,6 @@ static void CL_WriteDemoMessage(msg_t* msg, int32_t headerBytes) {
     demo_writeMessage(msg, headerBytes);
 }
 
-static void CL_WriteDemoMessage_Win32() {
-    msg_t* msg;
-    int32_t headerBytes;
-    ASM( movr, msg, "ebx" );
-    ASM( movr, headerBytes, "edi" );
-
-    CL_WriteDemoMessage(msg, headerBytes);
-}
-
 // Called from console on command "quit"
 void cmd_quit() {
 
@@ -140,7 +131,7 @@ void cmd_quit() {
         return;
     }
 
-    ASM_CALL(RETURN_VOID, 0x004326c0);
+    call(0x004326c0);
 }
 
 void demo_scheduleCloseAfterUpload() {
@@ -324,7 +315,7 @@ void demo_frame() {
 
         const char* demoName = cl_demoAutoRecordName->value.string;
         if (cl_recording) {
-            ASM_CALL(RETURN_VOID, 0x0040c0c0); // stoprecord
+            call(0x0040c0c0); // stoprecord
         }
         if (demoName && demoName[0] != '\0') {
             
@@ -587,7 +578,7 @@ static int32_t demo_unpackMessage(const uint8_t* from, uint8_t* to, int32_t size
 }
 
 // 00444050    int32_t MSG_ReadBitsCompress(uint8_t const* from @ eax, uint8_t* to, int32_t size)
-static int32_t MSG_ReadBitsCompress(const uint8_t* from, uint8_t* to, int32_t size)
+static int32_t MSG_ReadBitsCompress(eax<const uint8_t*> from, uint8_t* to, int32_t size)
 {
     // CoD2x: the original does not check the size of the buffer, a message can be up to 4 times longer when unpacked
     if (demo_isPlaying)
@@ -595,21 +586,11 @@ static int32_t MSG_ReadBitsCompress(const uint8_t* from, uint8_t* to, int32_t si
     // CoD2x: End
 
     // Call the original function
-    int32_t length;
-    ASM_CALL(RETURN(length), 0x00444050, 2, EAX(from), PUSH(to), PUSH(size));
-    return length;
-}
-
-static int32_t MSG_ReadBitsCompress_Win32(uint8_t* to, int32_t size)
-{
-    const uint8_t* from;
-    ASM( movr, from, "eax" );
-
-    return MSG_ReadBitsCompress(from, to, size);
+    return call<int32_t>(0x00444050, from, to, size);
 }
 
 // 00444410    int32_t MSG_ReadLong(struct msg* msg @ ecx)
-static int32_t demo_readReliableAcknowledge(msg_t* msg)
+static int32_t demo_readReliableAcknowledge(ecx<msg_t*> msg)
 {
     // Call the original function
     int32_t reliableAcknowledge = MSG_ReadLong(msg);
@@ -623,25 +604,17 @@ static int32_t demo_readReliableAcknowledge(msg_t* msg)
     return reliableAcknowledge;
 }
 
-static int32_t demo_readReliableAcknowledge_Win32()
-{
-    msg_t* msg;
-    ASM( movr, msg, "ecx" );
-
-    return demo_readReliableAcknowledge(msg);
-}
-
 /** Called before the entry point is called. Used to patch the memory. */
 void demo_patch() {
     // Size of a demo message: jle -> jbe. A negative size is then too large too and ends with the same error. Without it
     // the rest of a demo in an .iwd file is read over the memory behind the buffer.
     patch_byte(0x0040c661, 0x76);
-    patch_call(0x0040c6c9, (unsigned int)&demo_readReliableAcknowledge_Win32); // in CL_ReadDemoMessage
-    patch_call(0x0041448a, (unsigned int)&MSG_ReadBitsCompress_Win32); // in CL_ParseServerMessage
+    patch_call<demo_readReliableAcknowledge>(0x0040c6c9); // in CL_ReadDemoMessage
+    patch_call<MSG_ReadBitsCompress>(0x0041448a); // in CL_ParseServerMessage
 
     patch_int32(0x004346b1 + 1, (int32_t)&cmd_quit);
     patch_int32(0x00411421 + 1, (int32_t)&cmd_Record);
-    patch_call(0x0040f45d, (unsigned int)&CL_WriteDemoMessage_Win32); // CL_PacketEvent
+    patch_call<CL_WriteDemoMessage>(0x0040f45d); // CL_PacketEvent
     patch_int32(0x00411430 + 1, (int32_t)&cmd_StopRecord);
     patch_call(0x0040cd2e, (unsigned int)&cmd_StopRecord_onDisconnect);
 }

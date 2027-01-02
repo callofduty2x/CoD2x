@@ -254,9 +254,7 @@ static int SEH_InitLanguage()
     // CoD2x: End
 
     // Call the original function
-    int ret;
-    ASM_CALL(RETURN(ret), 0x004ab110, 0);
-    return ret;
+    return call<int>(0x004ab110);
 }
 
 static void language_resolveAuto();
@@ -322,7 +320,7 @@ static int SEH_UpdateLanguageInfo()
 
     // Call the original function
     int ret;
-    ASM_CALL(RETURN(ret), 0x004ab1e0, 0);
+    ret = call<int>(0x004ab1e0);
 
     // CoD2x: text language (after the original, it sets loc_isMultiByteLanguage)
     static int textPrinted = 0;
@@ -452,7 +450,7 @@ static void Dvar_WriteVariables(int f)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0043a3d0, 1, PUSH(f));
+    call(0x0043a3d0, f);
 
     // CoD2x: loc_language "auto"
     if (loc_language)
@@ -506,7 +504,7 @@ static int language_getMenuLanguage(const char* name)
 static void UI_VerifyLanguage()
 {
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00534780, 0);
+    call(0x00534780);
 
     // CoD2x: "auto", the text language and the font style
     if (!loc_language)

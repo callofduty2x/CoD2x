@@ -207,7 +207,7 @@ static void CL_AddReliableCommand(const char* cmd)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040c000, 1, PUSH(cmd));
+    call(0x0040c000, cmd);
 }
 
 // 004214c0    void Cmd_ExecuteString(char* cmd)
@@ -250,7 +250,7 @@ static void CL_ForwardCommandToServer(const char* cmd)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040cef0, 1, PUSH(cmd));
+    call(0x0040cef0, cmd);
 }
 
 // The userinfo or chat command with every '%' as the fullwidth percent sign into out (shared_replacePercentSigns), false
@@ -276,7 +276,7 @@ static bool chat_replacePercentSigns(const char* cmd, char* out, int size)
 // 00444940    void MSG_WriteReliableCommandToBuffer(char* pszCommand @ eax, char* pszBuffer, int32_t iBufferSize @ ebx)
 // Hooked in CL_AddReliableCommand: every command the client sends to the server. Copies the command into the buffer of
 // the reliable commands, every '%' as '.' (the text is never a printf format on the server).
-static void MSG_WriteReliableCommandToBuffer(const char* pszCommand, char* pszBuffer, int iBufferSize)
+static void MSG_WriteReliableCommandToBuffer(eax<const char*> pszCommand, char* pszBuffer, ebx<int> iBufferSize)
 {
     // CoD2x: '%' in the name (userinfo) and in a chat message is sent as the fullwidth percent sign, drawn as '%'
     char percent[CHAT_MAX_COMMAND];
@@ -285,7 +285,7 @@ static void MSG_WriteReliableCommandToBuffer(const char* pszCommand, char* pszBu
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00444940, 1, EAX(pszCommand), PUSH(pszBuffer), EBX(iBufferSize));
+    call(0x00444940, pszCommand, pszBuffer, iBufferSize);
 
     // CoD2x: a vanilla / older server reads the byte 0x92 as an apostrophe (MSG_ReadString), CoD2x keeps it (common.cpp).
     // The packets are encoded with the text of the last command (SV_Netchan_Encode, CL_Netchan_Decode), so the copy of the
@@ -299,15 +299,6 @@ static void MSG_WriteReliableCommandToBuffer(const char* pszCommand, char* pszBu
         }
     }
     // CoD2x: End
-}
-
-static void MSG_WriteReliableCommandToBuffer_Win32(char* pszBuffer)
-{
-    const char* pszCommand;
-    int iBufferSize;
-    ASM( movr, pszCommand, "eax" );
-    ASM( movr, iBufferSize, "ebx" );
-    MSG_WriteReliableCommandToBuffer(pszCommand, pszBuffer, iBufferSize);
 }
 
 /**
@@ -330,7 +321,7 @@ static char* Dvar_InfoString(int32_t bit)
 {
     // Call the original function
     char* info;
-    ASM_CALL(RETURN(info), 0x0043a9d0, 1, PUSH(bit));
+    info = call<char*>(0x0043a9d0, bit);
 
     // CoD2x: the name is UTF-8 (the config, the edit field). A vanilla / older server and its players take every byte as
     // a character of the code page ("†" = E2 80 A0 was "â€ "), so it is sent in the code page of the texts like vanilla,
@@ -390,7 +381,7 @@ void chat_patch()
     patch_call(0x0040d3a7, (unsigned int)CL_AddReliableCommand); // CL_ForwardToServer_f - the command "cmd"
     patch_call(0x004216bb, (unsigned int)CL_ForwardCommandToServer); // Cmd_ExecuteString
     patch_jump(0x0040cf2c, (unsigned int)CL_AddReliableCommand); // CL_ForwardCommandToServer - tail call
-    patch_call(0x0040c047, (unsigned int)MSG_WriteReliableCommandToBuffer_Win32); // CL_AddReliableCommand
+    patch_call<MSG_WriteReliableCommandToBuffer>(0x0040c047); // CL_AddReliableCommand
     patch_call(0x0040e182, (unsigned int)Dvar_InfoString); // CL_CheckForResend - the userinfo of the connect packet
     patch_call(0x0040f55f, (unsigned int)Dvar_InfoString); // CL_CheckUserinfo - the userinfo command
 }

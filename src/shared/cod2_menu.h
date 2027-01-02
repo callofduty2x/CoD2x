@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "assembly.h"
+#include "asm_call.h"
 
 struct menuDef_t;
 struct itemDef_t;
@@ -307,9 +307,7 @@ static_assert(sizeof(keywordHash_t) == 0xc, "keywordHash_t");
  */
 // 00547080    int32_t CheckIfValid_ITEM_TYPE_XXX(struct itemDef_t* item @ ecx)
 inline editFieldDef_t* Item_GetEditFieldDef(itemDef_t* item) {
-    editFieldDef_t* editDef;
-    ASM_CALL(RETURN(editDef), 0x00547080, 0, ECX(item));
-    return editDef;
+    return call<editFieldDef_t*>(0x00547080, ecx(item));
 }
 
 /**
@@ -318,9 +316,7 @@ inline editFieldDef_t* Item_GetEditFieldDef(itemDef_t* item) {
  */
 // 00542120    void* Menu_GetFocused(void* dc)
 inline menuDef_t* Menu_GetFocused(displayContextDef_t* dc) {
-    menuDef_t* menu;
-    ASM_CALL(RETURN(menu), 0x00542120, 1, PUSH(dc));
-    return menu;
+    return call<menuDef_t*>(0x00542120, dc);
 }
 
 /**
@@ -329,9 +325,7 @@ inline menuDef_t* Menu_GetFocused(displayContextDef_t* dc) {
  */
 // 0053e600    int32_t Menus_OpenByName(char* name @ eax, void* dc @ esi)
 inline int Menus_OpenByName(const char* name, displayContextDef_t* dc) {
-    int result;
-    ASM_CALL(RETURN(result), 0x0053e600, 0, EAX(name), ESI(dc));
-    return result;
+    return call<int>(0x0053e600, eax(name), esi(dc));
 }
 
 /**
@@ -342,7 +336,7 @@ inline int Menus_OpenByName(const char* name, displayContextDef_t* dc) {
  */
 // 0053bd30    void Item_RunScript(void* dc, void* item, char* script)
 inline void Item_RunScript(displayContextDef_t* dc, itemDef_t* item, const char* script) {
-    ASM_CALL(RETURN_VOID, 0x0053bd30, 3, PUSH(dc), PUSH(item), PUSH(script));
+    call(0x0053bd30, dc, item, script);
 }
 
 /**
@@ -352,7 +346,7 @@ inline void Item_RunScript(displayContextDef_t* dc, itemDef_t* item, const char*
  */
 // 0053c9b0    int32_t Item_ListBox_HandleKey(void* item @ eax, void* dc, int32_t key, int32_t force)
 inline int Item_ListBox_HandleKey(itemDef_t* item, displayContextDef_t* dc, int key, int force) {
-    ASM_CALL_RETURN(int, 0x0053c9b0, 3, EAX(item), PUSH(dc), PUSH(key), PUSH(force));
+    return call<int>(0x0053c9b0, eax(item), dc, key, force);
 }
 
 /**
@@ -363,7 +357,7 @@ inline int Item_ListBox_HandleKey(itemDef_t* item, displayContextDef_t* dc, int 
  */
 // 00546c50    int32_t Item_EnableShowViaCvar(struct itemDef_t* item, int32_t flag)
 inline int Item_EnableShowViaCvar(itemDef_t* item, int flag) {
-    ASM_CALL_RETURN(int, 0x00546c50, 2, PUSH(item), PUSH(flag));
+    return call<int>(0x00546c50, item, flag);
 }
 
 /**
@@ -373,7 +367,7 @@ inline int Item_EnableShowViaCvar(itemDef_t* item, int flag) {
  */
 // 00542d60    void Display_MouseMove(void* dc, void* item, int32_t x, int32_t y)
 inline void Display_MouseMove(displayContextDef_t* dc, itemDef_t* item, int32_t x, int32_t y) {
-    ASM_CALL(RETURN_VOID, 0x00542d60, 4, PUSH(dc), PUSH(item), PUSH(x), PUSH(y));
+    call(0x00542d60, dc, item, x, y);
 }
 
 /**
@@ -383,7 +377,7 @@ inline void Display_MouseMove(displayContextDef_t* dc, itemDef_t* item, int32_t 
  */
 // 00441860    int32_t PC_ReadTokenHandle(int32_t handle @ eax, void* pc_token @ edi)
 inline int PC_ReadTokenHandle(int handle, pc_token_t* token) {
-    ASM_CALL_RETURN(int, 0x00441860, 0, EAX(handle), EDI(token));
+    return call<int>(0x00441860, eax(handle), edi(token));
 }
 
 /**
@@ -393,7 +387,7 @@ inline int PC_ReadTokenHandle(int handle, pc_token_t* token) {
  */
 // 00547150    char* String_Alloc(char* p)
 inline const char* String_Alloc(const char* p) {
-    ASM_CALL_RETURN(const char*, 0x00547150, 1, PUSH(p));
+    return call<const char*>(0x00547150, p);
 }
 
 /**
@@ -402,7 +396,7 @@ inline const char* String_Alloc(const char* p) {
  */
 // 00543840    int32_t KeywordHash_Key(char* keyword @ esi)
 inline int KeywordHash_Key(const char* keyword) {
-    ASM_CALL_RETURN(int, 0x00543840, 0, ESI(keyword));
+    return call<int>(0x00543840, esi(keyword));
 }
 
 /**
@@ -412,7 +406,7 @@ inline int KeywordHash_Key(const char* keyword) {
  */
 // 00539770    char* UI_SafeTranslateString(char* reference @ eax)
 inline const char* UI_SafeTranslateString(const char* reference) {
-    ASM_CALL_RETURN(const char*, 0x00539770, 0, EAX(reference));
+    return call<const char*>(0x00539770, eax(reference));
 }
 
 #endif

@@ -5,7 +5,7 @@
 #include <string>
 
 #include "shared.h"
-#include "../shared/assembly.h"
+#include "../shared/asm_call.h"
 #include "../shared/error.h"
 
 
@@ -36,7 +36,7 @@ void Sys_Error(const char* error, ...) {
     // Call the original function
     const char* format = "%s";
     char* text = message;
-    ASM_CALL(RETURN_VOID, 0x080d3b3c, 2, PUSH(format), PUSH(text));
+    call(0x080d3b3c, format, text);
 }
 
 

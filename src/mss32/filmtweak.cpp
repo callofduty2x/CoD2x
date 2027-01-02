@@ -403,7 +403,7 @@ static void filmtweak_sceneRendered(const refdef_t* refdef) {
 
 
 // 10030c40 (gfx)    void RB_SetGammaRamp(uint16_t* ramp @ eax)
-static void RB_SetGammaRamp(uint16_t* ramp)
+static void RB_SetGammaRamp(eax<uint16_t*> ramp)
 {
     // CoD2x: the hardware ramp stays identity, r_gamma is applied by the shader pass (R_EndFrame).
     // Without the pass (no pixel shader 2.0, no CoD2x render commands) the game ramp is kept, so r_gamma still works in fullscreen.
@@ -417,15 +417,7 @@ static void RB_SetGammaRamp(uint16_t* ramp)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + FILMTWEAK_GAMMARAMP_FUNC), 0, EAX(ramp));
-}
-
-static void RB_SetGammaRamp_Win32()
-{
-    uint16_t* ramp;
-    ASM( movr, ramp, "eax" );
-
-    RB_SetGammaRamp(ramp);
+    call((gfx_module_addr + FILMTWEAK_GAMMARAMP_FUNC), ramp);
 }
 
 
@@ -435,7 +427,7 @@ static void RB_SetGammaRamp_Win32()
 
 /** Called when the game loaded the renderer DLL (game start, vid_restart). */
 void filmtweak_rendered() {
-    patch_call(gfx_module_addr + FILMTWEAK_GAMMARAMP_CALL, (unsigned int)RB_SetGammaRamp_Win32);
+    patch_call<RB_SetGammaRamp>(gfx_module_addr + FILMTWEAK_GAMMARAMP_CALL);
     filmtweak_patchedGfx = gfx_module_addr;
     // The next RB_EndFrame sets the identity ramp, in case the game set the gamma before the hook (fullscreen)
     if (r_gamma)

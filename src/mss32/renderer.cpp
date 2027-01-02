@@ -299,7 +299,7 @@ static void R_AddCmdSetViewport(int x, int y, int width, int height)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + RENDERER_SETVIEWPORT_FUNC), 4, PUSH(x), PUSH(y), PUSH(width), PUSH(height));
+    call((gfx_module_addr + RENDERER_SETVIEWPORT_FUNC), x, y, width, height);
 }
 
 /**
@@ -342,7 +342,7 @@ static void renderer_viewEndCmd(const void* data) {
 static void RB_SetRenderTargetCmd(void** execState)
 {
     // Call the original function
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + RENDERER_RENDERTARGET_FUNC), 1, PUSH(execState));
+    call((gfx_module_addr + RENDERER_RENDERTARGET_FUNC), execState);
 
     // CoD2x: keep the rectangle of the additional view
     if (renderer_backendInView &&
@@ -542,7 +542,7 @@ static void R_ReleaseForShutdownOrReset()
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + RENDERER_RELEASE_FUNC), 0);
+    call((gfx_module_addr + RENDERER_RELEASE_FUNC));
 }
 
 

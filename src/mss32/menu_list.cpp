@@ -89,7 +89,7 @@ menuDef_t* menu_list_getMenu(displayContextDef_t* dc, int index)
 
 
 // 00542f70    void UI_AddMenuList(void* dc @ esi, struct menuList_t* menuList @ ebx)
-static void UI_AddMenuList(displayContextDef_t* dc, menuList_t* menuList)
+static void UI_AddMenuList(esi<displayContextDef_t*> dc, ebx<menuList_t*> menuList)
 {
     if (!menuList)
         return;
@@ -123,16 +123,6 @@ static void UI_AddMenuList(displayContextDef_t* dc, menuList_t* menuList)
     // CoD2x: End
 }
 
-static void UI_AddMenuList_Win32()
-{
-    displayContextDef_t* dc;
-    menuList_t* menuList;
-    ASM( movr, dc, "esi" );
-    ASM( movr, menuList, "ebx" );
-
-    UI_AddMenuList(dc, menuList);
-}
-
 // 00546350    MenuList* UI_LoadMenus(char* menuFile, int32_t imageTrack)
 // Hooked in SV_SpawnServer: the menus of a match ("ui_mp/ingame.txt"), loaded once with the first map for the client
 // of a listen server.
@@ -150,9 +140,7 @@ static menuList_t* UI_LoadMenus(const char* menuFile, int32_t imageTrack)
     // CoD2x: End
 
     // Call the original function
-    menuList_t* ret;
-    ASM_CALL(RETURN(ret), 0x00546350, 2, PUSH(menuFile), PUSH(imageTrack));
-    return ret;
+    return call<menuList_t*>(0x00546350, menuFile, imageTrack);
 }
 
 // 0053ac30    struct menuDef_t* Menus_FindByName(void* dc, char* name)
@@ -198,7 +186,7 @@ void menu_list_patch()
     }
 
     // The functions that index the array, for all their callers (Menus_FindByName has 60)
-    patch_jump(0x00542f70, (unsigned int)UI_AddMenuList_Win32);
+    patch_jump<UI_AddMenuList>(0x00542f70);
     patch_jump(0x0053ac30, (unsigned int)Menus_FindByName);
 
     patch_call(0x00458db9, (unsigned int)UI_LoadMenus);     // in SV_SpawnServer: "ui_mp/ingame.txt"

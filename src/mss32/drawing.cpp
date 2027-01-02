@@ -39,9 +39,7 @@ int CG_DrawFollow() {
         return 0;
     }
 
-    int drawed = 0;
-    ASM_CALL(RETURN(drawed), 0x004cba90);
-    return drawed;
+    return call<int>(0x004cba90);
 }
 
 struct compass_hud_data {
@@ -54,9 +52,7 @@ struct compass_hud_data {
 };
 
 /** Drawing of the rotating image of compass */
-void CG_DrawPlayerCompass(void* shader, vec4_t* color) {
-    compass_hud_data* data; ASM__movr(data, "esi");
-
+void CG_DrawPlayerCompass(esi<compass_hud_data*> data, void* shader, vec4_t* color) {
     radar_draw();
 
     if (!cg_drawCompass->value.boolean)
@@ -65,7 +61,7 @@ void CG_DrawPlayerCompass(void* shader, vec4_t* color) {
     data->x += cg_hudCompassOffsetX->value.decimal;
     data->y += cg_hudCompassOffsetY->value.decimal;
 
-    ASM_CALL(RETURN_VOID, 0x004c5400, 2, ESI(data), PUSH(shader), PUSH(color));
+    call(0x004c5400, esi(data), shader, color);
 }
 
 /** Drawing of the objectives on the compass. */
@@ -77,7 +73,7 @@ void CG_DrawPlayerCompassObjectives(compass_hud_data* data, vec4_t* color) {
     data->x += cg_hudCompassOffsetX->value.decimal;
     data->y += cg_hudCompassOffsetY->value.decimal;
 
-    ASM_CALL(RETURN_VOID, 0x004c5620, 2, PUSH(data), PUSH(color));
+    call(0x004c5620, data, color);
 }
 
 /**
@@ -115,7 +111,7 @@ void CG_DrawCompassFriendlies(compass_hud_data* data, vec4_t* color) {
     data->x += cg_hudCompassOffsetX->value.decimal;
     data->y += cg_hudCompassOffsetY->value.decimal;
 
-    ASM_CALL(RETURN_VOID, 0x004dafe0, 2, PUSH(data), PUSH(color));
+    call(0x004dafe0, data, color);
 
     drawing_ownCompassArrow(data, (*color)[3]); // over the arrows of the teammates, they are bigger
 }
@@ -139,35 +135,25 @@ static void CG_DrawRotatedPicPhysical(float x, float y, float w, float h, float 
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004c2300, 7, PUSH(x), PUSH(y), PUSH(w), PUSH(h), PUSH(rotation), PUSH(color), PUSH(material));
+    call(0x004c2300, x, y, w, h, rotation, color, material);
 }
 
 /** Draws the background for the compass. */
-void __cdecl CG_DrawPlayerCompassBack(void* shader, vec4_t* color) {
-    compass_hud_data* data; ASM__movr(data, "esi");
-
+void __cdecl CG_DrawPlayerCompassBack(esi<compass_hud_data*> data, void* shader, vec4_t* color) {
     if (!cg_drawCompass->value.boolean)
         return;
 
     data->x += cg_hudCompassOffsetX->value.decimal;
     data->y += cg_hudCompassOffsetY->value.decimal;
 
-    ASM_CALL(RETURN_VOID, 0x004c5510, 2, ESI(data), PUSH(shader), PUSH(color));
+    call(0x004c5510, esi(data), shader, color);
 }
 
 
-void CG_BulletHitEvent() {
-    int32_t clientNum;
-    int32_t sourceEntityNum;
-    vec3_t* end;
-
-    ASM__movr(clientNum, "eax");
-    ASM__movr(sourceEntityNum, "ecx");
-    ASM__movr(end, "esi");
-
+void CG_BulletHitEvent(eax<int32_t> clientNum, ecx<int32_t> sourceEntityNum, esi<vec3_t*> end) {
     // CoD2x: Debug bullets
     if (cg_debugBullets->value.boolean) {
-        Com_Printf("CG_BulletHitEvent called: clientNum=%d, sourceEntityNum=%d, end=(%.2f, %.2f, %.2f)\n", clientNum, sourceEntityNum, (*end)[0], (*end)[1], (*end)[2]);
+        Com_Printf("CG_BulletHitEvent called: clientNum=%d, sourceEntityNum=%d, end=(%.2f, %.2f, %.2f)\n", clientNum.value, sourceEntityNum.value, (*end)[0], (*end)[1], (*end)[2]);
 
         CL_AddDebugCrossPoint(*end, 3, colorRed, 1000, 0, 0);
 
@@ -180,7 +166,7 @@ void CG_BulletHitEvent() {
     }
     // CoD2x: End
 
-    ASM_CALL(RETURN_VOID, 0x004d7a50, 0, EAX(clientNum), ECX(sourceEntityNum), ESI(end));
+    call(0x004d7a50, eax(clientNum), ecx(sourceEntityNum), esi(end));
 }
 
 
@@ -204,7 +190,7 @@ void drawing_end(int num) {
     fpstune_draw();             // state of the tuning (command "fpstune")
 
     uint32_t addr = *(uint32_t*)0x0068a2b8;
-    ASM_CALL(RETURN_VOID, addr, 1, PUSH(num));
+    call(addr, num);
 }
 
 
@@ -239,13 +225,13 @@ void drawing_init() {
 void drawing_patch() {
     patch_call(0x004cbdce, (unsigned int)CG_DrawFollow);
 
-    patch_call(0x004c6870, (unsigned int)CG_DrawPlayerCompass);
-    patch_call(0x004c6884, (unsigned int)CG_DrawPlayerCompassBack);
+    patch_call<CG_DrawPlayerCompass>(0x004c6870);
+    patch_call<CG_DrawPlayerCompassBack>(0x004c6884);
     patch_call(0x004c6898, (unsigned int)CG_DrawPlayerCompassObjectives);
     patch_call(0x004c68e8, (unsigned int)CG_DrawCompassFriendlies);
     patch_call(0x004db83a, (unsigned int)CG_DrawRotatedPicPhysical);    // 004db83a  call CG_DrawRotatedPicPhysical   (friendly arrow in CG_DrawCompassFriendlies)
 
-    patch_call(0x004d7bce, (unsigned int)CG_BulletHitEvent);
+    patch_call<CG_BulletHitEvent>(0x004d7bce);
 
     // Make tracers visible also for 1st person view
     //patch_byte(0x004d7a91, 0x74); // Always jump
@@ -254,7 +240,9 @@ void drawing_patch() {
     // Improve DirectX error message
     patch_int32(0x0040fcf5 + 4, (unsigned int)Sys_DirectXFatalError);
 
-    // Patch end view func
+    // Patch end view func (both calls of SCR_UpdateScreenInternal, the second one is used with net_showprofile of a client)
     patch_call(0x00414a8c, (unsigned int)drawing_end);
     patch_nop(0x00414a8c + 5, 1); // Nop rest of the call function, because its calling through pointer
+    patch_call(0x00414a75, (unsigned int)drawing_end);
+    patch_nop(0x00414a75 + 5, 1);
 }

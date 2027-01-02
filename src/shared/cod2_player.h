@@ -732,9 +732,7 @@ inline const char **get_scriptAnimMoveTypeStrings(int64_t mask)
 
 inline unsigned int BG_GetConditionValue(clientInfo_t *ci, scriptAnimConditions_t condition, int checkConversion)
 {
-	unsigned int ret;
-	ASM_CALL(RETURN(ret), ADDR(0x004f93d0, 0x080d98a4), WL(0, 3), WL(ESI, PUSH)(ci), WL(ECX, PUSH)(condition), WL(EDX, PUSH)(checkConversion));
-	return ret;
+	return call<unsigned int>(ADDR(0x004f93d0, 0x080d98a4), WL(esi, push)(ci), WL(ecx, push)(condition), WL(edx, push)(checkConversion));
 }
 
 /**
@@ -824,9 +822,9 @@ inline int SV_GetPlayerStance(int num) {
 
 inline void G_GetPlayerViewOrigin(gentity_s* ent, float* origin) {
 	WL(
-		ASM_CALL(RETURN_VOID, 0x004fdd30, 1, ESI(origin), PUSH(ent)),
-		ASM_CALL(RETURN_VOID, 0x080f8916, 2, PUSH(ent), PUSH(origin))
-	)
+		call(0x004fdd30, esi(origin), ent),
+		call(0x080f8916, ent, origin)
+	);
 }
 
 

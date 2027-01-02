@@ -185,7 +185,7 @@ static void fps_endFrame()
 // 004c7710    int32_t CG_DrawFPS(int32_t arg1 @ ecx)
 // Called by CG_Draw2D every frame: the snapshot text (cg_drawSnapshot) and the FPS counter (cg_drawFPS, CG_DrawUpperRight).
 // The name is ours, the function has none.
-static void CG_DrawFPS(int32_t arg1)
+static void CG_DrawFPS(ecx<int32_t> arg1)
 {
     // CoD2x: the modes Simple, Number and NumberMin are drawn at the end of the frame (fps_endFrame), the game does not draw its counter then
     int mode = fps_getMode();
@@ -195,22 +195,13 @@ static void CG_DrawFPS(int32_t arg1)
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x004c7710, 0, ECX(arg1));
+    call(0x004c7710, arg1);
 
     // CoD2x: the mode back
     if (own)
         fps_drawFPS->value.integer = mode;
     // CoD2x: End
 }
-
-static void CG_DrawFPS_Win32()
-{
-    int32_t arg1;
-    ASM( movr, arg1, "ecx" );
-
-    CG_DrawFPS(arg1);
-}
-
 
 /** Called only once on game start after common inicialization. Used to initialize variables, cvars, etc. */
 void fps_init()
@@ -234,7 +225,7 @@ void fps_init()
 /** Called before the entry point is called. Used to patch the memory. */
 void fps_patch()
 {
-    patch_call(0x004cbde7, (unsigned int)CG_DrawFPS_Win32); // CG_Draw2D
+    patch_call<CG_DrawFPS>(0x004cbde7); // CG_Draw2D
 
     // CG_RegisterDvars: Dvar_RegisterEnum("cg_drawFPS", cg_drawFpsNames, ...) with our names
     patch_int32(0x004be002 + 1, (int32_t)fps_modeNames);

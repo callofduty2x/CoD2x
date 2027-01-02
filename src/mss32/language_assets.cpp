@@ -187,7 +187,7 @@ bool language_assets_hasOwnAssets(int language)
 // FS_AddIwdFilesForGameDirectory replace "localized_" by spaces before, the first 10 characters are skipped).
 // The result is a static buffer. Vanilla reads "CoD" from "localized_CoD2x_01" - not a language, the IWD is ignored.
 // 00424650    char* IwdFileLanguage(char const* iwdFileName @ ebx)
-static const char* IwdFileLanguage(const char* iwdFileName)
+static const char* IwdFileLanguage(ebx<const char*> iwdFileName)
 {
     // CoD2x: the CoD2x localized IWDs are English localized assets (the fallback of every language)
     const char* cod2x = IWD_LOCALIZED_COD2X_PREFIX + 10; // "CoD2x_"
@@ -196,17 +196,7 @@ static const char* IwdFileLanguage(const char* iwdFileName)
     // CoD2x: End
 
     // Call the original function
-    const char* ret;
-    ASM_CALL(RETURN(ret), 0x00424650, 0, EBX(iwdFileName));
-    return ret;
-}
-
-static const char* IwdFileLanguage_Win32()
-{
-    const char* iwdFileName;
-    ASM( movr, iwdFileName, "ebx" );
-
-    return IwdFileLanguage(iwdFileName);
+    return call<const char*>(0x00424650, iwdFileName);
 }
 
 
@@ -339,7 +329,7 @@ static char* FS_Startup(const char* gameName)
 
     // Call the original function
     char* ret;
-    ASM_CALL(RETURN(ret), 0x00425270, 1, PUSH(gameName));
+    ret = call<char*>(0x00425270, gameName);
 
     // CoD2x: unofficial world textures in localized IWDs are not used; English localized assets as the fallback of the
     // current language
@@ -359,9 +349,9 @@ static char* FS_Startup(const char* gameName)
 /** Called before the entry point is called. Used to patch the memory. */
 void language_assets_patch() {
     // The CoD2x localized IWDs (localized_CoD2x_*) are English localized assets
-    patch_call(0x004249df, (unsigned int)IwdFileLanguage_Win32); // FS_AddIwdFilesForGameDirectory
-    patch_call(0x0042477c, (unsigned int)IwdFileLanguage_Win32); // iwdsort
-    patch_call(0x00424785, (unsigned int)IwdFileLanguage_Win32); // iwdsort
+    patch_call<IwdFileLanguage>(0x004249df); // FS_AddIwdFilesForGameDirectory
+    patch_call<IwdFileLanguage>(0x0042477c); // iwdsort
+    patch_call<IwdFileLanguage>(0x00424785); // iwdsort
 
     // English localized assets as the fallback of the current language, locked localized IWDs
     patch_call(0x004257f3, (unsigned int)FS_Startup); // FS_InitFilesystem

@@ -106,13 +106,10 @@ volatile bool hook_insideComFrame = false;      // true while a frame is running
  * CL_Frame
  * Is called in the main loop every frame after processing events for client
  */
-void hook_CL_Frame() 
+void hook_CL_Frame(esi<int> time)
 {
-    int time;
-    ASM( movr, time, "esi" );
-
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x0040f850, 0, ESI(time));
+    call(0x0040f850, esi(time));
 }
 
 /**
@@ -228,7 +225,7 @@ void hook_Com_Frame()
     debug_pipe_frame();     // last: a Com_Error in a pipe command does not skip the other modules (debug builds only)
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, 0x00434f70);
+    call(0x00434f70);
 
     hook_insideComFrame = false;
 }
@@ -367,7 +364,7 @@ void hook_CL_Init() {
     debug_screenshot_init(); // debug builds only: debug_screenshot command (back buffer into a BMP)
 
     if (!DLL_HOTRELOAD) {
-        ASM_CALL(RETURN_VOID, 0x00410a10);
+        call(0x00410a10);
     }
 
     console_setup(); // before the first frame, the prints did not set up the console with cl_noprint 1
@@ -405,7 +402,7 @@ void hook_SV_Init() {
     iwd_init();
 
     if (!DLL_HOTRELOAD) {
-        ASM_CALL(RETURN_VOID, 0x004596d0);
+        call(0x004596d0);
     }
 
     logger_add("SV_Init finished.");
@@ -436,7 +433,7 @@ void hook_Com_Init(const char* cmdline) {
 
     // Call the original function
     if (!DLL_HOTRELOAD) {
-        ASM_CALL(RETURN_VOID, 0x00434460, 1, PUSH(cmdline));
+        call(0x00434460, cmdline);
     } else {
         hook_SV_Init();
         if (dedicated->value.integer == 0)
@@ -470,7 +467,7 @@ bool hook_patch() {
     patch_call(0x00434860, (unsigned int)hook_SV_Init);
     patch_call(0x004348b4, (unsigned int)hook_CL_Init);
     patch_call(0x00435282, (unsigned int)hook_Com_Frame);
-    patch_call(0x0043506a, (unsigned int)hook_CL_Frame);
+    patch_call<hook_CL_Frame>(0x0043506a);
     patch_call(0x004102b5, (unsigned int)hook_gfxDll);
     patch_nop(0x0057cf1e, 6); // call [ExitProcess] in __crtExitProcess (0057cef5), 6 bytes
     patch_call(0x0057cf1e, (unsigned int)hook_ExitProcess);
@@ -558,7 +555,7 @@ bool hook_patch() {
     // Turn off "Run in safe mode?" dialog
     // Showed when game crashes (file __CoD2MP_s is found)
     patch_nop(0x004664cd, 2);           // 7506 (jne 0x4664d5)  ->  9090 (nop nop)
-    patch_jump(0x004664d3, 0x4664fc);   // 7e27 (jle 0x4664fc)  ->  eb27 (jmp 0x4664fc)
+    patch_byte(0x004664d3, 0xeb);       // 7e27 (jle 0x4664fc)  ->  eb27 (jmp 0x4664fc)
 
 
     // No videos on game startup: "legal" (does not exist in the multiplayer) and, when com_introPlayed is 0 (first start of

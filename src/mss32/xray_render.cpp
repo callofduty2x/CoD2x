@@ -851,14 +851,12 @@ int R_FilterEntityIntoCells_r(void* node, int entnum, float* mins, float* maxs)
     // CoD2x: End
 
     // Call the original function
-    int ret;
-    ASM_CALL(RETURN(ret), (gfx_module_addr + 0x00008600), 4, PUSH(node), PUSH(entnum), PUSH(mins), PUSH(maxs));
-    return ret;
+    return call<int>((gfx_module_addr + 0x00008600), node, entnum, mins, maxs);
 }
 
 
 // 1002f850 (gfx)    void RB_RenderDrawSurfList(struct GfxDrawSurf* drawSurfs @ eax, int32_t count @ ecx, int32_t technique, int32_t order)
-static void RB_RenderDrawSurfList(GfxDrawSurf* drawSurfs, int count, int technique, int order)
+void RB_RenderDrawSurfList(eax<GfxDrawSurf*> drawSurfs, ecx<int> count, int technique, int order)
 {
     // CoD2x: Safety - the head info test of the 2D drawing never stays on in the 3D scene
     xray_headDepthReset();
@@ -876,7 +874,7 @@ static void RB_RenderDrawSurfList(GfxDrawSurf* drawSurfs, int count, int techniq
     // CoD2x: End
 
     // Call the original function
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + 0x0002f850), 2, EAX(drawSurfs), ECX(count), PUSH(technique), PUSH(order));
+    call((gfx_module_addr + 0x0002f850), drawSurfs, count, technique, order);
 
     // CoD2x: Chams and outline of the players drawn in this pass
     xray_markPlayers = false;
@@ -885,21 +883,11 @@ static void RB_RenderDrawSurfList(GfxDrawSurf* drawSurfs, int count, int techniq
     // CoD2x: End
 }
 
-void RB_RenderDrawSurfList_Win32(int technique, int order) {
-    GfxDrawSurf* drawSurfs;
-    int count;
-    ASM( movr, drawSurfs, "eax" );
-    ASM( movr, count, "ecx" );
-
-    RB_RenderDrawSurfList(drawSurfs, count, technique, order);
-}
-
-
 // 10038a70 (gfx)    void R_DrawIndexedPrimitive(struct GfxDrawPrimArgs* args @ esi)
-static void R_DrawIndexedPrimitive(GfxDrawPrimArgs* args)
+void R_DrawIndexedPrimitive(esi<GfxDrawPrimArgs*> args)
 {
     // Call the original function
-    ASM_CALL(RETURN_VOID, (gfx_module_addr + 0x00038a70), 0, ESI(args));
+    call((gfx_module_addr + 0x00038a70), args);
 
     // CoD2x: Mark visible and hidden parts of players in the lit pass for chams and outline.
     // After the draw, because materials can write the stencil too and would overwrite the marks.
@@ -908,11 +896,4 @@ static void R_DrawIndexedPrimitive(GfxDrawPrimArgs* args)
         xray_markPlayer(args, ent, (ent->renderfx >> RF_XRAY_TEAM_SHIFT) & 3);
     }
     // CoD2x: End
-}
-
-void R_DrawIndexedPrimitive_Win32() {
-    GfxDrawPrimArgs* args;
-    ASM( movr, args, "esi" );
-
-    R_DrawIndexedPrimitive(args);
 }

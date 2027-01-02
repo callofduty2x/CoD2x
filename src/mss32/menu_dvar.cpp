@@ -225,20 +225,12 @@ static dvar_t* menu_dvar_getDvarByName(const char* name)
  * the thumb to: the float cvar the slider got from menu_dvar_getDvarByName sets the number into the real cvar.
  */
 // 00438cf0    int32_t Dvar_SetFromStringFromSource(struct dvar_s* dvar @ esi, char* string, int32_t source)
-static void menu_dvar_setFromStringFromSource(dvar_t* dvar, const char* string, int32_t source)
+static void menu_dvar_setFromStringFromSource(esi<dvar_t*> dvar, const char* string, int32_t source)
 {
     if (dvar == &menu_dvar_floatDvar)
         menu_dvar_setValue(&menu_dvar_floatDvarNumber, string);
     else
         Dvar_SetFromStringFromSource(dvar, string, source);
-}
-
-static void menu_dvar_setFromStringFromSource_Win32(const char* string, int32_t source)
-{
-    dvar_t* dvar;
-    ASM( movr, dvar, "esi" );
-
-    menu_dvar_setFromStringFromSource(dvar, string, source);
 }
 
 /**
@@ -306,7 +298,7 @@ void menu_dvar_patch()
 
     // 0053dd20: click on a slider, drag of the thumb
     patch_call(0x0053de20, (unsigned int)menu_dvar_getDvarByName);
-    patch_call(0x0053de46, (unsigned int)menu_dvar_setFromStringFromSource_Win32);
+    patch_call<menu_dvar_setFromStringFromSource>(0x0053de46);
 
     // 0053df80: keys of a slider - the value is read, then set by the left or the right arrow
     patch_call(0x0053dfe7, (unsigned int)menu_dvar_getValueStringSafe);

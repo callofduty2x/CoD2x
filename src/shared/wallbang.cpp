@@ -556,7 +556,7 @@ static void wallbang_debugLabelsFrame()
 static void CL_FlushDebugData(int fromServer)
 {
 	// Call the original function
-	ASM_CALL(RETURN_VOID, 0x004123f0, 1, PUSH(fromServer));
+	call(0x004123f0, fromServer);
 
 	// CoD2x: Wallbang damage labels stay visible longer than one server frame
 	wallbang_debugLabelsFrame();
