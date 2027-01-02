@@ -176,7 +176,7 @@
 			rect 			14 86 332 178
 			textalignx		8
 			textaligny		6
-			textscale		.2
+			textscale		.14
 			textstyle		ITEM_TEXTSTYLE_SHADOWED
 			forecolor		.9 .9 .95 1
 			visible			1
@@ -347,7 +347,7 @@
 			rect 			14 34 372 282
 			textalignx		8
 			textaligny		6
-			textscale		.2
+			textscale		.14
 			textstyle		ITEM_TEXTSTYLE_SHADOWED
 			forecolor		.9 .9 .95 1
 			visible			1
