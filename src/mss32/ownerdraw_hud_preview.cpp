@@ -2,7 +2,8 @@
  * Preview of the HUD settings in the options menu (ownerdraw 404, the frame of the Options shows it for Interface -
  * HUD, Layout and Colors, ui_mp/cod2x_options_frame.menu).
  *
- * The rect of the menu item is a small 640x480 screen: the compass, the game messages (killfeed), the chat, the FPS,
+ * In the rect of the menu item is a small screen with the aspect ratio of the real one (480 units high, 640 wide on 4:3, 853 on
+ * 16:9 - drawing_getScreenWidth; the HUD is placed from the edges of the real screen): the compass, the game messages (killfeed), the chat, the FPS,
  * the lagometer (with an example cause of a lag under it, cg_drawLagometerInfo), the crosshair of a weapon
  * (cg_crosshairColor) and the cursor hint (with the animation of cg_cursorHints) are drawn with example data at the place
  * and in the size the settings give them in a match. Everything is shown all the time - the times of the texts
@@ -10,7 +11,7 @@
  *
  * The screen behind them is a picture of a map (ui_mp/cod2x_hud_preview.bmp of the CoD2x IWD, its alpha channel marks the
  * sky), changed by the color settings (r_filmTweak*) with the math of the shader of filmtweak.cpp - the preview of the
- * section Color Settings.
+ * section Color Settings. The picture is 4:3, its middle part with the shape of the screen is shown.
  *
  * It is a sketch, not the HUD of the game: the HUD is drawn by cgame from the data of a match, which the main
  * menu does not have. The places and sizes are computed like the game does (CG_DrawGameMessages and
@@ -58,10 +59,12 @@ static int ownerdraw_hud_preview_sceneHeight = 0;
 static bool ownerdraw_hud_preview_sceneLoaded = false;            // the file was read (also when it is missing)
 static picture_t* ownerdraw_hud_preview_scenePicture = NULL;      // the picture with the color settings applied
 static hudSceneColors_t ownerdraw_hud_preview_sceneColors;
+static float ownerdraw_hud_preview_sceneScreenWidth = 0.0f;       // the width of the screen it was cut for
 
 // The preview while it is drawn
 struct hudPreview_t {
     float x, y, scale;      // place of the small screen in units of the 640x480 screen and its size (1 = full screen)
+    float width;            // of the previewed screen in its units (it is 480 high)
     int horzAlign, vertAlign;
 };
 
@@ -106,8 +109,11 @@ static void ownerdraw_hud_preview_tweakColor(const hudSceneColors_t& colors, flo
     }
 }
 
-/** The picture of the map with the current color settings, made again when a setting changes. NULL without the file. */
-static picture_t* ownerdraw_hud_preview_getScene()
+/**
+ * The picture of the map with the current color settings, cut to the shape of the previewed screen (screenWidth x 480). Made again
+ * when a setting or the shape changes. NULL without the file.
+ */
+static picture_t* ownerdraw_hud_preview_getScene(float screenWidth)
 {
     ownerdraw_hud_preview_loadScene();
     if (ownerdraw_hud_preview_sceneSource.empty())
@@ -131,15 +137,29 @@ static picture_t* ownerdraw_hud_preview_getScene()
             values[n][i] = colors.enable && dvar && dvar->type == DVAR_TYPE_VEC3 && dvar->value.vec3 ? dvar->value.vec3[i] : 1.0f;
     }
 
-    if (ownerdraw_hud_preview_scenePicture && memcmp(&colors, &ownerdraw_hud_preview_sceneColors, sizeof(colors)) == 0)
+    if (ownerdraw_hud_preview_scenePicture && ownerdraw_hud_preview_sceneScreenWidth == screenWidth &&
+        memcmp(&colors, &ownerdraw_hud_preview_sceneColors, sizeof(colors)) == 0)
         return ownerdraw_hud_preview_scenePicture;
     ownerdraw_hud_preview_sceneColors = colors;
+    ownerdraw_hud_preview_sceneScreenWidth = screenWidth;
+
+    // The biggest part with the shape of the screen in the middle of the picture: without the top and the bottom on a wide screen,
+    // without the sides on a narrow one
+    const int sourceWidth = ownerdraw_hud_preview_sceneWidth, sourceHeight = ownerdraw_hud_preview_sceneHeight;
+    int width = (int)lroundf((float)sourceHeight * screenWidth / 480.0f);
+    int height = sourceHeight;
+    if (width > sourceWidth) {
+        width = sourceWidth;
+        height = (int)lroundf((float)sourceWidth * 480.0f / screenWidth);
+    }
+    width = width < 1 ? 1 : width;
+    height = height < 1 ? 1 : height > sourceHeight ? sourceHeight : height;
+    const int left = (sourceWidth - width) / 2, top = (sourceHeight - height) / 2;
 
     // Opaque B, G, R, A pixels with the top row first (picture_loadPixels)
-    int width = ownerdraw_hud_preview_sceneWidth, height = ownerdraw_hud_preview_sceneHeight;
     std::vector<uint8_t> pixels((size_t)width * height * 4, 255);
     for (int y = 0; y < height; y++) {
-        const uint8_t* src = &ownerdraw_hud_preview_sceneSource[(size_t)y * width * 4];
+        const uint8_t* src = &ownerdraw_hud_preview_sceneSource[((size_t)(top + y) * sourceWidth + left) * 4];
         uint8_t* dst = &pixels[(size_t)y * width * 4];
         for (int x = 0; x < width; x++, src += 4, dst += 4) {
             // The world and the sky have their own saturation, a pixel of the edge has a part of both
@@ -170,7 +190,7 @@ static void ownerdraw_hud_preview_drawPic(const hudPreview_t& preview, float x, 
         return;
     float x0 = x < 0.0f ? 0.0f : x;
     float y0 = y < 0.0f ? 0.0f : y;
-    float x1 = x + w > 640.0f ? 640.0f : x + w;
+    float x1 = x + w > preview.width ? preview.width : x + w;
     float y1 = y + h > 480.0f ? 480.0f : y + h;
     if (x1 <= x0 || y1 <= y0)
         return;
@@ -201,7 +221,7 @@ static float ownerdraw_hud_preview_drawText(const hudPreview_t& preview, const c
         x -= width / 2.0f;
 
     float height = 48.0f * scale;
-    if (x < 0.0f || x + width > 640.0f || y - height < 0.0f || y > 480.0f)
+    if (x < 0.0f || x + width > preview.width || y - height < 0.0f || y > 480.0f)
         return width;
 
     vec4_t color = { rgb ? rgb[0] : 1.0f, rgb ? rgb[1] : 1.0f, rgb ? rgb[2] : 1.0f, alpha };
@@ -213,10 +233,12 @@ static float ownerdraw_hud_preview_drawText(const hudPreview_t& preview, const c
 /** Menu item with the preview of the HUD settings (ownerdraw 404). */
 void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
 {
-    // The biggest 4:3 screen in the rect of the item, centered
+    // The biggest screen with the shape of the real one in the rect of the item, centered
     hudPreview_t preview;
-    preview.scale = draw.w / 640.0f < draw.h / 480.0f ? draw.w / 640.0f : draw.h / 480.0f;
-    preview.x = draw.x + (draw.w - 640.0f * preview.scale) / 2.0f;
+    preview.width = drawing_getScreenWidth();
+    const float right = preview.width, centerX = preview.width / 2.0f;
+    preview.scale = draw.w / preview.width < draw.h / 480.0f ? draw.w / preview.width : draw.h / 480.0f;
+    preview.x = draw.x + (draw.w - preview.width * preview.scale) / 2.0f;
     preview.y = draw.y + (draw.h - 480.0f * preview.scale) / 2.0f;
     preview.horzAlign = draw.horzAlign;
     preview.vertAlign = draw.vertAlign;
@@ -224,14 +246,14 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
     materialHandle_t* white = shaderWhite;
 
     // The screen: the picture of a map with the color settings; sky and ground without the picture
-    picture_t* scene = ownerdraw_hud_preview_getScene();
+    picture_t* scene = ownerdraw_hud_preview_getScene(preview.width);
     if (scene) {
-        picture_draw(scene, preview.x, preview.y, 640.0f * preview.scale, 480.0f * preview.scale, preview.horzAlign, preview.vertAlign);
+        picture_draw(scene, preview.x, preview.y, preview.width * preview.scale, 480.0f * preview.scale, preview.horzAlign, preview.vertAlign);
     } else {
         vec4_t skyColor = { 0.35f, 0.42f, 0.48f, 1.0f };
         vec4_t groundColor = { 0.27f, 0.26f, 0.20f, 1.0f };
-        ownerdraw_hud_preview_drawPic(preview, 0.0f, 0.0f, 640.0f, 240.0f, skyColor, white);
-        ownerdraw_hud_preview_drawPic(preview, 0.0f, 240.0f, 640.0f, 240.0f, groundColor, white);
+        ownerdraw_hud_preview_drawPic(preview, 0.0f, 0.0f, right, 240.0f, skyColor, white);
+        ownerdraw_hud_preview_drawPic(preview, 0.0f, 240.0f, right, 240.0f, groundColor, white);
     }
 
     // Crosshair of a rifle or a submachine gun of the game (their weapon files have the same reticle: reticleSide
@@ -246,10 +268,10 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
         crosshair_getColor(crosshairColor);
         void* reticle = CG_RegisterMaterialNoMip("gfx/reticle/side_skinny_xenon.tga", MATERIAL_TYPE_DEFAULT);
         const float pieces[4][3] = {
-            { 320.0f - size / 2.0f, 240.0f - size - offset, 0.0f },     // up
-            { 320.0f + offset, 240.0f - size / 2.0f, 90.0f },           // right
-            { 320.0f - size / 2.0f, 240.0f + offset, 180.0f },          // down
-            { 320.0f - size - offset, 240.0f - size / 2.0f, 270.0f },   // left
+            { centerX - size / 2.0f, 240.0f - size - offset, 0.0f },    // up
+            { centerX + offset, 240.0f - size / 2.0f, 90.0f },          // right
+            { centerX - size / 2.0f, 240.0f + offset, 180.0f },         // down
+            { centerX - size - offset, 240.0f - size / 2.0f, 270.0f },  // left
         };
         for (int i = 0; i < 4; i++)
             CG_DrawRotatedPic(preview.x + pieces[i][0] * preview.scale, preview.y + pieces[i][1] * preview.scale, size * preview.scale, size * preview.scale,
@@ -276,7 +298,7 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
         const float textScale = 0.21f;
         float textWidth = ownerdraw_hud_preview_textWidth(preview, text, textScale);
         float size = 40.0f + grow;
-        float x = 320.0f - (size + textWidth) * 0.5f;
+        float x = centerX - (size + textWidth) * 0.5f;
         float y = 240.0f + 70.0f;
 
         ownerdraw_hud_preview_drawText(preview, text, x, y + 48.0f * textScale * 0.5f, textScale, alpha);
@@ -288,14 +310,16 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
     // FPS counter: drawn like in a match (fps.cpp), the modes with the statistics of the renderer as the counter alone
     int fpsMode = fps_getMode();
     if (fpsMode != FPS_MODE_OFF) {
-        screenRect_t screen = drawing_screenRect(preview.x, preview.y, 640.0f * preview.scale, 480.0f * preview.scale, preview.horzAlign, preview.vertAlign);
+        // Its position is from the right edge of the screen, 640 is the edge
+        screenRect_t screen = drawing_screenRect(preview.x + (right - 640.0f) * preview.scale, preview.y, 640.0f * preview.scale, 480.0f * preview.scale,
+            preview.horzAlign, preview.vertAlign);
         int drawMode = fpsMode == FPS_MODE_NUMBER || fpsMode == FPS_MODE_NUMBER_MIN ? fpsMode : FPS_MODE_SIMPLE;
         fps_drawString(drawMode, 125, drawMode == FPS_MODE_NUMBER_MIN ? 98 : 118, 131, 2, screen.x, screen.y, screen.w / 640.0f, screen.h / 480.0f);
     }
 
     // Lagometer in the right bottom corner (CG_DrawLagometer: -55 -140 48 48 from the right bottom)
     if (ownerdraw_getDvarFloat("cg_drawLagometer", 0.0f) != 0.0f) {
-        ownerdraw_hud_preview_drawPic(preview, 640.0f - 55.0f, 480.0f - 140.0f, 48.0f, 48.0f, colWhite, CG_RegisterMaterialNoMip("lagometer", MATERIAL_TYPE_DEFAULT));
+        ownerdraw_hud_preview_drawPic(preview, right - 55.0f, 480.0f - 140.0f, 48.0f, 48.0f, colWhite, CG_RegisterMaterialNoMip("lagometer", MATERIAL_TYPE_DEFAULT));
 
         // An example cause of a lag under the graph (cg_drawLagometerInfo, lagometer.cpp: right aligned to the graph, scale 0.2,
         // the color of the network causes)
@@ -303,9 +327,9 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
             static const float causeColor[3] = { 1.0f, 0.3f, 0.3f };
             const char* cause = "Network: jitter 30 ms";
             float scale = 0.2f;
-            float right = 640.0f - 55.0f + 48.0f;
+            float graphRight = right - 55.0f + 48.0f;
             float baseline = 480.0f - 140.0f + 48.0f + 1.0f + 48.0f * scale + 1.0f;
-            ownerdraw_hud_preview_drawText(preview, cause, right - ownerdraw_hud_preview_textWidth(preview, cause, scale), baseline, scale, 1.0f, false, causeColor);
+            ownerdraw_hud_preview_drawText(preview, cause, graphRight - ownerdraw_hud_preview_textWidth(preview, cause, scale), baseline, scale, 1.0f, false, causeColor);
         }
     }
 
@@ -357,8 +381,8 @@ void ownerdraw_hud_preview_draw(const ownerDraw_t& draw)
     // Frame around the screen
     vec4_t frameColor = { 0.8f, 0.8f, 0.8f, 0.6f };
     float line = 1.0f / preview.scale;
-    ownerdraw_hud_preview_drawPic(preview, 0.0f, 0.0f, 640.0f, line, frameColor, white);
-    ownerdraw_hud_preview_drawPic(preview, 0.0f, 480.0f - line, 640.0f, line, frameColor, white);
+    ownerdraw_hud_preview_drawPic(preview, 0.0f, 0.0f, right, line, frameColor, white);
+    ownerdraw_hud_preview_drawPic(preview, 0.0f, 480.0f - line, right, line, frameColor, white);
     ownerdraw_hud_preview_drawPic(preview, 0.0f, 0.0f, line, 480.0f, frameColor, white);
-    ownerdraw_hud_preview_drawPic(preview, 640.0f - line, 0.0f, line, 480.0f, frameColor, white);
+    ownerdraw_hud_preview_drawPic(preview, right - line, 0.0f, line, 480.0f, frameColor, white);
 }

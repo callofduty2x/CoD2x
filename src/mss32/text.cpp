@@ -2482,7 +2482,7 @@ void text_init() {
     ui_textCodes = Dvar_RegisterBool("ui_textCodes", true, (enum dvarFlags_e)0);
 
     // Position and size of the game messages and killfeed, the offsets in 640x480 units
-    cg_gameMessageOffsetX = Dvar_RegisterFloat("cg_gameMessageOffsetX", 0.0f, -640.0f, 640.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    cg_gameMessageOffsetX = Dvar_RegisterFloat("cg_gameMessageOffsetX", 0.0f, -DRAWING_MAX_SCREEN_WIDTH, DRAWING_MAX_SCREEN_WIDTH, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     cg_gameMessageOffsetY = Dvar_RegisterFloat("cg_gameMessageOffsetY", 0.0f, -480.0f, 480.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     cg_gameMessageScale = Dvar_RegisterFloat("cg_gameMessageScale", 1.0f, 0.5f, 3.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
@@ -2490,8 +2490,9 @@ void text_init() {
     Dvar_RegisterFloat("con_gamemessagetime", 5.0f, 0.0f, FLT_MAX, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 
     // Chat position and time: the cvars of cgame (CG_RegisterDvars), registered like there already at the game start - the
-    // sliders of the options menu (HUD) and its preview work with them also out of a match
-    Dvar_RegisterVec2("cg_hudChatPosition", 5.0f, 150.0f, 0.0f, 640.0f, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
+    // sliders of the options menu (HUD) and its preview work with them also out of a match. The maximum of cgame is 640, which is
+    // not the right side of a wide screen; the registration of cgame keeps our limits.
+    Dvar_RegisterVec2("cg_hudChatPosition", 5.0f, 150.0f, 0.0f, DRAWING_MAX_SCREEN_WIDTH, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
     Dvar_RegisterInt("cg_chatTime", 12000, 0, 60000, (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET));
 }
 

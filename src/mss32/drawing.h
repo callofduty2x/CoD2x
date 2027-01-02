@@ -257,6 +257,20 @@ inline screenRect_t drawing_screenRect(float x, float y, float w, float h, int h
     return rect;
 }
 
+// The biggest drawing_getScreenWidth (16:9), limit of the cvars with a horizontal place on the screen
+#define DRAWING_MAX_SCREEN_WIDTH    854.0f
+
+/**
+ * Width of the whole screen in units of the 640x480 screen. The screen is always 480 units high, its width depends on the aspect
+ * ratio the renderer uses (r_aspectRatio, R_StoreWindowSettings 10011610 (gfx)): 640 for 4:3, 768 for 16:10, 853 for 16:9 - there
+ * is no wider one, "auto" takes 16:9 for a wider monitor. HORIZONTAL_ALIGN_LEFT and RIGHT are the edges of this screen.
+ */
+inline float drawing_getScreenWidth() {
+    float fullWidth = drawing_screenRect(0.0f, 0.0f, 640.0f, 480.0f, HORIZONTAL_ALIGN_FULLSCREEN, VERTICAL_ALIGN_FULLSCREEN).w;
+    float unit = drawing_screenRect(0.0f, 0.0f, 1.0f, 1.0f, HORIZONTAL_ALIGN_SUBLEFT, VERTICAL_ALIGN_SUBTOP).w;
+    return unit > 0.0f ? fullWidth / unit : 640.0f;
+}
+
 /**
  * Draws the material stretched over a rectangle of the virtual 640x480 screen, with the texture coordinates s1, t1 .. s2, t2.
  * The aligns pick the screen edge the rectangle is relative to (see horizontalAlign_e / verticalAlign_e).

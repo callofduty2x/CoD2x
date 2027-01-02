@@ -8,7 +8,8 @@
  *   cg_drawFPS Number                 new mode (4): just the average, "125"
  *   cg_drawFPS NumberMin              new mode (5): the average and the lowest average of the last second, "125fps(98)" -
  *                                     how far the FPS dropped
- *   cg_drawFPSPositionX / Y           the right top corner of the text in units of the 640x480 screen (640 0 = vanilla)
+ *   cg_drawFPSPositionX / Y           the right top corner of the text in units of the 640x480 screen (640 0 = vanilla,
+ *                                     the left part of a screen wider than 4:3 has a negative X)
  *   cg_drawFPSScale                   size of the text (1 = vanilla)
  *
  * The modes Simple, Number and NumberMin are drawn here with the font of the game, at the end of each frame - over the HUD,
@@ -215,7 +216,8 @@ static void CG_DrawFPS_Win32()
 void fps_init()
 {
     enum dvarFlags_e flags = (enum dvarFlags_e)(DVAR_ARCHIVE | DVAR_CHANGEABLE_RESET);
-    cg_drawFPSPositionX = Dvar_RegisterFloat("cg_drawFPSPositionX", 640.0f, 0.0f, 640.0f, flags);
+    // From the right edge of the screen, 640 is the edge: the left part of a wide screen is under 0
+    cg_drawFPSPositionX = Dvar_RegisterFloat("cg_drawFPSPositionX", 640.0f, 640.0f - DRAWING_MAX_SCREEN_WIDTH, 640.0f, flags);
     cg_drawFPSPositionY = Dvar_RegisterFloat("cg_drawFPSPositionY", 0.0f, 0.0f, 480.0f, flags);
     cg_drawFPSScale = Dvar_RegisterFloat("cg_drawFPSScale", 1.0f, 0.25f, 4.0f, flags);
 

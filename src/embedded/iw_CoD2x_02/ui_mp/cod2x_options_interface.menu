@@ -28,23 +28,25 @@ OPTIONS_SECTION_END
 // The test is "disabled while off": a cvar of cgame is missing until the first match.
 // The FPS counter, the compass, the game messages (iprintln and the killfeed) and the chat (the two numbers of
 // cg_hudChatPosition as "cg_hudChatPosition[0]" / "[1]", cg_chatTime in seconds as "cg_chatTime/1000" - menu_dvar.cpp)
+// The ranges reach all the edges of a 16:9 screen, the widest one of the game: it is 480 units high and 853 wide (4:3: 640, 16:10: 768).
+// The FPS counter is placed from the right edge (640), the others from the left one (0). On 4:3 an end is out of the screen.
 OPTIONS_SECTION(options_interface_layout, interface, "1")
 	OPTIONS_TABS_INTERFACE
 	OPTIONS_HEADING(0, "@COD2X_FPS_COUNTER")
 	OPTIONS_SLIDER_DIM_NOT(22, "@COD2X_FPS_SIZE", "cg_drawFPSScale", 1, 0.25, 4, "@COD2X_DESCRIPTION_FPS_SIZE", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
-	OPTIONS_SLIDER_DIM_NOT(37, "@COD2X_FPS_POSITION_X", "cg_drawFPSPositionX", 640, 0, 640, "@COD2X_DESCRIPTION_FPS_POSITION", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
+	OPTIONS_SLIDER_DIM_NOT(37, "@COD2X_FPS_POSITION_X", "cg_drawFPSPositionX", 640, -210, 640, "@COD2X_DESCRIPTION_FPS_POSITION", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
 	OPTIONS_SLIDER_DIM_NOT(52, "@COD2X_FPS_POSITION_Y", "cg_drawFPSPositionY", 0, 0, 480, "@COD2X_DESCRIPTION_FPS_POSITION", "cg_drawFPS", "Off"; "Verbose"; "Time"; "0"; "2"; "3", "@COD2X_REASON_NEEDS_FPS")
 	OPTIONS_HEADING(67, "@COD2X_COMPASS")
 	OPTIONS_SLIDER_DIM_NOT(89, "@COD2X_COMPASS_SIZE", "cg_hudCompassSize", 1, 0.5, 2, "@COD2X_DESCRIPTION_COMPASS_SIZE", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
-	OPTIONS_SLIDER_DIM_NOT(104, "@COD2X_COMPASS_OFFSET_X", "cg_hudCompassOffsetX", 0, -50, 500, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
-	OPTIONS_SLIDER_DIM_NOT(119, "@COD2X_COMPASS_OFFSET_Y", "cg_hudCompassOffsetY", 0, -350, 50, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
+	OPTIONS_SLIDER_DIM_NOT(104, "@COD2X_COMPASS_OFFSET_X", "cg_hudCompassOffsetX", 0, -50, 800, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
+	OPTIONS_SLIDER_DIM_NOT(119, "@COD2X_COMPASS_OFFSET_Y", "cg_hudCompassOffsetY", 0, -430, 50, "@COD2X_DESCRIPTION_COMPASS_OFFSET", "hud_enable", "0", "@COD2X_REASON_NEEDS_HUD")
 	OPTIONS_HEADING(134, "@COD2X_GAME_MESSAGES")
 	OPTIONS_SLIDER(156, "@COD2X_GAME_MESSAGE_SIZE", "cg_gameMessageScale", 1, 0.5, 3, "@COD2X_DESCRIPTION_GAME_MESSAGE_SIZE")
-	OPTIONS_SLIDER(171, "@COD2X_GAME_MESSAGE_OFFSET_X", "cg_gameMessageOffsetX", 0, 0, 400, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
-	OPTIONS_SLIDER(186, "@COD2X_GAME_MESSAGE_OFFSET_Y", "cg_gameMessageOffsetY", 0, -240, 240, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
+	OPTIONS_SLIDER(171, "@COD2X_GAME_MESSAGE_OFFSET_X", "cg_gameMessageOffsetX", 0, 0, 800, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
+	OPTIONS_SLIDER(186, "@COD2X_GAME_MESSAGE_OFFSET_Y", "cg_gameMessageOffsetY", 0, -420, 280, "@COD2X_DESCRIPTION_GAME_MESSAGE_OFFSET")
 	OPTIONS_SLIDER(201, "@COD2X_GAME_MESSAGE_TIME", "con_gamemessagetime", 5, 1, 15, "@COD2X_DESCRIPTION_GAME_MESSAGE_TIME")
 	OPTIONS_HEADING(216, "@MENU_CHAT")
-	OPTIONS_SLIDER(238, "@COD2X_CHAT_POSITION_X", "cg_hudChatPosition[0]", 5, 0, 400, "@COD2X_DESCRIPTION_CHAT_POSITION")
+	OPTIONS_SLIDER(238, "@COD2X_CHAT_POSITION_X", "cg_hudChatPosition[0]", 5, 0, 800, "@COD2X_DESCRIPTION_CHAT_POSITION")
 	OPTIONS_SLIDER(253, "@COD2X_CHAT_POSITION_Y", "cg_hudChatPosition[1]", 150, 20, 480, "@COD2X_DESCRIPTION_CHAT_POSITION")
 	OPTIONS_SLIDER(268, "@COD2X_CHAT_TIME", "cg_chatTime/1000", 12, 1, 30, "@COD2X_DESCRIPTION_CHAT_TIME")
 OPTIONS_SECTION_END
