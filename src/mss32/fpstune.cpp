@@ -159,19 +159,25 @@ static void fpstune_printSettings()
     }
 }
 
+// The combination is used from now on, 0 = the settings of the player
+static void fpstune_useCombination(int combination)
+{
+    fpstune_best = combination;
+    fpstune_settings_setCombination(combination);
+    for (int s = 0; s < FPSTUNE_SETTINGS; s++) {
+        fpstune_settings[s].best = fpstune_settings_getCombinationValue(combination, s);
+    }
+    fpstune_restorable = combination != 0;
+}
+
 // All combinations are measured: chooses the best one and uses it from now on
 static void fpstune_finishCombinations()
 {
     bool measured = !fpstune_test_isTimerOnly(&fpstune_test);
 
     fpstune_stats_compute();
-    fpstune_best = fpstune_stats_chooseCombination();
-    fpstune_settings_setCombination(fpstune_best);
-    for (int s = 0; s < FPSTUNE_SETTINGS; s++) {
-        fpstune_settings[s].best = fpstune_settings_getCombinationValue(fpstune_best, s);
-    }
+    fpstune_useCombination(fpstune_stats_chooseCombination());
     fpstune_finished = true;
-    fpstune_restorable = fpstune_best != 0;
 
     if (measured) fpstune_printCombinations();
     Com_Printf("fpstune: the %s combination: %s\n", measured ? "best" : "used", fpstune_settings_getCombinationName(fpstune_best));
@@ -210,7 +216,14 @@ static bool fpstune_startSweep()
 static bool fpstune_startNextBlock()
 {
     if (fpstune_state == FPSTUNE_SWEEP) {
-        return fpstune_sweep_next();
+        if (fpstune_sweep_next()) {
+            return true;
+        }
+        // Only the timer and nothing could be measured: it was turned on for the sweep, it is as before again
+        if (fpstune_test_isTimerOnly(&fpstune_test) && fpstune_sweep_best < 0) {
+            fpstune_useCombination(0);
+        }
+        return false;
     }
     if (++fpstune_position >= fpstune_count) {
         fpstune_position = 0;

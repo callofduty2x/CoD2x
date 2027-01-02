@@ -134,11 +134,12 @@ static void fpstune_text_addProgress()
     }
 }
 
-// Row of the table: a value of a setting. testing is the combination measured right now, -1 = none.
+// Row of the table: a value of a setting. testing is the combination measured right now, -1 = none. A setting with only
+// the value of the player is not tested.
 static void fpstune_text_addValue(int s, int v, int testing)
 {
     const fpstune_setting_t* setting = &fpstune_settings[s];
-    bool now = testing >= 0 && fpstune_settings_getCombinationValue(testing, s) == v;
+    bool now = testing >= 0 && setting->count > 1 && fpstune_settings_getCombinationValue(testing, s) == v;
     bool used = fpstune_finished && v == setting->best;
     bool measured = setting->stats[v][FPSTUNE_MODE_FREE].count || setting->stats[v][FPSTUNE_MODE_LIMIT].count;
     int color = now ? FPSTUNE_COLOR_ACTIVE : (used ? FPSTUNE_COLOR_GOOD : (measured ? FPSTUNE_COLOR_TEXT : FPSTUNE_COLOR_DIM));
@@ -288,6 +289,8 @@ void fpstune_text_update()
         fpstune_text_addLine(FPSTUNE_COLOR_TITLE, "FPS TUNE FINISHED");
         if (changed) {
             fpstune_text_addLine(FPSTUNE_COLOR_GOOD, "%i setting%s changed to a better one and saved to your config (the green rows).", changed, changed > 1 ? "s were" : " was");
+        } else if (fpstune_test_isTimerOnly(&fpstune_test) && fpstune_sweep_best < 0) {
+            fpstune_text_addLine(FPSTUNE_COLOR_BAD, "Nothing was changed: the timer could not be measured, the FPS are too low.");
         } else {
             fpstune_text_addLine(FPSTUNE_COLOR_GOOD, "Nothing was changed: your settings are already the best ones for this computer.");
         }

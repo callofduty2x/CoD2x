@@ -199,7 +199,8 @@ static void fpstune_sweep_finish()
             stats->fps, stats->minFps, stats->maxFps, fpstune_stats_getUnevenness(stats), i == before ? " | your setting" : "");
     }
 
-    fpstune_sweep_best = before;
+    // Too few FPS: no resolution has enough counted frames, none is chosen and the one of the player stays
+    fpstune_sweep_best = even >= 0 ? before : -1;
     if (even >= 0 && (before < 0 || !fpstune_sweep_stats[before].count || fpstune_stats_getUnevenness(&fpstune_sweep_stats[before]) >
         fpstune_stats_getUnevenness(&fpstune_sweep_stats[even]) * (100 + evenPercent) / 100 + evenFps)) {
         fpstune_sweep_best = even;
@@ -213,7 +214,7 @@ static void fpstune_sweep_finish()
 
 /**
  * The measurement that runs is done: starts the next one, in this round or the next round. False when all is measured,
- * the best resolution is used then.
+ * the best resolution is used then (fpstune_sweep_best, -1 = nothing could be measured).
  */
 bool fpstune_sweep_next()
 {

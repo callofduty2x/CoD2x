@@ -250,7 +250,7 @@ extern fpstune_stats_t fpstune_sweep_stats[FPSTUNE_SWEEP_VALUES];
 extern fpstune_block_t fpstune_sweep_block; // the resolution measured right now
 extern int fpstune_sweep_count;             // 0 = not measured (yet)
 extern int fpstune_sweep_position;
-extern int fpstune_sweep_best;              // index of the resolution used from now on, -1 = not chosen yet
+extern int fpstune_sweep_best;              // index of the resolution used from now on, -1 = not chosen (yet, or nothing could be measured)
 extern bool fpstune_sweep_changed;          // the sweep found a better resolution than the one of the player
 
 void fpstune_sweep_reset();
