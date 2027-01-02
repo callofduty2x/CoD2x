@@ -43,20 +43,14 @@
 #include "shared.h"
 #include "charset.h"
 #include "chat.h"
-#include "config_editor.h"
-#include "custom_binds.h"
-#include "demo_browser.h"
 #include "drawing.h"
-#include "filmtweak_maps.h"
 #include "language.h"
 #include "menu_helper.h"
 #include "text.h"
-#include "version_select.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_dvars.h"
 #include "../shared/cod2_menu.h"
 
-#define FEEDER_SERVERS              2       // feeder of the list (ui/menudef.h)
 #define COLUMN_HOSTNAME             2       // columns of the list
 #define COLUMN_MAP                  3
 #define COLUMN_PLAYERS              4
@@ -82,9 +76,6 @@ static std::unordered_map<uint64_t, serverDetails_t> server_browser_details;
 
 // The numbers of players changed after the servers were put into the list
 static bool server_browser_playersChanged = false;
-
-// The list box being drawn (Item_ListBox_Paint), else NULL
-static itemDef_t* server_browser_listBox = NULL;
 
 
 
@@ -320,73 +311,37 @@ static std::string server_browser_getDisplayName(const serverInfo_t* server)
 }
 
 
-// 00540d40    void Item_ListBox_Paint(void* dc, void* item)
-static void Item_ListBox_Paint(displayContextDef_t* dc, itemDef_t* item)
+/** Called before the list of the servers is drawn: the servers told their players after they were sorted by them. */
+void server_browser_listPaintBegin()
 {
-    // CoD2x: the servers told their players after they were sorted by them
     static int sortTime = 0;
-    if (server_browser_playersChanged && item->special == FEEDER_SERVERS && com_frameTime - sortTime > 500) {
+    if (server_browser_playersChanged && com_frameTime - sortTime > 500) {
         server_browser_playersChanged = false;
         sortTime = com_frameTime;
         server_browser_sort();
     }
-
-    // UI_FeederItemText needs the width of the column and the font
-    server_browser_listBox = item;
-    // CoD2x: End
-
-    // Call the original function
-    call(0x00540d40, dc, item);
-
-    // CoD2x: UI_FeederItemText needs the width of the column and the font
-    server_browser_listBox = NULL;
-    text_setLiteral(false); // set for the last drawn text of the list of demos
-
-    // The selected server moved to another row: the original function moves the highlighted row and scrolls the list with
-    // it (sub_537a60), but not when the row is scrolled out of the view
-    if (item->special == FEEDER_SERVERS && ui_currentServer >= 0)
-        item->cursorPos = ui_currentServer;
-    // CoD2x: End
 }
 
-// 00537600    char* UI_FeederItemText(int32_t column @ eax, int32_t index @ ecx, float feederID, void** handle)
-static const char* UI_FeederItemText(eax<int> column, ecx<int> index, float feederID, void** handle)
+/**
+ * Called after the list of the servers was drawn. The selected server moved to another row: the game moves the highlighted
+ * row and scrolls the list with it (sub_537a60), but not when the row is scrolled out of the view.
+ */
+void server_browser_listPaintEnd(itemDef_t* list)
 {
-    // CoD2x: the list of demos
-    if (feederID == FEEDER_DEMOS) {
-        *handle = NULL;
-        return demo_browser_itemText(server_browser_listBox, column, index);
-    }
-    // The list of the custom binds
-    if (feederID == FEEDER_CUSTOM_BINDS) {
-        *handle = NULL;
-        return custom_binds_itemText(server_browser_listBox, column, index);
-    }
-    // The lines of the config
-    if (feederID == FEEDER_CONFIG) {
-        *handle = NULL;
-        return config_editor_itemText(server_browser_listBox, column, index);
-    }
-    // The versions of CoD2x
-    if (feederID == FEEDER_VERSIONS) {
-        *handle = NULL;
-        return version_select_itemText(server_browser_listBox, column, index);
-    }
-    // The maps with own film tweaks
-    if (feederID == FEEDER_FILMTWEAK_MAPS) {
-        *handle = NULL;
-        return filmtweak_maps_itemText(server_browser_listBox, column, index);
-    }
-    // CoD2x: End
+    if (ui_currentServer >= 0)
+        list->cursorPos = ui_currentServer;
+}
 
-    // Call the original function
-    const char* text = call<const char*>(0x00537600, column, index, feederID, handle);
-
-    // CoD2x: the whole name of the server, texts cut to the width of the column, the bots are not counted as players
-    if (feederID != FEEDER_SERVERS || index < 0 || index >= ui_numDisplayServers || !server_browser_listBox)
+/**
+ * Text of a column of the list of the servers, text is the one of the game: the whole name of the server, texts cut to the
+ * width of the column, the bots are not counted as players.
+ */
+const char* server_browser_itemText(const itemDef_t* list, int column, int index, const char* text)
+{
+    if (index < 0 || index >= ui_numDisplayServers)
         return text;
     const serverInfo_t* server = LAN_GetServerPtr(ui_displayServers[index], ui_netSource->value.integer);
-    const listBoxDef_t* listBox = (const listBoxDef_t*)server_browser_listBox->listBoxData;
+    const listBoxDef_t* listBox = (const listBoxDef_t*)list->listBoxData;
     if (!server || !listBox || column >= listBox->numColumns)
         return text;
 
@@ -405,10 +360,9 @@ static const char* UI_FeederItemText(eax<int> column, ecx<int> index, float feed
         static std::string name; // drawn after the return
         // Without a ping the list shows the address
         name = column == COLUMN_HOSTNAME && server->ping > 0 ? server_browser_getDisplayName(server) : text;
-        menu_helper_fitColumn(name, server_browser_listBox, column);
+        menu_helper_fitColumn(name, list, column);
         return name.c_str();
     }
-    // CoD2x: End
 
     return text;
 }
@@ -529,6 +483,4 @@ void server_browser_patch()
     patch_call<LAN_CompareServers>(0x00533e53); // sub_533e30, comparison of the sort
     patch_call<LAN_CompareServers>(0x00536529); // UI_BinaryServerInsertion
     patch_call(0x00536752, (unsigned int)server_browser_sort);      // UI_BuildServerDisplayList - qsort (sub_57ac90)
-    patch_call(0x0054200f, (unsigned int)Item_ListBox_Paint);       // Item_Paint (sub_541940)
-    patch_call<UI_FeederItemText>(0x00541304);  // Item_ListBox_Paint - a list with columns
 }

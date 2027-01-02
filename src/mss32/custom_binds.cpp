@@ -5,7 +5,7 @@
  * List
  * Every bound key whose command has no row in the other sections of Controls (custom_binds_getRowText): one row a key. The
  * keys the menu can not change are left out: Escape and the two keys of the console. The rows are the list box with the
- * feeder FEEDER_CUSTOM_BINDS, its hooks are in demo_browser.cpp (count) and server_browser.cpp (texts).
+ * feeder FEEDER_CUSTOM_BINDS (menu_feeder.cpp).
  *
  * Binds
  * There is no own storage: the binds are the ones of the engine (playerKeys), which saves them into the config. The popup
@@ -33,6 +33,7 @@
 #include "cgame.h"
 #include "drawing.h"
 #include "menu_binds.h"
+#include "menu_feeder.h"
 #include "menu_helper.h"
 #include "menu_list.h"
 #include "ownerdraw.h"
@@ -199,7 +200,7 @@ static const char* custom_binds_getTypeText(int type)
 }
 
 // Text of a column of the list, called by UI_FeederItemText
-const char* custom_binds_itemText(const itemDef_t* item, int column, int index)
+const char* custom_binds_itemText(itemDef_t* item, int column, int index)
 {
     static std::string text; // drawn after the return
     text_setLiteral(false);
@@ -211,7 +212,7 @@ const char* custom_binds_itemText(const itemDef_t* item, int column, int index)
     customBind_t bind = custom_binds_parse(custom_binds_getBinding(key));
     text = column == BIND_COLUMN_KEY ? custom_binds_getKeyText(key) :
         column == BIND_COLUMN_TYPE ? custom_binds_getTypeText(bind.type) : custom_binds_getText(bind);
-    // A message in its colors, a command as it is written. Until the next text or the end of the list (server_browser.cpp)
+    // A message in its colors, a command as it is written. Until the next text or the end of the list (menu_feeder.cpp)
     text_setLiteral(column == BIND_COLUMN_TEXT && (bind.type == BIND_TYPE_COMMAND || custom_binds_isCvarType(bind.type)));
     menu_helper_fitColumn(text, item, column);
     return text.c_str();

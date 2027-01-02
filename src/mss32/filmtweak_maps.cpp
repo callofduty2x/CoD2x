@@ -27,10 +27,10 @@
  * the console), so such sets are used and not lost by the next save.
  *
  * Menu
- * Options - Graphics - Filmtweaks has the list of the sets (FEEDER_FILMTWEAK_MAPS, the hooks of the feeders are in
- * demo_browser.cpp and server_browser.cpp), the one the map uses is green. When it is opened the set the map uses is
- * selected, a line under the sliders says which set is edited (ui_filmTweakMapEditing). The buttons run
- * "filmtweak_maps <action>". A server can run commands on the client too, so they work only while the menu is open.
+ * Options - Graphics - Filmtweaks has the list of the sets (FEEDER_FILMTWEAK_MAPS, menu_feeder.cpp), the one the map uses
+ * is green. When it is opened the set the map uses is selected, a line under the sliders says which set is
+ * edited (ui_filmTweakMapEditing). The buttons run "filmtweak_maps <action>". A server can run commands on the client too,
+ * so they work only while the menu is open.
  */
 
 #include "filmtweak_maps.h"
@@ -46,6 +46,7 @@
 
 #include "shared.h"
 #include "filmtweak.h"
+#include "menu_feeder.h"
 #include "menu_helper.h"
 #include "text.h"
 #include "../shared/cod2_client.h"
@@ -401,7 +402,7 @@ int filmtweak_maps_getRowCount()
 }
 
 // Text of a column of the list, called by UI_FeederItemText
-const char* filmtweak_maps_itemText(const itemDef_t* item, int column, int index)
+const char* filmtweak_maps_itemText(itemDef_t* item, int column, int index)
 {
     static std::string text; // drawn after the return
     text_setLiteral(false);

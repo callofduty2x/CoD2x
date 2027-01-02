@@ -17,6 +17,7 @@
 #include <string.h>
 
 #include "shared.h"
+#include "menu_feeder.h"
 #include "menu_helper.h"
 #include "ownerdraw.h"
 #include "ownerdraw_release_notes.h"

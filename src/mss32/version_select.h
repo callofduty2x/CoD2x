@@ -8,8 +8,6 @@ struct itemDef_t;
 struct menuDef_t;
 struct ownerDraw_t;
 
-#define FEEDER_VERSIONS     53      // "feeder" of the list of versions, the game uses 0 .. 24 (ui/menudef.h)
-
 // A version of CoD2x in the list
 struct versionSelect_t {
     std::string version;        // "1.4.6.8"

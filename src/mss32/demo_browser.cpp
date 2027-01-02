@@ -7,8 +7,8 @@
  * each time the menu is opened. The files are found (demo_files.cpp) and read (demo_info.cpp) by a thread
  * of this module, which knows nothing of the engine: the menu shows the names at once and the details as they are read, the
  * newest demos first. The details are remembered by the path, size and time of the file.
- * The rows are the list box with the feeder FEEDER_DEMOS: UI_FeederCount is hooked here, the texts of the columns in
- * server_browser.cpp. The game keeps the selected row in the menu item, it is read from there every frame.
+ * The rows are the list box with the feeder FEEDER_DEMOS (menu_feeder.cpp). The game keeps the selected row in the menu
+ * item, it is read from there every frame.
  *
  * Commands
  * The buttons run "demo_browser <action>". A server can run commands on the client too, so they work only while the menu
@@ -38,17 +38,14 @@
 #include "shared.h"
 #include "charset.h"
 #include "chat.h"
-#include "config_editor.h"
-#include "custom_binds.h"
 #include "demo_files.h"
 #include "drawing.h"
-#include "filmtweak_maps.h"
 #include "language.h"
+#include "menu_feeder.h"
 #include "menu_helper.h"
 #include "ownerdraw.h"
 #include "server_browser.h"
 #include "text.h"
-#include "version_select.h"
 #include "web_demo.h"
 #include "../shared/cod2_client.h"
 #include "../shared/cod2_cmd.h"
@@ -554,8 +551,13 @@ static void demo_browser_showConfirm(const char* reference, const std::string& n
 // Drawing
 // ======================================================================================================
 
+int demo_browser_getRowCount()
+{
+    return (int)demo_browser_rows.size();
+}
+
 // Text of a column of the list, called by UI_FeederItemText
-const char* demo_browser_itemText(const itemDef_t* item, int column, int index)
+const char* demo_browser_itemText(itemDef_t* item, int column, int index)
 {
     static std::string text; // drawn after the return
     text_setLiteral(false);
@@ -563,7 +565,7 @@ const char* demo_browser_itemText(const itemDef_t* item, int column, int index)
     if (!listBox || column < 0 || column >= DEMO_COLUMN_COUNT || column >= listBox->numColumns || index < 0 || index >= (int)demo_browser_rows.size())
         return NULL;
 
-    // A file name has no text codes, until the next text or the end of the list (Item_ListBox_Paint in server_browser.cpp)
+    // A file name has no text codes, until the next text or the end of the list (Item_ListBox_Paint in menu_feeder.cpp)
     text_setLiteral(column == DEMO_COLUMN_NAME);
     text = demo_browser_entries[demo_browser_rows[index]].texts[column];
     menu_helper_fitColumn(text, item, column);
@@ -937,30 +939,6 @@ bool demo_browser_handleKey(menuDef_t* menu, int key, int down)
     return false;
 }
 
-// 00537470    int32_t UI_FeederCount(float feederID)
-static int UI_FeederCount(float feederID)
-{
-    // CoD2x: the list of demos
-    if (feederID == FEEDER_DEMOS)
-        return (int)demo_browser_rows.size();
-    // The list of the custom binds
-    if (feederID == FEEDER_CUSTOM_BINDS)
-        return custom_binds_getRowCount();
-    // The lines of the config
-    if (feederID == FEEDER_CONFIG)
-        return config_editor_getRowCount();
-    // The versions of CoD2x
-    if (feederID == FEEDER_VERSIONS)
-        return version_select_getRowCount();
-    // The maps with own film tweaks
-    if (feederID == FEEDER_FILMTWEAK_MAPS)
-        return filmtweak_maps_getRowCount();
-    // CoD2x: End
-
-    // Call the original function
-    return call<int>(0x00537470, feederID);
-}
-
 /** Takes the results of the thread. */
 static void demo_browser_takeResults()
 {
@@ -1073,10 +1051,4 @@ void demo_browser_init()
 void demo_browser_patch()
 {
     patch_call<FS_FOpenFileRead_demo>(0x0040c80d); // cmd_demo
-    // List box: drawing, scrolling, keys
-    patch_call(0x0053c089, (unsigned int)UI_FeederCount);
-    patch_call(0x0053c36a, (unsigned int)UI_FeederCount);
-    patch_call(0x0053c9e3, (unsigned int)UI_FeederCount);
-    patch_call(0x0053ce40, (unsigned int)UI_FeederCount);
-    patch_call(0x00540d71, (unsigned int)UI_FeederCount);
 }

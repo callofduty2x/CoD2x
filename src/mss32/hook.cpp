@@ -44,6 +44,7 @@
 #include "ownerdraw.h"
 #include "menu_dvar.h"
 #include "menu_disabled.h"
+#include "menu_feeder.h"
 #include "menu_footer.h"
 #include "menu_list.h"
 #include "menu_keyword.h"
@@ -496,6 +497,7 @@ bool hook_patch() {
     ownerdraw_patch();
     menu_dvar_patch();
     menu_disabled_patch();
+    menu_feeder_patch();
     menu_footer_patch();
     menu_list_patch();
     menu_binds_patch();

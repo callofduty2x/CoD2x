@@ -5,10 +5,9 @@ struct itemDef_t;
 struct menuDef_t;
 struct ownerDraw_t;
 
-#define FEEDER_DEMOS        50      // "feeder" of the list of demos, the game uses 0 .. 24 (ui/menudef.h)
-
-// Text of a column of the list (drawn after the return)
-const char* demo_browser_itemText(const itemDef_t* item, int column, int index);
+// The list: number of the rows, text of a column (drawn after the return)
+int demo_browser_getRowCount();
+const char* demo_browser_itemText(itemDef_t* item, int column, int index);
 
 // Items of the menus: details of the selected demo, text of the popup
 void demo_browser_drawDetails(const ownerDraw_t& draw);
