@@ -189,6 +189,14 @@ static int hook_pushType(push<int> g, edi<int> f, ebx<int> b, push<int> h, eax<i
     return useRegisters(a) + b * 10 + f * 100000 + g * 1000000 + h * 10000000;
 }
 
+// ebp<T>: a value the engine keeps in ebp at the call (the fake engine calls through ebp: it is the address of the entry)
+static unsigned int hook_ebpExpected = 0;
+static int hook_ebp(esi<int> e, ebp<unsigned int> base, int g)
+{
+    useRegisters(e);
+    return (base == hook_ebpExpected ? 100 : 0) + e * 10 + g;
+}
+
 // Used like the value: assigned, compared, calculated with, a pointer
 static int hook_likeValue(eax<const vec3*> start, ecx<int> c, esi<int> e)
 {
@@ -233,6 +241,8 @@ __attribute__((noinline)) static void test_asm_hook(int one)
         check(fake_engine(hook<hook_callSame>()) == 87654321, "hook: values passed on as they are");
         check(fake_engine(hook<hook_pushType>()) == 87600021, "hook: push<T> parameters");
         check(hook_pushType(7, 6, 2, 8, 1) == 87600021, "hook: called by our code with plain values");
+        hook_ebpExpected = hook<hook_ebp>();
+        check(fake_engine(hook<hook_ebp>()) == 157, "hook: ebp<T> parameter");
         static const vec3 start = { 1, 2, 3 };
         fake_eax = (int)&start;
         check(fake_engine(hook<hook_likeValue>()) == 1109, "hook: used like the value");

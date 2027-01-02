@@ -83,7 +83,10 @@ enum asm_call_reg {
     ASM_CALL_REG_EDX,
     ASM_CALL_REG_ESI,
     ASM_CALL_REG_EDI,
-    ASM_CALL_REG_COUNT
+    ASM_CALL_REG_COUNT,
+    // Only a parameter of a hook (ebp<T>, asm_hook.h): the place of the engine's ebp in the frame of its entry.
+    // It can not be passed to a call, ebp is the stack frame of our function.
+    ASM_CALL_REG_EBP = ASM_CALL_REG_COUNT
 };
 
 // The type of a value without the register: asm_call_valueType<esi<int>> is int, asm_call_valueType<int> is int
@@ -119,6 +122,10 @@ ASM_CALL_PLACE(ecx, ASM_CALL_REG_ECX)
 ASM_CALL_PLACE(edx, ASM_CALL_REG_EDX)
 ASM_CALL_PLACE(esi, ASM_CALL_REG_ESI)
 ASM_CALL_PLACE(edi, ASM_CALL_REG_EDI)
+
+// ebp<T>: only a parameter of a hook - a value the engine function keeps in ebp at the place of the hooked call
+//   void dvar_print_setVariantMessage(esi<dvar_t*> dvar, ebp<int> source, int channel, const char* msg)
+ASM_CALL_PLACE(ebp, ASM_CALL_REG_EBP)
 
 // push<T>: a value on the stack, written the same way as a register. The same as the value alone, it only says
 // where the value is. It is needed where the place differs between the platforms:
@@ -199,6 +206,7 @@ template<typename A> ASM_CALL_INLINE void asm_call_addArgument(const A& arg, uin
     if constexpr (asm_call_argInfo<A>::reg >= 0) {
         // Register argument: written to the place of its register
         static_assert(sizeof(asm_call_valueType<A>) <= 4, "parameter does not fit a register");
+        static_assert(asm_call_argInfo<A>::reg < ASM_CALL_REG_COUNT, "ebp can not be passed to a call, only read by a hook: pass its value (source.value) or push(source)");
         asm_call_store(arg.value, &regs[asm_call_argInfo<A>::reg]);
     } else {
         // Stack argument

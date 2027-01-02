@@ -49,7 +49,7 @@ def check_sources():
                     sources[folder + "/" + name] = file.read()
 
     # Functions with a register parameter: "name(... esi<...> ..." at the start of a line
-    register = r"\b(?:eax|ebx|ecx|edx|esi|edi)(?:, *push\))?<" # esi<int>, also WL(esi, push)<int>
+    register = r"\b(?:eax|ebx|ecx|edx|esi|edi|ebp)(?:, *push\))?<" # esi<int>, also WL(esi, push)<int>
     hooks = set()
     for text in sources.values():
         for match in re.finditer(r"^[A-Za-z_][\w \t\*:<>]*?[ \*](\w+)\(([^;{]*?)\)\s*(?:\{|;)", text, re.MULTILINE):

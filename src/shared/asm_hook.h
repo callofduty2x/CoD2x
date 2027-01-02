@@ -44,6 +44,8 @@ How to write a hook:
       (printf("%i", time)), write time.value.
     - A register smaller than 32 bits (bool @ al, char @ cl) is written as eax<bool>, ecx<char>: only its low
       bits are read.
+    - ebp<T> is a value the engine function keeps in ebp at the hooked call (one of its own parameters or locals,
+      seen in the disassembly around the call). It can be read by a hook, not passed to call().
     - A struct is taken from the stack by value (netaddr_s), like the engine passes it.
     - The return value is returned the normal way (eax, al, st0).
     - esi<int>& (a reference) can be written to: the register has the new value when the hook returns.
@@ -81,8 +83,8 @@ How it works:
     The stack inside asm_hook_run, from the address it gets ("frame"):
 
         frame[0..5]     eax, ebx, ecx, edx, esi, edi when the engine called
-        frame[6]        ebp of the engine
-        frame[7]        return address into the engine
+        frame[6]        ebp of the engine (ebp<T>, ASM_CALL_REG_EBP)
+        frame[7]       return address into the engine
         frame[8...]     the stack parameters of the engine, the first one first
 
     Linux has no entry: the functions of that game take everything on the stack, so the engine calls the hook
